@@ -182,7 +182,7 @@ function GroupCard({ group }: { group: Group }) {
           </span>
           {live > 0 && (
             <span style={{ marginLeft: "auto", fontSize: 10.5, whiteSpace: "nowrap", color: "var(--good)", background: "color-mix(in srgb, var(--good) 12%, var(--surface))", padding: "2px 8px", borderRadius: 999 }}>
-              {pages} pages
+              {pages} {pages === 1 ? "page" : "pages"}
             </span>
           )}
         </div>

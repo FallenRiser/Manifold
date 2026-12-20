@@ -29,6 +29,31 @@ export const CALCULUS_SETUP = `import numpy as np
 import math
 `;
 
+// Statistical inference track. Sampling needs a population you can see, and real data never shows
+// you one, so this builds one: 100,000 future cases ("the world") and two models trained on 2,000
+// other rows. Because the world is in memory, the true accuracies are known -- 0.84293 for the
+// model, 0.85656 for the challenger -- and every page can check its inference against them. Your
+// test set is 500 cases drawn at random from the world. Measured in scripts/inference_cases.py;
+// the cells on the pages are re-run against this preamble by scripts/inference_regen.py.
+// The logistic regression is fitted to full convergence (Newton, tol 1e-12) on purpose: at the
+// default tolerance, scikit-learn 1.8 here and 1.3 in the browser stop at slightly different
+// coefficients and two of the 100,000 predictions flip. Converged, both land on the same model.
+export const INFERENCE_SETUP = `import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+X, y = make_classification(n_samples=102_000, n_features=10, n_informative=5, n_redundant=3,
+                           n_clusters_per_class=2, class_sep=1.0, flip_y=0.05, random_state=12)
+X_train, y_train = X[:2000], y[:2000]
+X_world, y_world = X[2000:], y[2000:]
+model = LogisticRegression(solver="newton-cholesky", tol=1e-12).fit(X_train, y_train)
+challenger = DecisionTreeClassifier(max_depth=5, random_state=0).fit(X_train, y_train)
+right = model.predict(X_world) == y_world
+right_c = challenger.predict(X_world) == y_world
+N = right.size
+test = np.random.default_rng(0).choice(N, size=500, replace=False)
+`;
+
 // Clustering context — k-means track (no labels needed).
 export const CLUSTER_SETUP = `import numpy as np
 from sklearn.datasets import make_blobs

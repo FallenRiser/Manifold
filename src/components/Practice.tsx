@@ -178,7 +178,7 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
             color: "var(--muted)",
           }}
         >
-          <p style={{ margin: "0 0 10px" }}>
+          <p style={{ margin: "0 0 10px", overflowX: "auto", overflowY: "hidden" }}>
             <strong style={{ color: "var(--ink)" }}>Answer:</strong> <M>{p.answer}</M>
           </p>
           {p.solution}

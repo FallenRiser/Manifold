@@ -41,6 +41,7 @@ import { EVAL_TOTAL, EVAL_DONE } from "./evaluationTrack";
 import { MS_TOTAL, MS_DONE } from "./modelSelectionTrack";
 import { MF_TOTAL, MF_DONE } from "./mathFoundationsTrack";
 import { LT_TOTAL, LT_DONE } from "./learningTheoryTrack";
+import { INF_TOTAL, INF_DONE } from "./inferenceTrack";
 import { START_TOTAL, START_DONE } from "./startHereTrack";
 
 import { CAP_TOTAL, CAP_DONE } from "./housingCapstoneTrack";
@@ -90,6 +91,7 @@ export const TRACK_COUNTS: Record<string, Counts> = {
   "/learn/model-selection": c(MS_DONE, MS_TOTAL),
   "/learn/math-foundations": c(MF_DONE, MF_TOTAL),
   "/learn/learning-theory": c(LT_DONE, LT_TOTAL),
+  "/learn/statistical-inference": c(INF_DONE, INF_TOTAL),
   "/learn/start-here": c(START_DONE, START_TOTAL),
 };
 

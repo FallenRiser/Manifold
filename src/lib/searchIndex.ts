@@ -16,6 +16,7 @@ import { LOG_TRACK } from "./logisticRegressionTrack";
 import { EVAL_TRACK } from "./evaluationTrack";
 import { MF_TRACK } from "./mathFoundationsTrack";
 import { LT_TRACK } from "./learningTheoryTrack";
+import { INF_TRACK } from "./inferenceTrack";
 import { MS_TRACK } from "./modelSelectionTrack";
 import { DW_TRACK } from "./dataWorkflowTrack";
 import { PM_TRACK } from "./perceptronMlpTrack";
@@ -65,6 +66,7 @@ const TRACKS: { name: string; accent: string; chapters: TrackChapter[] }[] = [
   { name: "Support vector machines", accent: "var(--c-classification)", chapters: SVM_TRACK },
   { name: "Evaluation & metrics", accent: "var(--c-metrics)", chapters: EVAL_TRACK },
   { name: "Math foundations", accent: "var(--c-fundamentals)", chapters: MF_TRACK },
+  { name: "Statistical inference", accent: "var(--c-fundamentals)", chapters: INF_TRACK },
   { name: "Learning theory", accent: "var(--c-metrics)", chapters: LT_TRACK },
   { name: "Model selection", accent: "var(--c-metrics)", chapters: MS_TRACK },
   { name: "The data workflow", accent: "var(--c-metrics)", chapters: DW_TRACK },

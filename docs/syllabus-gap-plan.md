@@ -739,6 +739,10 @@ the data-workflow pillar).
 
 Target: ~14 pages, accent `--c-fundamentals`, a new strand or a `statistical-inference` track.
 
+**Build status — started 2026-10-11** as the `statistical-inference` track (20 pages, one concept per
+page); authority is `docs/statistical-inference-plan.md`. Conditional PDF and conditional expectation stay
+with the probability-strand rebuild.
+
 ### P3 · Matrix mechanics — the linear-algebra strand teaches geometry and skips the algebra
 
 Absent entirely: **null space / nullity** (zero hits under any name), **projection matrix**

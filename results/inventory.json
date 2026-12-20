@@ -5465,6 +5465,182 @@
   "math": 3
  },
  {
+  "track": "inference",
+  "chapter": "Sample and population",
+  "tier": null,
+  "page": "Every score is a sample",
+  "href": "/learn/statistical-inference",
+  "built": true,
+  "bytes": 36762,
+  "words": 2693,
+  "labs": [
+   "SamplingLab"
+  ],
+  "figs": [],
+  "code": 2,
+  "codeOut": 3,
+  "codeOutSrc": 0,
+  "proof": 1,
+  "callout": 2,
+  "predict": 1,
+  "quiz": 0,
+  "term": 0,
+  "svg": 0,
+  "math": 82
+ },
+ {
+  "track": "inference",
+  "chapter": "Sample and population",
+  "tier": null,
+  "page": "Describing a sample: centre and spread",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Sample and population",
+  "tier": null,
+  "page": "Estimators, bias and the n − 1",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Sample and population",
+  "tier": null,
+  "page": "The CDF and its inverse",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "The three distributions every test uses",
+  "tier": null,
+  "page": "The standard normal and z-scores",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "The three distributions every test uses",
+  "tier": null,
+  "page": "The chi-squared distribution",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "The three distributions every test uses",
+  "tier": null,
+  "page": "Student's t",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Confidence intervals",
+  "tier": null,
+  "page": "What 95% means",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Confidence intervals",
+  "tier": null,
+  "page": "Intervals when σ is unknown",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Confidence intervals",
+  "tier": null,
+  "page": "An interval for an accuracy",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Hypothesis tests",
+  "tier": null,
+  "page": "The logic of a test",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Hypothesis tests",
+  "tier": null,
+  "page": "z-tests",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Hypothesis tests",
+  "tier": null,
+  "page": "t-tests",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Hypothesis tests",
+  "tier": null,
+  "page": "Chi-squared tests",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Hypothesis tests",
+  "tier": null,
+  "page": "Power and sample size",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Inference for model evaluation",
+  "tier": null,
+  "page": "Two models, one test set",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Inference for model evaluation",
+  "tier": null,
+  "page": "Comparing across folds",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Inference for model evaluation",
+  "tier": null,
+  "page": "When there is no formula",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Inference for model evaluation",
+  "tier": null,
+  "page": "Many comparisons",
+  "href": "",
+  "built": false
+ },
+ {
+  "track": "inference",
+  "chapter": "Inference for model evaluation",
+  "tier": null,
+  "page": "Which test, and the checklist",
+  "href": "",
+  "built": false
+ },
+ {
   "track": "initNorm",
   "chapter": "The starting point matters",
   "tier": 1,

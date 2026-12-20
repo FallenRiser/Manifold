@@ -229,6 +229,18 @@ export const FOUNDATIONS: Group[] = [
     ],
   },
   {
+    name: "Statistical inference",
+    color: "var(--c-fundamentals)",
+    blurb: "Is the number real? Intervals and tests, for the scores your models report.",
+    tracks: [
+      { title: "Sample and population", href: "/learn/statistical-inference" },
+      { title: "Normal, chi-squared & t" },
+      { title: "Confidence intervals" },
+      { title: "Hypothesis tests" },
+      { title: "Inference for model evaluation" },
+    ],
+  },
+  {
     name: "Learning theory",
     color: "var(--c-metrics)",
     blurb: "Tier 3 — the guarantees behind why learning works.",
