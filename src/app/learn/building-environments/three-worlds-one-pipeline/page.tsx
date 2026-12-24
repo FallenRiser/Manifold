@@ -24,8 +24,7 @@ export default function Throughline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Three worlds, one pipeline</>}
         intro={<>Every other track on this site handed you a world. This one made three: a boat that has to invent
           tacking, a wildfire with four coupled clocks, and a duel decided by five frames. They have almost nothing in
@@ -245,7 +244,8 @@ export default function Throughline() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/sim-vs-the-real-game", label: <>← Sim vs the real game</> }}
+          prev={{ href: "/learn/building-environments/sim-vs-the-real-game", label: "Sim vs the real game" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
         />
       </div>
     </article>

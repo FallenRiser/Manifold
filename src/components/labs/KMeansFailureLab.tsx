@@ -122,7 +122,7 @@ export function KMeansFailureLab() {
       <div style={caption}>
         Fill colour = the cluster k-means assigned. <strong>Outlined</strong> dots belong to true group 2,
         plain dots to true group 1.{" "}
-        {shape === "rings" && "The rings share a center, so no straight line separates them — k-means cuts the doughnut in half instead of inner-vs-outer."}
+        {shape === "rings" && "The rings share a centre, so no straight line separates them — k-means cuts the doughnut in half instead of inner-vs-outer."}
         {shape === "moons" && "The interlocking crescents can only be split by a curve. k-means draws a straight line and mixes both moons together."}
         {shape === "aniso" && "The blobs are long and diagonal. k-means prefers round, equal cells, so it carves across the true elongated groups."}
         {" "}Its only tool is a straight perpendicular bisector — fine for round blobs, wrong for everything here.

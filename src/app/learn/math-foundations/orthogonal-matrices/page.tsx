@@ -27,8 +27,7 @@ export default function OrthogonalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Orthogonal matrices and rotations</>}
         intro={<>You rotate a photo by 30°. Every pixel moves, but no line gets longer and no angle changes. What does a matrix need for that, and how do you undo it?</>}
       />
@@ -297,8 +296,8 @@ export default function OrthogonalPage() {
         <Practice accent={LIME} problems={ORTHOGONAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/diagonalisation", label: <>← Diagonalising a matrix</> }}
-          next={{ href: "/learn/math-foundations/projections", label: <>Next up · Projections and idempotent matrices →</> }}
+          prev={{ href: "/learn/math-foundations/diagonalisation", label: "Diagonalising a matrix" }}
+          next={{ href: "/learn/math-foundations/projections", label: "Projections and idempotent matrices" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: principal component analysis turns the axes of your data with an orthogonal matrix. That&rsquo;s why{" "}

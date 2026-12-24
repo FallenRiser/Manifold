@@ -53,7 +53,7 @@ const line = (ys: number[], f: (n: number) => number) =>
 export function DriftLab() {
   const [scen, setScen] = useState<Scen>("cov");
   const [m, setM] = useState(4);
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-data)";
   const d = DATA[scen];
 
   const acc = d.acc[m];

@@ -22,8 +22,7 @@ export default function CaseSegmentationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "In the wild · Case B", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Clustering", "Case study"]}
         title={<>Case B: customer segmentation</>}
         intro={<>
           The most common business application of k-means — and the one where the algorithm is the{" "}
@@ -57,7 +56,7 @@ export default function CaseSegmentationPage() {
 
         <h2>Step 2 — scale (non-negotiable)</h2>
         <p>
-          Monetary runs into the thousands; frequency into the tens. Without standardization, k-means would
+          Monetary runs into the thousands; frequency into the tens. Without standardisation, k-means would
           cluster almost entirely on spend (recall <Link href="/learn/k-means/why-scaling-matters" style={inlineLink}>why scaling matters</Link>).
           Log-transform, then <code>StandardScaler</code>, so all three features get equal say.
         </p>
@@ -77,7 +76,7 @@ export default function CaseSegmentationPage() {
         </p>
 
         <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, margin: "1.2rem 0" }}>
-          <div style={{ fontSize: 11, color: "var(--muted)", marginBottom: 10 }}>standardized RFM profile per segment (bar = above/below average):</div>
+          <div style={{ fontSize: 11, color: "var(--muted)", marginBottom: 10 }}>standardised RFM profile per segment (bar = above/below average):</div>
           {SEGMENTS.map((s) => (
             <div key={s.name} style={{ marginBottom: 12 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
@@ -113,7 +112,10 @@ export default function CaseSegmentationPage() {
         <h2>End-to-end pipeline</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/case-image-quantization", label: <>← Case A: image colour quantization</> }} next={{ href: "/learn/k-means/case-clustering-embeddings", label: <>Next up · Case C: clustering embeddings →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/case-image-quantization", label: "Case A: image colour quantisation" }}
+          next={{ href: "/learn/k-means/case-clustering-embeddings", label: "Case C: clustering embeddings" }}
+        />
       </div>
     </article>
   );

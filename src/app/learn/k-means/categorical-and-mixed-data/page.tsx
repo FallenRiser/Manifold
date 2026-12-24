@@ -14,8 +14,7 @@ export default function CategoricalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Categorical & mixed data</>}
         intro={<>
           k-Means assumes two things categories simply don&rsquo;t have: a meaningful mean, and a Euclidean
@@ -89,8 +88,8 @@ export default function CategoricalPage() {
         </ul>
 
         <Callout color="var(--c-clustering)" title={<>The general lesson</>}>
-          k-Means is one instance of a family: <em>assign to nearest center, recompute centers</em>. Swap
-            the distance and the center definition and you get a method suited to your data type — k-modes,
+          k-Means is one instance of a family: <em>assign to nearest centre, recompute centres</em>. Swap
+            the distance and the centre definition and you get a method suited to your data type — k-modes,
             k-medians, k-medoids. Don&rsquo;t bend your data to fit Euclidean k-means; pick the family member
             whose distance already matches your data. That&rsquo;s the whole &ldquo;variants&rdquo; chapter in one
             sentence.
@@ -99,7 +98,10 @@ export default function CategoricalPage() {
         <h2>k-prototypes on mixed data</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/outliers-and-robustness", label: <>← Outliers &amp; robustness</> }} next={{ href: "/learn/k-means/clustering-after-dimensionality-reduction", label: <>Next up · Clustering after dimensionality reduction →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/outliers-and-robustness", label: "Outliers & robustness" }}
+          next={{ href: "/learn/k-means/clustering-after-dimensionality-reduction", label: "Clustering after dimensionality reduction" }}
+        />
       </div>
     </article>
   );

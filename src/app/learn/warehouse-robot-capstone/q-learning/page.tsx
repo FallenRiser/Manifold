@@ -20,8 +20,7 @@ export default function QLearning() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 3 · Learn it", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 3 · Learn it"]}
         title={<>The first agent: Q-learning</>}
         intro={<>
           Everything so far has leaned on the oracle, which cheats: it reads the warehouse&rsquo;s hidden
@@ -158,8 +157,8 @@ export default function QLearning() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/the-oracle", label: <>← The oracle</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/sarsa", label: <>Next up · SARSA →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/the-oracle", label: "The oracle: knowing your ceiling" }}
+          next={{ href: "/learn/warehouse-robot-capstone/sarsa", label: "SARSA: valuing the policy you run" }}
         />
       </div>
     </article>

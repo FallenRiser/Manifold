@@ -15,8 +15,7 @@ export default function FeatureSelectionWeightingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · in practice", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Feature selection &amp; weighting</>}
         intro={<>
           k-NN trusts its distance completely, and the distance trusts every feature equally. A handful of
@@ -116,7 +115,10 @@ export default function FeatureSelectionWeightingPage() {
             <Link href="/map" style={{ color: "var(--brand)", textDecoration: "none" }}>curriculum map</Link>.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/choosing-the-right-metric", label: <>← Choosing the right metric</> }} next={{ href: "/learn/k-nearest-neighbors/the-brute-force-cost", label: <>Next up · The brute-force cost →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/choosing-the-right-metric", label: "Choosing the right metric" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-brute-force-cost", label: "The brute-force cost" }}
+        />
       </div>
     </article>
   );

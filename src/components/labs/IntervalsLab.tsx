@@ -117,7 +117,7 @@ export function IntervalsLab() {
             <input type="checkbox" checked={showCI} onChange={e => setShowCI(e.target.checked)} style={{ accentColor: "var(--brand)", marginTop: 2 }} />
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 2 }}>Confidence Interval</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Uncertainty in the <em>mean</em> line. Pinches at center. Shrinks to zero as N grows.</div>
+              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Uncertainty in the <em>mean</em> line. Pinches at centre. Shrinks to zero as N grows.</div>
             </div>
           </label>
 

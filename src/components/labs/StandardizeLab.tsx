@@ -63,11 +63,11 @@ export function StandardizeLab() {
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }} className="not-prose">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
         <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
-          Same data, before and after standardizing
+          Same data, before and after standardising
         </span>
         <label style={{ fontSize: 12.5, color: "var(--muted)", display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
           <input type="checkbox" checked={std} onChange={(e) => setStd(e.target.checked)} />
-          standardize features
+          standardise features
         </label>
       </div>
 
@@ -76,8 +76,8 @@ export function StandardizeLab() {
         {/* PC1 line */}
         <line x1={f(cx - ux * ln)} y1={f(cy + uy * ln)} x2={f(cx + ux * ln)} y2={f(cy - uy * ln)} stroke={dim} strokeWidth={2.6} strokeLinecap="round" />
         {disp.map(([x, y], i) => <circle key={i} cx={f(x)} cy={f(y)} r={3.6} fill="var(--ink)" fillOpacity={0.72} />)}
-        <text x={(X0 + X1) / 2} y={VH - 12} fontSize={11} fill="var(--faint)" textAnchor="middle">{std ? "feature 1 (standardized) →" : "feature 1 — proline-like, big scale →"}</text>
-        <text x={15} y={(Y0 + Y1) / 2} fontSize={11} fill="var(--faint)" textAnchor="middle" transform={`rotate(-90 15 ${(Y0 + Y1) / 2})`}>{std ? "feature 2 (standardized) →" : "feature 2 — tiny →"}</text>
+        <text x={(X0 + X1) / 2} y={VH - 12} fontSize={11} fill="var(--faint)" textAnchor="middle">{std ? "feature 1 (standardised) →" : "feature 1 — proline-like, big scale →"}</text>
+        <text x={15} y={(Y0 + Y1) / 2} fontSize={11} fill="var(--faint)" textAnchor="middle" transform={`rotate(-90 15 ${(Y0 + Y1) / 2})`}>{std ? "feature 2 (standardised) →" : "feature 2 — tiny →"}</text>
       </svg>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>

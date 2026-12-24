@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -40,8 +39,7 @@ export default function CovertypeCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Case study"]}
         title={<>Case: the forest as a default</>}
         intro={<>
           One dataset to show why &ldquo;just try a random forest&rdquo; is such good advice. We&rsquo;ll
@@ -176,8 +174,8 @@ Vertical_Distance_To_Hydrology     +0.019`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/when-to-use", label: <>← When to use a random forest</> }}
-          next={{ href: "/learn/random-forests/case-b-intervals", label: <>Next up · Prediction intervals on housing →</> }}
+          prev={{ href: "/learn/random-forests/when-to-use", label: "When to use a random forest" }}
+          next={{ href: "/learn/random-forests/case-b-intervals", label: "Case: prediction intervals on housing" }}
         />
       </div>
     </article>

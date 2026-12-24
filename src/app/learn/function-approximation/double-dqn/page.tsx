@@ -21,8 +21,7 @@ export default function DoubleDQN() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Double DQN</>}
         intro={<>The agent from the last page balances the pole for 360 steps, which looks like success. Ask it
           what it expects to score and it names a number that the task makes physically impossible. The bug is in
@@ -33,7 +32,7 @@ export default function DoubleDQN() {
         <h2>The maximum of noisy estimates is biased</h2>
         <p>
           The Learning track met this as{" "}
-          <Link href="/learn/learning/maximization-bias" style={link}>maximization bias</Link>, with a tabular
+          <Link href="/learn/learning/maximization-bias" style={link}>maximisation bias</Link>, with a tabular
           fix called Double Q-learning. The argument survives intact with a network in place of the table, and it
           takes one line.
         </p>
@@ -193,8 +192,8 @@ export default function DoubleDQN() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/dqn-assembled", label: <>← DQN, assembled</> }}
-          next={{ href: "/learn/function-approximation/reading-a-learning-curve", label: <>Next · Reading a learning curve that lies →</> }}
+          prev={{ href: "/learn/function-approximation/dqn-assembled", label: "DQN, assembled" }}
+          next={{ href: "/learn/function-approximation/reading-a-learning-curve", label: "Reading a learning curve that lies" }}
         />
       </div>
     </article>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { M } from "@/components/Math";
 import { Snippet } from "@/components/Snippet";
-import { getAnswers, readNumber, sameNumber, saveAnswer } from "@/lib/answers";
+import { getAnswers, isRight, readNumber, sameNumber, saveAnswer, wanted } from "@/lib/answers";
 
 // The graded problem set of docs/math-pedagogy-plan.md §5.
 //
@@ -34,6 +34,8 @@ import { getAnswers, readNumber, sameNumber, saveAnswer } from "@/lib/answers";
 
 export type Band = 1 | 2 | 3;
 
+type Taught = { label: string; href: string };
+
 export type Problem = {
   /** stable id — `scripts/math_check.py` recomputes the answer for this id independently */
   id: string;
@@ -56,8 +58,8 @@ export type Problem = {
   solution: React.ReactNode;
   /** the named move, revealed with the solution */
   technique?: string;
-  /** mixed sets: the page that teaches this, shown with the solution and never before it */
-  from?: { label: string; href: string };
+  /** mixed sets: the page that teaches this, or the two that meet in it. Shown with the solution and never before it */
+  from?: Taught | Taught[];
 };
 
 export const BANDS: Record<Band, { name: string; blurb: string }> = {
@@ -70,11 +72,9 @@ export const BANDS: Record<Band, { name: string; blurb: string }> = {
   },
 };
 
-const LIME = "var(--c-fundamentals)";
-
 export function Practice({
   problems,
-  accent = LIME,
+  accent = "var(--fam, var(--c-fundamentals))",
   title = "Practice",
   intro,
   mixed = false,
@@ -125,11 +125,17 @@ export function Practice({
   );
 }
 
-const LETTERS = "ABCDEFGH";
-const parts = (p: Problem) => p.verify.split(",").map((s) => s.trim());
-const isNumeric = (p: Problem) => !p.options && parts(p).every((s) => !Number.isNaN(readNumber(s)));
+export const LETTERS = "ABCDEFGH";
+const isNumeric = (p: Problem) => !p.options && wanted(p).every((s) => !Number.isNaN(readNumber(s)));
 
-function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string; showBand: boolean }) {
+/** The words of a question, for the list at /practice. `box` is anything around its `.problem-ask`. */
+export function askText(box: Element | null) {
+  const s = box?.querySelector(".problem-ask")?.cloneNode(true) as HTMLElement | undefined;
+  s?.querySelectorAll(".katex-mathml, pre").forEach((e) => e.remove());
+  return (s?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 130);
+}
+
+export function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string; showBand: boolean }) {
   const [hints, setHints] = useState(0);
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<number[]>([]);
@@ -142,7 +148,7 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
   const total = p.hints?.length ?? 0;
   const numeric = isNumeric(p);
   const marked = numeric || !!p.options;
-  const want = parts(p);
+  const want = wanted(p);
   const ready = p.options ? picked.length > 0 : want.every((_, i) => typed[i]?.trim());
 
   useEffect(() => { setPast(getAnswers()[key]?.ok ?? null); }, [key]);
@@ -150,18 +156,10 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
   function record(good: boolean) {
     setOk(good);
     setPast(good);
-    const s = box.current?.querySelector(".problem-ask")?.cloneNode(true) as HTMLElement | undefined;
-    s?.querySelectorAll(".katex-mathml, pre").forEach((e) => e.remove());
-    saveAnswer(key, {
-      ok: good, at: Date.now(),
-      page: document.title.split(" — ")[0],
-      text: (s?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 130),
-    });
+    saveAnswer(key, { ok: good, at: Date.now(), page: document.title.split(" — ")[0], text: askText(box.current) });
   }
   function check() {
-    record(p.options
-      ? picked.map((i) => LETTERS[i]).sort().join() === [...want].sort().join()
-      : want.every((w, i) => sameNumber(typed[i], w)));
+    record(isRight(p, p.options ? picked.map((i) => LETTERS[i]) : typed));
   }
   function choose(i: number) {
     if (ok) return;
@@ -184,7 +182,7 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
       </div>
 
       <div className="problem-ask">
-        {p.statement}
+        <>{p.statement}</>
         {p.code && <Snippet>{p.code}</Snippet>}
       </div>
 
@@ -281,7 +279,8 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
             <strong style={{ color: "var(--ink)" }}>Answer:</strong>{" "}
             {p.answer ? <M>{p.answer}</M> : want.join(" and ")}
           </p>
-          {p.solution}
+          {/* in a fragment of its own: on a page this long it arrives late, and React would ask an only child for a key */}
+          <>{p.solution}</>
           {p.technique && (
             <p style={{ fontSize: 13, color: "var(--faint)", marginBottom: 0 }}>
               The move: <em>{p.technique}</em>
@@ -289,7 +288,7 @@ function One({ p, n, accent, showBand }: { p: Problem; n: number; accent: string
           )}
           {p.from && (
             <p style={{ fontSize: 13.5, margin: "8px 0 0" }}>
-              Taught on <Link href={p.from.href} style={{ color: "var(--brand)" }}>{p.from.label}</Link>
+              Taught on {[p.from].flat().map((f, i) => <span key={f.href}>{i > 0 && " and "}<Link href={f.href} style={{ color: "var(--brand)" }}>{f.label}</Link></span>)}
             </p>
           )}
           {!marked && (

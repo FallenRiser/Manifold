@@ -33,8 +33,7 @@ export default function DistanceMetricsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · distance & weighting", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Distance metrics for k-NN</>}
         intro={<>
           k-NN fits nothing, so its one real hyperparameter is the metric — the definition of &ldquo;near.&rdquo;
@@ -148,7 +147,10 @@ export default function DistanceMetricsPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/choosing-k-by-cross-validation", label: <>← Choosing k by cross-validation</> }} next={{ href: "/learn/k-nearest-neighbors/why-feature-scaling-matters", label: <>Next up · Why feature scaling matters →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/choosing-k-by-cross-validation", label: "Choosing k by cross-validation" }}
+          next={{ href: "/learn/k-nearest-neighbors/why-feature-scaling-matters", label: "Why feature scaling matters" }}
+        />
       </div>
     </article>
   );

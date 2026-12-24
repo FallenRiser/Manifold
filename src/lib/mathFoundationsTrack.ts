@@ -32,7 +32,7 @@ export const MF_TRACK: TrackChapter[] = [
     ],
   },
   {
-    title: "Calculus & optimization",
+    title: "Calculus & optimisation",
     pages: [
       { title: "Functions: shape, inverse and growth", href: "/learn/math-foundations/functions-and-growth" },
       { title: "Limits", href: "/learn/math-foundations/limits" },
@@ -46,9 +46,10 @@ export const MF_TRACK: TrackChapter[] = [
       { title: "The chain rule", href: "/learn/math-foundations/chain-rule" },
       { title: "Convex sets & convex functions", href: "/learn/math-foundations/convexity" },
       { title: "Gradient descent", href: "/learn/math-foundations/gradient-descent" },
-      { title: "Constrained optimization & Lagrange multipliers", href: "/learn/math-foundations/lagrange-multipliers" },
+      { title: "Constrained optimisation & Lagrange multipliers", href: "/learn/math-foundations/lagrange-multipliers" },
       { title: "Duality, in one page", href: "/learn/math-foundations/duality" },
       { title: "Subgradients & non-smooth objectives", href: "/learn/math-foundations/subgradients" },
+      { title: "Mixed set: linear algebra & calculus", href: "/learn/math-foundations/mixed-linear-algebra-and-calculus" },
     ],
   },
   {

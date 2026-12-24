@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeOutput } from "@/components/CodeOutput";
 
@@ -11,14 +9,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhereMlpLosesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What networks are and are not", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Where an MLP <em>loses</em></>}
         intro={<>Neural networks are the default for images, audio and text, and they are not the default for the
           kind of data most people actually have. This page is the measured version of that claim, including how
@@ -194,8 +190,8 @@ random forest, 400 trees  : 0.7675`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/where-an-mlp-wins", label: <>← Where an MLP wins</> }}
-          next={{ href: "/learn/perceptron-to-mlp/when-to-reach-for-a-network", label: <>Next up · When to reach for a network →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/where-an-mlp-wins", label: "Where an MLP wins" }}
+          next={{ href: "/learn/perceptron-to-mlp/when-to-reach-for-a-network", label: "When to reach for a network" }}
         />
       </div>
     </article>

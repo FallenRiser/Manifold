@@ -17,8 +17,7 @@ export default function SeluPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The ReLU family", color: CORAL }, { label: "Tier 2→3", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>SELU &amp; self-normalising nets</>}
         intro={<>Every other activation here was proposed, then tested. SELU was <em>derived</em>: two constants
           solved for so that a network keeps unit mean and variance layer after layer, with no normalisation layer
@@ -177,8 +176,8 @@ for m in net.modules():                       # LeCun normal, not the default
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-leaky-answers", label: <>← The leaky answers</> }}
-          next={{ href: "/learn/activation-functions/gelu-and-swish", label: <>Next up · GELU &amp; Swish →</> }}
+          prev={{ href: "/learn/activation-functions/the-leaky-answers", label: "The leaky answers" }}
+          next={{ href: "/learn/activation-functions/gelu-and-swish", label: "GELU & Swish" }}
         />
       </div>
     </article>

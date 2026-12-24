@@ -2,7 +2,6 @@ import Link from "next/link";
 import { SVRTubeLab } from "@/components/labs/SVRTubeLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { SVR_DONE, SVR_TOTAL } from "@/lib/svrTrack";
 
 export const metadata = {
   title: "Support vector regression — Manifold",
@@ -14,8 +13,7 @@ export default function SVRHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: SVR_DONE >= SVR_TOTAL ? `Complete · ${SVR_TOTAL} pages` : `In progress · ${SVR_DONE} of ${SVR_TOTAL} pages`, color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Regression with a tube</>}
         intro={<>
           Most regressors chase every last residual. Support vector regression does the opposite: it draws a
@@ -75,7 +73,10 @@ export default function SVRHubPage() {
             classification</Link>: SVR is the regression sibling of the support vector machine.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression", label: <>← Kernel ridge regression</> }} next={{ href: "/learn/support-vector-regression/the-epsilon-insensitive-loss", label: <>Next up · The ε-insensitive loss →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression", label: "Kernel ridge regression" }}
+          next={{ href: "/learn/support-vector-regression/the-epsilon-insensitive-loss", label: "The ε-insensitive loss" }}
+        />
       </div>
     </article>
   );

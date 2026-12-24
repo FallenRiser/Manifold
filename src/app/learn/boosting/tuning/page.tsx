@@ -5,7 +5,7 @@ import { Quiz } from "@/components/Quiz";
 export const metadata = {
   title: "Choosing & tuning a booster — Manifold",
   description:
-    "A disciplined recipe for tuning gradient boosting: fix a low learning rate with early stopping, then set tree size, then the regularizers, then subsampling. The knobs are coupled, so the order matters more than the grid.",
+    "A disciplined recipe for tuning gradient boosting: fix a low learning rate with early stopping, then set tree size, then the regularisers, then subsampling. The knobs are coupled, so the order matters more than the grid.",
 };
 
 const TREES = "var(--c-trees)";
@@ -14,8 +14,7 @@ export default function TuningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Choosing &amp; tuning a booster</>}
         intro={<>
           A random forest is nearly tuning-free; a booster is not. But its knobs are not a shapeless grid to
@@ -124,8 +123,8 @@ export default function TuningPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/catboost", label: <>← Categorical features: CatBoost &amp; ordered boosting</> }}
-          next={{ href: "/learn/boosting/functional-gradient", label: <>Next up · Boosting as functional gradient descent →</> }}
+          prev={{ href: "/learn/boosting/catboost", label: "Categorical features: CatBoost & ordered boosting" }}
+          next={{ href: "/learn/boosting/functional-gradient", label: "Boosting as functional gradient descent" }}
         />
       </div>
     </article>

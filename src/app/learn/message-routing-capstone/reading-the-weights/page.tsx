@@ -47,8 +47,7 @@ export default function ReadingTheWeightsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>Reading the weights</>}
         intro={<>
           A linear model can be read. For every forum it keeps one weight per word, and the heaviest words are the
@@ -195,8 +194,8 @@ export default function ReadingTheWeightsPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/words-into-numbers`, label: <>← Words into numbers</> }}
-          next={{ href: `${R}/the-moderators-fingerprint`, label: <>Next up · The moderator&rsquo;s fingerprint →</> }}
+          prev={{ href: "/learn/message-routing-capstone/words-into-numbers", label: "Words into numbers" }}
+          next={{ href: "/learn/message-routing-capstone/the-moderators-fingerprint", label: "The moderator's fingerprint" }}
         />
       </div>
     </article>

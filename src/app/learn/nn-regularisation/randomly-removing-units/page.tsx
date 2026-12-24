@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RandomlyRemovingUnitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dropout", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Randomly removing units</>}
         intro={<>Weight decay tried to shrink the network by pulling weights toward zero, and on this
           problem it barely moved. Dropout takes a stranger route: on every forward pass it <strong>deletes
@@ -191,8 +188,8 @@ export default function RandomlyRemovingUnitsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/landscape-effect", label: <>← The effect on the loss landscape</> }}
-          next={{ href: "/learn/nn-regularisation/why-dropout-works", label: <>Next up · Why dropout works →</> }}
+          prev={{ href: "/learn/nn-regularisation/landscape-effect", label: "The effect on the loss landscape" }}
+          next={{ href: "/learn/nn-regularisation/why-dropout-works", label: "Why dropout works" }}
         />
       </div>
     </article>

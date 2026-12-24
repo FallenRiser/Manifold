@@ -12,14 +12,6 @@ export const metadata = {
 const SPACE = "var(--c-space)";
 
 // RF operating points on the grouped test set (scripts/neo_cases.py + recall sweep).
-const POINTS = [
-  { rec: "≥ 0.95", thr: 0.07, prec: 0.326, catch: "2155 / 2266", fa: 4450 },
-  { rec: "≥ 0.90", thr: 0.103, prec: 0.335, catch: "2045 / 2266", fa: 4054, pick: true },
-  { rec: "≥ 0.80", thr: 0.15, prec: 0.347, catch: "1825 / 2266", fa: 3428 },
-  { rec: "≥ 0.70", thr: 0.19, prec: 0.358, catch: "1604 / 2266", fa: 2882 },
-  { rec: "≥ 0.50", thr: 0.287, prec: 0.392, catch: "1136 / 2266", fa: 1762 },
-  { rec: "(precision ≥ 0.70)", thr: 0.64, prec: 0.71, catch: "308 / 2266", fa: 126 },
-];
 
 // confusion matrix at the chosen recall>=0.90 point
 const CM = { tp: 2045, fn: 221, fp: 4054, tn: 16340 };
@@ -55,8 +47,7 @@ export default function OperatingPointPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Choosing the operating point</>}
         intro={<>
           We have a model and a score — but a score isn&rsquo;t a decision. To deploy, we must pick <em>one</em>{" "}
@@ -129,8 +120,8 @@ export default function OperatingPointPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/model-comparison", label: <>← Model comparison</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/interpretation", label: <>Next up · Interpretation →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/model-comparison", label: "Model comparison" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/interpretation", label: "Interpretation: does the model agree with reality?" }}
         />
       </div>
     </article>

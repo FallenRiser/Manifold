@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GroupAndInstancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Group and instance normalisation</>}
         intro={<>LayerNorm normalised across every feature of a sample. Group and instance
           normalisation are two more points on the same axis: they also work within a single
@@ -203,8 +200,8 @@ export default function GroupAndInstancePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/layer-norm", label: <>← Layer normalisation</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/rmsnorm", label: <>Next up · RMSNorm →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/layer-norm", label: "Layer normalisation" }}
+          next={{ href: "/learn/initialisation-and-normalisation/rmsnorm", label: "RMSNorm" }}
         />
       </div>
     </article>

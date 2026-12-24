@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function QLearning() {
   const code = `env = make_goal_env(); gamma = 0.9
@@ -40,8 +38,7 @@ print("Q-learning greedy policy:"); show(arrows)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Q-learning: off-policy control</>}
         intro={<>Change one symbol in the SARSA update — bootstrap off the <em>best</em> next action instead of the
           one you took — and you get the single most influential algorithm in reinforcement learning. It learns the
@@ -160,8 +157,8 @@ print("Q-learning greedy policy:"); show(arrows)`;
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/sarsa", label: <>← SARSA: on-policy control</> }}
-          next={{ href: "/learn/learning/sarsa-vs-q-learning", label: <>Next · SARSA vs Q-learning: the cliff →</> }}
+          prev={{ href: "/learn/learning/sarsa", label: "SARSA: on-policy control" }}
+          next={{ href: "/learn/learning/sarsa-vs-q-learning", label: "SARSA vs Q-learning: the cliff" }}
         />
       </div>
     </article>

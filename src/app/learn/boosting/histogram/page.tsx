@@ -16,8 +16,7 @@ export default function HistogramPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Histogram boosting: LightGBM &amp; speed</>}
         intro={<>
           The dominant cost of growing a tree is finding the best split, which naively means sorting every feature
@@ -120,8 +119,8 @@ export default function HistogramPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/newton-boosting", label: <>← Newton boosting: XGBoost&rsquo;s second-order step</> }}
-          next={{ href: "/learn/boosting/catboost", label: <>Next up · Categorical features: CatBoost &amp; ordered boosting →</> }}
+          prev={{ href: "/learn/boosting/newton-boosting", label: "Newton boosting: XGBoost's second-order step" }}
+          next={{ href: "/learn/boosting/catboost", label: "Categorical features: CatBoost & ordered boosting" }}
         />
       </div>
     </article>

@@ -14,9 +14,8 @@ export default function CensoredRegressionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "Upgrade 2 · Censored target", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
-        title={<>Upgrade 2 · Tobit & censored regression</>}
+        chips={["Capstone", "Act 4 · Three upgrades"]}
+        title={<>Upgrade 2: Tobit &amp; censored regression</>}
         intro={<>
           <strong>Diagnosis:</strong> the target is censored at 5.0 — 808 expensive blocks all recorded as the ceiling.
         OLS treats &ldquo;5.0&rdquo; as the truth, so it under-estimates every relationship. <strong>Fix:</strong> a model whose
@@ -67,7 +66,7 @@ export default function CensoredRegressionPage() {
         <p>
           The second product is the key: instead of pretending a capped block equals 5, it rewards the model for
           placing <em>most of the latent distribution above</em> 5. Maximising this recovers the un-attenuated
-          relationship. We fit it by maximum likelihood with a numerical optimizer.
+          relationship. We fit it by maximum likelihood with a numerical optimiser.
         </p>
 
         <CodeBlock fromScratch={code} withLibrary={code} />
@@ -83,7 +82,7 @@ the steeper slope is the TRUE income effect, freed from the cap`}</CodeOutput>
         <p>
           The income coefficient jumps from <strong>0.78 to 0.92</strong> (+18%), and the other effects steepen
           similarly. That&rsquo;s the payoff: <strong>unbiased coefficients</strong> — a truer picture of how income and
-          location actually drive value, undistorted by the recording artifact. This matters enormously if the goal
+          location actually drive value, undistorted by the recording artefact. This matters enormously if the goal
           is <em>inference</em> (&ldquo;how much does income really move price?&rdquo;).
         </p>
         <p>
@@ -101,7 +100,10 @@ the steeper slope is the TRUE income effect, freed from the cap`}</CodeOutput>
             is the kind of judgement that separates someone who runs algorithms from someone who does statistics.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/spatial-features", label: <>← Upgrade 1: spatial features</> }} next={{ href: "/learn/california-housing-capstone/gradient-boosting", label: <>Next up · Upgrade 3: gradient boosting →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/spatial-features", label: "Upgrade 1: spatial feature engineering" }}
+          next={{ href: "/learn/california-housing-capstone/gradient-boosting", label: "Upgrade 3: beyond linear, the model zoo" }}
+        />
       </div>
     </article>
   );

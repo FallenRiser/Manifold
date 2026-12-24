@@ -17,7 +17,7 @@ import ds from "@/data/inference/describe.json";
 const LOSS = (ds as unknown as { loss: number[] }).loss; // sorted ascending
 const NINE = [14, 16, 17, 19, 20, 21, 22, 24, 26];
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -86,7 +86,7 @@ export default function CentreSpreadLab() {
   };
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const tile: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", minWidth: 0 };
@@ -103,14 +103,14 @@ export default function CentreSpreadLab() {
           <>
             <label htmlFor="csl-k" style={{ fontSize: 13, color: "var(--muted)" }}>leave out the largest</label>
             <input id="csl-k" type="range" min={0} max={50} step={1} value={k} onChange={(e) => setK(Number(e.target.value))}
-              style={{ flex: "1 1 10em", maxWidth: 260, accentColor: LIME }} aria-valuetext={`${k} cases left out`} />
+              style={{ flex: "1 1 10em", maxWidth: 260, accentColor: MINT }} aria-valuetext={`${k} cases left out`} />
             <span style={{ ...mono, fontSize: 13, color: "var(--ink)", minWidth: "7em" }}>{k} {k === 1 ? "case" : "cases"} ({(k / 5).toFixed(1)}%)</span>
           </>
         ) : (
           <>
             <label htmlFor="csl-v" style={{ fontSize: 13, color: "var(--muted)" }}>the tenth number</label>
             <input id="csl-v" type="range" min={0} max={200} step={1} value={v} onChange={(e) => setV(Number(e.target.value))}
-              style={{ flex: "1 1 10em", maxWidth: 260, accentColor: LIME }} />
+              style={{ flex: "1 1 10em", maxWidth: 260, accentColor: MINT }} />
             <span style={{ ...mono, fontSize: 13, color: "var(--ink)", minWidth: "3em" }}>{v}</span>
           </>
         )}
@@ -130,34 +130,34 @@ export default function CentreSpreadLab() {
             </g>
           )}
           {/* mean ± 1 sd */}
-          <line x1={px(Math.max(X0, sdLo))} x2={px(Math.min(X1, sdHi))} y1={18} y2={18} stroke={LIME} strokeWidth={2} />
-          {sdLo >= X0 && <line x1={px(sdLo)} x2={px(sdLo)} y1={13} y2={23} stroke={LIME} strokeWidth={2} />}
-          {sdHi <= X1 && <line x1={px(sdHi)} x2={px(sdHi)} y1={13} y2={23} stroke={LIME} strokeWidth={2} />}
+          <line x1={px(Math.max(X0, sdLo))} x2={px(Math.min(X1, sdHi))} y1={18} y2={18} stroke={MINT} strokeWidth={2} />
+          {sdLo >= X0 && <line x1={px(sdLo)} x2={px(sdLo)} y1={13} y2={23} stroke={MINT} strokeWidth={2} />}
+          {sdHi <= X1 && <line x1={px(sdHi)} x2={px(sdHi)} y1={13} y2={23} stroke={MINT} strokeWidth={2} />}
           <text x={px(Math.max(X0, sdLo)) + 2} y={10} fontSize={10.5} fill="var(--muted)">mean ± 1 sd</text>
 
           {real && [...bins.entries()].map(([b, c]) => (
-            <rect key={b} x={px(b * W)} y={hy(c)} width={Math.max(0.8, r1(px((b + 1) * W) - px(b * W) - 0.6))} height={r1(HIST_B - hy(c))} fill={LIME} opacity={0.5} />
+            <rect key={b} x={px(b * W)} y={hy(c)} width={Math.max(0.8, r1(px((b + 1) * W) - px(b * W) - 0.6))} height={r1(HIST_B - hy(c))} fill={MINT} opacity={0.5} />
           ))}
           {real && left.map((x, i) => (
             <line key={i} x1={px(x)} x2={px(x)} y1={HIST_B - 10} y2={HIST_B} stroke="var(--bad)" strokeWidth={1.5} opacity={0.8} />
           ))}
           {!real && dots.map((d, i) => (
-            <circle key={i} cx={px(d.x)} cy={d.y} r={6} fill={d.mine ? "var(--bad)" : LIME} opacity={d.mine ? 0.9 : 0.6} />
+            <circle key={i} cx={px(d.x)} cy={d.y} r={6} fill={d.mine ? "var(--bad)" : MINT} opacity={d.mine ? 0.9 : 0.6} />
           ))}
 
           {/* mean and median */}
-          <line x1={px(s.mean)} x2={px(s.mean)} y1={HIST_T - 8} y2={HIST_B} stroke={LIME} strokeWidth={2} />
+          <line x1={px(s.mean)} x2={px(s.mean)} y1={HIST_T - 8} y2={HIST_B} stroke={MINT} strokeWidth={2} />
           <line x1={px(s.median)} x2={px(s.median)} y1={HIST_T - 8} y2={HIST_B} stroke="var(--ink)" strokeWidth={1.5} strokeDasharray="4 3" />
-          <text x={px(hiV) + 5} y={HIST_T} fontSize={11} fill={meanHigh ? LIME : "var(--ink)"}>{hiLabel}</text>
+          <text x={px(hiV) + 5} y={HIST_T} fontSize={11} fill={meanHigh ? MINT : "var(--ink)"}>{hiLabel}</text>
           <text x={loLeft ? px(loV) - 5 : px(hiV) + 5} y={HIST_T + 13} fontSize={11} textAnchor={loLeft ? "end" : "start"}
-            fill={meanHigh ? "var(--ink)" : LIME}>{loLabel}</text>
+            fill={meanHigh ? "var(--ink)" : MINT}>{loLabel}</text>
 
           {/* box plot */}
           <line x1={px(s.lo)} x2={px(s.q1)} y1={BOX_Y} y2={BOX_Y} stroke="var(--muted)" strokeWidth={1.25} />
           <line x1={px(s.q3)} x2={px(s.hi)} y1={BOX_Y} y2={BOX_Y} stroke="var(--muted)" strokeWidth={1.25} />
           <line x1={px(s.lo)} x2={px(s.lo)} y1={BOX_Y - 5} y2={BOX_Y + 5} stroke="var(--muted)" strokeWidth={1.25} />
           <line x1={px(s.hi)} x2={px(s.hi)} y1={BOX_Y - 5} y2={BOX_Y + 5} stroke="var(--muted)" strokeWidth={1.25} />
-          <rect x={px(s.q1)} y={BOX_Y - 9} width={Math.max(1, r1(px(s.q3) - px(s.q1)))} height={18} fill="color-mix(in srgb, var(--c-fundamentals) 22%, var(--surface))" stroke="var(--muted)" strokeWidth={1.25} />
+          <rect x={px(s.q1)} y={BOX_Y - 9} width={Math.max(1, r1(px(s.q3) - px(s.q1)))} height={18} fill="color-mix(in srgb, var(--c-inference) 22%, var(--surface))" stroke="var(--muted)" strokeWidth={1.25} />
           <line x1={px(s.median)} x2={px(s.median)} y1={BOX_Y - 9} y2={BOX_Y + 9} stroke="var(--ink)" strokeWidth={1.75} />
           {s.flagged.map((x, i) => (
             <circle key={i} cx={px(x)} cy={BOX_Y} r={2.4} fill="none" stroke="var(--muted)" strokeWidth={1} />
@@ -169,9 +169,9 @@ export default function CentreSpreadLab() {
           ))}
         </svg>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 12px", fontSize: 11.5, color: "var(--muted)", padding: "0 4px" }}>
-          <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: `2px solid ${LIME}`, verticalAlign: "3px", marginRight: 5 }} />mean</span>
+          <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: `2px solid ${MINT}`, verticalAlign: "3px", marginRight: 5 }} />mean</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: "1.5px dashed var(--ink)", verticalAlign: "3px", marginRight: 5 }} />median</span>
-          <span><span aria-hidden style={{ display: "inline-block", width: 12, height: 8, background: "color-mix(in srgb, var(--c-fundamentals) 22%, var(--surface))", border: "1px solid var(--muted)", verticalAlign: "-1px", marginRight: 5 }} />middle half (IQR)</span>
+          <span><span aria-hidden style={{ display: "inline-block", width: 12, height: 8, background: "color-mix(in srgb, var(--c-inference) 22%, var(--surface))", border: "1px solid var(--muted)", verticalAlign: "-1px", marginRight: 5 }} />middle half (IQR)</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 6, height: 6, borderRadius: 9, border: "1px solid var(--muted)", marginRight: 5 }} />beyond 1.5 × IQR</span>
           {real && k > 0 && <span><span aria-hidden style={{ display: "inline-block", width: 2, height: 10, background: "var(--bad)", verticalAlign: "-1px", marginRight: 5 }} />left out</span>}
         </div>

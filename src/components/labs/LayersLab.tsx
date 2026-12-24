@@ -27,7 +27,7 @@ function run(steps: number, flip: boolean): State {
   return s;
 }
 
-export function LayersLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function LayersLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [flip, setFlip] = useState(false);
   const [at, setAt] = useState(0);
   const s = run(at, flip), total = Object.keys(AT).length, now = s.left[at - 1];

@@ -25,8 +25,7 @@ export default function EliminationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Gaussian elimination</>}
         intro={<>Two unknowns you can solve by clever guessing. With twenty you need a routine that never gets stuck. It has only three moves, it&rsquo;s two thousand years old, and your computer still
           uses it.</>}
@@ -208,8 +207,8 @@ export default function EliminationPage() {
         <Practice accent={LIME} problems={ELIMINATION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/matrix-multiplication", label: <>← Matrix algebra</> }}
-          next={{ href: "/learn/math-foundations/rank-and-systems", label: <>Next up · When Ax = b has a solution →</> }}
+          prev={{ href: "/learn/math-foundations/matrix-multiplication", label: "Matrix algebra" }}
+          next={{ href: "/learn/math-foundations/rank-and-systems", label: "When Ax = b has a solution" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: every call to <code>solve</code> does this, including the one behind{" "}

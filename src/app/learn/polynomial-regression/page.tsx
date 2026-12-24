@@ -2,7 +2,6 @@ import Link from "next/link";
 import { PolynomialLab } from "@/components/labs/PolynomialLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { POLY_DONE, POLY_TOTAL } from "@/lib/polynomialRegressionTrack";
 
 export const metadata = {
   title: "Polynomial & basis-function regression — Manifold",
@@ -14,8 +13,7 @@ export default function PolyHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: POLY_DONE >= POLY_TOTAL ? `Complete · ${POLY_TOTAL} pages` : `In progress · ${POLY_DONE} of ${POLY_TOTAL} pages`, color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Why straight lines fail</>}
         intro={<>
           Linear regression draws the best straight line. But growth curves bend, dose–response saturates, and
@@ -58,18 +56,21 @@ export default function PolyHubPage() {
         <ol style={ol}>
           <li><strong>Bending the line</strong> — polynomial features, and why the fit is still linear regression underneath.</li>
           <li><strong>The basis-function view</strong> — the unifying idea; why high-degree polynomials misbehave; RBFs and splines as better building blocks.</li>
-          <li><strong>Controlling flexibility</strong> — degree is a capacity knob: the bias–variance tradeoff, choosing it, and regularizing the basis.</li>
+          <li><strong>Controlling flexibility</strong> — degree is a capacity knob: the bias–variance tradeoff, choosing it, and regularising the basis.</li>
           <li><strong>In the wild</strong> — pipelines and the scaling/leakage traps, when to reach for this vs kernels or trees, and a worked example.</li>
         </ol>
 
         <Callout color="var(--c-regression)" title={<>Prerequisites</>}>
           This builds directly on <Link href="/learn/linear-regression" style={inlineLink}>linear regression</Link>{" "}
             (the normal equation and the loss surface) and pairs naturally with{" "}
-            <Link href="/learn/regularized-regression" style={inlineLink}>regularization</Link> — because the more
+            <Link href="/learn/regularized-regression" style={inlineLink}>regularisation</Link> — because the more
             flexible the basis, the more you&rsquo;ll want a penalty to keep it honest.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression", label: <>← Linear regression</> }} next={{ href: "/learn/polynomial-regression/polynomial-features", label: <>Next up · Polynomial regression →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression", label: "Ridge, Lasso and Elastic-net" }}
+          next={{ href: "/learn/polynomial-regression/polynomial-features", label: "Polynomial regression" }}
+        />
       </div>
     </article>
   );

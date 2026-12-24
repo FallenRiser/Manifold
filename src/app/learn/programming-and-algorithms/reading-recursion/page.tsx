@@ -19,7 +19,7 @@ export const metadata = {
     "A function that calls itself looks like a riddle until you trust it. How to read one without tracing it, what the stack holds, and how to count the calls. With two stepping labs, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function RecursionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Core idea"]}
         title={<>Reading recursion</>}
         intro={<>You&rsquo;re in a queue and want to know your place in it. Ask the person in front for theirs and add one. They do the same. That&rsquo;s
           recursion, and nobody in the queue had to understand all of it.</>}
@@ -60,14 +59,14 @@ export default function RecursionPage() {
           next. The calls that are set aside form a pile called the <strong>stack</strong>. The last one added is the first to finish.
         </p>
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step until <code>n</code> is 0 and count the frames. Then keep going and watch them disappear. In the second program, predict what gets
             printed first.</>}
           insight={<>Nothing is multiplied on the way down. All the work in <code>fact</code> happens on the way back, one frame at a time. In the second
             program the print comes <em>after</em> the call, so the deepest call prints first, and 6 comes out as 110, its binary digits in the right
             order.</>}
         >
-          <TraceLab cases={["factorial", "reverse"]} accent={SKY} />
+          <TraceLab cases={["factorial", "reverse"]} accent={IRIS} />
         </LabFrame>
         <p>
           That gives you a rule for output questions. <strong>Work before the recursive call happens on the way down, in order. Work after it happens on the
@@ -81,21 +80,21 @@ export default function RecursionPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<><code>f(n) = f(n − 1) + f(n − 2)</code>, stopping at 1. How many calls does <code>f(6)</code> make altogether?</>}
           options={["7", "13", "25", "64"]}
           nudge="Locked in. Set the lab to “two calls” and f(6), then run it all."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through <code>f(4)</code> with two calls and watch &ldquo;on the stack now&rdquo;. Then slide up to 6. Which arguments keep coming
             back in the same colour?</>}
           insight={<>The stack is never more than one path deep, even when the tree is huge. And the tree is mostly repeats: <code>f(2)</code> is worked out
             five separate times inside <code>f(6)</code>. Remember each answer and the tree collapses to a line. That&rsquo;s all that dynamic programming
             is.</>}
         >
-          <CallTreeLab accent={SKY} />
+          <CallTreeLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -106,7 +105,7 @@ export default function RecursionPage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeCalls} />
         <CodeOutput>{outCalls}</CodeOutput>
 
-        <Callout color={SKY} title="Time is the tree, memory is the path">
+        <Callout color={IRIS} title="Time is the tree, memory is the path">
           <p style={{ marginBottom: 0 }}>
             How long it takes depends on all the calls. How much memory it needs depends on the most calls waiting at once, which is the depth. Two calls per
             step can mean exponential time with only linear memory. Python stops at about 1,000 frames by default, so a plain recursion over a long list
@@ -188,7 +187,7 @@ export default function RecursionPage() {
           trap={<>Starting with 3. The print comes <em>after</em> the first inner call, so 3 has to wait for all of <code>t(2)</code>.</>}
         />
 
-        <Proof title="why two calls per step means exponential time" color={SKY}>
+        <Proof title="why two calls per step means exponential time" color={IRIS}>
           <p>
             Let <M>{r`C(n)`}</M> be the number of calls for <code>f(n)</code>, so <M>{r`C(n) = 1 + C(n-1) + C(n-2)`}</M>. Since{" "}
             <M>{r`C(n-1) \ge C(n-2)`}</M>,
@@ -209,11 +208,11 @@ export default function RecursionPage() {
           Every one of these is hopeless to trace and quick to understand. Work backwards from the base case, or turn the code into a recurrence, or give a
           name to what the function computes. If you find yourself on the tenth line of a trace, stop and look for the sentence.
         </p>
-        <Practice accent={SKY} problems={RECURSION_PROBLEMS} />
+        <Practice accent={IRIS} problems={RECURSION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/classes-and-objects", label: <>← Classes and objects</> }}
-          next={{ href: "/learn/programming-and-algorithms/growth-rates-and-recurrences", label: <>Next up · Growth rates and recurrences →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/classes-and-objects", label: "Classes and objects" }}
+          next={{ href: "/learn/programming-and-algorithms/growth-rates-and-recurrences", label: "Growth rates and recurrences" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A tree grown by a <Link href="/learn/decision-trees/growing-the-tree" style={link}>decision-tree learner</Link> is built by a recursion like these:

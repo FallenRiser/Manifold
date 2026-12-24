@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { DiagnosticPanels } from "@/components/figures/arch/ArchFigures";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -12,17 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ReadingTheCurvePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Diagnostics", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Reading the learning curve</>}
         intro={
           <>
@@ -296,14 +290,8 @@ export default function ReadingTheCurvePage() {
         />
 
         <PrevNext
-          prev={{
-            href: "/learn/architecture-design/residual-blocks",
-            label: <>&larr; Residual blocks in practice</>,
-          }}
-          next={{
-            href: "/learn/architecture-design/underfit-fit-overfit",
-            label: <>Next up &middot; Underfit, fit, overfit &rarr;</>,
-          }}
+          prev={{ href: "/learn/architecture-design/residual-blocks", label: "Residual blocks in practice" }}
+          next={{ href: "/learn/architecture-design/underfit-fit-overfit", label: "Underfit, fit, overfit" }}
         />
       </div>
     </article>

@@ -204,9 +204,40 @@ const THEORY = ([[22, 14], [44, 30], [66, 17]] as Pt[]).map(([x, y]) => ({
   above: (x - 12) * (8 - 42) - (y - 42) * (78 - 12) > 0,
 }));
 
+/* ---------- 14. Statistical inference: the bell curve and its middle 95% ---------- */
+const BELL = (() => {
+  const at = (z: number): Pt => [44 + z * 12.2, 43 - 34 * Math.exp((-z * z) / 2)];
+  const run = (a: number, b: number) => Array.from({ length: 41 }, (_, i) => at(a + ((b - a) * i) / 40));
+  return { curve: run(-3.2, 3.2), middle: [[at(-1.96)[0], 43] as Pt, ...run(-1.96, 1.96), [at(1.96)[0], 43] as Pt] };
+})();
+
+/* ---------- 15. Programming: a list halfway through insertion sort, by insertion sort ---------- */
+const SORT = (() => {
+  const v = [5, 9, 3, 7, 10, 2, 8, 4, 6, 1], done = 6;
+  for (let i = 1; i < done; i++) for (let j = i; j && v[j - 1] > v[j]; j--) [v[j - 1], v[j]] = [v[j], v[j - 1]];
+  return v.map((h, i) => ({ x: 7 + i * 7.6, h: h * 3.7, done: i < done }));
+})();
+
+/* ---------- 16. Databases: the rows of one table pointing at the rows of another ---------- */
+const JOIN: [number, number][] = [[0, 1], [1, 1], [2, 0], [3, 2]];
+
+/* ---------- 17. Search: a tree of choices, and the way breadth-first search finds to the goal ---------- */
+const SEARCH = (() => {
+  const goal = 9, back: Record<number, number> = {}, spot = (i: number): Pt => {
+    const d = Math.floor(Math.log2(i + 1)), k = 2 ** d;
+    return [6 + ((i - k + 1 + 0.5) / k) * 76, 6 + d * 12.6];
+  };
+  const queue = [0];
+  while (queue.length && queue[0] !== goal) { const u = queue.shift()!; for (const w of [2 * u + 1, 2 * u + 2]) if (w < 15) { back[w] = u; queue.push(w); } }
+  const way = [goal];
+  while (way[0]) way.unshift(back[way[0]]);
+  return { nodes: Array.from({ length: 15 }, (_, i) => ({ p: spot(i), up: i ? spot((i - 1) >> 1) : undefined, on: way.includes(i) })), goal };
+})();
+
 export type GlyphKind =
   | "regression" | "classification" | "trees" | "clustering" | "dimred" | "neural" | "rl"
-  | "workflow" | "metrics" | "selection" | "math" | "theory" | "optimization";
+  | "workflow" | "metrics" | "selection" | "math" | "theory" | "optimization"
+  | "inference" | "programming" | "databases" | "search" | "revision";
 
 const dot = (p: Pt, i: number, extra: Record<string, unknown> = {}) => (
   <circle key={i} cx={f(p[0])} cy={f(p[1])} r={1.7} {...extra} />
@@ -373,6 +404,45 @@ export function FamilyGlyph({ kind }: { kind: GlyphKind }) {
         </g>
       )}
 
+      {kind === "inference" && (
+        <g>
+          <polygon points={BELL.middle.map((p) => `${f(p[0])},${f(p[1])}`).join(" ")} fill="var(--accent)" opacity={0.24} />
+          <polyline points={BELL.curve.map((p) => `${f(p[0])},${f(p[1])}`).join(" ")} fill="none" stroke="var(--accent)" strokeWidth={1.7} strokeLinejoin="round" strokeLinecap="round" />
+          <line x1={5} y1={43} x2={83} y2={43} stroke="var(--accent)" strokeWidth={0.8} opacity={0.4} />
+        </g>
+      )}
+
+      {kind === "programming" && (
+        <g>
+          {SORT.map((b, i) => <rect key={i} x={f(b.x)} y={f(45 - b.h)} width={5.4} height={f(b.h)} rx={1.2} fill="var(--accent)" opacity={b.done ? 0.9 : 0.3} />)}
+        </g>
+      )}
+
+      {kind === "databases" && (
+        <g>
+          {JOIN.map(([a, b], i) => <line key={i} x1={36} y1={f(10 + a * 10)} x2={57} y2={f(14.5 + b * 10.5)} stroke="var(--accent)" strokeWidth={1.1} opacity={0.6} />)}
+          {[0, 1, 2, 3].map((r) => [0, 1].map((c) => <rect key={`a${r}${c}`} x={6 + c * 15.5} y={6 + r * 10} width={14} height={8} rx={1.6} fill="var(--accent)" opacity={c ? 0.75 : 0.26} />))}
+          {[0, 1, 2].map((r) => [0, 1].map((c) => <rect key={`b${r}${c}`} x={57 + c * 13.5} y={10.5 + r * 10.5} width={12} height={8} rx={1.6} fill="var(--accent)" opacity={c ? 0.26 : 0.75} />))}
+        </g>
+      )}
+
+      {kind === "search" && (
+        <g>
+          {SEARCH.nodes.map((n, i) => n.up && <line key={`l${i}`} x1={f(n.up[0])} y1={f(n.up[1])} x2={f(n.p[0])} y2={f(n.p[1])} stroke="var(--accent)" strokeWidth={n.on ? 1.9 : 0.8} opacity={n.on ? 1 : 0.35} />)}
+          {SEARCH.nodes.map((n, i) => <circle key={i} cx={f(n.p[0])} cy={f(n.p[1])} r={i === SEARCH.goal ? 3.4 : n.on ? 2.4 : 1.6} fill="var(--accent)" opacity={n.on ? 1 : 0.42} />)}
+        </g>
+      )}
+
+      {kind === "revision" && (
+        <g>
+          {/* three o'clock: the length of a paper */}
+          <path d="M44 25 L44 5 A20 20 0 0 1 64 25 Z" fill="var(--accent)" opacity={0.24} />
+          <circle cx={44} cy={25} r={20} fill="none" stroke="var(--accent)" strokeWidth={1.5} />
+          <line x1={44} y1={25} x2={44} y2={9.5} stroke="var(--accent)" strokeWidth={1.9} strokeLinecap="round" />
+          <line x1={44} y1={25} x2={54.5} y2={25} stroke="var(--accent)" strokeWidth={1.9} strokeLinecap="round" />
+        </g>
+      )}
+
       {kind === "theory" && (
         <g>
           {/* three points and a line that realises one of their labellings — shattering, in miniature.
@@ -405,5 +475,10 @@ export const GLYPH_FOR: Record<string, GlyphKind> = {
   "Model selection": "selection",
   "Math foundations": "math",
   "Learning theory": "theory",
-  Optimization: "optimization",
+  Optimisation: "optimization",
+  "Statistical inference": "inference",
+  "Programming & algorithms": "programming",
+  Databases: "databases",
+  "Search & reasoning": "search",
+  Revision: "revision",
 };

@@ -140,7 +140,7 @@ export function RidgePolyLab() {
         — tiny train MSE, but it wiggles wildly and test MSE is awful (overfitting). Raise λ and the fit
         smooths toward the true curve; push it too far and it flattens, missing the real shape
         (underfitting). The penalty shrinks the coefficients, trading a little training fit for far better
-        generalization — lowest test MSE is at <strong>λ = {LAMBDAS[bestLi].label}</strong>.
+        generalisation — lowest test MSE is at <strong>λ = {LAMBDAS[bestLi].label}</strong>.
       </div>
     </div>
   );

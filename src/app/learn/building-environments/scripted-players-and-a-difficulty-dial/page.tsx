@@ -18,8 +18,7 @@ export default function ScriptedPlayers() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 16 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Scripted players and a difficulty dial</>}
         intro={<>Chapter 6 built the world. This chapter tests it, and the test is not a unit test — it is eleven
           hand-written players, each one an argument. Together they say the world is solvable, say what the obvious
@@ -182,8 +181,8 @@ export default function ScriptedPlayers() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/thousands-of-duels-at-once", label: <>← Thousands of duels at once</> }}
-          next={{ href: "/learn/building-environments/curriculum-one-move-then-the-set", label: <>Curriculum: one move, then the set →</> }}
+          prev={{ href: "/learn/building-environments/thousands-of-duels-at-once", label: "Thousands of duels at once" }}
+          next={{ href: "/learn/building-environments/curriculum-one-move-then-the-set", label: "Curriculum: one move, then the set" }}
         />
       </div>
     </article>

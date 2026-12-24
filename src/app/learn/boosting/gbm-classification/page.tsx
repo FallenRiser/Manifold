@@ -17,8 +17,7 @@ export default function GbmClassificationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Gradient boosting for classification</>}
         intro={<>
           Nothing about the machine changes for classification — it still fits regression trees to negative
@@ -136,8 +135,8 @@ export default function GbmClassificationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/loss-functions", label: <>← Loss functions &amp; robustness</> }}
-          next={{ href: "/learn/boosting/shrinkage", label: <>Next up · The learning rate &amp; shrinkage →</> }}
+          prev={{ href: "/learn/boosting/loss-functions", label: "Loss functions & robustness" }}
+          next={{ href: "/learn/boosting/shrinkage", label: "The learning rate & shrinkage" }}
         />
       </div>
     </article>

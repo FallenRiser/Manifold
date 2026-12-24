@@ -27,8 +27,7 @@ export default function ProjectionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Projections and idempotent matrices</>}
         intro={<>You stand in a field beside a straight road. Which point of it is closest to you, and how do you compute it? The same calculation fits a line through a thousand data points.</>}
       />
@@ -286,8 +285,8 @@ export default function ProjectionsPage() {
         <Practice accent={LIME} problems={PROJECTION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/orthogonal-matrices", label: <>← Orthogonal matrices and rotations</> }}
-          next={{ href: "/learn/math-foundations/spd-matrices", label: <>Next up · Quadratic forms →</> }}
+          prev={{ href: "/learn/math-foundations/orthogonal-matrices", label: "Orthogonal matrices and rotations" }}
+          next={{ href: "/learn/math-foundations/spd-matrices", label: "Quadratic forms" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: the predictions of a linear regression are <M>{r`P\mathbf y`}</M>. The diagonal of <M>P</M> says how strongly each data point pulls on its own prediction. That&rsquo;s{" "}

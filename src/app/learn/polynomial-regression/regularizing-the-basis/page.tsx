@@ -8,7 +8,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 const ACCENT = "var(--c-regression)";
 
 export const metadata = {
-  title: "Regularizing the basis — Manifold",
+  title: "Regularising the basis — Manifold",
   description: "Instead of hunting for the exact right number of bases, use a generous basis and a penalty. Ridge on the coefficients turns discrete model selection into one smooth, tunable dial.",
 };
 
@@ -16,9 +16,8 @@ export default function RegularizingBasisPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
-        title={<>Regularizing the basis</>}
+        chips={["Regression", "Practitioner"]}
+        title={<>Regularising the basis</>}
         intro={<>
           Choosing the exact number of bases is a discrete, brittle search. There&rsquo;s a smoother way: throw in
           <em> plenty</em> of bases and let a penalty decide how much of that flexibility to actually use. It turns
@@ -82,7 +81,7 @@ export default function RegularizingBasisPage() {
         </p>
 
         <Callout color={ACCENT} title={<>Prefer a knob to a search</>}>
-          Rather than pinpoint the perfect number of bases, over-provision the basis and regularize. Ridge&rsquo;s{" "}
+          Rather than pinpoint the perfect number of bases, over-provision the basis and regularise. Ridge&rsquo;s{" "}
           <M>{String.raw`+\lambda I`}</M> smooths the fit <em>and</em> stabilises the numerics, and one continuous{" "}
           <M>\lambda</M> (set by CV) replaces a brittle discrete search. This is the polynomial/regularized-track
           bridge: same penalty, now controlling a flexible non-linear curve.
@@ -125,8 +124,8 @@ export default function RegularizingBasisPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/choosing-the-number-of-bases", label: <>← Choosing the number of bases</> }}
-          next={{ href: "/learn/polynomial-regression/pipelines-scaling-and-leakage", label: <>Next up · Pipelines, scaling &amp; leakage →</> }}
+          prev={{ href: "/learn/polynomial-regression/choosing-the-number-of-bases", label: "Choosing the number of bases" }}
+          next={{ href: "/learn/polynomial-regression/pipelines-scaling-and-leakage", label: "Pipelines, scaling & leakage" }}
         />
       </div>
     </article>

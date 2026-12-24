@@ -20,8 +20,7 @@ export default function DesigningTheState() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 1 · Frame it", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 1 · Frame it"]}
         title={<>Designing the state</>}
         intro={<>
           This is the page that decides whether the project succeeds. Not the algorithm, not the learning rate —
@@ -165,8 +164,8 @@ position ONLY (aliased)  return  -250.00   delivered   0.0%   steps 250.0`}</Cod
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/from-task-to-mdp", label: <>← From a task to an MDP</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/designing-the-reward", label: <>Next up · Designing the reward →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/from-task-to-mdp", label: "From a task to an MDP" }}
+          next={{ href: "/learn/warehouse-robot-capstone/designing-the-reward", label: "Designing the reward" }}
         />
       </div>
     </article>

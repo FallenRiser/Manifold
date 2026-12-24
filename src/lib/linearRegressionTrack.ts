@@ -34,7 +34,7 @@ export const LR_TRACK: TrackChapter[] = [
       { title: "The update rule", href: "/learn/linear-regression/the-update-rule" },
       { title: "Learning rate", href: "/learn/linear-regression/learning-rate" },
       { title: "Descent on the surface", href: "/learn/linear-regression/descent-on-the-surface" },
-      { title: "Batch, stochastic, mini-batch", href: "/learn/linear-regression/batch-vs-sgd" },
+      { title: "Batch, stochastic, and mini-batch", href: "/learn/linear-regression/batch-vs-sgd" },
       { title: "When do we stop?", href: "/learn/linear-regression/when-do-we-stop" },
     ],
   },
@@ -42,6 +42,7 @@ export const LR_TRACK: TrackChapter[] = [
     title: "The direct solution",
     tier: 2,
     pages: [
+      { title: "A line by hand", href: "/learn/linear-regression/a-line-by-hand" },
       { title: "The normal equation", href: "/learn/linear-regression/the-normal-equation" },
       { title: "Closed-form vs gradient descent", href: "/learn/linear-regression/closed-form-vs-gradient-descent" },
     ],
@@ -88,12 +89,12 @@ export const LR_TRACK: TrackChapter[] = [
     ],
   },
   {
-    title: "Fixing & optimizing",
+    title: "Fixing & optimising",
     tier: 2,
     pages: [
       { title: "Transformations", href: "/learn/linear-regression/transformations" },
       { title: "Weighted least squares", href: "/learn/linear-regression/weighted-least-squares" },
-      { title: "Regularization", href: "/learn/linear-regression/regularization" },
+      { title: "Regularisation", href: "/learn/linear-regression/regularization" },
       { title: "Bias–variance, revisited", href: "/learn/linear-regression/bias-variance-revisited" },
     ],
   },
@@ -110,12 +111,12 @@ export const LR_TRACK: TrackChapter[] = [
     title: "In the wild",
     tier: 2,
     pages: [
-      { title: "When to use it (vs trees, GLMs)", href: "/learn/linear-regression/when-to-use-it" },
+      { title: "When to use it", href: "/learn/linear-regression/when-to-use-it" },
       { title: "Failure-mode gallery", href: "/learn/linear-regression/failure-mode-gallery" },
       { title: "End-to-end: Overview", href: "/learn/linear-regression/end-to-end-worked-case" },
-      { title: "Case A: Startup Revenue", href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue" },
-      { title: "Case B: House Prices", href: "/learn/linear-regression/end-to-end-worked-case/house-prices" },
-      { title: "Case C: Medical Costs", href: "/learn/linear-regression/end-to-end-worked-case/medical-costs" },
+      { title: "Case A: startup revenue", href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue" },
+      { title: "Case B: house prices", href: "/learn/linear-regression/end-to-end-worked-case/house-prices" },
+      { title: "Case C: medical costs", href: "/learn/linear-regression/end-to-end-worked-case/medical-costs" },
     ],
   },
 ];

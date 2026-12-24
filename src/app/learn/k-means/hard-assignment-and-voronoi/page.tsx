@@ -38,8 +38,7 @@ export default function VoronoiPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Hard assignment & Voronoi cells</>}
         intro={<>
           k-Means makes a clean, all-or-nothing choice for every point. That single rule has a
@@ -107,7 +106,7 @@ export default function VoronoiPage() {
         <h2>Assignment is just nearest-centroid lookup</h2>
         <p>
           Classifying a brand-new point is the same operation: find the nearest centroid, done. No
-          retraining — which is why k-means doubles as a fast vector quantizer.
+          retraining — which is why k-means doubles as a fast vector quantiser.
         </p>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
@@ -122,7 +121,7 @@ export default function VoronoiPage() {
             },
             {
               q: "“Hard assignment” means…",
-              options: ["Every point belongs 100% to exactly one cluster — no fractions, no in-between", "Some points are hard to assign", "Assignments are fixed after initialization"],
+              options: ["Every point belongs 100% to exactly one cluster — no fractions, no in-between", "Some points are hard to assign", "Assignments are fixed after initialisation"],
               answer: 0,
               explain: "k-means never hedges — a point one inch from the boundary counts fully for its side. Fuzzy c-means and Gaussian mixtures relax exactly this, later in the track.",
             },
@@ -135,7 +134,10 @@ export default function VoronoiPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/the-objective-inertia", label: <>← The objective: inertia</> }} next={{ href: "/learn/k-means/assign-and-update", label: <>Next up · Assign &amp; update →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-objective-inertia", label: "The objective: inertia" }}
+          next={{ href: "/learn/k-means/assign-and-update", label: "Assign & update" }}
+        />
       </div>
     </article>
   );

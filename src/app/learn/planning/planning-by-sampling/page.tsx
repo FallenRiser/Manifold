@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -7,7 +6,7 @@ import { Quiz } from "@/components/Quiz";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { GRIDWORLD_SETUP } from "@/lib/runtimeSetup";
 import { Curve } from "@/components/figures/Curve";
-import { ROLLOUT_CONVERGE, ROLLOUT_Q, ROLLOUT_EXACT } from "@/components/figures/planning/data.generated";
+import { ROLLOUT_CONVERGE } from "@/components/figures/planning/data.generated";
 
 export const metadata = {
   title: "Planning by sampling — Manifold",
@@ -16,7 +15,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function PlanningBySampling() {
   const code = `import numpy as np
@@ -41,8 +39,7 @@ for a in range(nA):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Planning by sampling</>}
         intro={<>Every backup so far has <em>summed</em> over all next states — fine when there are sixteen, hopeless
           when there are astronomically many or the dynamics are only available as a simulator. The escape is the
@@ -183,8 +180,8 @@ rollout Q(6, left ) ~  -19.2`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/real-time-dynamic-programming", label: <>← Real-time dynamic programming</> }}
-          next={{ href: "/learn/planning/planning-vs-learning", label: <>Next chapter · Planning vs learning →</> }}
+          prev={{ href: "/learn/planning/real-time-dynamic-programming", label: "Real-time dynamic programming" }}
+          next={{ href: "/learn/planning/planning-vs-learning", label: "Planning vs learning" }}
         />
       </div>
     </article>

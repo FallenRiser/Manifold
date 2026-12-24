@@ -18,11 +18,11 @@ export const metadata = {
     "Intervals and tests for scores with no simple standard error, F1 and the AUC, by resampling: the bootstrap percentile interval and the paired permutation test. On a world with known truth: at 500 cases the bootstrap intervals cover 95% for accuracy, F1 and AUC; at 30 cases the AUC interval covers 89%, missing almost only by lying above the truth, and BCa repairs it. The swap test for accuracy is McNemar's test, and on your test set the challenger's F1 lead is clear (p = 0.006) while its AUC lead is noise (p = 0.71). Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function ResamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>When there is no formula</>}
         intro={<>Every interval so far came from a formula for a standard error. Accuracy is an average of right and
           wrong, so it has one. F1 is a ratio of two counts, and the area under the ROC curve compares every positive
@@ -107,7 +106,7 @@ export default function ResamplePage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Now draw many fresh test sets of only 30 cases from the world, and give each its bootstrap interval
             for the AUC. How often does the interval contain the world&rsquo;s AUC, 0.901?</>}
           options={["About 95%", "About 99%: small test sets get wide intervals", "About 89%", "About 75%"]}
@@ -132,7 +131,7 @@ export default function ResamplePage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>The lab opens on your own 500 cases: the bars are the AUCs of 1,000 resamples, the outline is how
             the AUC really varies over fresh 500-case test sets, and the two have nearly the same shape, centred in
             different places. Draw 100 test sets and watch where the misses fall. Then switch to 30 cases, draw a few
@@ -198,7 +197,7 @@ export default function ResamplePage() {
           keeping each case&rsquo;s pair together, answers the narrower question.
         </p>
 
-        <Callout color={LIME} title="Fisher, Pitman, Efron">
+        <Callout color={MINT} title="Fisher, Pitman, Efron">
           <p style={{ marginBottom: 0 }}>
             Ronald Fisher used the permutation argument in 1935 to justify randomised experiments, and Edwin Pitman worked
             out permutation tests for means and correlations in 1937; they were exact, but only computable for small
@@ -356,7 +355,7 @@ export default function ResamplePage() {
 
         <Practice
           problems={RESAMPLE_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. F1 is for class 1 at the 0.5 threshold, the AUC is the share of (positive,
             negative) pairs the positive wins with ties counting a half, a resample draws <M>n</M> of the <M>n</M> cases
             with replacement, and a permutation p-value is <M>{String.raw`(1 + k)/(1 + B)`}</M>. Take{" "}
@@ -429,7 +428,7 @@ export default function ResamplePage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every test on these pages has been one test, run once. In practice a project tries many models, many
             thresholds, many slices of the data, and reports the best. The next page asks what happens to the 5% when
@@ -448,8 +447,8 @@ export default function ResamplePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/comparing-across-folds", label: <>← Comparing across folds</> }}
-          next={{ href: "/learn/statistical-inference/many-comparisons", label: <>Many comparisons →</> }}
+          prev={{ href: "/learn/statistical-inference/comparing-across-folds", label: "Comparing across folds" }}
+          next={{ href: "/learn/statistical-inference/many-comparisons", label: "Many comparisons" }}
         />
       </div>
     </article>

@@ -8,7 +8,7 @@ import { EmpiricalRiskLab } from "@/components/labs/EmpiricalRiskLab";
 export const metadata = {
   title: "Risk, empirical risk & the gap — Manifold",
   description:
-    "True risk is the average loss over the whole distribution; empirical risk is the average over your sample. Generalization is the study of the distance between them — and of the moment when choosing a hypothesis using the sample destroys the guarantee.",
+    "True risk is the average loss over the whole distribution; empirical risk is the average over your sample. Generalisation is the study of the distance between them — and of the moment when choosing a hypothesis using the sample destroys the guarantee.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -18,8 +18,7 @@ export default function RiskPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Risk, empirical risk &amp; the gap</>}
         intro={<>Two numbers look almost identical on paper and mean completely different things. Getting the
           difference between them straight is the whole foundation — every bound in this track is a statement about
@@ -33,7 +32,7 @@ export default function RiskPage() {
           <M>{String.raw`(x, y)`}</M> — every loan application that could arrive, every asteroid that could be
           spotted, every photo someone could take. Your model <M>h</M> makes a mistake on some of them. The fraction
           it gets wrong, averaged over the whole distribution, is the <strong>true risk</strong> (also called the
-          generalization error, or just the risk):
+          generalisation error, or just the risk):
         </p>
         <MathBlock>{String.raw`R(h) \;=\; \mathbb E_{(x,y)\sim\mathcal D}\big[\ell(h(x), y)\big]`}</MathBlock>
         <p>
@@ -149,7 +148,7 @@ export default function RiskPage() {
 
         <h2>The gap, named properly</h2>
         <p>
-          Define the quantity this track is about — the <strong>generalization gap</strong> of a hypothesis:
+          Define the quantity this track is about — the <strong>generalisation gap</strong> of a hypothesis:
         </p>
         <MathBlock>{String.raw`\text{gap}(h) \;=\; R(h) - \hat R_S(h)`}</MathBlock>
         <p>
@@ -177,8 +176,8 @@ export default function RiskPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory", label: <>← Why does learning work at all?</> }}
-          next={{ href: "/learn/learning-theory/no-free-lunch", label: <>Next up · No free lunch →</> }}
+          prev={{ href: "/learn/learning-theory", label: "Why does learning work at all?" }}
+          next={{ href: "/learn/learning-theory/no-free-lunch", label: "No free lunch" }}
         />
       </div>
     </article>

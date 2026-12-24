@@ -5,7 +5,6 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { FA_SETUP } from "@/lib/runtimeSetup";
-import { TriadDiagram } from "@/components/figures/fa/FaDiagrams";
 import { DecisionPoint } from "@/components/DecisionPoint";
 
 export const metadata = {
@@ -21,8 +20,7 @@ export default function WhatsSafe() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What&rsquo;s safe, and what you do about it</>}
         intro={<>The triad is a fact of life rather than a bug, so the practical question is what to do when you
           need all three legs anyway. There are three standard answers. One of them does not work at all, one
@@ -216,8 +214,8 @@ does a TARGET NETWORK save you?  (alpha = 0.01)
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/the-three-ingredients", label: <>← The three ingredients</> }}
-          next={{ href: "/learn/function-approximation/from-linear-to-a-network", label: <>Next · From linear to a neural network →</> }}
+          prev={{ href: "/learn/function-approximation/the-three-ingredients", label: "The three ingredients" }}
+          next={{ href: "/learn/function-approximation/from-linear-to-a-network", label: "From linear to a neural network" }}
         />
       </div>
     </article>

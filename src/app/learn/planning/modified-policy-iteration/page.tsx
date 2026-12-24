@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ModifiedPolicyIteration() {
   const code = `import numpy as np
@@ -44,8 +42,7 @@ for k in [1, 2, 3, 5, 10, 20]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Interactive", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Modified policy iteration</>}
         intro={<>Here is the page that ties the chapter together. Policy iteration and value iteration are not two
           algorithms — they are the two ends of a single dial, and everything in between is a legitimate method of
@@ -109,8 +106,8 @@ k=20 eval sweeps/round -> 7 improvement rounds, 122 eval sweeps total`}</CodeOut
 
         <h2>The chapter, in one sentence</h2>
         <p>
-          Generalized policy iteration says evaluation and improvement converge under almost any schedule;
-          asynchronous DP frees you from full sweeps; prioritized sweeping picks the best order; and modified policy
+          Generalised policy iteration says evaluation and improvement converge under almost any schedule;
+          asynchronous DP frees you from full sweeps; prioritised sweeping picks the best order; and modified policy
           iteration tunes how much to evaluate. Every dynamic-programming method is a point in this space of
           schedules — <em>which states to back up, in what order, and how thoroughly before improving.</em> That is
           the whole design space, and you now hold all of its axes.
@@ -158,8 +155,8 @@ k=20 eval sweeps/round -> 7 improvement rounds, 122 eval sweeps total`}</CodeOut
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/prioritized-sweeping", label: <>← Prioritized sweeping</> }}
-          next={{ href: "/learn/planning/the-cost-of-a-sweep", label: <>Next chapter · The cost of a sweep →</> }}
+          prev={{ href: "/learn/planning/prioritized-sweeping", label: "Prioritised sweeping" }}
+          next={{ href: "/learn/planning/the-cost-of-a-sweep", label: "The cost of a sweep" }}
         />
       </div>
     </article>

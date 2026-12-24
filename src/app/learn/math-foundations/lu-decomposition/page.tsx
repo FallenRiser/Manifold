@@ -25,8 +25,7 @@ export default function LuPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>LU decomposition</>}
         intro={<>You&rsquo;ve just solved a system with 1000 unknowns. Then the phone rings: same left side, new right side. Do you start again from nothing?</>}
       />
@@ -207,8 +206,8 @@ export default function LuPage() {
         <Practice accent={LIME} problems={LU_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/rank-and-systems", label: <>← When Ax = b has a solution</> }}
-          next={{ href: "/learn/math-foundations/determinants", label: <>Next up · Determinants →</> }}
+          prev={{ href: "/learn/math-foundations/rank-and-systems", label: "When Ax = b has a solution" }}
+          next={{ href: "/learn/math-foundations/determinants", label: "Determinants" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <Link href="/learn/kernel-ridge-regression" style={link}>kernel methods</Link> solve a system as large as the data set. They factor it once, and every new prediction is then

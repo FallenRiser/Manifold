@@ -4,7 +4,6 @@ import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
-import { LabFrame } from "@/components/LabFrame";
 import { WILDFIRE_SETUP } from "@/lib/runtimeSetup";
 import { RaceLab } from "@/components/fire/RaceLab";
 
@@ -21,8 +20,7 @@ export default function TrainingTheCrew() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 22 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Training the crew: DQN vs PPO</>}
         intro={<>Everything the crew needs has now been decided. The{" "}
           <Link href="/learn/building-environments/pilot-or-commander" style={link}>interface</Link> is the commander:
@@ -430,8 +428,8 @@ export default function TrainingTheCrew() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/reward-is-a-values-decision", label: <>← Reward is a values decision</> }}
-          next={{ href: "/learn/building-environments/the-cobra-effect", label: <>The cobra effect: pay per fire put out →</> }}
+          prev={{ href: "/learn/building-environments/reward-is-a-values-decision", label: "Reward is a values decision" }}
+          next={{ href: "/learn/building-environments/the-cobra-effect", label: "The cobra effect: pay per fire put out" }}
         />
       </div>
     </article>

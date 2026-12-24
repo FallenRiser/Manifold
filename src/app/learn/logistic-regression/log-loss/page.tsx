@@ -16,8 +16,7 @@ export default function LogLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Log loss</>}
         intro={<>
           New model, new loss. Squared error served regression well — but the moment your output
@@ -105,8 +104,8 @@ export default function LogLossPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/the-decision-boundary", label: <>← The decision boundary</> }}
-          next={{ href: "/learn/logistic-regression/the-beautiful-gradient", label: <>Next up · The beautiful gradient →</> }}
+          prev={{ href: "/learn/logistic-regression/the-decision-boundary", label: "The decision boundary" }}
+          next={{ href: "/learn/logistic-regression/the-beautiful-gradient", label: "The beautiful gradient" }}
         />
       </div>
     </article>

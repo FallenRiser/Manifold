@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function OptimalValueFunctions() {
   const code = `import numpy as np
@@ -39,8 +37,7 @@ print("biggest gap V* - V_random:", round(float((V - Vr).max()), 1))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What &ldquo;<em>best</em>&rdquo; means</>}
         intro={<>We can now score any policy. The obvious next question is: which policy is the <em>best</em>? To
           answer it we need to say precisely what &ldquo;best&rdquo; means when there are many policies and many
@@ -137,8 +134,8 @@ biggest gap V* - V_random: 19.0`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/solving-bellman-exactly", label: <>← Solving Bellman exactly</> }}
-          next={{ href: "/learn/markov-decision-processes/bellman-optimality", label: <>Next · The Bellman optimality equation →</> }}
+          prev={{ href: "/learn/markov-decision-processes/solving-bellman-exactly", label: "Solving Bellman exactly" }}
+          next={{ href: "/learn/markov-decision-processes/bellman-optimality", label: "The Bellman optimality equation" }}
         />
       </div>
     </article>

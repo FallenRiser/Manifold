@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -15,8 +14,7 @@ export default function GradientBoostingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 10 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Boosting as gradient descent</>}
         intro={<>
           AdaBoost was tied to one loss. Jerome Friedman&rsquo;s 1999 insight freed it: a boosting round is
@@ -135,8 +133,8 @@ export default function GradientBoostingPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/multiclass", label: <>← Multiclass &amp; real-valued boosting</> }}
-          next={{ href: "/learn/boosting/gbm-regression", label: <>Next up · Gradient boosting for regression →</> }}
+          prev={{ href: "/learn/boosting/multiclass", label: "Multiclass & real-valued boosting" }}
+          next={{ href: "/learn/boosting/gbm-regression", label: "Gradient boosting for regression" }}
         />
       </div>
     </article>

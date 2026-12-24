@@ -21,8 +21,7 @@ export default function PilotOrCommander() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Pilot or commander: choosing the action</>}
         intro={<>The <Link href="/learn/building-environments/the-crew-that-learned-nothing" style={link}>last page</Link>{" "}
           ended in a decision: change what a decision <em>is</em>, rather than reach for a better learner. This page
@@ -391,8 +390,8 @@ commander K=1, soak the village      0.45      79.0%   142.7   -145.8   4.54    
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-crew-that-learned-nothing", label: <>← The crew that learned nothing</> }}
-          next={{ href: "/learn/building-environments/reward-is-a-values-decision", label: <>Reward is a values decision →</> }}
+          prev={{ href: "/learn/building-environments/the-crew-that-learned-nothing", label: "The crew that learned nothing" }}
+          next={{ href: "/learn/building-environments/reward-is-a-values-decision", label: "Reward is a values decision" }}
         />
       </div>
     </article>

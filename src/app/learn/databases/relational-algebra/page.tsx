@@ -6,7 +6,7 @@ import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
 import { Practice } from "@/components/Practice";
-import { Alg, RowTable, Tables } from "@/components/dbDraw";
+import { Alg } from "@/components/dbDraw";
 import { Kitchen } from "@/components/kitchen";
 import { JoinKindsLab } from "@/components/labs/JoinKindsLab";
 import { KITCHEN_ROWS_SETUP } from "@/lib/runtimeSetup";
@@ -25,8 +25,7 @@ export default function AlgebraPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Relational algebra: select, project, join</>}
         intro={<>Who in Pune makes a dish that earned five stars? The answer is spread over three tables. You can get it with five small tools, and each takes in tables and hands back a
           table.</>}
@@ -246,8 +245,8 @@ export default function AlgebraPage() {
         <Practice accent={SKY} problems={ALGEBRA_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/keys-and-null", label: <>← Keys, foreign keys and NULL</> }}
-          next={{ href: "/learn/databases/sets-and-division", label: <>Next up · Relational algebra: sets and division →</> }}
+          prev={{ href: "/learn/databases/keys-and-null", label: "Keys, foreign keys and NULL" }}
+          next={{ href: "/learn/databases/sets-and-division", label: "Relational algebra: sets and division" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <code>merge</code> in pandas is a join, with the same four kinds. When a feature table suddenly has more rows than customers, it&rsquo;s a join that found{" "}

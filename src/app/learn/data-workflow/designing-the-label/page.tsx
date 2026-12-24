@@ -8,7 +8,7 @@ export const metadata = {
     "Your target column is something you constructed, not something you found. Proxy labels, label horizons, and the biases that get baked into y before a single model is fitted.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const PROXIES: { want: string; use: string; gap: string }[] = [
@@ -38,8 +38,7 @@ export default function DesigningTheLabelPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Framing", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Core idea"]}
         title={<>Designing the label</>}
         intro={<>Supervised learning is usually introduced as if <em>y</em> were given. In real work it almost never
           is. You build it — out of choices about timing, thresholds and proxies — and everything the model can
@@ -60,7 +59,7 @@ export default function DesigningTheLabelPage() {
           decisions in a project actually live, and they get made in five minutes by whoever wrote the SQL.
         </p>
 
-        <Callout color={SKY} title={<>A useful reframing</>}>
+        <Callout color={AMBER} title={<>A useful reframing</>}>
           You are not selecting a label, you are <em>writing</em> one. The right question is not &ldquo;what is
           the target column?&rdquo; but &ldquo;what would a perfect oracle have told me, and how close can I get
           with what was recorded?&rdquo; The distance between those two is the part of your error budget that no
@@ -77,7 +76,7 @@ export default function DesigningTheLabelPage() {
           {PROXIES.map((p) => (
             <div key={p.want} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
               <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.55 }}>{p.want}</div>
-              <div style={{ fontSize: 13, color: SKY, lineHeight: 1.55, marginTop: 3 }}>→ {p.use}</div>
+              <div style={{ fontSize: 13, color: AMBER, lineHeight: 1.55, marginTop: 3 }}>→ {p.use}</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}>{p.gap}</div>
             </div>
           ))}
@@ -90,7 +89,7 @@ export default function DesigningTheLabelPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={AMBER}
           prompt={<>A hiring model is trained on &ldquo;promoted within two years&rdquo; as the label, using ten years of company history. It reaches strong validation performance. What has it most likely learnt?</>}
           options={[
             "Which candidates are most capable at the job",
@@ -139,7 +138,7 @@ export default function DesigningTheLabelPage() {
           <Link href="/learn/evaluation/cost-sensitive-thresholds" style={link}>cost-sensitive thresholds</Link>.
         </p>
 
-        <Callout color={SKY} title={<>The one-line test</>}>
+        <Callout color={AMBER} title={<>The one-line test</>}>
           Write your label as a sentence containing a window, a population and a rule:{" "}
           <em>&ldquo;1 if the account had no logins in the 60 days after the cut-off, among accounts active on
           the cut-off date.&rdquo;</em> If you cannot write that sentence, you do not know what your model
@@ -147,8 +146,8 @@ export default function DesigningTheLabelPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/the-unit-of-analysis", label: <>← What is one row?</> }}
-          next={{ href: "/learn/data-workflow/what-you-know-at-prediction-time", label: <>Next up · What you know at prediction time →</> }}
+          prev={{ href: "/learn/data-workflow/the-unit-of-analysis", label: "What is one row?" }}
+          next={{ href: "/learn/data-workflow/what-you-know-at-prediction-time", label: "What you know at prediction time" }}
         />
       </div>
     </article>

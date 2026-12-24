@@ -280,7 +280,7 @@ Thu 7|ST10 ST11|ALG17 ALG18
 Fri 8|ST12 CA1|ALG29 ALG19
 Phase 2: calculus, linear algebra and databases
 Sat 9|CA2 CA3|ALG20 ALG30
-Sun 10|CA4|DB1|Mixed set: probability
+Sun 10|CA4|DB1|Mixed set: [probability](../src/app/learn/math-foundations/mixed-probability/page.tsx)
 Mon 11|CA5 CA6|DB2 DB3
 Tue 12|LA1 LA2|DB4 DB5
 Wed 13|LA3 LA4|DB6 DB7
@@ -295,14 +295,37 @@ Wed 20|LA15 ML1|DB17 DB18
 Thu 21|ML2 ML3|DB19 DB20
 Fri 22|ML4 ML5|AI1 AI2
 Sat 23|ML6 ML7|AI3 AI4
-Sun 24|ML8|AI5|Mixed sets: programming, linear algebra with calculus
+Sun 24|ML8|AI5|Mixed sets: [programming](../src/app/learn/programming-and-algorithms/mixed-programming/page.tsx), [linear algebra with calculus](../src/app/learn/math-foundations/mixed-linear-algebra-and-calculus/page.tsx)
 Mon 25|ML9|AI6 AI7
 Tue 26|ML10 ML11|AI8 AI9
 Wed 27|ML12 ML13|AI10 AI11
 Thu 28|ML14|AI12 AI13
 Fri 29||AI14 AI15|Catch up on maths
-Sat 30|||Mixed sets: databases, machine learning, search and logic
+Sat 30|||Mixed sets: [databases](../src/app/learn/databases/mixed-databases/page.tsx), [machine learning](../src/app/learn/model-selection/mixed-machine-learning/page.tsx), [search, logic and uncertainty](../src/app/learn/search-and-reasoning/mixed-search-and-logic/page.tsx)
 """
+
+# What the study route on the site (/learn/revision) says on the days that aren't about pages. Pages of the site never name the
+# exam, so these are worded for anybody. A link stands behind a second bar. Days without a line here take their mixed sets from CALENDAR.
+ROUTE = {
+    "Thu 24 Dec": "If you can get a past paper, sit it now, without notes. A low score is fine. It's the starting line.",
+    "Sun 17": "A past paper, three hours, timed. Mark it, and list every lost mark.",
+    "Fri 29": "Catch up on the maths pages you skipped.",
+}
+# The last stretch: number of days | what to do | link. It follows straight after the calendar.
+LAST = """
+1|A past paper, timed. Mark it the same day.
+3|Repair: go back to the page behind every lost mark, and do the problems there that you missed.
+1|Timed paper one|/learn/revision/paper-one
+2|Repair.
+1|Another past paper, timed, at the hour of the day that counts.
+2|Repair. Then one more mixed set: where subjects meet|/learn/search-and-reasoning/where-subjects-meet
+1|Timed paper two|/learn/revision/paper-two
+1|Repair, but only what's quick.
+1|Every problem that's still waiting for you|/practice
+1|The seven one-page summaries. Stop early.|/learn/revision/probability-and-statistics
+1|The day itself. You're ready.
+"""
+PHASES = ["Probability and programming", "Calculus, linear algebra and databases", "Machine learning, search and logic", "Papers and repairs"]
 
 # Pages that exist and have practice: id -> route. Everything else in PAGES is still to build.
 _m, _a, _s = "math-foundations/", "programming-and-algorithms", "statistical-inference/"
@@ -313,10 +336,18 @@ BUILT = {
     "CA4": _m + "taylor-series", "CA5": _m + "maxima-and-minima", "CA6": _m + "optimising-on-an-interval",
     "DB1": "databases", "DB2": "databases/from-diagram-to-tables", "DB3": "databases/keys-and-null",
     **{f"DB{i}": "databases/" + v for i, v in enumerate(("relational-algebra", "sets-and-division", "tuple-calculus", "sql-one-table", "joins-and-groups", "nested-queries", "functional-dependencies",
-        "finding-keys", "normal-forms", "splitting-tables", "file-organisation", "indexes", "b-plus-trees"), 4)},
+        "finding-keys", "normal-forms", "splitting-tables", "file-organisation", "indexes", "b-plus-trees",
+        "types-and-scaling", "bins-samples-and-codes", "warehouse-schemas", "cubes"), 4)},
     **{f"LA{i}": _m + v for i, v in enumerate(("vectors", "basis-and-dimension", "matrix-multiplication", "gaussian-elimination", "rank-and-systems", "lu-decomposition", "determinants",
-        "four-subspaces", "eigenvectors", "diagonalisation", "orthogonal-matrices", "projections", "spd-matrices", "partitioned-matrices"), 1)}, "PR10": _m + "uniform-and-exponential", "PR11": _m + "joint-distributions",
+        "four-subspaces", "eigenvectors", "diagonalisation", "orthogonal-matrices", "projections", "spd-matrices", "partitioned-matrices", "svd"), 1)}, "PR10": _m + "uniform-and-exponential", "PR11": _m + "joint-distributions",
     "PR12": _m + "conditional-expectation", "PR13": _m + "independence", "PR14": _m + "lln-and-clt",
+    "ML1": "linear-regression/a-line-by-hand", "ML2": "regularized-regression/ridge-by-hand", "ML3": "logistic-regression/by-hand",
+    "ML4": "k-nearest-neighbors/by-hand", "ML5": "naive-bayes/by-hand", "ML6": "logistic-regression/linear-discriminants", "ML7": "support-vector-machines/by-hand",
+    "ML8": "decision-trees/by-hand", "ML9": "perceptron-to-mlp/by-hand", "ML10": "model-selection/by-hand", "ML11": "evaluation/by-hand",
+    "ML12": "k-means/by-hand", "ML13": "k-means/hierarchical-clustering", "ML14": "pca/by-hand",
+    "AI1": "search-and-reasoning", **{f"AI{i}": "search-and-reasoning/" + v for i, v in enumerate(("uniform-cost-and-deepening", "greedy-and-a-star", "heuristics", "minimax", "alpha-beta-pruning",
+        "propositional-logic", "models-and-entailment", "normal-forms-and-resolution", "predicate-logic", "quantifiers",
+        "bayesian-networks", "independence-from-a-graph", "variable-elimination", "inference-by-sampling"), 2)},
     "ALG1": _a,
     **{k: f"{_a}/{v}" for k, v in {
         "ALG2": "lists-sets-and-dictionaries", "ALG3": "scope-and-closures", "ALG4": "reading-recursion",

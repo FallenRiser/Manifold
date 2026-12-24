@@ -17,7 +17,7 @@ type Two = [number, number];
 const Y = fd.your as unknown as Record<string, number[] & number>;
 const R = fd.rate as unknown as Record<string, Two>;
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const BASE = "/learn/statistical-inference/";
 const f1 = (v: number) => v.toFixed(1);
@@ -275,7 +275,7 @@ export default function TestFinderLab() {
   const txt = (v: number) => (leaf.kind === "cases" ? big(v) : pctTxt(v));
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 8 };
@@ -322,11 +322,11 @@ export default function TestFinderLab() {
             const on = a === sel.a && b === sel.b;
             return (
               <g key={`${a}-${b}`}>
-                <path d={curve(X0E, yA(a), X1, yB(a, b))} fill="none" stroke={on ? LIME : "var(--border-strong)"} strokeWidth={on ? 2.2 : 1} />
+                <path d={curve(X0E, yA(a), X1, yB(a, b))} fill="none" stroke={on ? MINT : "var(--border-strong)"} strokeWidth={on ? 2.2 : 1} />
                 {m.leaves.map((l, c) => {
                   const lit = on && c === sel.c;
                   const y = pos.find((p) => p.a === a && p.b === b && p.c === c)!.y;
-                  return <path key={l.id} d={curve(X1E, yB(a, b), X2, y)} fill="none" stroke={lit ? LIME : "var(--border-strong)"} strokeWidth={lit ? 2.2 : 1} />;
+                  return <path key={l.id} d={curve(X1E, yB(a, b), X2, y)} fill="none" stroke={lit ? MINT : "var(--border-strong)"} strokeWidth={lit ? 2.2 : 1} />;
                 })}
               </g>
             );
@@ -348,7 +348,7 @@ export default function TestFinderLab() {
             return (
               <g key={l.id} onClick={() => setSel({ a: p.a, b: p.b, c: p.c })} style={{ cursor: "pointer" }}>
                 <rect x={X2} y={p.y - ROW / 2} width={600 - X2} height={ROW} fill="transparent" />
-                <circle cx={X2 + 4} cy={p.y} r={on ? 4 : 2.8} fill={on ? LIME : "var(--border-strong)"} />
+                <circle cx={X2 + 4} cy={p.y} r={on ? 4 : 2.8} fill={on ? MINT : "var(--border-strong)"} />
                 <text x={X2 + 14} y={p.y + 4} fontSize={11.5} fill={on ? "var(--ink)" : "var(--muted)"} fontWeight={on ? 600 : 400}>
                   {l.on ? `${l.on}: ` : ""}{l.name}
                 </text>
@@ -376,7 +376,7 @@ export default function TestFinderLab() {
                 <span>{leaf.bars[i]}</span><span data-bar style={{ ...mono, color: "var(--ink)" }}>{txt(v)}</span>
               </div>
               <div style={{ position: "relative", height: 12, borderRadius: 3, border: "1px solid var(--border-strong)", overflow: "hidden" }}>
-                <div style={{ width: `${(100 * v) / max}%`, height: "100%", background: i ? "var(--muted)" : LIME, opacity: i ? 0.55 : 0.9 }} />
+                <div style={{ width: `${(100 * v) / max}%`, height: "100%", background: i ? "var(--muted)" : MINT, opacity: i ? 0.55 : 0.9 }} />
                 {leaf.kind === "err" && <div style={{ position: "absolute", left: "5%", top: 0, bottom: 0, width: 1.5, background: "var(--ink)" }} />}
               </div>
             </div>

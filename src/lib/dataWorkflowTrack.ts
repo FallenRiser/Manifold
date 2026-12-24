@@ -2,7 +2,7 @@ import type { TrackChapter } from "./linearRegressionTrack";
 
 // The Data Workflow pillar — the work that happens around fitting, which is
 // where nearly all of a project's outcome is actually decided. Accent = gray
-// --c-metrics (the pillar colour, PROJECT.md §10.1).
+// --c-data (the pillar colour, PROJECT.md §10.1).
 //
 // The spine: MODEL QUALITY IS DECIDED BEFORE THE MODEL. Each chapter is one
 // class of decision the reader makes before `.fit()` is ever called, and each

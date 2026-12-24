@@ -69,8 +69,7 @@ export default function ChecklistPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>The model-selection checklist</>}
         intro={<>The whole pillar as one ordered procedure — and, where we measured it, the cost of skipping each
           step. They are deliberately not in order of fame; they are in order of when you do them and how much
@@ -163,8 +162,8 @@ export default function ChecklistPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/when-data-isnt-iid", label: <>← When your data isn&rsquo;t i.i.d.</> }}
-          next={{ href: "/learn/learning-theory", label: <>The theory beneath it · Learning theory →</> }}
+          prev={{ href: "/learn/model-selection/by-hand", label: "Bias, variance & cross-validation by hand" }}
+          next={{ href: "/learn/model-selection/mixed-machine-learning", label: "Mixed set: machine learning by hand" }}
         />
       </div>
     </article>

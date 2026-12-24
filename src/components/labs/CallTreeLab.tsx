@@ -48,7 +48,7 @@ function build(fn: Fn, n: number) {
   return { all, run, leaves: Math.max(1, leaf), depth: Math.max(...all.map((v) => v.depth)) };
 }
 
-export function CallTreeLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function CallTreeLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [f, setF] = useState(1);
   const [n, setN] = useState(FNS[1].start);
   const [at, setAt] = useState(0);

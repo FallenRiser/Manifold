@@ -51,8 +51,7 @@ export default function LocalWeightedRegressionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · other uses", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Local weighted regression</>}
         intro={<>
           Distance-weighted k-NN fits a local <em>constant</em> — a weighted average. Fit a local <em>line</em>
@@ -147,7 +146,10 @@ export default function LocalWeightedRegressionPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-nn-regression-in-depth", label: <>← k-NN regression in depth</> }} next={{ href: "/learn/k-nearest-neighbors/k-nn-for-imputation-and-anomaly-detection", label: <>Next up · Imputation &amp; anomaly detection →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-nn-regression-in-depth", label: "k-NN regression in depth" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-nn-for-imputation-and-anomaly-detection", label: "k-NN for imputation & anomaly detection" }}
+        />
       </div>
     </article>
   );

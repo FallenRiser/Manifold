@@ -8,7 +8,7 @@ export const metadata = {
     "A deployed model changes the world it was trained on. Selective labelling, self-fulfilling predictions, and why subgroup performance is a data-workflow question rather than an ethics appendix.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const LOOPS: { name: string; how: string; symptom: string; fix: string }[] = [
@@ -42,8 +42,7 @@ export default function FeedbackLoopsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 9 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Feedback loops</>}
         intro={<>Everything before this page assumed the data-generating process sits still and lets you study it.
           The moment a model is deployed, that stops being true: it acts on the world, and the world it acts on is
@@ -68,7 +67,7 @@ export default function FeedbackLoopsPage() {
         <div style={{ display: "grid", gap: 9, margin: "1.3rem 0" }}>
           {LOOPS.map((l) => (
             <div key={l.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 15px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 3 }}>{l.name}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: AMBER, marginBottom: 3 }}>{l.name}</div>
               <div style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.55 }}>{l.how}</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}><strong>Symptom:</strong> {l.symptom}.</div>
               <div style={{ fontSize: 12.5, color: "var(--good)", lineHeight: 1.55, marginTop: 2 }}><strong>Fix:</strong> {l.fix}.</div>
@@ -76,7 +75,7 @@ export default function FeedbackLoopsPage() {
           ))}
         </div>
 
-        <Callout color={SKY} title={<>The single most useful mitigation</>}>
+        <Callout color={AMBER} title={<>The single most useful mitigation</>}>
           <strong>Hold out a small random slice that the model does not act on.</strong> One or two percent is
           usually enough. It costs a little value on those cases and it buys the only unbiased labels you will
           ever have — which are what let you measure your true performance, detect{" "}
@@ -100,7 +99,7 @@ export default function FeedbackLoopsPage() {
         </p>
 
         <DecisionPoint
-          accent={SKY}
+          accent={AMBER}
           question={<>Your fraud model has 99.2% precision on reviewed cases and the team wants to expand it to auto-block. What is the most important thing to establish first?</>}
           options={[
             {
@@ -154,8 +153,8 @@ export default function FeedbackLoopsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/drift-and-monitoring", label: <>← Drift &amp; monitoring</> }}
-          next={{ href: "/learn/data-workflow/the-workflow-playbook", label: <>Next up · The workflow playbook →</> }}
+          prev={{ href: "/learn/data-workflow/drift-and-monitoring", label: "Drift & monitoring" }}
+          next={{ href: "/learn/data-workflow/the-workflow-playbook", label: "The workflow playbook" }}
         />
       </div>
     </article>

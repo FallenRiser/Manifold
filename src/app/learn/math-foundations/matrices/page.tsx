@@ -17,8 +17,7 @@ export default function MatricesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Matrices as transformations</>}
         intro={<>A matrix looks like a grid of numbers. It <em>behaves</em> like a verb: it takes in a vector and
           moves it somewhere else, warping all of space in a consistent, linear way. Once you see matrices as
@@ -67,8 +66,8 @@ export default function MatricesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/dot-product", label: <>← The dot product &amp; projection</> }}
-          next={{ href: "/learn/math-foundations/matrix-multiplication", label: <>Next up · Matrix algebra →</> }}
+          prev={{ href: "/learn/math-foundations/dot-product", label: "The dot product & projection" }}
+          next={{ href: "/learn/math-foundations/matrix-multiplication", label: "Matrix algebra" }}
         />
       </div>
     </article>

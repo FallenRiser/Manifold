@@ -18,9 +18,8 @@ export default function SoftMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 14 minutes"
-        title={<>Room to be wrong</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Soft margin: slack &amp; C</>}
         intro={<>The last page ended somewhere uncomfortable. One training point, walked slowly
           across the boundary, took the margin from 1.44 to 0.05 — and a little further on, the
           problem stopped having an answer at all. Not a poor boundary: no boundary. This page
@@ -320,14 +319,8 @@ export default function SoftMarginPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Does a wider margin actually help?",
-          href: "/learn/support-vector-machines/does-a-wider-margin-help",
-        }}
-        next={{
-          label: "The hinge loss",
-          href: "/learn/support-vector-machines/the-hinge-loss",
-        }}
+        prev={{ href: "/learn/support-vector-machines/does-a-wider-margin-help", label: "Does a wider margin actually help?" }}
+        next={{ href: "/learn/support-vector-machines/the-hinge-loss", label: "The hinge loss" }}
       />
     </article>
   );

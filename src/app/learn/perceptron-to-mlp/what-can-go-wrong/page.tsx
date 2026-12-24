@@ -18,8 +18,7 @@ export default function WhatCanGoWrongPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Making it learn", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>What can go wrong</>}
         intro={<>The first neural network you train yourself will probably not work, and the loss curve will not
           tell you why — because four quite different faults produce the same flat line. Here they are, with the
@@ -209,8 +208,8 @@ MLP, 64-64, raw columns   : 0.3225   (-0.4258)`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/capacity-you-can-see", label: <>← Capacity you can see</> }}
-          next={{ href: "/learn/perceptron-to-mlp/universal-approximation", label: <>Next up · Universal approximation →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/capacity-you-can-see", label: "Capacity you can see" }}
+          next={{ href: "/learn/perceptron-to-mlp/by-hand", label: "Networks by hand" }}
         />
       </div>
     </article>

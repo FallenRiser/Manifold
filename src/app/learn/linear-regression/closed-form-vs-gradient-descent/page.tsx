@@ -46,8 +46,7 @@ export default function ClosedFormVsGDPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Closed-form vs gradient descent</>}
         intro={<>
           You now know both roads to the best-fit line. One finds the answer in a
@@ -189,7 +188,7 @@ export default function ClosedFormVsGDPage() {
           questions={[
             {
               q: <>What does the normal equation actually compute?</>,
-              options: ["An approximation that improves with more iterations", "The exact parameters where the loss gradient is zero, in one shot", "The gradient at a random starting point", "A regularized version of gradient descent"],
+              options: ["An approximation that improves with more iterations", "The exact parameters where the loss gradient is zero, in one shot", "The gradient at a random starting point", "A regularised version of gradient descent"],
               answer: 1,
               explain: <>For a convex quadratic bowl there&rsquo;s exactly one point with zero gradient — the floor. The normal equation solves for it algebraically: no iterations, no learning rate, exact up to floating point.</>,
             },
@@ -209,8 +208,8 @@ export default function ClosedFormVsGDPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/the-normal-equation", label: <>← The normal equation</> }}
-          next={{ href: "/learn/linear-regression/multiple-linear-regression", label: <>Next up · Multiple linear regression →</> }}
+          prev={{ href: "/learn/linear-regression/the-normal-equation", label: "The normal equation" }}
+          next={{ href: "/learn/linear-regression/multiple-linear-regression", label: "Multiple linear regression" }}
         />
       </div>
     </article>

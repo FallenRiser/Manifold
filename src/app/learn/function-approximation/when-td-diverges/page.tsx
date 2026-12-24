@@ -5,8 +5,6 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { FA_SETUP } from "@/lib/runtimeSetup";
-import { Curve } from "@/components/figures/fa/Curve";
-import { BAIRD_X, BAIRD_SERIES } from "@/components/figures/fa/data";
 
 export const metadata = {
   title: "When TD diverges — Manifold",
@@ -21,8 +19,7 @@ export default function WhenTDDiverges() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>When TD diverges</>}
         intro={<>Everything so far has converged. Sometimes to a biased answer, sometimes slowly, but it always
           settled. This chapter is about the case where it does not settle at all — where the weights run off to
@@ -146,8 +143,8 @@ per-update growth factor while only s1 is updated: 1.098`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/what-generalisation-costs", label: <>← What generalisation costs you</> }}
-          next={{ href: "/learn/function-approximation/bairds-counterexample", label: <>Next · Baird&rsquo;s counterexample →</> }}
+          prev={{ href: "/learn/function-approximation/what-generalisation-costs", label: "What generalisation costs you" }}
+          next={{ href: "/learn/function-approximation/bairds-counterexample", label: "Baird's counterexample" }}
         />
       </div>
     </article>

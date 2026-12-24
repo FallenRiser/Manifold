@@ -50,8 +50,7 @@ export default function PredictionIntervalsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Inference", color: "var(--brand)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Prediction intervals</>}
         intro={<>
           When someone asks "What will this house sell for?", giving them a
@@ -110,7 +109,7 @@ export default function PredictionIntervalsPage() {
         </p>
         <p>
           This is because the regression line always pivots around the 
-          <strong> center of mass</strong> (the mean of x, and mean of y). We are 
+          <strong> centre of mass</strong> (the mean of x, and mean of y). We are 
           most confident about predictions near the average data point. As you move
           to extreme x-values (high leverage), any slight error in the slope
           coefficient gets magnified, so the uncertainty blows up.
@@ -166,7 +165,10 @@ export default function PredictionIntervalsPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/hypothesis-tests-and-p-values", label: <>← Hypothesis tests & p-values</> }} next={{ href: "/learn/linear-regression/when-to-use-it", label: <>Next up · When to use it →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/hypothesis-tests-and-p-values", label: "Hypothesis tests & p-values" }}
+          next={{ href: "/learn/linear-regression/when-to-use-it", label: "When to use it" }}
+        />
       </div>
     </article>
   );

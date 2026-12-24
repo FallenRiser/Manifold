@@ -15,8 +15,7 @@ export default function MarkovChebyshevPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Concentration inequalities", "Theory"]}
         title={<>Markov &amp; Chebyshev</>}
         intro={<>The <Link href="/learn/math-foundations/lln-and-clt" style={link}>law of large numbers</Link> says an
           average <em>eventually</em> nears the truth. Concentration inequalities make that quantitative for a{" "}
@@ -66,15 +65,15 @@ export default function MarkovChebyshevPage() {
         </p>
 
         <Callout color={LIME} title={<>Where concentration matters in ML</>}>
-          These bounds are the backbone of <strong>generalization theory</strong>: they let you say &ldquo;the
+          These bounds are the backbone of <strong>generalisation theory</strong>: they let you say &ldquo;the
           model&rsquo;s error on unseen data is close to its error on the training set, with high probability.&rdquo;
           They also justify Monte-Carlo estimates, bandit algorithms&rsquo; confidence bounds, and why a validation
           set of a few thousand points is trustworthy. Markov and Chebyshev are the humble start of that whole story.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/mixed-probability", label: <>← Mixed set: probability &amp; statistics</> }}
-          next={{ href: "/learn/math-foundations/hoeffding", label: <>Next up · Hoeffding&rsquo;s inequality →</> }}
+          prev={{ href: "/learn/math-foundations/mixed-probability", label: "Mixed set: probability & statistics" }}
+          next={{ href: "/learn/math-foundations/hoeffding", label: "Hoeffding's inequality" }}
         />
       </div>
     </article>

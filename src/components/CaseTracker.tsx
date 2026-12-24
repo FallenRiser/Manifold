@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const cases = [
-  { id: "A", title: "Startup Revenue", href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue" },
-  { id: "B", title: "House Prices", href: "/learn/linear-regression/end-to-end-worked-case/house-prices" },
-  { id: "C", title: "Medical Costs", href: "/learn/linear-regression/end-to-end-worked-case/medical-costs" },
+  { id: "A", title: "Startup revenue", href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue" },
+  { id: "B", title: "House prices", href: "/learn/linear-regression/end-to-end-worked-case/house-prices" },
+  { id: "C", title: "Medical costs", href: "/learn/linear-regression/end-to-end-worked-case/medical-costs" },
 ];
 
 export function CaseTracker() {

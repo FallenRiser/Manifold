@@ -19,7 +19,7 @@ export const metadata = {
     "Can you draw it without lifting the pen? Count the lines at each corner and you know. Euler trails and circuits, with and without arrows, how many pens you need, and why visiting every node once is a different and much harder question. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -28,8 +28,7 @@ export default function EulerPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Graphs", "Beginner"]}
         title={<>Trails that use every edge</>}
         intro={<>Draw an envelope without lifting the pen and without going over a line twice. Some figures can be drawn like that and some can&rsquo;t. You can tell which in ten seconds, by
           counting.</>}
@@ -43,19 +42,19 @@ export default function EulerPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A square with both diagonals has four corners, with three lines at each. Can you draw it in one go?</>}
           options={["Yes, from any corner", "Yes, but only from the right corner", "No"]}
           nudge="Locked in. Give it a fair try in the lab before you read on."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Draw all four figures. For the envelope, try starting at the top, and then at the bottom left. When one won&rsquo;t work, look at the last line under the lab before you give up.</>}
           insight={<>No odd corners: start anywhere, and you end where you began. Two odd corners: you have to start at one and you end at the other. Four or more: it can&rsquo;t be done, however clever you
             are.</>}
         >
-          <TrailLab accent={SKY} />
+          <TrailLab accent={IRIS} />
         </LabFrame>
 
         <h2>The rule, in both directions</h2>
@@ -98,7 +97,7 @@ export default function EulerPage() {
           <li>In a complete graph on <M>n</M> nodes every order works, which gives <M>{r`\frac{(n-1)!}{2}`}</M> different cycles.</li>
         </ul>
 
-        <Callout color={SKY} title="Edges or nodes? Read the word twice">
+        <Callout color={IRIS} title="Edges or nodes? Read the word twice">
           <p style={{ marginBottom: 0 }}>
             A postman has to walk every <em>street</em>: Euler, so count degrees. A salesman has to visit every <em>city</em>: Hamilton, so there&rsquo;s no shortcut. The bow tie in the lab has the first and not the second,
             since its middle node would have to be visited twice.
@@ -182,7 +181,7 @@ export default function EulerPage() {
           trap={<>Answering <M>{r`5! = 120`}</M>. That counts every trip ten times: five starting points, two directions.</>}
         />
 
-        <Proof title="why even degrees are enough" color={SKY}>
+        <Proof title="why even degrees are enough" color={IRIS}>
           <p>
             Passing through uses two edges at a time, so even degrees are <em>necessary</em>. Now suppose every degree is even and the edges hang together. Start at any node <M>s</M> and walk along unused edges until you
             can&rsquo;t go on.
@@ -207,11 +206,11 @@ export default function EulerPage() {
         <p>
           Dominoes, door codes, a mouse on a board: none of them mentions a graph. Decide what the nodes are and what the edges are, then ask which of the two has to be used exactly once.
         </p>
-        <Practice accent={SKY} problems={EULER_PROBLEMS} />
+        <Practice accent={IRIS} problems={EULER_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/graphs-and-paths", label: <>← Graphs and paths</> }}
-          next={{ href: "/learn/programming-and-algorithms/breadth-first-search", label: <>Next up · Breadth-first search →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/graphs-and-paths", label: "Graphs and paths" }}
+          next={{ href: "/learn/programming-and-algorithms/breadth-first-search", label: "Breadth-first search" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           The hard question, every node once at the lowest cost, turns up in a warehouse too: <Link href="/learn/warehouse-robot-capstone" style={link}>a robot that has to collect several items</Link>.

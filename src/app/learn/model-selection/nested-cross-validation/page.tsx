@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { Quiz } from "@/components/Quiz";
@@ -11,7 +10,6 @@ export const metadata = {
 };
 
 const ORCHID = "var(--c-theory)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the two loops. Outer folds each contain a full inner CV.
 const FW = 380, OUT_H = 30, LEFT = 54, TOP = 32, K_OUT = 4, K_IN = 3;
@@ -79,8 +77,7 @@ export default function NestedCvPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Nested cross-validation</>}
         intro={<>The clean answer to the selection trap: score the <em>procedure</em>, not the winner. Then we
           measure how much it actually recovers on a real problem — and the honest number is smaller than the
@@ -197,8 +194,8 @@ export default function NestedCvPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/how-many-folds", label: <>← How many folds?</> }}
-          next={{ href: "/learn/model-selection/structural-risk-minimization", label: <>Next up · Structural risk minimization →</> }}
+          prev={{ href: "/learn/model-selection/how-many-folds", label: "How many folds?" }}
+          next={{ href: "/learn/model-selection/structural-risk-minimization", label: "Structural risk minimisation" }}
         />
       </div>
     </article>

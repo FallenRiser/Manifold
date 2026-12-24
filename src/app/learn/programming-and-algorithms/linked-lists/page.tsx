@@ -19,7 +19,7 @@ export const metadata = {
     "Each item knows only who comes next, so changing one arrow can add an item, or lose half the list. Inserting, deleting, reversing with three names, slow and fast pointers, and finding a loop. With a rewiring lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function LinkedListsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Beginner"]}
         title={<>Linked lists</>}
         intro={<>In a treasure hunt, each clue says where the next one is. To add a clue in the middle you rewrite one note. Rub it out before copying what it said, and the rest of the
           hunt is lost.</>}
@@ -73,20 +72,20 @@ head = Node(3, Node(8, Node(5, Node(2))))`}</Snippet>
 p.next = x`}</Snippet>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Same two lines, other order: first <code>p.next = x</code>, then <code>x.next = p.next</code>. What happens?</>}
           options={["the same result", "an error", "x is added, but everything after it is lost", "x comes out in the wrong place"]}
           nudge="Locked in. Run the two lines in that order in the lab."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Insert <code>x</code> in the wrong order first and see what fades. Then do it right. After that, reverse the list. It takes the same four lines, four times over, and
             you have to find their order.</>}
           insight={<>The only thing that keeps a node alive is an arrow or a name that leads to it. So before you overwrite an arrow, make sure something else holds what it pointed to.
             For insertion, that&rsquo;s <code>x</code>. For reversal, it&rsquo;s a third name, <code>rest</code>.</>}
         >
-          <PointerLab accent={SKY} />
+          <PointerLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -120,7 +119,7 @@ while cur:
     cur = rest
 head = prev`}</Snippet>
 
-        <Callout color={SKY} title="Moving a name isn't changing the list">
+        <Callout color={IRIS} title="Moving a name isn't changing the list">
           <p style={{ marginBottom: 0 }}>
             <code>p = p.next</code> moves your finger along. The list doesn&rsquo;t notice. <code>p.next = …</code> changes an arrow, and everyone who holds the list sees it. When you trace
             pointer code, first ask of each line whether there&rsquo;s a dot on the <em>left</em> of the equals sign.
@@ -221,7 +220,7 @@ head = prev`}</Snippet>
           trap={<>Saying that they meet at the entrance the first time. They meet wherever the count happens to land.</>}
         />
 
-        <Proof title="why slow and fast must meet, and why the second walk finds the entrance" color={SKY}>
+        <Proof title="why slow and fast must meet, and why the second walk finds the entrance" color={IRIS}>
           <p>
             Let <M>m</M> nodes lead into a loop of <M>L</M> nodes. After <M>t</M> turns, slow has taken <M>t</M> steps and fast <M>{r`2t`}</M>. Until slow is in the loop, fast is somewhere slow
             hasn&rsquo;t reached, so they can&rsquo;t meet. Once <M>{r`t \ge m`}</M> both are in the loop, and two walkers in a loop stand on the same node exactly when their step counts differ by a
@@ -247,11 +246,11 @@ head = prev`}</Snippet>
           Drawing a hundred nodes won&rsquo;t help. Draw four, find out what one round does, and then ask what the whole structure looks like afterwards. For the walkers in a loop, forget
           where they are and follow only the gap between them.
         </p>
-        <Practice accent={SKY} problems={LINKED_PROBLEMS} />
+        <Practice accent={IRIS} problems={LINKED_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/queues-and-deques", label: <>← Queues and deques</> }}
-          next={{ href: "/learn/programming-and-algorithms/binary-trees", label: <>Next up · Binary trees →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/queues-and-deques", label: "Queues and deques" }}
+          next={{ href: "/learn/programming-and-algorithms/binary-trees", label: "Binary trees: shape and counting" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           When a network computes its loss, every result keeps a pointer back to the step it came from. Following those pointers backwards is how{" "}

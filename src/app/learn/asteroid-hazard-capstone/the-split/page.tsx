@@ -17,8 +17,7 @@ export default function TheSplitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>The split: the leakage trap</>}
         intro={<>
           This is the experiment we promised at the end of exploration — the one that turns H3 from &ldquo;the mechanism
@@ -103,8 +102,8 @@ grouped test set: 22,660 rows, ZERO objects shared with train`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/metrics", label: <>← Choose the metric by cost</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/baselines", label: <>Next up · Baselines: the number to beat →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/metrics", label: "Choose the metric by cost" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/baselines", label: "Baselines: the number to beat" }}
         />
       </div>
     </article>

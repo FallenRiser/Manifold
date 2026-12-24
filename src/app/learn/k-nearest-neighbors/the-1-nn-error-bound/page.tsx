@@ -22,8 +22,7 @@ export default function OneNNBoundPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Theory"]}
         title={<>The 1-NN error bound (Cover &amp; Hart)</>}
         intro={<>
           The crudest neighbour rule — <em>k</em> = 1, just copy the closest point — sounds like it should be
@@ -131,7 +130,10 @@ export default function OneNNBoundPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error", label: <>← The Bayes classifier &amp; Bayes error</> }} next={{ href: "/learn/k-nearest-neighbors/consistency-of-k-nn", label: <>Next up · Consistency of k-NN →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error", label: "The Bayes classifier & Bayes error" }}
+          next={{ href: "/learn/k-nearest-neighbors/consistency-of-k-nn", label: "Consistency of k-NN" }}
+        />
       </div>
     </article>
   );

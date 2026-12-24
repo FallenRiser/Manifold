@@ -20,8 +20,7 @@ export default function DqnAssembled() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>DQN, assembled</>}
         intro={<>Everything this track has built now fits in one loop: semi-gradient Q-learning from chapter 3, a
           network in place of features, a replay buffer, and a frozen copy for the targets. Nothing in it is new
@@ -149,8 +148,8 @@ export default function DqnAssembled() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/target-networks", label: <>← Target networks</> }}
-          next={{ href: "/learn/function-approximation/double-dqn", label: <>Next · Double DQN →</> }}
+          prev={{ href: "/learn/function-approximation/target-networks", label: "Target networks" }}
+          next={{ href: "/learn/function-approximation/double-dqn", label: "Double DQN" }}
         />
       </div>
     </article>

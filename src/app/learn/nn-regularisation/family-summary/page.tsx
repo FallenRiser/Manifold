@@ -16,11 +16,7 @@ export default function FamilySummaryPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Combining regularisers", color: CORAL },
-          { label: "Tier 1 · intuition", color: CORAL },
-        ]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The neural networks family: what you now have</>}
         intro={<>This is the last page of the last track. Six tracks ago you had a single artificial
           neuron and a question about how to draw a line. You now have a trained, sized, initialised,
@@ -177,8 +173,8 @@ export default function FamilySummaryPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/the-playbook", label: <>&larr; The regularisation playbook</> }}
-          next={{ href: "/learn/perceptron-to-mlp", label: <>Revisit &middot; Perceptron &rarr; MLP &rarr;</> }}
+          prev={{ href: "/learn/nn-regularisation/the-playbook", label: "The regularisation playbook" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
         />
       </div>
     </article>

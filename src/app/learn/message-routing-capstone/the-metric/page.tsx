@@ -87,8 +87,7 @@ export default function TheMetricPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>The metric, on the right posts</>}
         intro={<>
           The harness can now say what next month will score. Before it chooses anything, decide what it counts:
@@ -270,8 +269,8 @@ export default function TheMetricPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/the-split`, label: <>← The split that predicts the future</> }}
-          next={{ href: `${R}/baselines`, label: <>Next up · Baselines →</> }}
+          prev={{ href: "/learn/message-routing-capstone/the-split", label: "The split that predicts the future" }}
+          next={{ href: "/learn/message-routing-capstone/baselines", label: "Baselines" }}
         />
       </div>
     </article>

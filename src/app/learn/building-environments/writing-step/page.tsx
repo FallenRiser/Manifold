@@ -21,8 +21,7 @@ export default function WritingStep() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Writing <code>step()</code></>}
         intro={<>This is the page where you build the world. You already have its speed chart from the last page; now
           you write the class around it, one job at a time, running each piece before moving on. At the end you
@@ -252,8 +251,8 @@ the expert on your boat: 200 / 200 rounded the mark, mean 48.3 s`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/parameterising-a-boat", label: <>← Parameterising a boat</> }}
-          next={{ href: "/learn/building-environments/where-the-course-ends", label: <>Next · Where the course ends →</> }}
+          prev={{ href: "/learn/building-environments/parameterising-a-boat", label: "Parameterising a boat: the polar diagram" }}
+          next={{ href: "/learn/building-environments/where-the-course-ends", label: "Where the course ends" }}
         />
       </div>
     </article>

@@ -56,7 +56,7 @@ function arrow(a: Node, b: Node): { d: string; tip: [number, number, number, num
   return { d: `M${xa + mid - s * 6} ${Y + BH} Q${(xa + xb) / 2 + mid} ${Y + BH + dip} ${xb + mid + s * 9} ${Y + BH + 7}`, tip: [xb + mid + s * 6, Y + BH, -s * 0.5, -1] };
 }
 
-export function PointerLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function PointerLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [did, setDid] = useState<number[]>([]);
   const task = TASKS[pick];
@@ -119,7 +119,7 @@ export function PointerLab({ accent = "var(--c-metrics)" }: { accent?: string })
 }
 
 /** A plain chain for the page and its problems: list="3 8 5", with names under some of the items. */
-export function Chain({ list: text, names, accent = "var(--c-metrics)", gap = 66 }: { list: string; names?: Record<string, number>; accent?: string; gap?: number }) {
+export function Chain({ list: text, names, accent = "var(--c-code)", gap = 66 }: { list: string; names?: Record<string, number>; accent?: string; gap?: number }) {
   const v = text.trim().split(/\s+/), W = v.length * gap + 34, B = 38;
   return (
     <svg viewBox={`0 0 ${W} ${names ? 62 : 44}`} style={{ display: "block", width: "100%", maxWidth: Math.round(W * 1.1), height: "auto", margin: "10px 0" }} role="img" aria-label={`Linked list: ${v.join(", ")}`}>

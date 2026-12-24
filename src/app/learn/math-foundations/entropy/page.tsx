@@ -17,8 +17,7 @@ export default function EntropyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Information theory", "Core idea"]}
         title={<>Entropy: measuring surprise</>}
         intro={<>How much information does an outcome carry? A guaranteed event tells you nothing; a coin flip tells you
           one bit; a fair 8-way roll tells you three. Entropy makes &ldquo;amount of surprise&rdquo; a precise number —
@@ -72,8 +71,8 @@ export default function EntropyPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/azuma-mcdiarmid", label: <>← Azuma &amp; McDiarmid</> }}
-          next={{ href: "/learn/math-foundations/kl-divergence", label: <>Next up · Cross-entropy &amp; KL divergence →</> }}
+          prev={{ href: "/learn/math-foundations/azuma-mcdiarmid", label: "Azuma & McDiarmid" }}
+          next={{ href: "/learn/math-foundations/kl-divergence", label: "Cross-entropy & KL divergence" }}
         />
       </div>
     </article>

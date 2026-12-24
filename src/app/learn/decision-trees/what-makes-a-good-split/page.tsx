@@ -17,8 +17,7 @@ export default function GoodSplitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>What makes a good split?</>}
         intro={<>
           A tree grows by asking questions, so everything rides on asking a <em>good</em> one. The best
@@ -97,8 +96,8 @@ export default function GoodSplitPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees", label: <>← Splitting the space</> }}
-          next={{ href: "/learn/decision-trees/growing-the-tree", label: <>Next up · Growing the whole tree →</> }}
+          prev={{ href: "/learn/decision-trees", label: "Splitting the space" }}
+          next={{ href: "/learn/decision-trees/growing-the-tree", label: "Growing the whole tree" }}
         />
       </div>
     </article>

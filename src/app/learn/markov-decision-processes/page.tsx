@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { MDP_DONE, MDP_TOTAL } from "@/lib/mdpTrack";
 
 export const metadata = {
   title: "Markov Decision Processes — Manifold",
@@ -15,14 +14,7 @@ export default function MdpHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Reinforcement learning", color: GOLD },
-          {
-            label: MDP_DONE >= MDP_TOTAL ? `Complete · ${MDP_TOTAL} pages` : `${MDP_DONE} of ${MDP_TOTAL} pages`,
-            color: GOLD,
-          },
-        ]}
-        time="the RL front door"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Learning by <em>acting</em></>}
         intro={<>Every other family on this site learns from a stack of answered examples — here is an input,
           here is its label, find the pattern. Reinforcement learning throws that away. There is no answer key.
@@ -111,8 +103,8 @@ export default function MdpHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/markov-decision-processes/reward-is-the-signal", label: <>Start · Reward is the only signal →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/markov-decision-processes/reward-is-the-signal", label: "Reward is the only signal" }}
         />
       </div>
     </article>

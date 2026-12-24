@@ -94,7 +94,7 @@ export function SeparationLab() {
         </label>
         <label style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "var(--muted)", cursor: "pointer" }}>
           <input type="checkbox" checked={regularized} onChange={(e) => setRegularized(e.target.checked)} style={{ accentColor: ACCENT, width: 15, height: 15 }} />
-          L2 regularization
+          L2 regularisation
         </label>
       </div>
 
@@ -106,7 +106,7 @@ export function SeparationLab() {
       {runaway && (
         <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: 9, fontSize: 12.5, lineHeight: 1.55, color: "var(--muted)", background: "color-mix(in srgb, var(--bad) 7%, var(--surface))", border: "1px solid color-mix(in srgb, var(--bad) 28%, var(--border))" }}>
           The classes are perfectly separable and there&rsquo;s no penalty, so the weight is running away —
-          the optimizer only stopped because it hit an iteration cap, not because it found a minimum. The
+          the optimiser only stopped because it hit an iteration cap, not because it found a minimum. The
           sigmoid has collapsed into a near-step function and the probabilities have saturated to essentially
           0 and 1: <b style={{ color: "var(--ink)" }}>infinite confidence from twelve points</b>. Tick L2 on,
           or drag the classes back into overlap, to pin the weight finite.

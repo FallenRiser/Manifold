@@ -19,8 +19,7 @@ export default function Limits() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 5 · Interpret", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 5 · Interpret"]}
         title={<>Limits: what it can never know</>}
         intro={<>
           The honest way to end an analysis is to name what it cannot do. Our agent solved the warehouse — but only
@@ -209,8 +208,8 @@ export default function Limits() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/failure-modes", label: <>← Failure modes</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/takeaways", label: <>Next act · Conclude & transfer →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/failure-modes", label: "Failure modes" }}
+          next={{ href: "/learn/warehouse-robot-capstone/takeaways", label: "Verdict, playbook & notebook" }}
         />
       </div>
     </article>

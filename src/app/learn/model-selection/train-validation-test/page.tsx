@@ -58,8 +58,7 @@ export default function TrainValTestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Train, validation, test</>}
         intro={<>Three splits that everyone can name and many people misuse. What separates them isn&rsquo;t size or
           sampling — it&rsquo;s how many decisions each one is allowed to influence.</>}
@@ -126,8 +125,8 @@ export default function TrainValTestPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/the-selection-trap", label: <>← The selection trap</> }}
-          next={{ href: "/learn/model-selection/cross-validation", label: <>Next up · Cross-validation →</> }}
+          prev={{ href: "/learn/model-selection/the-selection-trap", label: "The selection trap" }}
+          next={{ href: "/learn/model-selection/cross-validation", label: "Cross-validation" }}
         />
       </div>
     </article>

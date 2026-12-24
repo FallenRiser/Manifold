@@ -39,7 +39,7 @@ const MODES = [
   { name: "generators", shots: withGenerators(), code: "even = (x for x in range(1, 9) if x % 2 == 0)\nsquares = (x * x for x in even)\nprint(next(squares), next(squares))" },
 ];
 
-export function PipelineLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function PipelineLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [mode, setMode] = useState(0);
   const [at, setAt] = useState(0);
   const { shots, code } = MODES[mode], last = shots.length - 1, s = shots[Math.min(at, last)];

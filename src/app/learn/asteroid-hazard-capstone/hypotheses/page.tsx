@@ -35,8 +35,7 @@ export default function HypothesesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 3 · Explore & analyse", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 3 · Explore & analyse"]}
         title={<>From plots to testable checks</>}
         intro={<>
           Exploration only earns its keep if it <em>settles</em> something. We wrote three falsifiable hypotheses before
@@ -122,8 +121,8 @@ H3 · repeated objects will leak
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/separation", label: <>← What separates the classes?</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/metrics", label: <>Next up · Choose the metric by cost →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/separation", label: "What separates the classes?" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/metrics", label: "Choose the metric by cost" }}
         />
       </div>
     </article>

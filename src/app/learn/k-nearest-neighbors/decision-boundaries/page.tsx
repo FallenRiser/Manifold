@@ -12,8 +12,7 @@ export default function DecisionBoundariesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Decision boundaries</>}
         intro={<>
           Every classifier is defined by the boundary it can draw between classes. k-NN&rsquo;s is unlike any
@@ -71,7 +70,10 @@ export default function DecisionBoundariesPage() {
         <h2>Plot a boundary yourself</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/regression-by-averaging", label: <>← Regression by averaging</> }} next={{ href: "/learn/k-nearest-neighbors/the-role-of-k", label: <>Next up · The role of k →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/regression-by-averaging", label: "Regression by averaging" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-role-of-k", label: "The role of k" }}
+        />
       </div>
     </article>
   );

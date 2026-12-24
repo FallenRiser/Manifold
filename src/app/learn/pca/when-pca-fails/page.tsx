@@ -50,8 +50,7 @@ export default function WhenPcaFailsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>When PCA fails</>}
         intro={<>PCA is fast, closed-form, and optimal — for the specific job it does. Ask it to do a different job and
           it fails quietly, handing you a confident wrong answer. Knowing its four failure modes is what separates
@@ -110,8 +109,8 @@ export default function WhenPcaFailsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/interpreting-loadings", label: <>← Reading components: loadings &amp; biplots</> }}
-          next={{ href: "/learn/pca/vs-alternatives", label: <>Next up · PCA vs LDA, t-SNE &amp; autoencoders →</> }}
+          prev={{ href: "/learn/pca/interpreting-loadings", label: "Reading components: loadings & biplots" }}
+          next={{ href: "/learn/pca/vs-alternatives", label: "PCA vs LDA, t-SNE & autoencoders" }}
         />
       </div>
     </article>

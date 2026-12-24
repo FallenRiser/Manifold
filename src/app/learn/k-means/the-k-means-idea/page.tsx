@@ -13,8 +13,7 @@ export default function TheKMeansIdeaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>The k-means idea</>}
         intro={<>
           One bold simplification powers the whole algorithm: represent an entire cluster by a single
@@ -77,7 +76,10 @@ export default function TheKMeansIdeaPage() {
           the two — which is exactly the loop on the next page.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means/similarity-and-distance", label: <>← Similarity & distance</> }} next={{ href: "/learn/k-means/assign-and-update", label: <>Next up · Assign & update →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
+          next={{ href: "/learn/k-means/the-objective-inertia", label: "The objective: inertia" }}
+        />
       </div>
     </article>
   );

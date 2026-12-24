@@ -25,8 +25,7 @@ export default function TupleCalculusPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Tuple calculus</>}
         intro={<>Relational algebra is a recipe: join this, then select, then project. What if you only describe the dish you want, and leave the cooking to somebody else?</>}
       />
@@ -265,8 +264,8 @@ export default function TupleCalculusPage() {
         <Practice accent={SKY} problems={CALCULUS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/sets-and-division", label: <>← Relational algebra: sets and division</> }}
-          next={{ href: "/learn/databases/sql-one-table", label: <>Next up · SQL: one table →</> }}
+          prev={{ href: "/learn/databases/sets-and-division", label: "Relational algebra: sets and division" }}
+          next={{ href: "/learn/databases/sql-one-table", label: "SQL: one table" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: SQL is this calculus with English words. SELECT stands for the part before the bar, FROM for the ∈, and WHERE for the formula.

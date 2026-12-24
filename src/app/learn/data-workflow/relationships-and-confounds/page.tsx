@@ -11,15 +11,14 @@ export const metadata = {
     "Every pairwise relationship you find is a relationship in the presence of everything you didn't condition on. Simpson's paradox, measured: four clinics each with a +0.7 slope, pooling to −0.95.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RelationshipsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Meeting the data", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Core idea"]}
         title={<>Relationships &amp; confounds</>}
         intro={<>A correlation is never a property of two columns. It is a property of two columns{" "}
           <em>in the presence of everything you did not condition on</em> — and the difference is large enough to
@@ -35,7 +34,7 @@ export default function RelationshipsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={AMBER}
           prompt={<>You plot outcome against hours of treatment for 240 patients and the fitted slope is clearly negative: more hours, worse outcomes. You then split the same points by clinic. What are the four within-clinic slopes most likely to look like?</>}
           options={[
             "Also negative, roughly matching the pooled slope",
@@ -45,7 +44,7 @@ export default function RelationshipsPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={AMBER}
           tryThis={<>Read the pooled slope first and take it seriously — it is a real least-squares fit on all 240 real points. Then split by clinic.</>}
           insight={<>Every single clinic has a positive slope, between <strong>+0.69</strong> and <strong>+0.84</strong>. The pooled fit is <strong>−0.95</strong>. This is not a compromise between the groups or a noisy version of them — it points the other way. Sicker patients are sent to the clinics that give more hours, so &ldquo;hours&rdquo; is partly a measurement of <em>how sick you already were</em>, and pooling lets that dominate.</>}
         >
@@ -61,7 +60,7 @@ export default function RelationshipsPage() {
           only the first is what the naive plot shows.
         </p>
 
-        <Callout color={SKY} title={<>The habit that prevents this</>}>
+        <Callout color={AMBER} title={<>The habit that prevents this</>}>
           Whenever you look at a bivariate relationship, ask: <strong>what determines which rows are at the high
           end of x?</strong> If the answer is anything other than &ldquo;chance&rdquo;, you have a confound, and
           the relationship you are looking at is partly a description of that selection process. Grouping
@@ -118,8 +117,8 @@ export default function RelationshipsPage() {
         </ol>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/one-variable-at-a-time", label: <>← One variable at a time</> }}
-          next={{ href: "/learn/data-workflow/sanity-checks", label: <>Next up · Sanity checks that catch disasters →</> }}
+          prev={{ href: "/learn/data-workflow/one-variable-at-a-time", label: "One variable at a time" }}
+          next={{ href: "/learn/data-workflow/sanity-checks", label: "Sanity checks that catch disasters" }}
         />
       </div>
     </article>

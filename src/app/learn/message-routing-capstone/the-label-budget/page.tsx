@@ -73,8 +73,7 @@ export default function TheLabelBudgetPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 6 · Build the system around the model", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 6 · Build the system around the model"]}
         title={<>The label budget: what a new forum needs before the router can file it</>}
         intro={<>
           Forums open. Until the router has learned a new one, a person files its threads by hand. This page measures
@@ -271,8 +270,8 @@ export default function TheLabelBudgetPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/automate-or-hand-off`, label: <>← Automate or hand off</> }}
-          next={{ href: `${R}/when-the-world-changes`, label: <>Next up · When the world changes →</> }}
+          prev={{ href: "/learn/message-routing-capstone/automate-or-hand-off", label: "Automate or hand off" }}
+          next={{ href: "/learn/message-routing-capstone/when-the-world-changes", label: "When the world changes" }}
         />
       </div>
     </article>

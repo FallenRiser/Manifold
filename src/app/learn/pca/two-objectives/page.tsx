@@ -55,8 +55,7 @@ export default function TwoObjectivesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Theory"]}
         title={<>Two objectives, one answer</>}
         intro={<>You&rsquo;ve now seen PCA defined two ways: maximise the variance you keep, and minimise the error you
           leave behind. It&rsquo;s natural to ask which is the &ldquo;true&rdquo; definition. The answer is that they
@@ -66,7 +65,7 @@ export default function TwoObjectivesPage() {
       <div className="lesson">
         <h2>Pythagoras, summed over the dataset</h2>
         <p>
-          Take one centered point <M>{String.raw`x_i`}</M> and a candidate unit direction <M>v</M>. Drop a
+          Take one centred point <M>{String.raw`x_i`}</M> and a candidate unit direction <M>v</M>. Drop a
           perpendicular from the point to the line through the mean. That splits the point&rsquo;s displacement into
           two perpendicular pieces: the part <em>along</em> the line (its projection, the score) and the part{" "}
           <em>off</em> the line (the residual). Because they meet at a right angle, Pythagoras applies exactly:
@@ -102,8 +101,8 @@ export default function TwoObjectivesPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/pca/linear-autoencoder", label: <>← PCA is a linear autoencoder</> }}
-          next={{ href: "/learn/pca/rayleigh-and-eigen", label: <>Next up · The Rayleigh quotient &amp; why eigenvectors →</> }}
+          prev={{ href: "/learn/pca/by-hand", label: "Principal components by hand" }}
+          next={{ href: "/learn/pca/rayleigh-and-eigen", label: "The Rayleigh quotient & why eigenvectors" }}
         />
       </div>
     </article>

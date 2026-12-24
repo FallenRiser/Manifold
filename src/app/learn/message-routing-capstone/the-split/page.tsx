@@ -46,8 +46,7 @@ export default function TheSplitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>The split that predicts the future</>}
         intro={<>
           Every choice from here on, the model, its settings, its features, its threshold, is made by testing
@@ -195,8 +194,8 @@ export default function TheSplitPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/closing-the-channels`, label: <>← Closing the channels</> }}
-          next={{ href: `${R}/the-metric`, label: <>Next up · The metric, on the right posts →</> }}
+          prev={{ href: "/learn/message-routing-capstone/closing-the-channels", label: "Closing the channels" }}
+          next={{ href: "/learn/message-routing-capstone/the-metric", label: "The metric, on the right posts" }}
         />
       </div>
     </article>

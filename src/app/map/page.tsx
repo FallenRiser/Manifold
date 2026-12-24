@@ -123,7 +123,7 @@ export default function MapPage() {
             <h2 className="chapter-title">{sec.title}</h2>
             <p className="chapter-sub">{sec.sub}</p>
           </Reveal>
-          <Shelf groups={[...sec.groups]} unit={sec.unit} quiet={sec.unit === "chapters"} />
+          <Shelf groups={[...sec.groups]} unit={sec.unit} />
         </section>
       ))}
       </div>

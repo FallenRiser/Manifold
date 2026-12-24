@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
-import { SweepCurve } from "@/components/figures/SweepCurve";
 import { WIDTH_SWEEP } from "@/components/figures/arch/data";
 import { PredictPrompt } from "@/components/PredictPrompt";
+import { SweepCurve } from "@/components/figures/SweepCurve";
 
 export const metadata = {
   title: "The width plateau — Manifold",
@@ -13,7 +11,6 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const SWEEP: { w: number; test: string; params: string }[] = [
   { w: 2,   test: "0.793", params: "15" },
@@ -40,8 +37,7 @@ export default function TheWidthPlateauPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Width", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The width plateau</>}
         intro={<>The most expensive way to waste compute in architecture search is to keep
           doubling a width that stopped mattering three doublings ago. The plateau is not a
@@ -291,8 +287,8 @@ export default function TheWidthPlateauPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/universal-approximation", label: <>← Universal approximation, honestly</> }}
-          next={{ href: "/learn/architecture-design/when-to-go-wider", label: <>Next up · When to go wider →</> }}
+          prev={{ href: "/learn/architecture-design/universal-approximation", label: "Universal approximation, honestly" }}
+          next={{ href: "/learn/architecture-design/when-to-go-wider", label: "When to go wider" }}
         />
       </div>
     </article>

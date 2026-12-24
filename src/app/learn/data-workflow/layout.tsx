@@ -13,7 +13,7 @@ export default function DataWorkflowLayout({
         <TrackSidebar
           track={DW_TRACK}
           title="The data workflow"
-          accent="var(--c-metrics)"
+          accent="var(--c-data)"
           done={DW_DONE}
           total={DW_TOTAL}
         />

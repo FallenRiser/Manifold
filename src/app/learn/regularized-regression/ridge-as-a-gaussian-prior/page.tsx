@@ -13,8 +13,7 @@ export default function RidgePriorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Ridge as a Gaussian prior (MAP)</>}
         intro={<>
           The penalty has felt a little arbitrary — why squared coefficients, why that exact form? The Bayesian
@@ -61,7 +60,7 @@ export default function RidgePriorPage() {
         </p>
 
         <Callout color="var(--c-regression)" title={<>Why this is more than a curiosity</>}>
-          The Bayesian lens reframes regularization as <strong>encoding prior knowledge</strong>, and unifies
+          The Bayesian lens reframes regularisation as <strong>encoding prior knowledge</strong>, and unifies
             the whole family: a different prior gives a different penalty. The Gaussian prior&rsquo;s smooth bell
             shape — most mass near zero but with light tails and no spike at zero — is exactly why ridge shrinks
             everything but zeroes nothing. Swap in a sharply-peaked prior and you get sparsity, which is the
@@ -71,7 +70,10 @@ export default function RidgePriorPage() {
         <h2>Verify MAP equals ridge numerically</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/which-when", label: <>← Ridge vs Lasso vs Elastic-net</> }} next={{ href: "/learn/regularized-regression/lasso-as-a-laplace-prior", label: <>Next up · Lasso as a Laplace prior →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/which-when", label: "Ridge vs Lasso vs Elastic-net: which when" }}
+          next={{ href: "/learn/regularized-regression/lasso-as-a-laplace-prior", label: "Lasso as a Laplace prior (MAP)" }}
+        />
       </div>
     </article>
   );

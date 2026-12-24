@@ -27,8 +27,7 @@ export default function QuadraticFormsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Quadratic forms</>}
         intro={<>On a mountain pass you stand at the lowest point of the ridge and the highest point of the road, both at once. How can a formula tell you that it&rsquo;s a pass?</>}
       />
@@ -319,8 +318,8 @@ export default function QuadraticFormsPage() {
         <Practice accent={LIME} problems={QUADRATIC_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/projections", label: <>← Projections and idempotent matrices</> }}
-          next={{ href: "/learn/math-foundations/partitioned-matrices", label: <>Next up · Partitioned matrices →</> }}
+          prev={{ href: "/learn/math-foundations/projections", label: "Projections and idempotent matrices" }}
+          next={{ href: "/learn/math-foundations/partitioned-matrices", label: "Partitioned matrices" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: principal component analysis looks for the direction in which the data varies most. That&rsquo;s{" "}

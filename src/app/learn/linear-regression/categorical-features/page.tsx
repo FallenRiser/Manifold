@@ -55,8 +55,7 @@ print(f"Baseline (rural) intercept: \${model.intercept_:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Categorical features</>}
         intro={<>
           Linear regression does matrix multiplication. Categories like "Europe"
@@ -169,7 +168,10 @@ print(f"Baseline (rural) intercept: \${model.intercept_:.0f}k")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/feature-scaling", label: <>← Feature scaling</> }} next={{ href: "/learn/linear-regression/polynomial-and-interaction-terms", label: <>Next up · Polynomial &amp; interaction terms →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/feature-scaling", label: "Feature scaling" }}
+          next={{ href: "/learn/linear-regression/polynomial-and-interaction-terms", label: "Polynomial & interaction terms" }}
+        />
       </div>
 
     </article>

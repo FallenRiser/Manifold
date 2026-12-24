@@ -24,8 +24,7 @@ export default function FindingKeysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Finding every key</>}
         intro={<>A table has ten columns and eight rules. There are 1,023 sets of columns that might be a key. You need all the real ones, and you have a pencil. Where do you start?</>}
       />
@@ -271,8 +270,8 @@ export default function FindingKeysPage() {
         <Practice accent={SKY} problems={CANDIDATE_KEY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/functional-dependencies", label: <>← Functional dependencies</> }}
-          next={{ href: "/learn/databases/normal-forms", label: <>Next up · Normal forms →</> }}
+          prev={{ href: "/learn/databases/functional-dependencies", label: "Functional dependencies" }}
+          next={{ href: "/learn/databases/normal-forms", label: "Normal forms" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: &ldquo;which columns pin down one row?&rdquo; is the first thing to ask about any new dataset. If you get it wrong, the same customer ends up in training and test. See{" "}

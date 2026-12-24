@@ -1,7 +1,8 @@
 """Audit of the site against the DA exam. The syllabus comes first; the past papers test it for depth.
 
     python scripts/exam_audit.py            print the summary
-    python scripts/exam_audit.py --write    also regenerate docs/exam-audit.md, and the tables in docs/exam-plan.md
+    python scripts/exam_audit.py --write    also regenerate docs/exam-audit.md, the tables in docs/exam-plan.md, and
+                                            src/data/route.json, which the study route on the site is drawn from
 
 What has to be taught is in exam_syllabus.py: every syllabus phrase, broken into skills, each with a page.
 This file adds the depth test: every question from the three real papers, and the page that must prepare you for it.
@@ -19,10 +20,10 @@ row:  number | section | level | coverage | what it tests | where
             step is not), N not on the site. A question whose page has been built since counts as taught.
   where     an existing route for T, a page id from exam_syllabus.py for S and N
 """
-import os, re, sys
+import json, os, re, sys
 from collections import Counter, defaultdict
 
-from exam_syllabus import BUILT, CALENDAR, PAGES, SYL
+from exam_syllabus import BUILT, CALENDAR, LAST, PAGES, PHASES, ROUTE, SYL
 
 SEC = {"P": "Probability & statistics", "L": "Linear algebra", "C": "Calculus & optimisation",
        "D": "Programming & algorithms", "B": "Databases & warehousing", "M": "Machine learning",
@@ -335,6 +336,43 @@ def calendar():
     return "\n\n".join(out)
 
 
+def route():
+    """The calendar as data for the site: phases of days, each with its pages. No dates, no exam, and the number of problems on
+    every page counted from its content module."""
+    import math_check
+    module = {p.removeprefix("src/app/learn/").removesuffix("/page.tsx"): m for m, p in ((math_check.MODULES[k], q) for k, q in math_check.PAGES.items())}
+    title = lambda r: re.search(r'title:\s*"([^"]+)"', open(file(r), encoding="utf-8").read())[1].split(" — ")[0]
+    count = lambda r: len(re.findall(r'\bid:\s*"', open(os.path.join(ROOT, module[r]), encoding="utf-8").read()))
+    phases, day = [], 0
+    for l in CALENDAR.strip().splitlines():
+        if "|" not in l:
+            phases.append(dict(title=PHASES[len(phases)], days=[])); continue
+        day += 1
+        name, maths, comp, note = (l + "|||").split("|")[:4]
+        d = dict(day=day)
+        for k, ids in (("maths", maths), ("computing", comp)):
+            d[k] = [dict(href="/learn/" + BUILT[i], title=pages[i]["title"], problems=count(BUILT[i]),
+                         read=[dict(href="/learn/" + r, title=title(r)) for x in phrases if pages[i]["sec"] == "M" and x["pages"][-1] == i for r in x["now"]])
+                    for i in ids.split()]
+        sets = re.findall(r"\[([^\]]+)\]\(\.\./src/app(/learn/[^)]+)/page\.tsx\)", note)
+        d["tasks"] = [dict(text=ROUTE[name].replace("'", "’"))] if name in ROUTE else [dict(text=f"Mixed set: {n}", href=h) for n, h in sets]
+        assert bool(note) == bool(d["tasks"]), name
+        phases[-1]["days"].append(d)
+    phases.append(dict(title=PHASES[len(phases)], days=[]))
+    for l in LAST.strip().splitlines():
+        n, text, href = (l + "|").split("|")[:3]
+        for _ in range(int(n)):
+            day += 1
+            phases[-1]["days"].append(dict(day=day, maths=[], computing=[], tasks=[dict(text=text.replace("'", "’"), **({"href": href} if href else {}))]))
+    seen = [p["href"] for f in phases for d in f["days"] for k in ("maths", "computing") for p in d[k]]
+    assert len(seen) == len(set(seen)) == len(pages) and len(PHASES) == len(phases)
+    p = os.path.join(ROOT, "src", "data", "route.json")
+    with open(p + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(phases, ensure_ascii=False, indent=1) + "\n")
+    os.replace(p + ".tmp", p)
+    print("wrote", p, day, "days")
+
+
 GROUPS = [("ALG", "Programming & algorithms", "Its own track"), ("PR", "Probability", "Math foundations, rebuilt"),
           ("ST", "Statistics", "The statistical inference track, built earlier"), ("LA", "Linear algebra", "Math foundations, rebuilt"),
           ("CA", "Calculus", "Math foundations, rebuilt"), ("DB", "Databases", "New track"),
@@ -345,7 +383,7 @@ def groups():
     own = {g: [i for i in pages if i.rstrip("0123456789") == g] for g, _, _ in GROUPS}
     assert sum(map(len, own.values())) == len(pages)
     left = sum(1 for p in pages.values() if not p["built"])
-    return table(["Group", "Pages", "Ready", "Where it lives"], [[f"{n} ({g})", len(own[g]), sum(i in BUILT for i in own[g]), w] for g, n, w in GROUPS]) + f"\n\n**{left} pages to go.**"
+    return table(["Group", "Pages", "Ready", "Where it lives"], [[f"{n} ({g})", len(own[g]), sum(i in BUILT for i in own[g]), w] for g, n, w in GROUPS]) + (f"\n\n**{left} pages to go.**" if left else "\n\n**Every page on the list is built.**")
 
 
 def fill(name, text):
@@ -404,6 +442,7 @@ def write():
         f.write("\n\n".join(d) + "\n")
     os.replace(p + ".tmp", p)
     print("wrote", p)
+    route()
 
 
 if __name__ == "__main__":

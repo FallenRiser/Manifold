@@ -6,18 +6,17 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Why shrinkage beats OLS (James–Stein) — Manifold",
   description:
-    "Stein's paradox: when estimating three or more quantities at once, shrinking them toward a common point always beats the obvious unbiased estimate. It's the deep reason regularization works.",
+    "Stein's paradox: when estimating three or more quantities at once, shrinking them toward a common point always beats the obvious unbiased estimate. It's the deep reason regularisation works.",
 };
 
 export default function JamesSteinPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Why shrinkage beats OLS (James–Stein)</>}
         intro={<>
-          The deepest justification for regularization is a result so counterintuitive it&rsquo;s called a paradox.
+          The deepest justification for regularisation is a result so counterintuitive it&rsquo;s called a paradox.
         Shrinkage isn&rsquo;t just a useful heuristic — for estimating several things at once, it is provably,
         unavoidably better than not shrinking.
         </>}
@@ -63,7 +62,7 @@ export default function JamesSteinPage() {
           and it&rsquo;s closely related to the James–Stein estimator. The paradox is the theoretical bedrock under
           everything in this track: it says that when you&rsquo;re estimating many parameters (every nontrivial
           regression), the unbiased OLS estimate is <em>not</em> the one with lowest expected error, and a shrunk
-          estimate can dominate it. Regularization isn&rsquo;t settling for a worse-but-simpler model — for{" "}
+          estimate can dominate it. Regularisation isn&rsquo;t settling for a worse-but-simpler model — for{" "}
           <M>{String.raw`p \ge 3`}</M> it can be strictly better, full stop.
         </p>
 
@@ -71,13 +70,16 @@ export default function JamesSteinPage() {
         <ul style={ul}>
           <li><strong>Unbiased is not optimal.</strong> Gauss–Markov optimality of OLS is only <em>among unbiased</em> estimators — a small club, and not the one you want to be in.</li>
           <li><strong>Shrinkage is principled, not a hack.</strong> There&rsquo;s a theorem, not just an intuition, behind &ldquo;pull the coefficients in.&rdquo;</li>
-          <li><strong>The more parameters, the more shrinkage helps.</strong> High-dimensional problems are exactly where the gain is largest — which is why regularization is indispensable there.</li>
+          <li><strong>The more parameters, the more shrinkage helps.</strong> High-dimensional problems are exactly where the gain is largest — which is why regularisation is indispensable there.</li>
         </ul>
 
         <h2>See the paradox in a simulation</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/degrees-of-freedom", label: <>← Degrees of freedom &amp; effective complexity</> }} next={{ href: "/learn/california-housing-capstone", label: <>Next up · Capstone: California housing →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/degrees-of-freedom", label: "Degrees of freedom & effective complexity" }}
+          next={{ href: "/learn/california-housing-capstone", label: "Capstone: California housing" }}
+        />
       </div>
     </article>
   );

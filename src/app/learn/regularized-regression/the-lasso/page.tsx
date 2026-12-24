@@ -14,8 +14,7 @@ export default function LassoPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The Lasso</>}
         intro={<>
           The Lasso makes one small-looking change to ridge — penalise the absolute value of the coefficients
@@ -72,7 +71,10 @@ export default function LassoPage() {
         <h2>One parameter change in code</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/choosing-lambda", label: <>← Choosing λ</> }} next={{ href: "/learn/regularized-regression/why-l1-creates-sparsity", label: <>Next up · Why L1 creates sparsity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/choosing-lambda", label: "Choosing λ" }}
+          next={{ href: "/learn/regularized-regression/why-l1-creates-sparsity", label: "Why L1 creates sparsity" }}
+        />
       </div>
     </article>
   );

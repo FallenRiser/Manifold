@@ -16,8 +16,7 @@ export default function BregmanPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Information theory", "Theory"]}
         title={<>Bregman divergences</>}
         intro={<>A closing idea that ties the whole track together. Squared error (from{" "}
           <Link href="/learn/math-foundations/spd-matrices" style={link}>linear algebra</Link>) and KL divergence (from
@@ -52,13 +51,13 @@ export default function BregmanPage() {
         <p>
           So squared error and cross-entropy — the two losses you meet first — aren&rsquo;t a coincidence of separate
           fields. They&rsquo;re the same object with a different convex generator. That&rsquo;s why they share
-          properties: for both, the <em>mean</em> is the minimizer of the average divergence, which is exactly why
-          predicting the mean minimizes MSE and predicting the average distribution minimizes cross-entropy.
+          properties: for both, the <em>mean</em> is the minimiser of the average divergence, which is exactly why
+          predicting the mean minimises MSE and predicting the average distribution minimises cross-entropy.
         </p>
 
         <Callout color={LIME} title={<>The unifying picture</>}>
           Convexity (calculus) provides the generator; the divergence it induces measures &ldquo;how wrong&rdquo;
-          (probability &amp; information); and the minimizer is an average (statistics). Bregman divergences sit at the
+          (probability &amp; information); and the minimiser is an average (statistics). Bregman divergences sit at the
           confluence of every strand in this track — a fitting place to end, because it shows the pieces were never
           separate subjects, just different views of the same mathematics.
         </Callout>
@@ -69,12 +68,12 @@ export default function BregmanPage() {
           questions={[
             {
               q: <>Across the linear-algebra strand, the deepest single idea was that a matrix is best understood as…</>,
-              options: ["a grid of numbers to memorize", "a transformation that moves space", "always invertible"],
+              options: ["a grid of numbers to memorise", "a transformation that moves space", "always invertible"],
               answer: 1,
               explain: <>Matrix-as-motion makes eigenvectors (unmoved directions), the determinant (area scale), and the SVD (rotate–scale–rotate) all intuitive.</>,
             },
             {
-              q: <>Why is a convex loss so desirable to optimize?</>,
+              q: <>Why is a convex loss so desirable to optimise?</>,
               options: ["it trains faster always", "every local minimum is global, so gradient descent can't get trapped", "it needs no learning rate"],
               answer: 1,
               explain: <>One bowl, one minimum — downhill always leads to the best answer, the guarantee non-convex (neural) losses lack.</>,
@@ -99,8 +98,8 @@ export default function BregmanPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/mutual-information", label: <>← Mutual information</> }}
-          next={{ href: "/learn/math-foundations", label: <>Back to the Math foundations hub →</> }}
+          prev={{ href: "/learn/math-foundations/mutual-information", label: "Mutual information" }}
+          next={{ href: "/learn/statistical-inference", label: "Statistical inference", lead: "Next track:" }}
         />
       </div>
     </article>

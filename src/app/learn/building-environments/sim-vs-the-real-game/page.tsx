@@ -17,8 +17,7 @@ export default function SimVsReal() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 13 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Sim vs the real game</>}
         intro={<>This world was built to imitate a Soulslike boss fight, and the imitation is good enough that the
           skills have the right names — spacing, timing, punishing a recovery. The last page of a world should say
@@ -158,8 +157,8 @@ export default function SimVsReal() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/reading-a-policy", label: <>&larr; Reading a policy off its buttons</> }}
-          next={{ href: "/learn/building-environments/three-worlds-one-pipeline", label: <>Three worlds, one pipeline →</> }}
+          prev={{ href: "/learn/building-environments/reading-a-policy", label: "Reading a policy off its buttons" }}
+          next={{ href: "/learn/building-environments/three-worlds-one-pipeline", label: "Three worlds, one pipeline" }}
         />
       </div>
     </article>

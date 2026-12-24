@@ -20,8 +20,7 @@ export default function AGridYouCanVectorise() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>A grid you can vectorise</>}
         intro={<>The fire you wrote is right, and it is a Python loop over every cell. An agent needs hundreds of thousands
           of steps, and the environment runs on the CPU, one step at a time, while the agent waits. This page makes the
@@ -279,8 +278,8 @@ batch size   world-ticks per second
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/coupled-clocks", label: <>← Coupled clocks</> }}
-          next={{ href: "/learn/building-environments/invariants-and-property-tests", label: <>Invariants and property tests →</> }}
+          prev={{ href: "/learn/building-environments/coupled-clocks", label: "Coupled clocks" }}
+          next={{ href: "/learn/building-environments/invariants-and-property-tests", label: "Invariants and property tests" }}
         />
       </div>
     </article>

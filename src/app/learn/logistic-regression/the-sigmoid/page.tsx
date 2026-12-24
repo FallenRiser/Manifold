@@ -13,8 +13,7 @@ export default function TheSigmoidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The sigmoid</>}
         intro={<>
           Of all the S-shaped curves in the world, why this one? Because the sigmoid isn&rsquo;t an
@@ -85,8 +84,8 @@ export default function TheSigmoidPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression", label: <>← From numbers to categories</> }}
-          next={{ href: "/learn/logistic-regression/the-decision-boundary", label: <>Next up · The decision boundary →</> }}
+          prev={{ href: "/learn/logistic-regression", label: "From numbers to categories" }}
+          next={{ href: "/learn/logistic-regression/the-decision-boundary", label: "The decision boundary" }}
         />
       </div>
     </article>

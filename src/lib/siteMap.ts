@@ -3,7 +3,7 @@ import { NEO_TOTAL } from "./neoCapstoneTrack";
 import { RL_CAP_TOTAL } from "./rlCapstoneTrack";
 import { ROUTING_TOTAL } from "./routingCapstoneTrack";
 
-// `partial` = the track is live but its outline is not fully built yet; /map
+// `partial` = the track is live but its outline is not fully built yet, or it's only a page of another track; /map
 // must say so rather than present it like a finished track (PROJECT.md §10.5).
 export type Track = { title: string; href?: string; partial?: boolean };
 export type Group = { name: string; color: string; blurb: string; tracks: Track[] };
@@ -104,7 +104,7 @@ export const FAMILIES: Group[] = [
     blurb: "Predict a category, and learn where the boundary goes.",
     tracks: [
       { title: "Logistic regression", href: "/learn/logistic-regression" },
-      { title: "k-Nearest Neighbors", href: "/learn/k-nearest-neighbors" },
+      { title: "k-Nearest Neighbours", href: "/learn/k-nearest-neighbors" },
       { title: "Naive Bayes", href: "/learn/naive-bayes" },
       { title: "Support Vector Machines", href: "/learn/support-vector-machines" },
       { title: "Kernel methods" },
@@ -129,7 +129,7 @@ export const FAMILIES: Group[] = [
     blurb: "Unsupervised learning — find structure when there are no labels at all.",
     tracks: [
       { title: "k-Means (& k-Means++)", href: "/learn/k-means" },
-      { title: "Hierarchical clustering" },
+      { title: "Hierarchical clustering", href: "/learn/k-means/hierarchical-clustering", partial: true },
       { title: "DBSCAN & density-based" },
       { title: "Gaussian mixtures & EM" },
     ],
@@ -179,7 +179,7 @@ export const FAMILIES: Group[] = [
 export const PILLARS: Group[] = [
   {
     name: "The data workflow",
-    color: "var(--c-metrics)",
+    color: "var(--c-data)",
     blurb: "Given raw data, what do you actually do — step by step? (See the capstones above for the whole arc, end to end.)",
     tracks: [
       { title: "Framing the problem", href: "/learn/data-workflow" },
@@ -208,9 +208,9 @@ export const PILLARS: Group[] = [
     blurb: "Capacity, overfitting, and choosing among models.",
     tracks: [
       { title: "Estimation vs approximation error", href: "/learn/model-selection/approximation-vs-estimation" },
-      { title: "ERM & structural risk minimization", href: "/learn/model-selection/structural-risk-minimization" },
+      { title: "ERM & structural risk minimisation", href: "/learn/model-selection/structural-risk-minimization" },
       { title: "Cross-validation", href: "/learn/model-selection/cross-validation" },
-      { title: "Regularization as capacity control", href: "/learn/model-selection/regularization-as-capacity" },
+      { title: "Regularisation as capacity control", href: "/learn/model-selection/regularization-as-capacity" },
     ],
   },
 ];
@@ -222,7 +222,7 @@ export const FOUNDATIONS: Group[] = [
     blurb: "Tier 0 — the maths under everything, built from scratch and linked when needed.",
     tracks: [
       { title: "Linear algebra", href: "/learn/math-foundations/vectors" },
-      { title: "Calculus & convex optimization", href: "/learn/math-foundations/functions-and-growth" },
+      { title: "Calculus & convex optimisation", href: "/learn/math-foundations/functions-and-growth" },
       { title: "Probability", href: "/learn/math-foundations/counting" },
       { title: "Concentration inequalities", href: "/learn/math-foundations/markov-chebyshev" },
       { title: "Information theory", href: "/learn/math-foundations/entropy" },
@@ -230,7 +230,7 @@ export const FOUNDATIONS: Group[] = [
   },
   {
     name: "Statistical inference",
-    color: "var(--c-fundamentals)",
+    color: "var(--c-inference)",
     blurb: "Is the number real? Intervals and tests, for the scores your models report.",
     tracks: [
       { title: "Sample and population", href: "/learn/statistical-inference" },
@@ -242,7 +242,7 @@ export const FOUNDATIONS: Group[] = [
   },
   {
     name: "Programming & algorithms",
-    color: "var(--c-metrics)",
+    color: "var(--c-code)",
     blurb: "Read any code by hand, know what it costs, and know the structures underneath.",
     tracks: [
       { title: "Reading Python", href: "/learn/programming-and-algorithms" },
@@ -260,7 +260,28 @@ export const FOUNDATIONS: Group[] = [
       { title: "Relational algebra & SQL", href: "/learn/databases/relational-algebra" },
       { title: "Normal forms", href: "/learn/databases/functional-dependencies" },
       { title: "Storage & indexes", href: "/learn/databases/file-organisation" },
-      { title: "Data warehouses" },
+      { title: "Preparing data & warehouses", href: "/learn/databases/types-and-scaling" },
+    ],
+  },
+  {
+    name: "Search & reasoning",
+    color: "var(--c-theory)",
+    blurb: "Find the way out of a maze, beat an opponent, and draw conclusions you can defend.",
+    tracks: [
+      { title: "Finding a way", href: "/learn/search-and-reasoning" },
+      { title: "Playing against someone", href: "/learn/search-and-reasoning/minimax" },
+      { title: "Logic", href: "/learn/search-and-reasoning/propositional-logic" },
+      { title: "Reasoning when you're not sure", href: "/learn/search-and-reasoning/bayesian-networks" },
+    ],
+  },
+  {
+    name: "Revision",
+    color: "var(--c-fundamentals)",
+    blurb: "One route through seven subjects, two full papers against the clock, and a page to reread for each.",
+    tracks: [
+      { title: "The study route", href: "/learn/revision" },
+      { title: "Two timed papers", href: "/learn/revision/paper-one" },
+      { title: "Seven one-page summaries", href: "/learn/revision/probability-and-statistics" },
     ],
   },
   {
@@ -268,7 +289,7 @@ export const FOUNDATIONS: Group[] = [
     color: "var(--c-theory)",
     blurb: "Tier 3 — the guarantees behind why learning works.",
     tracks: [
-      { title: "Generalization: the central question", href: "/learn/learning-theory" },
+      { title: "Generalisation: the central question", href: "/learn/learning-theory" },
       { title: "The PAC framework", href: "/learn/learning-theory/pac-learnability" },
       { title: "Rademacher complexity & VC-dimension", href: "/learn/learning-theory/vc-dimension" },
       { title: "Margin theory", href: "/learn/learning-theory/margins" },
@@ -276,8 +297,8 @@ export const FOUNDATIONS: Group[] = [
     ],
   },
   {
-    name: "Optimization",
-    color: "var(--c-fundamentals)",
+    name: "Optimisation",
+    color: "var(--c-data)",
     blurb: "The engine under almost every model you'll train.",
     tracks: [
       { title: "Gradient descent" },

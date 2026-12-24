@@ -22,8 +22,7 @@ export default function TileCoding() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Coarse coding &amp; tile coding</>}
         intro={<>The resolution dial had a flaw: coarse groups generalise broadly but can only draw a staircase,
           fine groups draw sharply but barely share. You could not have both. Let the groups <em>overlap</em> and
@@ -168,8 +167,8 @@ export default function TileCoding() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/state-aggregation", label: <>← The resolution dial</> }}
-          next={{ href: "/learn/function-approximation/semi-gradient-td", label: <>Next · Semi-gradient TD(0) →</> }}
+          prev={{ href: "/learn/function-approximation/state-aggregation", label: "The resolution dial" }}
+          next={{ href: "/learn/function-approximation/semi-gradient-td", label: "Semi-gradient TD(0)" }}
         />
       </div>
     </article>

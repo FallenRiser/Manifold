@@ -37,11 +37,7 @@ print("accuracy:", round(accuracy_score(y_test, mnb.predict(X_test)), 3))`;
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Naive Bayes for text</>}
         intro={<>Naive Bayes has one domain where it is not a curiosity but a genuine first choice: text.
           Documents are exactly the high-dimensional, sparse, count-valued data the multinomial model was built
@@ -149,8 +145,8 @@ print("accuracy:", round(accuracy_score(y_test, mnb.predict(X_test)), 3))`;
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/log-space", label: <>&larr; Working in log-space</> }}
-          next={{ href: "/learn/naive-bayes/calibration", label: <>Next up &middot; Calibration: probabilities you cannot trust &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/log-space", label: "Working in log-space" }}
+          next={{ href: "/learn/naive-bayes/calibration", label: "Calibration: probabilities you cannot trust" }}
         />
       </div>
     </article>

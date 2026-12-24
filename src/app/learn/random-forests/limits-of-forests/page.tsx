@@ -16,8 +16,7 @@ export default function LimitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Bias &amp; the limits of forests</>}
         intro={<>
           A random forest is a variance-reduction machine, and it&rsquo;s superb at that one job. But the
@@ -112,8 +111,8 @@ export default function LimitsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/strength-and-correlation", label: <>← Strength & correlation</> }}
-          next={{ href: "/learn/random-forests/proximities", label: <>Next up · Proximities, outliers & missing data →</> }}
+          prev={{ href: "/learn/random-forests/strength-and-correlation", label: "Strength & correlation: Breiman's bound" }}
+          next={{ href: "/learn/random-forests/proximities", label: "Proximities, outliers & missing data" }}
         />
       </div>
     </article>

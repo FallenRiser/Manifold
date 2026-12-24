@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -39,8 +38,7 @@ print("max error vs truth:", round(float(np.max(np.abs((V - truth)[nonterm]))), 
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Learning from <em>one step</em></>}
         intro={<>Here is the idea that, more than any other, defines reinforcement learning. Monte Carlo waited for
           the whole episode to hand it a return. Temporal-difference learning refuses to wait: it takes{" "}
@@ -138,7 +136,7 @@ max error vs truth: 0.084`}</CodeOutput>
           </p>
         </Proof>
 
-        <Callout color={GOLD} title={<>Why this is the center of gravity</>}>
+        <Callout color={GOLD} title={<>Why this is the centre of gravity</>}>
           TD learning is model-free (it only samples), it is online (updates every step, works on never-ending
           tasks), and it exploits the Bellman link between a state and its successor (bootstrapping) — the three
           things Monte Carlo could not do at once. Master the update{" "}
@@ -147,8 +145,8 @@ max error vs truth: 0.084`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/the-trouble-with-monte-carlo", label: <>← The trouble with Monte Carlo</> }}
-          next={{ href: "/learn/learning/td-vs-monte-carlo", label: <>Next · TD vs Monte Carlo →</> }}
+          prev={{ href: "/learn/learning/the-trouble-with-monte-carlo", label: "The trouble with Monte Carlo" }}
+          next={{ href: "/learn/learning/td-vs-monte-carlo", label: "TD vs Monte Carlo" }}
         />
       </div>
     </article>

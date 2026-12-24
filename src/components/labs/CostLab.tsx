@@ -65,7 +65,7 @@ export function CostLab() {
           <>A miss is now {ratio}× as costly, so the model should be {ratio === 20 ? "extremely" : "more"} eager to flag:
           the optimal threshold drops to <b style={{ color: "var(--ink)" }}>{tStar.toFixed(2)}</b>, cutting misses to{" "}
           <b style={{ color: "var(--ink)" }}>{fn}</b> while accepting <b style={{ color: "var(--ink)" }}>{fp}</b> false
-          alarms. The formula <M>{`t^* = C_{fp}/(C_{fp}+C_{fn})`}</M> falls straight out of minimizing expected cost —
+          alarms. The formula <M>{`t^* = C_{fp}/(C_{fp}+C_{fn})`}</M> falls straight out of minimising expected cost —
           and it only works because logistic&rsquo;s probabilities are calibrated.</>
         )}
       </div>

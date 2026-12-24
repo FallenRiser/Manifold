@@ -121,7 +121,7 @@ export function Footer() {
           }}
         >
           Set in <em>Instrument Serif</em>, <em>Bricolage Grotesque</em> and <em>Geist</em>, in
-          bottle green and ten bright inks. Every figure is a hand-built SVG; every lab runs real mathematics in
+          bright inks. Every figure is a hand-built SVG; every lab runs real mathematics in
           your browser — least squares, Lloyd&rsquo;s iterations, gradient descent and all. Every
           number quoted in the prose is reproduced by a script that runs the same code you can read.
         </p>

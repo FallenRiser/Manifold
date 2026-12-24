@@ -10,8 +10,7 @@ export default function FailureModeGalleryPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild", color: "var(--good)" }]}
-        time="about 3 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Failure-mode gallery</>}
         intro={<>
           Congratulations. You've made it to the end. Before you go out and build
@@ -32,14 +31,17 @@ export default function FailureModeGalleryPage() {
             body="You find a strong positive coefficient showing that 'Ice cream sales' cause 'Drowning deaths'. You failed to include 'Temperature' in your model. When an unmeasured third variable causes both X and Y, your coefficients will capture the spurious correlation. OLS cannot save you from bad experimental design." />
 
           <FailureCard title="4. The p-Hacking Trap (Data Dredging)" color="var(--c-neural)"
-            body="You throw 200 random, useless features into a model. You look at the p-values. About 10 of them will be 'statistically significant' (p < 0.05) by pure random chance. You write a paper claiming you've discovered a new phenomenon. This is a statistical crime. Use Bonferroni corrections or regularization." />
+            body="You throw 200 random, useless features into a model. You look at the p-values. About 10 of them will be 'statistically significant' (p < 0.05) by pure random chance. You write a paper claiming you've discovered a new phenomenon. This is a statistical crime. Use Bonferroni corrections or regularisation." />
 
           <FailureCard title="5. The R² Obsession" color="var(--ink)"
             body="You delete massive, highly-leveraged true outliers from your dataset simply because 'it made my R² go up from 0.6 to 0.8'. You have built a model that is beautifully accurate at predicting a fake, sanitized version of reality." />
             
         </div>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/when-to-use-it", label: <>← When to use it</> }} next={{ href: "/learn/linear-regression/end-to-end-worked-case", label: <>Next up · End-to-end worked case →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/when-to-use-it", label: "When to use it" }}
+          next={{ href: "/learn/linear-regression/end-to-end-worked-case", label: "End-to-end: Overview" }}
+        />
       </div>
     </article>
   );

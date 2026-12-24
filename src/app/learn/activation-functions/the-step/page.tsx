@@ -16,8 +16,7 @@ export default function StepPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The squashing era", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 6 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The step, and why it could not be trained</>}
         intro={<>The perceptron&rsquo;s activation was a step: fire or do not. It is the most natural model of a
           neuron on this track and the only function here that backpropagation cannot use at all — for a reason that
@@ -139,8 +138,8 @@ export default function StepPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/where-your-units-sit", label: <>← Saturation</> }}
-          next={{ href: "/learn/activation-functions/sigmoid", label: <>Next up · Sigmoid →</> }}
+          prev={{ href: "/learn/activation-functions/where-your-units-sit", label: "Where your units actually sit" }}
+          next={{ href: "/learn/activation-functions/sigmoid", label: "Sigmoid" }}
         />
       </div>
     </article>

@@ -46,8 +46,7 @@ print("means shape  :", nb.theta_.shape)   # (3 classes, 13 features)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Gaussian Naive Bayes</>}
         intro={<>The last page showed the boundary can curve. Now meet the flavour that draws it. Naive Bayes
           needs one concrete thing: a model for how each class <em>generates</em> a feature. When the features
@@ -194,8 +193,8 @@ print("means shape  :", nb.theta_.shape)   # (3 classes, 13 features)`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/the-decision-boundary", label: <>← The decision boundary</> }}
-          next={{ href: "/learn/naive-bayes/multinomial-nb", label: <>Next up · Multinomial Naive Bayes →</> }}
+          prev={{ href: "/learn/naive-bayes/the-decision-boundary", label: "The decision boundary" }}
+          next={{ href: "/learn/naive-bayes/multinomial-nb", label: "Multinomial Naive Bayes" }}
         />
       </div>
     </article>

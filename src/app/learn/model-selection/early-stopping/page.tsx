@@ -15,10 +15,9 @@ export default function EarlyStoppingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Early stopping</>}
-        intro={<>The cheapest regularizer there is, and the one most often described as merely pragmatic. It is
+        intro={<>The cheapest regulariser there is, and the one most often described as merely pragmatic. It is
           capacity control in the same sense as <M>{String.raw`\lambda`}</M> — with a theorem attached.</>}
       />
 
@@ -50,7 +49,7 @@ export default function EarlyStoppingPage() {
           so far, so a single training example&rsquo;s total influence is bounded by how many times it was
           visited. Combined with{" "}
           <Link href="/learn/learning-theory/stability-implies-generalization" style={link}>stability implies
-          generalization</Link>:
+          generalisation</Link>:
         </p>
         <MathBlock>{String.raw`\text{generalization gap} \;\lesssim\; \beta(t) \quad \text{with } \beta \text{ increasing in } t`}</MathBlock>
         <p>
@@ -77,7 +76,7 @@ export default function EarlyStoppingPage() {
             restore the best checkpoint — restoring matters, since the final weights are not the best ones.
           </li>
           <li>
-            <strong>It composes with other regularizers, and that&rsquo;s a trap.</strong> Early stopping plus
+            <strong>It composes with other regularisers, and that&rsquo;s a trap.</strong> Early stopping plus
             weight decay plus dropout are three dials on one quantity. Tuning them independently can leave you far
             from where you meant to be — the joint-tuning point from the previous page, again.
           </li>
@@ -97,8 +96,8 @@ export default function EarlyStoppingPage() {
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/regularization-as-capacity", label: <>← Regularization as capacity control</> }}
-          next={{ href: "/learn/model-selection/information-criteria", label: <>Next up · AIC, BIC &amp; MDL →</> }}
+          prev={{ href: "/learn/model-selection/regularization-as-capacity", label: "Regularisation as capacity control" }}
+          next={{ href: "/learn/model-selection/information-criteria", label: "Information criteria: AIC, BIC & MDL" }}
         />
       </div>
     </article>

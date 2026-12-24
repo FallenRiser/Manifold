@@ -21,8 +21,7 @@ export default function MountainCarPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Mountain Car: what it actually learned</>}
         intro={<>The learning curve said 136 steps. A learning curve is a summary of an agent that was still
           changing while it was measured. So take the final weights, stop learning, and look at the policy
@@ -184,8 +183,8 @@ frozen weights, 100 starts from the training distribution: 79/100 reach the goal
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/semi-gradient-sarsa", label: <>← Semi-gradient SARSA</> }}
-          next={{ href: "/learn/function-approximation/the-width-dial", label: <>Next · The width dial →</> }}
+          prev={{ href: "/learn/function-approximation/semi-gradient-sarsa", label: "Semi-gradient SARSA" }}
+          next={{ href: "/learn/function-approximation/the-width-dial", label: "The width dial: how far should experience spread?" }}
         />
       </div>
     </article>

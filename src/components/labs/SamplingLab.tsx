@@ -14,7 +14,7 @@ import sd from "@/data/inference/sampling.json";
 
 const D = sd as unknown as { p: number; N: number; k: number; test: number; sizes: number[]; draws: number[][] };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt = (v: number) => v.toLocaleString("en-US");
@@ -63,7 +63,7 @@ export default function SamplingLab() {
   const draw = (k: number) => setM((v) => Math.min(1000, v + k));
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const btn: React.CSSProperties = {
@@ -99,15 +99,15 @@ export default function SamplingLab() {
         <svg viewBox={`0 0 ${PW} ${PH}`} role="img" style={{ width: "100%", height: "auto", display: "block" }}
           aria-label={`histogram of ${m} test-set scores at ${n} cases each, centred on the true accuracy ${D.p.toFixed(3)}`}>
           {/* one standard error either side of the truth */}
-          <line x1={px(D.p - se)} x2={px(D.p + se)} y1={14} y2={14} stroke={LIME} strokeWidth={2} />
-          <line x1={px(D.p - se)} x2={px(D.p - se)} y1={9} y2={19} stroke={LIME} strokeWidth={2} />
-          <line x1={px(D.p + se)} x2={px(D.p + se)} y1={9} y2={19} stroke={LIME} strokeWidth={2} />
+          <line x1={px(D.p - se)} x2={px(D.p + se)} y1={14} y2={14} stroke={MINT} strokeWidth={2} />
+          <line x1={px(D.p - se)} x2={px(D.p - se)} y1={9} y2={19} stroke={MINT} strokeWidth={2} />
+          <line x1={px(D.p + se)} x2={px(D.p + se)} y1={9} y2={19} stroke={MINT} strokeWidth={2} />
           <text x={px(D.p + se) + 6} y={18} fontSize={11} fill="var(--muted)">±1 standard error = {se.toFixed(4)}</text>
 
           {[...bins.entries()].map(([b, c]) => {
             const x0 = px(b * w), x1 = px((b + 1) * w);
             return <rect key={b} x={x0} y={py(c)} width={Math.max(0.8, r1(x1 - x0 - 0.6))} height={r1(BASE - py(c))}
-              fill={LIME} opacity={0.55} />;
+              fill={MINT} opacity={0.55} />;
           })}
           {m > 0 && <path d={curve} fill="none" stroke="var(--muted)" strokeWidth={1.25} strokeDasharray="4 3" />}
 
@@ -126,7 +126,7 @@ export default function SamplingLab() {
           ))}
         </svg>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 12px", fontSize: 11.5, color: "var(--muted)", padding: "0 4px" }}>
-          <span><span aria-hidden style={{ display: "inline-block", width: 10, height: 10, background: LIME, opacity: 0.55, marginRight: 5, verticalAlign: "-1px" }} />test sets with that score</span>
+          <span><span aria-hidden style={{ display: "inline-block", width: 10, height: 10, background: MINT, opacity: 0.55, marginRight: 5, verticalAlign: "-1px" }} />test sets with that score</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: "1.5px dashed var(--muted)", verticalAlign: "3px", marginRight: 5 }} />normal curve, sd = standard error</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: 9, background: "var(--ink)", marginRight: 5 }} />the latest test set</span>
         </div>

@@ -66,8 +66,7 @@ export default function AgnosticPacPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Agnostic PAC &amp; the Bayes floor</>}
         intro={<>Real data is noisy and real hypothesis classes are wrong. Drop the pretence that a perfect
           hypothesis is sitting in your class and the goal has to change — into one that turns out to be far more
@@ -75,9 +74,9 @@ export default function AgnosticPacPage() {
       />
 
       <div className="lesson">
-        <h2>Nobody is ever in the realizable case</h2>
+        <h2>Nobody is ever in the realisable case</h2>
         <p>
-          The realizable assumption says some <M>{String.raw`h \in \mathcal H`}</M> has zero error. Two independent
+          The realisable assumption says some <M>{String.raw`h \in \mathcal H`}</M> has zero error. Two independent
           things break it. Your class is almost certainly <em>wrong</em> — no linear boundary exactly separates loan
           defaulters. And the labels themselves are almost certainly <em>noisy</em> — two applicants with identical
           features can have different outcomes, because the outcome depends on things you didn&rsquo;t measure.
@@ -151,7 +150,7 @@ export default function AgnosticPacPage() {
         <Proof title="why ERM's excess risk is at most twice the uniform gap" color={ORCHID}>
           <p>
             Here is the result that makes uniform convergence pay off, and it costs four lines. Let{" "}
-            <M>{String.raw`\hat h`}</M> be the empirical risk minimizer — the hypothesis with the lowest{" "}
+            <M>{String.raw`\hat h`}</M> be the empirical risk minimiser — the hypothesis with the lowest{" "}
             <em>training</em> error — and suppose uniform convergence holds:{" "}
             <M>{String.raw`|\hat R_S(h) - R(h)| \le \varepsilon`}</M> for every{" "}
             <M>{String.raw`h \in \mathcal H`}</M> simultaneously. Then:
@@ -185,15 +184,15 @@ export default function AgnosticPacPage() {
           High training error <em>and</em> high test error means approximation error dominates — your class is too
           poor, and more data is the wrong lever. Low training error with high test error means estimation error
           dominates — your class is rich enough but you can&rsquo;t pin down the right member, so more data,
-          regularization, or a smaller class is the lever. This is the formal version of the underfit/overfit
+          regularisation, or a smaller class is the lever. This is the formal version of the underfit/overfit
           diagnosis, and it&rsquo;s exactly what the asteroid capstone&rsquo;s{" "}
           <Link href="/learn/asteroid-hazard-capstone/decision-tree" style={link}>train/test curve</Link> reads off
           in practice.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/sample-complexity", label: <>← Sample complexity</> }}
-          next={{ href: "/learn/learning-theory/empirical-risk-minimization", label: <>Next up · Empirical risk minimization →</> }}
+          prev={{ href: "/learn/learning-theory/sample-complexity", label: "Sample complexity" }}
+          next={{ href: "/learn/learning-theory/empirical-risk-minimization", label: "Empirical risk minimisation" }}
         />
       </div>
     </article>

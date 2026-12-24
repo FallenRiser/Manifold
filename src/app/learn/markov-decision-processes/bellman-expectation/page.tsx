@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function BellmanExpectation() {
   const code = `import numpy as np
@@ -33,8 +31,7 @@ print("  -1 + mean(neighbours) =", round(-1 + np.mean(neigh), 1))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The Bellman <em>expectation</em> equation</>}
         intro={<>This is the equation the whole field turns on. It says something almost too simple to be
           powerful: the value of a state is this step&rsquo;s reward plus the discounted value of where you go
@@ -161,8 +158,8 @@ V(6) = -20.0   check: -1 + mean of neighbour values
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/action-value-function", label: <>← The action-value function</> }}
-          next={{ href: "/learn/markov-decision-processes/solving-bellman-exactly", label: <>Next · Solving Bellman exactly →</> }}
+          prev={{ href: "/learn/markov-decision-processes/action-value-function", label: "The action-value function" }}
+          next={{ href: "/learn/markov-decision-processes/solving-bellman-exactly", label: "Solving Bellman exactly" }}
         />
       </div>
     </article>

@@ -19,8 +19,7 @@ export default function DuelBrief() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The brief: thirty seconds, one boss</>}
         intro={<>The sailboat fought the wind, which does not care. The helicopter fought a fire, which does not
           aim. The third world puts something on the other side of the screen that has its own animations, its own
@@ -222,8 +221,8 @@ export default function DuelBrief() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/what-the-crew-learned", label: <>← What the crew learned</> }}
-          next={{ href: "/learn/building-environments/a-moveset-as-a-state-machine", label: <>A moveset as a state machine →</> }}
+          prev={{ href: "/learn/building-environments/what-the-crew-learned", label: "What the crew learned" }}
+          next={{ href: "/learn/building-environments/a-moveset-as-a-state-machine", label: "A moveset as a state machine" }}
         />
       </div>
     </article>

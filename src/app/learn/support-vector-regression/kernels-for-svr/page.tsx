@@ -14,8 +14,7 @@ export default function KernelsForSVRPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the mechanics", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Kernels for SVR</>}
         intro={<>
           Because the SVR dual is written in inner products, it accepts the <em>same</em> kernels as kernel
@@ -83,7 +82,10 @@ export default function KernelsForSVRPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/solving-the-qp-smo", label: <>← Solving the QP: SMO</> }} next={{ href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma", label: <>Next up · Hyperparameters: C, ε, γ →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/solving-the-qp-smo", label: "Solving the QP: SMO" }}
+          next={{ href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma", label: "Hyperparameters: C, ε, γ" }}
+        />
       </div>
     </article>
   );

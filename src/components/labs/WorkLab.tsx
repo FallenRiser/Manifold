@@ -17,7 +17,7 @@ const PRESETS = [
 const power = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2));
 const tex = (p: number) => (p < 1e-9 ? "1" : Math.abs(p - 1) < 1e-9 ? "n" : `n^{${power(p)}}`);
 
-export function WorkLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function WorkLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [{ a, b, d }, set] = useState(PRESETS[0]);
   const [levels, setLevels] = useState(5);
   const n = b ** levels;

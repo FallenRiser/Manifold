@@ -24,8 +24,7 @@ export default function ImputationAnomalyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · other uses", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>k-NN for imputation &amp; anomaly detection</>}
         intro={<>
           &ldquo;Similar rows have similar values&rdquo; powers more than classification. The same distance that
@@ -126,7 +125,10 @@ export default function ImputationAnomalyPage() {
             <Link href="/map" style={{ color: "var(--brand)", textDecoration: "none" }}>curriculum map</Link>.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/local-weighted-regression", label: <>← Local weighted regression</> }} next={{ href: "/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error", label: <>Next up · The Bayes classifier &amp; Bayes error →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/local-weighted-regression", label: "Local weighted regression" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error", label: "The Bayes classifier & Bayes error" }}
+        />
       </div>
     </article>
   );

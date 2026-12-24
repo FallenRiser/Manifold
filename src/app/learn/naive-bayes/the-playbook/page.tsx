@@ -66,8 +66,7 @@ for Model in (GaussianNB, BernoulliNB):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>The Naive Bayes playbook</>}
         intro={<>Everything in this track, compressed into five rules you can carry into any project — plus
           the one idea that outlives Naive Bayes entirely.</>}
@@ -125,8 +124,8 @@ for Model in (GaussianNB, BernoulliNB):
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/when-to-use-it", label: <>← When to reach for Naive Bayes</> }}
-          next={{ href: "/learn/logistic-regression", label: <>Next track · Logistic regression (the discriminative twin) →</> }}
+          prev={{ href: "/learn/naive-bayes/when-to-use-it", label: "When to reach for Naive Bayes" }}
+          next={{ href: "/learn/support-vector-machines", label: "Support vector machines", lead: "Next track:" }}
         />
       </div>
     </article>

@@ -52,6 +52,7 @@ export const NB_TRACK: TrackChapter[] = [
       { title: "Working in log-space", href: "/learn/naive-bayes/log-space" },
       { title: "Naive Bayes for text", href: "/learn/naive-bayes/naive-bayes-for-text" },
       { title: "Calibration: probabilities you cannot trust", href: "/learn/naive-bayes/calibration" },
+      { title: "Naive Bayes by hand", href: "/learn/naive-bayes/by-hand" },
     ],
   },
   {

@@ -20,8 +20,7 @@ export default function WildfireBrief() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The brief: one helicopter, one village</>}
         intro={<>The sailboat had one system: a boat in a steady wind. The second world has several, running at once and
           at different speeds — a fire that spreads, a wind that shifts, a helicopter that has to go back for water, and
@@ -261,8 +260,8 @@ fly to the nearest fire  village damaged 2.65 / 9 · untouched in 65% of worlds 
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/training-ground", label: <>← Training ground: train the fleet yourself</> }}
-          next={{ href: "/learn/building-environments/fire-as-a-cellular-automaton", label: <>Next · Fire as a cellular automaton →</> }}
+          prev={{ href: "/learn/building-environments/training-ground", label: "Training ground: train the fleet yourself" }}
+          next={{ href: "/learn/building-environments/fire-as-a-cellular-automaton", label: "Fire as a cellular automaton" }}
         />
       </div>
     </article>

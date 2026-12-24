@@ -17,8 +17,7 @@ export default function EnsembleInterpretationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dropout", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The ensemble interpretation</>}
         intro={<>There is a second way to read dropout, and it is the one that explains why it works
           so reliably. Each training step, by dropping a different random subset of units, you are
@@ -168,8 +167,8 @@ export default function EnsembleInterpretationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/dropout-at-test", label: <>← Dropout at test time</> }}
-          next={{ href: "/learn/nn-regularisation/early-stopping", label: <>Next up · Early stopping →</> }}
+          prev={{ href: "/learn/nn-regularisation/dropout-at-test", label: "Dropout at test time" }}
+          next={{ href: "/learn/nn-regularisation/early-stopping", label: "Early stopping" }}
         />
       </div>
     </article>

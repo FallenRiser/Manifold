@@ -24,8 +24,7 @@ export default function CostOfGradientPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The problem", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The cost of a gradient</>}
         intro={<>Training needs one number per parameter: how much would the loss change if I nudged this weight?
           There is an obvious way to get those numbers, it is completely correct, and understanding exactly why it
@@ -210,8 +209,8 @@ export default function CostOfGradientPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation", label: <>← Backpropagation</> }}
-          next={{ href: "/learn/backpropagation/the-chain-rule", label: <>Next up · The chain rule, as influence →</> }}
+          prev={{ href: "/learn/backpropagation", label: "Why the gradient is the hard part" }}
+          next={{ href: "/learn/backpropagation/the-chain-rule", label: "The chain rule, as influence" }}
         />
       </div>
     </article>

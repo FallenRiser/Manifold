@@ -39,8 +39,7 @@ export default function SaturationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What an activation is for", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Saturation</>}
         intro={<>If you learn one word from this track, learn this one. Saturation is what almost every activation
           failure reduces to, and once it is defined precisely rather than gestured at, most of the zoo becomes
@@ -196,8 +195,8 @@ export default function SaturationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-derivative-is-the-point", label: <>← The derivative is the point</> }}
-          next={{ href: "/learn/activation-functions/where-your-units-sit", label: <>Next up · The step, and why it could not be trained →</> }}
+          prev={{ href: "/learn/activation-functions/the-derivative-is-the-point", label: "The derivative is the point" }}
+          next={{ href: "/learn/activation-functions/where-your-units-sit", label: "Where your units actually sit" }}
         />
       </div>
     </article>

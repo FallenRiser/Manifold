@@ -98,7 +98,7 @@ function Cell({ v, label, color, big }: { v: number; label: string; color: strin
 
 function Metric({ label, value, hero, dim }: { label: string; value: string; hero?: boolean; dim?: boolean }) {
   return (
-    <div style={{ background: hero ? `color-mix(in srgb, ${ACCENT} 10%, var(--surface-2))` : "var(--surface-2)", borderRadius: 9, padding: "6px 12px", opacity: dim ? 0.65 : 1 }}>
+    <div style={{ background: hero ? `color-mix(in srgb, ${ACCENT} 10%, var(--surface-2))` : "var(--surface-2)", borderRadius: 9, padding: "6px 12px", opacity: dim ? 0.82 : 1 }}>
       <div style={{ fontSize: 10, color: "var(--muted)" }}>{label}</div>
       <div style={{ fontSize: 17, fontWeight: 600, color: hero ? ACCENT : "var(--ink)", fontFamily: "var(--font-geist-mono, monospace)" }}>{value}</div>
     </div>

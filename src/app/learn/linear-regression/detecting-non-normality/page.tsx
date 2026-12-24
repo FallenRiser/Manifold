@@ -37,8 +37,7 @@ export default function DetectingNonNormalityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Diagnostics", color: "var(--brand)" }]}
-        time="about 4 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Detecting non-normality</>}
         intro={<>
           Histograms are blocky and misleading in small samples. To definitively
@@ -133,7 +132,10 @@ export default function DetectingNonNormalityPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/outliers-leverage-influence", label: <>← Outliers, leverage & influence</> }} next={{ href: "/learn/linear-regression/r-squared-and-adjusted", label: <>Next up · R² and adjusted R² →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/outliers-leverage-influence", label: "Outliers, leverage & influence" }}
+          next={{ href: "/learn/linear-regression/r-squared-and-adjusted", label: "R² and adjusted R²" }}
+        />
       </div>
     </article>
   );

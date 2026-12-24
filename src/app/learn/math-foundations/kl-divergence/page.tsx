@@ -5,7 +5,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Cross-entropy & KL divergence — Manifold",
   description:
-    "Cross-entropy measures the cost of using the wrong distribution to encode the right one; KL divergence is the extra cost over the ideal. Minimizing cross-entropy is exactly what training a classifier does.",
+    "Cross-entropy measures the cost of using the wrong distribution to encode the right one; KL divergence is the extra cost over the ideal. Minimising cross-entropy is exactly what training a classifier does.",
 };
 
 const LIME = "var(--c-fundamentals)";
@@ -15,8 +15,7 @@ export default function KlPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Information theory", "Core idea"]}
         title={<>Cross-entropy &amp; KL divergence</>}
         intro={<>If entropy is the cost of encoding a distribution with the <em>best</em> code, cross-entropy is the
           cost of using the <em>wrong</em> code, and KL divergence is the penalty for the mismatch. This trio is the
@@ -51,11 +50,11 @@ export default function KlPage() {
           so it&rsquo;s a &ldquo;divergence,&rdquo; not a true distance — the direction you measure it matters.
         </p>
 
-        <h2>Why classifiers minimize cross-entropy</h2>
+        <h2>Why classifiers minimise cross-entropy</h2>
         <p>
           In classification, <M>p</M> is the true label (a one-hot distribution — all mass on the correct class) and{" "}
           <M>q</M> is the model&rsquo;s predicted probabilities. Because <M>{String.raw`H(p)=0`}</M> for a one-hot
-          label, minimizing cross-entropy <em>is</em> minimizing <M>{String.raw`D_{\mathrm{KL}}(p\parallel q)`}</M> —
+          label, minimising cross-entropy <em>is</em> minimising <M>{String.raw`D_{\mathrm{KL}}(p\parallel q)`}</M> —
           pushing the predicted distribution to match the truth. And for a one-hot label the whole sum reduces to a
           single term:
         </p>
@@ -64,20 +63,20 @@ export default function KlPage() {
           That&rsquo;s the log-loss you met in <Link href="/learn/logistic-regression/log-loss" style={link}>logistic
           regression</Link> — reward the model for putting high probability on the right answer, punish it
           logarithmically for confident mistakes. It also equals <strong>maximum-likelihood estimation</strong>:
-          minimizing cross-entropy is maximizing the probability the model assigns to the data.
+          minimising cross-entropy is maximising the probability the model assigns to the data.
         </p>
 
         <Callout color={LIME} title={<>KL is everywhere once you see it</>}>
-          Variational inference and VAEs minimize a KL between an approximate and a true posterior. Diffusion models,
+          Variational inference and VAEs minimise a KL between an approximate and a true posterior. Diffusion models,
           the <Link href="/learn/logistic-regression/generative-twin-naive-bayes-lda" style={link}>maximum-entropy view</Link> of
-          logistic regression, model distillation, and t-SNE (which minimizes a KL between neighbour distributions)
+          logistic regression, model distillation, and t-SNE (which minimises a KL between neighbour distributions)
           all run on it. &ldquo;Make this distribution look like that one&rdquo; is a KL objective, and it&rsquo;s one
           of the most common shapes an ML loss can take.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/entropy", label: <>← Entropy: measuring surprise</> }}
-          next={{ href: "/learn/math-foundations/mutual-information", label: <>Next up · Mutual information →</> }}
+          prev={{ href: "/learn/math-foundations/entropy", label: "Entropy: measuring surprise" }}
+          next={{ href: "/learn/math-foundations/mutual-information", label: "Mutual information" }}
         />
       </div>
     </article>

@@ -66,8 +66,7 @@ export default function BoostingMarginsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Margins", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Why boosting doesn&rsquo;t overfit (usually)</>}
         intro={<>An experimental result that contradicted everything the theory predicted, a beautiful explanation
           that resolved it, and then a counterexample that showed the explanation wasn&rsquo;t the whole truth. This
@@ -81,7 +80,7 @@ export default function BoostingMarginsPage() {
           around round twenty or thirty the training error reaches zero — every training point is classified
           correctly and stays that way. Classical theory is unambiguous about what should happen next: each round
           adds another weak learner, capacity keeps climbing, empirical risk cannot improve because it&rsquo;s
-          already zero, so the generalization gap must widen. Test error should rise.
+          already zero, so the generalisation gap must widen. Test error should rise.
         </p>
         <p>
           It doesn&rsquo;t. It keeps falling, often for hundreds of rounds after training error flatlines.
@@ -98,7 +97,7 @@ export default function BoostingMarginsPage() {
         <h2>The margin explanation</h2>
         <p>
           Schapire, Freund, Bartlett and Lee&rsquo;s 1998 resolution is elegant: <strong>training error is not the
-          only thing still changing.</strong> AdaBoost&rsquo;s output is a weighted vote, so define its normalized
+          only thing still changing.</strong> AdaBoost&rsquo;s output is a weighted vote, so define its normalised
           margin on a point:
         </p>
         <MathBlock>{String.raw`\text{margin}(x_i, y_i) \;=\; \frac{y_i \sum_t \alpha_t h_t(x_i)}{\sum_t |\alpha_t|} \;\in\; [-1, 1]`}</MathBlock>
@@ -151,9 +150,9 @@ export default function BoostingMarginsPage() {
         <h2>The honest ending: it isn&rsquo;t settled</h2>
         <p>
           The margin story is beautiful and it is not the whole truth. In 1999 Breiman took it seriously enough to
-          test it directly: he built <strong>arc-gv</strong>, an algorithm designed to maximize the{" "}
-          <em>minimum</em> margin more aggressively than AdaBoost does. If margins explain generalization, arc-gv
-          should generalize better.
+          test it directly: he built <strong>arc-gv</strong>, an algorithm designed to maximise the{" "}
+          <em>minimum</em> margin more aggressively than AdaBoost does. If margins explain generalisation, arc-gv
+          should generalise better.
         </p>
         <p>
           It produced provably larger minimum margins — and <strong>worse test error</strong>. The theory&rsquo;s
@@ -165,7 +164,7 @@ export default function BoostingMarginsPage() {
           that arc-gv used deeper trees, confounding the comparison — a reminder that even careful experiments
           carry hidden variables. Refinements based on average margin and margin variance predict better. But no
           version of the theory yet explains boosting&rsquo;s behaviour completely, and AdaBoost <em>can</em>{" "}
-          overfit — reliably so on noisy data, where its exponential loss chases mislabeled points, which is the
+          overfit — reliably so on noisy data, where its exponential loss chases mislabelled points, which is the
           same sensitivity we flagged when comparing{" "}
           <Link href="/learn/learning-theory/empirical-risk-minimization" style={link}>surrogate losses</Link>. Our
           own boosting track has the practical version of this in{" "}
@@ -206,21 +205,21 @@ export default function BoostingMarginsPage() {
               explain: <>Taking convex combinations does not increase Rademacher complexity — the supremum of a linear functional over a convex hull is attained at an extreme point. A thousand averaged stumps have the capacity of one stump. AdaBoost demonstrably <em>does</em> keep doing meaningful work after training error hits zero (it keeps raising margins), and the learners are highly dependent by construction, each fitting the previous one&rsquo;s mistakes.</>,
             },
             {
-              q: <>Breiman&rsquo;s arc-gv achieved larger minimum margins than AdaBoost and generalized <em>worse</em>. What&rsquo;s the right conclusion?</>,
+              q: <>Breiman&rsquo;s arc-gv achieved larger minimum margins than AdaBoost and generalised <em>worse</em>. What&rsquo;s the right conclusion?</>,
               options: [
-                "Margin theory is refuted; margins are irrelevant to generalization",
+                "Margin theory is refuted; margins are irrelevant to generalisation",
                 "The minimum margin alone is the wrong summary — the whole margin distribution matters, and the explanation remains incomplete",
                 "The experiment must have been flawed, since the theorem is proved",
               ],
               answer: 1,
-              explain: <>The bound is a valid theorem, so it can&rsquo;t be refuted by experiment — but it&rsquo;s an <em>upper</em> bound, and a looser bound doesn&rsquo;t force worse performance. What the experiment refuted is the <em>explanatory</em> claim that maximizing the minimum margin drives generalization. The distribution matters, later work found confounds in the tree depths, and the question is still genuinely open.</>,
+              explain: <>The bound is a valid theorem, so it can&rsquo;t be refuted by experiment — but it&rsquo;s an <em>upper</em> bound, and a looser bound doesn&rsquo;t force worse performance. What the experiment refuted is the <em>explanatory</em> claim that maximising the minimum margin drives generalisation. The distribution matters, later work found confounds in the tree depths, and the question is still genuinely open.</>,
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/margin-bounds", label: <>← Margin-based bounds</> }}
-          next={{ href: "/learn/learning-theory/algorithmic-stability", label: <>Next up · Algorithmic stability →</> }}
+          prev={{ href: "/learn/learning-theory/margin-bounds", label: "Margin-based bounds" }}
+          next={{ href: "/learn/learning-theory/algorithmic-stability", label: "Algorithmic stability" }}
         />
       </div>
     </article>

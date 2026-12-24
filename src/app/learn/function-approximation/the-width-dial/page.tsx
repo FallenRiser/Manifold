@@ -21,8 +21,7 @@ export default function TheWidthDial() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The width dial: how far should experience spread?</>}
         intro={<>Generalisation is not free and it is not automatic — it is a setting. With tile coding that
           setting is the width of a tile, and it decides how much of the valley one update teaches. Turn it too
@@ -199,8 +198,8 @@ export default function TheWidthDial() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/mountain-car", label: <>← Mountain Car: what it actually learned</> }}
-          next={{ href: "/learn/function-approximation/what-generalisation-costs", label: <>Next · What generalisation costs you →</> }}
+          prev={{ href: "/learn/function-approximation/mountain-car", label: "Mountain Car: what it actually learned" }}
+          next={{ href: "/learn/function-approximation/what-generalisation-costs", label: "What generalisation costs you" }}
         />
       </div>
     </article>

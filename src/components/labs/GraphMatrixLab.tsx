@@ -11,7 +11,7 @@ const AT: Record<string, [number, number]> = { 1: [0.9, 0], 2: [2.1, 0], 3: [2.8
 const ALL = Array.from({ length: N }, (_, i) => i).flatMap((i) => Array.from({ length: N - i - 1 }, (_, j) => `${i + 1}-${i + j + 2}`));
 const START = ["1-2", "1-6", "2-6", "3-4"];
 
-export function GraphMatrixLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function GraphMatrixLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [edges, setEdges] = useState<string[]>(START);
   const [held, setHeld] = useState<string | null>(null);
 

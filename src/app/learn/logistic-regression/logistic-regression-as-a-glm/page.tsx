@@ -7,19 +7,18 @@ const ACCENT = "var(--c-classification)";
 
 export const metadata = {
   title: "Logistic regression as a GLM — Manifold",
-  description: "Linear and logistic regression aren't cousins by coincidence — they're two members of one family. The generalized linear model is the template, and it explains the gradient you already love.",
+  description: "Linear and logistic regression aren't cousins by coincidence — they're two members of one family. The generalised linear model is the template, and it explains the gradient you already love.",
 };
 
 export default function GlmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Theory", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Theory"]}
         title={<>Logistic regression as a GLM</>}
         intro={<>
           You&rsquo;ve now met two models with the same gradient shape and the same MLE backbone. That&rsquo;s
-          not a rhyme — it&rsquo;s a family resemblance. Both are <strong>generalized linear models</strong>,
+          not a rhyme — it&rsquo;s a family resemblance. Both are <strong>generalised linear models</strong>,
           and seeing the template makes logistic regression feel inevitable instead of clever.
         </>}
       />
@@ -27,7 +26,7 @@ export default function GlmPage() {
       <div className="lesson">
         <h2>Three choices define a GLM</h2>
         <p>
-          A generalized linear model keeps linear regression&rsquo;s engine — a linear score{" "}
+          A generalised linear model keeps linear regression&rsquo;s engine — a linear score{" "}
           <M>{String.raw`\eta = w^\top x`}</M> — and generalises the two things around it. You pick:
         </p>
         <ol>
@@ -182,8 +181,8 @@ export default function GlmPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/convexity-of-log-loss", label: <>← Convexity of the objective</> }}
-          next={{ href: "/learn/logistic-regression/generative-twin-naive-bayes-lda", label: <>Next up · The generative twin →</> }}
+          prev={{ href: "/learn/logistic-regression/convexity-of-log-loss", label: "Convexity of the log-loss objective" }}
+          next={{ href: "/learn/logistic-regression/generative-twin-naive-bayes-lda", label: "The generative twin: naive Bayes & LDA" }}
         />
       </div>
     </article>

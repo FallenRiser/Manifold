@@ -48,8 +48,7 @@ export default function JointPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Two variables at once</>}
         intro={<>You know how many people drink coffee and how many sleep badly. You still can&rsquo;t say whether it&rsquo;s the same people. For that you need
           one table that holds both.</>}
@@ -240,8 +239,8 @@ export default function JointPage() {
         <Practice accent={LIME} problems={JOINT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/distributions", label: <>← Distributions you&rsquo;ll actually meet</> }}
-          next={{ href: "/learn/math-foundations/conditional-expectation", label: <>Next up · Conditional expectation and variance →</> }}
+          prev={{ href: "/learn/math-foundations/distributions", label: "Distributions you'll actually meet" }}
+          next={{ href: "/learn/math-foundations/conditional-expectation", label: "Conditional expectation and variance" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: naive Bayes assumes that the features are independent once you know the class, because{" "}

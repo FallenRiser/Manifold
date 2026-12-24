@@ -29,7 +29,7 @@ export const REG_NN_TRACK: TrackChapter[] = [
     title: "Weight decay",
     tier: 1,
     pages: [
-      { title: "L2 penalty on weights", href: "/learn/nn-regularisation/l2-penalty" },
+      { title: "The L2 penalty on weights", href: "/learn/nn-regularisation/l2-penalty" },
       { title: "Weight decay is not L2 regularisation", href: "/learn/nn-regularisation/weight-decay-vs-l2" },
       { title: "How much decay", href: "/learn/nn-regularisation/how-much-decay" },
       { title: "The effect on the loss landscape", href: "/learn/nn-regularisation/landscape-effect" },

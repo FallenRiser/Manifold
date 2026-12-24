@@ -91,8 +91,7 @@ export default function LinearSvmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>The linear SVM: the third rung</>}
         intro={<>
           The linear SVM has been the yardstick since page 7. Here it gets a search of its own, and the page asks
@@ -267,8 +266,8 @@ export default function LinearSvmPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/logistic-regression`, label: <>← Logistic regression</> }}
-          next={{ href: `${R}/kernels-and-trees`, label: <>Next up · Kernels and trees →</> }}
+          prev={{ href: "/learn/message-routing-capstone/logistic-regression", label: "Logistic regression" }}
+          next={{ href: "/learn/message-routing-capstone/kernels-and-trees", label: "Kernels and trees" }}
         />
       </div>
     </article>

@@ -55,8 +55,7 @@ export default function DecisionTreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Decision tree — capacity &amp; the overfitting tell</>}
         intro={<>
           The logistic model barely beat the size rule, hinting the leftover signal might be non-linear. A decision tree
@@ -136,8 +135,8 @@ export default function DecisionTreePage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/logistic", label: <>← Logistic regression</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/random-forest", label: <>Next up · Random forest →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/logistic", label: "Logistic regression" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/random-forest", label: "Random forest" }}
         />
       </div>
     </article>

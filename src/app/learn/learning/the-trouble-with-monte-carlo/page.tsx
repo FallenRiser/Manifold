@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -32,8 +31,7 @@ print(f"episode length:        mean {lengths.mean():.1f}   max {lengths.max()}  
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The trouble with Monte Carlo</>}
         intro={<>Monte Carlo is honest, simple, and model-free — genuinely lovely. It is also, in three specific
           ways, impractical for a lot of real reinforcement learning. Naming those three troubles precisely is the
@@ -161,8 +159,8 @@ episode length:        mean 29.5   max 227   95th pct 79`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/monte-carlo-control", label: <>← Monte Carlo control</> }}
-          next={{ href: "/learn/learning/temporal-difference-learning", label: <>Next · Learning from one step →</> }}
+          prev={{ href: "/learn/learning/monte-carlo-control", label: "Monte Carlo control" }}
+          next={{ href: "/learn/learning/temporal-difference-learning", label: "Learning from one step" }}
         />
       </div>
     </article>

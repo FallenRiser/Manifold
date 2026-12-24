@@ -16,8 +16,7 @@ export default function ZooPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The smooth moderns", color: CORAL }, { label: "Tier 2 · reference", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The rest of the zoo</>}
         intro={<>There are hundreds of published activations. Almost all of them are one of four ideas, and one of
           those four is genuinely important and hiding in plain sight inside every recent large language model.</>}
@@ -170,8 +169,8 @@ export default function ZooPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/what-smoothness-buys", label: <>← What smoothness actually buys</> }}
-          next={{ href: "/learn/activation-functions/the-bakeoff", label: <>Next up · The bakeoff →</> }}
+          prev={{ href: "/learn/activation-functions/what-smoothness-buys", label: "What smoothness actually buys" }}
+          next={{ href: "/learn/activation-functions/the-bakeoff", label: "The bakeoff" }}
         />
       </div>
     </article>

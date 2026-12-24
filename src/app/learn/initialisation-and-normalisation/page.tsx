@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { INIT_DONE, INIT_TOTAL } from "@/lib/initNormTrack";
-import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { InitBandLab } from "@/components/labs/InitBandLab";
 import { Dumbbell } from "@/components/figures/Dumbbell";
 import { INIT_OUTCOME, MAJORITY_CLASS } from "@/components/figures/initNorm/data";
+import { PredictPrompt } from "@/components/PredictPrompt";
 
 export const metadata = {
   title: "Initialisation & normalisation — Manifold",
@@ -53,11 +52,7 @@ export default function InitNormHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: INIT_DONE >= INIT_TOTAL ? `Complete · ${INIT_TOTAL} pages` : `${INIT_DONE} of ${INIT_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's fifth track"
+        chips={["Neural networks", "Core idea"]}
         title={<>The starting point <em>decides everything</em></>}
         intro={<>Three tracks have now left a debt at this door. Backpropagation measured gradient
           ratios in the tens of millions. Activation functions measured saturation at initialisation.
@@ -181,8 +176,8 @@ export default function InitNormHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design", label: <>← Architecture design</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/what-bad-init-looks-like", label: <>Start · What bad init looks like →</> }}
+          prev={{ href: "/learn/architecture-design", label: "Architecture design" }}
+          next={{ href: "/learn/initialisation-and-normalisation/what-bad-init-looks-like", label: "What bad init looks like" }}
         />
       </div>
     </article>

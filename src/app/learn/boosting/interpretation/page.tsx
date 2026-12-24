@@ -13,8 +13,7 @@ export default function InterpretationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Interpreting a boosted model</>}
         intro={<>
           Boosting buys accuracy with opacity: no one reads 500 trees. But a boosted model is far from a black box
@@ -98,8 +97,8 @@ export default function InterpretationPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/bias-variance", label: <>← Bias, variance &amp; why it isn&rsquo;t bagging</> }}
-          next={{ href: "/learn/boosting/case-a-tabular", label: <>Next up · Case: boosting beats the forest →</> }}
+          prev={{ href: "/learn/boosting/bias-variance", label: "Bias, variance & why it isn't bagging" }}
+          next={{ href: "/learn/boosting/case-a-tabular", label: "Case: boosting beats the forest" }}
         />
       </div>
     </article>

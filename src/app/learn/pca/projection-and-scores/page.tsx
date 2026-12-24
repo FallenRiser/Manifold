@@ -17,8 +17,7 @@ export default function ProjectionScoresPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>Projection &amp; the new coordinates</>}
         intro={<>You have the axes; now you use them. Reducing a point to its principal components is just a dot
           product per component. The results are called <em>scores</em>, and they are your data re-expressed in a
@@ -81,8 +80,8 @@ export default function ProjectionScoresPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/eigenvectors", label: <>← Eigenvectors: the axes of the cloud</> }}
-          next={{ href: "/learn/pca/reconstruction", label: <>Next up · Reconstruction &amp; what you drop →</> }}
+          prev={{ href: "/learn/pca/eigenvectors", label: "Eigenvectors: the axes of the cloud" }}
+          next={{ href: "/learn/pca/reconstruction", label: "Reconstruction & what you drop" }}
         />
       </div>
     </article>

@@ -24,8 +24,7 @@ export default function InterpretationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 6 · Interpret & hand off", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 6 · Interpret & hand off"]}
         title={<>Interpretation: does the model agree with reality?</>}
         intro={<>
           A winning score is not the same as understanding. Before we trust the forest with a decision, we ask whether
@@ -112,8 +111,8 @@ permutation importance says: miss 0.150 >> velocity 0.048`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/operating-point", label: <>← Choosing the operating point</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/limits", label: <>Next up · Limits: what it can never know →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/operating-point", label: "Choosing the operating point" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/limits", label: "Limits: what the model can never know" }}
         />
       </div>
     </article>

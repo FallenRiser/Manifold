@@ -25,8 +25,7 @@ export default function CoefficientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Coefficients, odds ratios &amp; effect size</>}
         intro={<>
           A trained logistic model is a row of numbers. The whole reason it beat the neural network
@@ -109,8 +108,8 @@ prior    coef=+0.7622   odds ratio e^coef = 2.143`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/thresholds-and-the-confusion-matrix", label: <>← Thresholds &amp; the confusion matrix</> }}
-          next={{ href: "/learn/logistic-regression/standardize-before-you-compare", label: <>Next up · Standardize before you compare →</> }}
+          prev={{ href: "/learn/logistic-regression/thresholds-and-the-confusion-matrix", label: "Thresholds & the confusion matrix" }}
+          next={{ href: "/learn/logistic-regression/standardize-before-you-compare", label: "Standardise before you compare" }}
         />
       </div>
     </article>

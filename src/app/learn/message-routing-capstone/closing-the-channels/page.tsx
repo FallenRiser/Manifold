@@ -57,8 +57,7 @@ export default function ClosingTheChannelsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 3 · The leak audit", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 3 · The leak audit"]}
         title={<>Closing the channels</>}
         intro={<>
           Four parts of a post can reach a model besides what its sender wrote about. Close each one on its own
@@ -228,8 +227,8 @@ export default function ClosingTheChannelsPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/the-moderators-fingerprint`, label: <>← The moderator&rsquo;s fingerprint</> }}
-          next={{ href: `${R}/the-split`, label: <>Next up · The split that predicts the future →</> }}
+          prev={{ href: "/learn/message-routing-capstone/the-moderators-fingerprint", label: "The moderator's fingerprint" }}
+          next={{ href: "/learn/message-routing-capstone/the-split", label: "The split that predicts the future" }}
         />
       </div>
     </article>

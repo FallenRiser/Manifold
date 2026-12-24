@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { RULES, runBook, cost, leaderBands, type Book, type Rule, type Shape } from "./values";
+import { RULES, runBook, cost, leaderBands, type Book, type Shape } from "./values";
 
 // Six rules, flown once on the lab map, then priced over and over. Nothing here re-flies anything when the
 // dial moves: the episodes are a fact about the world and the reward is an opinion about them. The dial is

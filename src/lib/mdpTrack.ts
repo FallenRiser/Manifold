@@ -35,7 +35,7 @@ export const MDP_TRACK: TrackChapter[] = [
       { title: "The Markov property", href: "/learn/markov-decision-processes/the-markov-property" },
       { title: "Anatomy of an MDP", href: "/learn/markov-decision-processes/anatomy-of-an-mdp" },
       { title: "The discount factor", href: "/learn/markov-decision-processes/the-discount-factor" },
-      { title: "The return: what we maximise", href: "/learn/markov-decision-processes/the-return" },
+      { title: "The return we maximise", href: "/learn/markov-decision-processes/the-return" },
     ],
   },
   {

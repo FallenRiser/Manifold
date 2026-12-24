@@ -16,8 +16,7 @@ export default function RocPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>ROC, AUC &amp; choosing a threshold</>}
         intro={<>
           Back in the confusion-matrix chapter, one threshold gave one precision and one recall.
@@ -112,8 +111,8 @@ export default function RocPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/calibration", label: <>← Calibration</> }}
-          next={{ href: "/learn/logistic-regression/cost-sensitive-decisions", label: <>Next up · Cost-sensitive decisions →</> }}
+          prev={{ href: "/learn/logistic-regression/calibration", label: "Calibration: is 0.8 really 80%?" }}
+          next={{ href: "/learn/logistic-regression/cost-sensitive-decisions", label: "Cost-sensitive decisions" }}
         />
       </div>
     </article>

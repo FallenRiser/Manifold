@@ -19,11 +19,7 @@ export default function GradientProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Skip connections", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The gradient problem, revisited</>}
         intro={
           <>
@@ -279,14 +275,8 @@ export default function GradientProblemPage() {
         />
 
         <PrevNext
-          prev={{
-            href: "/learn/architecture-design/memory-and-compute",
-            label: <>&larr; Memory and compute budgets</>,
-          }}
-          next={{
-            href: "/learn/architecture-design/skip-connections",
-            label: <>Next up &middot; Skip connections &rarr;</>,
-          }}
+          prev={{ href: "/learn/architecture-design/memory-and-compute", label: "Memory and compute budgets" }}
+          next={{ href: "/learn/architecture-design/skip-connections", label: "Skip connections" }}
         />
       </div>
     </article>

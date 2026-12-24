@@ -62,8 +62,7 @@ export default function EigenvectorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>Eigenvectors: the axes of the cloud</>}
         intro={<>We want the direction that maximises <M>{String.raw`v^\top\Sigma v`}</M>. The answer isn&rsquo;t
           found by searching — it&rsquo;s handed to us by the covariance matrix itself, in the form of its
@@ -104,7 +103,7 @@ export default function EigenvectorsPage() {
         </p>
 
         <Callout color={DIM} title={<>The three-line algorithm</>}>
-          <strong>1.</strong> Center the data and form <M>{String.raw`\Sigma`}</M>. <strong>2.</strong>{" "}
+          <strong>1.</strong> Centre the data and form <M>{String.raw`\Sigma`}</M>. <strong>2.</strong>{" "}
           Eigen-decompose it into eigenvectors and eigenvalues. <strong>3.</strong> Sort by eigenvalue; the top{" "}
           <M>k</M> eigenvectors are your components. That&rsquo;s classic PCA — though in practice we run the{" "}
           <Link href="/learn/pca/svd" style={link}>SVD</Link> instead, which does the same thing without ever
@@ -121,8 +120,8 @@ export default function EigenvectorsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/pca/centering-and-covariance", label: <>← Centering &amp; the covariance matrix</> }}
-          next={{ href: "/learn/pca/projection-and-scores", label: <>Next up · Projection &amp; the new coordinates →</> }}
+          prev={{ href: "/learn/pca/centering-and-covariance", label: "Centring & the covariance matrix" }}
+          next={{ href: "/learn/pca/projection-and-scores", label: "Projection & the new coordinates" }}
         />
       </div>
     </article>

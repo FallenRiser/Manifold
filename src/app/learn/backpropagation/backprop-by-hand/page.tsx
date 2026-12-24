@@ -18,8 +18,7 @@ export default function BackpropByHandPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The algorithm", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Backprop by hand</>}
         intro={<>The same network you ran forward two chapters ago, run backwards. Thirteen parameters, every number
           on paper, and one column of zeros that explains more about training than the other twelve numbers put
@@ -246,8 +245,8 @@ finite difference 2.9049713162`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-backward-pass", label: <>← The backward pass</> }}
-          next={{ href: "/learn/backpropagation/the-four-equations", label: <>Next up · The four equations →</> }}
+          prev={{ href: "/learn/backpropagation/the-backward-pass", label: "The backward pass" }}
+          next={{ href: "/learn/backpropagation/the-four-equations", label: "The four equations" }}
         />
       </div>
     </article>

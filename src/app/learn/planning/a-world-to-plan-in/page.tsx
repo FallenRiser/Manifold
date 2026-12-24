@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -17,7 +16,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AWorldToPlanIn() {
   const code = `import numpy as np
@@ -41,8 +39,7 @@ show(layout)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Setup", color: GOLD }]}
-        time="about 6 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>A world to plan in</>}
         intro={<>Before we solve anything, meet the world we will solve. It is small enough to hold in your head and
           just rich enough that the best behaviour is not obvious — there is a prize to reach, a hazard to avoid,
@@ -166,8 +163,8 @@ reward for an ordinary step                  : -0.04
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/evaluation-and-improvement", label: <>← Evaluation and improvement</> }}
-          next={{ href: "/learn/planning/policy-iteration", label: <>Next chapter · Policy iteration →</> }}
+          prev={{ href: "/learn/planning/evaluation-and-improvement", label: "Evaluation and improvement" }}
+          next={{ href: "/learn/planning/policy-iteration", label: "Policy iteration" }}
         />
       </div>
     </article>

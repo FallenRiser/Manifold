@@ -29,8 +29,7 @@ export default function CurseOfDimensionalityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · distance & weighting", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>The curse of dimensionality</>}
         intro={<>
           k-NN&rsquo;s whole premise is that &ldquo;nearby&rdquo; points share labels. In high dimensions that
@@ -140,7 +139,10 @@ export default function CurseOfDimensionalityPage() {
             <Link href="/map" style={{ color: "var(--brand)", textDecoration: "none" }}>curriculum map</Link>.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/distance-weighted-voting", label: <>← Distance-weighted voting</> }} next={{ href: "/learn/k-nearest-neighbors/preprocessing-and-encoding", label: <>Next up · Preprocessing &amp; encoding →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/distance-weighted-voting", label: "Distance-weighted voting" }}
+          next={{ href: "/learn/k-nearest-neighbors/by-hand", label: "k-nearest neighbours by hand" }}
+        />
       </div>
     </article>
   );

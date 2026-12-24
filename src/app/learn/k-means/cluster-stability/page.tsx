@@ -15,8 +15,7 @@ export default function StabilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Cluster stability</>}
         intro={<>
           Internal and external metrics score one fixed clustering. Stability asks a different, sturdier
@@ -103,7 +102,7 @@ export default function StabilityPage() {
               q: "A clustering is called STABLE when…",
               options: ["Re-running on resampled or perturbed data keeps producing similar clusters", "Inertia is low", "Lloyd's converges in few iterations"],
               answer: 0,
-              explain: "Stability is the unsupervised stand-in for generalization: structure that survives resampling is probably real; structure that reshuffles every run is probably noise.",
+              explain: "Stability is the unsupervised stand-in for generalisation: structure that survives resampling is probably real; structure that reshuffles every run is probably noise.",
             },
             {
               q: "Why can't you choose k by evaluating inertia on held-out data, like supervised cross-validation?",
@@ -114,7 +113,10 @@ export default function StabilityPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/external-metrics", label: <>← External metrics (ARI, NMI)</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/external-metrics", label: "External metrics (ARI, NMI)" }}
+          next={{ href: "/learn/k-means/why-scaling-matters", label: "Why scaling matters" }}
+        />
       </div>
     </article>
   );

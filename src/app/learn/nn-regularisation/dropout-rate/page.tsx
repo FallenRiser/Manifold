@@ -19,8 +19,7 @@ export default function DropoutRatePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dropout", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Dropout rate and where to apply it</>}
         intro={<>Dropout has exactly one hyperparameter — the drop probability <M>{String.raw`p`}</M> —
           and one placement decision: which layers get it. Both have answers you can read off a measured
@@ -214,8 +213,8 @@ export default function DropoutRatePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/why-dropout-works", label: <>← Why dropout works</> }}
-          next={{ href: "/learn/nn-regularisation/dropout-at-test", label: <>Next up · Dropout at test time →</> }}
+          prev={{ href: "/learn/nn-regularisation/why-dropout-works", label: "Why dropout works" }}
+          next={{ href: "/learn/nn-regularisation/dropout-at-test", label: "Dropout at test time" }}
         />
       </div>
     </article>

@@ -18,8 +18,7 @@ export default function WarehouseCapstoneIndex() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Reinforcement learning", color: "var(--c-rl)" }]}
-        time="about 6 minutes"
+        chips={["Capstone", "Reinforcement learning"]}
         title={<>A robot that learns to do its job</>}
         intro={<>
           Three tracks taught you to describe a world as an MDP, to plan in it when you know the rules, and to
@@ -140,8 +139,8 @@ random episode: 250 steps, return -1090.0, delivered=False`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/learning/the-throughline", label: <>← The Learning track</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/from-task-to-mdp", label: <>Next up · From a task to an MDP →</> }}
+          prev={{ href: "/learn/learning/the-throughline", label: "The Learning track" }}
+          next={{ href: "/learn/warehouse-robot-capstone/from-task-to-mdp", label: "From a task to an MDP" }}
         />
       </div>
     </article>

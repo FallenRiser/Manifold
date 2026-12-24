@@ -51,8 +51,7 @@ export default function HowTheDataWasMadePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 1 · Frame the job", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 1 · Frame the job"]}
         title={<>How the data was made</>}
         intro={<>
           You do not need to know anything about 1993 Usenet to work on these posts. You do need to know how each
@@ -258,8 +257,8 @@ export default function HowTheDataWasMadePage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/the-job`, label: <>← What job is the model doing?</> }}
-          next={{ href: `${R}/anatomy-of-a-post`, label: <>Next up · Anatomy of a post →</> }}
+          prev={{ href: "/learn/message-routing-capstone/the-job", label: "What job is the model doing?" }}
+          next={{ href: "/learn/message-routing-capstone/anatomy-of-a-post", label: "Anatomy of a post" }}
         />
       </div>
     </article>

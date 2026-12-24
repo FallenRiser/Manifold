@@ -17,8 +17,7 @@ export default function DistributionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Probability", "Core idea"]}
         title={<>Distributions you&rsquo;ll actually meet</>}
         intro={<>A distribution is the full description of a random variable — how its probability is spread across
           values. You don&rsquo;t need dozens; a small cast turns up again and again in ML. Here they are, by the shape
@@ -68,8 +67,8 @@ export default function DistributionsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/uniform-and-exponential", label: <>← Uniform and exponential</> }}
-          next={{ href: "/learn/math-foundations/joint-distributions", label: <>Next up · Two variables at once →</> }}
+          prev={{ href: "/learn/math-foundations/uniform-and-exponential", label: "Uniform and exponential" }}
+          next={{ href: "/learn/math-foundations/joint-distributions", label: "Two variables at once" }}
         />
       </div>
     </article>

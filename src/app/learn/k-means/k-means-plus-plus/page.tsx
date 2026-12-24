@@ -18,8 +18,7 @@ export default function KMeansPlusPlusPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>k-means++</>}
         intro={<>
           Instead of buying more lottery tickets, k-means++ picks better numbers. It seeds the centroids
@@ -104,7 +103,7 @@ export default function KMeansPlusPlusPage() {
               explain: "Arthur & Vassilvitskii proved E[inertia] ≤ 8(ln k + 2) × optimal — from seeding alone, before Lloyd's even runs. Random init has no such guarantee.",
             },
             {
-              q: "The classic failure of purely random initialization is…",
+              q: "The classic failure of purely random initialisation is…",
               options: ["Two seeds landing in the same blob, so one real cluster gets split and another swallowed", "Seeds landing outside the data range", "Divergence of the update step"],
               answer: 0,
               explain: "With k random draws it's likely two land in one dense blob; Lloyd's then converges to a bad local minimum. Restarts paper over it; k-means++ mostly prevents it.",
@@ -133,7 +132,10 @@ export default function KMeansPlusPlusPage() {
             one.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/random-restarts", label: <>← Random restarts</> }} next={{ href: "/learn/k-means/the-elbow-method", label: <>Next up · The elbow method →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/random-restarts", label: "Random restarts" }}
+          next={{ href: "/learn/k-means/the-elbow-method", label: "The elbow method" }}
+        />
       </div>
     </article>
   );

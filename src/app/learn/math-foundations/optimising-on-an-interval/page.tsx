@@ -25,8 +25,7 @@ export default function OptimisingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Optimising over an interval</>}
         intro={<>A road climbs to a pass, dips into a valley, and then climbs until your map ends. The highest point on the map may well be neither pass nor peak. It may be the edge of the
           paper.</>}
@@ -214,8 +213,8 @@ export default function OptimisingPage() {
         <Practice accent={LIME} problems={OPTIMISING_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/maxima-and-minima", label: <>← Maxima and minima</> }}
-          next={{ href: "/learn/math-foundations/integrals", label: <>Next up · Integrals you need for probability →</> }}
+          prev={{ href: "/learn/math-foundations/maxima-and-minima", label: "Maxima and minima" }}
+          next={{ href: "/learn/math-foundations/integrals", label: "Integrals you need for probability" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: the same step with many variables is <Link href="/learn/math-foundations/gradient-descent" style={link}>gradient descent</Link>, and the loss of{" "}

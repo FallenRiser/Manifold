@@ -110,7 +110,7 @@ export default function LiesOfPCapstoneHub() {
         </p>
         <ol style={ol}>
           <li><strong>Every claim carries its measurement.</strong> Latency numbers come with the machine and the percentile, not just a mean.</li>
-          <li><strong>Artifacts, not screenshots.</strong> Code on GitHub, weights and a model card on HuggingFace, linked from the results pages when they exist.</li>
+          <li><strong>Artefacts, not screenshots.</strong> Code on GitHub, weights and a model card on HuggingFace, linked from the results pages when they exist.</li>
           <li><strong>Failures ship.</strong> The pipeline has at least one step that may simply not work — whether the game accepts synthetic keystrokes at all. If it doesn&rsquo;t, that becomes the page.</li>
         </ol>
 
@@ -121,7 +121,7 @@ export default function LiesOfPCapstoneHub() {
           <li><strong>The model</strong> — what fits in 6 GB, how a network sees <em>time</em>, the rarity of parry frames, and training off-site on a free GPU.</li>
           <li><strong>The loop</strong> — turning logits back into keystrokes, and finding out whether the game listens.</li>
           <li><strong>Results &amp; failure</strong> — what it learned, distribution shift watched live, the dodge-tank problem, and DAgger.</li>
-          <li><strong>Conclude &amp; transfer</strong> — verdict and artifacts, the Deep-RL option and its real cost, and how to clone any real-time skill.</li>
+          <li><strong>Conclude &amp; transfer</strong> — verdict and artefacts, the Deep-RL option and its real cost, and how to clone any real-time skill.</li>
         </ol>
 
         <Callout color={KRAT} title={<>On playing fair with someone else&rsquo;s game</>}>
@@ -132,7 +132,7 @@ export default function LiesOfPCapstoneHub() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/takeaways", label: <>← Warehouse-robot capstone</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/takeaways", label: "Warehouse-robot capstone" }}
         />
       </div>
     </article>

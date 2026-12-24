@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
-import { Quiz } from "@/components/Quiz";
 import { GridHeatmap } from "@/components/figures/arch/ArchFigures";
 import { GRID, GRID_DEPTHS, GRID_WIDTHS } from "@/components/figures/arch/data";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "When depth hurts — Manifold",
@@ -18,8 +17,7 @@ export default function WhenDepthHurtsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Depth", color: CORAL }, { label: "Tier 1 · failure modes", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>When depth hurts</>}
         intro={<>The previous pages showed the theory: depth buys composition, but it taxes gradients,
           parameters, and optimisation. This page shows the measured failures. Three configurations,
@@ -315,8 +313,8 @@ export default function WhenDepthHurtsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-depth-tax", label: <>&#8592; The depth tax</> }}
-          next={{ href: "/learn/architecture-design/wide-vs-deep", label: <>Next up &middot; Wide-shallow vs deep-narrow &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/the-depth-tax", label: "The depth tax" }}
+          next={{ href: "/learn/architecture-design/wide-vs-deep", label: "Wide-shallow vs deep-narrow" }}
         />
       </div>
     </article>

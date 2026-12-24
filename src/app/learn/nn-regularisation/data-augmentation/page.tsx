@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DataAugmentationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Early stopping and data augmentation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Data augmentation</>}
         intro={<>Every other regulariser in this track fights overfitting by constraining the{" "}
           <em>model</em>. Data augmentation attacks the same problem from the other side: it enlarges the{" "}
@@ -219,8 +216,8 @@ export default function DataAugmentationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/patience", label: <>← Patience and the validation curve</> }}
-          next={{ href: "/learn/nn-regularisation/label-smoothing", label: <>Next up · Label smoothing and mixup →</> }}
+          prev={{ href: "/learn/nn-regularisation/patience", label: "Patience and the validation curve" }}
+          next={{ href: "/learn/nn-regularisation/label-smoothing", label: "Label smoothing and mixup" }}
         />
       </div>
     </article>

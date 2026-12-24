@@ -42,8 +42,7 @@ export default function RSquaredAndAdjustedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Evaluation", color: "var(--good)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>R² and adjusted R²</>}
         intro={<>
           The most famous metric in regression. It's beautiful because it's
@@ -89,7 +88,7 @@ export default function RSquaredAndAdjustedPage() {
 
         <div style={cardGrid}>
           <MetricCard title="What a good R² looks like" 
-            body="In physics and engineering, you often expect R² > 0.95. In psychology and social sciences, predicting human behavior is noisy; an R² of 0.20 might be considered a breakthrough. Context is everything." 
+            body="In physics and engineering, you often expect R² > 0.95. In psychology and social sciences, predicting human behaviour is noisy; an R² of 0.20 might be considered a breakthrough. Context is everything." 
             color="var(--good)" />
           <MetricCard title="Can R² be negative?" 
             body="Yes! If you fit a model that is somehow strictly worse than just predicting the mean (usually because you forced the line through the origin, or you're evaluating on a test set), SSR can be larger than SST." 
@@ -103,20 +102,20 @@ export default function RSquaredAndAdjustedPage() {
           say, the number of clouds in the sky on the day the house sold.
         </p>
         <p>
-          Because OLS minimizes SSR, it will use that random noise to fit the
+          Because OLS minimises SSR, it will use that random noise to fit the
           training data just a tiny bit tighter. <strong>Every time you add a
           feature, R² will stay the same or go up. It will never go down.</strong>
         </p>
         <p>
           If you have 100 data points and you add 100 random features, your R²
           will hit a perfect 1.0. You haven't found the truth; you've just
-          memorized the noise.
+          memorised the noise.
         </p>
 
         <h2>Adjusted R²: The penalty for complexity</h2>
         <p>
           To compare models with different numbers of features, we need a metric
-          that penalizes useless complexity. Enter Adjusted R²:
+          that penalises useless complexity. Enter Adjusted R²:
         </p>
         <MathBlock>{String.raw`R^2_{\text{adj}} = 1 - \frac{(1 - R^2)\,(N - 1)}{N - p - 1}`}</MathBlock>
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
@@ -143,7 +142,10 @@ export default function RSquaredAndAdjustedPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/detecting-non-normality", label: <>← Detecting non-normality</> }} next={{ href: "/learn/linear-regression/rmse-vs-mae", label: <>Next up · RMSE vs MAE →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/detecting-non-normality", label: "Detecting non-normality" }}
+          next={{ href: "/learn/linear-regression/rmse-vs-mae", label: "RMSE vs MAE" }}
+        />
       </div>
     </article>
   );

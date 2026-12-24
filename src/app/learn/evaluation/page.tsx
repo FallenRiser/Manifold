@@ -4,7 +4,6 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { EVAL_DONE, EVAL_TOTAL } from "@/lib/evaluationTrack";
 
 const ACCENT = "var(--c-metrics)";
 
@@ -17,11 +16,7 @@ export default function EvaluationHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: `In progress · ${EVAL_DONE} of ${EVAL_TOTAL} pages`, color: "var(--c-neural)" },
-        ]}
-        time="about 7 minutes"
+        chips={["Evaluation & metrics", "Core idea"]}
         title={<>Accuracy is a trap</>}
         intro={<>
           You trained a model and it&rsquo;s 95% accurate. Ship it? Not yet — that one number can hide
@@ -117,7 +112,10 @@ export default function EvaluationHubPage() {
           ]}
         />
 
-        <PrevNext next={{ href: "/learn/evaluation/the-confusion-matrix", label: <>Next up · The confusion matrix →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/data-workflow", label: "The data workflow" }}
+          next={{ href: "/learn/evaluation/the-confusion-matrix", label: "The confusion matrix" }}
+        />
       </div>
     </article>
   );

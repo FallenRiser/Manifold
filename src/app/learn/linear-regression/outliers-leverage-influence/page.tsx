@@ -46,8 +46,7 @@ export default function OutliersLeverageInfluencePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Diagnostics", color: "var(--brand)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Outliers, leverage & influence</>}
         intro={<>
           An outlier in the y-direction just increases your error. An outlier in
@@ -67,7 +66,7 @@ export default function OutliersLeverageInfluencePage() {
           <TriadCard title="Discrepancy (Outlier)" icon="↕️"
             body="An unusual y-value given its x. It falls far from the regression line, resulting in a large residual." />
           <TriadCard title="Leverage" icon="↔️"
-            body="An unusual x-value. It lives far from the center of mass of the predictors. It has the potential to tilt the line, but might not." />
+            body="An unusual x-value. It lives far from the centre of mass of the predictors. It has the potential to tilt the line, but might not." />
           <TriadCard title="Influence" icon="🧲"
             body="The combination of both. An influential point actually pulls the line toward itself. Dropping it drastically changes the coefficients." />
         </div>
@@ -134,7 +133,10 @@ export default function OutliersLeverageInfluencePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/heteroscedasticity-in-depth", label: <>← Heteroscedasticity in depth</> }} next={{ href: "/learn/linear-regression/detecting-non-normality", label: <>Next up · Detecting non-normality →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/heteroscedasticity-in-depth", label: "Heteroscedasticity in depth" }}
+          next={{ href: "/learn/linear-regression/detecting-non-normality", label: "Detecting non-normality" }}
+        />
       </div>
     </article>
   );

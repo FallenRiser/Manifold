@@ -16,8 +16,7 @@ export default function CalibrationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Calibration: is 0.8 really 80%?</>}
         intro={<>
           When a model says &ldquo;80% chance of default,&rdquo; you&rsquo;d like 80% of those
@@ -67,11 +66,11 @@ export default function CalibrationPage() {
 
         <h2>Why logistic regression is the calibrated one</h2>
         <p>
-          It&rsquo;s not luck. Logistic regression is trained by minimizing log loss, a{" "}
-          <Term accent={ACCENT} def={<>A loss minimized (in expectation) exactly when the predicted probabilities equal the true probabilities. Log loss and Brier score are both proper; optimizing them pushes toward honest probabilities, not just correct rankings.</>}>proper scoring rule</Term>{" "}
+          It&rsquo;s not luck. Logistic regression is trained by minimising log loss, a{" "}
+          <Term accent={ACCENT} def={<>A loss minimised (in expectation) exactly when the predicted probabilities equal the true probabilities. Log loss and Brier score are both proper; optimising them pushes toward honest probabilities, not just correct rankings.</>}>proper scoring rule</Term>{" "}
           — a loss whose minimum sits precisely at the true probabilities. So the very objective that
           fits the model is pulling its outputs toward honest frequencies. Naive Bayes, by contrast,
-          optimizes no such thing; its independence assumption makes it count the ten correlated
+          optimises no such thing; its independence assumption makes it count the ten correlated
           features here as ten independent votes, and the &ldquo;evidence&rdquo; snowballs into false
           certainty. Decision trees and SVMs have their own calibration quirks for related reasons.
         </p>
@@ -97,8 +96,8 @@ export default function CalibrationPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one", label: <>← One-vs-rest &amp; one-vs-one</> }}
-          next={{ href: "/learn/logistic-regression/roc-auc-and-thresholds", label: <>Next up · ROC, AUC &amp; choosing a threshold →</> }}
+          prev={{ href: "/learn/logistic-regression/by-hand", label: "Logistic regression by hand" }}
+          next={{ href: "/learn/logistic-regression/roc-auc-and-thresholds", label: "ROC, AUC & choosing a threshold" }}
         />
       </div>
     </article>

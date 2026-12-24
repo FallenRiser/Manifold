@@ -1,4 +1,4 @@
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 import { GraphDraw } from "@/components/drawings";

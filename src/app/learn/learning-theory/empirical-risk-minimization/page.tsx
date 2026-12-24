@@ -4,9 +4,9 @@ import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
-  title: "Empirical risk minimization — Manifold",
+  title: "Empirical risk minimisation — Manifold",
   description:
-    "Minimize the error you can see. It's the principle behind essentially every model you've ever trained — and it fails catastrophically without a restricted hypothesis class, which is why inductive bias isn't optional.",
+    "Minimise the error you can see. It's the principle behind essentially every model you've ever trained — and it fails catastrophically without a restricted hypothesis class, which is why inductive bias isn't optional.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -16,9 +16,8 @@ export default function ErmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
-        title={<>Empirical risk minimization</>}
+        chips={["Learning theory", "Theory"]}
+        title={<>Empirical risk minimisation</>}
         intro={<>You&rsquo;ve been doing this the whole time. Every fit on this site — every least-squares line,
           every log-loss descent, every impurity-reducing split — is one principle with different loss functions
           plugged in. Here it is named, and here is the exact condition under which it is a catastrophe.</>}
@@ -32,11 +31,11 @@ export default function ErmPage() {
         </p>
         <MathBlock>{String.raw`\hat h \;=\; \arg\min_{h \in \mathcal H} \; \hat R_S(h) \;=\; \arg\min_{h \in \mathcal H} \; \frac{1}{n}\sum_{i=1}^{n} \ell(h(x_i), y_i)`}</MathBlock>
         <p>
-          That is <strong>empirical risk minimization</strong>, and it is the entire recipe. Manifold&rsquo;s
+          That is <strong>empirical risk minimisation</strong>, and it is the entire recipe. Manifold&rsquo;s
           throughline — <em>every supervised model is a model form, a loss, and an optimiser</em> — is ERM with the
           three slots filled in. Linear regression is ERM with squared loss over linear functions.{" "}
           <Link href="/learn/logistic-regression/log-loss" style={link}>Logistic regression</Link> is ERM with log
-          loss. An SVM is regularized ERM with hinge loss. A{" "}
+          loss. An SVM is regularised ERM with hinge loss. A{" "}
           <Link href="/learn/decision-trees/growing-the-tree" style={link}>decision tree</Link> is greedy,
           approximate ERM over axis-aligned partitions. The differences between these models — the things that fill
           entire tracks — are choices of <M>{String.raw`\mathcal H`}</M> and <M>{String.raw`\ell`}</M>. The
@@ -64,7 +63,7 @@ export default function ErmPage() {
         </p>
 
         <Callout color={ORCHID} title={<>The circle finally closes</>}>
-          <Link href="/learn/learning-theory/no-free-lunch" style={link}>No free lunch</Link> said generalization is
+          <Link href="/learn/learning-theory/no-free-lunch" style={link}>No free lunch</Link> said generalisation is
           impossible without assumptions. ERM says minimise what you can see. Put them together and you get the
           shape of every working learning algorithm: <strong>minimise empirical risk over a class small enough that
           uniform convergence holds.</strong> The class encodes the assumption; the bound prices it; the
@@ -81,7 +80,7 @@ export default function ErmPage() {
           most 5, polynomials of degree at most 3. The bound then applies to that class directly.
         </p>
         <p>
-          <strong>Soft constraint (regularized ERM):</strong> keep the big class but add a penalty that makes
+          <strong>Soft constraint (regularised ERM):</strong> keep the big class but add a penalty that makes
           complicated members expensive:
         </p>
         <MathBlock>{String.raw`\hat h \;=\; \arg\min_{h \in \mathcal H} \; \hat R_S(h) \;+\; \lambda\,\Omega(h)`}</MathBlock>
@@ -130,7 +129,7 @@ export default function ErmPage() {
           </p>
           <MathBlock>{String.raw`\hat R^{0/1}_S(f) \;\le\; \hat R^{\text{surr}}_S(f),`}</MathBlock>
           <p>
-            so a small surrogate risk <em>forces</em> a small error count. Combined with a generalization bound on
+            so a small surrogate risk <em>forces</em> a small error count. Combined with a generalisation bound on
             the surrogate risk, you get a genuine guarantee on the true 0/1 risk. That chain is the formal
             justification for training on log loss and reporting accuracy.
           </p>
@@ -139,7 +138,7 @@ export default function ErmPage() {
             loss does not imply a large error count — a classifier can get every label right while a single
             confidently-wrong outlier keeps the exponential loss enormous. This asymmetry is not academic: it is why
             AdaBoost&rsquo;s <M>{String.raw`e^{-m}`}</M> loss, which punishes negative margins exponentially, is
-            notoriously sensitive to mislabeled points, while hinge loss — which grows only linearly — is not. When
+            notoriously sensitive to mislabelled points, while hinge loss — which grows only linearly — is not. When
             you choose a surrogate you are choosing how hysterically to react to your worst example.
           </p>
         </Proof>
@@ -152,16 +151,16 @@ export default function ErmPage() {
               q: <>A colleague proposes skipping model restrictions entirely: &ldquo;use the richest possible class and just minimise training error — ERM is provably the right principle.&rdquo; What breaks?</>,
               options: [
                 "Nothing breaks; ERM over the richest class is optimal, just slow to compute",
-                "ERM over an unrestricted class returns a memorizer with zero training error and no generalization at all",
+                "ERM over an unrestricted class returns a memoriser with zero training error and no generalisation at all",
                 "ERM requires a convex loss, and rich classes aren't convex",
               ],
               answer: 1,
-              explain: <>The memorizing hypothesis attains <em>zero</em> empirical risk, so ERM has succeeded perfectly on its own terms while learning nothing — on continuous inputs its true risk is the base rate. ERM is a learning principle only when paired with a restricted class; the restriction is what does the learning, not a compromise on the way to it.</>,
+              explain: <>The memorising hypothesis attains <em>zero</em> empirical risk, so ERM has succeeded perfectly on its own terms while learning nothing — on continuous inputs its true risk is the base rate. ERM is a learning principle only when paired with a restricted class; the restriction is what does the learning, not a compromise on the way to it.</>,
             },
             {
               q: <>Your model has 18% training error and 19% test error. Which term dominates, and what should you reach for?</>,
               options: [
-                "Estimation error — get more data or regularize harder",
+                "Estimation error — get more data or regularise harder",
                 "Approximation error — the class is too poor, so enrich it or improve the features",
                 "Neither; a small train/test gap means the model is performing optimally",
               ],
@@ -182,8 +181,8 @@ export default function ErmPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/agnostic-pac", label: <>← Agnostic PAC &amp; the Bayes floor</> }}
-          next={{ href: "/learn/learning-theory/when-counting-fails", label: <>Next up · When counting hypotheses fails →</> }}
+          prev={{ href: "/learn/learning-theory/agnostic-pac", label: "Agnostic PAC & the Bayes floor" }}
+          next={{ href: "/learn/learning-theory/when-counting-fails", label: "When counting hypotheses fails" }}
         />
       </div>
     </article>

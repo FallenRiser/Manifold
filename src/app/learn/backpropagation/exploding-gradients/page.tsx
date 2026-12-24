@@ -16,8 +16,7 @@ export default function ExplodingGradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "When gradients misbehave", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Exploding gradients &amp; clipping</>}
         intro={<>The mirror image of the previous page, from the identical mechanism: multiply twelve numbers
           slightly above one instead of slightly below. It is louder, easier to spot, and — unlike vanishing — has a
@@ -178,8 +177,8 @@ optimizer.step()`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/vanishing-gradients", label: <>← Vanishing gradients</> }}
-          next={{ href: "/learn/backpropagation/why-depth-was-hard", label: <>Next up · Why depth was hard for twenty years →</> }}
+          prev={{ href: "/learn/backpropagation/vanishing-gradients", label: "Vanishing gradients" }}
+          next={{ href: "/learn/backpropagation/why-depth-was-hard", label: "Why depth was hard for twenty years" }}
         />
       </div>
     </article>

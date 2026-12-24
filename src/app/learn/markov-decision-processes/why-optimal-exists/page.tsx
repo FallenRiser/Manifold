@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -16,7 +15,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhyOptimalExists() {
   const code = `import numpy as np
@@ -40,8 +38,7 @@ print("different starts -> same V*:", bool(np.allclose(A, B)))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Why an optimal policy <em>exists</em></>}
         intro={<>We have leaned on a promise for two pages: that <M>{String.raw`V^*`}</M> exists, is unique, and
           can be reached by iterating a backup. That promise is not wishful — it is a theorem, and a beautiful
@@ -181,8 +178,8 @@ different starts -> same V*: True`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/greedy-policies", label: <>← From values to a policy</> }}
-          next={{ href: "/learn/markov-decision-processes/iterative-policy-evaluation", label: <>Next chapter · Iterative policy evaluation →</> }}
+          prev={{ href: "/learn/markov-decision-processes/greedy-policies", label: "From values to a policy" }}
+          next={{ href: "/learn/markov-decision-processes/iterative-policy-evaluation", label: "Iterative policy evaluation" }}
         />
       </div>
     </article>

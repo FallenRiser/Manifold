@@ -41,8 +41,7 @@ export default function MaximizeVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Core idea"]}
         title={<>The direction of most spread</>}
         intro={<>You felt it in the projection lab: some directions keep the data spread out, others crush it into a
           clump. PCA turns that instinct into an objective — <em>maximise variance</em> — and then repeats it,
@@ -138,8 +137,8 @@ export default function MaximizeVariancePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/pca/why-reduce", label: <>← Why reduce dimensions at all?</> }}
-          next={{ href: "/learn/pca/centering-and-covariance", label: <>Next up · Centering &amp; the covariance matrix →</> }}
+          prev={{ href: "/learn/pca/why-reduce", label: "Why reduce dimensions at all?" }}
+          next={{ href: "/learn/pca/centering-and-covariance", label: "Centring & the covariance matrix" }}
         />
       </div>
     </article>

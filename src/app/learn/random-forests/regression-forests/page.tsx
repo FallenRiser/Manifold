@@ -16,8 +16,7 @@ export default function RegressionForestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Regression forests</>}
         intro={<>
           Everything about bagging and decorrelation carries over unchanged to numeric targets — you just
@@ -89,8 +88,8 @@ random forest 300   R2 0.795   RMSE 0.520   OOB R2 0.807`}</CodeOutput>
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/forest-vs-tree-vs-boosting", label: <>← Forest vs tree vs boosting</> }}
-          next={{ href: "/learn/random-forests/quantile-regression-forests", label: <>Next up · Quantile forests & prediction intervals →</> }}
+          prev={{ href: "/learn/random-forests/forest-vs-tree-vs-boosting", label: "Forest vs tree vs boosting" }}
+          next={{ href: "/learn/random-forests/quantile-regression-forests", label: "Quantile forests & prediction intervals" }}
         />
       </div>
     </article>

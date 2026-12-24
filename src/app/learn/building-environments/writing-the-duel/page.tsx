@@ -19,8 +19,7 @@ export default function WritingTheDuel() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 18 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Writing <code>step()</code>, section by section</>}
         intro={<>Three pages of design decisions have to become one function. This is that function, written out in
           the order it runs, with the three lines that a reader is most likely to write differently priced rather than
@@ -222,8 +221,8 @@ export default function WritingTheDuel() {
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/stamina-and-the-perfect-guard-window", label: <>← Stamina and the perfect-guard window</> }}
-          next={{ href: "/learn/building-environments/what-the-agent-sees", label: <>What the agent sees: vectors or pixels →</> }}
+          prev={{ href: "/learn/building-environments/stamina-and-the-perfect-guard-window", label: "Stamina and the perfect-guard window" }}
+          next={{ href: "/learn/building-environments/what-the-agent-sees", label: "What the agent sees: vectors or pixels" }}
         />
       </div>
     </article>

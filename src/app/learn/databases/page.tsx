@@ -24,8 +24,7 @@ export default function EntitiesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Databases", "Beginner"]}
         title={<>Entities and relationships</>}
         intro={<>A shop keeps everything in one big sheet. One customer&rsquo;s address is typed three hundred times, and a customer who hasn&rsquo;t ordered yet can&rsquo;t be in it at
           all. What should it have drawn first?</>}
@@ -246,8 +245,8 @@ export default function EntitiesPage() {
         <Practice accent={SKY} problems={ENTITY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/databases/from-diagram-to-tables", label: <>Next up · From diagram to tables →</> }}
+          prev={{ href: "/learn/programming-and-algorithms", label: "Programming and algorithms" }}
+          next={{ href: "/learn/databases/from-diagram-to-tables", label: "From diagram to tables" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a training set comes from joining tables like these. Overlook a one-to-many link, and one customer becomes forty rows. That&rsquo;s the question of{" "}

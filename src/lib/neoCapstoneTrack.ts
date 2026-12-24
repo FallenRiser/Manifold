@@ -19,7 +19,7 @@ export const NEO_TRACK: TrackChapter[] = [
     title: "First contact & integrity",
     pages: [
       { title: "Load & look: what is one row?", href: "/learn/asteroid-hazard-capstone/first-look" },
-      { title: "Integrity audit: trust every row?", href: "/learn/asteroid-hazard-capstone/integrity" },
+      { title: "Integrity audit: can I trust every row?", href: "/learn/asteroid-hazard-capstone/integrity" },
       { title: "Redundancy: one feature in disguise", href: "/learn/asteroid-hazard-capstone/redundancy" },
     ],
   },
@@ -35,7 +35,7 @@ export const NEO_TRACK: TrackChapter[] = [
     title: "Lock the harness before modelling",
     pages: [
       { title: "Choose the metric by cost", href: "/learn/asteroid-hazard-capstone/metrics" },
-      { title: "Choose the split: the leakage trap", href: "/learn/asteroid-hazard-capstone/the-split" },
+      { title: "The split: the leakage trap", href: "/learn/asteroid-hazard-capstone/the-split" },
       { title: "Baselines: the number to beat", href: "/learn/asteroid-hazard-capstone/baselines" },
     ],
   },
@@ -53,8 +53,8 @@ export const NEO_TRACK: TrackChapter[] = [
   {
     title: "Interpret, conclude, hand off",
     pages: [
-      { title: "Interpretation: does it agree with reality?", href: "/learn/asteroid-hazard-capstone/interpretation" },
-      { title: "Limits: what it can never know", href: "/learn/asteroid-hazard-capstone/limits" },
+      { title: "Interpretation: does the model agree with reality?", href: "/learn/asteroid-hazard-capstone/interpretation" },
+      { title: "Limits: what the model can never know", href: "/learn/asteroid-hazard-capstone/limits" },
       { title: "Verdict, playbook & notebook", href: "/learn/asteroid-hazard-capstone/takeaways" },
       { title: "Transfer test I · Pulsars (near)", href: "/learn/asteroid-hazard-capstone/transfer-near" },
       { title: "Transfer test II · Bank marketing (far)", href: "/learn/asteroid-hazard-capstone/transfer-far" },

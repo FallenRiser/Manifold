@@ -28,8 +28,7 @@ export default function ComparisonPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Kernel ridge vs SVR vs linear</>}
         intro={<>
           Kernel ridge has two natural neighbours: plain linear ridge on one side, support vector regression on
@@ -122,7 +121,10 @@ export default function ComparisonPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/kernel-ridge-and-gaussian-processes", label: <>← Kernel ridge &amp; Gaussian processes</> }} next={{ href: "/learn/kernel-ridge-regression/scaling-krr-to-large-n", label: <>Next up · Scaling KRR to large n →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/kernel-ridge-and-gaussian-processes", label: "Kernel ridge & Gaussian processes" }}
+          next={{ href: "/learn/kernel-ridge-regression/scaling-krr-to-large-n", label: "Scaling KRR to large n" }}
+        />
       </div>
     </article>
   );

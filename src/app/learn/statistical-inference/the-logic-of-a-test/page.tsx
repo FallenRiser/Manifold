@@ -18,11 +18,11 @@ export const metadata = {
     "A claim, a statistic, a tail and a level: the exact binomial test of a claimed accuracy, run on a world whose true accuracy is known. What α promises (a true claim is rejected at most 5% of the time, measured), what it does not (a claim 1.7 points too high escapes 84% of 500-case test sets), one side or two, what a p-value is not, and why every confidence interval is a family of tests. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function LogicOfATestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>The logic of a test</>}
         intro={<>An interval says which accuracies fit your test set. A test asks a narrower question: does one claimed
           accuracy fit? A report says the model is 86% accurate, and your 500 cases say 0.824. This page builds the
@@ -114,7 +113,7 @@ export default function LogicOfATestPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Every one of the 10,000 test sets is testing a true claim. How do the 10,000 two-sided p-values spread
             out?</>}
           options={["Mostly above 0.9, since the claim is true", "Roughly evenly between 0 and 1", "Mostly near 0.5", "Mostly below 0.05"]}
@@ -173,9 +172,9 @@ export default function LogicOfATestPage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Start at 500 cases with the claim at 0.86, two-sided. The top panel is the count&rsquo;s distribution
-            if the claim were true, with your count&rsquo;s tail in lime; the bottom panel is the p-value for every
+            if the claim were true, with your count&rsquo;s tail in mint green; the bottom panel is the p-value for every
             claim at once. Slide the claim from 0.80 to 0.90 and watch the dot ride the curve. Jump to the truth and read
             the last tile. Then switch to 20 cases and drag the count to find the scores that would reject 0.86.</>}
           insight={<>On 500 cases the claim 0.86 gets p = 0.0279, and the curve crosses 0.05 at 0.7877 and 0.8564, the
@@ -239,7 +238,7 @@ export default function LogicOfATestPage() {
           test at once, and it also shows how far off a claim could be, which a p-value hides.
         </p>
 
-        <Callout color={LIME} title="Fisher's p and Neyman's α">
+        <Callout color={MINT} title="Fisher's p and Neyman's α">
           <p style={{ marginBottom: 0 }}>
             The procedure on this page joins two ideas that began as rivals. Ronald Fisher, in his 1925 book{" "}
             <em>Statistical Methods for Research Workers</em>, treated the p-value as a graded measure of evidence against
@@ -390,7 +389,7 @@ export default function LogicOfATestPage() {
 
         <Practice
           problems={LOGIC_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. Unless a problem says otherwise, the exact p-values are the binomial tails of
             the statement above, two-sided means double the smaller tail, and a claim is rejected when{" "}
             <M>{String.raw`p \le \alpha`}</M>. The third band has progressive hints: take the first early and the second
@@ -455,7 +454,7 @@ export default function LogicOfATestPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             The exact test needs every term of a binomial. The next page replaces the count by its normal approximation
             and gets <Link href="/learn/statistical-inference/z-tests" style={link}>the z-tests</Link>: one mean, one proportion, and the difference between two proportions, which is the A/B
@@ -480,8 +479,8 @@ export default function LogicOfATestPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/accuracy-intervals", label: <>← An interval for an accuracy</> }}
-          next={{ href: "/learn/statistical-inference/z-tests", label: <>z-tests →</> }}
+          prev={{ href: "/learn/statistical-inference/accuracy-intervals", label: "An interval for an accuracy" }}
+          next={{ href: "/learn/statistical-inference/z-tests", label: "z-tests" }}
         />
       </div>
     </article>

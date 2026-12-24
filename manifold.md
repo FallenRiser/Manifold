@@ -105,7 +105,7 @@ If you remember nothing else:
 
 Every page, in this order. Skip a step only when the topic has nothing for it.
 
-1. **Band:** track name, level, reading time, title, short introduction.
+1. **Band:** family, level, title, short introduction. ★ No reading time, and no other label about how long or how hard a page is.
 2. **Hook:** a situation, not a definition. ◇ Under 35 words.
 3. **Predict:** one question the page is about to answer.
 4. **Lab or figure**, before the first equation.
@@ -121,10 +121,10 @@ Every page, in this order. Skip a step only when the topic has nothing for it.
 
 | Need | Part | Main inputs |
 |---|---|---|
-| Page opening | `LessonHeader` | `chips`, `time`, `title`, `intro` |
+| Page opening | `LessonHeader` | `chips`, `title`, `intro` |
 | Coloured note | `Callout` | `color`, `title` |
 | Folded derivation | `Proof` | `title`, `color` |
-| Previous and next | `PrevNext` | `prev`, `next` |
+| Previous and next | `PrevNext` | `prev`, `next`: the neighbour's address and its name in the sidebar. The arrows and "Next:" are added for you. `lead: "Next track:"` on a track's last page |
 | Maths | `M`, `MathBlock` | KaTeX |
 | Code | `CodeBlock` | `fromScratch`, `withLibrary`, `setup`, `labels` |
 | Printed results | `CodeOutput` | `source`, `label` |
@@ -137,19 +137,26 @@ Every page, in this order. Skip a step only when the topic has nothing for it.
 | Problem set | `Practice` | `problems` in three bands |
 | Jargon in a sentence | `Term` | `def` |
 | Links to other pages | `Backlinks` | `items` |
-| A tree, a graph or a row of cells | `TreeDraw`, `GraphDraw`, `CellRow` | a short string, and which parts to colour |
+| A tree, a graph or a row of cells | `TreeDraw`, `GraphDraw`, `CellRow` | a short string, and which parts to colour. `noteSize` 15 if the notes beside the nodes matter |
+| A sliding puzzle | `Puzzle` | nine digits, 0 is the empty place (`src/content/search/heuristics.tsx`) |
 | Rows of a table, table outlines, an entity diagram | `RowTable`, `Tables`, `Outline`, `ErDraw` | short strings (`src/components/dbDraw.tsx`) |
 | Relational algebra or tuple calculus | `Alg` | one string, with `[ … ]` as a subscript |
 | Functional dependencies | `Fds` | `AB -> C, C -> D`, or words: `course room -> teacher` |
 | A B+ tree | `BTreeDraw` | `13(5 9\|13 17)`, and which keys to colour |
 | Arrows and points on a plane | `Plane`, `Arrow`, `Tags`, `Handle` | `planeOf([-6, 6], [-4, 4])` from `src/components/plane.tsx` |
+| A game tree | `GameDraw` | `A(B(3 5) *C(0.5:8 0.5:2))`, and who moves on each level. A star marks a chance node, `3/5/1` an end with a number for each player |
+| A dendrogram | `Dendro` | `[[A B 1] C 2.5]`, and the ticks of the height |
+| A formula of logic, a truth table | `Fo`, `TruthTable` | `all x (Dog(x) -> Barks(x))`. The grammar is at the top of `src/lib/logic.ts` |
+| A Bayesian network | `NetDraw`, `NetTables`, `FactorTable`, `Ind` | `R: .3; W: .2; J\|RW: .9 .6 .5 .05`, and where each letter stands: `R . W / . J .`. `Ind` writes `A B \| C` as a sentence |
 | Form, loss, optimiser | `ModelAnatomy` | `form`, `loss`, `optimiser` |
+| A full paper against the clock | `TimedPaper`, `PaperRules` | 65 `PaperQuestion`s: problems without a band, with a `part`. The place in the list decides the marks |
+| A subject on one page | `OnePage` | blocks of lines: `see`, `know`, `trap`, `from`. Can be covered line by line, and prints on one A4 sheet |
 
 **Page shell**
 
 ```tsx
 <article>
-  <LessonHeader chips={…} time="about 7 minutes" title={…} intro={…} />
+  <LessonHeader chips={["Clustering", "Core idea"]} title={…} intro={…} />
   <div className="lesson">…</div>
   <PrevNext prev={…} next={…} />
 </article>
@@ -157,7 +164,9 @@ Every page, in this order. Skip a step only when the topic has nothing for it.
 
 The `lesson` wrapper is required. Without it every heading and list loses its styling.
 
-**Chips.** The first is the family or track. The second is the level, in friendly words: **Beginner, Core idea, Practitioner** or **Theory**. Never "Tier 2 · practitioner". Capstones use the act name instead. Two chips at most.
+**Chips.** Two, always. The first is the family or track. The second is one of six words: **Beginner, Core idea, Practitioner, Theory, Case study** or **Practice**. Never "Tier 2 · practitioner". A capstone says "Capstone", then its act.
+
+**One name per page.** The page's title is its name in the sidebar, or starts with it. The links of its neighbours use the same name. Only a track's first page may have a title of its own, because it introduces the whole track. `node scripts/tracks.mjs` checks all of this.
 
 ---
 
@@ -189,9 +198,11 @@ Every callout gets its own specific title that says what job it does: "The dummy
 - ★ **Script file names.** Readers can't open them. Say "measured", not "from `foo.py`". `CodeOutput` still takes a `source` for our own checks, but never shows it. The one exception is a page that asks the reader to run a file.
 - ★ **Exam names** such as JEE or GATE. Describe the skill the problem tests.
 - **Counts typed by hand.** Page and track totals come from `src/lib/catalog.ts`.
+- **"Page 9".** The site shows no page numbers. Name the page and link to it.
 - **"Never" or "always"** unless the measurements really support it.
 - **A generalisation from one run.** Say how many runs agreed.
 - **A colour name** that doesn't match the chart, in either theme.
+- **American spelling.** The site is British: regularisation, neighbour, centre, optimise. Code, addresses and proper names stay as they are (`Normalizer`, NASA's Center for Near-Earth Object Studies).
 
 ---
 
@@ -220,15 +231,22 @@ Applies to math foundations, learning theory, model selection and statistical in
 
 - Hints come in two steps: first the region, then the technique.
 - Name the technique only after the solution is shown.
+- A problem never asks for a number that the page has already worked out.
 - Teach the habit behind "Outsmart" problems. Don't only set them.
-- Every answer is recomputed independently by `scripts/math_check.py`. New pages put their checks in `scripts/math_cases.py`, or in a file of their own in `scripts/alg_cases/`. `python scripts/math_check.py heaps` checks one page.
+- Every answer is recomputed independently by `scripts/math_check.py`. New pages put their checks in `scripts/math_cases.py`, or in a file of their own in `scripts/alg_cases/`. `python scripts/math_check.py heaps` checks one page. Searches on a drawn graph are recomputed by `scripts/search_graph.py`. The labs use `src/lib/pathfind.ts`, a separate program, so the two test each other.
 - **Problems are answered, not only read.** `Practice` marks against the same `verify` field the checker reads: numbers get a box each, `options` with letters get choices, `many` means several can be right. Missed and skipped problems collect at `/practice`.
 - **Code questions show code that runs.** Put it in the problem's `code` field. The checker runs that exact text.
 - **A question about a picture shows the picture.** `src/components/drawings.tsx` draws trees, graphs and rows of cells from a short string. The checker reads the same string, so what's drawn is what was checked.
 - **SQL runs for real.** `DATABASE_SETUP` gives a cell an empty SQLite database and `sql("…")`, which prints the rows or the refusal. Answers about SQL are run the same way in the checker, on the rows and the query read from the page. The six pages on algebra, calculus and SQL share three small tables: `Kitchen` on the page, `KITCHEN_SETUP` for the Run button.
 - **Algebra is a string that gets evaluated.** What stands in `<Alg>` is what `scripts/relational.py` runs. Symbols that fonts draw badly, such as the outer joins, are drawn by the component.
 - **Dependencies are a string too.** What stands in `<Fds>` is what `scripts/depend.py` works on. It finds keys, normal forms and lossless splits from the definitions, never by the shortcuts a page teaches. `scripts/bplus_tree.py` does the same for drawn B+ trees.
-- **A mixed set has no labels.** `<Practice mixed>` hides the bands, and nothing on the page says which idea a problem wants. Each problem names the page that taught it in `from`, shown with the solution. The clue table comes after the problems.
+- **Game trees and formulas as well.** `scripts/gametree.py` plays the tree in a `GameDraw`. `scripts/logic.py` reads the formulas in `<Fo>` and tries them in every small world, so a translation counts as right only if it's true in the same worlds as the sentence. The labs use `src/lib/games.ts` and `src/lib/logic.ts`, written separately.
+- **Bayesian networks too.** What stands in `net="…"` is what `scripts/bayesnet.py` works on. It adds up all worlds in exact fractions, and a promise of independence is checked by the arrows and on random tables. The labs use `src/lib/bayes.ts`, written separately.
+- **A mixed set has no labels.** `<Practice mixed>` hides the bands, and nothing on the page says which idea a problem wants. Each problem names the page that taught it in `from` (or two pages, if two subjects meet in it), shown with the solution. The clue table comes after the problems.
+- **A timed paper is made of new questions.** Compare each with every problem on the site and with the past papers before it goes in: a reader who has met it before measures nothing. Both papers live in `src/content/revision/`, with links to the pages from `pages.ts`.
+- **A one-page summary only holds what a page teaches.** Its rules are tried out in `scripts/sheet_facts.py`. After changing one, print it: it has to stay on one sheet.
+- **The study route is generated.** `python scripts/exam_audit.py --write` writes `src/data/route.json` from the calendar in `scripts/exam_syllabus.py`.
+- **The *Revision* track teaches nothing new**, so its pages have no lab, no code and no proof.
 - **Don't build on a past exam question.** Compare a finished page with the past papers. If a drill has the same shape as one of them, change the drill.
 - Output shown under a cell is written by `scripts/cells_regen.py`, never typed. The steps in `TraceLab` are recorded from real runs by `scripts/trace_cases.py`.
 
@@ -416,8 +434,10 @@ The site's credibility is one broken number away from gone.
 |---|---|
 | `npx tsc --noEmit` | Types |
 | `node scripts/check-pages.js` | Page rules: outputs sourced, sources exist, answers verified, wrapper present, no script names showing |
+| `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, and the shape its dots take |
 | `node scripts/palette.mjs --check` | Colour contrast, and that the palette file is current |
 | `python scripts/math_check.py` | Recomputes every maths answer |
+| `python scripts/sheet_facts.py` | Tries out the rules on the one-page summaries |
 | `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`) |
 | `python scripts/verify_capstone.py` | Housing capstone, about 8 minutes |
 | `node scripts/design_audit.mjs` | Counts what every page has and lacks |
@@ -426,7 +446,7 @@ The site's credibility is one broken number away from gone.
 
 ## 13. Design
 
-The look is **bottle green and ten bright inks**. ★ Approved 2026-12-22.
+The look is **thirteen bright inks**, on white with bottle-green ink by day ★ (approved 2026-12-22) and on **plain black** by night ★ (2026-12-25).
 
 ### Type
 
@@ -440,7 +460,7 @@ The look is **bottle green and ten bright inks**. ★ Approved 2026-12-22.
 ★ The serif is the identity. Never replace it. If a page looks bland, fix the hierarchy before adding colour.
 
 ### Colour
-Deep green replaces grey: it's the ink in light mode and the ground in dark mode. Each family owns one hue.
+In the light theme deep green replaces grey: it's the ink. The dark theme has no tint at all: ★ the page is black, cards are a neutral near-black, and the bands and cards keep their full bright colour. Each family owns one hue.
 
 | Family | Hue |
 |---|---|
@@ -451,9 +471,12 @@ Deep green replaces grey: it's the ink in light mode and the ground in dark mode
 | Neural networks | Orange |
 | Dimension reduction | Violet |
 | Reinforcement learning | Sun yellow |
-| Math foundations, inference, start here | Lime |
-| Evaluation, data workflow | Sky |
-| Learning theory, model selection | Orchid |
+| Math foundations, start here, revision | Lime |
+| Evaluation, databases | Sky |
+| Learning theory, model selection, search and reasoning | Orchid |
+| Statistical inference | Mint |
+| Programming and algorithms | Iris |
+| Data workflow | Amber |
 
 **Each hue has four versions**, because one can't do every job:
 
@@ -467,11 +490,13 @@ Deep green replaces grey: it's the ink in light mode and the ground in dark mode
 **Rules**
 - **Colours are computed.** Edit `scripts/palette.mjs` and run it. Never edit `src/app/palette.css`.
 - **Never type a colour code** in a page or lab.
-- **In shared parts, use the track's own colour** (`--fam`, `--fam-pop`, `--fam-field`).
+- **In shared parts, use the track's own colour** (`--fam`, `--fam-pop`, `--fam-field`). Inside a drawing `--fam` becomes the brighter step by itself.
 - **Text on a `--c-*` fill is `var(--surface)`**, never white, which vanishes in dark mode. On a yellow button it's `var(--cta-text)`.
 - **Good, careful and wrong** (`--good`, `--warn`, `--bad`) are only for right and wrong.
 - **Lime isn't a spare highlight.** For orange or gold in someone else's chart, use the neural or RL colour.
 - **If you change a hue, search the text for its name.**
+- **A drawing on a tinted card** gets stronger lines and a halo in the card's colour (`--ground`). Use the shared drawings, and it happens by itself.
+- **Call a colour what the reader sees.** Two pages said "red points" while the lab drew orange squares.
 
 **Never:** ★ gradients, purple as the brand, neon on blue-black, cream surfaces, Tailwind's default colours, washed-out badges.
 
@@ -481,14 +506,14 @@ Deep green replaces grey: it's the ink in light mode and the ground in dark mode
 - **Corners:** cards and labs 16 to 18, tiles 22, buttons 9 to 12, chips fully round.
 - **Colour where it matters.** A full-width band opens the page, then colour returns only where the reader acts. The reading column stays calm.
 - **The band is tall on a track's first page and short on the rest.**
-- **Each track's band draws its own subject** with scattered points that settle into shape.
+- **The band is 84 dots that settle into a shape.** ★ Only dots: a version with lines, bars and boxes was built and rejected. A track's first page shows the track (`lib/trackDots.ts`). Every other page shows *its own* subject (`lib/dots.ts`): the neighbours of a point, a tail, a queue. Two pages in a row never show the same one. Most dots are in the band's ink, and the few that carry the point are in one bright colour.
 - **One accent per page**, plus the colours a chart needs.
 - **Flat surfaces.** A shadow only lifts something or shows a key's edge.
 - **Sentence case.** No spaced-out capitals in new work.
 
 ### Landing page and map
 - **Prove it, don't describe it.** A working lab sits at the top.
-- **The library is a wall of tiles**, one per family, listing every track including unbuilt ones.
+- **The library is a wall of tiles**, one per family, listing every track including unbuilt ones. ★ Every tile is in full colour, not only the first ones. ★ The small line drawings on them stay as they are (`FamilyGlyph.tsx`).
 - **Capstone figures share one shape** (640 by 300) and descriptions stay near 150 characters, so the cards line up.
 - **No dead links, no filler sections, no hand-typed totals.**
 - **A diagram that only repeats its caption gets cut.** That's why the old map diagram was removed.
@@ -548,6 +573,7 @@ Adding a dependency needs a strong reason. There are only eight.
 | `src/lib/siteMap.ts`, `catalog.ts`, `searchIndex.ts` | Map, totals, search |
 | `src/lib/runtimeSetup.ts` | Python loaded before a page's code |
 | `src/lib/glide.ts` | Makes charts move smoothly |
+| `src/lib/dots.ts`, `trackDots.ts`, `bandPlan.ts` | What the dots in each band turn into |
 | `src/components/` | Shared parts |
 | `src/components/labs/`, `figures/`, `capstone/` | Labs, drawings, capstone skins |
 | `src/components/sail/`, `fire/`, `boss/` | The three built worlds |
@@ -563,7 +589,7 @@ Adding a dependency needs a strong reason. There are only eight.
 ### Adding a track
 1. An outline in `src/lib/<name>Track.ts`, with unbuilt pages listed but not linked.
 2. A `layout.tsx` using `LessonShell` and `TrackSidebar`.
-3. Its colour in `families.ts` and its band drawing in `BandShape.tsx`. Miss these and it has no colour.
+3. Its colour in `families.ts`, its own shape in `trackDots.ts`, and a shape for each page in `bandPlan.ts`. Miss these and it has no colour, or an empty band.
 4. Entries in `siteMap.ts`, `catalog.ts` and `searchIndex.ts`. Miss `catalog.ts` and its pages aren't counted, which happened to SVM.
 5. A `setup` for its code, a script for its numbers, and a guard for its outputs.
 
@@ -586,6 +612,7 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 - A colour variable that doesn't exist fails silently and can make text invisible. There's no `--bg`; it's `--paper`.
 - Inline styles beat screen-size rules. Layouts that change on phones belong in `globals.css`.
 - A list of bare fragments as hints causes warnings. Give each a key.
+- Clear a canvas in its own units, `clearRect(0, 0, W, H)`, not `canvas.width`. Otherwise it leaves smears for anyone who has zoomed out.
 
 **Labs**
 - `Math.log`, `cos`, `sqrt` and `exp` differ slightly between server and browser. Round what you draw.
@@ -684,6 +711,12 @@ Don't bring these back.
 | Dense textbook pages | Same depth, plain voice, runnable code | ★ House style |
 | A set number of pages per track | No limits | ★ It hid missing topics |
 | One reused box design across capstones | A world for each | ★ "Bland and boring" |
+| A dark theme on deep green | Plain black | ★ "Not black, some green grey thing" |
+| Dark tints for the bands and cards at night, pale tints for half the map | Full colour everywhere, in both themes | ★ "The others turn bland" |
+| Reading times on every page | None | ★ "Remove all that" |
+| The same dots on every page of a track | Dots that show each page's own subject | ★ "Too much repeating" |
+| Lines, bars and boxes in the bands, moving pictures on the map | Dots, and the line drawings | ★ Rejected the same day |
+| Hand-written next and previous labels | Names from the outline | Seven k-means pages led back to the start |
 | Lunar lander | Sailing, wildfire, boss fight | ★ Unoriginal |
 
 ---
@@ -695,15 +728,19 @@ These are true today. New work must not add to them. Counts are from December 20
 | Rule | Gap |
 |---|---|
 | Code runs | 133 pages have code that can't be run. SVM has none |
-| Readers are asked something | 245 pages ask nothing |
-| Something to look at | 286 pages have nothing |
-| Labs are framed | 73 pages have a lab without "Try this" |
+| Readers are asked something | 247 pages ask nothing |
+| Something to look at | 298 pages have nothing |
+| Labs are framed | 73 pages have a lab without "Try this", 46 of them in linear and regularised regression |
+| Never three pages in a row with nothing to do | 9 stretches. The longest is 12 pages of the asteroid capstone |
 | Lab text is readable | 47 labels are smaller than 9 pixels |
-| Friendly level chips | Over 100 different labels in use |
 | Play before the equation | Many pages lead with maths |
-| Links between tracks | No other track links to statistical inference |
-| Maths page standard | 23 of 60 math foundations pages are still the old kind |
+| Links between tracks | 598 of 967 pages link to no other track |
+| Short introductions | 668 of 967 pages open with more than 35 words |
+| Few dashes | The early tracks have 30 to 90 for every 1,000 words, the newest almost none |
+| Maths page standard | 22 of 60 math foundations pages are still the old kind |
 | Warm voice | SVM, routing, inference and environment pages are stiffer |
+
+The last full check was on 25 December 2026: [docs/audit-2026-12-25.md](docs/audit-2026-12-25.md).
 
 **Still to decide**
 1. **`Term` pop-ups.** Only 12 pages use them. Use them everywhere, or drop them.
@@ -716,6 +753,7 @@ These are true today. New work must not add to them. Counts are from December 20
 
 | File | Use it for |
 |---|---|
+| [docs/capstone-ideas.md](docs/capstone-ideas.md) | Nine capstones that could come next, with their data and their traps |
 | [docs/exam-plan.md](docs/exam-plan.md) | The exam: the syllabus, what to build, the study calendar |
 | [docs/exam-audit.md](docs/exam-audit.md) | Every syllabus phrase and skill, and every past question, against the site. Generated from `scripts/exam_syllabus.py` and `scripts/exam_audit.py` |
 | [docs/PROJECT.md](docs/PROJECT.md) | History, the build log, and the reasoning behind older decisions |

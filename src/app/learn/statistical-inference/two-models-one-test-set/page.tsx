@@ -18,11 +18,11 @@ export const metadata = {
     "Comparing two classifiers scored on the same test cases with McNemar's test, which uses only the cases where exactly one model is right. On a world with known truth: your 500 cases give p = 0.018 where the usual unpaired test gives 0.099; the challenger's real 1.36-point lead needs 4,252 shared cases for 80% power against 21,575 separate ones; the unpaired test on shared cases raises a false alarm 0.2% of the time instead of 5%; and when to use the exact test. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function McNemarPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Two models, one test set</>}
         intro={<>The usual way to compare two classifiers is to score both on the same test set. That makes the two
           accuracies far from independent, and the two-proportion test from the z-tests page, which assumes they are
@@ -89,7 +88,7 @@ export default function McNemarPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>The unpaired two-proportion test on your 500 cases says p = 0.099. McNemar&rsquo;s test uses the same
             cases, but only the 59 where exactly one model is right. What p-value does it give?</>}
           options={["About 0.4: it throws away most of the data", "About 0.1: the same", "About 0.02", "Below 0.001"]}
@@ -173,7 +172,7 @@ export default function McNemarPage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Draw 1,000 test sets of 500 cases. Each is a point placed by its two disagreement counts; the dashed
             diagonal is equal accuracy and the shaded staircase is where McNemar&rsquo;s exact test rejects. The cloud
             sits above the diagonal, because the challenger is better, but mostly outside the shading. Ringed points are
@@ -189,7 +188,7 @@ export default function McNemarPage() {
           <McNemarLab />
         </LabFrame>
 
-        <Callout color={LIME} title="McNemar, Edwards and Dietterich">
+        <Callout color={MINT} title="McNemar, Edwards and Dietterich">
           <p style={{ marginBottom: 0 }}>
             Quinn McNemar, a psychologist at Stanford, published the test in 1947 for percentages measured twice on the
             same people, such as the share answering yes to a question before and after some event. The two percentages
@@ -350,7 +349,7 @@ export default function McNemarPage() {
 
         <Practice
           problems={MCNEMAR_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. <M>b</M> is the number of cases only the first model gets right,{" "}
             <M>c</M> the number only the second gets right, and <M>{String.raw`m = b + c`}</M>. Tests are two-sided at
             0.05; the chi-squared 95% point on 1 degree of freedom is 3.8415, and <M>{String.raw`z_{0.025} = 1.96`}</M>,{" "}
@@ -423,7 +422,7 @@ export default function McNemarPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             McNemar&rsquo;s test compares two trained models on one fixed test set. It says nothing about whether the
             challenger&rsquo;s way of training would win again on other training data. That question is answered across
@@ -443,8 +442,8 @@ export default function McNemarPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/power-and-sample-size", label: <>← Power and sample size</> }}
-          next={{ href: "/learn/statistical-inference/comparing-across-folds", label: <>Comparing across folds →</> }}
+          prev={{ href: "/learn/statistical-inference/power-and-sample-size", label: "Power and sample size" }}
+          next={{ href: "/learn/statistical-inference/comparing-across-folds", label: "Comparing across folds" }}
         />
       </div>
     </article>

@@ -11,7 +11,7 @@ export const metadata = {
     "An outlier is not a value far from the others — it is a point whose removal changes your conclusion. The distinction between error, extreme and influence, and the only defensible reasons to delete a row.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const KINDS: { kind: string; example: string; action: string }[] = [
@@ -41,8 +41,7 @@ export default function OutliersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Data quality & leakage", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Outliers &amp; influence</>}
         intro={<>The standard advice — points more than three standard deviations out are outliers, remove them —
           is wrong twice over. It misidentifies which points matter, and it licenses deleting exactly the rows
@@ -58,7 +57,7 @@ export default function OutliersPage() {
         </p>
 
         <LabFrame
-          accent={SKY}
+          accent={AMBER}
           tryThis={<>Drag the highlighted point straight up, near the middle of the x range, and watch the line. Then drag it back down and out to the far right, keeping it on the line. Finally drag it up from out there.</>}
           insight={<>Far from the centre in <em>x</em>, the point acts as a lever — a small vertical move swings the whole line. Near the centre it barely tilts anything, no matter how far up you drag it. Two points can be equally &ldquo;unusual&rdquo; and have completely different power over your model, and it is the horizontal position, not the vertical one, that decides which.</>}
         >
@@ -78,7 +77,7 @@ export default function OutliersPage() {
           distance measures, and it is the diagnostic worth reaching for instead of a z-score.
         </p>
 
-        <Callout color={SKY} title={<>The operational definition</>}>
+        <Callout color={AMBER} title={<>The operational definition</>}>
           <strong>An outlier is a point whose removal changes your conclusion.</strong> If deleting it moves
           nothing that matters, it was never worth the argument. If deleting it moves your headline number, you
           have learnt something important — that your result depends on one row — and that is a finding to report,
@@ -91,7 +90,7 @@ export default function OutliersPage() {
             <div key={k.kind} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
               <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)", marginBottom: 2 }}>{k.kind}</div>
               <div style={{ fontSize: 12.5, color: "var(--faint)", lineHeight: 1.5 }}>{k.example}</div>
-              <div style={{ fontSize: 13, color: SKY, lineHeight: 1.55, marginTop: 3 }}>→ {k.action}.</div>
+              <div style={{ fontSize: 13, color: AMBER, lineHeight: 1.55, marginTop: 3 }}>→ {k.action}.</div>
             </div>
           ))}
         </div>
@@ -104,7 +103,7 @@ export default function OutliersPage() {
         </p>
 
         <DecisionPoint
-          accent={SKY}
+          accent={AMBER}
           question={<>Your regression on house prices has three suburbs with enormous residuals — all genuinely expensive coastal areas. Removing them lifts R² from 0.66 to 0.74. What do you do?</>}
           options={[
             {
@@ -154,8 +153,8 @@ export default function OutliersPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/missing-data", label: <>← Missing data</> }}
-          next={{ href: "/learn/data-workflow/the-many-faces-of-leakage", label: <>Next up · The many faces of leakage →</> }}
+          prev={{ href: "/learn/data-workflow/missing-data", label: "Missing data" }}
+          next={{ href: "/learn/data-workflow/the-many-faces-of-leakage", label: "The many faces of leakage" }}
         />
       </div>
     </article>

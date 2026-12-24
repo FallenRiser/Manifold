@@ -66,8 +66,7 @@ export default function ModeratorsFingerprintPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 3 · The leak audit", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 3 · The leak audit"]}
         title={<>The moderator&rsquo;s fingerprint</>}
         intro={<>
           One of the twenty forums had a gatekeeper. Every post passed through one person before anyone could
@@ -277,8 +276,8 @@ export default function ModeratorsFingerprintPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/reading-the-weights`, label: <>← Reading the weights</> }}
-          next={{ href: `${R}/closing-the-channels`, label: <>Next up · Closing the channels →</> }}
+          prev={{ href: "/learn/message-routing-capstone/reading-the-weights", label: "Reading the weights" }}
+          next={{ href: "/learn/message-routing-capstone/closing-the-channels", label: "Closing the channels" }}
         />
       </div>
     </article>

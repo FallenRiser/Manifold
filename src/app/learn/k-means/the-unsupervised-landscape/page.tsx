@@ -11,8 +11,7 @@ export default function LandscapePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>The unsupervised landscape</>}
         intro={<>
           Before diving into k-means, it helps to see the territory it lives in. Clustering is one task
@@ -89,7 +88,10 @@ export default function LandscapePage() {
           are. That&rsquo;s the next page.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means", label: <>← What is clustering?</> }} next={{ href: "/learn/k-means/similarity-and-distance", label: <>Next up · Similarity &amp; distance →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means", label: "What is clustering?" }}
+          next={{ href: "/learn/k-means/similarity-and-distance", label: "Similarity & distance" }}
+        />
       </div>
     </article>
   );

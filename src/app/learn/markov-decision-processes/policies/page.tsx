@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function Policies() {
   const code = `import numpy as np
@@ -51,8 +49,7 @@ print("toward-goal    avg return:", round(avg_return(smart), 1))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>A policy is a way of <em>behaving</em></>}
         intro={<>We have the world and the goal; what we still lack is the agent&rsquo;s side of the loop — how it
           actually decides. That is the policy. It is the whole strategy of the agent condensed into a single
@@ -126,8 +123,8 @@ toward-goal    avg return: -3.0`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/the-return", label: <>← The return we maximise</> }}
-          next={{ href: "/learn/markov-decision-processes/state-value-function", label: <>Next · The state-value function →</> }}
+          prev={{ href: "/learn/markov-decision-processes/the-return", label: "The return we maximise" }}
+          next={{ href: "/learn/markov-decision-processes/state-value-function", label: "The state-value function" }}
         />
       </div>
     </article>

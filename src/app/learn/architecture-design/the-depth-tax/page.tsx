@@ -18,8 +18,7 @@ export default function TheDepthTaxPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Depth", color: CORAL }, { label: "Tier 1 · costs", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The depth tax</>}
         intro={<>The previous pages showed what depth buys. This page shows what it costs. Every
           layer you add taxes three budgets — gradient stability, parameter count, and optimisation
@@ -294,8 +293,8 @@ export default function TheDepthTaxPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/composition-and-hierarchy", label: <>&#8592; Composition and feature hierarchy</> }}
-          next={{ href: "/learn/architecture-design/when-depth-hurts", label: <>Next up &middot; When depth hurts &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/composition-and-hierarchy", label: "Composition and feature hierarchy" }}
+          next={{ href: "/learn/architecture-design/when-depth-hurts", label: "When depth hurts" }}
         />
       </div>
     </article>

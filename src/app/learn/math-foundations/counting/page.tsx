@@ -25,8 +25,7 @@ export default function CountingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Beginner", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Beginner"]}
         title={<>Counting: orders and choices</>}
         intro={<>A friend guesses your four-digit PIN on the first try. Should you be impressed, or worried? That depends on
           how many PINs there are, and you shouldn&rsquo;t have to list them to find out.</>}
@@ -265,8 +264,8 @@ export default function CountingPage() {
         <Practice accent={LIME} problems={COUNTING_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/subgradients", label: <>← Subgradients &amp; non-smooth objectives</> }}
-          next={{ href: "/learn/math-foundations/shares-and-overlaps", label: <>Next up · Shares, subsets and overlaps →</> }}
+          prev={{ href: "/learn/math-foundations/mixed-linear-algebra-and-calculus", label: "Mixed set: linear algebra & calculus" }}
+          next={{ href: "/learn/math-foundations/shares-and-overlaps", label: "Shares, subsets and overlaps" }}
         />
       </div>
     </article>

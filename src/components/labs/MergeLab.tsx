@@ -21,7 +21,7 @@ function join(a: number[], b: number[]) {
   return { order: [...order, ...a.slice(i), ...b.slice(j)], looks: order.length };
 }
 
-export function MergeLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function MergeLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [left, setLeft] = useState(DEALS[0].left);
   const [k, setK] = useState(3);
   const a = ALL.filter((v) => left.includes(v)), b = ALL.filter((v) => !left.includes(v));

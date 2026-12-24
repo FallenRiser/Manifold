@@ -16,8 +16,7 @@ export default function ImbalancedForestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Imbalanced &amp; weighted forests</>}
         intro={<>
           You saw a single tree ignore a rare class unless it was reweighted. A forest inherits the problem —
@@ -115,8 +114,8 @@ y_pred = (rf.predict_proba(X_test)[:, 1] >= t).astype(int)`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/extra-trees", label: <>← Extremely randomized trees</> }}
-          next={{ href: "/learn/random-forests/forest-vs-tree-vs-boosting", label: <>Next up · Forest vs tree vs boosting →</> }}
+          prev={{ href: "/learn/random-forests/extra-trees", label: "Extremely randomised trees" }}
+          next={{ href: "/learn/random-forests/forest-vs-tree-vs-boosting", label: "Forest vs tree vs boosting" }}
         />
       </div>
     </article>

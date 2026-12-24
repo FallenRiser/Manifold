@@ -24,8 +24,7 @@ export default function WhereTheCourseEnds() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Where the course ends</>}
         intro={<>Your boat has one line that has not been argued yet: the edge of the race area. It is the last piece of
           stage 3, and it is a good place to finish the chapter, because it shows the most important thing about
@@ -215,8 +214,8 @@ edge=penalty  practice:  33/200 left the course after 135.8 s on average   test:
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/writing-step", label: <>← Writing step()</> }}
-          next={{ href: "/learn/building-environments/sanity-agents", label: <>Next · Sanity agents, and a sailor who can&rsquo;t lose →</> }}
+          prev={{ href: "/learn/building-environments/writing-step", label: "Writing step()" }}
+          next={{ href: "/learn/building-environments/sanity-agents", label: "Sanity agents, and a sailor who can't lose" }}
         />
       </div>
     </article>
@@ -244,8 +243,3 @@ for edge in ("none", "free", "penalty"):
     print(f"edge={edge:8s} practice: {len(left):3d}/200 left the course {how_fast}   "
           f"test: rounded {r['arrived']:3d}, left {r['left_course']:3d}")`;
 
-const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--ink)" };
-const thR: React.CSSProperties = { ...th, textAlign: "right" };
-const td: React.CSSProperties = { padding: "8px 12px", color: "var(--muted)", lineHeight: 1.5 };
-const tdR: React.CSSProperties = { ...td, textAlign: "right", fontFamily: "ui-monospace, monospace", color: "var(--ink)" };
-const tdMono: React.CSSProperties = { ...td, fontFamily: "ui-monospace, monospace" };

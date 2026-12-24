@@ -94,8 +94,7 @@ for name, model in [("GaussianNB", nb), ("LogReg   ", lr)]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Calibration: probabilities you cannot trust</>}
         intro={<>Naive Bayes is a fine <em>classifier</em>. It is a terrible <em>forecaster</em>. When it
           says &ldquo;96% sure,&rdquo; it is right about 83% of the time — and the gap is not noise, it is
@@ -223,8 +222,8 @@ for name, model in [("GaussianNB", nb), ("LogReg   ", lr)]:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/naive-bayes-for-text", label: <>← Naive Bayes for text</> }}
-          next={{ href: "/learn/naive-bayes/vs-logistic-regression", label: <>Next up · Naive Bayes vs logistic regression →</> }}
+          prev={{ href: "/learn/naive-bayes/naive-bayes-for-text", label: "Naive Bayes for text" }}
+          next={{ href: "/learn/naive-bayes/by-hand", label: "Naive Bayes by hand" }}
         />
       </div>
     </article>

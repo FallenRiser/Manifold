@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -42,8 +41,7 @@ print("oracle truth:"); show(dp_eval(env, policy, gamma))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Monte Carlo prediction</>}
         intro={<>The most honest way to answer &ldquo;how good is this state?&rdquo; is also the most literal:{" "}
           <strong>behave, watch what happens, and average the totals.</strong> A value is an expected return, so
@@ -129,8 +127,8 @@ oracle truth:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/exploration-returns", label: <>← Exploration returns</> }}
-          next={{ href: "/learn/learning/first-visit-vs-every-visit", label: <>Next · First-visit vs every-visit →</> }}
+          prev={{ href: "/learn/learning/exploration-returns", label: "Exploration returns" }}
+          next={{ href: "/learn/learning/first-visit-vs-every-visit", label: "First-visit vs every-visit" }}
         />
       </div>
     </article>

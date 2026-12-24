@@ -34,6 +34,15 @@ export function readNumber(s: string): number {
   return /^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(t) ? Number(t) : NaN;
 }
 
+/** The letters or numbers a problem's `verify` holds. */
+export const wanted = (p: { verify: string }) => p.verify.split(",").map((s) => s.trim());
+
+/** Marks an answer against `verify`: the exact set of letters, or every number in its box. */
+export function isRight(p: { verify: string; options?: unknown[] }, given: string[]): boolean {
+  const want = wanted(p);
+  return p.options ? [...given].sort().join() === [...want].sort().join() : want.every((w, i) => sameNumber(given[i] ?? "", w));
+}
+
 const decimals = (s: string) => /\.(\d+)/.exec(s)?.[1].length ?? 0;
 
 /** Is the reader's number the published one? Published answers are rounded, so either it matches to the

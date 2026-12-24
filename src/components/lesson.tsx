@@ -5,37 +5,18 @@ import { fieldOf } from "@/lib/families";
 // Shared lesson-page primitives (PROJECT.md §10.5). Every lesson page uses these
 // instead of copy-pasted inline styles, so global design changes are one-file edits.
 
-export function Chip({ color, children }: { color: string; children: React.ReactNode }) {
-  return (
-    <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        background: fieldOf(color),
-        color,
-        fontSize: 12,
-        padding: "3px 10px",
-        borderRadius: 999,
-      }}
-    >
-      {children}
-    </span>
-  );
-}
-
 // The band every lesson opens on. Colour, height and the drawing all come from the track (data-fam,
 // data-opener and the slug, set by LessonShell), so a page only supplies its words. On a track's
 // opening page the band holds the introduction too; inside the track it is shorter and the
 // introduction becomes the first thing you read under it.
 export function LessonHeader({
   chips,
-  time,
   title,
   intro,
 }: {
-  chips: { label: React.ReactNode; color: string }[];
-  /** e.g. "about 6 minutes" */
-  time?: string;
+  /** the family, then the level: "Beginner", "Core idea", "Practitioner", "Theory", "Case study" or "Practice".
+   *  A capstone says "Capstone", then its act. The band colours them, so they are only words. */
+  chips: string[];
   title: React.ReactNode;
   intro: React.ReactNode;
 }) {
@@ -44,10 +25,9 @@ export function LessonHeader({
       <div className="band-top">
         <BandShape />
         <div className="band-chips">
-          {chips.map((c, i) => (
-            <span key={i} className="band-chip">{c.label}</span>
+          {chips.map((c) => (
+            <span key={c} className="band-chip">{c}</span>
           ))}
-          {time && <span className="band-time">{time}</span>}
         </div>
         <h1 className="band-title">{title}</h1>
       </div>
@@ -122,17 +102,21 @@ export function Proof({
   );
 }
 
+// The way on and the way back. A page gives the name its neighbour has in the sidebar and nothing else:
+// the arrows and the word "Next" are the same everywhere because they are written here. On the last page
+// of a track `lead` says what is different ("Next track:", or nothing at all for the map).
+// `node scripts/tracks.mjs` compares every link with the track outlines.
 export function PrevNext({
   prev,
   next,
 }: {
-  prev?: { href: string; label: React.ReactNode };
-  next?: { href: string; label: React.ReactNode };
+  prev?: { href: string; label: string };
+  next?: { href: string; label: string; lead?: string };
 }) {
   return (
     <nav className="prevnext" aria-label="Previous and next page">
-      {prev ? <Link href={prev.href} className="go-back">{prev.label}</Link> : <span />}
-      {next && <Link href={next.href} className="go-next">{next.label}</Link>}
+      {prev ? <Link href={prev.href} className="go-back">← {prev.label}</Link> : <span />}
+      {next && <Link href={next.href} className="go-next">{next.lead ?? "Next:"} {next.label} →</Link>}
     </nav>
   );
 }

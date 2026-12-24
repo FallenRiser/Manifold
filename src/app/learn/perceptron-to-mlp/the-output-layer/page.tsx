@@ -25,8 +25,7 @@ export default function OutputLayerPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The forward pass", color: CORAL }, { label: "Tier 1 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The output layer is chosen <em>by the task</em></>}
         intro={<>Which activation to use in the hidden layers is a genuine judgement call with a whole track devoted
           to it. Which one to use at the output is not a judgement call at all. The shape of your labels determines
@@ -215,8 +214,8 @@ loss   = bce_with_logits(logits, y_multi)  # sigmoid applied inside, per output`
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/shapes", label: <>← Shapes, and how to keep them straight</> }}
-          next={{ href: "/learn/perceptron-to-mlp/a-forward-pass-by-hand", label: <>Next up · A forward pass by hand →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/shapes", label: "Shapes, and how to keep them straight" }}
+          next={{ href: "/learn/perceptron-to-mlp/a-forward-pass-by-hand", label: "A forward pass by hand" }}
         />
       </div>
     </article>

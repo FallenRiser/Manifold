@@ -12,8 +12,7 @@ export default function KRRandGPPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Kernel ridge &amp; Gaussian processes</>}
         intro={<>
           There&rsquo;s a striking identity hiding in the KRR formula: its prediction is <em>exactly</em> the mean
@@ -95,7 +94,10 @@ export default function KRRandGPPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/the-representer-theorem", label: <>← The representer theorem</> }} next={{ href: "/learn/kernel-ridge-regression/kernel-ridge-vs-svr-vs-linear", label: <>Next up · Kernel ridge vs SVR vs linear →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/the-representer-theorem", label: "The representer theorem" }}
+          next={{ href: "/learn/kernel-ridge-regression/kernel-ridge-vs-svr-vs-linear", label: "Kernel ridge vs SVR vs linear" }}
+        />
       </div>
     </article>
   );

@@ -28,6 +28,7 @@ export const BUILD_ORDER = [
   "markov-decision-processes", "planning", "learning", "warehouse-robot-capstone",
   "lies-of-p-capstone", "function-approximation", "building-environments",
   "support-vector-machines", "message-routing-capstone", "statistical-inference",
+  "programming-and-algorithms", "databases", "search-and-reasoning", "revision",
 ];
 
 const read = (f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
@@ -103,7 +104,7 @@ function analyse(file) {
   const lines = (s) => s.trim().split("\n").filter((l) => l.trim()).length;
 
   const r = {
-    title: "", time: null, chips: [], intro: "", h2: [], h3: 0, seq: [], callouts: [], prose: "", labs: [], figs: [], svg: 0,
+    title: "", chips: [], intro: "", h2: [], h3: 0, seq: [], callouts: [], prose: "", labs: [], figs: [], svg: 0,
     labFrames: 0, code: [], out: [], quizQ: 0, quiz: 0, predict: 0, decision: 0, guess: 0, worked: 0, practice: 0, problems: 0,
     proof: 0, term: 0, backlinks: 0, math: 0, mathBlock: 0, table: 0, anatomy: 0, tracker: 0, links: 0, strong: 0, em: 0, code_inline: 0,
     styled: 0, hex: 0, setups: [], prev: null, next: null, bandColours: 0, localComponents: [...locals], bytes: sf.text.length,
@@ -141,10 +142,11 @@ function analyse(file) {
       const k = kind(t);
       if (attr(n, "style")) r.styled++;
       if (t === "LessonHeader") {
-        r.title = attrText(n, "title") ?? ""; r.time = attrText(n, "time"); r.intro = attrText(n, "intro") ?? "";
+        r.title = attrText(n, "title") ?? ""; r.intro = attrText(n, "intro") ?? "";
         const c = attr(n, "chips");
         c && ts.forEachChild(c, function go(x) {
           if (ts.isPropertyAssignment(x) && x.name.getText() === "label") r.chips.push(ts.isStringLiteralLike(x.initializer) ? x.initializer.text : textOf(x.initializer) || x.initializer.getText().slice(0, 40));
+          else if (ts.isStringLiteralLike(x) && !ts.isPropertyAssignment(x.parent)) r.chips.push(x.text);
           else ts.forEachChild(x, go);
         });
         return;

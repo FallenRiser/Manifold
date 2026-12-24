@@ -15,7 +15,6 @@ export const metadata = {
 
 const POST = "var(--c-post)";
 const R = "/learn/message-routing-capstone";
-const fmt = (x: number) => x.toLocaleString("en-US");
 const first = fl.bands[0];
 const last = fl.bands[fl.bands.length - 1];
 
@@ -52,8 +51,7 @@ export default function FirstLookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>First look at the posts</>}
         intro={<>
           This act turns the posts into numbers. Before that, look at them as a pile: how long they are, which
@@ -223,8 +221,8 @@ export default function FirstLookPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/research-questions`, label: <>← Research questions</> }}
-          next={{ href: `${R}/words-into-numbers`, label: <>Next up · Words into numbers →</> }}
+          prev={{ href: "/learn/message-routing-capstone/research-questions", label: "Research questions" }}
+          next={{ href: "/learn/message-routing-capstone/words-into-numbers", label: "Words into numbers" }}
         />
       </div>
     </article>

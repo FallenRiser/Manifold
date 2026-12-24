@@ -1,4 +1,4 @@
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { Quiz } from "@/components/Quiz";
@@ -29,8 +29,7 @@ export default function TiesImbalancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · in practice", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Ties &amp; class imbalance</>}
         intro={<>
           A majority vote sounds foolproof until two things go wrong: the vote ties, or one class is so
@@ -129,7 +128,10 @@ export default function TiesImbalancePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/preprocessing-and-encoding", label: <>← Preprocessing &amp; encoding</> }} next={{ href: "/learn/k-nearest-neighbors/choosing-the-right-metric", label: <>Next up · Choosing the right metric →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/preprocessing-and-encoding", label: "Preprocessing & encoding" }}
+          next={{ href: "/learn/k-nearest-neighbors/choosing-the-right-metric", label: "Choosing the right metric" }}
+        />
       </div>
     </article>
   );

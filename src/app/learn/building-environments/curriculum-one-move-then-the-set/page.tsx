@@ -19,8 +19,7 @@ export default function Curriculum() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Curriculum: one move, then the set</>}
         intro={<>Because the moveset is a table, <code>Duel(moves=[3])</code> is a boss that only ever slams. That one
           keyword argument turns &ldquo;which attack should an agent learn first?&rdquo; from a discussion into a
@@ -184,8 +183,8 @@ export default function Curriculum() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/scripted-players-and-a-difficulty-dial", label: <>← Scripted players and a difficulty dial</> }}
-          next={{ href: "/learn/building-environments/the-training-loop", label: <>The training loop, line by line &rarr;</> }}
+          prev={{ href: "/learn/building-environments/scripted-players-and-a-difficulty-dial", label: "Scripted players and a difficulty dial" }}
+          next={{ href: "/learn/building-environments/the-training-loop", label: "The training loop, line by line" }}
         />
       </div>
     </article>

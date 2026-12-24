@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhatDepthBuysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Depth", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What depth buys</>}
         intro={<>Width gives you capacity. Depth gives you something different: the ability to{" "}
           <strong>compose</strong>. Each layer can build features from the previous layer&rsquo;s features,
@@ -257,8 +254,8 @@ export default function WhatDepthBuysPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/when-to-go-wider", label: <>&#8592; When to go wider</> }}
-          next={{ href: "/learn/architecture-design/composition-and-hierarchy", label: <>Next up &middot; Composition and feature hierarchy &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/when-to-go-wider", label: "When to go wider" }}
+          next={{ href: "/learn/architecture-design/composition-and-hierarchy", label: "Composition and feature hierarchy" }}
         />
       </div>
     </article>

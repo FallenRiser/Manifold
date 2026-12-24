@@ -16,8 +16,7 @@ export default function SubgradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Calculus & optimisation", "Theory"]}
         title={<>Subgradients &amp; non-smooth objectives</>}
         intro={<>Gradient descent assumes a well-defined slope everywhere. But two of the most useful objects in ML —
           the L1 penalty <M>{String.raw`|w|`}</M> and the SVM hinge loss — have a sharp <em>corner</em> where no single
@@ -31,7 +30,7 @@ export default function SubgradientsPage() {
           <M>{String.raw`-1`}</M>; from the right it&rsquo;s <M>{String.raw`+1`}</M>. There is no single tangent line —
           the derivative simply doesn&rsquo;t exist there. Yet this point is exactly the minimum, and exactly where the{" "}
           <Link href="/learn/regularized-regression" style={link}>lasso</Link> wants to sit. We need a way to
-          optimize through the kink.
+          optimise through the kink.
         </p>
 
         <h2>Subgradients: a set of slopes</h2>
@@ -44,7 +43,7 @@ export default function SubgradientsPage() {
         <MathBlock>{String.raw`\partial |w| = \begin{cases} \{-1\} & w < 0 \\ [-1,\,1] & w = 0 \\ \{+1\} & w > 0 \end{cases}`}</MathBlock>
         <p>
           At the corner, <em>any</em> slope between <M>{String.raw`-1`}</M> and <M>{String.raw`+1`}</M> is a legal
-          subgradient. Optimization proceeds with <strong>subgradient descent</strong> — the same update as gradient
+          subgradient. Optimisation proceeds with <strong>subgradient descent</strong> — the same update as gradient
           descent, but you&rsquo;re free to pick any subgradient from the set when you hit a kink.
         </p>
 
@@ -62,17 +61,17 @@ export default function SubgradientsPage() {
           The <strong>L1 penalty</strong> (lasso, sparse models), the <strong>hinge loss</strong>{" "}
           <M>{String.raw`\max(0, 1 - y\hat y)`}</M> (SVMs), and <strong>ReLU</strong>{" "}
           <M>{String.raw`\max(0, x)`}</M> (neural nets) all have kinks. Modern autodiff quietly hands you a
-          subgradient at each corner and the optimization just works — but knowing the corner is <em>intentional</em>,
+          subgradient at each corner and the optimisation just works — but knowing the corner is <em>intentional</em>,
           and that it&rsquo;s what buys sparsity, is what separates using these tools from understanding them.
         </Callout>
 
         <Quiz
-          title="Checkpoint · calculus & optimization"
+          title="Checkpoint · calculus & optimisation"
           accent={LIME}
           questions={[
             {
               q: <>The gradient <M>{String.raw`\nabla f`}</M> points in the direction of…</>,
-              options: ["steepest descent", "steepest ascent (so we step opposite it to minimize)", "the nearest minimum"],
+              options: ["steepest descent", "steepest ascent (so we step opposite it to minimise)", "the nearest minimum"],
               answer: 1,
               explain: <>The gradient points uphill; training steps in <M>{String.raw`-\nabla f`}</M> to go downhill.</>,
             },
@@ -102,8 +101,8 @@ export default function SubgradientsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/duality", label: <>← Duality, in one page</> }}
-          next={{ href: "/learn/math-foundations/counting", label: <>Next up · Counting: orders and choices →</> }}
+          prev={{ href: "/learn/math-foundations/duality", label: "Duality, in one page" }}
+          next={{ href: "/learn/math-foundations/mixed-linear-algebra-and-calculus", label: "Mixed set: linear algebra & calculus" }}
         />
       </div>
     </article>

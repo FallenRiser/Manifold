@@ -11,7 +11,7 @@ export const metadata = {
     "One-hot, ordinal, target and hashing encodings — what each one assumes, when high cardinality breaks them, and why target encoding is the most dangerous transform in common use.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CODE = `# Target encoding done the only safe way: the encoding for each row is
@@ -69,8 +69,7 @@ export default function EncodingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Preparing features", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 9 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Encoding categoricals</>}
         intro={<>A model takes numbers. &ldquo;Berlin&rdquo; is not a number, and every way of turning it into one
           smuggles in a claim about how Berlin relates to Madrid.</>}
@@ -86,7 +85,7 @@ export default function EncodingPage() {
         </p>
 
         <LabFrame
-          accent={SKY}
+          accent={AMBER}
           tryThis={<>Switch between the encodings and watch what the model is allowed to say about each continent. Try to make the integer encoding fit a group whose true value is out of order.</>}
           insight={<>With integer codes, a linear model gets one slope for all four continents — it can only move them along a single line, in the order you assigned. One-hot gives every continent its own free parameter, so each can sit wherever the data puts it. That is the whole difference: not accuracy in the abstract, but whether the model is <em>permitted</em> to represent what is there.</>}
         >
@@ -104,7 +103,7 @@ export default function EncodingPage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {METHODS.map((m) => (
             <div key={m.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 2 }}>{m.name}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: AMBER, marginBottom: 2 }}>{m.name}</div>
               <div style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.55 }}>Use for {m.use}.</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}>Breaks on {m.breaks}.</div>
             </div>
@@ -125,7 +124,7 @@ export default function EncodingPage() {
         </p>
         <CodeBlock fromScratch={CODE} />
 
-        <Proof title="why smoothing is not optional, and where m comes from" color={SKY}>
+        <Proof title="why smoothing is not optional, and where m comes from" color={AMBER}>
           <p>
             Write the smoothed encoding for a category with <M>n</M> rows and observed mean{" "}
             <M>{String.raw`\bar y_c`}</M>, against a global mean <M>{String.raw`\mu`}</M>:
@@ -164,7 +163,7 @@ export default function EncodingPage() {
           </p>
         </Proof>
 
-        <Callout color={SKY} title={<>Whatever you choose, it goes in the pipeline</>}>
+        <Callout color={AMBER} title={<>Whatever you choose, it goes in the pipeline</>}>
           Every encoder on this page learns something from the data — the category list, the counts, the target
           means. That makes it a fitted step, and a fitted step outside the fold is the silent leakage measured in{" "}
           <Link href="/learn/data-workflow/the-many-faces-of-leakage" style={link}>the previous chapter</Link>.
@@ -185,8 +184,8 @@ export default function EncodingPage() {
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/preprocessing-is-modelling", label: <>← Preprocessing is modelling</> }}
-          next={{ href: "/learn/data-workflow/scaling-and-transforms", label: <>Next up · Scaling &amp; transforms →</> }}
+          prev={{ href: "/learn/data-workflow/preprocessing-is-modelling", label: "Preprocessing is modelling" }}
+          next={{ href: "/learn/data-workflow/scaling-and-transforms", label: "Scaling & transforms" }}
         />
       </div>
     </article>

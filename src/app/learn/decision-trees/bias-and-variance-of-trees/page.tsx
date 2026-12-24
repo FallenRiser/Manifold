@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
@@ -10,14 +9,12 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const SKY = "var(--c-metrics)";
 
 export default function BiasVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>The bias–variance profile</>}
         intro={<>
           Every model&rsquo;s test error decomposes into three parts, and each model has a characteristic
@@ -121,8 +118,8 @@ export default function BiasVariancePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/why-greedy", label: <>← Why greedy?</> }}
-          next={{ href: "/learn/decision-trees/feature-importance", label: <>Next up · Feature importance & reading a tree →</> }}
+          prev={{ href: "/learn/decision-trees/why-greedy", label: "Why greedy?" }}
+          next={{ href: "/learn/decision-trees/feature-importance", label: "Feature importance & reading a tree" }}
         />
       </div>
     </article>

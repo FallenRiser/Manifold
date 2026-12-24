@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,14 +14,12 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ReadingALearningCurve() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Reading a learning curve that lies</>}
         intro={<>Every claim in this track rests on a curve or a table of numbers, and building them turned up
           six distinct ways those numbers mislead you. None of these are hypothetical: each one nearly made it
@@ -206,8 +203,8 @@ export default function ReadingALearningCurve() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/double-dqn", label: <>← Double DQN</> }}
-          next={{ href: "/learn/function-approximation/what-approximation-cant-do", label: <>Next · What approximation still can&rsquo;t do →</> }}
+          prev={{ href: "/learn/function-approximation/double-dqn", label: "Double DQN" }}
+          next={{ href: "/learn/function-approximation/what-approximation-cant-do", label: "What approximation still can't do" }}
         />
       </div>
     </article>

@@ -16,8 +16,7 @@ export default function ElkanPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Accelerated k-means (Elkan)</>}
         intro={<>
           The assign step recomputes every point-to-centroid distance, every iteration. Most of that
@@ -151,7 +150,10 @@ export default function ElkanPage() {
         <h2>You rarely call it by hand</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/empty-clusters-and-edge-cases", label: <>← Empty clusters &amp; edge cases</> }} next={{ href: "/learn/k-means/mini-batch", label: <>Next up · Mini-batch k-means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/empty-clusters-and-edge-cases", label: "Empty clusters & edge cases" }}
+          next={{ href: "/learn/k-means/mini-batch", label: "Mini-batch k-means" }}
+        />
       </div>
     </article>
   );

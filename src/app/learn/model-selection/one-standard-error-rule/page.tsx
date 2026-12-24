@@ -20,8 +20,7 @@ export default function OneSeRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>The one-standard-error rule</>}
         intro={<>A small discipline that follows directly from taking your own error bars seriously — and that
           quietly protects you from the selection trap every time you tune.</>}
@@ -88,7 +87,7 @@ export default function OneSeRulePage() {
           one-SE rule does <strong>not</strong> promise better test error — its claim is <em>comparable</em>{" "}
           performance from a simpler, more stable model, and on some datasets it will cost you a little. Here it
           happened to come out ahead, which is a plausible outcome rather than a demonstration of superiority. What
-          the run <em>does</em> establish is the part that generalizes: a 22× difference in penalty was
+          the run <em>does</em> establish is the part that generalises: a 22× difference in penalty was
           statistically invisible to the CV curve. When a decision that large lives inside your error bars, the
           argmin was never carrying the information you thought it was.
         </Callout>
@@ -107,8 +106,8 @@ export default function OneSeRulePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/learning-curves", label: <>← Reading learning curves</> }}
-          next={{ href: "/learn/model-selection/when-data-isnt-iid", label: <>Next up · When your data isn&rsquo;t i.i.d. →</> }}
+          prev={{ href: "/learn/model-selection/learning-curves", label: "Reading learning curves" }}
+          next={{ href: "/learn/model-selection/when-data-isnt-iid", label: "When your data isn't i.i.d." }}
         />
       </div>
     </article>

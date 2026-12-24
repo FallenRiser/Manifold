@@ -4,18 +4,17 @@ import { CoefPathLab } from "@/components/labs/CoefPathLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "The regularization path — Manifold",
+  title: "The regularisation path — Manifold",
   description:
-    "As λ shrinks from large to small, Lasso admits features one at a time. That sequence — the regularization path — is piecewise linear, free to compute in full, and a built-in ranking of feature importance.",
+    "As λ shrinks from large to small, Lasso admits features one at a time. That sequence — the regularisation path — is piecewise linear, free to compute in full, and a built-in ranking of feature importance.",
 };
 
 export default function PathPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
-        title={<>The regularization path</>}
+        chips={["Regression", "Practitioner"]}
+        title={<>The regularisation path</>}
         intro={<>
           For Lasso the coefficient path isn&rsquo;t just a diagnostic — it&rsquo;s a story. As the penalty relaxes,
         features switch on one at a time, and the order they appear is a free ranking of their importance.
@@ -72,7 +71,10 @@ export default function PathPage() {
         <h2>Compute the full path</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/why-l1-creates-sparsity", label: <>← Why L1 creates sparsity</> }} next={{ href: "/learn/regularized-regression/lasso-for-feature-selection", label: <>Next up · Lasso for feature selection →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/why-l1-creates-sparsity", label: "Why L1 creates sparsity" }}
+          next={{ href: "/learn/regularized-regression/lasso-for-feature-selection", label: "Lasso for feature selection" }}
+        />
       </div>
     </article>
   );

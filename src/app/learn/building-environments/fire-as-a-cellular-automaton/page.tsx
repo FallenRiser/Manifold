@@ -20,8 +20,7 @@ export default function FireAsACellularAutomaton() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 22 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Fire as a cellular automaton</>}
         intro={<>The fire is the heart of this world, and it is built from one small rule: a cell looks at its eight
           neighbours and rolls a die. You will write that rule, run it, and then prove it is the same fire the
@@ -378,8 +377,8 @@ in place, row by row    cells reached, per fire:  north  5.18   south 23.14   we
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/wildfire-brief", label: <>← The brief: one helicopter, one village</> }}
-          next={{ href: "/learn/building-environments/wind-moisture-and-slope", label: <>Next · Wind, moisture and slope →</> }}
+          prev={{ href: "/learn/building-environments/wildfire-brief", label: "The brief: one helicopter, one village" }}
+          next={{ href: "/learn/building-environments/wind-moisture-and-slope", label: "Wind, moisture and slope" }}
         />
       </div>
     </article>

@@ -14,8 +14,7 @@ export default function CaseEmbeddingsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "In the wild · Case C", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Clustering", "Case study"]}
         title={<>Case C: clustering embeddings</>}
         intro={<>
           The final case is how k-means shows up in modern ML: take text, images, or users, turn each into
@@ -112,7 +111,10 @@ export default function CaseEmbeddingsPage() {
           </p>
         </div>
 
-        <PrevNext prev={{ href: "/learn/k-means/case-customer-segmentation", label: <>← Case B: customer segmentation</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/case-customer-segmentation", label: "Case B: customer segmentation" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
+        />
       </div>
     </article>
   );

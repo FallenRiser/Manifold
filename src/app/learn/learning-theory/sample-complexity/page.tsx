@@ -18,8 +18,7 @@ export default function SampleComplexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Sample complexity</>}
         intro={<>The question every project actually starts with, asked precisely: how many examples do I need? The
           three inputs to the answer are priced wildly differently, and knowing which one is expensive changes what
@@ -85,11 +84,11 @@ export default function SampleComplexityPage() {
         <h2>Why noise costs you a whole exponent</h2>
         <p>
           The jump from <M>{String.raw`1/\varepsilon`}</M> to <M>{String.raw`1/\varepsilon^2`}</M> is not a
-          technical artifact — it&rsquo;s a real difference in the job being done, and it&rsquo;s worth being able
+          technical artefact — it&rsquo;s a real difference in the job being done, and it&rsquo;s worth being able
           to explain in one breath.
         </p>
         <p>
-          In the <strong>realizable</strong> case you are <em>eliminating</em>. A hypothesis with error above{" "}
+          In the <strong>realisable</strong> case you are <em>eliminating</em>. A hypothesis with error above{" "}
           <M>{String.raw`\varepsilon`}</M> has to survive every single training point, and its survival probability
           decays as <M>{String.raw`e^{-n\varepsilon}`}</M>. One counterexample is fatal, so evidence accumulates
           directly.
@@ -127,8 +126,8 @@ export default function SampleComplexityPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/pac-learnability", label: <>← Probably approximately correct</> }}
-          next={{ href: "/learn/learning-theory/agnostic-pac", label: <>Next up · Agnostic PAC &amp; the Bayes floor →</> }}
+          prev={{ href: "/learn/learning-theory/pac-learnability", label: "Probably approximately correct" }}
+          next={{ href: "/learn/learning-theory/agnostic-pac", label: "Agnostic PAC & the Bayes floor" }}
         />
       </div>
     </article>

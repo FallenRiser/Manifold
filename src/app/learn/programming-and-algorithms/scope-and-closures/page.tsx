@@ -17,15 +17,14 @@ export const metadata = {
     "Where Python looks for a name, why assigning inside a function doesn't touch the outside, and how a function can remember things after the one that made it has finished. With a stepping lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ScopePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Reading Python", "Core idea"]}
         title={<>Scope and closures</>}
         intro={<>You make three functions in a loop. Each one should remember its own number. You call all three, and they all give the same
           answer: the last one. They did remember something. It just wasn&rsquo;t what you thought.</>}
@@ -68,7 +67,7 @@ export default function ScopePage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A loop makes three functions with <code>fs.append(lambda: i)</code>, for <code>i</code> in 0, 1, 2. Then <code>i</code> is set to 9.
             What do the three functions return?</>}
           options={["0, 1, 2", "2, 2, 2", "9, 9, 9", "An error"]}
@@ -76,14 +75,14 @@ export default function ScopePage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>In &ldquo;Two counters&rdquo;, watch the box attached to each function while you call it. Then try &ldquo;Functions made in a
             loop&rdquo; and see what those functions are holding.</>}
           insight={<>Each counter keeps a <code>total</code> of its own, because <code>make</code> ran twice. The three functions from the loop keep nothing:
             there&rsquo;s only one <code>i</code>, and they go and look at it when they&rsquo;re called. A closure holds on to the <em>name</em>, not to the value
             it had.</>}
         >
-          <TraceLab cases={["counter", "late", "shadow"]} accent={SKY} />
+          <TraceLab cases={["counter", "late", "shadow"]} accent={IRIS} />
         </LabFrame>
 
         <h2>They look when they&rsquo;re called</h2>
@@ -95,7 +94,7 @@ export default function ScopePage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeLate} />
         <CodeOutput>{outLate}</CodeOutput>
 
-        <Callout color={SKY} title="Appending needs no permission">
+        <Callout color={IRIS} title="Appending needs no permission">
           <p style={{ marginBottom: 0 }}>
             <code>nonlocal</code> and <code>global</code> are about moving an arrow. If the outside name is a list and you only <code>append</code> to it, no
             arrow moves, so no declaration is needed. <code>total += 1</code> on a number does need one, because it has to point <code>total</code> at a new
@@ -184,7 +183,7 @@ export default function ScopePage() {
           trap={<>Trusting the name of a function. Read what it does.</>}
         />
 
-        <Proof title="why closures look late instead of copying" color={SKY}>
+        <Proof title="why closures look late instead of copying" color={IRIS}>
           <p>
             Suppose the inner function copied the value of <code>total</code> when it was made. Then <code>add</code> could never keep a running sum: every
             call would start again from the copy, 0. And two inner functions made together, like <code>add</code> and <code>show</code> in problem 9,
@@ -205,11 +204,11 @@ export default function ScopePage() {
         <p>
           In all four, ask one question before anything else: <em>how many separate copies of this name exist?</em> Count the calls that created them.
         </p>
-        <Practice accent={SKY} problems={SCOPE_PROBLEMS} />
+        <Practice accent={IRIS} problems={SCOPE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/arguments-and-errors", label: <>← Arguments and errors</> }}
-          next={{ href: "/learn/programming-and-algorithms/classes-and-objects", label: <>Next up · Classes and objects →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/arguments-and-errors", label: "Arguments and errors" }}
+          next={{ href: "/learn/programming-and-algorithms/classes-and-objects", label: "Classes and objects" }}
         />
       </div>
     </article>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { DiagnosticPanels } from "@/components/figures/arch/ArchFigures";
 
@@ -17,11 +17,7 @@ export default function UnderfitFitOverfitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "The diagnostic loop", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Underfit, fit, overfit</>}
         intro={
           <>
@@ -235,8 +231,8 @@ export default function UnderfitFitOverfitPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/reading-the-curve", label: <>&larr; Reading the learning curve</> }}
-          next={{ href: "/learn/architecture-design/the-order-of-operations", label: <>Next up &middot; The order of operations &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/reading-the-curve", label: "Reading the learning curve" }}
+          next={{ href: "/learn/architecture-design/the-order-of-operations", label: "The order of operations" }}
         />
       </div>
     </article>

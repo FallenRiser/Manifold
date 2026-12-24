@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const XS = [-1.5, -0.8, 0.0, 0.5, 1.2, 1.9];
 const YS = [2.1, 3.4, 5.0, 5.8, 7.2, 8.1];

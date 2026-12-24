@@ -96,8 +96,7 @@ export default function ResearchQuestionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 1 · Frame the job", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 1 · Frame the job"]}
         title={<>Research questions</>}
         intro={<>
           The first four pages turned up more questions than any project has time to answer. Before any
@@ -305,8 +304,8 @@ export default function ResearchQuestionsPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/anatomy-of-a-post`, label: <>← Anatomy of a post</> }}
-          next={{ href: `${R}/first-look`, label: <>Next up · First look at the posts →</> }}
+          prev={{ href: "/learn/message-routing-capstone/anatomy-of-a-post", label: "Anatomy of a post" }}
+          next={{ href: "/learn/message-routing-capstone/first-look", label: "First look at the posts" }}
         />
       </div>
     </article>

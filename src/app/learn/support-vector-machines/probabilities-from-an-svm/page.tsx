@@ -9,7 +9,7 @@ import PlattLab from "@/components/labs/PlattLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "From a score to a probability — Manifold",
+  title: "Probabilities from an SVM — Manifold",
   description:
     "An SVM outputs a score, not a probability. Why squashing the score fails, how Platt's sigmoid fixes it, when fitting it on training scores is safe, and what sklearn's probability=True actually does.",
 };
@@ -154,9 +154,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 16 minutes"
-        title={<>From a score to a probability</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Probabilities from an SVM</>}
         intro={<>An SVM tells you which side of the boundary a point is on and how far past it. It
           does not tell you how likely it is to be right, and a lot of real decisions need exactly
           that. This page turns the score into a probability, measures how well that works, and
@@ -408,14 +407,8 @@ p_{\text{Platt}}(x) \;=\; \frac{1}{1 + e^{\,A f(x) + B}}
       </div>
 
       <PrevNext
-        prev={{
-          label: "Multi-class: one-vs-one & one-vs-rest",
-          href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest",
-        }}
-        next={{
-          label: "SVM vs logistic regression vs forest",
-          href: "/learn/support-vector-machines/svm-vs-logistic-regression-vs-forest",
-        }}
+        prev={{ href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest", label: "Multi-class: one-vs-one & one-vs-rest" }}
+        next={{ href: "/learn/support-vector-machines/svm-vs-logistic-regression-vs-forest", label: "SVM vs logistic regression vs forest" }}
       />
     </article>
   );

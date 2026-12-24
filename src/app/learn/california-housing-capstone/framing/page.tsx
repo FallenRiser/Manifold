@@ -6,15 +6,14 @@ import { DecisionPoint } from "@/components/DecisionPoint";
 export const metadata = {
   title: "Capstone: framing the problem — Manifold",
   description:
-    "Before any modeling, a senior data scientist frames the problem: what we predict, the metric, the assumptions, and the one data fact — a censored target — that shapes everything downstream.",
+    "Before any modelling, a senior data scientist frames the problem: what we predict, the metric, the assumptions, and the one data fact — a censored target — that shapes everything downstream.",
 };
 
 export default function FramingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "1 · The project", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 1 · The project"]}
         title={<>Framing the problem</>}
         intro={<>
           The biggest difference between a junior and a senior approach is what happens <em>before</em> the first
@@ -76,7 +75,7 @@ TargetPrice  count=16512  mean=2.07  std=1.16
         <Callout color="var(--c-housing)" title={<>3 — The fact that shapes everything: the target is censored</>}>
           The output above already flagged it: the target maxes out at exactly <strong>5.0</strong>, with{" "}
             <strong>808 blocks (4.9%)</strong> pinned at that ceiling. This is <strong>censoring</strong> — every
-            home worth $500k or $900k was recorded as &ldquo;5.0.&rdquo; We haven&rsquo;t modeled anything yet and already know
+            home worth $500k or $900k was recorded as &ldquo;5.0.&rdquo; We haven&rsquo;t modelled anything yet and already know
             our models will <em>systematically under-predict</em> the most expensive areas. Upgrade 2 (Tobit) is
             this problem&rsquo;s dedicated fix, and the diagnostics page will confirm the bias exactly as predicted.
         </Callout>
@@ -89,7 +88,10 @@ TargetPrice  count=16512  mean=2.07  std=1.16
           <li><strong>Only these features are available at prediction time</strong> — nothing derived from the target (we audit leakage explicitly).</li>
         </ul>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone", label: <>← Overview &amp; goal</> }} next={{ href: "/learn/california-housing-capstone/eda", label: <>Next up · EDA: distributions &amp; signal →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone", label: "Overview & goal" }}
+          next={{ href: "/learn/california-housing-capstone/eda", label: "EDA: distributions & signal" }}
+        />
       </div>
     </article>
   );

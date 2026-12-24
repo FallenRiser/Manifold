@@ -93,7 +93,7 @@ export default function WeightingLab() {
         <div style={{ fontSize: 12, color: "var(--nr-faint)", marginTop: 8 }}>
           {s.unknown.length ? (
             <>
-              <span style={{ textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: "var(--nr-pen)" }}>underlined</span>: never seen in the {fmt(D.posts)} earlier posts, so the vectorizer drops{" "}
+              <span style={{ textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: "var(--nr-pen)" }}>underlined</span>: never seen in the {fmt(D.posts)} earlier posts, so the vectoriser drops{" "}
               {s.unknown.length === 1 ? "it" : "them"} ({s.unknown.join(", ")})
             </>
           ) : (

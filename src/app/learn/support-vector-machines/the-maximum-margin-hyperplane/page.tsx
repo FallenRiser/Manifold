@@ -20,9 +20,8 @@ export default function MaxMarginHyperplanePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 12 minutes"
-        title={<>The problem, written down</>}
+        chips={["Classification", "Core idea"]}
+        title={<>The maximum-margin hyperplane</>}
         intro={<>Canonical form left us with a quantity worth maximising and a set of conditions to
           respect. Putting those two things on one line gives the optimisation problem that
           <em> is</em> the support vector machine — and a shape so well behaved that the rest of
@@ -263,14 +262,8 @@ export default function MaxMarginHyperplanePage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Functional & geometric margin",
-          href: "/learn/support-vector-machines/functional-and-geometric-margin",
-        }}
-        next={{
-          label: "Does a wider margin actually help?",
-          href: "/learn/support-vector-machines/does-a-wider-margin-help",
-        }}
+        prev={{ href: "/learn/support-vector-machines/functional-and-geometric-margin", label: "Functional & geometric margin" }}
+        next={{ href: "/learn/support-vector-machines/does-a-wider-margin-help", label: "Does a wider margin actually help?" }}
       />
     </article>
   );

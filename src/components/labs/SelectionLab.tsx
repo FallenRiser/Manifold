@@ -26,7 +26,7 @@ const D = sd as unknown as {
   rate: Record<Sz, Record<Mode, { opt: number; fopt: number; best: number; gap: number; raw: Rate; bon: Rate }>>;
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const M = 20;
@@ -181,7 +181,7 @@ export default function SelectionLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -239,10 +239,10 @@ export default function SelectionLab() {
           ))}
           <line x1={r1(TL + colW * (M + 0.7))} x2={r1(TL + colW * (M + 0.7))} y1={TT} y2={TB} stroke="var(--border-strong)" strokeWidth={1} strokeDasharray="2 3" />
           {truth.map((t, s) => (
-            <line key={s} x1={r1(cx(s) - colW * 0.38)} x2={r1(cx(s) + colW * 0.38)} y1={ty(t)} y2={ty(t)} stroke={LIME} strokeWidth={2} />
+            <line key={s} x1={r1(cx(s) - colW * 0.38)} x2={r1(cx(s) + colW * 0.38)} y1={ty(t)} y2={ty(t)} stroke={MINT} strokeWidth={2} />
           ))}
           {shown && (
-            <line x1={r1(fx - colW * 0.38)} x2={r1(fx + colW * 0.38)} y1={ty(truth[shown.win])} y2={ty(truth[shown.win])} stroke={LIME} strokeWidth={2} />
+            <line x1={r1(fx - colW * 0.38)} x2={r1(fx + colW * 0.38)} y1={ty(truth[shown.win])} y2={ty(truth[shown.win])} stroke={MINT} strokeWidth={2} />
           )}
           {shown && shown.k.map((k, s) => {
             const [lo, hi] = wilson(k, n, z);
@@ -250,8 +250,8 @@ export default function SelectionLab() {
             const w = s === shown.win;
             return (
               <g key={s}>
-                <line x1={cx(s)} x2={cx(s)} y1={ty(lo)} y2={ty(hi)} stroke={miss ? LIME : "var(--ink)"} strokeOpacity={miss || w ? 1 : 0.45} strokeWidth={w ? 2.6 : 1.6} />
-                <circle cx={cx(s)} cy={ty(k / n)} r={w ? 3.6 : 2.2} fill={miss ? LIME : "var(--ink)"} />
+                <line x1={cx(s)} x2={cx(s)} y1={ty(lo)} y2={ty(hi)} stroke={miss ? MINT : "var(--ink)"} strokeOpacity={miss || w ? 1 : 0.45} strokeWidth={w ? 2.6 : 1.6} />
+                <circle cx={cx(s)} cy={ty(k / n)} r={w ? 3.6 : 2.2} fill={miss ? MINT : "var(--ink)"} />
               </g>
             );
           })}
@@ -260,8 +260,8 @@ export default function SelectionLab() {
             const miss = !(lo <= truth[shown.win] && truth[shown.win] <= hi);
             return (
               <g>
-                <line x1={fx} x2={fx} y1={ty(lo)} y2={ty(hi)} stroke={miss ? LIME : "var(--ink)"} strokeWidth={2.6} />
-                <circle cx={fx} cy={ty(shown.kf / n)} r={3.6} fill="var(--surface)" stroke={miss ? LIME : "var(--ink)"} strokeWidth={1.8} />
+                <line x1={fx} x2={fx} y1={ty(lo)} y2={ty(hi)} stroke={miss ? MINT : "var(--ink)"} strokeWidth={2.6} />
+                <circle cx={fx} cy={ty(shown.kf / n)} r={3.6} fill="var(--surface)" stroke={miss ? MINT : "var(--ink)"} strokeWidth={1.8} />
               </g>
             );
           })()}
@@ -274,11 +274,11 @@ export default function SelectionLab() {
           <text x={fx} y={TB + 12} fontSize={9.5} textAnchor="middle" fill="var(--ink)" style={mono}>{shown ? shown.win : "–"}</text>
           <text x={r1(TL + colW * M * 0.5)} y={TB + 29} fontSize={10.5} textAnchor="middle" fill="var(--muted)">seed</text>
           <text x={fx} y={TB + 29} fontSize={10.5} textAnchor="middle" fill="var(--muted)">untouched</text>
-          <line x1={TL} x2={TL + 16} y1={TB + 52} y2={TB + 52} stroke={LIME} strokeWidth={2} />
+          <line x1={TL} x2={TL + 16} y1={TB + 52} y2={TB + 52} stroke={MINT} strokeWidth={2} />
           <text x={TL + 21} y={TB + 55.5} fontSize={11} fill="var(--muted)">world accuracy</text>
           <circle cx={TL + 140} cy={TB + 52} r={3.6} fill="var(--ink)" />
           <text x={TL + 148} y={TB + 55.5} fontSize={11} fill="var(--muted)">the winner</text>
-          <line x1={TL + 236} x2={TL + 236} y1={TB + 45} y2={TB + 59} stroke={LIME} strokeWidth={2} />
+          <line x1={TL + 236} x2={TL + 236} y1={TB + 45} y2={TB + 59} stroke={MINT} strokeWidth={2} />
           <text x={TL + 243} y={TB + 55.5} fontSize={11} fill="var(--muted)">interval missing its seed&apos;s world accuracy</text>
         </svg>
       </figure>
@@ -291,7 +291,7 @@ export default function SelectionLab() {
           <svg viewBox="0 0 300 236" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`winner's score minus its truth averages ${total ? pts(opt / total) : "nothing yet"}; on untouched sets ${total ? pts(fopt / total) : "nothing yet"}`}>
             {xticks.map((v) => <line key={v} x1={bx(v)} x2={bx(v)} y1={14} y2={170} stroke="var(--border)" strokeWidth={1} />)}
-            <line x1={bx(0)} x2={bx(0)} y1={14} y2={170} stroke={LIME} strokeWidth={1.5} strokeDasharray="4 3" />
+            <line x1={bx(0)} x2={bx(0)} y1={14} y2={170} stroke={MINT} strokeWidth={1.5} strokeDasharray="4 3" />
             {[{ t: "on the test set that chose it", key: "sel" }, { t: "on an untouched test set", key: "fresh" }].map((g, j) => {
               const yc = 52 + j * 76;
               const vals = recent.map((e) => (j === 0 ? e.k[e.win] : e.kf) / n - truth[e.win]);
@@ -313,7 +313,7 @@ export default function SelectionLab() {
                 textAnchor={j === 0 ? "start" : j === 4 ? "end" : "middle"}>{v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.round(Math.abs(v) * 1000) / 10}`}</text>
             ))}
             <text x={r1((BL + BR) / 2)} y={197} fontSize={10.5} textAnchor="middle" fill="var(--muted)">score minus world accuracy (points)</text>
-            <line x1={BL} x2={BL + 12} y1={214} y2={214} stroke={LIME} strokeWidth={1.5} strokeDasharray="4 3" />
+            <line x1={BL} x2={BL + 12} y1={214} y2={214} stroke={MINT} strokeWidth={1.5} strokeDasharray="4 3" />
             <text x={BL + 16} y={217.5} fontSize={10.5} fill="var(--muted)">0: no optimism</text>
           </svg>
         </figure>
@@ -325,13 +325,13 @@ export default function SelectionLab() {
           <svg viewBox="0 0 300 236" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={rows.map((r) => `${r.name}: ${total ? pct1(r.v) : 0}%`).join("; ")}>
             {[0, 0.2, 0.4, 0.6, 0.8].map((v) => <line key={v} x1={qx(v)} x2={qx(v)} y1={14} y2={170} stroke="var(--border)" strokeWidth={1} />)}
-            <line x1={qx(0.05)} x2={qx(0.05)} y1={14} y2={170} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={qx(0.05)} x2={qx(0.05)} y1={14} y2={170} stroke={MINT} strokeWidth={1} strokeDasharray="4 3" />
             {rows.map((r, j) => {
               const y = 32 + j * 48;
               return (
                 <g key={r.name}>
                   <text x={QL} y={y - 5} fontSize={10.5} fill="var(--muted)">{r.name}</text>
-                  <rect x={QL} y={y} width={Math.max(0, qx(r.v) - QL)} height={13} fill={LIME} fillOpacity={0.85} rx={2} />
+                  <rect x={QL} y={y} width={Math.max(0, qx(r.v) - QL)} height={13} fill={MINT} fillOpacity={0.85} rx={2} />
                   <rect x={QL} y={y} width={QR - QL} height={13} fill="none" stroke="var(--border-strong)" strokeWidth={1} rx={2} />
                   <line x1={qx(r.lr)} x2={qx(r.lr)} y1={y - 3} y2={y + 16} stroke="var(--ink)" strokeWidth={2} />
                   <text x={QR} y={y + 27} fontSize={10} textAnchor="end" fill="var(--muted)">
@@ -346,7 +346,7 @@ export default function SelectionLab() {
                 textAnchor={j === 0 ? "start" : j === 4 ? "end" : "middle"}>{`${Math.round(v * 100)}%`}</text>
             ))}
             <text x={r1((QL + QR) / 2)} y={197} fontSize={10.5} textAnchor="middle" fill="var(--muted)">share of test sets</text>
-            <line x1={QL} x2={QL + 12} y1={214} y2={214} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={QL} x2={QL + 12} y1={214} y2={214} stroke={MINT} strokeWidth={1} strokeDasharray="4 3" />
             <text x={QL + 16} y={217.5} fontSize={10.5} fill="var(--muted)">5%</text>
           </svg>
         </figure>

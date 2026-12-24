@@ -17,7 +17,7 @@ export const metadata = {
     "The three containers behind almost every Python program, the handful of operations worth knowing by heart, and a reliable way to trace a loop on paper. With a stepping lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const OPS: [string, string, string][] = [
@@ -35,8 +35,7 @@ export default function CollectionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Lists, sets and dictionaries</>}
         intro={<>A loop runs through a list and deletes every even number it meets. One even number survives. The code looks right, and you
           could stare at it for an hour. A table with one column per name shows you the bug in a minute.</>}
@@ -90,24 +89,24 @@ export default function CollectionsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A loop goes over <code>[2, 4, 5, 6]</code> and removes each even number from that same list. What&rsquo;s left?</>}
           options={["[5]", "[4, 5]", "[5, 6]", "[4, 5, 6]"]}
           nudge="Locked in. Step through “Deleting while looping” and watch which value x takes next."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>In &ldquo;Deleting while looping&rdquo;, stop right after the first removal. Which number is in second place now? Then use
             &ldquo;Both sides at once&rdquo; to see what order things happen in.</>}
           insight={<>The loop remembers a position. When 2 is removed, 4 slides into the first place, and the loop moves on to the second. 4 is never
             checked. In <code>a, b = b, a + b</code> the whole right side is worked out with the <em>old</em> values before either name moves, which
             is why no temporary name is needed.</>}
         >
-          <TraceLab cases={["remove", "running", "swap"]} accent={SKY} />
+          <TraceLab cases={["remove", "running", "swap"]} accent={IRIS} />
         </LabFrame>
 
-        <Callout color={SKY} title="Never resize a list while you loop over it">
+        <Callout color={IRIS} title="Never resize a list while you loop over it">
           <p style={{ marginBottom: 0 }}>
             Loop over a copy (<code>for x in v[:]</code>), or better, build the list you want: <code>[x for x in v if x % 2]</code>. With a set or a
             dictionary Python notices and stops with an error. With a list it says nothing and gives you the wrong answer.
@@ -199,7 +198,7 @@ export default function CollectionsPage() {
           trap={<>Counting 2 rounds. <code>steps</code> goes up at the top, so the successful round counts too.</>}
         />
 
-        <Proof title="why the two-pointer search can't miss a pair" color={SKY}>
+        <Proof title="why the two-pointer search can't miss a pair" color={IRIS}>
           <p>
             The claim: if some pair adds to the target, the loop finds it. Suppose the pair is at positions <code>p &lt; q</code>. At the start,{" "}
             <code>i ≤ p</code> and <code>j ≥ q</code>. The loop would miss the pair only by moving past one of them.
@@ -220,11 +219,11 @@ export default function CollectionsPage() {
           Nobody wants you to trace 300 rounds. When a loop runs too long to follow, do three rounds and look for a repeat, a known sequence, or
           something the loop can never change.
         </p>
-        <Practice accent={SKY} problems={COLLECTION_PROBLEMS} />
+        <Practice accent={IRIS} problems={COLLECTION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/strings-and-slices", label: <>← Strings and slices</> }}
-          next={{ href: "/learn/programming-and-algorithms/loops-and-comprehensions", label: <>Next up · Loops, comprehensions and generators →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/strings-and-slices", label: "Strings and slices" }}
+          next={{ href: "/learn/programming-and-algorithms/loops-and-comprehensions", label: "Loops, comprehensions and generators" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           The choose numbers in problem 13 come from <Link href="/learn/math-foundations/counting" style={link}>counting</Link>.

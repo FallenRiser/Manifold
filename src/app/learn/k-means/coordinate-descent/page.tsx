@@ -15,8 +15,7 @@ export default function CoordinateDescentPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Theory"]}
         title={<>Convergence as coordinate descent</>}
         intro={<>
           We argued informally that k-means converges. Here is the clean reason: Lloyd&rsquo;s algorithm is{" "}
@@ -98,7 +97,10 @@ export default function CoordinateDescentPage() {
         <h2>Watch J fall, block by block</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/np-hardness", label: <>← NP-hardness of optimal clustering</> }} next={{ href: "/learn/k-means/bregman-divergences", label: <>Next up · Bregman divergences →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/np-hardness", label: "NP-hardness of optimal clustering" }}
+          next={{ href: "/learn/k-means/bregman-divergences", label: "Bregman divergences" }}
+        />
       </div>
     </article>
   );

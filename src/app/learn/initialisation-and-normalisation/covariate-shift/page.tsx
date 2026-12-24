@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function CovariateShiftPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The internal covariate shift story</>}
         intro={<>Batch normalisation arrived in 2015 with a tidy explanation for why it worked. That
           explanation turned out to be mostly wrong, and the real mechanism is more interesting. This
@@ -201,8 +198,8 @@ export default function CovariateShiftPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/other-schemes", label: <>&#8592; Other schemes</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/what-batchnorm-does", label: <>Next up &middot; What BatchNorm actually does &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/other-schemes", label: "Other schemes" }}
+          next={{ href: "/learn/initialisation-and-normalisation/what-batchnorm-does", label: "What BatchNorm actually does" }}
         />
       </div>
     </article>

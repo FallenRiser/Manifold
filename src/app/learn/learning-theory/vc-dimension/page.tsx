@@ -31,8 +31,7 @@ export default function VcDimensionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 9 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Shattering &amp; VC dimension</>}
         intro={<>The most famous number in learning theory, and the one most often quoted slightly wrong. Its
           definition turns on a single quantifier — and getting that quantifier right is the difference between
@@ -114,13 +113,13 @@ export default function VcDimensionPage() {
             separated them. A linear separator puts all of <M>A</M> strictly on one side; since a half-plane is
             convex, it must also contain all of <M>{String.raw`\text{conv}(A)`}</M>. The same argument puts{" "}
             <M>{String.raw`\text{conv}(B)`}</M> strictly on the other side. But the two hulls share a point{" "}
-            <M>p</M>, which would have to lie strictly on both sides at once — a contradiction. So this labeling is
+            <M>p</M>, which would have to lie strictly on both sides at once — a contradiction. So this labelling is
             unachievable, no 4-point set is shattered, and <M>{String.raw`\text{VCdim} < 4`}</M>.
           </p>
           <p>
             Together: <M>{String.raw`\text{VCdim}(\text{linear in } \mathbb R^2) = 3`}</M>. The two concrete
             failures the lab shows you are the two halves of this proof — the collinear triple is why the lower
-            bound needs a <em>specific</em> configuration, and the square&rsquo;s XOR labeling is Radon&rsquo;s
+            bound needs a <em>specific</em> configuration, and the square&rsquo;s XOR labelling is Radon&rsquo;s
             theorem appearing in the simplest possible case, the two diagonals crossing at a point. The general
             result is <M>{String.raw`\text{VCdim}(\text{linear in } \mathbb R^d) = d+1`}</M>, proved the same way
             with the full Radon theorem.
@@ -163,7 +162,7 @@ export default function VcDimensionPage() {
           a class can express, and a single real number carries infinitely many bits if you use them
           adversarially. Hold onto this: it is the first crack in the intuition that the{" "}
           <Link href="/learn/learning-theory/when-the-bounds-break" style={link}>final chapter</Link> drives a
-          truck through, when we look at networks with more parameters than training points that generalize
+          truck through, when we look at networks with more parameters than training points that generalise
           beautifully anyway.
         </p>
 
@@ -176,8 +175,8 @@ export default function VcDimensionPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/when-counting-fails", label: <>← When counting hypotheses fails</> }}
-          next={{ href: "/learn/learning-theory/growth-function", label: <>Next up · The growth function &amp; Sauer&rsquo;s lemma →</> }}
+          prev={{ href: "/learn/learning-theory/when-counting-fails", label: "When counting hypotheses fails" }}
+          next={{ href: "/learn/learning-theory/growth-function", label: "The growth function & Sauer's lemma" }}
         />
       </div>
     </article>

@@ -18,8 +18,7 @@ export default function WhyItConvergesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Why it converges</>}
         intro={<>
           k-Means has no learning rate, no stopping tolerance to tune — yet it always halts. Two short
@@ -88,7 +87,10 @@ export default function WhyItConvergesPage() {
         </p>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/assign-and-update", label: <>← Assign &amp; update</> }} next={{ href: "/learn/k-means/computational-complexity", label: <>Next up · Computational complexity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/assign-and-update", label: "Assign & update" }}
+          next={{ href: "/learn/k-means/computational-complexity", label: "Computational complexity" }}
+        />
       </div>
     </article>
   );

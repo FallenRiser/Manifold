@@ -6,7 +6,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { RidgePolyLab } from "@/components/labs/RidgePolyLab";
 
 export const metadata = {
-  title: "Regularization as capacity control — Manifold",
+  title: "Regularisation as capacity control — Manifold",
   description:
     "A penalty on the weights is a continuous dial on the size of your hypothesis class. That's why λ is a model-selection parameter rather than a fitting parameter, and why it must be chosen on held-out data.",
 };
@@ -18,9 +18,8 @@ export default function RegAsCapacityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
-        title={<>Regularization as capacity control</>}
+        chips={["Model selection", "Practitioner"]}
+        title={<>Regularisation as capacity control</>}
         intro={<>The most useful thing to understand about <M>{String.raw`\lambda`}</M>: it is not part of fitting
           your model. It is a continuous dial on <em>which class</em> your model is fitted from — which is why it
           can never be chosen on the training set.</>}
@@ -29,7 +28,7 @@ export default function RegAsCapacityPage() {
       <div className="lesson">
         <h2>The penalty is a constraint in disguise</h2>
         <p>
-          Ridge regression minimises the penalized objective on the left. By Lagrangian duality it is equivalent to
+          Ridge regression minimises the penalised objective on the left. By Lagrangian duality it is equivalent to
           the constrained problem on the right, for some radius <M>{String.raw`B(\lambda)`}</M>:
         </p>
         <MathBlock>{String.raw`\min_w\; \hat R_S(w) + \lambda\|w\|_2^2 \qquad\Longleftrightarrow\qquad \min_{\|w\|_2 \le B(\lambda)}\; \hat R_S(w)`}</MathBlock>
@@ -42,7 +41,7 @@ export default function RegAsCapacityPage() {
           except the levels are continuous rather than integer, which is strictly nicer.
         </p>
         <p>
-          The <Link href="/learn/regularized-regression/penalty-vs-constraint" style={link}>regularized regression
+          The <Link href="/learn/regularized-regression/penalty-vs-constraint" style={link}>regularised regression
           track</Link> derives this equivalence properly and shows the geometry. What matters here is the
           consequence.
         </p>
@@ -62,7 +61,7 @@ export default function RegAsCapacityPage() {
           Set <M>{String.raw`\lambda = 0`}</M> and you get the largest class, which always achieves the lowest
           training error — every smaller class is a subset. So minimising the training objective over{" "}
           <M>{String.raw`\lambda`}</M> gives <M>{String.raw`\lambda = 0`}</M> every single time, whatever your
-          data looks like. The training set has no information about the right amount of regularization, in the
+          data looks like. The training set has no information about the right amount of regularisation, in the
           strong sense that its answer is a constant.
         </p>
         <p>
@@ -80,7 +79,7 @@ export default function RegAsCapacityPage() {
           <RidgePolyLab />
         </LabFrame>
 
-        <h2>Every regularizer is the same move</h2>
+        <h2>Every regulariser is the same move</h2>
         <p>
           Once you see the pattern, the zoo collapses into one idea — each of these shrinks the effective class,
           differing only in <em>which</em> functions they make expensive:
@@ -103,8 +102,8 @@ export default function RegAsCapacityPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/structural-risk-minimization", label: <>← Structural risk minimization</> }}
-          next={{ href: "/learn/model-selection/early-stopping", label: <>Next up · Early stopping →</> }}
+          prev={{ href: "/learn/model-selection/structural-risk-minimization", label: "Structural risk minimisation" }}
+          next={{ href: "/learn/model-selection/early-stopping", label: "Early stopping" }}
         />
       </div>
     </article>

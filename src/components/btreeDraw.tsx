@@ -26,7 +26,7 @@ export function parseBTree(s: string): BNode {
   return node();
 }
 
-const SKY = "var(--c-metrics)";
+const SKY = "var(--fam, var(--c-metrics))"; // the colour of the track the drawing stands in
 const H = 27, STEP = 63, GAP = 13, PAD = 4;
 const f1 = (v: number) => Math.round(v * 10) / 10;
 const look = (t: Tone, accent: string, leaf: boolean) =>

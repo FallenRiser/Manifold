@@ -20,7 +20,7 @@ function replay(moves: string) {
   return { out, inside, next };
 }
 
-export function StackYardLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function StackYardLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [moves, setMoves] = useState("");
   const target = TARGETS[pick];

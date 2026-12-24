@@ -21,7 +21,7 @@ function search(x: number): Look[] {
   return looks;
 }
 
-export function HalvingLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function HalvingLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [x, setX] = useState(46);
   const [at, setAt] = useState(0);
   const looks = search(x), done = at === looks.length, there = A.includes(x);

@@ -16,11 +16,7 @@ export default function ConfusionMatrixPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Intuition", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Evaluation & metrics", "Core idea"]}
         title={<>The confusion matrix</>}
         intro={<>
           One small table is the source code of classification metrics. Accuracy, precision, recall,
@@ -144,8 +140,8 @@ export default function ConfusionMatrixPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation", label: <>← Accuracy is a trap</> }}
-          next={{ href: "/learn/evaluation/precision-recall-and-f1", label: <>Next up · Precision, recall &amp; F1 →</> }}
+          prev={{ href: "/learn/evaluation", label: "Accuracy is a trap" }}
+          next={{ href: "/learn/evaluation/precision-recall-and-f1", label: "Precision, recall & F1" }}
         />
       </div>
     </article>

@@ -11,7 +11,7 @@ import { PiecesPair } from "@/components/figures/routing/PiecesFigures";
 export const metadata = {
   title: "Better features — Manifold",
   description:
-    "The models stay and what they read changes: pairs of words, pieces of words, the subject, the quoted text, and the sender's history. Pieces help the senders the router has never met, much of it by reading back a one-letter word the tokenizer threw away; the history helps the senders it has met, and costs the posts that go somewhere new.",
+    "The models stay and what they read changes: pairs of words, pieces of words, the subject, the quoted text, and the sender's history. Pieces help the senders the router has never met, much of it by reading back a one-letter word the tokeniser threw away; the history helps the senders it has met, and costs the posts that go somewhere new.",
 };
 
 const POST = "var(--c-post)";
@@ -197,8 +197,7 @@ export default function BetterFeaturesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 16 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Better features: what else the router can read</>}
         intro={<>
           Four rungs changed the model and kept the words. This one keeps the two best models and changes what they
@@ -425,15 +424,15 @@ export default function BetterFeaturesPage() {
           new senders at least as much as familiar ones.
         </p>
 
-        <Callout color={POST} title={<>Count what the tokenizer throws away</>}>
-          Every vectorizer has defaults that delete text before a model sees it: a minimum word length, a token
+        <Callout color={POST} title={<>Count what the tokeniser throws away</>}>
+          Every vectoriser has defaults that delete text before a model sees it: a minimum word length, a token
           pattern, a stop list, a minimum count. Before engineering a new feature, list the tokens the defaults drop
           and count them by class. Here one dropped letter was the name of a forum&rsquo;s subject.
         </Callout>
 
         <Followup>
           Take a text classifier of your own. Fit it once with character pieces beside the words, and split the gain
-          by class and by whether the writer appears in training. Then refit with your tokenizer keeping every token
+          by class and by whether the writer appears in training. Then refit with your tokeniser keeping every token
           it now drops, one-character ones included, and see how much of the gain that alone recovers. If you have
           any history for the writer, add it as a separate term with its weight searched, and report the records
           that go somewhere new for the writer as a group of their own.
@@ -446,8 +445,8 @@ export default function BetterFeaturesPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/kernels-and-trees`, label: <>← Kernels and trees</> }}
-          next={{ href: `${R}/pretrained-embeddings`, label: <>Next up · Pretrained embeddings →</> }}
+          prev={{ href: "/learn/message-routing-capstone/kernels-and-trees", label: "Kernels and trees" }}
+          next={{ href: "/learn/message-routing-capstone/pretrained-embeddings", label: "Pretrained embeddings" }}
         />
       </div>
     </article>

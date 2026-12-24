@@ -18,7 +18,7 @@ export const metadata = {
     "Break, continue and the else that belongs to a loop. Folding a loop into one line, the helpers zip, enumerate and sorted, and generators, which work something out only when asked. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function LoopsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Loops, comprehensions and generators</>}
         intro={<>Two programs add up the squares of a million numbers. One stores a million squares first. The other never holds more than one, and if you ask it a second time it says
           0.</>}
@@ -72,19 +71,19 @@ out = [x * x for x in v if x > 0]`}</Snippet>
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<><code>g = (x * x for x in range(4))</code>, and then <code>print(sum(g), sum(g))</code>. What&rsquo;s printed?</>}
           options={["14 14", "14 0", "0 14", "an error"]}
           nudge="Locked in. The answer is a little further down. First watch when the work gets done."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Both programs find the first two squares of even numbers. Step through the one with lists, then the one with generators, and compare the three counts at the bottom.</>}
           insight={<>With lists, every stage finishes before the next one begins: 8 tests, 4 squares, 8 numbers stored. With generators one number goes all the way through before the next is
             touched, and it all stops when nobody asks any more: 4 tests, 2 squares, 1 number stored.</>}
         >
-          <PipelineLab accent={SKY} />
+          <PipelineLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -115,7 +114,7 @@ out = [x * x for x in v if x > 0]`}</Snippet>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeLoops} />
         <CodeOutput>{outLoops}</CodeOutput>
 
-        <Callout color={SKY} title="range looks like a list and isn't one">
+        <Callout color={IRIS} title="range looks like a list and isn't one">
           <p style={{ marginBottom: 0 }}>
             <code>range(10**9)</code> takes no time and almost no memory, because it only remembers where it starts, where it stops and its step. Unlike a generator, you can go through it as often as you like, ask for its
             length, and jump to any position. <code>zip</code>, <code>map</code>, <code>filter</code> and <code>enumerate</code> are the other kind: used up after one pass.
@@ -195,7 +194,7 @@ out = [x * x for x in v if x > 0]`}</Snippet>
           trap={<>Reading the <code>else</code> as belonging to the <code>if</code>. Then it would run after every failed test.</>}
         />
 
-        <Proof title="when exactly a generator does its work" color={SKY}>
+        <Proof title="when exactly a generator does its work" color={IRIS}>
           <p>In <code>(f(x) for x in v if test(x))</code> three things happen at three different times:</p>
           <ol>
             <li><strong>At once, when the line runs:</strong> <code>v</code> is looked up. Later changes to the <em>name</em> <code>v</code> don&rsquo;t matter.</li>
@@ -214,11 +213,11 @@ out = [x * x for x in v if x > 0]`}</Snippet>
         <p>
           Two things: counting pairs without listing them, and knowing <em>when</em> something is looked up. If the output surprises you, ask what each name meant at the moment the work was done.
         </p>
-        <Practice accent={SKY} problems={LOOP_PROBLEMS} />
+        <Practice accent={IRIS} problems={LOOP_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/lists-sets-and-dictionaries", label: <>← Lists, sets and dictionaries</> }}
-          next={{ href: "/learn/programming-and-algorithms/arguments-and-errors", label: <>Next up · Arguments and errors →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/lists-sets-and-dictionaries", label: "Lists, sets and dictionaries" }}
+          next={{ href: "/learn/programming-and-algorithms/arguments-and-errors", label: "Arguments and errors" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Training on data that doesn&rsquo;t fit in memory uses the same idea, one small batch at a time:{" "}

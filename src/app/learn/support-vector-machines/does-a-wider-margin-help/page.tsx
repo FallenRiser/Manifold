@@ -17,9 +17,8 @@ export default function WiderMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 13 minutes"
-        title={<>When the margin earns its keep</>}
+        chips={["Classification", "Core idea"]}
+        title={<>Does a wider margin actually help?</>}
         intro={<>The first page of this track put the margin argument to a vote and it won
           narrowly: better on 30 draws out of 185, worse on 3, and a mean gain of half a
           percentage point. That is a real answer to a specific question. It is also a much
@@ -249,14 +248,8 @@ export default function WiderMarginPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "The maximum-margin hyperplane",
-          href: "/learn/support-vector-machines/the-maximum-margin-hyperplane",
-        }}
-        next={{
-          label: "Soft margin: slack & C",
-          href: "/learn/support-vector-machines/soft-margin-slack-and-c",
-        }}
+        prev={{ href: "/learn/support-vector-machines/the-maximum-margin-hyperplane", label: "The maximum-margin hyperplane" }}
+        next={{ href: "/learn/support-vector-machines/soft-margin-slack-and-c", label: "Soft margin: slack & C" }}
       />
     </article>
   );

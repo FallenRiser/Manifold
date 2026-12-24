@@ -20,8 +20,7 @@ export default function TheThreeIngredients() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>The three ingredients</>}
         intro={<>Baird&rsquo;s counterexample fails as a whole, so the way to understand it is to take it apart.
           Remove one ingredient, leave the other two, and see what survives. The answer is the same every
@@ -152,8 +151,8 @@ export default function TheThreeIngredients() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/bairds-counterexample", label: <>← Baird&rsquo;s counterexample</> }}
-          next={{ href: "/learn/function-approximation/whats-safe", label: <>Next · What&rsquo;s safe, and what you do about it →</> }}
+          prev={{ href: "/learn/function-approximation/bairds-counterexample", label: "Baird's counterexample" }}
+          next={{ href: "/learn/function-approximation/whats-safe", label: "What's safe, and what you do about it" }}
         />
       </div>
     </article>

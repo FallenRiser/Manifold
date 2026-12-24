@@ -22,8 +22,7 @@ export default function WhyL1Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Why L1 creates sparsity</>}
         intro={<>
           This is the conceptual centre of the whole track. Two explanations — one geometric, one algebraic —
@@ -49,7 +48,7 @@ export default function WhyL1Page() {
 
         <h2>Explanation 2 — soft-thresholding</h2>
         <p>
-          The algebra makes it exact. For a single standardized feature with OLS coefficient{" "}
+          The algebra makes it exact. For a single standardised feature with OLS coefficient{" "}
           <M>{String.raw`\rho`}</M>, the two penalties give:
         </p>
         <MathBlock>{String.raw`\beta_{\text{ridge}} = \frac{\rho}{1+\lambda}, \qquad \beta_{\text{lasso}} = \operatorname{sign}(\rho)\,\big(|\rho| - \lambda\big)_{+}`}</MathBlock>
@@ -97,7 +96,10 @@ export default function WhyL1Page() {
         <h2>Soft-thresholding in code</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/the-lasso", label: <>← The Lasso</> }} next={{ href: "/learn/regularized-regression/the-regularization-path", label: <>Next up · The regularization path →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/the-lasso", label: "The Lasso" }}
+          next={{ href: "/learn/regularized-regression/the-regularization-path", label: "The regularisation path" }}
+        />
       </div>
     </article>
   );

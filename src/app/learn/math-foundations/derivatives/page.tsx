@@ -23,8 +23,7 @@ export default function DerivativesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 35 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Derivatives: the rate of change</>}
         intro={<>Training a model means improving it a little at a time, and to know <em>which way</em> is better you
           need the slope of the error — how it changes when you nudge one parameter. That slope is the derivative. It
@@ -479,8 +478,8 @@ export default function DerivativesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/limits", label: <>← Limits</> }}
-          next={{ href: "/learn/math-foundations/continuity-and-differentiability", label: <>Next up · Continuity and differentiability →</> }}
+          prev={{ href: "/learn/math-foundations/limits", label: "Limits" }}
+          next={{ href: "/learn/math-foundations/continuity-and-differentiability", label: "Continuity and differentiability" }}
         />
       </div>
     </article>

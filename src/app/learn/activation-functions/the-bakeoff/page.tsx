@@ -19,8 +19,7 @@ export default function BakeoffPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The smooth moderns", color: CORAL }, { label: "Tier 2 · evidence", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The bakeoff</>}
         intro={<>Seven activations, one problem, one network, five random seeds each, and nothing else changed. This
           is the page that decides how much of the previous six is worth acting on — and the answer is smaller than
@@ -164,8 +163,8 @@ export default function BakeoffPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-rest-of-the-zoo", label: <>← The rest of the zoo</> }}
-          next={{ href: "/learn/activation-functions/the-property-space", label: <>Next up · The property space →</> }}
+          prev={{ href: "/learn/activation-functions/the-rest-of-the-zoo", label: "The rest of the zoo" }}
+          next={{ href: "/learn/activation-functions/the-property-space", label: "The property space" }}
         />
       </div>
     </article>

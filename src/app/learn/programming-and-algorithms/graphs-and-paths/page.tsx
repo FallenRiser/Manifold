@@ -19,7 +19,7 @@ export const metadata = {
     "Dots, lines, and one counting fact that settles most questions about them. Degrees, pieces, trees, two-colouring, matrix or lists, walks from matrix powers, and which edges a set of distances rules out. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function GraphsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Beginner"]}
         title={<>Graphs and paths</>}
         intro={<>Seven people leave a meeting. Each says they shook hands with exactly three of the others. Somebody is wrong, and you can tell without knowing who met
           whom.</>}
@@ -45,7 +44,7 @@ export default function GraphsPage() {
           at={{ 1: [0, 0], 2: [0, 1.3], 3: [1.2, 0.65], 4: [2.4, 0.65], 5: [3.6, 0.65] }}
           sub={(n) => `degree ${{ 1: 2, 2: 2, 3: 3, 4: 2, 5: 1 }[Number(n)]}`}
           above={["1"]}
-          accent={SKY}
+          accent={IRIS}
           label="Five nodes. 1, 2 and 3 form a triangle, 3 is joined to 4, and 4 to 5. The degrees are 2, 2, 3, 2 and 1."
         />
         <p>
@@ -69,20 +68,20 @@ export default function GraphsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Six dots, with at most one line between any two. How many lines can you draw while the graph is <em>still</em> in two pieces?</>}
           options={["5", "9", "10", "14"]}
           nudge="Locked in. Now try to beat it in the lab."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Tap two dots to join them, or tap a square of the table. First clear it and connect all six with as few edges as you can. Then see how many
             edges you can add with one dot left out.</>}
           insight={<>Five edges connect six dots, if none of them is wasted on closing a loop. And ten edges can still leave two pieces, when they all crowd into five
             dots. An edge either joins two pieces or closes a loop. It never does both, and the line under the counts keeps the score.</>}
         >
-          <GraphMatrixLab accent={SKY} />
+          <GraphMatrixLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -154,7 +153,7 @@ export default function GraphsPage() {
           b&ndash;d or a&ndash;d can exist. Given several shortest paths, take each one in turn and cross out every pair that would be a shortcut.
         </p>
 
-        <Callout color={SKY} title="A walk isn&rsquo;t a path">
+        <Callout color={IRIS} title="A walk isn&rsquo;t a path">
           <p style={{ marginBottom: 0 }}>
             &ldquo;Is there a way from 1 to 4 in exactly 5 steps?&rdquo; can have the answer yes while the longest path between them is 3, since a walk may go back and
             forth along an edge. Matrix powers count walks. If a question says path, repeats aren&rsquo;t allowed, and there&rsquo;s no such shortcut.
@@ -238,7 +237,7 @@ export default function GraphsPage() {
           trap={<>Forgetting edges inside a group. Two nodes at the same distance may be joined: that shortens nothing.</>}
         />
 
-        <Proof title="pieces = nodes − edges + loops closed" color={SKY}>
+        <Proof title="pieces = nodes − edges + loops closed" color={IRIS}>
           <p>
             Take the <M>n</M> nodes with no edges: <M>n</M> pieces. Now add the <M>m</M> edges one at a time, in any order. When you add the edge <M>uv</M>, there are
             two cases.
@@ -268,11 +267,11 @@ export default function GraphsPage() {
           None of these wants you to draw the graph. Three don&rsquo;t even tell you which graph it is. Look for something you can count in two ways, or something that no
           edge can change, and the shape stops mattering.
         </p>
-        <Practice accent={SKY} problems={GRAPH_PROBLEMS} />
+        <Practice accent={IRIS} problems={GRAPH_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/quicksort", label: <>← Quicksort</> }}
-          next={{ href: "/learn/programming-and-algorithms/euler-trails", label: <>Next up · Trails that use every edge →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/quicksort", label: "Quicksort" }}
+          next={{ href: "/learn/programming-and-algorithms/euler-trails", label: "Trails that use every edge" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A neural network is a directed graph with no cycles, and that&rsquo;s what makes training possible:{" "}

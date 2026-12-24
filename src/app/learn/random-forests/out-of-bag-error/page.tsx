@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
@@ -16,8 +15,7 @@ export default function OOBPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Out-of-bag error</>}
         intro={<>
           Bagging leaves about a third of the rows out of each tree&rsquo;s training set. Far from waste, those
@@ -103,8 +101,8 @@ print("test score:", round(rf.score(X_test, y_test), 3))  # usually very close`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/bagging", label: <>← Bagging: training on bootstraps</> }}
-          next={{ href: "/learn/random-forests/decorrelating-the-trees", label: <>Next up · Decorrelating the trees →</> }}
+          prev={{ href: "/learn/random-forests/bagging", label: "Bagging: training on bootstraps" }}
+          next={{ href: "/learn/random-forests/decorrelating-the-trees", label: "Decorrelating the trees" }}
         />
       </div>
     </article>

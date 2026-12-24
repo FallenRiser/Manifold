@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { CodeBlock } from "@/components/CodeBlock";
 
@@ -42,8 +41,7 @@ export default function AlgorithmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>The random forest algorithm</>}
         intro={<>
           You now have all three ingredients — bootstrap, random feature subsets, aggregate. This page just
@@ -95,8 +93,8 @@ export default function AlgorithmPage() {
         <p>The next chapter tunes these properly. But this call, essentially as-is, is a strong model already.</p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/decorrelating-the-trees", label: <>← Decorrelating the trees</> }}
-          next={{ href: "/learn/random-forests/feature-importance", label: <>Next up · Feature importance in a forest →</> }}
+          prev={{ href: "/learn/random-forests/decorrelating-the-trees", label: "Decorrelating the trees" }}
+          next={{ href: "/learn/random-forests/feature-importance", label: "Feature importance in a forest" }}
         />
       </div>
     </article>

@@ -3,9 +3,9 @@ import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 
 export const metadata = {
-  title: "The VC generalization bound — Manifold",
+  title: "The VC generalisation bound — Manifold",
   description:
-    "The classical bound: generalization gap grows like the square root of VC dimension over sample size. It is the crowning result of the theory, and evaluated on real model sizes it is honestly, spectacularly vacuous — which is the most interesting thing about it.",
+    "The classical bound: generalisation gap grows like the square root of VC dimension over sample size. It is the crowning result of the theory, and evaluated on real model sizes it is honestly, spectacularly vacuous — which is the most interesting thing about it.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -30,9 +30,8 @@ export default function VcBoundPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
-        title={<>The VC generalization bound</>}
+        chips={["Learning theory", "Theory"]}
+        title={<>The VC generalisation bound</>}
         intro={<>Everything so far assembles into one inequality — the classical result of statistical learning
           theory. Then we do the thing most treatments skip: put real numbers in it and report what comes out,
           however embarrassing.</>}
@@ -54,7 +53,7 @@ export default function VcBoundPage() {
           Capacity over data, square-rooted. It is distribution-free — no assumption whatsoever about{" "}
           <M>{String.raw`\mathcal D`}</M> — it holds for every hypothesis at once so it survives training, and it
           says the gap vanishes as <M>{String.raw`n \to \infty`}</M> for any class of finite VC dimension. As a
-          qualitative statement about what governs generalization, it is a genuine intellectual achievement.
+          qualitative statement about what governs generalisation, it is a genuine intellectual achievement.
         </p>
 
         <Proof title="where the 8, the 2n, and the 4 come from" color={ORCHID}>
@@ -63,7 +62,7 @@ export default function VcBoundPage() {
             where the looseness lives.
           </p>
           <p>
-            <strong>The symmetrization step (the <M>{String.raw`2n`}</M>).</strong> We want to bound{" "}
+            <strong>The symmetrisation step (the <M>{String.raw`2n`}</M>).</strong> We want to bound{" "}
             <M>{String.raw`P(\sup_h |\hat R_S(h) - R(h)| > \varepsilon)`}</M>, but <M>{String.raw`R(h)`}</M> is an
             expectation over an infinite distribution, so we cannot union-bound over behaviours on it. The trick is
             to introduce a <em>ghost sample</em> <M>{String.raw`S'`}</M> of the same size, drawn independently,
@@ -83,15 +82,15 @@ export default function VcBoundPage() {
             <M>{String.raw`d(\ln(2n/d) + 1)`}</M> — the bracket in the bound.
           </p>
           <p>
-            <strong>The <M>{String.raw`4/\delta`}</M> and the 8.</strong> The factor 2 from symmetrization and
+            <strong>The <M>{String.raw`4/\delta`}</M> and the 8.</strong> The factor 2 from symmetrisation and
             another factor 2 from the two-sided absolute value together turn <M>{String.raw`\delta`}</M> into{" "}
             <M>{String.raw`\delta/4`}</M>. The 8 in front is the accumulated cost of the <M>{String.raw`\varepsilon/2`}</M>{" "}
-            in the symmetrization step feeding into a Hoeffding exponent of{" "}
+            in the symmetrisation step feeding into a Hoeffding exponent of{" "}
             <M>{String.raw`2n\varepsilon^2`}</M>: halving <M>{String.raw`\varepsilon`}</M> costs a factor of 4
             inside the square root, which combines with the 2 to give 8.
           </p>
           <p>
-            None of these steps is wasteful in isolation. But notice they <em>compound</em>: symmetrization pays a
+            None of these steps is wasteful in isolation. But notice they <em>compound</em>: symmetrisation pays a
             factor of 2 for an event that is usually far from worst-case, and the union bound over behaviours
             assumes the labelings fail independently when in practice they are enormously correlated. Loose steps
             multiply, and this is why the final number comes out where it does.
@@ -132,14 +131,14 @@ export default function VcBoundPage() {
 
         <p>
           Read the last row. A linear classifier on MNIST-shaped inputs, trained on sixty thousand examples — a
-          genuinely large dataset by classical standards — comes with a guaranteed generalization gap of{" "}
+          genuinely large dataset by classical standards — comes with a guaranteed generalisation gap of{" "}
           <strong>0.795</strong>. On a binary problem, where guessing gives you 0.5, a bound of 0.795 says: your
           true error is at most your training error plus eighty points. It is <em>true</em>. It is also{" "}
           <strong>vacuous</strong> — it excludes nothing you didn&rsquo;t already know.
         </p>
         <p>
           How much data would that case need for a meaningful gap of 0.1? Running the formula forward:{" "}
-          <strong>about 7.4 million examples</strong>. MNIST has 60,000, and a linear model on it generalizes to
+          <strong>about 7.4 million examples</strong>. MNIST has 60,000, and a linear model on it generalises to
           within a couple of points. The bound is off by more than two orders of magnitude, in the direction of
           uselessness, on one of the easiest problems anyone studies.
         </p>
@@ -180,8 +179,8 @@ export default function VcBoundPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/growth-function", label: <>← The growth function &amp; Sauer&rsquo;s lemma</> }}
-          next={{ href: "/learn/learning-theory/rademacher-complexity", label: <>Next up · Rademacher complexity →</> }}
+          prev={{ href: "/learn/learning-theory/growth-function", label: "The growth function & Sauer's lemma" }}
+          next={{ href: "/learn/learning-theory/rademacher-complexity", label: "Rademacher complexity" }}
         />
       </div>
     </article>

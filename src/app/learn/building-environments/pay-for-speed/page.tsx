@@ -23,8 +23,7 @@ export default function PayForSpeed() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 13 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Pay for speed, get a boat that circles</>}
         intro={<>The boat has one reward left to try, and it is the one that sounds most like common sense: a fast boat is a
           good boat, so pay it for going fast. It is the classic example of a <em>proxy</em> — a number that goes up
@@ -187,8 +186,8 @@ held-out race 0: 200 s, ran out of time; mean speed 2.47 m/s, paid 493.9, closes
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-agent-invents-tacking", label: <>← The agent invents tacking</> }}
-          next={{ href: "/learn/building-environments/training-ground", label: <>Next · Training ground: train the fleet yourself →</> }}
+          prev={{ href: "/learn/building-environments/the-agent-invents-tacking", label: "The agent invents tacking" }}
+          next={{ href: "/learn/building-environments/training-ground", label: "Training ground: train the fleet yourself" }}
         />
       </div>
     </article>

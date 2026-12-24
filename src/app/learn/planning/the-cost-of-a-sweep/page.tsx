@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheCostOfASweep() {
   const code = `# One value-iteration sweep backs up every state, trying every action, summing over
@@ -31,8 +29,7 @@ for nstates in [16, 100, 10_000, 1_000_000]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The cost of a sweep</>}
         intro={<>Everything in this track has run in a blink, because the world has 16 states. To understand where
           dynamic programming stops working, you have to count what a single sweep costs — and see how that cost
@@ -126,8 +123,8 @@ for nstates in [16, 100, 10_000, 1_000_000]:
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/planning/modified-policy-iteration", label: <>← Modified policy iteration</> }}
-          next={{ href: "/learn/planning/the-curse-of-dimensionality", label: <>Next · The curse of dimensionality →</> }}
+          prev={{ href: "/learn/planning/modified-policy-iteration", label: "Modified policy iteration" }}
+          next={{ href: "/learn/planning/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
         />
       </div>
     </article>

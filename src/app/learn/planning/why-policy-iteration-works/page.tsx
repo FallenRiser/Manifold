@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { GRIDWORLD_SETUP } from "@/lib/runtimeSetup";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhyPolicyIterationWorks() {
   const code = `import numpy as np
@@ -44,8 +42,7 @@ for i in range(1, 8):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Why it reaches the <em>optimum</em></>}
         intro={<>Policy iteration does not merely tend toward good policies or converge in the limit — it lands
           exactly on the optimal policy, in a finite number of steps, guaranteed. The proof is short and worth
@@ -140,8 +137,8 @@ round 3: sum of state-values = 10.108`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/planning/policy-iteration", label: <>← Policy iteration</> }}
-          next={{ href: "/learn/planning/watching-policy-iteration", label: <>Next · Watching it run →</> }}
+          prev={{ href: "/learn/planning/policy-iteration", label: "Policy iteration" }}
+          next={{ href: "/learn/planning/watching-policy-iteration", label: "Watching policy iteration run" }}
         />
       </div>
     </article>

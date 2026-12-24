@@ -18,8 +18,7 @@ export default function HyperparametersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the mechanics", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Hyperparameters: C, ε, γ</>}
         intro={<>
           SVR&rsquo;s flexibility comes with three knobs — one more than kernel ridge. Each has a distinct job, but
@@ -115,7 +114,10 @@ export default function HyperparametersPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/kernels-for-svr", label: <>← Kernels for SVR</> }} next={{ href: "/learn/support-vector-regression/nu-svr", label: <>Next up · ν-SVR: controlling the support vectors →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/kernels-for-svr", label: "Kernels for SVR" }}
+          next={{ href: "/learn/support-vector-regression/nu-svr", label: "ν-SVR: controlling the support vectors" }}
+        />
       </div>
     </article>
   );

@@ -15,8 +15,7 @@ export default function LowRankPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>The best low-rank approximation</>}
         intro={<>PCA doesn&rsquo;t just give <em>a</em> compact summary of your data — it gives the <em>best</em> one.
           The Eckart–Young theorem makes that precise: no rank-<M>k</M> matrix is closer to your data than the one you
@@ -70,8 +69,8 @@ export default function LowRankPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/svd", label: <>← PCA through the SVD</> }}
-          next={{ href: "/learn/pca/linear-autoencoder", label: <>Next up · PCA is a linear autoencoder →</> }}
+          prev={{ href: "/learn/pca/svd", label: "PCA through the SVD" }}
+          next={{ href: "/learn/pca/linear-autoencoder", label: "PCA is a linear autoencoder" }}
         />
       </div>
     </article>

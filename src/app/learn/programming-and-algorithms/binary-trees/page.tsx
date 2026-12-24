@@ -19,7 +19,7 @@ export const metadata = {
     "Every node but the root has one edge above it, and almost every fact about the shape of a tree follows. Leaves, height, full rows and how many shapes there are. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -28,8 +28,7 @@ export default function BinaryTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Beginner"]}
         title={<>Binary trees: shape and counting</>}
         intro={<>Sixty-four players enter a knockout. Losers go home. How many matches until there&rsquo;s a winner? You can draw the whole bracket, or notice that
           every match sends exactly one player home.</>}
@@ -56,20 +55,20 @@ export default function BinaryTreesPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Grow a binary tree any way you like, one node at a time. What happens to the number of leaves minus the number of nodes with two children?</>}
           options={["It keeps growing", "It goes up and down", "It never changes", "It depends on the height"]}
           nudge="Locked in. Now grow a tree and watch the last row."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Press a plus to grow a node, or a node to cut it off with everything below it. The number inside each node counts its children. Try to change the
             last row of the readout.</>}
           insight={<>You can&rsquo;t. Growing under a leaf moves the leaf down and changes nothing. Growing a second child adds one leaf and one two-child node
             together. So the difference stays where a single node started it, at 1.</>}
         >
-          <TreeShapeLab accent={SKY} />
+          <TreeShapeLab accent={IRIS} />
         </LabFrame>
 
         <h2>Leaves are one more than the two-child nodes</h2>
@@ -94,7 +93,7 @@ export default function BinaryTreesPage() {
           <M>{r`\lfloor \log_2 n \rfloor`}</M>. For 1,000 nodes that&rsquo;s 999 against 9, and it&rsquo;s why people work hard to keep trees short.
         </p>
 
-        <Callout color={SKY} title="Four words that books don't agree on">
+        <Callout color={IRIS} title="Four words that books don't agree on">
           <p>
             <strong>Height</strong> here counts edges, so a single node has height 0. Some books count nodes and say 1. A question normally tells you which, and it
             shifts every formula by one.
@@ -219,7 +218,7 @@ export default function BinaryTreesPage() {
           trap={<>Forgetting the head and answering 40. The head is the one person with nobody above.</>}
         />
 
-        <Proof title="the height limits, and why nothing beats them" color={SKY}>
+        <Proof title="the height limits, and why nothing beats them" color={IRIS}>
           <p>
             <strong>At most <M>{r`2^d`}</M> nodes at depth <M>d</M>.</strong> True at depth 0, where there&rsquo;s only the root. If it holds at depth <M>d</M>, each
             of those nodes has at most two children, so depth <M>{r`d+1`}</M> has at most <M>{r`2 \cdot 2^d = 2^{d+1}`}</M>.
@@ -250,11 +249,11 @@ export default function BinaryTreesPage() {
           None of these four looks like a question about counting nodes at first. Ask what each step or each split does to the total, and the shape stops
           mattering. When a count is awkward, count everything and subtract the easy part.
         </p>
-        <Practice accent={SKY} problems={TREE_PROBLEMS} />
+        <Practice accent={IRIS} problems={TREE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/linked-lists", label: <>← Linked lists</> }}
-          next={{ href: "/learn/programming-and-algorithms/tree-traversals", label: <>Next up · Tree traversals →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/linked-lists", label: "Linked lists" }}
+          next={{ href: "/learn/programming-and-algorithms/tree-traversals", label: "Tree traversals" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A decision tree is one of these, with a question at every inner node and an answer at every leaf. That&rsquo;s why{" "}

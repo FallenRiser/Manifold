@@ -18,7 +18,7 @@ export const metadata = {
     "Where a slice starts, where it stops and why the end isn't included. Steps and negative steps, strings that can't be changed, the methods worth knowing, and why “10” comes before “9”. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function StringsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Strings and slices</>}
         intro={<>Cut a ribbon at the 2 cm and the 7 cm mark and you&rsquo;re holding 5 cm. Nobody asks whether the 7 is included. Python slices work like the ruler, not like the ribbon.</>}
       />
@@ -49,19 +48,19 @@ export default function StringsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>In <code>s = &quot;ALGORITHM&quot;</code> the letters have positions 0 to 8. What is <code>s[7:2:-2]</code>?</>}
           options={["HIO", "OIH", "HTIRO", "an empty string"]}
           nudge="Locked in. Set the three sliders to 7, 2 and −2."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Slide the stop past the end of the word, then below the start. Then make the step negative <em>without</em> touching the other two. What do you get, and how do you fix it?</>}
           insight={<>A slice never complains. Too far just means &ldquo;up to the end&rdquo;, and the wrong direction gives an empty string. So a slip with a slice doesn&rsquo;t crash. It quietly gives you
             nothing. When the step turns negative, the start has to be the larger one.</>}
         >
-          <StringSliceLab accent={SKY} />
+          <StringSliceLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -96,7 +95,7 @@ export default function StringsPage() {
           code, 97, and <code>chr(97)</code> gives the letter back.
         </p>
 
-        <Callout color={SKY} title="“10” comes before “9”">
+        <Callout color={IRIS} title="“10” comes before “9”">
           <p style={{ marginBottom: 0 }}>
             As numbers, 9 is smaller. As strings, the first characters decide, and <code>&quot;1&quot;</code> comes before <code>&quot;9&quot;</code>. Numbers read from a file or typed by a user are strings
             until you convert them with <code>int</code> or <code>float</code>. Forget it and your sorted list starts 1, 10, 100, 2.
@@ -183,7 +182,7 @@ export default function StringsPage() {
           trap={<>Counting pairs of <em>letters</em>, <M>{r`\binom{10}{2} = 45`}</M>. That misses the ten slices with a single letter.</>}
         />
 
-        <Proof title="how long is s[a:b:k]?" color={SKY}>
+        <Proof title="how long is s[a:b:k]?" color={IRIS}>
           <p>
             Take <M>{r`a < b`}</M>, both inside the string, and a step <M>{r`k > 0`}</M>. The positions are <M>{r`a,\ a + k,\ a + 2k, \ldots`}</M> for as long as they stay below <M>b</M>. Position{" "}
             <M>{r`a + mk`}</M> is taken when
@@ -203,11 +202,11 @@ export default function StringsPage() {
         <p>
           The strings here are too long to write out. Say what one step does to the length, or to a position, or to the number of 1s, and then do that many times over at once.
         </p>
-        <Practice accent={SKY} problems={STRING_PROBLEMS} />
+        <Practice accent={IRIS} problems={STRING_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/operators-and-truth", label: <>← Operators and truth</> }}
-          next={{ href: "/learn/programming-and-algorithms/lists-sets-and-dictionaries", label: <>Next up · Lists, sets and dictionaries →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/operators-and-truth", label: "Operators and truth" }}
+          next={{ href: "/learn/programming-and-algorithms/lists-sets-and-dictionaries", label: "Lists, sets and dictionaries" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Lowercase, strip, split, count: that&rsquo;s the first step of most text classifiers.{" "}

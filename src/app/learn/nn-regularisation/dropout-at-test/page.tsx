@@ -22,8 +22,7 @@ export default function DropoutAtTestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dropout", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Dropout at test time</>}
         intro={<>Dropout is a training-time trick. At inference you turn it off — and thanks to inverted
           dropout, that is genuinely all you do. But &ldquo;turn it off&rdquo; hides a subtlety worth
@@ -256,8 +255,8 @@ mean error vs no dropout -- inverted -0.00009, naive -0.19992`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/dropout-rate", label: <>← Dropout rate and where to apply it</> }}
-          next={{ href: "/learn/nn-regularisation/ensemble-interpretation", label: <>Next up · The ensemble interpretation →</> }}
+          prev={{ href: "/learn/nn-regularisation/dropout-rate", label: "Dropout rate and where to apply it" }}
+          next={{ href: "/learn/nn-regularisation/ensemble-interpretation", label: "The ensemble interpretation" }}
         />
       </div>
     </article>

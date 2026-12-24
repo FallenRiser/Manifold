@@ -27,8 +27,7 @@ export default function BayesClassifierPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Theory"]}
         title={<>The Bayes classifier &amp; Bayes error</>}
         intro={<>
           Before asking whether k-NN is any good, you need a standard to judge it by: the best <em>possible</em>
@@ -130,7 +129,10 @@ export default function BayesClassifierPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-nn-for-imputation-and-anomaly-detection", label: <>← Imputation &amp; anomaly detection</> }} next={{ href: "/learn/k-nearest-neighbors/the-1-nn-error-bound", label: <>Next up · The 1-NN error bound →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-nn-for-imputation-and-anomaly-detection", label: "k-NN for imputation & anomaly detection" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-1-nn-error-bound", label: "The 1-NN error bound (Cover & Hart)" }}
+        />
       </div>
     </article>
   );

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GreedyPolicies() {
   const code = `import numpy as np
@@ -41,8 +39,7 @@ print("improved >= random everywhere:", bool(np.all(V_impr >= V_rand - 1e-9)))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>From values to a <em>policy</em></>}
         intro={<>A value function is not a policy — it is a table of numbers. But it contains a policy, and pulling
           it out is almost too easy: at each state, take the action with the highest value behind it. This is
@@ -143,8 +140,8 @@ improved >= random everywhere: True`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/bellman-optimality", label: <>← The Bellman optimality equation</> }}
-          next={{ href: "/learn/markov-decision-processes/why-optimal-exists", label: <>Next · Why an optimal policy exists →</> }}
+          prev={{ href: "/learn/markov-decision-processes/bellman-optimality", label: "The Bellman optimality equation" }}
+          next={{ href: "/learn/markov-decision-processes/why-optimal-exists", label: "Why an optimal policy exists" }}
         />
       </div>
     </article>

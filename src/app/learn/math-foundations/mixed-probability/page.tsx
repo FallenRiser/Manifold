@@ -30,8 +30,7 @@ export default function MixedProbabilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Practice", color: LIME }]}
-        time="about 90 minutes, or three sittings of eight"
+        chips={["Probability", "Practice"]}
         title={<>Mixed set: probability and statistics</>}
         intro={<>On every other page you knew what the problems were about, because you&rsquo;d just read it. Here you don&rsquo;t. Which idea does a question want? That&rsquo;s the first thing to find
           out, and it&rsquo;s a skill of its own.</>}
@@ -68,8 +67,8 @@ export default function MixedProbabilityPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/lln-and-clt", label: <>← The law of large numbers &amp; the CLT</> }}
-          next={{ href: "/learn/math-foundations/markov-chebyshev", label: <>Next up · Markov &amp; Chebyshev →</> }}
+          prev={{ href: "/learn/math-foundations/lln-and-clt", label: "The law of large numbers & the CLT" }}
+          next={{ href: "/learn/math-foundations/markov-chebyshev", label: "Markov & Chebyshev" }}
         />
       </div>
     </article>

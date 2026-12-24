@@ -9,7 +9,7 @@ export default function AlgorithmsLayout({ children }: { children: React.ReactNo
         <TrackSidebar
           track={ALG_TRACK}
           title="Programming & algorithms"
-          accent="var(--c-metrics)"
+          accent="var(--c-code)"
           done={ALG_DONE}
           total={ALG_TOTAL}
         />

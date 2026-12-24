@@ -16,8 +16,7 @@ export default function FromScratchPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Doing it for real", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Writing it from scratch</>}
         intro={<>Every number quoted in this track came out of the code on this page — no framework is doing
           anything on our behalf. It is worth typing once in your life, because after that no autodiff library is
@@ -197,8 +196,8 @@ final accuracy on the ten: 1.0`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-memory-bill", label: <>← Why it is cheap</> }}
-          next={{ href: "/learn/backpropagation/gradient-checking", label: <>Next up · Gradient checking →</> }}
+          prev={{ href: "/learn/backpropagation/the-memory-bill", label: "The memory bill" }}
+          next={{ href: "/learn/backpropagation/gradient-checking", label: "Gradient checking" }}
         />
       </div>
     </article>

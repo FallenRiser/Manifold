@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WeightDecayVsL2Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Weight decay", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Weight decay is not L2 regularisation</>}
         intro={<>The previous page treated &ldquo;add an L2 penalty&rdquo; and &ldquo;decay the weights a
           little each step&rdquo; as two views of one thing. For plain SGD they genuinely are the same
@@ -230,8 +227,8 @@ export default function WeightDecayVsL2Page() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/l2-penalty", label: <>&#8592; The L2 penalty on weights</> }}
-          next={{ href: "/learn/nn-regularisation/how-much-decay", label: <>Next up &middot; How much decay &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/l2-penalty", label: "The L2 penalty on weights" }}
+          next={{ href: "/learn/nn-regularisation/how-much-decay", label: "How much decay" }}
         />
       </div>
     </article>

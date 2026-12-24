@@ -12,7 +12,7 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 // Pages with an href are built.
 export const LT_TRACK: TrackChapter[] = [
   {
-    title: "Generalization: the central question",
+    title: "Generalisation: the central question",
     tier: 3,
     pages: [
       { title: "Why does learning work at all?", href: "/learn/learning-theory" },
@@ -29,7 +29,7 @@ export const LT_TRACK: TrackChapter[] = [
       { title: "Probably approximately correct", href: "/learn/learning-theory/pac-learnability" },
       { title: "Sample complexity", href: "/learn/learning-theory/sample-complexity" },
       { title: "Agnostic PAC & the Bayes floor", href: "/learn/learning-theory/agnostic-pac" },
-      { title: "Empirical risk minimization", href: "/learn/learning-theory/empirical-risk-minimization" },
+      { title: "Empirical risk minimisation", href: "/learn/learning-theory/empirical-risk-minimization" },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const LT_TRACK: TrackChapter[] = [
       { title: "When counting hypotheses fails", href: "/learn/learning-theory/when-counting-fails" },
       { title: "Shattering & VC dimension", href: "/learn/learning-theory/vc-dimension" },
       { title: "The growth function & Sauer's lemma", href: "/learn/learning-theory/growth-function" },
-      { title: "The VC generalization bound", href: "/learn/learning-theory/the-vc-bound" },
+      { title: "The VC generalisation bound", href: "/learn/learning-theory/the-vc-bound" },
       { title: "Rademacher complexity", href: "/learn/learning-theory/rademacher-complexity" },
     ],
   },
@@ -57,7 +57,7 @@ export const LT_TRACK: TrackChapter[] = [
     tier: 3,
     pages: [
       { title: "Algorithmic stability", href: "/learn/learning-theory/algorithmic-stability" },
-      { title: "Stability implies generalization", href: "/learn/learning-theory/stability-implies-generalization" },
+      { title: "Stability implies generalisation", href: "/learn/learning-theory/stability-implies-generalization" },
       { title: "When the bounds break", href: "/learn/learning-theory/when-the-bounds-break" },
     ],
   },

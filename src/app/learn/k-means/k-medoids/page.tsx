@@ -7,18 +7,17 @@ import { OUTLIER } from "@/components/figures/kmeans/data.generated";
 export const metadata = {
   title: "k-medoids (PAM) — Manifold",
   description:
-    "k-medoids uses actual data points as cluster centers and minimises total distance, not squared distance. That makes it robust to outliers and usable with any distance metric — at a higher cost.",
+    "k-medoids uses actual data points as cluster centres and minimises total distance, not squared distance. That makes it robust to outliers and usable with any distance metric — at a higher cost.",
 };
 
 export default function KMedoidsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Variants", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>k-medoids (PAM)</>}
         intro={<>
-          Change one thing about k-means — make the center an actual data point instead of a mean — and you
+          Change one thing about k-means — make the centre an actual data point instead of a mean — and you
         get an algorithm that shrugs off outliers and works with <em>any</em> distance you can define.
         </>}
       />
@@ -31,8 +30,8 @@ export default function KMedoidsPage() {
           medoid and minimises the sum of distances from points to their medoid:
         </p>
         <ul style={ul}>
-          <li>k-means center = the <em>mean</em> (a synthetic point, possibly where no data is).</li>
-          <li>k-medoids center = a <em>medoid</em> (always a real data point).</li>
+          <li>k-means centre = the <em>mean</em> (a synthetic point, possibly where no data is).</li>
+          <li>k-medoids centre = a <em>medoid</em> (always a real data point).</li>
           <li>k-means minimises squared distance; k-medoids minimises plain (often absolute) distance.</li>
         </ul>
 
@@ -49,7 +48,7 @@ export default function KMedoidsPage() {
             distance, Gower (mixed data) — anything. This is its biggest practical advantage.
           </li>
           <li>
-            <strong>Interpretable centers.</strong> The center is a genuine example (a real customer, a
+            <strong>Interpretable centres.</strong> The centre is a genuine example (a real customer, a
             real document), which is often more useful than an average.
           </li>
         </ul>
@@ -77,16 +76,19 @@ export default function KMedoidsPage() {
         </p>
 
         <Callout color="var(--c-clustering)" title={<>The trade in one line</>}>
-          k-medoids buys robustness, metric flexibility, and real-example centers — at a meaningfully
+          k-medoids buys robustness, metric flexibility, and real-example centres — at a meaningfully
             higher computational cost than k-means. Use it when your distance isn&rsquo;t Euclidean, your data
-            has outliers, or you need the center to be an actual record; stick with k-means when it&rsquo;s
+            has outliers, or you need the centre to be an actual record; stick with k-means when it&rsquo;s
             plain numeric data at scale.
         </Callout>
 
         <h2>From the swap rule to the library</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/vs-dbscan-gmm-hierarchical", label: <>← k-means vs DBSCAN, GMM, hierarchical</> }} next={{ href: "/learn/k-means/k-medians-and-k-modes", label: <>Next up · k-medians &amp; k-modes →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/hierarchical-clustering", label: "Hierarchical clustering" }}
+          next={{ href: "/learn/k-means/by-hand", label: "k-means & k-medoids by hand" }}
+        />
       </div>
     </article>
   );

@@ -16,8 +16,7 @@ export default function ShapesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The forward pass", color: CORAL }, { label: "Tier 1 · practice", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Shapes, and how to keep them straight</>}
         intro={<>This is the least glamorous page in the track and the one that will save you the most hours. Nearly
           every bug in a hand-written network is a shape bug, and the dangerous ones do not crash — they broadcast
@@ -180,8 +179,8 @@ loss intended:   0.024999999999999994`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/a-layer-is-a-matrix-multiply", label: <>← A layer is a matrix multiply</> }}
-          next={{ href: "/learn/perceptron-to-mlp/the-output-layer", label: <>Next up · The output layer is chosen by the task →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/a-layer-is-a-matrix-multiply", label: "A layer is a matrix multiply" }}
+          next={{ href: "/learn/perceptron-to-mlp/the-output-layer", label: "The output layer is chosen by the task" }}
         />
       </div>
     </article>

@@ -20,8 +20,7 @@ export default function WhatTheBoatSees() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Designing what the boat sees</>}
         intro={<>The environment hands back four real numbers every second: position, heading, speed. A table-based agent
           cannot use real numbers — it needs to turn each moment into one cell of a finite table. How you do that
@@ -179,8 +178,8 @@ cells the expert visits in 200 races:  absolute  257   relative  157`}</CodeOutp
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/paying-the-boat", label: <>← Paying the boat: −1 per second, investigated</> }}
-          next={{ href: "/learn/building-environments/the-agent-invents-tacking", label: <>Next · The agent invents tacking →</> }}
+          prev={{ href: "/learn/building-environments/paying-the-boat", label: "Paying the boat: −1 per second, investigated" }}
+          next={{ href: "/learn/building-environments/the-agent-invents-tacking", label: "The agent invents tacking" }}
         />
       </div>
     </article>

@@ -50,8 +50,7 @@ export default function IndexesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Indexes</>}
         intro={<>Your 10,000 orders are sorted by number. That&rsquo;s perfect, until someone asks for all orders from Goa. You can&rsquo;t sort the file twice. But you can keep a small sorted list on the side.</>}
       />
@@ -302,8 +301,8 @@ export default function IndexesPage() {
         <Practice accent={SKY} problems={INDEX_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/file-organisation", label: <>← How files are stored</> }}
-          next={{ href: "/learn/databases/b-plus-trees", label: <>Next up · B+ trees →</> }}
+          prev={{ href: "/learn/databases/file-organisation", label: "How files are stored" }}
+          next={{ href: "/learn/databases/b-plus-trees", label: "B+ trees" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: finding the pictures or texts most similar to a new one is a search too. But &ldquo;near&rdquo; isn&rsquo;t &ldquo;equal&rdquo;, and a sorted list doesn&rsquo;t help. Those indexes are built differently, and the

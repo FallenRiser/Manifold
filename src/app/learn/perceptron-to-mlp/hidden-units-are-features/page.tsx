@@ -19,8 +19,7 @@ export default function HiddenUnitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "One neuron is not enough", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Hidden units are <em>learned features</em></>}
         intro={<>There is a way of looking at a neural network that makes almost everything about it obvious, and it
           is not the brain analogy. A network is a feature engineer bolted to a linear model, where the feature
@@ -170,8 +169,8 @@ export default function HiddenUnitsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/two-layers-and-the-bend", label: <>← Two layers, and the bend</> }}
-          next={{ href: "/learn/perceptron-to-mlp/why-non-linearity", label: <>Next up · Why non-linearity is non-negotiable →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/two-layers-and-the-bend", label: "Two layers, and the bend" }}
+          next={{ href: "/learn/perceptron-to-mlp/why-non-linearity", label: "Why non-linearity is non-negotiable" }}
         />
       </div>
     </article>

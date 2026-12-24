@@ -47,8 +47,7 @@ export default function LearningRatePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Learning rate</>}
         intro={<>
           The update rule has one number you have to choose yourself — α, the
@@ -186,8 +185,8 @@ export default function LearningRatePage() {
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/the-update-rule", label: <>← The update rule</> }}
-          next={{ href: "/learn/linear-regression/descent-on-the-surface", label: <>Next up · Descent on the surface →</> }}
+          prev={{ href: "/learn/linear-regression/the-update-rule", label: "The update rule" }}
+          next={{ href: "/learn/linear-regression/descent-on-the-surface", label: "Descent on the surface" }}
         />
       </div>
     </article>

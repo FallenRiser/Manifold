@@ -46,8 +46,7 @@ export default function LinearAutoencoderPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>PCA is a linear autoencoder</>}
         intro={<>The encode-then-decode framing from the projection page has a famous name in deep learning: an
           autoencoder. Seeing PCA as the simplest possible autoencoder is the bridge from this classical method to
@@ -95,8 +94,8 @@ export default function LinearAutoencoderPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/pca/low-rank-approximation", label: <>← The best low-rank approximation</> }}
-          next={{ href: "/learn/pca/two-objectives", label: <>Next up · Two objectives, one answer →</> }}
+          prev={{ href: "/learn/pca/low-rank-approximation", label: "The best low-rank approximation" }}
+          next={{ href: "/learn/pca/by-hand", label: "Principal components by hand" }}
         />
       </div>
     </article>

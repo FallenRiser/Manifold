@@ -18,7 +18,7 @@ export const metadata = {
     "Last in, first out: the structure behind undo, matching brackets and sums without brackets. Which orders a stack can produce, how to read postfix, and why a loop inside a loop can still be linear. With a shunting lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -26,8 +26,7 @@ export default function StacksPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Beginner"]}
         title={<>Stacks</>}
         intro={<>You&rsquo;re writing an email when the phone rings. Halfway through the call, someone knocks. You deal with the door, then the call, then the
           email. The last thing to interrupt you is the first thing you finish.</>}
@@ -50,7 +49,7 @@ export default function StacksPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Wagons 1, 2 and 3 arrive in that order at a dead-end siding. Each goes in once and comes out once, whenever you like. In which order can they{" "}
             <em>not</em> leave?</>}
           options={["2 3 1", "3 2 1", "1 3 2", "3 1 2"]}
@@ -58,12 +57,12 @@ export default function StacksPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Make 2 1 4 3. Then try each of the others. Two of them can&rsquo;t be done. For each of those two, at which moment did it become hopeless?</>}
           insight={<>It&rsquo;s hopeless as soon as a wagon leaves while a wanted one is buried. When 3 leaves first, 1 and 2 are both inside with 2 on top, so
             from then on 2 must leave before 1. The orders that fail all contain the same shape: a big number, then a small one, then one in between.</>}
         >
-          <StackYardLab accent={SKY} />
+          <StackYardLab accent={IRIS} />
         </LabFrame>
 
         <h2>A big, a small, a middle: the one thing a stack can&rsquo;t do</h2>
@@ -109,7 +108,7 @@ export default function StacksPage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeStack} />
         <CodeOutput>{outStack}</CodeOutput>
 
-        <Callout color={SKY} title="The first one you pop is the right-hand one">
+        <Callout color={IRIS} title="The first one you pop is the right-hand one">
           <p style={{ marginBottom: 0 }}>
             For <code>9 4 -</code>, the pile holds 9 with 4 on top. Pop gives 4, then 9, and the answer is <M>{r`9 - 4`}</M>, not <M>{r`4 - 9`}</M>. Plus and
             times forgive you if you swap them. Minus and divide don&rsquo;t, so that&rsquo;s where the marks go.
@@ -222,7 +221,7 @@ export default function StacksPage() {
             <M>{r`9 - (4 - 2)`}</M>.</>}
         />
 
-        <Proof title="the pattern is the whole story, and how many orders there are" color={SKY}>
+        <Proof title="the pattern is the whole story, and how many orders there are" color={IRIS}>
           <p>
             <strong>A pattern can&rsquo;t happen.</strong> Take <M>{r`a < b < c`}</M> and suppose <M>c</M> leaves, later <M>a</M>, later still <M>b</M>. When{" "}
             <M>c</M> left, <M>a</M> and <M>b</M> had already arrived and neither had gone. So both were inside, and <M>b</M>, which came later, was above{" "}
@@ -251,11 +250,11 @@ export default function StacksPage() {
           Tracing works on short lists and collapses on long ones. Freeze the pile at the one moment that matters and ask what&rsquo;s already decided. Or stop following
           the pile and follow a single item, or only the height. One of those makes each of the four short.
         </p>
-        <Practice accent={SKY} problems={STACK_PROBLEMS} />
+        <Practice accent={IRIS} problems={STACK_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/growth-rates-and-recurrences", label: <>← Growth rates and recurrences</> }}
-          next={{ href: "/learn/programming-and-algorithms/queues-and-deques", label: <>Next up · Queues and deques →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/growth-rates-and-recurrences", label: "Growth rates and recurrences" }}
+          next={{ href: "/learn/programming-and-algorithms/queues-and-deques", label: "Queues and deques" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Training a network is last in, first out too: the forward pass stores each layer&rsquo;s results, and{" "}

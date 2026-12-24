@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 
 export const metadata = {
@@ -16,8 +16,7 @@ export default function OnPolicyVsOffPolicy() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>On-policy vs off-policy</>}
         intro={<>You have now met both sides of this divide — SARSA on one, Q-learning on the other. It is worth
           pulling the distinction out on its own, because it is the single axis that organises model-free control, and
@@ -96,7 +95,7 @@ export default function OnPolicyVsOffPolicy() {
           sampling</Link>, and its correction can inflate variance dramatically. And when off-policy learning is
           combined with function approximation and bootstrapping, the three together — the <em>deadly triad</em> — can
           actually diverge, which is why the next track treats stability so carefully. Q-learning dodges the variance
-          issue with its <M>{String.raw`\max`}</M>, but pays with the <em>maximization bias</em> we meet two pages on.
+          issue with its <M>{String.raw`\max`}</M>, but pays with the <em>maximisation bias</em> we meet two pages on.
         </Callout>
 
         <h2>The map so far</h2>
@@ -124,12 +123,12 @@ export default function OnPolicyVsOffPolicy() {
         <p>
           The rest of this chapter fills in the off-policy column properly: how to correct the distribution mismatch
           (importance sampling), the specific bias that off-policy&rsquo;s <M>{String.raw`\max`}</M> introduces
-          (maximization bias), and the elegant fix (double learning).
+          (maximisation bias), and the elegant fix (double learning).
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning/expected-sarsa", label: <>← Expected SARSA</> }}
-          next={{ href: "/learn/learning/importance-sampling", label: <>Next · Importance sampling →</> }}
+          prev={{ href: "/learn/learning/expected-sarsa", label: "Expected SARSA" }}
+          next={{ href: "/learn/learning/importance-sampling", label: "Importance sampling" }}
         />
       </div>
     </article>

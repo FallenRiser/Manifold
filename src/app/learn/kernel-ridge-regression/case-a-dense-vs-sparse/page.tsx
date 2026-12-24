@@ -15,8 +15,7 @@ export default function CaseADensePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild · a real run", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Case study"]}
         title={<>Case A: dense vs sparse</>}
         intro={<>
           Kernel ridge and support vector regression share a kernel and a purpose, and differ in one structural
@@ -96,7 +95,10 @@ export default function CaseADensePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/worked-example", label: <>← A worked example</> }} next={{ href: "/learn/kernel-ridge-regression/case-b-efficient-loocv", label: <>Next up · Case B: efficient leave-one-out CV →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/worked-example", label: "A worked example" }}
+          next={{ href: "/learn/kernel-ridge-regression/case-b-efficient-loocv", label: "Case B: efficient leave-one-out CV" }}
+        />
       </div>
     </article>
   );

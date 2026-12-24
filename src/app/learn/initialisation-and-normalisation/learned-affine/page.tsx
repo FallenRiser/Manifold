@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LearnedAffinePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 6 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The learned affine parameters</>}
         intro={<>The normalisation half of BatchNorm forces every feature to zero mean and unit variance.
           On its own that is too blunt — it discards scale and shift the network may actually need. The
@@ -178,8 +175,8 @@ export default function LearnedAffinePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/what-batchnorm-does", label: <>&#8592; What BatchNorm actually does</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/batchnorm-at-test", label: <>Next up &middot; BatchNorm at test time &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/what-batchnorm-does", label: "What BatchNorm actually does" }}
+          next={{ href: "/learn/initialisation-and-normalisation/batchnorm-at-test", label: "BatchNorm at test time" }}
         />
       </div>
     </article>

@@ -16,8 +16,7 @@ export default function WhenToUseSVRPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in practice", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>When to use SVR</>}
         intro={<>
           SVR is a specialist, not a default. It earns its place when you want a compact, robust nonlinear
@@ -91,7 +90,10 @@ export default function WhenToUseSVRPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/scaling-svr-to-large-n", label: <>← Scaling SVR to large n</> }} next={{ href: "/learn/support-vector-regression/worked-example", label: <>Next up · A worked example →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/scaling-svr-to-large-n", label: "Scaling SVR to large n" }}
+          next={{ href: "/learn/support-vector-regression/worked-example", label: "A worked example" }}
+        />
       </div>
     </article>
   );

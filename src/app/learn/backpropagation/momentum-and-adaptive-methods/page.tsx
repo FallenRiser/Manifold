@@ -15,8 +15,7 @@ export default function MomentumPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Training dynamics", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Momentum &amp; adaptive methods</>}
         intro={<>Plain gradient descent treats every step as if the previous ones never happened, and gives every
           parameter the same step size regardless of how differently they behave. Momentum fixes the first; adaptive
@@ -143,7 +142,7 @@ export default function MomentumPage() {
         </p>
         <p>
           The fuller treatment of optimisation — convergence, conditioning, second-order methods — belongs to the
-          Optimization pillar. What this track needs you to have is enough to read a training run, which is: a
+          Optimisation pillar. What this track needs you to have is enough to read a training run, which is: a
           direction, a step size, and a memory of recent directions.
         </p>
 
@@ -192,8 +191,8 @@ export default function MomentumPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/batch-size-and-noise", label: <>← Batch size &amp; gradient noise</> }}
-          next={{ href: "/learn/backpropagation/saddles-and-plateaus", label: <>Next up · Saddles, plateaus &amp; why noise helps →</> }}
+          prev={{ href: "/learn/backpropagation/batch-size-and-noise", label: "Batch size & gradient noise" }}
+          next={{ href: "/learn/backpropagation/saddles-and-plateaus", label: "Saddles, plateaus & why noise helps" }}
         />
       </div>
     </article>

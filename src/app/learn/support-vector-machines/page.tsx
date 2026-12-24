@@ -6,7 +6,6 @@ import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Quiz } from "@/components/Quiz";
 import { MarginLab } from "@/components/labs/MarginLab";
-import { SVM_DONE, SVM_TOTAL } from "@/lib/svmTrack";
 
 const PINK = "var(--c-classification)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
@@ -22,16 +21,7 @@ export default function SVMHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: PINK },
-          {
-            label: SVM_DONE >= SVM_TOTAL
-              ? `Complete · ${SVM_TOTAL} pages`
-              : `In progress · ${SVM_DONE} of ${SVM_TOTAL} pages`,
-            color: "var(--c-neural)",
-          },
-        ]}
-        time="about 9 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>A boundary with room to spare</>}
         intro={<>When two classes can be separated by a straight line, they can usually be separated
           by infinitely many. Every one of them gets the training data perfectly right, so training
@@ -202,11 +192,8 @@ export default function SVMHubPage() {
       </div>
 
       <PrevNext
-        prev={{ label: "Naive Bayes", href: "/learn/naive-bayes" }}
-        next={{
-          label: "Functional & geometric margin",
-          href: "/learn/support-vector-machines/functional-and-geometric-margin",
-        }}
+        prev={{ href: "/learn/naive-bayes", label: "Naive Bayes" }}
+        next={{ href: "/learn/support-vector-machines/functional-and-geometric-margin", label: "Functional & geometric margin" }}
       />
     </article>
   );

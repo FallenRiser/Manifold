@@ -59,8 +59,7 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Multiple linear regression</>}
         intro={<>
           So far every model has had one input. Real predictions depend on dozens
@@ -159,8 +158,8 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: <>← Closed-form vs gradient descent</> }}
-          next={{ href: "/learn/linear-regression/feature-scaling", label: <>Next up · Feature scaling →</> }}
+          prev={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: "Closed-form vs gradient descent" }}
+          next={{ href: "/learn/linear-regression/feature-scaling", label: "Feature scaling" }}
         />
       </div>
     </article>

@@ -20,8 +20,7 @@ export default function ManyEquivalentSolutionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What networks are and are not", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>There is no <em>single</em> best set of weights</>}
         intro={<>Linear regression has one optimum, and you can write it down. A network does not, and the reason is
           not that the problem is hard — it is that the question is malformed. The same function has an
@@ -228,8 +227,8 @@ export default function ManyEquivalentSolutionsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/universal-approximation", label: <>← Universal approximation</> }}
-          next={{ href: "/learn/perceptron-to-mlp/where-an-mlp-wins", label: <>Next up · Where an MLP wins →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/universal-approximation", label: "Universal approximation" }}
+          next={{ href: "/learn/perceptron-to-mlp/where-an-mlp-wins", label: "Where an MLP wins" }}
         />
       </div>
     </article>

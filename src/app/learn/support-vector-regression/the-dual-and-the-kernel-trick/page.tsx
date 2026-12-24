@@ -13,8 +13,7 @@ export default function DualPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the mechanics", color: "var(--c-regression)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The dual &amp; the kernel trick</>}
         intro={<>
           Converting the primal to its dual does three things at once: it removes the infinite-dimensional{" "}
@@ -107,7 +106,10 @@ export default function DualPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/the-primal-problem", label: <>← The primal problem</> }} next={{ href: "/learn/support-vector-regression/solving-the-qp-smo", label: <>Next up · Solving the QP: SMO →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/the-primal-problem", label: "The primal problem" }}
+          next={{ href: "/learn/support-vector-regression/solving-the-qp-smo", label: "Solving the QP: SMO" }}
+        />
       </div>
     </article>
   );

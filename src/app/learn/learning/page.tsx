@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
-import { LEARNING_DONE, LEARNING_TOTAL } from "@/lib/learningTrack";
 
 export const metadata = {
   title: "Learning (model-free RL) — Manifold",
@@ -16,14 +15,7 @@ export default function LearningHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Reinforcement learning", color: GOLD },
-          {
-            label: LEARNING_DONE >= LEARNING_TOTAL ? `Complete · ${LEARNING_TOTAL} pages` : `${LEARNING_DONE} of ${LEARNING_TOTAL} pages`,
-            color: GOLD,
-          },
-        ]}
-        time="the model-free turn"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Learning from <em>experience</em></>}
         intro={<>The last two tracks handed you a superpower and a catch. The superpower: given a world&rsquo;s
           rules — its dynamics <M>P</M> and rewards <M>R</M> — you can compute the optimal policy exactly, by
@@ -109,15 +101,15 @@ export default function LearningHub() {
           The two tracks before this one.{" "}
           <Link href="/learn/markov-decision-processes" style={link}>Markov decision processes</Link> gave you value
           functions, returns, and the Bellman equations;{" "}
-          <Link href="/learn/planning" style={link}>Planning</Link> gave you generalized policy iteration and the
+          <Link href="/learn/planning" style={link}>Planning</Link> gave you generalised policy iteration and the
           evaluate-then-improve loop. This track keeps every one of those ideas and swaps a single ingredient — the
           model — for experience. If &ldquo;<M>{String.raw`V^\pi`}</M> is an expected return&rdquo; and
           &ldquo;act greedily with respect to values&rdquo; feel solid, you are ready.
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/planning/the-throughline", label: <>← Planning: the throughline</> }}
-          next={{ href: "/learn/learning/the-sampled-backup", label: <>Start · The sampled backup →</> }}
+          prev={{ href: "/learn/planning", label: "Planning" }}
+          next={{ href: "/learn/learning/the-sampled-backup", label: "The sampled backup" }}
         />
       </div>
     </article>

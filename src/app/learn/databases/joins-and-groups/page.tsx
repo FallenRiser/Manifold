@@ -26,8 +26,7 @@ export default function SqlJoinPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>SQL: joins and groups</>}
         intro={<>You want each cook with the number of their dishes. In your first try Dia is missing. In the second Dia has one dish, though Dia makes none. What are you counting?</>}
       />
@@ -230,8 +229,8 @@ GROUP BY c.cook, c.name`}</Snippet>
         <Practice accent={SKY} problems={SQL_JOIN_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/sql-one-table", label: <>← SQL: one table</> }}
-          next={{ href: "/learn/databases/nested-queries", label: <>Next up · SQL: nested and correlated queries →</> }}
+          prev={{ href: "/learn/databases/sql-one-table", label: "SQL: one table" }}
+          next={{ href: "/learn/databases/nested-queries", label: "SQL: nested and correlated queries" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: features such as &ldquo;number of orders in the last month&rdquo; are a left join with a count. Get the zeros wrong, and your model learns from{" "}

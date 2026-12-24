@@ -19,8 +19,7 @@ export default function AlgorithmComparison() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 3 · Learn it", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 3 · Learn it"]}
         title={<>Algorithm comparison</>}
         intro={<>
           Three algorithms, one scoreboard, ten seeds each — the honest way to close an act that spent its last
@@ -231,8 +230,8 @@ export default function AlgorithmComparison() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/the-safety-tradeoff", label: <>← The safety trade-off</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/the-step-size", label: <>Next act · Make it work: tuning →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/the-safety-tradeoff", label: "The safety trade-off" }}
+          next={{ href: "/learn/warehouse-robot-capstone/the-step-size", label: "The step size α" }}
         />
       </div>
     </article>

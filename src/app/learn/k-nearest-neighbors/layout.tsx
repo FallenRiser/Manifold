@@ -12,7 +12,7 @@ export default function KNNLayout({
       sidebar={
         <TrackSidebar
           track={KNN_TRACK}
-          title="k-Nearest Neighbors"
+          title="k-Nearest Neighbours"
           accent="var(--c-classification)"
           done={KNN_DONE}
           total={KNN_TOTAL}

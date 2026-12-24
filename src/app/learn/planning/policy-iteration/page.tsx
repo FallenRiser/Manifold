@@ -51,8 +51,7 @@ print("pi*:"); show(arrows)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Policy iteration</>}
         intro={<>Here is the first complete algorithm for finding the best policy. It is almost embarrassingly
           direct: evaluate the policy you have, make it greedy, and repeat. There are no learning rates, no
@@ -144,8 +143,8 @@ pi*:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/a-world-to-plan-in", label: <>← A world to plan in</> }}
-          next={{ href: "/learn/planning/why-policy-iteration-works", label: <>Next · Why it reaches the optimum →</> }}
+          prev={{ href: "/learn/planning/a-world-to-plan-in", label: "A world to plan in" }}
+          next={{ href: "/learn/planning/why-policy-iteration-works", label: "Why it reaches the optimum" }}
         />
       </div>
     </article>

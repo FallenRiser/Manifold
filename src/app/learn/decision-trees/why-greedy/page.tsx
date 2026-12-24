@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 
 export const metadata = {
   title: "Why greedy? — Manifold",
@@ -8,15 +7,13 @@ export const metadata = {
     "Finding the optimal decision tree is NP-complete, so CART settles for greedy top-down splitting with an impurity surrogate. What that compromise costs, where it fails (XOR), and the optimal-tree solvers that now exist for small cases.",
 };
 
-const TREES = "var(--c-trees)";
 const SKY = "var(--c-metrics)";
 
 export default function WhyGreedyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Why greedy?</>}
         intro={<>
           CART commits to the locally best split at every node and never reconsiders. That&rsquo;s obviously a
@@ -83,8 +80,8 @@ export default function WhyGreedyPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/class-weights-and-cost-sensitive", label: <>← Class weights & cost-sensitive trees</> }}
-          next={{ href: "/learn/decision-trees/bias-and-variance-of-trees", label: <>Next up · The bias–variance profile →</> }}
+          prev={{ href: "/learn/decision-trees/class-weights-and-cost-sensitive", label: "Class weights & cost-sensitive trees" }}
+          next={{ href: "/learn/decision-trees/bias-and-variance-of-trees", label: "The bias–variance profile" }}
         />
       </div>
     </article>

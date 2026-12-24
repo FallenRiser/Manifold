@@ -42,6 +42,7 @@ export const KNN_TRACK: TrackChapter[] = [
       { title: "Why feature scaling matters", href: "/learn/k-nearest-neighbors/why-feature-scaling-matters" },
       { title: "Distance-weighted voting", href: "/learn/k-nearest-neighbors/distance-weighted-voting" },
       { title: "The curse of dimensionality", href: "/learn/k-nearest-neighbors/the-curse-of-dimensionality" },
+      { title: "k-nearest neighbours by hand", href: "/learn/k-nearest-neighbors/by-hand" },
     ],
   },
   {
@@ -61,7 +62,7 @@ export const KNN_TRACK: TrackChapter[] = [
       { title: "The brute-force cost", href: "/learn/k-nearest-neighbors/the-brute-force-cost" },
       { title: "k-d trees", href: "/learn/k-nearest-neighbors/k-d-trees" },
       { title: "Ball trees", href: "/learn/k-nearest-neighbors/ball-trees" },
-      { title: "Approximate nearest neighbors", href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors" },
+      { title: "Approximate nearest neighbours", href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors" },
     ],
   },
   {

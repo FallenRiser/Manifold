@@ -29,8 +29,7 @@ for c in (0, 1):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Beginner"]}
         title={<>Generative vs discriminative</>}
         intro={<>Naive Bayes and logistic regression are often the first two classifiers you meet, and on the
           same data they can draw nearly identical boundaries. But they come from opposite philosophies. One
@@ -159,8 +158,8 @@ for c in (0, 1):
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/prior-likelihood-posterior", label: <>← Prior, likelihood, posterior</> }}
-          next={{ href: "/learn/naive-bayes/conditional-independence", label: <>Next up · The conditional independence assumption →</> }}
+          prev={{ href: "/learn/naive-bayes/prior-likelihood-posterior", label: "Prior, likelihood, posterior" }}
+          next={{ href: "/learn/naive-bayes/conditional-independence", label: "The conditional independence assumption" }}
         />
       </div>
     </article>

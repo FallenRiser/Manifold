@@ -17,7 +17,7 @@ type ByK = { x0: number; x1: number; lo: number; hi: number; F: number[]; curve:
 type Source = "squares" | "noise" | "losses";
 const D = cq as unknown as { ks: number[]; reps: number; by_k: Record<string, ByK> };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -69,13 +69,13 @@ export default function ChiSquareLab() {
     const x0 = px(b.a), x1 = px(b.b);
     const on = q === "le" ? b.i < ix : b.b <= B.lo || b.a >= B.hi;
     shapes.push(<rect key={`b${b.i}`} x={x0} y={py(b.d)} width={r1(Math.max(0.6, x1 - x0 - 1))} height={r1(BASE - py(b.d))}
-      fill={on ? LIME : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
+      fill={on ? MINT : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
     if (q === "middle") {
       for (const edge of [B.lo, B.hi]) {
         if (b.a < edge && b.b > edge) {
           const s0 = edge === B.lo ? b.a : edge, s1 = edge === B.lo ? edge : b.b;
           shapes.push(<rect key={`p${b.i}${edge}`} x={px(s0)} y={py(b.d)} width={r1(Math.max(0.6, px(s1) - px(s0)))}
-            height={r1(BASE - py(b.d))} fill={LIME} opacity={0.72} />);
+            height={r1(BASE - py(b.d))} fill={MINT} opacity={0.72} />);
         }
       }
     }
@@ -129,7 +129,7 @@ export default function ChiSquareLab() {
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
@@ -167,7 +167,7 @@ export default function ChiSquareLab() {
         <label style={sliderRow}>
           <span style={{ minWidth: 14, ...mono, color: "var(--ink)" }}>x</span>
           <input type="range" min={0} max={NB} step={1} value={ix} aria-label="x"
-            onChange={(e) => setIx(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: LIME }} />
+            onChange={(e) => setIx(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: MINT }} />
           <span style={{ ...mono, color: "var(--ink)", minWidth: "4.2em", textAlign: "right" }}>{num(x)}</span>
         </label>
       )}

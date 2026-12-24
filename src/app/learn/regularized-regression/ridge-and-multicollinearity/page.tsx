@@ -7,15 +7,14 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Ridge & multicollinearity — Manifold",
   description:
-    "Multicollinearity makes OLS coefficients explode into huge, unstable, canceling values. Ridge is the classic cure — it tames the variance and shares weight sensibly across correlated features.",
+    "Multicollinearity makes OLS coefficients explode into huge, unstable, cancelling values. Ridge is the classic cure — it tames the variance and shares weight sensibly across correlated features.",
 };
 
 export default function MulticollinearityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Ridge & multicollinearity</>}
         intro={<>
           Ridge was invented for exactly this problem. When features are highly correlated, ordinary least
@@ -48,7 +47,7 @@ export default function MulticollinearityPage() {
           away from zero, making the matrix well-conditioned and always invertible. Practically, ridge:
         </p>
         <ul style={ul}>
-          <li><strong>Caps the coefficients</strong> — the penalty forbids the giant canceling values OLS reaches for.</li>
+          <li><strong>Caps the coefficients</strong> — the penalty forbids the giant cancelling values OLS reaches for.</li>
           <li><strong>Shares the weight.</strong> Among correlated features, ridge distributes the coefficient roughly <em>evenly</em> rather than dumping it all on one. Two identical features each get half the weight.</li>
           <li><strong>Slashes variance.</strong> The fit becomes stable and reproducible across samples.</li>
         </ul>
@@ -74,7 +73,10 @@ export default function MulticollinearityPage() {
         <h2>See OLS blow up, then ridge rescue it</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: <>← The shrinkage effect &amp; coefficient paths</> }} next={{ href: "/learn/regularized-regression/choosing-lambda", label: <>Next up · Choosing λ →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: "The shrinkage effect & coefficient paths" }}
+          next={{ href: "/learn/regularized-regression/choosing-lambda", label: "Choosing λ" }}
+        />
       </div>
     </article>
   );

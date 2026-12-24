@@ -41,7 +41,7 @@ function play(arrows: boolean): Run[] {
 }
 const RUNS = [play(true), play(false)];
 
-export function DepthLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function DepthLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [way, setWay] = useState(0);
   const [at, setAt] = useState(0);
   const run = RUNS[way], last = run.length - 1, s = run[at];

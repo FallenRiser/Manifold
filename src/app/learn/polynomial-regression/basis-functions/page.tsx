@@ -16,8 +16,7 @@ export default function BasisFunctionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Basis functions: the big idea</>}
         intro={<>
           Polynomials taught the trick: transform the input, then fit a straight line to the weights. But
@@ -89,7 +88,7 @@ export default function BasisFunctionsPage() {
           Pick fixed functions <M>{String.raw`\phi_j`}</M>, build the design matrix <M>\Phi</M>, solve the same
           normal equation. Polynomials, RBFs, Fourier, splines — all the same fit with different columns. The
           only real decisions are <em>which</em> basis and <em>how many</em> — and those are exactly the
-          bias–variance and regularization questions the rest of this track answers.
+          bias–variance and regularisation questions the rest of this track answers.
         </Callout>
 
         <Quiz
@@ -119,14 +118,14 @@ export default function BasisFunctionsPage() {
               q: "Choosing a Fourier (sine/cosine) basis is most appropriate when…",
               options: ["The data is periodic", "The data has outliers", "You have very few points"],
               answer: 0,
-              explain: "Basis choice should match the expected shape. Sines and cosines naturally represent periodic signals; powers suit smooth trends; local bumps suit localized structure.",
+              explain: "Basis choice should match the expected shape. Sines and cosines naturally represent periodic signals; powers suit smooth trends; local bumps suit localised structure.",
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/linear-in-parameters", label: <>← Still linear in the parameters</> }}
-          next={{ href: "/learn/polynomial-regression/runge-and-instability", label: <>Next up · The trouble with high degrees →</> }}
+          prev={{ href: "/learn/polynomial-regression/linear-in-parameters", label: "Still linear in the parameters" }}
+          next={{ href: "/learn/polynomial-regression/runge-and-instability", label: "The trouble with high degrees" }}
         />
       </div>
     </article>

@@ -15,8 +15,7 @@ export default function NPHardnessPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Theory"]}
         title={<>NP-hardness of optimal clustering</>}
         intro={<>
           Lloyd&rsquo;s algorithm finds <em>a</em> good clustering, never guaranteed the best. That isn&rsquo;t
@@ -92,7 +91,10 @@ export default function NPHardnessPage() {
         <h2>Verify the search space explodes</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/k-means-as-em", label: <>← k-means as EM (link to GMM)</> }} next={{ href: "/learn/k-means/coordinate-descent", label: <>Next up · Convergence as coordinate descent →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/k-means-as-em", label: "k-means as EM (link to GMM)" }}
+          next={{ href: "/learn/k-means/coordinate-descent", label: "Convergence as coordinate descent" }}
+        />
       </div>
     </article>
   );

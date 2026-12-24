@@ -15,8 +15,7 @@ export default function WhyCheapPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The algorithm", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Why it is cheap</>}
         intro={<>We opened this track with a 1,200× speedup and no explanation. The explanation is not that
           backpropagation computes anything faster. It computes the same quantities — it just refuses to compute
@@ -204,8 +203,8 @@ export default function WhyCheapPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-four-equations", label: <>← The four equations</> }}
-          next={{ href: "/learn/backpropagation/the-memory-bill", label: <>Next up · Writing it from scratch →</> }}
+          prev={{ href: "/learn/backpropagation/the-four-equations", label: "The four equations" }}
+          next={{ href: "/learn/backpropagation/the-memory-bill", label: "The memory bill" }}
         />
       </div>
     </article>

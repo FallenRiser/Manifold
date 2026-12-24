@@ -22,8 +22,7 @@ export default function TheAgentInventsTacking() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The agent invents tacking</>}
         intro={<>The world, the view and the reward are all decided. This is stage 5: train the boat that ships, and then
           do the part people skip — look at what it actually does on the water. The question the whole world was built to
@@ -254,8 +253,8 @@ held-out race 1: 200 s, 2 tack(s), ran out of time
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/what-the-boat-sees", label: <>← Designing what the boat sees</> }}
-          next={{ href: "/learn/building-environments/pay-for-speed", label: <>Next · Pay for speed, get a boat that circles →</> }}
+          prev={{ href: "/learn/building-environments/what-the-boat-sees", label: "Designing what the boat sees" }}
+          next={{ href: "/learn/building-environments/pay-for-speed", label: "Pay for speed, get a boat that circles" }}
         />
       </div>
     </article>

@@ -68,7 +68,7 @@ function spot(p: PlaneBox, l: Label): Spot {
   return { ...l, size, half, ...hold(p, p.X(at[0]) + ux * (gap + half * Math.abs(ux)), p.Y(at[1]) - uy * gap, half, size) };
 }
 const hold = (p: PlaneBox, cx: number, cy: number, half: number, size: number) => ({ cx: Math.max(half + 4, Math.min(p.W - half - 4, cx)), cy: Math.max(size * 0.66, Math.min(p.H - 6 - size * 0.34, cy)) });
-const write = ({ cx, cy, size, text, ink = "var(--ink)" }: Spot) => <text key={text} x={r1(cx)} y={r1(cy + size * 0.34)} fontSize={size} fontWeight={700} textAnchor="middle" fill={ink} style={{ paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4.5, strokeLinejoin: "round" }} pointerEvents="none">{text}</text>;
+const write = ({ cx, cy, size, text, ink = "var(--ink)" }: Spot) => <text key={text} x={r1(cx)} y={r1(cy + size * 0.34)} fontSize={size} fontWeight={700} textAnchor="middle" fill={ink} style={{ paintOrder: "stroke", stroke: "var(--ground, var(--surface))", strokeWidth: 4.5, strokeLinejoin: "round" }} pointerEvents="none">{text}</text>;
 
 /** A name beside a point, on the side away from `from`. It never leaves the picture. */
 export const Tag = ({ p, ...label }: { p: PlaneBox } & Label) => write(spot(p, label));

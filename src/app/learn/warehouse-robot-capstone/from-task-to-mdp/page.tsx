@@ -20,8 +20,7 @@ export default function FromTaskToMdp() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 1 · Frame it", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 1 · Frame it"]}
         title={<>From a task to an MDP</>}
         intro={<>
           &ldquo;Teach the robot to deliver packages&rdquo; is not something you can run. Turning a sentence like
@@ -134,8 +133,8 @@ gamma : 0.97
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone", label: <>← Overview &amp; the goal</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/designing-the-state", label: <>Next up · Designing the state →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone", label: "Overview & the goal" }}
+          next={{ href: "/learn/warehouse-robot-capstone/designing-the-state", label: "Designing the state" }}
         />
       </div>
     </article>

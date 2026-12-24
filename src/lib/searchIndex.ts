@@ -19,6 +19,8 @@ import { LT_TRACK } from "./learningTheoryTrack";
 import { INF_TRACK } from "./inferenceTrack";
 import { ALG_TRACK } from "./algorithmsTrack";
 import { DB_TRACK } from "./databasesTrack";
+import { SR_TRACK } from "./searchTrack";
+import { REV_TRACK } from "./revisionTrack";
 import { MS_TRACK } from "./modelSelectionTrack";
 import { DW_TRACK } from "./dataWorkflowTrack";
 import { PM_TRACK } from "./perceptronMlpTrack";
@@ -53,7 +55,7 @@ export type SearchEntry = {
 const TRACKS: { name: string; accent: string; chapters: TrackChapter[] }[] = [
   { name: "Start here", accent: "var(--c-fundamentals)", chapters: START_TRACK },
   { name: "Linear regression", accent: "var(--c-regression)", chapters: LR_TRACK },
-  { name: "Regularized regression", accent: "var(--c-regression)", chapters: REG_TRACK },
+  { name: "Regularised regression", accent: "var(--c-regression)", chapters: REG_TRACK },
   { name: "Polynomial regression", accent: "var(--c-regression)", chapters: POLY_TRACK },
   { name: "Kernel ridge regression", accent: "var(--c-regression)", chapters: KRR_TRACK },
   { name: "Support vector regression", accent: "var(--c-regression)", chapters: SVR_TRACK },
@@ -62,18 +64,20 @@ const TRACKS: { name: string; accent: string; chapters: TrackChapter[] }[] = [
   { name: "Boosting", accent: "var(--c-trees)", chapters: BOOSTING_TRACK },
   { name: "k-Means", accent: "var(--c-clustering)", chapters: KM_TRACK },
   { name: "Principal component analysis", accent: "var(--c-dimred)", chapters: PCA_TRACK },
-  { name: "k-Nearest neighbors", accent: "var(--c-classification)", chapters: KNN_TRACK },
+  { name: "k-Nearest neighbours", accent: "var(--c-classification)", chapters: KNN_TRACK },
   { name: "Naive Bayes", accent: "var(--c-classification)", chapters: NB_TRACK },
   { name: "Logistic regression", accent: "var(--c-classification)", chapters: LOG_TRACK },
   { name: "Support vector machines", accent: "var(--c-classification)", chapters: SVM_TRACK },
   { name: "Evaluation & metrics", accent: "var(--c-metrics)", chapters: EVAL_TRACK },
   { name: "Math foundations", accent: "var(--c-fundamentals)", chapters: MF_TRACK },
-  { name: "Statistical inference", accent: "var(--c-fundamentals)", chapters: INF_TRACK },
-  { name: "Programming & algorithms", accent: "var(--c-metrics)", chapters: ALG_TRACK },
+  { name: "Statistical inference", accent: "var(--c-inference)", chapters: INF_TRACK },
+  { name: "Programming & algorithms", accent: "var(--c-code)", chapters: ALG_TRACK },
   { name: "Databases", accent: "var(--c-metrics)", chapters: DB_TRACK },
+  { name: "Search & reasoning", accent: "var(--c-theory)", chapters: SR_TRACK },
+  { name: "Revision", accent: "var(--c-fundamentals)", chapters: REV_TRACK },
   { name: "Learning theory", accent: "var(--c-theory)", chapters: LT_TRACK },
   { name: "Model selection", accent: "var(--c-theory)", chapters: MS_TRACK },
-  { name: "The data workflow", accent: "var(--c-metrics)", chapters: DW_TRACK },
+  { name: "The data workflow", accent: "var(--c-data)", chapters: DW_TRACK },
   { name: "Perceptron → MLP", accent: "var(--c-neural)", chapters: PM_TRACK },
   { name: "Backpropagation", accent: "var(--c-neural)", chapters: BP_TRACK },
   { name: "Activation functions", accent: "var(--c-neural)", chapters: ACT_TRACK },

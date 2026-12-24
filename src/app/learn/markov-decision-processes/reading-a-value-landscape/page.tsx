@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ReadingAValueLandscape() {
   const code = `import numpy as np
@@ -34,8 +32,7 @@ print("greedy policy (walk uphill):"); show(arrows)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Reading a value landscape</>}
         intro={<>Once you can compute a value function, you can <em>read</em> it — and a good value function is
           astonishingly legible. It is a topographic map of the task: high ground where reward is near, valleys
@@ -112,8 +109,8 @@ greedy policy (walk uphill):
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/iterative-policy-evaluation", label: <>← Iterative policy evaluation</> }}
-          next={{ href: "/learn/markov-decision-processes/convergence-rate", label: <>Next · How fast it converges →</> }}
+          prev={{ href: "/learn/markov-decision-processes/iterative-policy-evaluation", label: "Iterative policy evaluation" }}
+          next={{ href: "/learn/markov-decision-processes/convergence-rate", label: "How fast it converges" }}
         />
       </div>
     </article>

@@ -14,8 +14,7 @@ export default function TransferNearPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: RADIO }, { label: "Act 6 · Transfer test", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 6 · Transfer test"]}
         title={<>Transfer test I · Pulsars <span style={{ color: "var(--faint)", fontWeight: 400 }}>(near)</span></>}
         intro={<>
           Time to prove the thinking transferred. This is a <em>near</em> transfer — still the sky, still a rare-positive
@@ -117,8 +116,8 @@ export default function TransferNearPage() {
         </TransferBox>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/takeaways", label: <>← Verdict, playbook &amp; notebook</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/transfer-far", label: <>Next up · Transfer test II · Bank marketing →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/takeaways", label: "Verdict, playbook & notebook" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/transfer-far", label: "Transfer test II · Bank marketing (far)" }}
         />
       </div>
     </article>

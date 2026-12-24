@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -15,8 +14,7 @@ export default function CaseAPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild · a real run", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Case study"]}
         title={<>Case A: forecasting a chaotic series</>}
         intro={<>
           Theory said the RBF kernel would capture nonlinear structure a linear model cannot. Here it is on a
@@ -100,7 +98,10 @@ export default function CaseAPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/worked-example", label: <>← A worked example</> }} next={{ href: "/learn/support-vector-regression/case-b-robustness", label: <>Next up · Case B: robustness to outliers →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/worked-example", label: "A worked example" }}
+          next={{ href: "/learn/support-vector-regression/case-b-robustness", label: "Case B: robustness to outliers" }}
+        />
       </div>
     </article>
   );

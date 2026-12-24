@@ -14,8 +14,7 @@ export default function CaseCSimilarityAnomalyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Case study", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Case study"]}
         title={<>Case C: similarity search &amp; anomaly detection</>}
         intro={<>
           The same neighbour distance runs two of the most deployed jobs in ML — pointed one way it&rsquo;s
@@ -108,7 +107,10 @@ export default function CaseCSimilarityAnomalyPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/case-b-recommendation", label: <>← Case B: recommendation</> }} next={{ href: "/learn/k-means", label: <>Next track · k-means clustering →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/case-b-recommendation", label: "Case B: recommendation & collaborative filtering" }}
+          next={{ href: "/learn/naive-bayes", label: "Naive Bayes", lead: "Next track:" }}
+        />
       </div>
     </article>
   );

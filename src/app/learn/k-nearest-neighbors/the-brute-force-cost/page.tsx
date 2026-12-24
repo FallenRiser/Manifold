@@ -26,8 +26,7 @@ export default function BruteForceCostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · scaling the search", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>The brute-force cost</>}
         intro={<>
           k-NN is famous for &ldquo;lazy&rdquo; learning — it does no work at fit time. The catch is that all the
@@ -148,7 +147,10 @@ export default function BruteForceCostPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/feature-selection-and-weighting", label: <>← Feature selection &amp; weighting</> }} next={{ href: "/learn/k-nearest-neighbors/k-d-trees", label: <>Next up · k-d trees →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/feature-selection-and-weighting", label: "Feature selection & weighting" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-d-trees", label: "k-d trees" }}
+        />
       </div>
     </article>
   );

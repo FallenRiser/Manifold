@@ -16,11 +16,7 @@ export default function RmseVsMaePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 7 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>RMSE vs MAE: which error?</>}
         intro={<>
           Classification counted right and wrong. Regression can&rsquo;t — being off by $1 and off by
@@ -124,8 +120,8 @@ export default function RmseVsMaePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/cost-sensitive-thresholds", label: <>← Cost-sensitive thresholds</> }}
-          next={{ href: "/learn/evaluation/r-squared", label: <>Next up · R² &amp; adjusted R² →</> }}
+          prev={{ href: "/learn/evaluation/cost-sensitive-thresholds", label: "Cost-sensitive thresholds" }}
+          next={{ href: "/learn/evaluation/r-squared", label: "R² & adjusted R²" }}
         />
       </div>
     </article>

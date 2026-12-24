@@ -26,7 +26,7 @@ export const PCA_TRACK: TrackChapter[] = [
     title: "The machinery",
     tier: 2,
     pages: [
-      { title: "Centering & the covariance matrix", href: "/learn/pca/centering-and-covariance" },
+      { title: "Centring & the covariance matrix", href: "/learn/pca/centering-and-covariance" },
       { title: "Eigenvectors: the axes of the cloud", href: "/learn/pca/eigenvectors" },
       { title: "Projection & the new coordinates", href: "/learn/pca/projection-and-scores" },
       { title: "Reconstruction & what you drop", href: "/learn/pca/reconstruction" },
@@ -38,7 +38,7 @@ export const PCA_TRACK: TrackChapter[] = [
     pages: [
       { title: "The scree plot & explained variance", href: "/learn/pca/scree-and-explained-variance" },
       { title: "Choosing k in practice", href: "/learn/pca/choosing-k" },
-      { title: "Standardize before you PCA", href: "/learn/pca/standardize-first" },
+      { title: "Standardise before you PCA", href: "/learn/pca/standardize-first" },
     ],
   },
   {
@@ -48,6 +48,7 @@ export const PCA_TRACK: TrackChapter[] = [
       { title: "PCA through the SVD", href: "/learn/pca/svd" },
       { title: "The best low-rank approximation", href: "/learn/pca/low-rank-approximation" },
       { title: "PCA is a linear autoencoder", href: "/learn/pca/linear-autoencoder" },
+      { title: "Principal components by hand", href: "/learn/pca/by-hand" },
     ],
   },
   {

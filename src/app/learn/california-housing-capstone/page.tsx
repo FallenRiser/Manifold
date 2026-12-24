@@ -11,8 +11,7 @@ export default function CapstoneHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "End-to-end project", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Regression"]}
         title={<>Predicting California housing prices</>}
         intro={<>
           One real dataset, taken all the way — the way a senior data scientist actually works. We frame the
@@ -49,7 +48,7 @@ export default function CapstoneHubPage() {
         </p>
         <ol style={ol}>
           <li><strong>Frame &amp; explore</strong> — define the target, metric, and assumptions; find the signal and the data-quality landmines.</li>
-          <li><strong>Linear baseline</strong> — preprocess properly, then build up from a trivial baseline to regularized regression, and read what the model gets right.</li>
+          <li><strong>Linear baseline</strong> — preprocess properly, then build up from a trivial baseline to regularised regression, and read what the model gets right.</li>
           <li><strong>Diagnose</strong> — three concrete weaknesses surface: non-linear geography, a censored target, and unmodelled interactions.</li>
           <li><strong>Upgrade 1 · Geography</strong> — engineer spatial features (distance-to-coast, regions).</li>
           <li><strong>Upgrade 2 · Censoring</strong> — a Tobit model that knows the target was clipped at 5.0.</li>
@@ -59,7 +58,7 @@ export default function CapstoneHubPage() {
         </ol>
 
         <Callout color="var(--c-housing)" title={<>Where we end up (the spoiler)</>}>
-          The regularized linear baseline reaches <strong>R² = 0.653</strong>. Spatial features and polynomial
+          The regularised linear baseline reaches <strong>R² = 0.653</strong>. Spatial features and polynomial
             terms push the linear ceiling to <strong>0.711</strong>; the Tobit model corrects biased coefficients
             without chasing the score; and the model zoo — random forest, XGBoost, LightGBM — lands in the mid-0.80s,
             with a <strong>stacking ensemble at R² = 0.858</strong>, a <strong>~62% cut in error</strong> over the
@@ -88,7 +87,10 @@ export default function CapstoneHubPage() {
           every number on these pages falls out of running it top to bottom.
         </p>
 
-        <PrevNext prev={{ href: "/learn/regularized-regression", label: <>← Regularized regression</> }} next={{ href: "/learn/california-housing-capstone/framing", label: <>Next up · Framing the problem →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression", label: "Regularised regression" }}
+          next={{ href: "/learn/california-housing-capstone/framing", label: "Framing the problem" }}
+        />
       </div>
     </article>
   );

@@ -8,7 +8,7 @@ export const metadata = {
     "Six things you can spend the next two weeks on, and the evidence that selects between them. The diagnosis-to-action table that turns error analysis into a decision.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const ACTIONS: { evidence: string; action: string; not: string }[] = [
@@ -19,7 +19,7 @@ const ACTIONS: { evidence: string; action: string; not: string }[] = [
   },
   {
     evidence: "A large train/validation gap, validation still climbing with n",
-    action: "More data, or more regularization — you are estimation-limited",
+    action: "More data, or more regularisation — you are estimation-limited",
     not: "add capacity. It widens the gap you are trying to close",
   },
   {
@@ -48,8 +48,7 @@ export default function WhatToDoNextPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>What to do next</>}
         intro={<>You have a model, a score, and a slice table. Six things could plausibly occupy the next two
           weeks and only one of them is right. This page is how the evidence picks.</>}
@@ -65,13 +64,13 @@ export default function WhatToDoNextPage() {
           {ACTIONS.map((a) => (
             <div key={a.evidence} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 15px" }}>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{a.evidence}</div>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, margin: "4px 0 3px" }}>→ {a.action}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: AMBER, margin: "4px 0 3px" }}>→ {a.action}</div>
               <div style={{ fontSize: 12, color: "var(--bad)", lineHeight: 1.5 }}>Do not {a.not}.</div>
             </div>
           ))}
         </div>
 
-        <Callout color={SKY} title={<>The first two rows are one plot</>}>
+        <Callout color={AMBER} title={<>The first two rows are one plot</>}>
           Converged-at-a-ceiling versus still-separated-and-climbing is read directly off a learning curve, and
           the two diagnoses point in opposite directions. The{" "}
           <Link href="/learn/model-selection/learning-curves" style={link}>learning curves page</Link> measures
@@ -121,18 +120,18 @@ export default function WhatToDoNextPage() {
         </p>
 
         <Quiz
-          accent={SKY}
+          accent={AMBER}
           title="Chapter checkpoint · baseline to better"
           questions={[
             {
               q: <>Training accuracy 0.99, validation 0.71, and validation is still rising as you add data. What is indicated?</>,
               options: [
                 "A more powerful model — the validation score is too low",
-                "More data or more regularization — the gap is large and still closing",
+                "More data or more regularisation — the gap is large and still closing",
                 "Better features — the model cannot express the relationship",
               ],
               answer: 1,
-              explain: <>A wide gap that is still narrowing is the signature of estimation error: the model has plenty of capacity — arguably too much, given it nearly memorises the training set — and not enough data to pin it down. More capacity widens the gap. More data or stronger regularization closes it, and the rising validation curve is direct evidence that more data will still buy something.</>,
+              explain: <>A wide gap that is still narrowing is the signature of estimation error: the model has plenty of capacity — arguably too much, given it nearly memorises the training set — and not enough data to pin it down. More capacity widens the gap. More data or stronger regularisation closes it, and the rising validation curve is direct evidence that more data will still buy something.</>,
             },
             {
               q: <>Error analysis shows 30% of your errors come from one acquisition channel that is 8% of traffic. What is the highest-value next step?</>,
@@ -158,8 +157,8 @@ export default function WhatToDoNextPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/error-analysis", label: <>← Error analysis</> }}
-          next={{ href: "/learn/data-workflow/reproducibility", label: <>Next chapter · Reproducibility →</> }}
+          prev={{ href: "/learn/data-workflow/error-analysis", label: "Error analysis" }}
+          next={{ href: "/learn/data-workflow/reproducibility", label: "Reproducibility" }}
         />
       </div>
     </article>

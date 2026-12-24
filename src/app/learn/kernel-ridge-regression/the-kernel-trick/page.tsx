@@ -13,8 +13,7 @@ export default function KernelTrickPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · from ridge to kernels", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The kernel trick</>}
         intro={<>
           One idea unlocks all of kernel methods: if an algorithm touches the data only through inner products,
@@ -108,7 +107,10 @@ export default function KernelTrickPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression", label: <>← Bending ridge regression</> }} next={{ href: "/learn/kernel-ridge-regression/the-dual-form-of-ridge", label: <>Next up · The dual form of ridge →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression", label: "Bending ridge regression" }}
+          next={{ href: "/learn/kernel-ridge-regression/the-dual-form-of-ridge", label: "The dual form of ridge" }}
+        />
       </div>
     </article>
   );

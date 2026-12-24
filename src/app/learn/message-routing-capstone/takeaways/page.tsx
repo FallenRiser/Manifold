@@ -76,7 +76,7 @@ const PLAYBOOK: Rule[] = [
     head: <>Look for the records an average hides: the empty, the huge, the repeated and the contradictory.</>,
     body: <>Count each group, read some of it, and decide what to do with it by how the live system would meet it.</> },
   { n: 6, act: 2, page: "words-into-numbers",
-    head: <>Treat the vectorizer as part of the model:</>,
+    head: <>Treat the vectoriser as part of the model:</>,
     body: <>fit it on training data only, tune each variant separately before comparing them, and read what fills the most common columns.</> },
   { n: 7, act: 2, page: "reading-the-weights",
     head: <>Read the heaviest weights, and ask of each whether it is there because of what a record says or who produced it.</>,
@@ -196,8 +196,7 @@ export default function TakeawaysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 7 · Conclude & transfer", color: "var(--c-metrics)" }]}
-        time="about 15 minutes"
+        chips={["Capstone", "Act 7 · Conclude & transfer"]}
         title={<>Verdict, playbook &amp; notebook</>}
         intro={<>
           A tutorial says 93%. The finished router routes 88.1% of next month&rsquo;s new threads right. This page puts
@@ -461,8 +460,8 @@ export default function TakeawaysPage() {
         </p>
 
         <PrevNext
-          prev={{ href: `${R}/when-the-world-changes`, label: <>← When the world changes</> }}
-          next={{ href: `${R}/transfer-near`, label: <>Transfer test I (near) →</> }}
+          prev={{ href: "/learn/message-routing-capstone/when-the-world-changes", label: "When the world changes" }}
+          next={{ href: "/learn/message-routing-capstone/transfer-near", label: "Transfer test I (near)" }}
         />
       </div>
     </article>

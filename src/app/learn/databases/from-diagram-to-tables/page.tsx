@@ -24,8 +24,7 @@ export default function DiagramToTablesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Databases", "Beginner"]}
         title={<>From diagram to tables</>}
         intro={<>Your diagram has five rectangles and four diamonds. Does that make nine tables, or five, or something in between? Too many, and every question needs a join. Too few, and you
           write the same fact twice.</>}
@@ -239,8 +238,8 @@ export default function DiagramToTablesPage() {
         <Practice accent={SKY} problems={TABLE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases", label: <>← Entities and relationships</> }}
-          next={{ href: "/learn/databases/keys-and-null", label: <>Next up · Keys, foreign keys and NULL →</> }}
+          prev={{ href: "/learn/databases", label: "Entities and relationships" }}
+          next={{ href: "/learn/databases/keys-and-null", label: "Keys, foreign keys and NULL" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a table that breaks these rules can be repaired. Later in this track you&rsquo;ll find the bad columns from the data&rsquo;s own rules, without a diagram.

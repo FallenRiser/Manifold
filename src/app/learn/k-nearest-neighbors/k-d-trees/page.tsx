@@ -28,8 +28,7 @@ export default function KdTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · scaling the search", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>k-d trees</>}
         intro={<>
           The first real speed-up: pre-sort the training points into a tree of axis-aligned boxes. A query
@@ -128,7 +127,10 @@ export default function KdTreesPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-brute-force-cost", label: <>← The brute-force cost</> }} next={{ href: "/learn/k-nearest-neighbors/ball-trees", label: <>Next up · Ball trees →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-brute-force-cost", label: "The brute-force cost" }}
+          next={{ href: "/learn/k-nearest-neighbors/ball-trees", label: "Ball trees" }}
+        />
       </div>
     </article>
   );

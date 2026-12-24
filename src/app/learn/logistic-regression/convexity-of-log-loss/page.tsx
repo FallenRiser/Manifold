@@ -62,8 +62,7 @@ export default function ConvexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Theory", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Theory"]}
         title={<>Convexity of the log-loss objective</>}
         intro={<>
           The beautiful-gradient page promised the loop stops &ldquo;for the boring, good reason.&rdquo;
@@ -136,7 +135,7 @@ export default function ConvexityPage() {
           Convexity guarantees no <em>local</em> traps, not that a minimum exists at finite weights. If the
           classes are perfectly separable, the surface is a convex ramp that keeps descending as{" "}
           <M>{String.raw`\|w\| \to \infty`}</M> — the model buys endless confidence for free and the weights run
-          away. The bowl is still a bowl; its bottom is just at infinity. L2 regularization adds a term that
+          away. The bowl is still a bowl; its bottom is just at infinity. L2 regularisation adds a term that
           curls the ramp back into a true bowl with a finite minimum (the perfect-separation page tells that
           story from the practice side).
         </Callout>
@@ -178,8 +177,8 @@ export default function ConvexityPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/maximum-likelihood", label: <>← Maximum likelihood</> }}
-          next={{ href: "/learn/logistic-regression/logistic-regression-as-a-glm", label: <>Next up · Logistic regression as a GLM →</> }}
+          prev={{ href: "/learn/logistic-regression/maximum-likelihood", label: "Maximum likelihood: where log loss comes from" }}
+          next={{ href: "/learn/logistic-regression/logistic-regression-as-a-glm", label: "Logistic regression as a GLM" }}
         />
       </div>
     </article>

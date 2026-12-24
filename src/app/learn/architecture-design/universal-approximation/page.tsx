@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
-import { NetworkDiagram, NetworkPair } from "@/components/figures/arch/NetworkDiagram";
+import { NetworkPair } from "@/components/figures/arch/NetworkDiagram";
 
 export const metadata = {
   title: "Universal approximation, honestly — Manifold",
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function UniversalApproximationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Width", color: CORAL }, { label: "Tier 2 · theory", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Universal approximation, honestly</>}
         intro={<>Every introduction to neural networks mentions this theorem, and almost every
           introduction gets more from it than is actually there. Here it is stated precisely,
@@ -272,8 +269,8 @@ export default function UniversalApproximationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/what-width-buys", label: <>← What width buys</> }}
-          next={{ href: "/learn/architecture-design/the-width-plateau", label: <>Next up · The width plateau →</> }}
+          prev={{ href: "/learn/architecture-design/what-width-buys", label: "What width buys" }}
+          next={{ href: "/learn/architecture-design/the-width-plateau", label: "The width plateau" }}
         />
       </div>
     </article>

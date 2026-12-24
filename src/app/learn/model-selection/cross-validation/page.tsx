@@ -55,8 +55,7 @@ export default function CrossValidationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Cross-validation</>}
         intro={<>Let every point take a turn being held out. You get a lower-variance estimate and you stop
           sacrificing a fifth of your data — for the price of fitting <M>k</M> times. It is the default for a
@@ -146,8 +145,8 @@ export default function CrossValidationPage() {
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/train-validation-test", label: <>← Train, validation, test</> }}
-          next={{ href: "/learn/model-selection/how-many-folds", label: <>Next up · How many folds? →</> }}
+          prev={{ href: "/learn/model-selection/train-validation-test", label: "Train, validation, test" }}
+          next={{ href: "/learn/model-selection/how-many-folds", label: "How many folds?" }}
         />
       </div>
     </article>

@@ -42,8 +42,7 @@ export default function WeightedLeastSquaresPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Fixing", color: "var(--brand)" }]}
-        time="about 4 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Weighted least squares</>}
         intro={<>
           Ordinary Least Squares is an egalitarian algorithm: every data point gets
@@ -74,7 +73,7 @@ export default function WeightedLeastSquaresPage() {
 
         <h2>The math: inverse variance weighting</h2>
         <p>
-          Instead of minimizing the raw sum of squared errors, WLS minimizes a
+          Instead of minimising the raw sum of squared errors, WLS minimises a
           weighted sum:
         </p>
         <MathBlock>{String.raw`\text{WLS cost} = \sum_{i} w_i\,(y_i - \hat y_i)^2`}</MathBlock>
@@ -106,7 +105,7 @@ export default function WeightedLeastSquaresPage() {
             body="Run normal OLS. Take the absolute residuals and regress them against x to predict the variance function. Use those predicted variances to generate weights, then run WLS." />
         </div>
 
-        <h2>WLS vs Robust Standard Errors</h2>
+        <h2>WLS vs robust standard errors</h2>
         <p>
           When should you use WLS instead of just using OLS with robust standard
           errors?
@@ -131,7 +130,10 @@ export default function WeightedLeastSquaresPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/transformations", label: <>← Transformations</> }} next={{ href: "/learn/linear-regression/regularization", label: <>Next up · Regularization →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/transformations", label: "Transformations" }}
+          next={{ href: "/learn/linear-regression/regularization", label: "Regularisation" }}
+        />
       </div>
     </article>
   );

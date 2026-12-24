@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
-import { Quiz } from "@/components/Quiz";
 import { NetworkDiagram } from "@/components/figures/arch/NetworkDiagram";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "Sensible starting points — Manifold",
@@ -17,11 +16,7 @@ export default function SensibleDefaultsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "The diagnostic loop", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Sensible starting points</>}
         intro={
           <>
@@ -196,8 +191,8 @@ export default function SensibleDefaultsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-order-of-operations", label: <>&larr; The order of operations</> }}
-          next={{ href: "/learn/architecture-design/the-playbook", label: <>Next up &middot; The architecture playbook &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/the-order-of-operations", label: "The order of operations" }}
+          next={{ href: "/learn/architecture-design/the-playbook", label: "The architecture playbook" }}
         />
       </div>
     </article>

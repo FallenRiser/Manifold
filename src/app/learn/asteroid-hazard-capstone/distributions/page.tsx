@@ -40,8 +40,7 @@ export default function DistributionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 3 · Explore & analyse", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 3 · Explore & analyse"]}
         title={<>Distributions &amp; transforms</>}
         intro={<>
           With the data trusted and trimmed to three real features, the first exploratory move is to look at the{" "}
@@ -124,8 +123,8 @@ skew after log:
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/redundancy", label: <>← Redundancy: one feature in disguise</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/separation", label: <>Next up · What separates the classes? →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/redundancy", label: "Redundancy: one feature in disguise" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/separation", label: "What separates the classes?" }}
         />
       </div>
     </article>

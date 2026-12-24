@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function StaminaAndParry() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 16 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Stamina and the perfect-guard window</>}
         intro={<>Without a second resource this world collapses into one sentence: roll through everything. Stamina is
           what stops it. It is also what makes the shield a decision rather than a setting, and — through one number
@@ -181,8 +178,8 @@ export default function StaminaAndParry() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/frames-hitboxes-and-i-frames", label: <>← Frames, hitboxes and i-frames</> }}
-          next={{ href: "/learn/building-environments/writing-the-duel", label: <>Writing step(), section by section &rarr;</> }}
+          prev={{ href: "/learn/building-environments/frames-hitboxes-and-i-frames", label: "Frames, hitboxes and i-frames" }}
+          next={{ href: "/learn/building-environments/writing-the-duel", label: "Writing step(), section by section" }}
         />
       </div>
     </article>

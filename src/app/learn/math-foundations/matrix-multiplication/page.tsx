@@ -25,8 +25,7 @@ export default function MatrixAlgebraPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Matrix algebra</>}
         intro={<>Put on your socks, then your shoes. The other order gives a different result. Multiplying matrices is like that, and once you know why, the odd rule with rows and columns
           stops looking odd.</>}
@@ -220,8 +219,8 @@ export default function MatrixAlgebraPage() {
         <Practice accent={LIME} problems={MATRIX_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/matrices", label: <>← Matrices as transformations</> }}
-          next={{ href: "/learn/math-foundations/gaussian-elimination", label: <>Next up · Gaussian elimination →</> }}
+          prev={{ href: "/learn/math-foundations/matrices", label: "Matrices as transformations" }}
+          next={{ href: "/learn/math-foundations/gaussian-elimination", label: "Gaussian elimination" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <M>{r`X^\top X`}</M>, a data matrix with its own transpose, is at the heart of both{" "}

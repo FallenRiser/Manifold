@@ -22,8 +22,7 @@ export default function TheVarianceArgumentPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The starting point matters", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The variance argument</>}
         intro={<>The previous chapter showed the signal vanishing or exploding as it flows through
           the layers. This chapter fixes it with a single idea: if each layer preserves the variance
@@ -270,8 +269,8 @@ for i in range(10):
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/what-bad-init-looks-like", label: <>← What bad init looks like</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/breaking-symmetry", label: <>Next up · Breaking symmetry →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/what-bad-init-looks-like", label: "What bad init looks like" }}
+          next={{ href: "/learn/initialisation-and-normalisation/breaking-symmetry", label: "Breaking symmetry" }}
         />
       </div>
     </article>

@@ -20,7 +20,7 @@ export const metadata = {
     "The distance between every two places, from three nested loops. Allow one more stop per round, watch the table improve, and see why the order of the loops matters. Negative roads, who can reach whom, and the best place in the middle. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -29,8 +29,7 @@ export default function AllPairsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>All pairs at once</>}
         intro={<>A courier wants a table with the distance between every two of its depots. You could run a search from each one. Or you can let three short loops improve the whole table until it&rsquo;s
           right.</>}
@@ -55,19 +54,19 @@ export default function AllPairsPage() {
             d[i][j] = min(d[i][j], d[i][k] + d[k][j])`}</Snippet>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>There are 200 places. How often does the line in the middle run?</>}
           options={["200 times", "40,000 times", "8 million times", "it depends on the roads"]}
           nudge="Locked in. Three loops of 200. Now see what one round of the outer loop does."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Before you allow stop 1, find the two pairs it will help. The tinted row and column hold the only numbers you need. Then go on to 4. After that, try it with a negative road.</>}
           insight={<>In round <M>k</M>, a cell is improved only by the number in its own row and the tinted column plus the number in its own column and the tinted row. The tinted row and column themselves never change in that
             round. Negative roads make no difference to any of this.</>}
         >
-          <AllPairsLab accent={SKY} />
+          <AllPairsLab accent={IRIS} />
         </LabFrame>
 
         <h2>Why the stop has to be the outer loop</h2>
@@ -108,7 +107,7 @@ export default function AllPairsPage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeAll} />
         <CodeOutput>{outAll}</CodeOutput>
 
-        <Callout color={SKY} title="Round k is about stops, not about the number of roads">
+        <Callout color={IRIS} title="Round k is about stops, not about the number of roads">
           <p style={{ marginBottom: 0 }}>
             Bellman&ndash;Ford counts <em>roads</em>: after round <M>k</M>, routes with up to <M>k</M> roads are right. Floyd&ndash;Warshall counts <em>which places you may stop at</em>. After round 1, the best route through 1 is in the
             table. After round 5, a route with six roads may be in it, as long as it stops only at 1 to 5. And a route with a single stop at 9 isn&rsquo;t.
@@ -198,7 +197,7 @@ export default function AllPairsPage() {
           trap={<>Taking the place with the most roads. Here that&rsquo;s 2 as well, but the rows decide, not the number of roads.</>}
         />
 
-        <Proof title="why each round keeps its promise" color={SKY}>
+        <Proof title="why each round keeps its promise" color={IRIS}>
           <p>
             Claim: after round <M>k</M>, <M>{r`d[i][j]`}</M> is the length of the best route from <M>i</M> to <M>j</M> whose stops are all among <M>{r`1, \ldots, k`}</M>. (No loop has a negative total.) Before round 1 no stops are
             allowed, and the table holds the direct roads. True.
@@ -217,7 +216,7 @@ export default function AllPairsPage() {
 
         <Quiz
           title="Checkpoint · graphs"
-          accent={SKY}
+          accent={IRIS}
           questions={[
             { q: <>Every road costs the same. Which search gives you a shortest route from the start to a place the first time it gets there?</>, options: ["breadth-first", "depth-first", "both"], answer: 0, explain: <>Breadth-first spreads out in rings, so it can&rsquo;t reach a place later than necessary. Depth-first finds the same <em>set</em> of places, but often by a detour.</> },
             { q: <>A depth-first search of a directed graph finds an arrow to a dot that&rsquo;s still open. What do you know?</>, options: ["the graph is in pieces", "there’s no topological order", "the graph has no loops"], answer: 1, explain: <>A dot that&rsquo;s still open is one you came through to get here, so the arrow closes a loop. And with a loop, nobody can go first.</> },
@@ -229,11 +228,11 @@ export default function AllPairsPage() {
         <p>
           The three loops are never the hard part. What does the table <em>mean</em> after some of the rounds? Which tables are possible at all? And what else can you put in place of <code>min</code> and <code>+</code>?
         </p>
-        <Practice accent={SKY} problems={ALLPAIRS_PROBLEMS} />
+        <Practice accent={IRIS} problems={ALLPAIRS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/shortest-paths-with-weights", label: <>← Shortest paths with weights</> }}
-          next={{ href: "/map", label: <>That&rsquo;s the end of the track · The map →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/shortest-paths-with-weights", label: "Shortest paths with weights" }}
+          next={{ href: "/learn/programming-and-algorithms/mixed-programming", label: "Mixed set: programming & algorithms" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A table of distances between all pairs is where <Link href="/learn/k-means/vs-dbscan-gmm-hierarchical" style={link}>hierarchical clustering</Link> starts, and it improves its table one merge at a time.

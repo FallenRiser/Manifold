@@ -24,8 +24,7 @@ export default function CalibrationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Probabilities &amp; calibration</>}
         intro={<>
           Ask a tree for a probability and it hands you the class proportion in the leaf a point lands in. That
@@ -112,8 +111,8 @@ print("Brier score:", round(brier_score_loss(y_test, p), 3))  # lower = better`}
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/feature-importance", label: <>← Feature importance & reading a tree</> }}
-          next={{ href: "/learn/decision-trees/when-to-use-a-tree", label: <>Next up · When to use a single tree →</> }}
+          prev={{ href: "/learn/decision-trees/feature-importance", label: "Feature importance & reading a tree" }}
+          next={{ href: "/learn/decision-trees/when-to-use-a-tree", label: "When to use a single tree" }}
         />
       </div>
     </article>

@@ -5,9 +5,9 @@ import { LabFrame } from "@/components/LabFrame";
 import { CovarianceEllipseLab } from "@/components/labs/CovarianceEllipseLab";
 
 export const metadata = {
-  title: "Centering & the covariance matrix — Manifold",
+  title: "Centring & the covariance matrix — Manifold",
   description:
-    "Before PCA can find directions of spread it centers the data and summarises all its spread and tilt in one object: the covariance matrix. That matrix is literally an ellipse, and PCA reads off its axes.",
+    "Before PCA can find directions of spread it centres the data and summarises all its spread and tilt in one object: the covariance matrix. That matrix is literally an ellipse, and PCA reads off its axes.",
 };
 
 const DIM = "var(--c-dimred)";
@@ -17,18 +17,17 @@ export default function CenteringCovariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
-        title={<>Centering &amp; the covariance matrix</>}
+        chips={["Dimensionality reduction", "Practitioner"]}
+        title={<>Centring &amp; the covariance matrix</>}
         intro={<>PCA has one input it truly cares about: the covariance matrix. It captures how much each feature
           varies and how the features move together — all the spread and tilt of the cloud in a single object. But
-          first the data has to be centered, or PCA measures the wrong thing entirely.</>}
+          first the data has to be centred, or PCA measures the wrong thing entirely.</>}
       />
 
       <div className="lesson">
-        <h2>Step zero: center the data</h2>
+        <h2>Step zero: centre the data</h2>
         <p>
-          Every principal component passes through the <em>mean</em> of the data. If you skip centering, PCA measures
+          Every principal component passes through the <em>mean</em> of the data. If you skip centring, PCA measures
           variation around the origin instead of around the cloud, and the first component wastes itself pointing
           from the origin out to wherever the data happens to sit. So the very first step is always
         </p>
@@ -36,13 +35,13 @@ export default function CenteringCovariancePage() {
         <p>
           After this, each feature has mean zero and the cloud is parked on the origin. (Whether you also rescale
           each feature to unit variance is a separate, important choice — the subject of{" "}
-          <Link href="/learn/pca/standardize-first" style={link}>standardizing</Link>. Centering is non-negotiable;
+          <Link href="/learn/pca/standardize-first" style={link}>standardising</Link>. Centring is non-negotiable;
           scaling is a decision.)
         </p>
 
         <h2>The covariance matrix</h2>
         <p>
-          With the data centered, the covariance matrix is one small multiplication:
+          With the data centred, the covariance matrix is one small multiplication:
         </p>
         <MathBlock>{String.raw`\Sigma = \frac{1}{n-1}\,\tilde X^\top \tilde X \quad\in\; \mathbb{R}^{d\times d}.`}</MathBlock>
         <p>
@@ -81,8 +80,8 @@ export default function CenteringCovariancePage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/maximize-variance", label: <>← The direction of most spread</> }}
-          next={{ href: "/learn/pca/eigenvectors", label: <>Next up · Eigenvectors: the axes of the cloud →</> }}
+          prev={{ href: "/learn/pca/maximize-variance", label: "The direction of most spread" }}
+          next={{ href: "/learn/pca/eigenvectors", label: "Eigenvectors: the axes of the cloud" }}
         />
       </div>
     </article>

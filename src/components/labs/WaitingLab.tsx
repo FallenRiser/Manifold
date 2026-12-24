@@ -62,7 +62,7 @@ export function WaitingLab() {
                 {["nothing", "a red", "done"].map((label, k) => (
                   <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                     {k > 0 && <span aria-hidden="true" style={{ color: "var(--muted)" }}>→</span>}
-                    <span style={{ fontSize: 13.5, fontWeight: at === k ? 700 : 500, padding: "5px 11px", borderRadius: 9, background: at === k ? "var(--mark-fundamentals)" : "var(--surface)", color: at === k ? "var(--surface)" : "var(--muted)", transition: "background-color var(--t-2)" }}>{label}</span>
+                    <span style={{ fontSize: 13.5, fontWeight: at === k ? 700 : 500, padding: "5px 11px", borderRadius: 9, background: at === k ? "var(--mark-fundamentals)" : "var(--surface)", color: at === k ? "var(--on-fundamentals)" : "var(--muted)", transition: "background-color var(--t-2)" }}>{label}</span>
                   </span>
                 ))}
               </div>

@@ -39,8 +39,7 @@ export default function WhenToReachPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What networks are and are not", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>When to reach for a network</>}
         intro={<>The end of the track, and the part worth keeping. Not a summary of what was covered — the decision
           you will actually face, and the six sentences everything here reduces to.</>}
@@ -196,8 +195,8 @@ export default function WhenToReachPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/where-an-mlp-loses", label: <>← Where an MLP loses</> }}
-          next={{ href: "/learn/perceptron-to-mlp", label: <>Back to the track index →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/where-an-mlp-loses", label: "Where an MLP loses" }}
+          next={{ href: "/learn/backpropagation", label: "Backpropagation", lead: "Next track:" }}
         />
       </div>
     </article>

@@ -20,8 +20,7 @@ export default function SchedulesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Training dynamics", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Learning-rate schedules</>}
         intro={<>The previous page treated the learning rate as one number to get roughly right. It is better
           thought of as a <em>curve</em> — and the measurement here is that decaying from a rate which, held
@@ -240,8 +239,8 @@ def lr_at(t, base=0.5, warm=0.05):
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-learning-rate", label: <>← The learning rate</> }}
-          next={{ href: "/learn/backpropagation/batch-size-and-noise", label: <>Next up · Batch size &amp; gradient noise →</> }}
+          prev={{ href: "/learn/backpropagation/the-learning-rate", label: "The learning rate" }}
+          next={{ href: "/learn/backpropagation/batch-size-and-noise", label: "Batch size & gradient noise" }}
         />
       </div>
     </article>

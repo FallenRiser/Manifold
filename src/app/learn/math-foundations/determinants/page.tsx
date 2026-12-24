@@ -25,8 +25,7 @@ export default function DeterminantsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Determinants</>}
         intro={<>You stretch and slant a logo until it fits the poster. How much more ink does it need? One number answers that for every logo, and you can read it off the matrix.</>}
       />
@@ -309,8 +308,8 @@ export default function DeterminantsPage() {
         <Practice accent={LIME} problems={DETERMINANT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/lu-decomposition", label: <>← LU decomposition</> }}
-          next={{ href: "/learn/math-foundations/four-subspaces", label: <>Next up · Rank, nullity and the four subspaces →</> }}
+          prev={{ href: "/learn/math-foundations/lu-decomposition", label: "LU decomposition" }}
+          next={{ href: "/learn/math-foundations/four-subspaces", label: "Rank, nullity and the four subspaces" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: if a matrix stretches a cloud of data points to twice the area, the cloud gets half as dense. That&rsquo;s why the determinant of the covariance matrix stands in the formula of a

@@ -16,8 +16,7 @@ export default function IntegrityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>Integrity audit: can I trust every row?</>}
         intro={<>
           &ldquo;No missing values&rdquo; is not the same as &ldquo;clean.&rdquo; Three cheap checks — dead columns,
@@ -133,8 +132,8 @@ most-seen single object  : appears 43 times`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/first-look", label: <>← Load &amp; look: what is one row?</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/redundancy", label: <>Next up · Redundancy: one feature in disguise →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/first-look", label: "Load & look: what is one row?" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/redundancy", label: "Redundancy: one feature in disguise" }}
         />
       </div>
     </article>

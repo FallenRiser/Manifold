@@ -21,8 +21,7 @@ export default function TheOracle() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 2 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 2 · Lock the harness"]}
         title={<>The oracle: knowing your ceiling</>}
         intro={<>
           We built this warehouse, which means we know its transition probabilities exactly — so we can compute the
@@ -270,8 +269,8 @@ zero-risk         |   16.44   0.0000    33.6`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/baselines", label: <>← Baselines: the number to beat</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/q-learning", label: <>Next act · The first agent: Q-learning →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/baselines", label: "Baselines: the number to beat" }}
+          next={{ href: "/learn/warehouse-robot-capstone/q-learning", label: "The first agent: Q-learning" }}
         />
       </div>
     </article>

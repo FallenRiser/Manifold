@@ -33,7 +33,7 @@ function fill(keys: number[], rule: (typeof RULES)[number]) {
   return { slots, path, total };
 }
 
-export function ProbeLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function ProbeLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [list, setList] = useState(0);
   const [rule, setRule] = useState(0);
   const [n, setN] = useState(4);

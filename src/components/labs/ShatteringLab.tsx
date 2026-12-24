@@ -118,7 +118,7 @@ export function ShatteringLab() {
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }} className="not-prose">
       <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 2 }}>
-        Can a line realize every labeling?
+        Can a line realise every labelling?
       </div>
       <div style={{ fontSize: 12, color: "var(--faint)", marginBottom: 10 }}>
         Click any point to flip its label — {preset.note}.
@@ -153,7 +153,7 @@ export function ShatteringLab() {
 
         {!sep && (
           <text x={(BOX.x0 + BOX.x1) / 2} y={BOX.y1 - 12} fontSize={11.5} fill="var(--bad)" textAnchor="middle">
-            no line can separate this labeling
+            no line can separate this labelling
           </text>
         )}
       </svg>
@@ -176,12 +176,12 @@ export function ShatteringLab() {
       </div>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12, alignItems: "center" }}>
-        <Metric label="labelings a line can realize" value={`${realized} / ${all.length}`} accent={shattered ? "var(--good)" : "var(--bad)"} big />
+        <Metric label="labelings a line can realise" value={`${realized} / ${all.length}`} accent={shattered ? "var(--good)" : "var(--bad)"} big />
         <Metric label="verdict" value={shattered ? "shattered ✓" : "not shattered"} sub={shattered ? `all 2^${n} realizable` : `${all.length - realized} impossible`} />
       </div>
 
       <div style={{ fontSize: 11, color: "var(--muted)", margin: "14px 0 6px" }}>
-        every labeling of these {n} points — click one to load it
+        every labelling of these {n} points — click one to load it
       </div>
       <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
         {all.map((a, idx) => {

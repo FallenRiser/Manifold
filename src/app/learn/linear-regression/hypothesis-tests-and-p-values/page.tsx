@@ -43,8 +43,7 @@ export default function HypothesisTestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Inference", color: "var(--brand)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Hypothesis tests &amp; p-values</>}
         intro={<>
           Every time you run a regression, the software spits out a column of
@@ -60,9 +59,9 @@ export default function HypothesisTestsPage() {
       ]} />
 
       <div className="lesson">
-        <h2>The Null Hypothesis (H₀)</h2>
+        <h2>The null hypothesis (H₀)</h2>
         <p>
-          Science operates on skepticism. Before we believe that your feature
+          Science operates on scepticism. Before we believe that your feature
           actually affects the outcome, we assume the opposite: <strong>that it
           has absolutely zero effect</strong>. This is the null hypothesis.
         </p>
@@ -140,7 +139,10 @@ export default function HypothesisTestsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/confidence-intervals", label: <>← Confidence intervals</> }} next={{ href: "/learn/linear-regression/prediction-intervals", label: <>Next up · Prediction intervals →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/confidence-intervals", label: "Confidence intervals" }}
+          next={{ href: "/learn/linear-regression/prediction-intervals", label: "Prediction intervals" }}
+        />
       </div>
     </article>
   );

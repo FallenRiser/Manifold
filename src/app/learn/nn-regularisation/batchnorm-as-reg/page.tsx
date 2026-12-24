@@ -18,11 +18,7 @@ export default function BatchnormAsRegPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Combining regularisers", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>BatchNorm as implicit regularisation</>}
         intro={<>BatchNorm earned its place in the toolkit for a different job:{" "}
           <Link href="/learn/initialisation-and-normalisation/what-batchnorm-does" style={link}>stabilising
@@ -224,8 +220,8 @@ export default function BatchnormAsRegPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/interactions", label: <>&larr; The interaction between techniques</> }}
-          next={{ href: "/learn/nn-regularisation/the-playbook", label: <>Next up &middot; The regularisation playbook &rarr;</> }}
+          prev={{ href: "/learn/nn-regularisation/interactions", label: "The interaction between techniques" }}
+          next={{ href: "/learn/nn-regularisation/the-playbook", label: "The regularisation playbook" }}
         />
       </div>
     </article>

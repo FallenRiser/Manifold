@@ -18,8 +18,7 @@ export default function FeatureScalingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · distance & weighting", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Why feature scaling matters</>}
         intro={<>
           This is the single most common way to get k-NN badly wrong. Because distance sums every feature&rsquo;s
@@ -138,7 +137,10 @@ export default function FeatureScalingPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/distance-metrics-for-k-nn", label: <>← Distance metrics for k-NN</> }} next={{ href: "/learn/k-nearest-neighbors/distance-weighted-voting", label: <>Next up · Distance-weighted voting →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/distance-metrics-for-k-nn", label: "Distance metrics for k-NN" }}
+          next={{ href: "/learn/k-nearest-neighbors/distance-weighted-voting", label: "Distance-weighted voting" }}
+        />
       </div>
     </article>
   );

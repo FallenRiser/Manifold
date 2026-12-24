@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -18,8 +17,7 @@ export default function TrainingLoopPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Making it learn", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The training loop</>}
         intro={<>Every neural network ever trained has been trained by the same five lines. Frameworks decorate
           them, distributed training parallelises them, but if you can write these from memory you can read any
@@ -222,8 +220,8 @@ final accuracy on the ten: 1.0`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/from-the-rule-to-a-loss", label: <>← From the rule to a loss</> }}
-          next={{ href: "/learn/perceptron-to-mlp/capacity-you-can-see", label: <>Next up · Capacity you can see →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/from-the-rule-to-a-loss", label: "From the rule to a loss" }}
+          next={{ href: "/learn/perceptron-to-mlp/capacity-you-can-see", label: "Capacity you can see" }}
         />
       </div>
     </article>

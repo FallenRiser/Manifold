@@ -16,8 +16,7 @@ export default function TrainingGround() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="as long as you like"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Training ground: train the fleet yourself</>}
         intro={<>Chapter 3 made every decision with a measurement you could only read. Here you make them. The lab below
           trains a whole fleet of boats side by side, in your browser, with the same learner and the same physics. You
@@ -187,8 +186,8 @@ print(np.mean(results), np.std(results))
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/pay-for-speed", label: <>← Pay for speed, get a boat that circles</> }}
-          next={{ href: "/learn/building-environments/wildfire-brief", label: <>Next · World 2: the brief →</> }}
+          prev={{ href: "/learn/building-environments/pay-for-speed", label: "Pay for speed, get a boat that circles" }}
+          next={{ href: "/learn/building-environments/wildfire-brief", label: "The brief: one helicopter, one village" }}
         />
       </div>
     </article>

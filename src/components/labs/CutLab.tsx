@@ -19,7 +19,7 @@ function reach(from: string, next: (v: string) => string[]) {
   return seen;
 }
 
-export function CutLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function CutLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [mode, setMode] = useState<Mode>("close");
   const [road, setRoad] = useState<string | null>(null);
   const [node, setNode] = useState<string | null>(null);

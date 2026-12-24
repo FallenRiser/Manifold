@@ -33,8 +33,8 @@ export const MS_TRACK: TrackChapter[] = [
     title: "Controlling capacity",
     tier: 2,
     pages: [
-      { title: "Structural risk minimization", href: "/learn/model-selection/structural-risk-minimization" },
-      { title: "Regularization as capacity control", href: "/learn/model-selection/regularization-as-capacity" },
+      { title: "Structural risk minimisation", href: "/learn/model-selection/structural-risk-minimization" },
+      { title: "Regularisation as capacity control", href: "/learn/model-selection/regularization-as-capacity" },
       { title: "Early stopping", href: "/learn/model-selection/early-stopping" },
       { title: "Information criteria: AIC, BIC & MDL", href: "/learn/model-selection/information-criteria" },
     ],
@@ -46,8 +46,14 @@ export const MS_TRACK: TrackChapter[] = [
       { title: "Reading learning curves", href: "/learn/model-selection/learning-curves" },
       { title: "The one-standard-error rule", href: "/learn/model-selection/one-standard-error-rule" },
       { title: "When your data isn't i.i.d.", href: "/learn/model-selection/when-data-isnt-iid" },
+      { title: "Bias, variance & cross-validation by hand", href: "/learn/model-selection/by-hand" },
       { title: "The model-selection checklist", href: "/learn/model-selection/the-checklist" },
     ],
+  },
+  {
+    title: "Everything together",
+    tier: 2,
+    pages: [{ title: "Mixed set: machine learning by hand", href: "/learn/model-selection/mixed-machine-learning" }],
   },
 ];
 

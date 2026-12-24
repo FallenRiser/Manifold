@@ -19,7 +19,7 @@ function visit(start: number, stop: number, step: number) {
   return out;
 }
 
-export function StringSliceLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function StringSliceLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [start, setStart] = useState(2);
   const [stop, setStop] = useState(7);
   const [step, setStep] = useState(1);

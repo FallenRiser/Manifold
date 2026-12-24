@@ -21,8 +21,7 @@ export default function CrewThatLearnedNothing() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 22 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The crew that learned nothing</>}
         intro={<>The world is built, tested and measured, and the{" "}
           <Link href="/learn/building-environments/baselines" style={link}>baselines</Link> left two things behind: a bar,
@@ -427,8 +426,8 @@ returns differ from world to world with sd 74.1
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/baselines", label: <>← Baselines a fire chief would try</> }}
-          next={{ href: "/learn/building-environments/pilot-or-commander", label: <>Pilot or commander: choosing the action →</> }}
+          prev={{ href: "/learn/building-environments/baselines", label: "Baselines a fire chief would try" }}
+          next={{ href: "/learn/building-environments/pilot-or-commander", label: "Pilot or commander: choosing the action" }}
         />
       </div>
     </article>

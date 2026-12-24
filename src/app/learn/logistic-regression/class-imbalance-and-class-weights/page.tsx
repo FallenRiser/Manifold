@@ -15,8 +15,7 @@ export default function ImbalancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Class imbalance &amp; class weights</>}
         intro={<>
           Fraud, disease, defaults, clicks — the events worth predicting are usually rare. And
@@ -63,7 +62,7 @@ export default function ImbalancePage() {
             example&rsquo;s contribution to the loss by a weight, so misclassifying a rare positive
             costs as much as misclassifying many common negatives.{" "}
             <code>class_weight="balanced"</code> sets the weights inversely proportional to class
-            frequency automatically. It changes <em>what the model optimizes for</em>.
+            frequency automatically. It changes <em>what the model optimises for</em>.
           </li>
           <li>
             <strong style={{ color: "var(--ink)" }}>Threshold lowering.</strong> Train normally, then
@@ -123,8 +122,8 @@ export default function ImbalancePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/regularized-logistic-regression", label: <>← Regularized logistic regression</> }}
-          next={{ href: "/learn/logistic-regression/feature-engineering-for-linear-boundaries", label: <>Next up · Feature engineering for linear boundaries →</> }}
+          prev={{ href: "/learn/logistic-regression/regularized-logistic-regression", label: "Regularised logistic regression" }}
+          next={{ href: "/learn/logistic-regression/feature-engineering-for-linear-boundaries", label: "Feature engineering for linear boundaries" }}
         />
       </div>
     </article>

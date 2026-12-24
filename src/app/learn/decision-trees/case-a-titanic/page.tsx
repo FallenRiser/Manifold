@@ -57,8 +57,7 @@ export default function TitanicCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Trees & ensembles", "Case study"]}
         title={<>Case: predicting who survived</>}
         intro={<>
           Everything in this track, on one real dataset. We&rsquo;ll grow a tree on the Titanic passenger
@@ -232,8 +231,8 @@ embarked   +0.000`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/when-to-use-a-tree", label: <>← When to use a single tree</> }}
-          next={{ href: "/learn/decision-trees/case-b-regression", label: <>Next up · A regression tree, end to end →</> }}
+          prev={{ href: "/learn/decision-trees/when-to-use-a-tree", label: "When to use a single tree" }}
+          next={{ href: "/learn/decision-trees/case-b-regression", label: "Case: a regression tree, end to end" }}
         />
       </div>
     </article>

@@ -21,8 +21,7 @@ export default function SemiGradientTD() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Semi-gradient TD(0)</>}
         intro={<>Gradient Monte Carlo is honest but slow: it waits for every episode to end. The Learning track
           taught you to bootstrap instead. Do that with a function approximator and something subtle happens —
@@ -177,8 +176,8 @@ sampled TD vs the VE optimum  : max gap 0.1631`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/tile-coding", label: <>← Coarse coding &amp; tile coding</> }}
-          next={{ href: "/learn/function-approximation/semi-gradient-sarsa", label: <>Next · Semi-gradient SARSA →</> }}
+          prev={{ href: "/learn/function-approximation/tile-coding", label: "Coarse coding & tile coding" }}
+          next={{ href: "/learn/function-approximation/semi-gradient-sarsa", label: "Semi-gradient SARSA" }}
         />
       </div>
     </article>

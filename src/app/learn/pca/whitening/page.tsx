@@ -43,8 +43,7 @@ export default function WhiteningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Theory"]}
         title={<>Whitening &amp; decorrelation</>}
         intro={<>PCA already gives you uncorrelated features for free — the scores have zero covariance between them.
           Whitening finishes the job by equalising their variances, so the transformed data has the identity as its
@@ -84,8 +83,8 @@ export default function WhiteningPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/computing-the-components", label: <>← Computing the components: power iteration</> }}
-          next={{ href: "/learn/pca/interpreting-loadings", label: <>Next up · Reading components: loadings &amp; biplots →</> }}
+          prev={{ href: "/learn/pca/computing-the-components", label: "Computing the components: power iteration" }}
+          next={{ href: "/learn/pca/interpreting-loadings", label: "Reading components: loadings & biplots" }}
         />
       </div>
     </article>

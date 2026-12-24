@@ -96,8 +96,7 @@ export default function ReadingTheErrorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 6 · Build the system around the model", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 6 · Build the system around the model"]}
         title={<>Reading the errors: where the router&rsquo;s mistakes land</>}
         intro={<>
           The router misroutes about one new thread in nine. Before act 6 decides which posts it may file on its own,
@@ -346,8 +345,8 @@ export default function ReadingTheErrorsPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/choosing-the-model`, label: <>← Choosing the model</> }}
-          next={{ href: `${R}/automate-or-hand-off`, label: <>Automate or hand off →</> }}
+          prev={{ href: "/learn/message-routing-capstone/choosing-the-model", label: "Choosing the model" }}
+          next={{ href: "/learn/message-routing-capstone/automate-or-hand-off", label: "Automate or hand off" }}
         />
       </div>
     </article>

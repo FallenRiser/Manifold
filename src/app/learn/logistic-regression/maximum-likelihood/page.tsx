@@ -16,8 +16,7 @@ export default function MaximumLikelihoodPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Theory", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Classification", "Theory"]}
         title={<>Maximum likelihood: where log loss comes from</>}
         intro={<>
           We used log loss on faith — it punishes confident wrongness, which felt right. Now earn it.
@@ -145,8 +144,8 @@ export default function MaximumLikelihoodPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/cost-sensitive-decisions", label: <>← Cost-sensitive decisions</> }}
-          next={{ href: "/learn/logistic-regression/convexity-of-log-loss", label: <>Next up · Convexity of the objective →</> }}
+          prev={{ href: "/learn/logistic-regression/cost-sensitive-decisions", label: "Cost-sensitive decisions" }}
+          next={{ href: "/learn/logistic-regression/convexity-of-log-loss", label: "Convexity of the log-loss objective" }}
         />
       </div>
     </article>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhatWidthBuysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Width", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What width buys</>}
         intro={<>Before you reach for residual blocks, normalisation layers, or any of the
           machinery that makes deep networks trainable, there is a simpler question.
@@ -245,8 +242,8 @@ export default function WhatWidthBuysPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-capacity-intuition", label: <>← The capacity intuition</> }}
-          next={{ href: "/learn/architecture-design/universal-approximation", label: <>Next up · Universal approximation, honestly →</> }}
+          prev={{ href: "/learn/architecture-design/the-capacity-intuition", label: "The capacity intuition" }}
+          next={{ href: "/learn/architecture-design/universal-approximation", label: "Universal approximation, honestly" }}
         />
       </div>
     </article>

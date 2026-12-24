@@ -14,8 +14,7 @@ export default function TreeKnobsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Tree structure &amp; the other knobs</>}
         intro={<>
           After the learning rate, the most consequential choice in gradient boosting is how big each tree is —
@@ -102,8 +101,8 @@ export default function TreeKnobsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/stochastic", label: <>← Stochastic gradient boosting</> }}
-          next={{ href: "/learn/boosting/early-stopping", label: <>Next up · Early stopping &amp; staged prediction →</> }}
+          prev={{ href: "/learn/boosting/stochastic", label: "Stochastic gradient boosting" }}
+          next={{ href: "/learn/boosting/early-stopping", label: "Early stopping & staged prediction" }}
         />
       </div>
     </article>

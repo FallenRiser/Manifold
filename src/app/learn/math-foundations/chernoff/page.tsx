@@ -5,7 +5,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Chernoff bounds — Manifold",
   description:
-    "The Chernoff method is the general recipe behind every exponential tail bound: apply Markov to the exponential-transformed variable and optimize. For sums of independent indicators it gives razor-sharp guarantees.",
+    "The Chernoff method is the general recipe behind every exponential tail bound: apply Markov to the exponential-transformed variable and optimise. For sums of independent indicators it gives razor-sharp guarantees.",
 };
 
 const LIME = "var(--c-fundamentals)";
@@ -15,8 +15,7 @@ export default function ChernoffPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Concentration inequalities", "Theory"]}
         title={<>Chernoff bounds</>}
         intro={<>Hoeffding was one instance of a general recipe. That recipe — the Chernoff method — is worth isolating,
           because it&rsquo;s how essentially <em>every</em> exponential concentration bound is derived, and it gives
@@ -69,8 +68,8 @@ export default function ChernoffPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/hoeffding", label: <>← Hoeffding&rsquo;s inequality</> }}
-          next={{ href: "/learn/math-foundations/azuma-mcdiarmid", label: <>Next up · Azuma &amp; McDiarmid →</> }}
+          prev={{ href: "/learn/math-foundations/hoeffding", label: "Hoeffding's inequality" }}
+          next={{ href: "/learn/math-foundations/azuma-mcdiarmid", label: "Azuma & McDiarmid" }}
         />
       </div>
     </article>

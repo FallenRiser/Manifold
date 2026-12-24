@@ -20,8 +20,7 @@ export default function FromLinearToANetwork() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>From linear to a neural network</>}
         intro={<>Every representation so far shared one property: a human chose the features. Aggregation needed
           someone to pick the groups, tile coding to pick the widths, Fourier to pick the frequencies. This
@@ -187,8 +186,8 @@ what the network drew, every 100th state:
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/whats-safe", label: <>← What&rsquo;s safe, and what you do about it</> }}
-          next={{ href: "/learn/function-approximation/experience-replay", label: <>Next · Experience replay →</> }}
+          prev={{ href: "/learn/function-approximation/whats-safe", label: "What's safe, and what you do about it" }}
+          next={{ href: "/learn/function-approximation/experience-replay", label: "Experience replay" }}
         />
       </div>
     </article>

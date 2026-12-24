@@ -18,11 +18,11 @@ export const metadata = {
     "An estimator is a recipe applied to a random sample, so it can be judged over every sample it might get. Dividing by n averages (n − 1)/n of the true variance, measured here on a world of 100,000 cases and proved in three lines; dividing by n − 1 fixes it. Yet unbiased is not the same as accurate, the square root undoes the fix, and training error is the same bias at a larger scale. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function EstimatorsAndBiasPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Estimators, bias and the <span style={{ whiteSpace: "nowrap" }}>n − 1</span></>}
         intro={<>On the last page numpy and pandas returned two different variances for the same 500 losses, 0.42414
           and 0.42499. Neither is a mistake. Each is a recipe for guessing the variance of every case the model will
@@ -135,7 +134,7 @@ export default function EstimatorsAndBiasPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Draw thousands of samples of 5 losses from the world and compute each one&rsquo;s variance the
             unbiased way, dividing by <M>{String.raw`n-1`}</M>. In what share of the samples does the estimate come
             out below the true variance?</>}
@@ -144,7 +143,7 @@ export default function EstimatorsAndBiasPage() {
         />
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>At 5, draw 10,000 samples. Then try 2 and 30. Then switch to standard deviation and draw again
             at 5, and watch where both lines settle.</>}
           insight={<>Dividing by <M>n</M> settles near the dashed line, <M>{String.raw`(n-1)/n`}</M> of the truth, at
@@ -213,7 +212,7 @@ export default function EstimatorsAndBiasPage() {
           <M>{String.raw`\sqrt{4/5} = 0.894`}</M>.
         </p>
 
-        <Callout color={LIME} title="Who divides by what">
+        <Callout color={MINT} title="Who divides by what">
           <ul style={{ margin: 0, lineHeight: 1.7 }}>
             <li>
               numpy&rsquo;s <code>var</code> and <code>std</code> divide by <M>n</M> unless you pass{" "}
@@ -445,7 +444,7 @@ export default function EstimatorsAndBiasPage() {
 
         <Practice
           problems={ESTIMATOR_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. <M>{String.raw`s^2`}</M> divides by <M>{String.raw`n-1`}</M> and{" "}
             <M>{String.raw`\hat\sigma^2`}</M> by <M>n</M>. The third band has progressive hints: take the first early
             and the second late.</>}
@@ -520,7 +519,7 @@ export default function EstimatorsAndBiasPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             You now have the two estimates every interval is built from: <M>{String.raw`\bar x`}</M> for the centre and{" "}
             <M>s</M> for the spread, with <M>{String.raw`s^2`}</M> unbiased and <M>s</M> itself a little low. The{" "}
@@ -549,8 +548,8 @@ export default function EstimatorsAndBiasPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/describing-a-sample", label: <>← Describing a sample</> }}
-          next={{ href: "/learn/statistical-inference/the-cdf", label: <>The CDF and its inverse →</> }}
+          prev={{ href: "/learn/statistical-inference/describing-a-sample", label: "Describing a sample: centre and spread" }}
+          next={{ href: "/learn/statistical-inference/the-cdf", label: "The CDF and its inverse" }}
         />
       </div>
     </article>

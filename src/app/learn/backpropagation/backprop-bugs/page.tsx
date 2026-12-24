@@ -17,8 +17,7 @@ export default function BackpropBugsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Doing it for real", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The bugs you will actually hit</>}
         intro={<>Not a general debugging guide — six specific gradient bugs, each of which produces a model that
           trains. That is what they have in common, and it is what makes them expensive: none of them announces
@@ -192,8 +191,8 @@ h = h + bias       # safe`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/automatic-differentiation", label: <>← Automatic differentiation</> }}
-          next={{ href: "/learn/backpropagation/the-learning-rate", label: <>Next up · The learning rate →</> }}
+          prev={{ href: "/learn/backpropagation/automatic-differentiation", label: "Automatic differentiation" }}
+          next={{ href: "/learn/backpropagation/the-learning-rate", label: "The learning rate" }}
         />
       </div>
     </article>

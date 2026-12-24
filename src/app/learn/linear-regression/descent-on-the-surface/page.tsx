@@ -11,8 +11,7 @@ export default function DescentOnTheSurfacePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Descent on the surface</>}
         intro={<>
           You understand the update rule and the learning rate. Now watch them
@@ -103,8 +102,8 @@ export default function DescentOnTheSurfacePage() {
         </div>
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/learning-rate", label: <>← Learning rate</> }}
-          next={{ href: "/learn/linear-regression/batch-vs-sgd", label: <>Next up · Batch, stochastic, mini-batch →</> }}
+          prev={{ href: "/learn/linear-regression/learning-rate", label: "Learning rate" }}
+          next={{ href: "/learn/linear-regression/batch-vs-sgd", label: "Batch, stochastic, and mini-batch" }}
         />
       </div>
     </article>

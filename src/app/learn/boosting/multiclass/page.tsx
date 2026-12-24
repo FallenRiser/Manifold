@@ -14,8 +14,7 @@ export default function MulticlassPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Multiclass &amp; real-valued boosting</>}
         intro={<>
           The AdaBoost you built handles two classes and hard ±1 votes. Real problems have more classes, and weak
@@ -88,8 +87,8 @@ export default function MulticlassPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/margins", label: <>← Margins &amp; resistance to overfitting</> }}
-          next={{ href: "/learn/boosting/gradient-boosting", label: <>Next up · Boosting as gradient descent →</> }}
+          prev={{ href: "/learn/boosting/margins", label: "Margins & resistance to overfitting" }}
+          next={{ href: "/learn/boosting/gradient-boosting", label: "Boosting as gradient descent" }}
         />
       </div>
     </article>

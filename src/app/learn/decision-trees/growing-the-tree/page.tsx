@@ -48,8 +48,7 @@ export default function GrowingTheTreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Growing the whole tree</>}
         intro={<>
           One split gives you a <em>stump</em> — two leaves, one question. To get a tree, you apply the same
@@ -148,8 +147,8 @@ export default function GrowingTheTreePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/what-makes-a-good-split", label: <>← What makes a good split?</> }}
-          next={{ href: "/learn/decision-trees/impurity-measures", label: <>Next up · Gini, entropy & information gain →</> }}
+          prev={{ href: "/learn/decision-trees/what-makes-a-good-split", label: "What makes a good split?" }}
+          next={{ href: "/learn/decision-trees/impurity-measures", label: "Gini, entropy & information gain" }}
         />
       </div>
     </article>

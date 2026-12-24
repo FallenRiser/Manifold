@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AgentEnvironmentLoop() {
   const code = `import numpy as np
@@ -31,8 +29,7 @@ while s not in TERMINALS and steps < 8:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The agent–environment loop</>}
         intro={<>Reinforcement learning has exactly one moving part, and it is a loop. The agent looks at where
           it is, picks an action, and the world answers with a reward and a new situation. Repeat forever. Every
@@ -117,8 +114,8 @@ while s not in TERMINALS and steps < 8:
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/reward-is-the-signal", label: <>← Reward is the only signal</> }}
-          next={{ href: "/learn/markov-decision-processes/exploration-vs-exploitation", label: <>Next · Exploration vs exploitation →</> }}
+          prev={{ href: "/learn/markov-decision-processes/reward-is-the-signal", label: "Reward is the only signal" }}
+          next={{ href: "/learn/markov-decision-processes/exploration-vs-exploitation", label: "Exploration vs exploitation" }}
         />
       </div>
     </article>

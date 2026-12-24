@@ -27,8 +27,7 @@ export default function FunctionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "From the beginning", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Beginner"]}
         title={<>Functions: shape, inverse and growth</>}
         intro={<>At <M>{r`x = 10`}</M>, <M>{r`x^{10}`}</M> is ten billion and <M>{r`2^x`}</M> is about a thousand. Would you bet on <M>{r`2^x`}</M> ever catching
           up?</>}
@@ -214,8 +213,8 @@ export default function FunctionsPage() {
         <Practice accent={LIME} problems={FUNCTION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/svd", label: <>← The singular value decomposition</> }}
-          next={{ href: "/learn/math-foundations/limits", label: <>Next up · Limits →</> }}
+          prev={{ href: "/learn/math-foundations/svd", label: "The singular value decomposition" }}
+          next={{ href: "/learn/math-foundations/limits", label: "Limits" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: the growth order decides what an algorithm costs, on{" "}

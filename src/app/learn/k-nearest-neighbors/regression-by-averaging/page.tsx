@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -32,8 +32,7 @@ export default function RegressionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Regression by averaging</>}
         intro={<>
           k-NN isn&rsquo;t only a classifier. Replace the vote with an average and the exact same &ldquo;find the
@@ -106,7 +105,10 @@ export default function RegressionPage() {
         <h2>k-NN regression in code</h2>
         <CodeBlock setup={KNN_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/classification-by-majority-vote", label: <>← Classification by majority vote</> }} next={{ href: "/learn/k-nearest-neighbors/decision-boundaries", label: <>Next up · Decision boundaries →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/classification-by-majority-vote", label: "Classification by majority vote" }}
+          next={{ href: "/learn/k-nearest-neighbors/decision-boundaries", label: "Decision boundaries" }}
+        />
       </div>
     </article>
   );

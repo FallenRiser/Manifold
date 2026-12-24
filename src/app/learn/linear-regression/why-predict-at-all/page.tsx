@@ -9,8 +9,7 @@ export default function WhyPredictPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>Why predict at all?</>}
         intro={<>
           Before any algorithm, there&rsquo;s a question worth sitting with: what does it actually
@@ -106,7 +105,8 @@ export default function WhyPredictPage() {
         </Callout>
 
         <PrevNext
-          next={{ href: "/learn/linear-regression/what-a-model-really-is", label: <>Next up · What a model really is →</> }}
+          prev={{ href: "/learn/start-here", label: "Start here" }}
+          next={{ href: "/learn/linear-regression/what-a-model-really-is", label: "What a model really is" }}
         />
       </div>
     </article>

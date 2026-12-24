@@ -18,11 +18,7 @@ export default function ProbabilitiesBreakDecisionsSurvivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-neural)" },
-        ]}
-        time="about 9 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Probabilities break, decisions survive</>}
         intro={<>Two pages of argument now become one measurement. We take a working Gaussian Naive Bayes and
           break its independence assumption in the crudest way possible — duplicate the entire feature vector —
@@ -165,8 +161,8 @@ export default function ProbabilitiesBreakDecisionsSurvivePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/why-naive", label: <>&larr; Why it is called naive</> }}
-          next={{ href: "/learn/naive-bayes/the-decision-boundary", label: <>Next up &middot; The decision boundary &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/why-naive", label: "Why it is called naive" }}
+          next={{ href: "/learn/naive-bayes/the-decision-boundary", label: "The decision boundary" }}
         />
       </div>
     </article>

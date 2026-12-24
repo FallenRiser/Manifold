@@ -18,9 +18,8 @@ export default function PrimalProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
-        title={<>A problem with a name</>}
+        chips={["Classification", "Theory"]}
+        title={<>The primal problem</>}
         intro={<>Seven pages built an optimisation problem out of pictures: a corridor, a penalty
           for standing in it, a dial between the two. This chapter starts by writing that problem
           down in a form nobody has to have seen an SVM to work with — and it turns out to belong
@@ -292,14 +291,8 @@ export default function PrimalProblemPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Hinge vs log loss, and where sparsity comes from",
-          href: "/learn/support-vector-machines/hinge-vs-log-loss-and-sparsity",
-        }}
-        next={{
-          label: "Lagrangian duality & the KKT conditions",
-          href: "/learn/support-vector-machines/lagrangian-duality-and-kkt",
-        }}
+        prev={{ href: "/learn/support-vector-machines/hinge-vs-log-loss-and-sparsity", label: "Hinge vs log loss, and where sparsity comes from" }}
+        next={{ href: "/learn/support-vector-machines/lagrangian-duality-and-kkt", label: "Lagrangian duality & the KKT conditions" }}
       />
     </article>
   );

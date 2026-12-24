@@ -22,8 +22,7 @@ export default function VsAlternativesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>PCA vs LDA, t-SNE &amp; autoencoders</>}
         intro={<>PCA is the linear, unsupervised, variance-maximising corner of a much bigger family. Every other
           method relaxes one of those three words. Two questions — do you have labels, and is your structure curved? —
@@ -84,8 +83,8 @@ export default function VsAlternativesPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/pca/when-pca-fails", label: <>← When PCA fails</> }}
-          next={{ href: "/learn/pca/case-digits", label: <>Next up · Case: compressing handwritten digits →</> }}
+          prev={{ href: "/learn/pca/when-pca-fails", label: "When PCA fails" }}
+          next={{ href: "/learn/pca/case-digits", label: "Case: compressing handwritten digits" }}
         />
       </div>
     </article>

@@ -91,7 +91,7 @@ export function MaxBiasLab() {
   return (
     <div style={wrap}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
-        <span style={head}>Maximization bias — % of time the agent wrongly goes LEFT from A</span>
+        <span style={head}>Maximisation bias — % of time the agent wrongly goes LEFT from A</span>
         <span style={{ fontSize: 11.5, color: "var(--faint)" }}>{res ? `${res.runs} runs averaged` : "not run"}</span>
       </div>
 

@@ -54,11 +54,10 @@ export default function PenaltyConstraintPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Penalty vs constraint: two views</>}
         intro={<>
-          There are two equivalent ways to write regularization — as a penalty you add, or a budget you must
+          There are two equivalent ways to write regularisation — as a penalty you add, or a budget you must
         stay inside. They give identical answers, but the budget view is the one that finally explains why
         Lasso zeroes coefficients and Ridge doesn&rsquo;t.
         </>}
@@ -81,7 +80,7 @@ export default function PenaltyConstraintPage() {
         <p>
           The constraint view is geometric. The squared-error loss forms <strong>elliptical contours</strong>{" "}
           centred on the unconstrained OLS solution <M>{String.raw`\hat{\boldsymbol{\beta}}`}</M>. The constraint
-          is a <strong>region</strong> around the origin you must stay inside. The regularized solution is the
+          is a <strong>region</strong> around the origin you must stay inside. The regularised solution is the
           point where the smallest loss contour first <em>touches</em> that region — the best fit you can
           afford on the budget.
         </p>
@@ -95,7 +94,7 @@ export default function PenaltyConstraintPage() {
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8 }}>
             The contours (grey) and OLS solution (β̂) are identical in both panels. Only the budget region
             differs — a smooth <strong>circle</strong> for Ridge (L2), a pointy <strong>diamond</strong> for
-            Lasso (L1). Where the contour first kisses each region is the regularized solution (green).
+            Lasso (L1). Where the contour first kisses each region is the regularised solution (green).
           </div>
         </div>
 
@@ -127,7 +126,7 @@ export default function PenaltyConstraintPage() {
               explain: "They're Lagrangian duals: dialling λ traces out the same solutions as dialling t. The penalty view is how you compute; the constraint view is how you should picture it.",
             },
             {
-              q: "As λ → 0, the regularized solution approaches…",
+              q: "As λ → 0, the regularised solution approaches…",
               options: ["Ordinary least squares", "The all-zero model", "It diverges"],
               answer: 0,
               explain: "Zero penalty means nothing restrains the fit — you recover OLS exactly. At the other extreme, λ → ∞ crushes every coefficient toward zero.",
@@ -141,7 +140,10 @@ export default function PenaltyConstraintPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/shrinkage-the-core-idea", label: <>← Shrinkage: the core idea</> }} next={{ href: "/learn/regularized-regression/ridge-regression", label: <>Next up · Ridge regression →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/shrinkage-the-core-idea", label: "Shrinkage: the core idea" }}
+          next={{ href: "/learn/regularized-regression/ridge-regression", label: "Ridge regression" }}
+        />
       </div>
     </article>
   );

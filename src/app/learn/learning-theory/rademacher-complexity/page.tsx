@@ -9,7 +9,7 @@ import { RademacherLab } from "@/components/labs/RademacherLab";
 export const metadata = {
   title: "Rademacher complexity — Manifold",
   description:
-    "Measure capacity by asking how well a class can fit pure noise. Unlike VC dimension it is distribution-dependent, estimable from your own data, and it gives tighter bounds — and it turns 'can this model memorize random labels?' into the definition itself.",
+    "Measure capacity by asking how well a class can fit pure noise. Unlike VC dimension it is distribution-dependent, estimable from your own data, and it gives tighter bounds — and it turns 'can this model memorise random labels?' into the definition itself.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -19,8 +19,7 @@ export default function RademacherPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 9 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Rademacher complexity</>}
         intro={<>A different way to ask how powerful a class is — not by counting what it could label in the worst
           case, but by testing how well it chases meaningless noise. It gives sharper bounds than VC dimension, and
@@ -85,7 +84,7 @@ export default function RademacherPage() {
 
         <h2>The bound</h2>
         <p>
-          Rademacher complexity slots into a generalization bound as directly as VC dimension does, but with better
+          Rademacher complexity slots into a generalisation bound as directly as VC dimension does, but with better
           constants and no growth-function detour. With probability at least <M>{String.raw`1-\delta`}</M>, for
           all <M>{String.raw`h \in \mathcal H`}</M> simultaneously:
         </p>
@@ -95,7 +94,7 @@ export default function RademacherPage() {
           performance could have been noise-chasing, and a concentration term for the luck of the draw.
         </p>
 
-        <Proof title="the symmetrization argument, and where the factor of 2 comes from" color={ORCHID}>
+        <Proof title="the symmetrisation argument, and where the factor of 2 comes from" color={ORCHID}>
           <p>
             The heart of the proof explains why Rademacher complexity appears <em>at all</em> — it is not
             postulated, it falls out. We bound the expected supremum of the gap:
@@ -123,7 +122,7 @@ export default function RademacherPage() {
           <MathBlock>{String.raw`\le \; \mathbb E_{\sigma,S'}\left[\sup_h \frac{1}{n}\sum_i \sigma_i \ell(h, z'_i)\right] + \mathbb E_{\sigma,S}\left[\sup_h \frac{1}{n}\sum_i \sigma_i \ell(h, z_i)\right] \;=\; 2\,\mathfrak R_n(\mathcal H).`}</MathBlock>
           <p>
             <strong>That is the factor of 2</strong> — one Rademacher term for each of the two samples the
-            symmetrization introduced. Nothing was assumed about the distribution anywhere, which is why the result
+            symmetrisation introduced. Nothing was assumed about the distribution anywhere, which is why the result
             is so general; and the random signs entered as a <em>bookkeeping device</em> for an exchange that
             doesn&rsquo;t change anything, not as an assumption about the data. The final step from expectation to
             a high-probability statement uses{" "}
@@ -149,7 +148,7 @@ export default function RademacherPage() {
           </li>
           <li>
             <strong>It is estimable.</strong> You cannot compute the VC dimension of a random forest. You{" "}
-            <em>can</em> estimate its Rademacher complexity: randomize the labels, refit, measure the fit. That is
+            <em>can</em> estimate its Rademacher complexity: randomise the labels, refit, measure the fit. That is
             a Tuesday afternoon, not a research programme.
           </li>
           <li>
@@ -161,8 +160,8 @@ export default function RademacherPage() {
         <Callout color={ORCHID} title={<>The experiment that reframed the field</>}>
           In 2017 Zhang and co-authors ran exactly the lab&rsquo;s experiment on deep networks: replace ImageNet
           and CIFAR-10 labels with random ones and train. The networks reached{" "}
-          <strong>zero training error</strong> — perfect memorization of pure noise — while the very same
-          architectures, trained on real labels, generalized excellently. In Rademacher terms these classes have
+          <strong>zero training error</strong> — perfect memorisation of pure noise — while the very same
+          architectures, trained on real labels, generalised excellently. In Rademacher terms these classes have
           complexity ≈ 1, so the bound above is vacuous, and yet they work. Our own reproduction of this on digits, with 4,000 random features,, random labels give train
           accuracy <strong>1.0000</strong> and test accuracy <strong>0.0870</strong> against a chance rate of 0.10,
           while real labels give <strong>1.0000</strong> and <strong>0.9667</strong>. Same class, same optimiser.{" "}
@@ -192,24 +191,24 @@ export default function RademacherPage() {
                 "Because it proves the training error converges to zero",
               ],
               answer: 1,
-              explain: <>The bound is <M>{String.raw`\sqrt{\ln \Pi(n)/n}`}</M>. If <M>{String.raw`\Pi(n) = 2^n`}</M> then <M>{String.raw`\ln \Pi(n) = n\ln 2`}</M> and the ratio is a constant — it never shrinks, no matter how much data you gather. Sauer makes <M>{String.raw`\ln \Pi(n) = O(d\log n)`}</M>, so the ratio goes to zero. Polynomial loses to exponential, and that race <em>is</em> generalization.</>,
+              explain: <>The bound is <M>{String.raw`\sqrt{\ln \Pi(n)/n}`}</M>. If <M>{String.raw`\Pi(n) = 2^n`}</M> then <M>{String.raw`\ln \Pi(n) = n\ln 2`}</M> and the ratio is a constant — it never shrinks, no matter how much data you gather. Sauer makes <M>{String.raw`\ln \Pi(n) = O(d\log n)`}</M>, so the ratio goes to zero. Polynomial loses to exponential, and that race <em>is</em> generalisation.</>,
             },
             {
-              q: <>You randomize your training labels, refit, and the model reaches 100% training accuracy. What have you learned?</>,
+              q: <>You randomise your training labels, refit, and the model reaches 100% training accuracy. What have you learned?</>,
               options: [
                 "The model is broken — a correct implementation can't fit random labels",
-                "The class has Rademacher complexity near 1 on this data, so its training score carries no information about generalization",
+                "The class has Rademacher complexity near 1 on this data, so its training score carries no information about generalisation",
                 "The model will definitely overfit on the real labels too",
               ],
               answer: 1,
-              explain: <>Nothing is broken — this is a capacity measurement, and it came back high. The consequence is specifically about <em>what the training score can tell you</em>: a class that fits any labels fits yours too, so a good training score is not evidence of anything. It does <strong>not</strong> follow that the model will overfit the real labels — Zhang et al.&rsquo;s networks memorize noise and still generalize beautifully. That gap between what the bound permits and what actually happens is the open puzzle.</>,
+              explain: <>Nothing is broken — this is a capacity measurement, and it came back high. The consequence is specifically about <em>what the training score can tell you</em>: a class that fits any labels fits yours too, so a good training score is not evidence of anything. It does <strong>not</strong> follow that the model will overfit the real labels — Zhang et al.&rsquo;s networks memorise noise and still generalise beautifully. That gap between what the bound permits and what actually happens is the open puzzle.</>,
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/the-vc-bound", label: <>← The VC generalization bound</> }}
-          next={{ href: "/learn/learning-theory/margins", label: <>Next up · The margin, and why it buys confidence →</> }}
+          prev={{ href: "/learn/learning-theory/the-vc-bound", label: "The VC generalisation bound" }}
+          next={{ href: "/learn/learning-theory/margins", label: "The margin, and why it buys confidence" }}
         />
       </div>
     </article>

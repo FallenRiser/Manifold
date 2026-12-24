@@ -3,7 +3,7 @@ import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "The initialization problem — Manifold",
+  title: "The initialisation problem — Manifold",
   description:
     "k-Means finds a local minimum, and which one depends entirely on where the centroids start. Bad seeding can give you a clustering that's visibly, badly wrong.",
 };
@@ -45,9 +45,8 @@ export default function InitProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
-        title={<>The initialization problem</>}
+        chips={["Clustering", "Practitioner"]}
+        title={<>The initialisation problem</>}
         intro={<>
           We proved k-means always converges — but only to a <em>local</em> minimum. The single biggest
         lever on which one you land in isn&rsquo;t the data or the algorithm. It&rsquo;s where the centroids
@@ -99,7 +98,10 @@ export default function InitProblemPage() {
         <p>Both are next. First, see the symptom directly:</p>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/mini-batch", label: <>← Mini-batch k-means</> }} next={{ href: "/learn/k-means/random-restarts", label: <>Next up · Random restarts →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/mini-batch", label: "Mini-batch k-means" }}
+          next={{ href: "/learn/k-means/random-restarts", label: "Random restarts" }}
+        />
       </div>
     </article>
   );

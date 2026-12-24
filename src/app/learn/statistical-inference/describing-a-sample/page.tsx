@@ -18,11 +18,11 @@ export const metadata = {
     "Mean, median and mode; variance, standard deviation, quartiles and the IQR — computed on a model's 500 per-case losses, where the mean is twice the median and five cases carry a tenth of the total. Each centre is the best constant under a different loss, and one extreme value can move the mean and standard deviation anywhere. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function DescribingASamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 35 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Describing a sample: centre and spread</>}
         intro={<>An accuracy squeezes a test set into one number because each case is simply right or wrong. Most
           things you measure about a model are not that tidy. A loss, an error in dollars or a response time is a
@@ -144,7 +143,7 @@ export default function DescribingASamplePage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Leave out the five largest losses, one case in a hundred. Which of the four summaries changes the
             most?</>}
           options={["The mean", "The median", "The standard deviation", "The IQR"]}
@@ -152,7 +151,7 @@ export default function DescribingASamplePage() {
         />
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Move the slider to 5, then to 50. Then switch to &ldquo;ten numbers&rdquo; and drag the tenth
             from 20 up to 200, watching the mean line leave the cluster behind.</>}
           insight={<>Five cases out of 500 move the standard deviation by almost a fifth and the mean by almost a
@@ -183,7 +182,7 @@ export default function DescribingASamplePage() {
           cases.
         </p>
 
-        <Callout color={LIME} title="Leaving out the worst cases is not cleaning">
+        <Callout color={MINT} title="Leaving out the worst cases is not cleaning">
           <p style={{ marginBottom: 0 }}>
             It is tempting to call the five largest losses outliers and drop them; the mean falls by almost a tenth
             and the model looks better. But these are not recording errors. They are the cases where the model was
@@ -194,7 +193,7 @@ export default function DescribingASamplePage() {
           </p>
         </Callout>
 
-        <Callout color={LIME} title="Two libraries, two variances">
+        <Callout color={MINT} title="Two libraries, two variances">
           <p>
             One trap is worth knowing before the next page explains it. numpy and pandas do not agree on what
             &ldquo;the variance&rdquo; of a list is:
@@ -370,7 +369,7 @@ export default function DescribingASamplePage() {
 
         <Practice
           problems={CENTRE_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. Variance and standard deviation divide by <M>n</M> throughout, and
             quartiles use the position rule from the top of the page. The third band has progressive hints: take
             the first early and the second late.</>}
@@ -442,7 +441,7 @@ export default function DescribingASamplePage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             These summaries describe the sample in front of you. Inference wants more: the mean and variance of the
             whole population, estimated from the sample. Used that way the sample mean turns out to be a fair
@@ -470,8 +469,8 @@ export default function DescribingASamplePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference", label: <>← Every score is a sample</> }}
-          next={{ href: "/learn/statistical-inference/estimators-and-bias", label: <>Estimators, bias and the n − 1 →</> }}
+          prev={{ href: "/learn/statistical-inference", label: "Every score is a sample" }}
+          next={{ href: "/learn/statistical-inference/estimators-and-bias", label: "Estimators, bias and the n − 1" }}
         />
       </div>
     </article>

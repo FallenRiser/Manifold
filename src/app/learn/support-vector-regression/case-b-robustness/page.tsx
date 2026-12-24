@@ -15,8 +15,7 @@ export default function CaseBPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild · a real run", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Case study"]}
         title={<>Case B: robustness to outliers</>}
         intro={<>
           Case A showed off the kernel. This case isolates the <em>other</em> half of SVR — the{" "}
@@ -123,7 +122,10 @@ export default function CaseBPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/case-a-forecasting", label: <>← Case A: forecasting a chaotic series</> }} next={{ href: "/map", label: <>Explore the curriculum map →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/case-a-forecasting", label: "Case A: forecasting a chaotic series" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
+        />
       </div>
     </article>
   );

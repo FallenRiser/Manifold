@@ -12,8 +12,7 @@ export default function PrimalProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the mechanics", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The primal problem</>}
         intro={<>
           The tube, the slack, and C come together in one constrained optimisation — the <em>primal</em> form of
@@ -102,7 +101,10 @@ export default function PrimalProblemPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/soft-margin-c-and-slack", label: <>← Soft margin: C &amp; slack</> }} next={{ href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick", label: <>Next up · The dual &amp; the kernel trick →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/soft-margin-c-and-slack", label: "Soft margin: C & slack" }}
+          next={{ href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick", label: "The dual & the kernel trick" }}
+        />
       </div>
     </article>
   );

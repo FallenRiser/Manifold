@@ -18,8 +18,7 @@ export default function WhatTheAgentSees() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 16 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What the agent sees: vectors or pixels</>}
         intro={<>A human playing the arena in the brief gets a picture and has to work out what it means. The agent gets
           twenty-seven numbers. This page is the decision record for those numbers — and it contains the most
@@ -202,8 +201,8 @@ export default function WhatTheAgentSees() {
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/writing-the-duel", label: <>&larr; Writing step(), section by section</> }}
-          next={{ href: "/learn/building-environments/thousands-of-duels-at-once", label: <>Thousands of duels at once →</> }}
+          prev={{ href: "/learn/building-environments/writing-the-duel", label: "Writing step(), section by section" }}
+          next={{ href: "/learn/building-environments/thousands-of-duels-at-once", label: "Thousands of duels at once" }}
         />
       </div>
     </article>

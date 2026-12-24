@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function XavierPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The named initialisations", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Xavier / Glorot</>}
         intro={<>The variance argument told you what a good initialisation must do: keep the signal
           from shrinking or exploding as it passes through the layers. Xavier initialisation, from
@@ -230,8 +227,8 @@ export default function XavierPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/breaking-symmetry", label: <>&#8592; Breaking symmetry</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/he", label: <>Next up &middot; He / Kaiming &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/breaking-symmetry", label: "Breaking symmetry" }}
+          next={{ href: "/learn/initialisation-and-normalisation/he", label: "He / Kaiming" }}
         />
       </div>
     </article>

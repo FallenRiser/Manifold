@@ -52,8 +52,7 @@ export default function HeteroscedasticityInDepthPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Diagnostics", color: "var(--brand)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Heteroscedasticity in depth</>}
         intro={<>
           Visual checks are great, but sometimes you need formal proof. And when
@@ -144,7 +143,10 @@ export default function HeteroscedasticityInDepthPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/residual-vs-fitted", label: <>← Residual-vs-fitted</> }} next={{ href: "/learn/linear-regression/outliers-leverage-influence", label: <>Next up · Outliers, leverage & influence →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/residual-vs-fitted", label: "Residual-vs-fitted" }}
+          next={{ href: "/learn/linear-regression/outliers-leverage-influence", label: "Outliers, leverage & influence" }}
+        />
       </div>
     </article>
   );

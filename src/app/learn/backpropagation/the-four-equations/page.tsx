@@ -14,8 +14,7 @@ export default function FourEquationsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The algorithm", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The four equations</>}
         intro={<>Everything so far, written once in the compact form you will meet in every paper and every
           textbook. They are worth being able to reproduce from memory — not for their own sake, but because each
@@ -209,8 +208,8 @@ export default function FourEquationsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/backprop-by-hand", label: <>← Backprop by hand</> }}
-          next={{ href: "/learn/backpropagation/why-it-is-cheap", label: <>Next up · Why it is cheap →</> }}
+          prev={{ href: "/learn/backpropagation/backprop-by-hand", label: "Backprop by hand" }}
+          next={{ href: "/learn/backpropagation/why-it-is-cheap", label: "Why it is cheap" }}
         />
       </div>
     </article>

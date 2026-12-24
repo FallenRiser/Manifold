@@ -14,8 +14,7 @@ export default function NaturalSmoothingSplinesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Natural &amp; smoothing splines</>}
         intro={<>
           Basic cubic splines leave two loose ends: they can still misbehave <em>past</em> the outer knots, and
@@ -49,7 +48,7 @@ export default function NaturalSmoothingSplinesPage() {
         <p>
           The first term is ordinary squared error; the second integrates the squared <em>second derivative</em> —
           a direct measure of how much the curve bends — over the whole range. The knob <M>\lambda</M> trades the
-          two off, and it should look familiar: this is <strong>regularization</strong>, the same bias–variance
+          two off, and it should look familiar: this is <strong>regularisation</strong>, the same bias–variance
           dial as ridge, now penalising curvature instead of coefficient size.
         </p>
         <ul>
@@ -104,7 +103,7 @@ export default function NaturalSmoothingSplinesPage() {
                 "Lowering the polynomial degree to 1",
               ],
               answer: 1,
-              explain: "Maximum knots for flexibility, then a roughness penalty to rein it in. λ trades data-fit against smoothness — the same regularization idea as ridge, applied to curvature.",
+              explain: "Maximum knots for flexibility, then a roughness penalty to rein it in. λ trades data-fit against smoothness — the same regularisation idea as ridge, applied to curvature.",
             },
             {
               q: "As λ in a smoothing spline grows very large, the fit approaches…",
@@ -116,8 +115,8 @@ export default function NaturalSmoothingSplinesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/splines", label: <>← Piecewise: splines</> }}
-          next={{ href: "/learn/polynomial-regression/bias-variance-and-the-degree", label: <>Next up · Bias–variance &amp; the degree →</> }}
+          prev={{ href: "/learn/polynomial-regression/splines", label: "Piecewise: splines" }}
+          next={{ href: "/learn/polynomial-regression/bias-variance-and-the-degree", label: "Bias–variance & the degree" }}
         />
       </div>
     </article>

@@ -99,8 +99,8 @@ export default function NeoCapstoneHubPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting", label: <>← Boosting</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/researching-the-field", label: <>Next up · Researching an unfamiliar field →</> }}
+          prev={{ href: "/learn/boosting", label: "Boosting" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/researching-the-field", label: "Researching an unfamiliar field" }}
         />
       </div>
     </article>

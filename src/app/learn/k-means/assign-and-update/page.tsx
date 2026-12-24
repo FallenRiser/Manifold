@@ -51,8 +51,7 @@ export default function AssignAndUpdatePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Assign &amp; update</>}
         intro={<>
           The whole algorithm is two steps in a loop. It has a name — Lloyd&rsquo;s algorithm — but
@@ -124,7 +123,10 @@ export default function AssignAndUpdatePage() {
           shapes where it quietly breaks. Those are the next chapters.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means/the-k-means-idea", label: <>← The k-means idea</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/hard-assignment-and-voronoi", label: "Hard assignment & Voronoi cells" }}
+          next={{ href: "/learn/k-means/why-it-converges", label: "Why it converges" }}
+        />
       </div>
     </article>
   );

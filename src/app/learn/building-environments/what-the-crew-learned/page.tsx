@@ -21,8 +21,7 @@ export default function WhatTheCrewLearned() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What the crew learned</>}
         intro={<>Two pages ago the crew{" "}
           <Link href="/learn/building-environments/training-the-crew" style={link}>won its race</Link>: 0.69, 0.69 and
@@ -392,8 +391,8 @@ self.M[r0:r1, c0:c1] = np.maximum(self.M[r0:r1, c0:c1], WET)     # 2. leave the 
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-cobra-effect", label: <>← The cobra effect: pay per fire put out</> }}
-          next={{ href: "/learn/building-environments/the-duel-brief", label: <>The brief: thirty seconds, one boss →</> }}
+          prev={{ href: "/learn/building-environments/the-cobra-effect", label: "The cobra effect: pay per fire put out" }}
+          next={{ href: "/learn/building-environments/the-duel-brief", label: "The brief: thirty seconds, one boss" }}
         />
       </div>
     </article>

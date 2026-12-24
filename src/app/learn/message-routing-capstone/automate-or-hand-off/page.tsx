@@ -65,8 +65,7 @@ export default function AutomateOrHandOffPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 6 · Build the system around the model", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 6 · Build the system around the model"]}
         title={<>Automate or hand off: a promise that has to hold next month</>}
         intro={<>
           The router files a post on its own only when it is sure, and hands the rest to a person. How sure is sure
@@ -260,8 +259,8 @@ export default function AutomateOrHandOffPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/reading-the-errors`, label: <>← Reading the errors</> }}
-          next={{ href: `${R}/the-label-budget`, label: <>Next up · The label budget →</> }}
+          prev={{ href: "/learn/message-routing-capstone/reading-the-errors", label: "Reading the errors" }}
+          next={{ href: "/learn/message-routing-capstone/the-label-budget", label: "The label budget" }}
         />
       </div>
     </article>

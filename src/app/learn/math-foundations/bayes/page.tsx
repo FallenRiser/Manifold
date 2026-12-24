@@ -25,8 +25,7 @@ export default function BayesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Bayes&rsquo; rule: from effect to cause</>}
         intro={<>A disease affects 1 person in 100. The test for it is 90% accurate, and yours comes back positive. How worried should you
           be? The obvious answer is out by a factor of ten.</>}
@@ -232,8 +231,8 @@ export default function BayesPage() {
         <Practice accent={LIME} problems={BAYES_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/events-and-conditioning", label: <>← Events and conditional probability</> }}
-          next={{ href: "/learn/math-foundations/random-variables", label: <>Next up · Random variables and their mass function →</> }}
+          prev={{ href: "/learn/math-foundations/events-and-conditioning", label: "Events and conditional probability" }}
+          next={{ href: "/learn/math-foundations/random-variables", label: "Random variables and their mass function" }}
         />
       </div>
     </article>

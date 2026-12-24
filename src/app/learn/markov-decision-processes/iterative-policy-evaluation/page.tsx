@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function IterativePolicyEvaluation() {
   const code = `import numpy as np
@@ -35,8 +33,7 @@ print("converged Vπ:"); show(V)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Iterative policy evaluation</>}
         intro={<>We can already solve for <M>{String.raw`V^\pi`}</M> exactly with a matrix inverse — but that
           doesn&rsquo;t scale, and it doesn&rsquo;t generalise. The method that does is almost embarrassingly
@@ -123,8 +120,8 @@ converged Vπ:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/why-optimal-exists", label: <>← Why an optimal policy exists</> }}
-          next={{ href: "/learn/markov-decision-processes/reading-a-value-landscape", label: <>Next · Reading a value landscape →</> }}
+          prev={{ href: "/learn/markov-decision-processes/why-optimal-exists", label: "Why an optimal policy exists" }}
+          next={{ href: "/learn/markov-decision-processes/reading-a-value-landscape", label: "Reading a value landscape" }}
         />
       </div>
     </article>

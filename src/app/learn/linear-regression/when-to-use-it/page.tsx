@@ -10,8 +10,7 @@ export default function WhenToUseItPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild", color: "var(--good)" }]}
-        time="about 4 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>When to use it</>}
         intro={<>
           In the age of Deep Learning and gradient boosted trees, why would anyone
@@ -35,7 +34,7 @@ export default function WhenToUseItPage() {
           inference, Linear Regression is king.
         </p>
 
-        <h2>Linear Regression vs Tree-based Models</h2>
+        <h2>Linear regression vs tree-based models</h2>
         <div style={grid2}>
           <CompareCard title="Linear Regression" color="var(--brand)"
             body="Outputs exact coefficients ('If you lower the price by $1, sales increase by 14 units'). Extrapolates gracefully beyond the training data bounds. Requires heavy feature engineering and careful assumption checking." />
@@ -50,7 +49,7 @@ export default function WhenToUseItPage() {
           negative infinity to positive infinity.
         </p>
         <p>
-          If your outcome violates this, you must switch to the <strong>Generalized
+          If your outcome violates this, you must switch to the <strong>Generalised
           Linear Model (GLM)</strong> family:
         </p>
         <ul style={{ paddingLeft: "1.4em", lineHeight: 1.85, color: "var(--muted)", fontSize: 15 }}>
@@ -67,7 +66,10 @@ export default function WhenToUseItPage() {
             problem.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/prediction-intervals", label: <>← Prediction intervals</> }} next={{ href: "/learn/linear-regression/failure-mode-gallery", label: <>Next up · Failure-mode gallery →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/prediction-intervals", label: "Prediction intervals" }}
+          next={{ href: "/learn/linear-regression/failure-mode-gallery", label: "Failure-mode gallery" }}
+        />
       </div>
     </article>
   );

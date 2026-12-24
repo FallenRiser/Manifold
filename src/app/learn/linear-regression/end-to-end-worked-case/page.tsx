@@ -11,9 +11,8 @@ export default function EndToEndOverviewPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild", color: "var(--good)" }]}
-        time="Overview"
-        title={<>End-to-end capstone</>}
+        chips={["Regression", "Case study"]}
+        title={<>End-to-end: Overview</>}
         intro={<>
           You know the theory. You know the math. Now let's put it all together
         and solve real problems from start to finish.
@@ -23,7 +22,7 @@ export default function EndToEndOverviewPage() {
       <CaseTracker />
 
       <div className="lesson">
-        <h2>The Journey Ahead</h2>
+        <h2>What comes next</h2>
         <p>
           Instead of just one toy example, we are going to work through <strong>three case studies</strong> of increasing complexity. 
           Together, these cases will test everything you've learned in the last 40 pages: feature engineering, diagnostics, assumption checking, and inference.
@@ -33,7 +32,7 @@ export default function EndToEndOverviewPage() {
           {/* Case A */}
           <div style={caseCard}>
             <div style={badge("A")}>Case A</div>
-            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting Startup Revenue</h3>
+            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting startup revenue</h3>
             <p style={{ margin: "0 0 16px", color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
               A simple, 15-row fabricated dataset. We'll use this to build our end-to-end scaffolding: from identifying inputs to fitting a quick prototype model and interpreting the initial results.
             </p>
@@ -45,9 +44,9 @@ export default function EndToEndOverviewPage() {
           {/* Case B */}
           <div style={caseCard}>
             <div style={badge("B")}>Case B</div>
-            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting House Prices</h3>
+            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting house prices</h3>
             <p style={{ margin: "0 0 16px", color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
-              A real, messy dataset of 20,640 California houses. We will handle skewed targets, standardize features, run full diagnostics, and fine-tune our model using Ridge regression.
+              A real, messy dataset of 20,640 California houses. We will handle skewed targets, standardise features, run full diagnostics, and fine-tune our model using Ridge regression.
             </p>
             <Link href="/learn/linear-regression/end-to-end-worked-case/house-prices" style={btnLink}>
               Start Case B →
@@ -57,7 +56,7 @@ export default function EndToEndOverviewPage() {
           {/* Case C */}
           <div style={caseCard}>
             <div style={badge("C")}>Case C</div>
-            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting Medical Costs</h3>
+            <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>Predicting medical costs</h3>
             <p style={{ margin: "0 0 16px", color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
               A complex simulated dataset. We will introduce interaction terms (e.g., does smoking affect older people differently?), deal with heteroscedasticity, and perform strict statistical inference.
             </p>
@@ -84,7 +83,10 @@ export default function EndToEndOverviewPage() {
           <CRow label="The question" a="how much?" b="can I trust it?" c="is the effect real?" />
         </div>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/failure-mode-gallery", label: <>← Failure-mode gallery</> }} next={{ href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue", label: <>Start Case A →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/failure-mode-gallery", label: "Failure-mode gallery" }}
+          next={{ href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue", label: "Case A: startup revenue" }}
+        />
       </div>
     </article>
   );

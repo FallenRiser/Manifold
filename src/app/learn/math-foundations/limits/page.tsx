@@ -25,8 +25,7 @@ export default function LimitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Limits</>}
         intro={<>Put <M>{r`x = 0`}</M> into <M>{r`(1 + x)^{1/x}`}</M> and you get 1 to the power of one over zero, which means nothing. Yet just beside 0 the function is perfectly calm. What
           is it heading for?</>}
@@ -223,8 +222,8 @@ export default function LimitsPage() {
         <Practice accent={LIME} problems={LIMIT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/functions-and-growth", label: <>← Functions: shape, inverse and growth</> }}
-          next={{ href: "/learn/math-foundations/derivatives", label: <>Next up · Derivatives: the rate of change →</> }}
+          prev={{ href: "/learn/math-foundations/functions-and-growth", label: "Functions: shape, inverse and growth" }}
+          next={{ href: "/learn/math-foundations/derivatives", label: "Derivatives: the rate of change" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a <Link href="/learn/math-foundations/derivatives" style={link}>derivative</Link> is a limit of the form <M>{r`\tfrac00`}</M>. And where the sigmoid&rsquo;s limits are

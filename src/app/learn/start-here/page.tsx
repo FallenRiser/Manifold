@@ -14,8 +14,7 @@ export default function StartHerePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Start here", color: ACCENT }, { label: "No prerequisites", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Start here", "Beginner"]}
         title={<>You already do machine learning</>}
         intro={<>
           Before a single definition or symbol, you&rsquo;re going to train a model with your
@@ -85,7 +84,10 @@ export default function StartHerePage() {
           and the million-knob version is a difference of degree, not of kind.
         </Callout>
 
-        <PrevNext next={{ href: "/learn/start-here/three-kinds-of-learning", label: <>Next up · The three kinds of learning →</> }} />
+        <PrevNext
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/start-here/three-kinds-of-learning", label: "The three kinds of learning" }}
+        />
       </div>
     </article>
   );

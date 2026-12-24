@@ -15,8 +15,7 @@ export default function ConsistencyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Theory"]}
         title={<>Consistency of k-NN</>}
         intro={<>
           1-NN gets within a factor of two of optimal but never actually reaches it. The remarkable fact is
@@ -135,7 +134,10 @@ export default function ConsistencyPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-1-nn-error-bound", label: <>← The 1-NN error bound</> }} next={{ href: "/learn/k-nearest-neighbors/k-nn-as-non-parametric-estimation", label: <>Next up · k-NN as non-parametric estimation →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-1-nn-error-bound", label: "The 1-NN error bound (Cover & Hart)" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-nn-as-non-parametric-estimation", label: "k-NN as non-parametric estimation" }}
+        />
       </div>
     </article>
   );

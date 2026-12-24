@@ -15,8 +15,7 @@ export default function ChoosingBasesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Choosing the number of bases</>}
         intro={<>
           You know the sweet spot exists — the bottom of the bias–variance U. Now find it without cheating.
@@ -77,7 +76,7 @@ export default function ChoosingBasesPage() {
             default bias toward parsimony when several settings are statistically tied.
           </li>
           <li>
-            <strong>Regularization as a continuous alternative.</strong> Instead of searching integer knot counts,
+            <strong>Regularisation as a continuous alternative.</strong> Instead of searching integer knot counts,
             fix a generous basis and tune a continuous penalty <strong>λ</strong> by the same CV — often easier to
             optimise than a discrete count. That&rsquo;s the next page.
           </li>
@@ -126,8 +125,8 @@ export default function ChoosingBasesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/bias-variance-and-the-degree", label: <>← Bias–variance &amp; the degree</> }}
-          next={{ href: "/learn/polynomial-regression/regularizing-the-basis", label: <>Next up · Regularizing the basis →</> }}
+          prev={{ href: "/learn/polynomial-regression/bias-variance-and-the-degree", label: "Bias–variance & the degree" }}
+          next={{ href: "/learn/polynomial-regression/regularizing-the-basis", label: "Regularising the basis" }}
         />
       </div>
     </article>

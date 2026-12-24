@@ -15,8 +15,7 @@ export default function PacPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Probably approximately correct</>}
         intro={<>The definition that turned machine learning into a mathematical subject. Its power comes from what
           it refuses to promise — and the two words it gives up are both sitting right there in the name.</>}
@@ -99,7 +98,7 @@ export default function PacPage() {
           <p>
             Let&rsquo;s prove something is PAC-learnable rather than just define it. Take{" "}
             <M>{String.raw`\mathcal H`}</M> = conjunctions over <M>d</M> boolean variables (literals may appear
-            plain, negated, or be absent), and assume the realizable case: the true labeling is some conjunction{" "}
+            plain, negated, or be absent), and assume the realisable case: the true labelling is some conjunction{" "}
             <M>{String.raw`c \in \mathcal H`}</M>.
           </p>
           <p>
@@ -153,8 +152,8 @@ export default function PacPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/finite-hypothesis-classes", label: <>← Finite hypothesis classes</> }}
-          next={{ href: "/learn/learning-theory/sample-complexity", label: <>Next up · Sample complexity →</> }}
+          prev={{ href: "/learn/learning-theory/finite-hypothesis-classes", label: "Finite hypothesis classes" }}
+          next={{ href: "/learn/learning-theory/sample-complexity", label: "Sample complexity" }}
         />
       </div>
     </article>

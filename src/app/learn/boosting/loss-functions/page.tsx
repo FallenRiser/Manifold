@@ -16,8 +16,7 @@ export default function LossFunctionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Loss functions &amp; robustness</>}
         intro={<>
           The whole payoff of the gradient reframing is <em>freedom of loss</em>. Because a tree only ever fits
@@ -101,8 +100,8 @@ export default function LossFunctionsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/gbm-regression", label: <>← Gradient boosting for regression</> }}
-          next={{ href: "/learn/boosting/gbm-classification", label: <>Next up · Gradient boosting for classification →</> }}
+          prev={{ href: "/learn/boosting/gbm-regression", label: "Gradient boosting for regression" }}
+          next={{ href: "/learn/boosting/gbm-classification", label: "Gradient boosting for classification" }}
         />
       </div>
     </article>

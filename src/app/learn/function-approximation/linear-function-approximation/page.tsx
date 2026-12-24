@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { FA_SETUP } from "@/lib/runtimeSetup";
-import { TileCoding, GeneralisationFootprint } from "@/components/figures/fa/TileCoding";
+import { GeneralisationFootprint } from "@/components/figures/fa/TileCoding";
 
 export const metadata = {
   title: "Linear function approximation — Manifold",
@@ -18,8 +18,7 @@ export default function LinearFunctionApproximation() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Linear function approximation</>}
         intro={<>Before neural networks, the case that can actually be understood: a value that is a weighted sum
           of features. Linear sounds like a limitation. It is really a choice to put all the cleverness into the
@@ -168,8 +167,8 @@ Fourier            6   0.0079            1.4`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/gradient-descent-on-values", label: <>← Gradient descent on values</> }}
-          next={{ href: "/learn/function-approximation/state-aggregation", label: <>Next · The resolution dial →</> }}
+          prev={{ href: "/learn/function-approximation/gradient-descent-on-values", label: "Gradient descent on values" }}
+          next={{ href: "/learn/function-approximation/state-aggregation", label: "The resolution dial" }}
         />
       </div>
     </article>

@@ -25,8 +25,7 @@ export default function DependenciesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Functional dependencies</>}
         intro={<>Two orders, one customer. One row says she lives in Leeds, the other says York. You can&rsquo;t tell which is right, but you know that a rule was broken. Which rule?</>}
       />
@@ -305,8 +304,8 @@ export default function DependenciesPage() {
         <Practice accent={SKY} problems={DEPENDENCY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/nested-queries", label: <>← SQL: nested and correlated queries</> }}
-          next={{ href: "/learn/databases/finding-keys", label: <>Next up · Finding every key →</> }}
+          prev={{ href: "/learn/databases/nested-queries", label: "SQL: nested and correlated queries" }}
+          next={{ href: "/learn/databases/finding-keys", label: "Finding every key" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: in a training table, look hard at a column that determines the target. An id does that, and so does a column somebody filled in after the result was known. See{" "}

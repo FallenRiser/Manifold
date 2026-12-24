@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -8,13 +7,12 @@ import { GRIDWORLD_SETUP } from "@/lib/runtimeSetup";
 import { GpiLoop } from "@/components/figures/planning/PlanningDiagrams";
 
 export const metadata = {
-  title: "Generalized policy iteration — Manifold",
+  title: "Generalised policy iteration — Manifold",
   description:
     "The umbrella idea over all of dynamic programming: let evaluation and improvement interact in any interleaving at all, and they converge together to the joint fixed point — the optimal value function and policy.",
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GeneralizedPolicyIteration() {
   const code = `import numpy as np
@@ -43,13 +41,12 @@ show(V)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
-        title={<>Generalized policy iteration</>}
+        chips={["Reinforcement learning", "Theory"]}
+        title={<>Generalised policy iteration</>}
         intro={<>Step back from the two named algorithms and you see one pattern behind everything: two processes,
           evaluation and improvement, endlessly nudging a value function and a policy toward agreement. It almost
           does not matter how you interleave them — run them in any proportion, in any order, even at random, and
-          they converge together. That umbrella idea is called generalized policy iteration, and it is the real
+          they converge together. That umbrella idea is called generalised policy iteration, and it is the real
           content of the chapter.</>}
       />
 
@@ -123,14 +120,14 @@ show(V)`;
 
         <p>
           That one condition — <strong>keep backing up every state often enough</strong> — is the thread through the
-          next three pages. Asynchronous DP relaxes the &ldquo;whole sweep at once&rdquo; assumption; prioritized
+          next three pages. Asynchronous DP relaxes the &ldquo;whole sweep at once&rdquo; assumption; prioritised
           sweeping chooses the order cleverly; modified policy iteration tunes how much evaluation to do. All are GPI
           with a smart schedule.
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/planning/from-values-to-a-plan", label: <>← From values to a plan</> }}
-          next={{ href: "/learn/planning/asynchronous-dp", label: <>Next · Asynchronous dynamic programming →</> }}
+          prev={{ href: "/learn/planning/from-values-to-a-plan", label: "From values to a plan" }}
+          next={{ href: "/learn/planning/asynchronous-dp", label: "Asynchronous dynamic programming" }}
         />
       </div>
     </article>

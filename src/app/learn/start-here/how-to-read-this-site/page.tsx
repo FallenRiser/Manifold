@@ -11,8 +11,7 @@ export default function HowToReadPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Start here", color: ACCENT }]}
-        time="about 5 minutes"
+        chips={["Start here", "Beginner"]}
         title={<>How to read this site</>}
         intro={<>
           Manifold has a few kinds of furniture you&rsquo;ll see on every page. Two minutes on
@@ -73,8 +72,8 @@ export default function HowToReadPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/start-here/every-model-is-three-choices", label: <>← Every model is three choices</> }}
-          next={{ href: "/learn/start-here/pick-your-path", label: <>Next up · Pick your path →</> }}
+          prev={{ href: "/learn/start-here/every-model-is-three-choices", label: "Every model is three choices" }}
+          next={{ href: "/learn/start-here/pick-your-path", label: "Pick your path" }}
         />
       </div>
     </article>

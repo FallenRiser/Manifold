@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ActionValueFunction() {
   const code = `import numpy as np
@@ -35,8 +33,7 @@ print("V(6) =", round(V[6], 1), " -> best action(s):", [ACTIONS[a] for a in np.f
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The action-value function</>}
         intro={<>State-value tells you how good it is to <em>be</em> somewhere. But to act, you need something
           finer: how good is it to <em>take a particular action</em> here? That is the action-value function{" "}
@@ -153,8 +150,8 @@ V(6) = -20.0  -> best action(s): ['down', 'left']`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/state-value-function", label: <>← The state-value function</> }}
-          next={{ href: "/learn/markov-decision-processes/bellman-expectation", label: <>Next · The Bellman expectation equation →</> }}
+          prev={{ href: "/learn/markov-decision-processes/state-value-function", label: "The state-value function" }}
+          next={{ href: "/learn/markov-decision-processes/bellman-expectation", label: "The Bellman expectation equation" }}
         />
       </div>
     </article>

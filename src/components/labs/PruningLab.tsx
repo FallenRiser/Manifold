@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 // Real cost-complexity (weakest-link) pruning, played on a slider. Grow a full
 // tree on noisy 2-D data, then repeatedly collapse the internal node with the

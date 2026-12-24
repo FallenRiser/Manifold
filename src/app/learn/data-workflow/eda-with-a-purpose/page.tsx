@@ -8,7 +8,7 @@ export const metadata = {
     "Exploratory analysis is not a gallery of plots. It is a list of questions whose answers change what you do next — and any plot that cannot change a decision is decoration.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const QUESTIONS: { q: string; changes: string }[] = [
@@ -54,8 +54,7 @@ export default function EdaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Meeting the data", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
-        time="about 7 minutes"
+        chips={["The data workflow", "Core idea"]}
         title={<>EDA with a purpose</>}
         intro={<>Exploratory data analysis has a bad habit of becoming a gallery — thirty histograms, a correlation
           heatmap nobody reads, and no decision made. The fix is to arrive with questions.</>}
@@ -84,7 +83,7 @@ export default function EdaPage() {
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {QUESTIONS.map((q, i) => (
             <div key={q.q} style={{ display: "flex", gap: 11, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
-              <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: SKY, flexShrink: 0, width: 14 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: AMBER, flexShrink: 0, width: 14 }}>{i + 1}</div>
               <div>
                 <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.5 }}>{q.q}</div>
                 <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5, marginTop: 2 }}>Changes {q.changes}.</div>
@@ -95,7 +94,7 @@ export default function EdaPage() {
 
         <CodeBlock fromScratch={CODE} />
 
-        <Callout color={SKY} title={<>Do this before you plot anything</>}>
+        <Callout color={AMBER} title={<>Do this before you plot anything</>}>
           Every one of those eight answers is a printed number, not a chart. Charts are for the follow-up — once
           a number has told you <em>where</em> to look, a picture is far better than a number at telling you{" "}
           <em>what shape the problem has</em>. Reversing the order is how people end up with forty plots and no
@@ -132,8 +131,8 @@ export default function EdaPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/the-framing-contract", label: <>← The framing contract</> }}
-          next={{ href: "/learn/data-workflow/one-variable-at-a-time", label: <>Next up · One variable at a time →</> }}
+          prev={{ href: "/learn/data-workflow/the-framing-contract", label: "The framing contract" }}
+          next={{ href: "/learn/data-workflow/one-variable-at-a-time", label: "One variable at a time" }}
         />
       </div>
     </article>

@@ -21,8 +21,7 @@ export default function ResetStepContract() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Beginner"]}
         title={<>The reset/step contract</>}
         intro={<>An environment can be anything — a boat, a forest fire, a boss fight — but from the agent&rsquo;s side
           it is only ever two methods. Get their shape right and everything else in this track plugs in. Get it
@@ -206,8 +205,8 @@ LeakySail
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments", label: <>← Every track handed you a world</> }}
-          next={{ href: "/learn/building-environments/terminated-vs-truncated", label: <>Next · Terminated vs truncated →</> }}
+          prev={{ href: "/learn/building-environments", label: "Every track handed you a world" }}
+          next={{ href: "/learn/building-environments/terminated-vs-truncated", label: "Terminated vs truncated" }}
         />
       </div>
     </article>
@@ -271,5 +270,3 @@ const pre: React.CSSProperties = {
   overflowX: "auto",
   fontFamily: "ui-monospace, monospace",
 };
-const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--ink)" };
-const td: React.CSSProperties = { padding: "8px 12px", color: "var(--muted)", lineHeight: 1.5 };

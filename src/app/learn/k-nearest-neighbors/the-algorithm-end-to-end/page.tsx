@@ -12,8 +12,7 @@ export default function AlgorithmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The algorithm, end to end</>}
         intro={<>
           You&rsquo;ve seen the intuition and the failure of 1-NN. Here is the complete k-NN algorithm, written
@@ -59,7 +58,7 @@ export default function AlgorithmPage() {
 
         <h2>The complete implementation</h2>
         <p>
-          Unlike most algorithms, you can read the whole thing at once — no optimizer, no training loop:
+          Unlike most algorithms, you can read the whole thing at once — no optimiser, no training loop:
         </p>
         <CodeBlock setup={KNN_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
@@ -76,7 +75,10 @@ export default function AlgorithmPage() {
           averaging for numbers — and then we&rsquo;ll render the boundary the algorithm draws.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/from-1-nn-to-k-nn", label: <>← From 1-NN to k-NN</> }} next={{ href: "/learn/k-nearest-neighbors/classification-by-majority-vote", label: <>Next up · Classification by majority vote →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/from-1-nn-to-k-nn", label: "From 1-NN to k-NN" }}
+          next={{ href: "/learn/k-nearest-neighbors/classification-by-majority-vote", label: "Classification by majority vote" }}
+        />
       </div>
     </article>
   );

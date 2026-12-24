@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { PruningLab } from "@/components/labs/PruningLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -19,8 +18,7 @@ export default function CostComplexityPruningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Cost-complexity pruning</>}
         intro={<>
           Post-pruning takes the opposite bet from early stopping: let the tree overgrow, then charge it rent.
@@ -161,8 +159,8 @@ final = DecisionTreeClassifier(random_state=0, ccp_alpha=best_alpha).fit(X_train
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/pre-pruning", label: <>← Pre-pruning: the stopping knobs</> }}
-          next={{ href: "/learn/decision-trees/the-algorithm-family", label: <>Next up · The algorithm family: ID3, C4.5, CHAID →</> }}
+          prev={{ href: "/learn/decision-trees/pre-pruning", label: "Pre-pruning: the stopping knobs" }}
+          next={{ href: "/learn/decision-trees/by-hand", label: "Decision trees by hand" }}
         />
       </div>
     </article>

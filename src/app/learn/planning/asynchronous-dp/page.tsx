@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AsynchronousDP() {
   const code = `import numpy as np
@@ -46,8 +44,7 @@ print("in-place, reverse 15..0   :", in_place(range(nS - 1, -1, -1)), "sweeps")`
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Asynchronous dynamic programming</>}
         intro={<>Every algorithm so far updated all states together, each sweep reading only the <em>previous</em>{" "}
           sweep&rsquo;s values. That lockstep is a convenience, not a requirement. If you update states one at a time
@@ -106,7 +103,7 @@ in-place, reverse 15..0   : 2 sweeps`}</CodeOutput>
 
         <h2>The freedom, and its one rule</h2>
         <p>
-          Asynchronous DP takes generalized policy iteration to its logical end: you may back up{" "}
+          Asynchronous DP takes generalised policy iteration to its logical end: you may back up{" "}
           <em>any single state at any time</em>, in any order, using whatever values are currently stored — no full
           sweeps required. This is what makes DP practical at scale, because you can focus computation on the states
           that matter and skip re-touching states that have already settled. The one non-negotiable condition is the
@@ -115,7 +112,7 @@ in-place, reverse 15..0   : 2 sweeps`}</CodeOutput>
         <MathBlock>{String.raw`\text{convergence to } V^* \iff \text{every state is backed up infinitely often (none starved forever).}`}</MathBlock>
         <p>
           As long as you keep coming back to every state, you can be as opportunistic as you like about order and
-          frequency. That freedom is precisely what the next page — prioritized sweeping — exploits, by spending
+          frequency. That freedom is precisely what the next page — prioritised sweeping — exploits, by spending
           updates where they do the most good.
         </p>
 
@@ -148,8 +145,8 @@ in-place, reverse 15..0   : 2 sweeps`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/planning/generalized-policy-iteration", label: <>← Generalized policy iteration</> }}
-          next={{ href: "/learn/planning/prioritized-sweeping", label: <>Next · Prioritized sweeping →</> }}
+          prev={{ href: "/learn/planning/generalized-policy-iteration", label: "Generalised policy iteration" }}
+          next={{ href: "/learn/planning/prioritized-sweeping", label: "Prioritised sweeping" }}
         />
       </div>
     </article>

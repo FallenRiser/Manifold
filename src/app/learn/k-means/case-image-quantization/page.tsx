@@ -5,18 +5,17 @@ import { LineChart } from "@/components/figures/kmeans/KmeansCharts";
 import { QUANTIZE } from "@/components/figures/kmeans/data.generated";
 
 export const metadata = {
-  title: "Case A: image colour quantization — Manifold",
+  title: "Case A: image colour quantisation — Manifold",
   description:
-    "A full worked case: reduce an image to k colours by clustering its pixels in RGB space. k-means as a vector quantizer, end to end — including why the centroids ARE the compressed palette.",
+    "A full worked case: reduce an image to k colours by clustering its pixels in RGB space. k-means as a vector quantiser, end to end — including why the centroids ARE the compressed palette.",
 };
 
 export default function CaseImagePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "In the wild · Case A", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
-        title={<>Case A: image colour quantization</>}
+        chips={["Clustering", "Case study"]}
+        title={<>Case A: image colour quantisation</>}
         intro={<>
           Our first real case is the cleanest possible use of k-means — no labels, no choosing-k agony, just
         the algorithm doing exactly what its objective says. Reduce an image to <em>k</em> colours by
@@ -29,7 +28,7 @@ export default function CaseImagePage() {
         <p>
           An image is a grid of pixels, and each pixel is a point in 3-D <strong>RGB space</strong> —
           coordinates (R, G, B), each 0–255. A photo can contain tens of thousands of distinct
-          colours. <strong>Colour quantization</strong> asks: replace them with just <em>k</em> colours so
+          colours. <strong>Colour quantisation</strong> asks: replace them with just <em>k</em> colours so
           the image still looks right. That is precisely k-means — find <em>k</em> centroids in colour
           space, assign each pixel to the nearest, and repaint it with that centroid&rsquo;s colour.
         </p>
@@ -48,7 +47,7 @@ export default function CaseImagePage() {
           <li>
             <strong>The centroids are the product.</strong> The <em>k</em> centroids are a learned colour
             <strong> palette</strong>; storing palette + per-pixel index is far smaller than full RGB. This
-            is <em>vector quantization</em>, and it underpins indexed-colour formats like GIF and PNG-8.
+            is <em>vector quantisation</em>, and it underpins indexed-colour formats like GIF and PNG-8.
           </li>
         </ul>
 
@@ -79,7 +78,7 @@ export default function CaseImagePage() {
 
         <Callout color="var(--c-clustering)" title={<>The takeaway</>}>
           This is k-means with the training wheels on, and it&rsquo;s a perfect mental model: <em>centroids
-            are representatives</em>. Compression, codebook learning, and quantizing neural-network weights
+            are representatives</em>. Compression, codebook learning, and quantising neural-network weights
             all use exactly this &ldquo;cluster, then replace each point with its centroid&rdquo; move. When the
             geometry fits and you just need representative points, k-means is unbeatable for the effort.
         </Callout>
@@ -108,7 +107,10 @@ export default function CaseImagePage() {
             bit per pixel. That curve is the entire engineering decision.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/when-to-use-k-means", label: <>← When to use k-means</> }} next={{ href: "/learn/k-means/case-customer-segmentation", label: <>Next up · Case B: customer segmentation →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/when-to-use-k-means", label: "When to use k-means" }}
+          next={{ href: "/learn/k-means/case-customer-segmentation", label: "Case B: customer segmentation" }}
+        />
       </div>
     </article>
   );

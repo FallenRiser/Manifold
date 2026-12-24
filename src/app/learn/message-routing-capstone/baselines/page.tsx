@@ -58,8 +58,7 @@ export default function BaselinesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>Baselines: the bar before the model</>}
         intro={<>
           A score means something only next to what the cheapest alternative scores. Two alternatives are always
@@ -223,8 +222,8 @@ export default function BaselinesPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/the-metric`, label: <>← The metric, on the right posts</> }}
-          next={{ href: `${R}/naive-bayes`, label: <>Next up · Naive Bayes →</> }}
+          prev={{ href: "/learn/message-routing-capstone/the-metric", label: "The metric, on the right posts" }}
+          next={{ href: "/learn/message-routing-capstone/naive-bayes", label: "Naive Bayes" }}
         />
       </div>
     </article>

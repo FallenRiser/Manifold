@@ -23,8 +23,7 @@ export default function ComparisonPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 8 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>k-means vs DBSCAN, GMM, hierarchical</>}
         intro={<>
           k-Means is one option in a toolkit. Three alternatives cover most of what it can&rsquo;t — each makes a
@@ -145,7 +144,10 @@ export default function ComparisonPage() {
             real cost, and it is the reason k-means remains the default despite losing every column.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/the-failure-mode-gallery", label: <>← The failure-mode gallery</> }} next={{ href: "/learn/k-means/k-medoids", label: <>Next up · k-medoids (PAM) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-failure-mode-gallery", label: "The failure-mode gallery" }}
+          next={{ href: "/learn/k-means/hierarchical-clustering", label: "Hierarchical clustering" }}
+        />
       </div>
     </article>
   );

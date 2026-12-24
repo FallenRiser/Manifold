@@ -13,8 +13,7 @@ export default function LossSurfacePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 10 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>The loss surface</>}
         intro={<>
           This is the big one — the idea that powers almost every model you&rsquo;ll ever train.
@@ -99,7 +98,10 @@ export default function LossSurfacePage() {
             it here on a simple bowl and you&rsquo;ve met the engine under all of it.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/why-squared-error", label: <>← Why squared error?</> }} next={{ href: "/learn/linear-regression/what-best-means", label: <>Next up · What best means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/why-squared-error", label: "Why squared error?" }}
+          next={{ href: "/learn/linear-regression/what-best-means", label: "What best means" }}
+        />
       </div>
     </article>
   );

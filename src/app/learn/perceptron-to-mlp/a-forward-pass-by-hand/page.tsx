@@ -23,8 +23,7 @@ export default function ForwardPassByHandPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The forward pass", color: CORAL }, { label: "Tier 1 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>A forward pass by hand</>}
         intro={<>Everything in the last three pages, executed on paper with pencil-friendly numbers. It is worth
           doing once, because the thing that stops being mysterious is not the arithmetic — it is realising there
@@ -217,8 +216,8 @@ loss if y=0: 3.4522`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/the-output-layer", label: <>← The output layer is chosen by the task</> }}
-          next={{ href: "/learn/perceptron-to-mlp/from-the-rule-to-a-loss", label: <>Next up · From the rule to a loss →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/the-output-layer", label: "The output layer is chosen by the task" }}
+          next={{ href: "/learn/perceptron-to-mlp/from-the-rule-to-a-loss", label: "From the rule to a loss" }}
         />
       </div>
     </article>

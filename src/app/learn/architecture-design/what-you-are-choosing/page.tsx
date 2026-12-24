@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Quiz } from "@/components/Quiz";
 import { ARCH_SETUP } from "@/lib/runtimeSetup";
-import { NetworkDiagram, NetworkPair } from "@/components/figures/arch/NetworkDiagram";
+import { NetworkPair } from "@/components/figures/arch/NetworkDiagram";
 
 export const metadata = {
   title: "What you are actually choosing — Manifold",
@@ -32,11 +32,7 @@ for hidden in [(32, 32), (64,) * 8]:
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-rl)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What you are actually choosing</>}
         intro={<>Every learner&rsquo;s first question is &ldquo;how many layers, how many neurons?&rdquo; The
           answer begins with a correction: those are not the quantities you care about. They are knobs that
@@ -246,8 +242,8 @@ for hidden in [(32, 32), (64,) * 8]:
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design", label: <>&#8592; Architecture design</> }}
-          next={{ href: "/learn/architecture-design/parameters-and-cost", label: <>Next up &middot; Parameters, and what they cost &#8594;</> }}
+          prev={{ href: "/learn/architecture-design", label: "Architecture is a search, not a guess" }}
+          next={{ href: "/learn/architecture-design/parameters-and-cost", label: "Parameters, and what they cost" }}
         />
       </div>
     </article>

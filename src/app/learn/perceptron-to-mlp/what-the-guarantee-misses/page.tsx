@@ -19,8 +19,7 @@ export default function GuaranteeMissesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The unit", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What the guarantee does <em>not</em> cover</>}
         intro={<>&ldquo;It is guaranteed to converge&rdquo; is one of those sentences that stops people reading the
           next clause. The next clause is the entire story, and it is the reason the field spent the 1970s doing
@@ -180,8 +179,8 @@ last 40 updates: min=0.2917 max=0.7083 mean=0.5083`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/the-learning-rule", label: <>← The perceptron learning rule</> }}
-          next={{ href: "/learn/perceptron-to-mlp/the-xor-problem", label: <>Next up · The XOR problem →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/the-learning-rule", label: "The perceptron learning rule" }}
+          next={{ href: "/learn/perceptron-to-mlp/the-xor-problem", label: "The XOR problem" }}
         />
       </div>
     </article>

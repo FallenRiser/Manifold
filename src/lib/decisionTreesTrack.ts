@@ -33,6 +33,7 @@ export const DECISION_TREES_TRACK: TrackChapter[] = [
       { title: "How a tree overfits", href: "/learn/decision-trees/how-trees-overfit" },
       { title: "Pre-pruning: the stopping knobs", href: "/learn/decision-trees/pre-pruning" },
       { title: "Cost-complexity pruning", href: "/learn/decision-trees/cost-complexity-pruning" },
+      { title: "Decision trees by hand", href: "/learn/decision-trees/by-hand" },
     ],
   },
   {

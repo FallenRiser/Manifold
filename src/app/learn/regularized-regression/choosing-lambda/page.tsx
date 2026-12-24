@@ -15,13 +15,12 @@ export default function ChoosingLambdaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Choosing λ</>}
         intro={<>
           Ridge has exactly one hyperparameter, and everything rides on it. The catch: you can&rsquo;t pick it from
         the training data, because the training error only ever gets <em>worse</em> as λ grows. You need an
-        estimate of <em>generalization</em>.
+        estimate of <em>generalisation</em>.
         </>}
       />
 
@@ -37,7 +36,7 @@ export default function ChoosingLambdaPage() {
 
         <h2>Cross-validation: the standard answer</h2>
         <p>
-          k-fold cross-validation estimates that generalization error for each candidate λ:
+          k-fold cross-validation estimates that generalisation error for each candidate λ:
         </p>
         <ol style={ol}>
           <li>Split the training data into <M>{String.raw`k`}</M> folds (5 or 10 is typical).</li>
@@ -55,15 +54,15 @@ export default function ChoosingLambdaPage() {
 
         <Callout color="var(--c-regression)" title={<>Practical tips</>}>
           Search λ on a <strong>log scale</strong> (e.g. <M>{String.raw`10^{-3}`}</M> to <M>{String.raw`10^{3}`}</M>) —
-            it spans orders of magnitude. Always <strong>standardize features first</strong>, or the penalty
+            it spans orders of magnitude. Always <strong>standardise features first</strong>, or the penalty
             hits large-scale features unfairly (its own page). And consider the <strong>one-standard-error
             rule</strong>: rather than the exact CV minimum, pick the simplest model (largest λ) within one
-            standard error of it, for a more robust, slightly more regularized choice.
+            standard error of it, for a more robust, slightly more regularised choice.
         </Callout>
 
         <h2>Other selection criteria</h2>
         <ul style={ul}>
-          <li><strong>Leave-one-out CV (LOOCV)</strong> — ridge has a famous closed form (Generalized Cross-Validation, GCV) that gives LOOCV error almost for free, no refitting per fold.</li>
+          <li><strong>Leave-one-out CV (LOOCV)</strong> — ridge has a famous closed form (Generalised Cross-Validation, GCV) that gives LOOCV error almost for free, no refitting per fold.</li>
           <li><strong>Information criteria (AIC/BIC)</strong> — use ridge&rsquo;s <em>effective</em> degrees of freedom (a theory-chapter topic) as the complexity term.</li>
           <li><strong>A validation set</strong> — with plenty of data, a single held-out set is simpler than full CV.</li>
         </ul>
@@ -88,7 +87,7 @@ export default function ChoosingLambdaPage() {
               explain: "The L2 penalty hates any single large coefficient, so it splits credit among correlated twins: stable, but no feature selection. That's the Lasso's department.",
             },
             {
-              q: "Skipping standardization before ridge means…",
+              q: "Skipping standardisation before ridge means…",
               options: ["The penalty punishes coefficients unevenly, based on each feature's units", "Nothing — ridge is scale-invariant", "The closed form stops existing"],
               answer: 0,
               explain: "A coefficient's size depends on its feature's scale, and the penalty only sees size. Measured in millimetres vs kilometres, the same real effect gets penalised a million times harder.",
@@ -96,7 +95,10 @@ export default function ChoosingLambdaPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/ridge-and-multicollinearity", label: <>← Ridge &amp; multicollinearity</> }} next={{ href: "/learn/regularized-regression/the-lasso", label: <>Next up · The Lasso →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/ridge-and-multicollinearity", label: "Ridge & multicollinearity" }}
+          next={{ href: "/learn/regularized-regression/the-lasso", label: "The Lasso" }}
+        />
       </div>
     </article>
   );

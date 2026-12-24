@@ -7,7 +7,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 export const metadata = {
   title: "The learning rate & shrinkage — Manifold",
   description:
-    "Shrinkage — multiplying every tree by a small learning rate — is the single most important regularizer in gradient boosting. Small steps and many trees generalise better than big steps and few; the learning rate and the tree count trade off directly.",
+    "Shrinkage — multiplying every tree by a small learning rate — is the single most important regulariser in gradient boosting. Small steps and many trees generalise better than big steps and few; the learning rate and the tree count trade off directly.",
 };
 
 const TREES = "var(--c-trees)";
@@ -16,8 +16,7 @@ export default function ShrinkagePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>The learning rate &amp; shrinkage</>}
         intro={<>
           A forest has essentially one knob (how many trees) and cannot overfit by turning it up. Boosting has
@@ -38,7 +37,7 @@ export default function ShrinkagePage() {
           <M>{String.raw`\nu = 0.1`}</M> each tree contributes only a tenth of its correction, so no single tree
           can commandeer the model; progress is slow, steady, and far less prone to chasing noise. Shrinkage is a{" "}
           <strong> deliberate under-correction at every step</strong>, and it is the closest thing boosting has to
-          a master regularizer.
+          a master regulariser.
         </p>
 
         <h2>The rate–trees trade-off, measured</h2>
@@ -91,8 +90,8 @@ export default function ShrinkagePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/gbm-classification", label: <>← Gradient boosting for classification</> }}
-          next={{ href: "/learn/boosting/stochastic", label: <>Next up · Stochastic gradient boosting →</> }}
+          prev={{ href: "/learn/boosting/gbm-classification", label: "Gradient boosting for classification" }}
+          next={{ href: "/learn/boosting/stochastic", label: "Stochastic gradient boosting" }}
         />
       </div>
     </article>

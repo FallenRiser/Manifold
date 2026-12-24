@@ -8,7 +8,7 @@ export const metadata = {
     "The whole pillar as one ordered procedure, with the measured cost of skipping each step — from 0.62 of R² for a random split on time-ordered data down to the steps whose cost is zero.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 type Step = { n: number; title: string; body: React.ReactNode; cost?: string };
@@ -74,7 +74,7 @@ const STEPS: Step[] = [
   {
     n: 11,
     title: "Let the evidence choose the next action",
-    body: <>Converged curves mean features or a different model. A wide, closing gap means data or regularization. Wrong labels mean fix the labels. Identical rows with different outcomes mean you are at the floor.</>,
+    body: <>Converged curves mean features or a different model. A wide, closing gap means data or regularisation. Wrong labels mean fix the labels. Identical rows with different outcomes mean you are at the floor.</>,
   },
   {
     n: 12,
@@ -87,8 +87,7 @@ export default function PlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 9 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>The workflow playbook</>}
         intro={<>The whole pillar as one ordered procedure — and, where we measured it, the cost of skipping each
           step. It is deliberately last: a checklist you can derive is a tool, and a checklist you cannot is a
@@ -99,7 +98,7 @@ export default function PlaybookPage() {
         <div style={{ display: "grid", gap: 10, margin: "1.4rem 0" }}>
           {STEPS.map((s) => (
             <div key={s.n} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 14px" }}>
-              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: SKY, flexShrink: 0, width: 22 }}>{s.n}</div>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: AMBER, flexShrink: 0, width: 22 }}>{s.n}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 3 }}>{s.title}</div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>{s.body}</div>
@@ -124,7 +123,7 @@ export default function PlaybookPage() {
           model was chosen, and none of them raised an error.</strong> That is the pillar in one paragraph.
         </p>
 
-        <Callout color={SKY} title={<>The one-sentence version</>}>
+        <Callout color={AMBER} title={<>The one-sentence version</>}>
           <strong>Decide what the model is being asked and what it is allowed to know — then let the errors, not
           your instincts, choose what you do next.</strong> The first clause is chapters one to five. The second
           is chapters six and seven. Everything else is detail.
@@ -150,7 +149,7 @@ export default function PlaybookPage() {
         </p>
 
         <Quiz
-          accent={SKY}
+          accent={AMBER}
           title="Final test · the whole pillar"
           questions={[
             {
@@ -158,7 +157,7 @@ export default function PlaybookPage() {
               options: [
                 "Whether the production feature pipeline matches the training one",
                 "What the split was, and whether it simulated deployment",
-                "Whether the model is overfitting and needs more regularization",
+                "Whether the model is overfitting and needs more regularisation",
               ],
               answer: 1,
               explain: <>The offline-to-production gap is the signature of a split that did not simulate deployment, and the two largest measured effects in this pillar are both splits — 0.62 of R² for temporal and 0.52 for group. Training/serving skew is a real second candidate and worth checking next. Overfitting is the wrong hypothesis entirely: it depresses held-out scores rather than inflating them, so it cannot explain a good offline number.</>,
@@ -197,8 +196,8 @@ export default function PlaybookPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/feedback-loops", label: <>← Feedback loops</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone", label: <>See it run end to end · The asteroid capstone →</> }}
+          prev={{ href: "/learn/data-workflow/feedback-loops", label: "Feedback loops" }}
+          next={{ href: "/learn/evaluation", label: "Evaluation and metrics", lead: "Next track:" }}
         />
       </div>
     </article>

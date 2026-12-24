@@ -5,7 +5,7 @@ import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Case A: Startup Revenue — Manifold",
+  title: "Case A: startup revenue — Manifold",
   description: "A clean, simple linear-regression case study that walks the full workflow end to end: framing, EDA, fitting, diagnostics, and interpretation.",
 };
 
@@ -110,9 +110,8 @@ export default function StartupRevenueCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild", color: "var(--good)" }]}
-        time="Case A · ~10 min"
-        title={<>Case A: Startup revenue</>}
+        chips={["Regression", "Case study"]}
+        title={<>Case A: startup revenue</>}
         intro={<>
           We start clean and simple — so the <em>shape</em> of the whole workflow is easy to see.
         Frame it, look at it, fit it, check it, explain it. Cases B and C bring the mess.
@@ -262,7 +261,10 @@ export default function StartupRevenueCasePage() {
           </p>
         </div>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/end-to-end-worked-case", label: <>← Overview</> }} next={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: <>Case B: House prices →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/end-to-end-worked-case", label: "End-to-end: Overview" }}
+          next={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: "Case B: house prices" }}
+        />
       </div>
     </article>
   );

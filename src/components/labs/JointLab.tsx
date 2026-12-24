@@ -54,7 +54,7 @@ export function JointLab() {
               <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 3 }}>given X = {i}</div>
               <div style={{ display: "flex", gap: 3, height: 25 }}>
                 {row.map((v, j) => (
-                  <span key={j} title={`Y = ${j}: ${(100 * v).toFixed(0)}%`} style={{ width: `${100 * v}%`, minWidth: 0, borderRadius: 6, overflow: "hidden", background: ["var(--mark-fundamentals)", "var(--mark-regression)", "var(--mark-neural)"][j], color: "var(--surface)", font: "600 12.5px/25px ui-monospace, monospace", textAlign: "center", transition: "width var(--t-3) var(--glide)" }}>{v > 0.13 ? `${(100 * v).toFixed(0)}%` : ""}</span>
+                  <span key={j} title={`Y = ${j}: ${(100 * v).toFixed(0)}%`} style={{ width: `${100 * v}%`, minWidth: 0, borderRadius: 6, overflow: "hidden", background: ["var(--mark-fundamentals)", "var(--mark-regression)", "var(--mark-neural)"][j], color: ["var(--on-fundamentals)", "var(--surface)", "var(--on-neural)"][j], font: "600 12.5px/25px ui-monospace, monospace", textAlign: "center", transition: "width var(--t-3) var(--glide)" }}>{v > 0.13 ? `${(100 * v).toFixed(0)}%` : ""}</span>
                 ))}
               </div>
             </div>

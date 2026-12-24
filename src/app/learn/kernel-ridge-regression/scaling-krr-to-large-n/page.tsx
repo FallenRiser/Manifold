@@ -14,8 +14,7 @@ export default function ScalingKrrPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in practice", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Scaling KRR to large n</>}
         intro={<>
           The <Link href="/learn/kernel-ridge-regression/the-computational-cost" style={inlineLink}>cost page</Link>{" "}
@@ -116,7 +115,10 @@ export default function ScalingKrrPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/kernel-ridge-vs-svr-vs-linear", label: <>← Kernel ridge vs SVR vs linear</> }} next={{ href: "/learn/kernel-ridge-regression/worked-example", label: <>Next up · A worked example →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/kernel-ridge-vs-svr-vs-linear", label: "Kernel ridge vs SVR vs linear" }}
+          next={{ href: "/learn/kernel-ridge-regression/worked-example", label: "A worked example" }}
+        />
       </div>
     </article>
   );

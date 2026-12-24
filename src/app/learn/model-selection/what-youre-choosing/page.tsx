@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
@@ -9,7 +8,6 @@ export const metadata = {
 };
 
 const ORCHID = "var(--c-theory)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
 const th: React.CSSProperties = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid var(--border-strong)", color: "var(--muted)", fontSize: 12, fontWeight: 500 };
@@ -20,7 +18,7 @@ const ROWS: [React.ReactNode, React.ReactNode][] = [
   [<>Setting <M>{String.raw`\lambda`}</M> in ridge regression</>, <>picking the radius of a ball of allowed weight vectors</>],
   [<>Capping tree depth at 5</>, <>restricting to partitions with at most <M>{String.raw`2^5`}</M> leaves</>],
   [<>Dropping 40 of 60 features</>, <>restricting to functions that ignore those 40 inputs</>],
-  [<>Stopping SGD after 20 epochs</>, <>restricting to what&rsquo;s reachable from the initialization in 20 epochs</>],
+  [<>Stopping SGD after 20 epochs</>, <>restricting to what&rsquo;s reachable from the initialisation in 20 epochs</>],
   [<>Choosing an RBF kernel over a linear one</>, <>swapping the class entirely, for a much richer one</>],
 ];
 
@@ -28,8 +26,7 @@ export default function WhatYoureChoosingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>What you&rsquo;re actually choosing</>}
         intro={<>A short reframing that makes the rest of this pillar coherent. The half-dozen activities you think
           of as separate — tuning, architecture search, feature selection, preprocessing — are one operation wearing
@@ -66,7 +63,7 @@ export default function WhatYoureChoosingPage() {
 
         <Callout color={ORCHID} title={<>Why the reframing pays for itself</>}>
           Because it tells you these choices <strong>cannot be made independently</strong>, which is the single most
-          common tuning mistake. Deepening your trees and weakening your regularization both enlarge{" "}
+          common tuning mistake. Deepening your trees and weakening your regularisation both enlarge{" "}
           <M>{String.raw`\mathcal H`}</M>; doing both at once moves you twice as far as you intended. Adding 200
           engineered features while keeping <M>{String.raw`\lambda`}</M> fixed is not &ldquo;the same model with
           more information&rdquo; — it is a substantially larger class that now needs a stronger penalty to sit in
@@ -104,8 +101,8 @@ export default function WhatYoureChoosingPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection", label: <>← Choosing among models</> }}
-          next={{ href: "/learn/model-selection/approximation-vs-estimation", label: <>Next up · Approximation vs estimation →</> }}
+          prev={{ href: "/learn/model-selection", label: "Choosing among models" }}
+          next={{ href: "/learn/model-selection/approximation-vs-estimation", label: "Approximation vs estimation, in practice" }}
         />
       </div>
     </article>

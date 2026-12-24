@@ -40,8 +40,7 @@ print("vars   (class,feature):\\n", nb.var_.round(3))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Beginner"]}
         title={<>Prior, likelihood, posterior</>}
         intro={<>The last page showed Bayes&rsquo; rule turning a generative model into a decision. Now let&rsquo;s
           name its three pieces — prior, likelihood, posterior — and meet the quiet surprise behind them:{" "}
@@ -161,8 +160,8 @@ print("vars   (class,feature):\\n", nb.var_.round(3))`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/bayes-rule-as-a-classifier", label: <>← Bayes&rsquo; rule as a classifier</> }}
-          next={{ href: "/learn/naive-bayes/generative-vs-discriminative", label: <>Next up · Generative vs discriminative →</> }}
+          prev={{ href: "/learn/naive-bayes/bayes-rule-as-a-classifier", label: "Bayes' rule as a classifier" }}
+          next={{ href: "/learn/naive-bayes/generative-vs-discriminative", label: "Generative vs discriminative" }}
         />
       </div>
     </article>

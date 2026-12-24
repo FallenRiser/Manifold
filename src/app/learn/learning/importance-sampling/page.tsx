@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -50,8 +49,7 @@ print(f"variance ratio OIS/WIS = {ois.var()/wis.var():.1f}x")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Importance sampling</>}
         intro={<>Off-policy learning has a distribution problem: you collect experience under a behaviour policy{" "}
           <M>b</M>, but you want the value of a different target policy <M>\pi</M>. Importance sampling is the classic
@@ -152,12 +150,12 @@ variance ratio OIS/WIS = 42.0x`}</CodeOutput>
           with it because its one-step target <M>{String.raw`\max_{a'}Q(s',a')`}</M> is a property of the next state
           alone — it never needs to correct a whole trajectory&rsquo;s distribution, only to bootstrap off the greedy
           value. That is the quiet elegance of one-step off-policy TD. The price it pays instead is a different one —
-          the <em>maximization bias</em> hiding in that <M>{String.raw`\max`}</M> — which is the next page.
+          the <em>maximisation bias</em> hiding in that <M>{String.raw`\max`}</M> — which is the next page.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/on-policy-vs-off-policy", label: <>← On-policy vs off-policy</> }}
-          next={{ href: "/learn/learning/maximization-bias", label: <>Next · Maximization bias →</> }}
+          prev={{ href: "/learn/learning/on-policy-vs-off-policy", label: "On-policy vs off-policy" }}
+          next={{ href: "/learn/learning/maximization-bias", label: "Maximisation bias" }}
         />
       </div>
     </article>

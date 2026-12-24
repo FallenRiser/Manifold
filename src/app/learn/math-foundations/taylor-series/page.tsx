@@ -27,8 +27,7 @@ export default function TaylorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Series and Taylor expansion</>}
         intro={<>A calculator can only add and multiply. Press the sine key and it still answers, because near any point a smooth function is a polynomial in disguise. How good is the
           disguise?</>}
@@ -222,8 +221,8 @@ export default function TaylorPage() {
         <Practice accent={LIME} problems={TAYLOR_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/continuity-and-differentiability", label: <>← Continuity and differentiability</> }}
-          next={{ href: "/learn/math-foundations/maxima-and-minima", label: <>Next up · Maxima and minima →</> }}
+          prev={{ href: "/learn/math-foundations/continuity-and-differentiability", label: "Continuity and differentiability" }}
+          next={{ href: "/learn/math-foundations/maxima-and-minima", label: "Maxima and minima" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: gradient descent trusts the first two terms of this series, and{" "}

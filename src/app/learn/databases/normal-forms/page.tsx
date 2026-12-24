@@ -26,8 +26,7 @@ export default function NormalFormsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Normal forms</>}
         intro={<>A teacher at the music school gets a new phone number. You change it in one row. Two other rows still have the old one. Which number will you call tomorrow?</>}
       />
@@ -294,8 +293,8 @@ export default function NormalFormsPage() {
         <Practice accent={SKY} problems={NORMAL_FORM_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/finding-keys", label: <>← Finding every key</> }}
-          next={{ href: "/learn/databases/splitting-tables", label: <>Next up · Splitting tables safely →</> }}
+          prev={{ href: "/learn/databases/finding-keys", label: "Finding every key" }}
+          next={{ href: "/learn/databases/splitting-tables", label: "Splitting tables safely" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a table for training a model is usually one wide join, with the facts about a customer or a patient repeated in many rows, and that&rsquo;s on purpose. But divide those rows at random into training and test data, and the

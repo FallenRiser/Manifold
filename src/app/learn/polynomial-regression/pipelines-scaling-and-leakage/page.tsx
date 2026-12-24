@@ -40,8 +40,7 @@ export default function PipelinesLeakagePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Pipelines, scaling &amp; leakage</>}
         intro={<>
           The theory of basis regression is clean; the plumbing is where people quietly get wrong answers. Two
@@ -133,8 +132,8 @@ export default function PipelinesLeakagePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/regularizing-the-basis", label: <>← Regularizing the basis</> }}
-          next={{ href: "/learn/polynomial-regression/when-to-use-basis-regression", label: <>Next up · When to use it →</> }}
+          prev={{ href: "/learn/polynomial-regression/regularizing-the-basis", label: "Regularising the basis" }}
+          next={{ href: "/learn/polynomial-regression/when-to-use-basis-regression", label: "When to use it (vs kernels, trees)" }}
         />
       </div>
     </article>

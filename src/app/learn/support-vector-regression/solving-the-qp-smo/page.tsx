@@ -13,8 +13,7 @@ export default function SmoPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · under the hood", color: "var(--c-regression)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Solving the QP: SMO</>}
         intro={<>
           Kernel ridge ends in a single linear solve. SVR does not — the box constraints turn its{" "}
@@ -111,7 +110,10 @@ export default function SmoPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick", label: <>← The dual &amp; the kernel trick</> }} next={{ href: "/learn/support-vector-regression/kernels-for-svr", label: <>Next up · Kernels for SVR →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick", label: "The dual & the kernel trick" }}
+          next={{ href: "/learn/support-vector-regression/kernels-for-svr", label: "Kernels for SVR" }}
+        />
       </div>
     </article>
   );

@@ -18,8 +18,7 @@ export default function ExpectedSarsa() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 3 · Learn it", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 3 · Learn it"]}
         title={<>Expected SARSA</>}
         intro={<>
           SARSA&rsquo;s update depends on which random next action it happened to sample — so the very same
@@ -124,8 +123,8 @@ At state (1,3) empty, action=down, most-likely next state:
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/sarsa", label: <>← SARSA</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/the-safety-tradeoff", label: <>Next up · The safety trade-off →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/sarsa", label: "SARSA: valuing the policy you run" }}
+          next={{ href: "/learn/warehouse-robot-capstone/the-safety-tradeoff", label: "The safety trade-off" }}
         />
       </div>
     </article>

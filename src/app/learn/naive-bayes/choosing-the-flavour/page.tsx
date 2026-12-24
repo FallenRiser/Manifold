@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const TEAL = "var(--c-classification)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ChoosingTheFlavourPage() {
   const fromScratch = `from sklearn.naive_bayes import GaussianNB
@@ -26,8 +24,7 @@ for name, model in [("Gaussian (wrong)   ", GaussianNB()),
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Choosing the flavour</>}
         intro={<>Three flavours, one idea. Gaussian, Multinomial, and Bernoulli Naive Bayes are the same
           Bayes-rule engine wearing three different likelihoods. Picking the right one is not a matter of taste —
@@ -70,7 +67,7 @@ for name, model in [("Gaussian (wrong)   ", GaussianNB()),
         </div>
         <p style={{ fontSize: 13, color: "var(--muted)" }}> Wine is a 13-feature, 3-class continuous
           problem; the text numbers are from a synthetic two-topic corpus; the Bernoulli figure is
-          median-binarized wine.
+          median-binarised wine.
         </p>
 
         <h2>The one-line rule</h2>
@@ -170,8 +167,8 @@ for name, model in [("Gaussian (wrong)   ", GaussianNB()),
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/bernoulli-nb", label: <>← Bernoulli Naive Bayes</> }}
-          next={{ href: "/learn/naive-bayes/laplace-smoothing", label: <>Next up · Laplace smoothing →</> }}
+          prev={{ href: "/learn/naive-bayes/bernoulli-nb", label: "Bernoulli Naive Bayes" }}
+          next={{ href: "/learn/naive-bayes/laplace-smoothing", label: "Laplace smoothing & the zero-frequency problem" }}
         />
       </div>
     </article>

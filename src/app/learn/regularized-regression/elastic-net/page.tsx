@@ -14,8 +14,7 @@ export default function ElasticNetPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Elastic-net: blending L1 & L2</>}
         intro={<>
           Why choose between Lasso&rsquo;s selection and Ridge&rsquo;s stability when you can have both? Elastic-net adds
@@ -73,7 +72,10 @@ export default function ElasticNetPage() {
         <h2>Elastic-net in code</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/when-the-lasso-struggles", label: <>← When the Lasso struggles</> }} next={{ href: "/learn/regularized-regression/tuning-the-mix", label: <>Next up · Tuning the mix →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/when-the-lasso-struggles", label: "When the Lasso struggles" }}
+          next={{ href: "/learn/regularized-regression/tuning-the-mix", label: "Tuning the mix" }}
+        />
       </div>
     </article>
   );

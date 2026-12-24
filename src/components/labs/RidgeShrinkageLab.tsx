@@ -60,7 +60,7 @@ export function RidgeShrinkageLab() {
     <div style={wrap}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
         <span style={head}>Shrinkage in action</span>
-        <span style={{ fontSize: 11, color: "var(--muted)" }}>6 standardized features</span>
+        <span style={{ fontSize: 11, color: "var(--muted)" }}>6 standardised features</span>
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
@@ -93,7 +93,7 @@ export function RidgeShrinkageLab() {
 
       <div style={caption}>
         The faint bars are the OLS coefficients; the solid blue bars are ridge&rsquo;s. Turn up <strong>λ</strong> and
-        every coefficient is pulled toward the center line together — the whole vector shrinks to{" "}
+        every coefficient is pulled toward the centre line together — the whole vector shrinks to{" "}
         <strong>{Math.round((norm / olsNorm) * 100)}%</strong> of its OLS size here. Notice none of them ever hit{" "}
         <em>exactly</em> zero: ridge <strong>shrinks, it doesn&rsquo;t select</strong>. And training error rises as λ
         grows — that&rsquo;s the bias you accept in exchange for lower variance on new data.

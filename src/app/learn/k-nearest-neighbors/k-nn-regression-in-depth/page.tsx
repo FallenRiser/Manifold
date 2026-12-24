@@ -43,8 +43,7 @@ export default function KnnRegressionDepthPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · other uses", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>k-NN regression in depth</>}
         intro={<>
           You&rsquo;ve met the averaging idea and its staircase. Now the practitioner&rsquo;s view: smoothing the
@@ -131,7 +130,10 @@ export default function KnnRegressionDepthPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors", label: <>← Approximate nearest neighbors</> }} next={{ href: "/learn/k-nearest-neighbors/local-weighted-regression", label: <>Next up · Local weighted regression →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors", label: "Approximate nearest neighbours" }}
+          next={{ href: "/learn/k-nearest-neighbors/local-weighted-regression", label: "Local weighted regression" }}
+        />
       </div>
     </article>
   );

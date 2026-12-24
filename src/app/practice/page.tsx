@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ComeBack } from "@/components/ComeBack";
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function PracticePage() {
             Every problem you missed or skipped lands here, from any page. Solve it and it leaves the list. A day&rsquo;s
             gap helps: getting it right tomorrow is worth more than getting it right twice today.
           </p>
+          <Link href="/learn/revision/paper-one" className="hero-link">Nothing waiting? Sit a full paper against the clock →</Link>
         </div>
       </section>
       <ComeBack />

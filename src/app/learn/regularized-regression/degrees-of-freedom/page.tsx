@@ -6,18 +6,17 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Degrees of freedom & effective complexity — Manifold",
   description:
-    "How complex is a regularized model, really? Effective degrees of freedom answers it: ridge's df shrinks continuously with λ, while Lasso's df is simply the number of nonzero coefficients.",
+    "How complex is a regularised model, really? Effective degrees of freedom answers it: ridge's df shrinks continuously with λ, while Lasso's df is simply the number of nonzero coefficients.",
 };
 
 export default function DOFPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Degrees of freedom & effective complexity</>}
         intro={<>
-          A regularized model uses all its features but is &ldquo;less complex&rdquo; than OLS. <strong>Effective degrees
+          A regularised model uses all its features but is &ldquo;less complex&rdquo; than OLS. <strong>Effective degrees
         of freedom</strong> makes that precise — a continuous measure of model complexity that the penalty turns
         down as λ rises.
         </>}
@@ -43,7 +42,7 @@ export default function DOFPage() {
           where the <M>{String.raw`d_j`}</M> are the singular values of <M>{String.raw`X`}</M>. Each term is one of
           the shrinkage factors from the closed-form page, between 0 and 1. So ridge&rsquo;s df slides{" "}
           <strong>continuously</strong> from <M>{String.raw`p`}</M> at <M>{String.raw`\lambda = 0`}</M> (full OLS)
-          down toward <M>{String.raw`0`}</M> as <M>{String.raw`\lambda \to \infty`}</M>. Regularization buys you a{" "}
+          down toward <M>{String.raw`0`}</M> as <M>{String.raw`\lambda \to \infty`}</M>. Regularisation buys you a{" "}
           <em>fractional</em> number of effective parameters — say 3.7 — which is exactly the &ldquo;less than p but
           more than zero&rdquo; complexity we wanted to quantify.
         </p>
@@ -72,7 +71,10 @@ export default function DOFPage() {
         <h2>Compute effective df</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/lasso-as-a-laplace-prior", label: <>← Lasso as a Laplace prior</> }} next={{ href: "/learn/regularized-regression/why-shrinkage-beats-ols", label: <>Next up · Why shrinkage beats OLS (James–Stein) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/lasso-as-a-laplace-prior", label: "Lasso as a Laplace prior (MAP)" }}
+          next={{ href: "/learn/regularized-regression/why-shrinkage-beats-ols", label: "Why shrinkage beats OLS (James–Stein)" }}
+        />
       </div>
     </article>
   );

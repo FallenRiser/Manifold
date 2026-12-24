@@ -13,11 +13,10 @@ export default function ShrinkagePathsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The shrinkage effect & coefficient paths</>}
         intro={<>
-          The single most useful diagnostic for any regularizer is the <strong>coefficient path</strong>:
+          The single most useful diagnostic for any regulariser is the <strong>coefficient path</strong>:
         every coefficient traced as a function of λ. For ridge, that picture tells the whole story at a
         glance — and sets up the dramatic contrast with Lasso.
         </>}
@@ -67,7 +66,10 @@ export default function ShrinkagePathsPage() {
         <h2>Compute the path</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/the-closed-form-solution", label: <>← The closed-form solution</> }} next={{ href: "/learn/regularized-regression/ridge-and-multicollinearity", label: <>Next up · Ridge &amp; multicollinearity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/ridge-by-hand", label: "Several features and ridge, by hand" }}
+          next={{ href: "/learn/regularized-regression/ridge-and-multicollinearity", label: "Ridge & multicollinearity" }}
+        />
       </div>
     </article>
   );

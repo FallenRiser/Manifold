@@ -41,8 +41,7 @@ export default function CasePreprocessingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Dimensionality reduction", "Case study"]}
         title={<>Case: PCA as preprocessing</>}
         intro={<>Compression is nice; the reason PCA is everywhere is that it makes <em>downstream models</em> smaller
           and faster. Here we bolt PCA in front of a classifier, treat <M>k</M> as a hyperparameter, and see how few
@@ -52,7 +51,7 @@ export default function CasePreprocessingPage() {
       <div className="lesson">
         <h2>PCA in a pipeline</h2>
         <p>
-          The pattern is: standardize → PCA → model, all inside one pipeline so the PCA is fit on the training fold
+          The pattern is: standardise → PCA → model, all inside one pipeline so the PCA is fit on the training fold
           only. Fitting PCA on the whole dataset before splitting would <strong>leak</strong> test information into
           the components — a subtle version of the mistake the{" "}
           <Link href="/learn/asteroid-hazard-capstone/the-split" style={link}>split page</Link> warns about. The
@@ -94,7 +93,7 @@ PCA(40) : 0.9685`}</CodeOutput>
 
         <h2>The whole track in one breath</h2>
         <p>
-          PCA finds the directions your data varies along, ranked, in closed form. Center (and usually standardize),
+          PCA finds the directions your data varies along, ranked, in closed form. Centre (and usually standardise),
           take the top eigenvectors of the covariance — really the SVD — and project. Keep enough components to hit
           your variance or accuracy target. It compresses, denoises, visualises, and speeds up models, and it fails
           gracefully — pointing at kernel PCA, manifolds, LDA, or autoencoders — exactly when its flat, unsupervised,
@@ -141,7 +140,7 @@ PCA(40) : 0.9685`}</CodeOutput>
               options: [
                 "it uses gradient descent",
                 "maximising kept variance equals minimising reconstruction error, and the top eigenvectors achieve both (Eckart–Young)",
-                "it standardizes features automatically",
+                "it standardises features automatically",
               ],
               answer: 1,
               explain: <>The variance/reconstruction duality plus Eckart–Young make the top-k eigenvectors the provably best flat k-dimensional summary of the data.</>,
@@ -150,8 +149,8 @@ PCA(40) : 0.9685`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/pca/case-digits", label: <>← Case: compressing handwritten digits</> }}
-          next={{ href: "/map", label: <>Back to the map →</> }}
+          prev={{ href: "/learn/pca/case-digits", label: "Case: compressing handwritten digits" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
         />
       </div>
     </article>

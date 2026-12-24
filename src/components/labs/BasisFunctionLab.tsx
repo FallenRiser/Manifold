@@ -101,7 +101,7 @@ export function BasisFunctionLab() {
       </div>
 
       <div style={caption}>
-        The <strong style={{ color: "var(--ink)" }}>bold black curve</strong> is the fit; the faint colored curves
+        The <strong style={{ color: "var(--ink)" }}>bold black curve</strong> is the fit; the faint coloured curves
         are the <strong>individual basis functions, each scaled by its own weight</strong> — add them up and you get
         the fit. Those weights are found by the <em>exact same least-squares solve</em> as straight-line regression;
         only the features changed. Slide K up: few blocks underfit the wave, more blocks trace it, and past ~10 the

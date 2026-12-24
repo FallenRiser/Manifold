@@ -16,8 +16,7 @@ export default function GradientBoostingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Gradient boosting — when the stronger model doesn&rsquo;t win</>}
         intro={<>
           Gradient-boosted trees are, on many tabular problems, the strongest model you can reach for — the usual winner
@@ -72,7 +71,7 @@ the honest scoreboard so far (grouped PR-AUC)
           A tempting next step is a long hyperparameter search — learning rate, tree count, depth, regularisation — to
           squeeze boosting ahead. Here that would be poor judgement. The forest and boosting have converged on
           essentially the same score from opposite directions, which strongly suggests we are near the{" "}
-          <strong>ceiling of what these three features support</strong>, not near a tuning artifact. Spending days to
+          <strong>ceiling of what these three features support</strong>, not near a tuning artefact. Spending days to
           maybe gain 0.01 PR-AUC — while the honest gap to the <em>baseline</em> is already the whole story — is effort
           misallocated. The disciplined move is to note the tie, prefer the simpler-to-reason-about model, and put
           remaining energy into interpretation and the operating point, where real decisions still live.
@@ -92,8 +91,8 @@ the honest scoreboard so far (grouped PR-AUC)
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/random-forest", label: <>← Random forest</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/model-comparison", label: <>Next up · Model comparison →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/random-forest", label: "Random forest" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/model-comparison", label: "Model comparison" }}
         />
       </div>
     </article>

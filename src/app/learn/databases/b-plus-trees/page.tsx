@@ -28,8 +28,7 @@ export default function BPlusTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>B+ trees</>}
         intro={<>The index you built last night is sorted and tightly packed. This morning a thousand new orders arrive, and most of them want a place in the middle. How does it stay fast?</>}
       />
@@ -297,8 +296,8 @@ export default function BPlusTreesPage() {
         <Practice accent={SKY} problems={BPLUS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/indexes", label: <>← Indexes</> }}
-          next={{ href: "/map", label: <>Back to the map →</> }}
+          prev={{ href: "/learn/databases/indexes", label: "Indexes" }}
+          next={{ href: "/learn/databases/types-and-scaling", label: "Data types and normalising values" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: signposts only work when things can be sorted in a line. For points with several coordinates, the <Link href="/learn/k-nearest-neighbors/k-d-trees" style={link}>k-d tree</Link> asks about another coordinate on

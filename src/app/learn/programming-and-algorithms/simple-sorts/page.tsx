@@ -18,7 +18,7 @@ export const metadata = {
     "Three ways to put a list in order by hand, and what is certain after each pass. Counting comparisons and swaps without running anything, best and worst inputs, and ties. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function SimpleSortsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Searching and sorting", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Searching and sorting", "Core idea"]}
         title={<>Selection, bubble and insertion sort</>}
         intro={<>You&rsquo;re holding seven playing cards, all out of order. How do you tidy them? There are three simple ways, and if I look at your
           half-tidied hand I can tell which one you&rsquo;re using.</>}
@@ -47,21 +46,21 @@ export default function SimpleSortsPage() {
         </ul>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A list starts as 5 2 8 1 7 3 6 4. After two passes it reads 2 5 8 1 7 3 6 4. Which method is at work?</>}
           options={["Selection", "Bubble", "Insertion", "Impossible to say"]}
           nudge="Locked in. Run two passes of each and compare."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Run each method to the end on the shuffled list and look at the shape the colour makes on the right. Then try all three on &ldquo;one out of place&rdquo;:
             which finishes with the fewest comparisons?</>}
           insight={<>Solid places are finished for good. Insertion&rsquo;s pale ones are only in order <em>so far</em>, and a small item further on can still push
             through them. On the last list insertion needs 13 comparisons and the other two need 28. And whatever the list, bubble and insertion make exactly as
             many swaps as there were pairs the wrong way round.</>}
         >
-          <SortPassLab accent={SKY} />
+          <SortPassLab accent={IRIS} />
         </LabFrame>
 
         <h2>What&rsquo;s certain after k passes</h2>
@@ -136,7 +135,7 @@ export default function SimpleSortsPage() {
           sort is mostly for learning.
         </p>
 
-        <Callout color={SKY} title="In order isn't the same as finished">
+        <Callout color={IRIS} title="In order isn't the same as finished">
           <p style={{ marginBottom: 0 }}>
             After a few passes of insertion sort the front of the list looks perfect, and it&rsquo;s tempting to call those places done. They aren&rsquo;t. If the
             smallest item is last, every one of them still has to move. Selection and bubble sort give you places that are final. Insertion sort doesn&rsquo;t
@@ -222,7 +221,7 @@ export default function SimpleSortsPage() {
           trap={<>Thinking that &ldquo;average&rdquo; must be much better than &ldquo;worst&rdquo;. It&rsquo;s half, so it still grows like <M>{r`n^2`}</M>.</>}
         />
 
-        <Proof title="why swapping neighbours can't be fast" color={SKY}>
+        <Proof title="why swapping neighbours can't be fast" color={IRIS}>
           <p>
             Swap two neighbours, <M>x</M> and <M>y</M>. Any third item is still on the same side of both, so its pairs with them don&rsquo;t change. The only pair
             whose order changes is <M>{r`(x, y)`}</M> itself. So one swap changes the number of inverted pairs by exactly 1, up or down.
@@ -244,11 +243,11 @@ export default function SimpleSortsPage() {
           All four can be run by hand if you have an hour. Before you start, ask what one pass or one swap does to a <em>number</em>: the inverted pairs, or how
           many bigger items stand before each one. Then you count that number at the start and stop.
         </p>
-        <Practice accent={SKY} problems={SORT_PROBLEMS} />
+        <Practice accent={IRIS} problems={SORT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/linear-and-binary-search", label: <>← Linear and binary search</> }}
-          next={{ href: "/learn/programming-and-algorithms/merge-sort", label: <>Next up · Merge sort →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/linear-and-binary-search", label: "Linear and binary search" }}
+          next={{ href: "/learn/programming-and-algorithms/merge-sort", label: "Merge sort" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           You don&rsquo;t always need the whole list sorted. <Link href="/learn/k-nearest-neighbors/the-brute-force-cost" style={link}>Nearest neighbours</Link>{" "}

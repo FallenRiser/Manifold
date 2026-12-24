@@ -58,8 +58,7 @@ export default function Takeaways() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 6 · Conclude", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 6 · Conclude"]}
         title={<>Verdict, playbook &amp; notebook</>}
         intro={<>
           Six acts ago the warehouse was a fuzzy task. Now it is a solved control problem — and, more valuably, the
@@ -196,7 +195,7 @@ export default function Takeaways() {
         <h2>Defend it: the interview test</h2>
         <p>
           A capstone you cannot defend is a tutorial you followed. Answer each of these out loud — the questions a
-          skeptical panel actually asks about an RL result — then check yourself.
+          sceptical panel actually asks about an RL result — then check yourself.
         </p>
         {DEFEND.map((d) => (
           <details key={d.q} style={detailsBox}>
@@ -214,8 +213,8 @@ export default function Takeaways() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/limits", label: <>← Limits: what it can never know</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/transfer-near", label: <>Graduation · Transfer test I →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/limits", label: "Limits: what it can never know" }}
+          next={{ href: "/learn/warehouse-robot-capstone/transfer-near", label: "Transfer test I · A new warehouse (near)" }}
         />
       </div>
     </article>

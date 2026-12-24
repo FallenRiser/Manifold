@@ -25,8 +25,7 @@ export default function DensitiesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Density: probability as area</>}
         intro={<>A bus comes some time in the next hour, every moment equally likely. The chance that it comes at exactly 20 minutes past, to the
           last decimal, is zero. Yet it will come at some moment, and that moment also had chance zero.</>}
@@ -222,8 +221,8 @@ export default function DensitiesPage() {
         <Practice accent={LIME} problems={DENSITY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/poisson", label: <>← Poisson</> }}
-          next={{ href: "/learn/math-foundations/uniform-and-exponential", label: <>Next up · Uniform and exponential →</> }}
+          prev={{ href: "/learn/math-foundations/poisson", label: "Poisson" }}
+          next={{ href: "/learn/math-foundations/uniform-and-exponential", label: "Uniform and exponential" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <Link href="/learn/naive-bayes/gaussian-nb" style={link}>Gaussian naive Bayes</Link> compares the heights of two densities at the

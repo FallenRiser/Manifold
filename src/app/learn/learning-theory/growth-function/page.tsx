@@ -1,15 +1,13 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 
 export const metadata = {
   title: "The growth function & Sauer's lemma — Manifold",
   description:
-    "The growth function counts how many labelings a class can produce on n points. Sauer's lemma proves it undergoes a phase transition at the VC dimension: exponential below it, polynomial above — and that single switch is what makes generalization possible.",
+    "The growth function counts how many labelings a class can produce on n points. Sauer's lemma proves it undergoes a phase transition at the VC dimension: exponential below it, polynomial above — and that single switch is what makes generalisation possible.",
 };
 
 const ORCHID = "var(--c-theory)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the phase transition. Below d the growth function is 2^n;
 // above it, it is bounded by n^d. Both curves plotted on a log-y axis so the
@@ -79,8 +77,7 @@ export default function GrowthFunctionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>The growth function &amp; Sauer&rsquo;s lemma</>}
         intro={<>VC dimension is a single number describing where a class stops being able to do anything it likes.
           This page shows what happens <em>past</em> that point — a phase transition so abrupt it&rsquo;s the reason
@@ -133,19 +130,19 @@ export default function GrowthFunctionPage() {
             <M>{String.raw`n + d`}</M>.
           </p>
           <p>
-            <strong>Base cases.</strong> For <M>{String.raw`n = 0`}</M> there is exactly one labeling (the empty
+            <strong>Base cases.</strong> For <M>{String.raw`n = 0`}</M> there is exactly one labelling (the empty
             one) and the sum is <M>{String.raw`\binom{0}{0} = 1`}</M>. For <M>{String.raw`d = 0`}</M>, no single
             point is shattered, meaning every point gets the same label from every hypothesis, so there is exactly
-            one labeling and the sum is again 1. Both hold.
+            one labelling and the sum is again 1. Both hold.
           </p>
           <p>
             <strong>Inductive step.</strong> Fix a sample <M>{String.raw`C = \{x_1, \dots, x_n\}`}</M> and let{" "}
-            <M>{String.raw`\mathcal H|_C`}</M> be the set of labelings <M>{String.raw`\mathcal H`}</M> realizes on
+            <M>{String.raw`\mathcal H|_C`}</M> be the set of labelings <M>{String.raw`\mathcal H`}</M> realises on
             it. Split off the last point: let <M>{String.raw`C' = \{x_1, \dots, x_{n-1}\}`}</M> and define two
             collections of labelings of <M>{String.raw`C'`}</M>.
           </p>
           <p>
-            <M>{String.raw`\mathcal H_1 = \mathcal H|_{C'}`}</M> — every labeling of the first{" "}
+            <M>{String.raw`\mathcal H_1 = \mathcal H|_{C'}`}</M> — every labelling of the first{" "}
             <M>{String.raw`n-1`}</M> points that occurs at all.
           </p>
           <p>
@@ -154,7 +151,7 @@ export default function GrowthFunctionPage() {
             <M>{String.raw`x_n \mapsto 0`}</M> and once by <M>{String.raw`x_n \mapsto 1`}</M>.
           </p>
           <p>
-            Every labeling in <M>{String.raw`\mathcal H|_C`}</M> is counted exactly once this way — a pattern on{" "}
+            Every labelling in <M>{String.raw`\mathcal H|_C`}</M> is counted exactly once this way — a pattern on{" "}
             <M>{String.raw`C'`}</M> that extends in one way contributes 1 to{" "}
             <M>{String.raw`|\mathcal H_1|`}</M>, and one that extends both ways contributes 1 to each. So
           </p>
@@ -184,7 +181,7 @@ export default function GrowthFunctionPage() {
             simplification to <M>{String.raw`(en/d)^d`}</M> is a standard estimate of the partial binomial sum.
           </p>
           <p>
-            The load-bearing idea is worth stating plainly: <strong>a labeling that extends both ways is a labeling
+            The load-bearing idea is worth stating plainly: <strong>a labelling that extends both ways is a labelling
             with one extra degree of freedom, and freedom is exactly what VC dimension budgets.</strong> Every
             &ldquo;doubled&rdquo; pattern spends a unit of shattering capacity, so there can only be so many.
           </p>
@@ -209,12 +206,12 @@ export default function GrowthFunctionPage() {
           A class with finite VC dimension can only express polynomially many behaviours on <M>n</M> points, and
           polynomially many behaviours can be union-bounded away by exponentially concentrated averages.{" "}
           <strong>Polynomial loses to exponential</strong> — that race, and its outcome, is the mathematical
-          content of &ldquo;generalization is possible&rdquo;.
+          content of &ldquo;generalisation is possible&rdquo;.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/vc-dimension", label: <>← Shattering &amp; VC dimension</> }}
-          next={{ href: "/learn/learning-theory/the-vc-bound", label: <>Next up · The VC generalization bound →</> }}
+          prev={{ href: "/learn/learning-theory/vc-dimension", label: "Shattering & VC dimension" }}
+          next={{ href: "/learn/learning-theory/the-vc-bound", label: "The VC generalisation bound" }}
         />
       </div>
     </article>

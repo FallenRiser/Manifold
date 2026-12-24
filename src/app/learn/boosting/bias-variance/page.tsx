@@ -14,8 +14,7 @@ export default function BiasVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Bias, variance &amp; why it isn&rsquo;t bagging</>}
         intro={<>
           The forest track built its whole theory on the <Link href="/learn/random-forests/why-averaging-works" style={link}>variance
@@ -126,8 +125,8 @@ export default function BiasVariancePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/functional-gradient", label: <>← Boosting as functional gradient descent</> }}
-          next={{ href: "/learn/boosting/interpretation", label: <>Next up · Interpreting a boosted model →</> }}
+          prev={{ href: "/learn/boosting/functional-gradient", label: "Boosting as functional gradient descent" }}
+          next={{ href: "/learn/boosting/interpretation", label: "Interpreting a boosted model" }}
         />
       </div>
     </article>
@@ -136,7 +135,7 @@ export default function BiasVariancePage() {
 
 // Dartboard contrast: bagging averages a scattered/centred spread; boosting marches
 // a tight/off-centre cluster to the bullseye. Deterministic seeded points.
-const DW = 152, DP = 12, DCX = DW / 2, DCY = DW / 2;
+const DW = 152, DCX = DW / 2, DCY = DW / 2;
 const drr = (v: number) => Math.round(v * 100) / 100;
 function dartPts(mode: "bag" | "boost") {
   let seed = mode === "bag" ? 3 : 9;

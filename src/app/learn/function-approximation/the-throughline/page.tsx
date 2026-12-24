@@ -17,8 +17,7 @@ export default function TheThroughline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Synthesis", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The throughline</>}
         intro={<>Twenty-three pages ago the only change was that a table would not fit. Everything since —
           generalisation, the dials, the biased destination, the divergence, and the two engineering tricks that
@@ -173,8 +172,8 @@ export default function TheThroughline() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/what-approximation-cant-do", label: <>← What approximation still can&rsquo;t do</> }}
-          next={{ href: "/learn/building-environments", label: <>Next track · Building environments from scratch →</> }}
+          prev={{ href: "/learn/function-approximation/what-approximation-cant-do", label: "What approximation still can't do" }}
+          next={{ href: "/learn/building-environments", label: "Building environments", lead: "Next track:" }}
         />
       </div>
     </article>

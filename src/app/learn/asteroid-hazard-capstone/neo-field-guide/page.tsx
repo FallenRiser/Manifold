@@ -14,8 +14,7 @@ export default function NeoFieldGuidePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 1 · Frame the field", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 1 · Frame the field"]}
         title={<>The NEO field guide</>}
         intro={<>
           Now we apply the routine: read every column like a local, then read the target&rsquo;s definition{" "}
@@ -107,8 +106,8 @@ export default function NeoFieldGuidePage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/researching-the-field", label: <>← Researching an unfamiliar field</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/research-questions", label: <>Next up · Research questions &amp; hypotheses →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/researching-the-field", label: "Researching an unfamiliar field" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/research-questions", label: "Research questions & hypotheses" }}
         />
       </div>
     </article>

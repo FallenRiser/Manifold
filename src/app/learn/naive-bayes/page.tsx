@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { NB_DONE, NB_TOTAL } from "@/lib/naiveBayesTrack";
 
 export const metadata = {
   title: "Naive Bayes — Manifold",
@@ -15,11 +14,7 @@ export default function NaiveBayesHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: NB_DONE >= NB_TOTAL ? `Complete · ${NB_TOTAL} pages` : `${NB_DONE} of ${NB_TOTAL} pages`, color: TEAL },
-        ]}
-        time="the generative front door"
+        chips={["Classification", "Core idea"]}
         title={<>The classifier that is <em>wrong on purpose</em></>}
         intro={<>Naive Bayes assumes something absurd — that every feature is independent of every
           other, given the class. In real data that is almost never true. And yet it remains one of the
@@ -76,8 +71,8 @@ export default function NaiveBayesHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/k-nearest-neighbors", label: <>← k-Nearest Neighbors</> }}
-          next={{ href: "/learn/naive-bayes/bayes-rule-as-a-classifier", label: <>Start · Bayes&rsquo; rule as a classifier →</> }}
+          prev={{ href: "/learn/k-nearest-neighbors", label: "k-nearest neighbours" }}
+          next={{ href: "/learn/naive-bayes/bayes-rule-as-a-classifier", label: "Bayes' rule as a classifier" }}
         />
       </div>
     </article>

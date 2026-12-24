@@ -26,8 +26,7 @@ export default function SqlOnePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>SQL: one table</>}
         intro={<>You ask for all products that don&rsquo;t cost 5, and two are missing from the list. Nobody deleted them. Their price is just unknown, and that&rsquo;s enough to make them
           disappear.</>}
@@ -229,8 +228,8 @@ DELETE FROM Guest WHERE age IS NULL`}</Snippet>
         <Practice accent={SKY} problems={SQL_ONE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/tuple-calculus", label: <>← Tuple calculus</> }}
-          next={{ href: "/learn/databases/joins-and-groups", label: <>Next up · SQL: joins and groups →</> }}
+          prev={{ href: "/learn/databases/tuple-calculus", label: "Tuple calculus" }}
+          next={{ href: "/learn/databases/joins-and-groups", label: "SQL: joins and groups" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: pandas skips missing values in <code>mean</code> too. If you fill them with 0 first, you get another average. Which one is right depends on{" "}

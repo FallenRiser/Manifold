@@ -18,11 +18,7 @@ export default function InteractionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Combining regularisers", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The interaction between techniques</>}
         intro={<>You have four regularisers now, each measured alone on the same overfitting network.
           The natural question is whether they add up. If dropout buys you some test accuracy and weight
@@ -224,8 +220,8 @@ export default function InteractionsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/label-smoothing", label: <>&larr; Label smoothing and mixup</> }}
-          next={{ href: "/learn/nn-regularisation/batchnorm-as-reg", label: <>Next up &middot; BatchNorm as implicit regularisation &rarr;</> }}
+          prev={{ href: "/learn/nn-regularisation/label-smoothing", label: "Label smoothing and mixup" }}
+          next={{ href: "/learn/nn-regularisation/batchnorm-as-reg", label: "BatchNorm as implicit regularisation" }}
         />
       </div>
     </article>

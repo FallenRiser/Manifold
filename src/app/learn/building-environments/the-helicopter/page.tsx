@@ -20,8 +20,7 @@ export default function TheHelicopter() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 22 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The helicopter: logistics as a system</>}
         intro={<>The fire is finished. The second system in this world is the helicopter, and its rules take about twenty
           lines: fly one cell, fill the bucket over the lake, drop the water anywhere else. What makes it hard is not
@@ -369,8 +368,8 @@ between one drop and the next: 16 steps (median) = 8 fire ticks`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/wind-moisture-and-slope", label: <>← Wind, moisture and slope</> }}
-          next={{ href: "/learn/building-environments/coupled-clocks", label: <>Coupled clocks →</> }}
+          prev={{ href: "/learn/building-environments/wind-moisture-and-slope", label: "Wind, moisture and slope" }}
+          next={{ href: "/learn/building-environments/coupled-clocks", label: "Coupled clocks" }}
         />
       </div>
     </article>

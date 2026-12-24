@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { Backlinks } from "@/components/Backlinks";
-import { GridRow, TERMINALS_ONLY } from "@/components/figures/planning/GridField";
+import { GridRow } from "@/components/figures/planning/GridField";
 import { VI_GRIDS, PI_STAR } from "@/components/figures/planning/data.generated";
 
 export const metadata = {
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheThroughline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Synthesis", color: GOLD }]}
-        time="about 6 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The throughline</>}
         intro={<>You arrived able to say what any policy is worth. You leave able to <em>find</em> the best one — to
           turn a known model into an optimal policy by dynamic programming, and to see the whole family of methods as
@@ -49,8 +46,8 @@ export default function TheThroughline() {
           </li>
           <li>
             <strong>One dial.</strong> They are the ends of a spectrum — <em>evaluation sweeps per improvement</em>,{" "}
-            <M>k=1</M> to <M>{String.raw`k=\infty`}</M> (modified policy iteration). Generalized policy iteration says
-            almost any schedule converges; asynchronous DP and prioritized sweeping just choose <em>which states to
+            <M>k=1</M> to <M>{String.raw`k=\infty`}</M> (modified policy iteration). Generalised policy iteration says
+            almost any schedule converges; asynchronous DP and prioritised sweeping just choose <em>which states to
             back up, in what order.</em>
           </li>
           <li>
@@ -71,7 +68,7 @@ export default function TheThroughline() {
           caption={<>The track in four frames. Value starts at zero everywhere, the goal&rsquo;s reward
             enters through a single backup, and each further sweep carries it one ring further out until
             the whole board knows what it is worth and the arrows follow for free. Every algorithm here
-            — policy iteration, value iteration, in-place, prioritized, real-time — is a different
+            — policy iteration, value iteration, in-place, prioritised, real-time — is a different
             decision about the <em>order</em> in which to run that spread.</>}
         />
 
@@ -99,7 +96,7 @@ export default function TheThroughline() {
           </li>
         </ul>
         <p>
-          Both keep everything you built here — value functions, the Bellman equations, generalized policy iteration,
+          Both keep everything you built here — value functions, the Bellman equations, generalised policy iteration,
           the contraction — and swap out one implementation detail. You have the foundation; the rest of the family
           is this loop, unplugged from the blueprint.
         </p>
@@ -112,7 +109,7 @@ export default function TheThroughline() {
               q: <>What single idea unifies policy iteration, value iteration, and everything between?</>,
               options: [
                 "They all invert a matrix",
-                "They are the same evaluate-then-improve loop (generalized policy iteration), differing only in how much they evaluate before improving",
+                "They are the same evaluate-then-improve loop (generalised policy iteration), differing only in how much they evaluate before improving",
                 "They all require γ < 1",
               ],
               answer: 1,
@@ -177,8 +174,8 @@ export default function TheThroughline() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/planning-vs-learning", label: <>← Planning vs learning</> }}
-          next={{ href: "/map", label: <>The curriculum map →</> }}
+          prev={{ href: "/learn/planning/planning-vs-learning", label: "Planning vs learning" }}
+          next={{ href: "/learn/learning", label: "Learning", lead: "Next track:" }}
         />
       </div>
     </article>

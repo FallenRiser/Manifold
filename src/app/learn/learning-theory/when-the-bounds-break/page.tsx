@@ -6,7 +6,7 @@ import { Quiz } from "@/components/Quiz";
 export const metadata = {
   title: "When the bounds break — Manifold",
   description:
-    "Modern over-parameterized models violate every classical prediction: they memorize random labels, have vacuous bounds, and get better past the interpolation threshold where the U-curve says they should be worst. An honest accounting of what the theory does and doesn't explain.",
+    "Modern over-parameterised models violate every classical prediction: they memorise random labels, have vacuous bounds, and get better past the interpolation threshold where the U-curve says they should be worst. An honest accounting of what the theory does and doesn't explain.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -70,8 +70,7 @@ export default function BoundsBreakPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 10 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>When the bounds break</>}
         intro={<>Everything in this track was developed before the models that now dominate the field. This last
           page is the honest accounting of what still holds, what fails, and what nobody has explained yet —
@@ -82,17 +81,17 @@ export default function BoundsBreakPage() {
         <h2>Three uncomfortable facts</h2>
         <p>
           A modern network can have hundreds of times more parameters than training examples. Classical theory
-          treats that as hopeless: capacity vastly exceeding data means the generalization bound is vacuous and
+          treats that as hopeless: capacity vastly exceeding data means the generalisation bound is vacuous and
           overfitting is essentially guaranteed. What actually happens contradicts the prediction three separate
           ways.
         </p>
 
-        <h3>1. They memorize random labels — and still generalize</h3>
+        <h3>1. They memorise random labels — and still generalise</h3>
         <p>
           Zhang et al. (2017) trained standard image networks on datasets whose labels had been replaced with
           random ones. The networks reached <strong>zero training error</strong>, fitting pure noise perfectly. So
           their Rademacher complexity is ≈ 1 and every uniform-convergence bound is vacuous. Yet the identical
-          architectures trained on real labels generalize excellently.
+          architectures trained on real labels generalise excellently.
         </p>
         <p>
           We reproduce this at small scale — 4,000 random tanh
@@ -100,9 +99,9 @@ export default function BoundsBreakPage() {
         </p>
         <MathBlock>{String.raw`\begin{array}{lcc} & \text{train acc} & \text{test acc} \\ \text{true labels} & 1.0000 & 0.9667 \\ \text{random labels} & 1.0000 & 0.0870 \end{array}`}</MathBlock>
         <p>
-          Chance is 0.10, so the random-label model learned exactly nothing and memorized everything. The class is
+          Chance is 0.10, so the random-label model learned exactly nothing and memorised everything. The class is
           demonstrably capable of fitting noise perfectly, and on real labels it is excellent. <strong>Capacity
-          alone cannot be what determines generalization</strong> — if it were, the second row would make the first
+          alone cannot be what determines generalisation</strong> — if it were, the second row would make the first
           impossible.
         </p>
 
@@ -135,7 +134,7 @@ export default function BoundsBreakPage() {
           And then, instead of staying bad, it descends again. At <M>{String.raw`p = 4000`}</M> — more than twenty
           times the number of training points — test error is <strong>0.0180</strong>. That is more than{" "}
           <strong>five times better than the classical optimum</strong>, achieved by a model the U-curve says
-          should be catastrophically over-parameterized. The bias–variance picture as usually drawn doesn&rsquo;t
+          should be catastrophically over-parameterised. The bias–variance picture as usually drawn doesn&rsquo;t
           just mispredict the magnitude here; it has the wrong shape.
         </p>
 
@@ -145,7 +144,7 @@ export default function BoundsBreakPage() {
           infinitely many interpolating solutions, and the optimiser does not pick one at random: gradient descent
           and minimum-norm solvers select the <strong>smallest-norm</strong> one, which is smooth. So capacity kept
           growing while the <em>effective</em> capacity of what the algorithm actually returns went down. This is
-          called <strong>implicit regularization</strong>, and it is the current best answer — the algorithm, not
+          called <strong>implicit regularisation</strong>, and it is the current best answer — the algorithm, not
           the class, is doing the capacity control. Which is, note, the same insight as the{" "}
           <Link href="/learn/learning-theory/algorithmic-stability" style={link}>stability chapter</Link>, and a
           reason to think the stability route is the more promising one.
@@ -163,16 +162,16 @@ export default function BoundsBreakPage() {
           </li>
           <li>
             <strong>The mechanisms are real.</strong> Held-out evaluation, the cost of selecting on a test set,
-            regularization as capacity control, early stopping, margins — all of these do what the theory says.
+            regularisation as capacity control, early stopping, margins — all of these do what the theory says.
             They just aren&rsquo;t quantitatively predictable from the bounds.
           </li>
           <li>
             <strong>The failure is specific.</strong> What breaks is <em>uniform convergence over a class</em> as
-            the route to a number for over-parameterized models. That is one technique, not the subject.
+            the route to a number for over-parameterised models. That is one technique, not the subject.
           </li>
         </ul>
         <p>
-          And the open problem is now sharply stated, which is progress in itself: <strong>generalization in modern
+          And the open problem is now sharply stated, which is progress in itself: <strong>generalisation in modern
           models is a property of the algorithm and the data together, not of the hypothesis class.</strong> The
           class is far too big to say anything useful about; SGD&rsquo;s implicit bias and the structure of real
           data are doing the work, and nobody has a complete account of either.
@@ -180,8 +179,8 @@ export default function BoundsBreakPage() {
 
         <Callout color={ORCHID} title={<>What to actually carry out of this track</>}>
           Not numbers — <em>reflexes</em>. Ask which sample a score was computed on and whether it chose anything.
-          Know that searching more hypotheses costs you, logarithmically. Recognize that a class that fits anything
-          tells you nothing by fitting your data. Read regularization, early stopping, and averaging as one
+          Know that searching more hypotheses costs you, logarithmically. Recognise that a class that fits anything
+          tells you nothing by fitting your data. Read regularisation, early stopping, and averaging as one
           mechanism: reducing how much any single example can move your model. And treat every bound as a statement
           about <em>which quantity matters</em>, never as a promise about a number. Those five habits survive every
           failure on this page.
@@ -195,21 +194,21 @@ export default function BoundsBreakPage() {
               q: <>A network reaches zero training error on randomly-labelled data. What follows about how it will do on the <em>real</em> labels?</>,
               options: [
                 "It will overfit the real labels too — it has been shown to have excessive capacity",
-                "Nothing follows; capacity this high makes uniform-convergence bounds vacuous, but the same architectures generalize excellently on real labels",
-                "It will generalize well, since fitting hard problems proves it is powerful",
+                "Nothing follows; capacity this high makes uniform-convergence bounds vacuous, but the same architectures generalise excellently on real labels",
+                "It will generalise well, since fitting hard problems proves it is powerful",
               ],
               answer: 1,
-              explain: <>This is the central lesson of the last page. High capacity makes the <em>bound</em> vacuous — it stops being informative in either direction. Zhang et al.&rsquo;s networks memorize noise perfectly <em>and</em> generalize beautifully on real labels; our own reproduction gives 0.0870 on random labels versus 0.9667 on true ones, same class and optimiser. Capacity is not destiny, and it isn&rsquo;t merit either.</>,
+              explain: <>This is the central lesson of the last page. High capacity makes the <em>bound</em> vacuous — it stops being informative in either direction. Zhang et al.&rsquo;s networks memorise noise perfectly <em>and</em> generalise beautifully on real labels; our own reproduction gives 0.0870 on random labels versus 0.9667 on true ones, same class and optimiser. Capacity is not destiny, and it isn&rsquo;t merit either.</>,
             },
             {
-              q: <>Across the whole track, what is the single mechanism shared by ridge regularization, early stopping, and bagging?</>,
+              q: <>Across the whole track, what is the single mechanism shared by ridge regularisation, early stopping, and bagging?</>,
               options: [
                 "They all shrink the hypothesis class before training begins",
                 "They all reduce how much any single training example can influence the final model",
                 "They all reduce the training error",
               ],
               answer: 1,
-              explain: <>That is the stability framing, and it&rsquo;s the tidiest unification the track offers. Ridge bounds one point&rsquo;s pull on the coefficients, early stopping limits how many times an example is visited, bagging averages away individual influence. Note none shrinks the class beforehand (ridge searches the full class, penalized) and all three typically <em>increase</em> training error — which is the point.</>,
+              explain: <>That is the stability framing, and it&rsquo;s the tidiest unification the track offers. Ridge bounds one point&rsquo;s pull on the coefficients, early stopping limits how many times an example is visited, bagging averages away individual influence. Note none shrinks the class beforehand (ridge searches the full class, penalised) and all three typically <em>increase</em> training error — which is the point.</>,
             },
             {
               q: <>You've built a model and want to report an honest error bar. Which of these should you use?</>,
@@ -232,8 +231,8 @@ export default function BoundsBreakPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/stability-implies-generalization", label: <>← Stability implies generalization</> }}
-          next={{ href: "/learn/model-selection", label: <>Next pillar · Model selection →</> }}
+          prev={{ href: "/learn/learning-theory/stability-implies-generalization", label: "Stability implies generalisation" }}
+          next={{ href: "/map", label: "The map", lead: "" }}
         />
       </div>
     </article>

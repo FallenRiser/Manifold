@@ -12,8 +12,7 @@ export default function SoftMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the ε-insensitive idea", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Soft margin: C &amp; slack</>}
         intro={<>
           No real dataset fits neatly inside a tube — some points will always break out. SVR handles them with
@@ -104,7 +103,10 @@ export default function SoftMarginPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/the-tube-and-support-vectors", label: <>← The tube &amp; support vectors</> }} next={{ href: "/learn/support-vector-regression/the-primal-problem", label: <>Next up · The primal problem →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/the-tube-and-support-vectors", label: "The tube & support vectors" }}
+          next={{ href: "/learn/support-vector-regression/the-primal-problem", label: "The primal problem" }}
+        />
       </div>
     </article>
   );

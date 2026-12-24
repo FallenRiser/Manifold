@@ -13,8 +13,7 @@ export default function CVPenaltyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Cross-validating the penalty</>}
         intro={<>
           Using cross-validation to pick λ is easy. Using it without quietly cheating — and getting an honest
@@ -59,14 +58,14 @@ export default function CVPenaltyPage() {
         <Callout color="var(--c-regression)" title={<>The one-standard-error rule</>}>
           CV error is itself a noisy estimate, so the exact minimum is partly luck. The widely-used{" "}
             <strong>1-SE rule</strong>: among all λ whose CV error is within one standard error of the best,
-            pick the <em>most regularized</em> one (largest λ, smallest model). You give up a sliver of fit for
+            pick the <em>most regularised</em> one (largest λ, smallest model). You give up a sliver of fit for
             a simpler, more robust model that&rsquo;s less likely to be a fluke of this particular data — especially
             valuable with Lasso, where it yields a sparser, sturdier feature set.
         </Callout>
 
         <h2>Other leakage traps</h2>
         <ul style={ul}>
-          <li><strong>Scaling outside CV.</strong> Standardizing on the full dataset before CV leaks test statistics into training. Put the scaler <em>inside</em> the pipeline so it re-fits per fold.</li>
+          <li><strong>Scaling outside CV.</strong> Standardising on the full dataset before CV leaks test statistics into training. Put the scaler <em>inside</em> the pipeline so it re-fits per fold.</li>
           <li><strong>Feature selection outside CV.</strong> Same issue — any selection (including a Lasso pre-pass) must live inside the CV loop, or your score is inflated.</li>
           <li><strong>Non-independent data.</strong> Time series or grouped data need time-aware or grouped splits; ordinary k-fold leaks the future into the past.</li>
         </ul>
@@ -74,7 +73,10 @@ export default function CVPenaltyPage() {
         <h2>Nested CV in code</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["Nested CV by hand", "LassoCV"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/standardize-first", label: <>← Standardize first</> }} next={{ href: "/learn/regularized-regression/the-full-path-and-warm-starts", label: <>Next up · The full path &amp; warm starts →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
+          next={{ href: "/learn/regularized-regression/the-full-path-and-warm-starts", label: "The full path & warm starts" }}
+        />
       </div>
     </article>
   );

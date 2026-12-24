@@ -65,8 +65,7 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Roll downhill</>}
         intro={<>
           You know the loss surface is a bowl and that the best line is at the
@@ -161,8 +160,8 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/what-best-means", label: <>← What best means</> }}
-          next={{ href: "/learn/linear-regression/what-is-a-gradient", label: <>Next up · What is a gradient? →</> }}
+          prev={{ href: "/learn/linear-regression/what-best-means", label: "What best means" }}
+          next={{ href: "/learn/linear-regression/what-is-a-gradient", label: "What is a gradient?" }}
         />
       </div>
     </article>

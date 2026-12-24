@@ -88,8 +88,7 @@ export default function ThePerceptronPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The unit", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The perceptron</>}
         intro={<>In 1958 Frank Rosenblatt built a machine that could learn to tell two kinds of thing apart, and
           the press reported that it would soon walk, talk and reproduce itself. The machine was a weighted sum
@@ -235,8 +234,8 @@ export default function ThePerceptronPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp", label: <>← Perceptron → MLP</> }}
-          next={{ href: "/learn/perceptron-to-mlp/the-learning-rule", label: <>Next up · The perceptron learning rule →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp", label: "A neuron is a linear model with a switch" }}
+          next={{ href: "/learn/perceptron-to-mlp/the-learning-rule", label: "The perceptron learning rule" }}
         />
       </div>
     </article>

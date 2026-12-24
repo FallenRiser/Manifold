@@ -21,8 +21,7 @@ export default function ParameterisingABoat() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Parameterising a boat: the polar diagram</>}
         intro={<>Stage 2 is where a world gets its numbers. For a boat almost everything comes from one relationship —
           how fast it sails at each angle to the wind — and sailors have a name for the chart of it: the{" "}
@@ -241,8 +240,8 @@ best upwind angle, for other boats:
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-brief", label: <>← The brief: reach an upwind mark</> }}
-          next={{ href: "/learn/building-environments/writing-step", label: <>Next · Writing step() →</> }}
+          prev={{ href: "/learn/building-environments/the-brief", label: "The brief: reach an upwind mark" }}
+          next={{ href: "/learn/building-environments/writing-step", label: "Writing step()" }}
         />
       </div>
     </article>

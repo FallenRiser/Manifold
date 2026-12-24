@@ -46,7 +46,7 @@ const seg = (f: { slope: number; intercept: number }, a: number, b: number) =>
 
 export function SimpsonsParadoxLab() {
   const [split, setSplit] = useState(false);
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-data)";
 
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }} className="not-prose">

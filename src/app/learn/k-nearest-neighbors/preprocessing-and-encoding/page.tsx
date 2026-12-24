@@ -14,8 +14,7 @@ export default function PreprocessingEncodingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · in practice", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Preprocessing &amp; encoding</>}
         intro={<>
           Scaling fixed features that were numbers on different scales. But real tables also carry categories
@@ -110,7 +109,10 @@ export default function PreprocessingEncodingPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-curse-of-dimensionality", label: <>← The curse of dimensionality</> }} next={{ href: "/learn/k-nearest-neighbors/ties-and-class-imbalance", label: <>Next up · Ties &amp; class imbalance →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/by-hand", label: "k-nearest neighbours by hand" }}
+          next={{ href: "/learn/k-nearest-neighbors/ties-and-class-imbalance", label: "Ties & class imbalance" }}
+        />
       </div>
     </article>
   );

@@ -47,8 +47,7 @@ export default function AnatomyOfAPostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 1 · Frame the job", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 1 · Frame the job"]}
         title={<>Anatomy of a post</>}
         intro={<>
           Page 3 traced who wrote each part of a post. To measure any of those parts you first have to cut a post
@@ -205,7 +204,7 @@ export default function AnatomyOfAPostPage() {
 
         <Followup>
           Find the cleaning step in your own pipeline that everyone copies: an HTML stripper, a signature remover,
-          a PDF-to-text converter, a tokenizer. Draw thirty or forty records at random, and for each one read what
+          a PDF-to-text converter, a tokeniser. Draw thirty or forty records at random, and for each one read what
           went in and what came out. Label them before you count. You are looking for two things: what it removed
           that you needed, and what it left in that you thought was gone.
         </Followup>
@@ -217,8 +216,8 @@ export default function AnatomyOfAPostPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/how-the-data-was-made`, label: <>← How the data was made</> }}
-          next={{ href: `${R}/research-questions`, label: <>Next up · Research questions →</> }}
+          prev={{ href: "/learn/message-routing-capstone/how-the-data-was-made", label: "How the data was made" }}
+          next={{ href: "/learn/message-routing-capstone/research-questions", label: "Research questions" }}
         />
       </div>
     </article>

@@ -39,18 +39,18 @@ I broke the syllabus's 105 phrases into **about 630 skills**: things you can do 
 | Section | Syllabus phrases | Finished | Begun | Nothing yet | Skills taught and practised | Pages ready |
 |---|---|---|---|---|---|---|
 | Probability & statistics | 23 | 23 | 0 | 0 | 111 of 111 | 26 of 26 |
-| Linear algebra | 18 | 17 | 1 | 0 | 75 of 81 | 14 of 15 |
+| Linear algebra | 18 | 18 | 0 | 0 | 81 of 81 | 15 of 15 |
 | Calculus & optimisation | 6 | 6 | 0 | 0 | 45 of 45 | 7 of 7 |
 | Programming & algorithms | 13 | 13 | 0 | 0 | 122 of 122 | 30 of 30 |
-| Databases & warehousing | 16 | 8 | 4 | 4 | 82 of 104 | 16 of 20 |
-| Machine learning | 21 | 0 | 20 | 1 | 0 of 92 | 0 of 14 |
-| Search, logic, uncertainty | 8 | 0 | 0 | 8 | 0 of 77 | 0 of 15 |
-| **All seven** | **105** | **67** | **25** | **13** | **435 of 632** | **93 of 127** |
+| Databases & warehousing | 16 | 16 | 0 | 0 | 104 of 104 | 20 of 20 |
+| Machine learning | 21 | 21 | 0 | 0 | 92 of 92 | 14 of 14 |
+| Search, logic, uncertainty | 8 | 8 | 0 | 0 | 77 of 77 | 15 of 15 |
+| **All seven** | **105** | **105** | **0** | **0** | **632 of 632** | **127 of 127** |
 
 <!-- /syllabus -->
 
 - **Finished** means taught from zero, with worked examples and exercises. Explained without exercises only counts as begun.
-- **Machine learning is explained almost everywhere and drilled nowhere.** It shows 0 for that reason, and it needs the least new teaching.
+- **Machine learning is explained and drilled.** Every topic in the section now has a page of worked examples and problems by hand.
 - **The skill list is my reading of the syllabus.** The official text is a list of phrases. I filled each one in from how the standard textbooks treat it.
 
 [Phrase by phrase](exam-audit.md#2-phrase-by-phrase) · [Page by page, with every skill](exam-audit.md#3-page-by-page-in-study-order)
@@ -77,13 +77,13 @@ Pages never name the exam, and past questions are never copied: [manifold.md](..
 | Programming & algorithms (ALG) | 30 | 30 | Its own track |
 | Probability (PR) | 14 | 14 | Math foundations, rebuilt |
 | Statistics (ST) | 12 | 12 | The statistical inference track, built earlier |
-| Linear algebra (LA) | 15 | 14 | Math foundations, rebuilt |
+| Linear algebra (LA) | 15 | 15 | Math foundations, rebuilt |
 | Calculus (CA) | 7 | 7 | Math foundations, rebuilt |
-| Databases (DB) | 20 | 16 | New track |
-| Machine learning by hand (ML) | 14 | 0 | Existing tracks |
-| Search, logic and uncertainty (AI) | 15 | 0 | New track |
+| Databases (DB) | 20 | 20 | New track |
+| Machine learning by hand (ML) | 14 | 14 | Existing tracks |
+| Search, logic and uncertainty (AI) | 15 | 15 | New track |
 
-**34 pages to go.**
+**Every page on the list is built.**
 
 <!-- /groups -->
 
@@ -93,14 +93,14 @@ One page isn't in the syllabus by name: *Integrals you need for probability* (CA
 
 | Piece | Why |
 |---|---|
-| Seven mixed sets, one per section | Problems with no topic label. In the exam nothing tells you which method to use, and this is the only place to practise choosing |
-| Two timed papers | 65 questions, 3 hours, the real marking rules. New questions, spread over the syllabus the way the real papers spread their marks |
-| Seven one-page summaries | For the last week |
-| Reading route | One page with everything in study order, with ticks |
+| Seven mixed sets ✓ | Six for the sections (linear algebra and calculus share one), and one where every problem needs two subjects at once. Problems with no topic label. In the exam nothing tells you which method to use, and this is the only place to practise choosing |
+| Two timed papers ✓ | [One](../src/app/learn/revision/paper-one/page.tsx) and [two](../src/app/learn/revision/paper-two/page.tsx): 65 new questions each, 3 hours, the real marking rules. The marks are spread over the sections roughly as in the real papers. Afterwards you sort every lost mark by its reason, and the page lists what to reread |
+| Seven one-page summaries ✓ | For the last week, starting with [probability and statistics](../src/app/learn/revision/probability-and-statistics/page.tsx). Cover the answers to test yourself, or print them: each fits one A4 sheet |
+| Reading route ✓ | [Everything, in study order](../src/app/learn/revision/page.tsx): the calendar below as a page with ticks. Set day 1 to 24 December and it shows today and whether you're on time |
 
 SQL can run for real in the page: I tested `sqlite3` in the site's own Python and it works.
 
-**General aptitude stays off the site.** It's 15 marks in every GATE paper, and the [official download page](https://gate2027.iitm.ac.in/download) has all of them from 2021 to 2026. That's more real practice than I could write.
+**General aptitude has no pages of its own.** It's 15 marks in every GATE paper, and the [official download page](https://gate2027.iitm.ac.in/download) has all of them from 2021 to 2026. That's more real practice than I could write. The two timed papers have ten new aptitude questions each, so that three hours feel like three hours.
 
 ### Build order
 
@@ -113,16 +113,18 @@ The same as your study order, at least two days ahead of you.
 | 3 ✓ | 6 Jan | CA1 to CA6, DB1 to DB3, probability set |
 | 4 ✓ | 10 Jan | LA1 to LA6, DB4 to DB9 |
 | 5 ✓ | 13 Jan | LA7 to LA14, DB10 to DB16 |
-| 6 | 18 Jan | LA15, ML1 to ML7, DB17 to DB20, AI1 to AI4 |
-| 7 | 22 Jan | ML8 to ML14, AI5 to AI11, two mixed sets |
-| 8 | 26 Jan | AI12 to AI15, the other four mixed sets |
-| 9 | 2 Feb | Two timed papers, seven summaries, reading route |
+| 6 ✓ | 18 Jan | LA15, ML1 to ML7, DB17 to DB20, AI1 to AI4 |
+| 7 ✓ | 22 Jan | ML8 to ML14, AI5 to AI11, two mixed sets |
+| 8 ✓ | 26 Jan | AI12 to AI15, the other four mixed sets |
+| 9 ✓ | 2 Feb | Two timed papers, seven summaries, reading route |
+
+**Everything in this plan is built.** The papers, summaries and route of batch 9 are in the site's *Revision* section.
 
 ---
 
 ## 5. Your study plan
 
-Built for about **4 hours a day**: the maths pages, the computing pages, 20 minutes of aptitude, then yesterday's wrong answers again. Problems you miss collect under **Practice** in the header. I estimate it needs about 120 of the 144 hours there are up to 30 January. That's untested, so adjust after the first week.
+Built for about **4 hours a day**: the maths pages, the computing pages, 20 minutes of aptitude, then yesterday's wrong answers again. Problems you miss collect under **Practice** in the header. The same calendar is on the site as [the study route](../src/app/learn/revision/page.tsx), with ticks. I estimate it needs about 120 of the 144 hours there are up to 30 January. That's untested, so adjust after the first week.
 
 Linked pages are ready. The rest appear here as they're built.
 
@@ -154,7 +156,7 @@ Linked pages are ready. The rest appear here as they're built.
 | Day | Maths | Computing |
 |---|---|---|
 | Sat 9 | **CA2** [Limits](../src/app/learn/math-foundations/limits/page.tsx) · **CA3** [Continuity and differentiability](../src/app/learn/math-foundations/continuity-and-differentiability/page.tsx) | **ALG20** [Shortest paths with weights](../src/app/learn/programming-and-algorithms/shortest-paths-with-weights/page.tsx) · **ALG30** [All pairs at once](../src/app/learn/programming-and-algorithms/all-pairs-shortest-paths/page.tsx) |
-| Sun 10 | **CA4** [Series and Taylor expansion](../src/app/learn/math-foundations/taylor-series/page.tsx) <br>Mixed set: probability | **DB1** [Entities and relationships](../src/app/learn/databases/page.tsx) |
+| Sun 10 | **CA4** [Series and Taylor expansion](../src/app/learn/math-foundations/taylor-series/page.tsx) <br>Mixed set: [probability](../src/app/learn/math-foundations/mixed-probability/page.tsx) | **DB1** [Entities and relationships](../src/app/learn/databases/page.tsx) |
 | Mon 11 | **CA5** [Maxima and minima](../src/app/learn/math-foundations/maxima-and-minima/page.tsx) · **CA6** [Optimising over an interval](../src/app/learn/math-foundations/optimising-on-an-interval/page.tsx) | **DB2** [From ER diagram to tables](../src/app/learn/databases/from-diagram-to-tables/page.tsx) · **DB3** [Keys, foreign keys and NULL](../src/app/learn/databases/keys-and-null/page.tsx) |
 | Tue 12 | **LA1** [Vector spaces and subspaces](../src/app/learn/math-foundations/vectors/page.tsx) · **LA2** [Independence, basis and dimension](../src/app/learn/math-foundations/basis-and-dimension/page.tsx) | **DB4** [Relational algebra: select, project, join](../src/app/learn/databases/relational-algebra/page.tsx) · **DB5** [Relational algebra: sets and division](../src/app/learn/databases/sets-and-division/page.tsx) |
 | Wed 13 | **LA3** [Matrix algebra](../src/app/learn/math-foundations/matrix-multiplication/page.tsx) · **LA4** [Gaussian elimination](../src/app/learn/math-foundations/gaussian-elimination/page.tsx) | **DB6** [Tuple calculus](../src/app/learn/databases/tuple-calculus/page.tsx) · **DB7** [SQL: one table](../src/app/learn/databases/sql-one-table/page.tsx) |
@@ -169,17 +171,17 @@ Linked pages are ready. The rest appear here as they're built.
 
 | Day | Maths | Computing |
 |---|---|---|
-| Wed 20 | **LA15** Singular values by hand · **ML1** A line by hand<br>Read first: [What 'best' means](../src/app/learn/linear-regression/what-best-means/page.tsx) · [Why squared error?](../src/app/learn/linear-regression/why-squared-error/page.tsx) | **DB17** Data types and normalising values · **DB18** Discretising, sampling and compressing |
-| Thu 21 | **ML2** Several features and ridge, by hand · **ML3** Logistic regression by hand<br>Read first: [Multiple linear regression](../src/app/learn/linear-regression/multiple-linear-regression/page.tsx) · [The normal equation](../src/app/learn/linear-regression/the-normal-equation/page.tsx) · [Ridge regression](../src/app/learn/regularized-regression/ridge-regression/page.tsx) · [The sigmoid](../src/app/learn/logistic-regression/the-sigmoid/page.tsx) · [The decision boundary](../src/app/learn/logistic-regression/the-decision-boundary/page.tsx) · [Log loss](../src/app/learn/logistic-regression/log-loss/page.tsx) | **DB19** Warehouse schemas and measures · **DB20** Cubes and concept hierarchies |
-| Fri 22 | **ML4** k-nearest neighbours by hand · **ML5** Naive Bayes by hand<br>Read first: [Classification by majority vote](../src/app/learn/k-nearest-neighbors/classification-by-majority-vote/page.tsx) · [The role of k](../src/app/learn/k-nearest-neighbors/the-role-of-k/page.tsx) · [The Bayes classifier & Bayes error](../src/app/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error/page.tsx) · [Bayes' rule as a classifier](../src/app/learn/naive-bayes/bayes-rule-as-a-classifier/page.tsx) · [The conditional independence assumption](../src/app/learn/naive-bayes/conditional-independence/page.tsx) · [Generative vs discriminative](../src/app/learn/naive-bayes/generative-vs-discriminative/page.tsx) | **AI1** States and uninformed search · **AI2** Uniform cost and iterative deepening |
-| Sat 23 | **ML6** Linear discriminants · **ML7** Support vector machines by hand<br>Read first: [The generative twin: naive Bayes & LDA](../src/app/learn/logistic-regression/generative-twin-naive-bayes-lda/page.tsx) · [Support vector machines](../src/app/learn/support-vector-machines/page.tsx) · [The maximum-margin hyperplane](../src/app/learn/support-vector-machines/the-maximum-margin-hyperplane/page.tsx) · [Soft margin: slack & C](../src/app/learn/support-vector-machines/soft-margin-slack-and-c/page.tsx) · [The kernel trick](../src/app/learn/support-vector-machines/the-kernel-trick/page.tsx) | **AI3** Greedy search and A* · **AI4** Heuristics you can trust |
-| Sun 24 | **ML8** Decision trees by hand<br>Read first: [What makes a good split?](../src/app/learn/decision-trees/what-makes-a-good-split/page.tsx) · [Gini, entropy & information gain](../src/app/learn/decision-trees/impurity-measures/page.tsx) <br>Mixed sets: programming, linear algebra with calculus | **AI5** Minimax |
-| Mon 25 | **ML9** Networks by hand<br>Read first: [The perceptron](../src/app/learn/perceptron-to-mlp/the-perceptron/page.tsx) · [The XOR problem](../src/app/learn/perceptron-to-mlp/the-xor-problem/page.tsx) · [The backward pass](../src/app/learn/backpropagation/the-backward-pass/page.tsx) · [A forward pass by hand](../src/app/learn/perceptron-to-mlp/a-forward-pass-by-hand/page.tsx) · [Parameters, and what they cost](../src/app/learn/architecture-design/parameters-and-cost/page.tsx) | **AI6** Alpha-beta pruning · **AI7** Propositional logic |
-| Tue 26 | **ML10** Bias, variance and cross-validation by hand · **ML11** Metrics by hand<br>Read first: [Bias-variance, revisited](../src/app/learn/linear-regression/bias-variance-revisited/page.tsx) · [How many folds?](../src/app/learn/model-selection/how-many-folds/page.tsx) · [Cross-validation](../src/app/learn/model-selection/cross-validation/page.tsx) · [Regression, classification or ranking?](../src/app/learn/data-workflow/regression-classification-or-ranking/page.tsx) · [The confusion matrix](../src/app/learn/evaluation/the-confusion-matrix/page.tsx) · [Precision, recall & F1](../src/app/learn/evaluation/precision-recall-and-f1/page.tsx) · [ROC, AUC & precision–recall curves](../src/app/learn/evaluation/roc-auc-and-pr-curves/page.tsx) | **AI8** Models and entailment · **AI9** Normal forms and resolution |
-| Wed 27 | **ML12** k-means and k-medoids by hand · **ML13** Hierarchical clustering<br>Read first: [The k-means idea](../src/app/learn/k-means/the-k-means-idea/page.tsx) · [Assign & update (Lloyd's algorithm)](../src/app/learn/k-means/assign-and-update/page.tsx) · [The objective: inertia](../src/app/learn/k-means/the-objective-inertia/page.tsx) · [k-medoids (PAM)](../src/app/learn/k-means/k-medoids/page.tsx) · [k-means vs DBSCAN, GMM, hierarchical](../src/app/learn/k-means/vs-dbscan-gmm-hierarchical/page.tsx) | **AI10** From sentences to predicate logic · **AI11** Quantifiers |
-| Thu 28 | **ML14** Principal components by hand<br>Read first: [Why reduce dimensions at all?](../src/app/learn/pca/why-reduce/page.tsx) · [Centering & the covariance matrix](../src/app/learn/pca/centering-and-covariance/page.tsx) · [Eigenvectors: the axes of the cloud](../src/app/learn/pca/eigenvectors/page.tsx) · [The scree plot & explained variance](../src/app/learn/pca/scree-and-explained-variance/page.tsx) | **AI12** Bayesian networks · **AI13** Reading independence from a graph |
-| Fri 29 | Catch up on maths | **AI14** Variable elimination · **AI15** Inference by sampling |
-| Sat 30 | Mixed sets: databases, machine learning, search and logic |  |
+| Wed 20 | **LA15** [Singular values by hand](../src/app/learn/math-foundations/svd/page.tsx) · **ML1** [A line by hand](../src/app/learn/linear-regression/a-line-by-hand/page.tsx)<br>Read first: [What 'best' means](../src/app/learn/linear-regression/what-best-means/page.tsx) · [Why squared error?](../src/app/learn/linear-regression/why-squared-error/page.tsx) | **DB17** [Data types and normalising values](../src/app/learn/databases/types-and-scaling/page.tsx) · **DB18** [Discretising, sampling and compressing](../src/app/learn/databases/bins-samples-and-codes/page.tsx) |
+| Thu 21 | **ML2** [Several features and ridge, by hand](../src/app/learn/regularized-regression/ridge-by-hand/page.tsx) · **ML3** [Logistic regression by hand](../src/app/learn/logistic-regression/by-hand/page.tsx)<br>Read first: [Multiple linear regression](../src/app/learn/linear-regression/multiple-linear-regression/page.tsx) · [The normal equation](../src/app/learn/linear-regression/the-normal-equation/page.tsx) · [Ridge regression](../src/app/learn/regularized-regression/ridge-regression/page.tsx) · [The sigmoid](../src/app/learn/logistic-regression/the-sigmoid/page.tsx) · [The decision boundary](../src/app/learn/logistic-regression/the-decision-boundary/page.tsx) · [Log loss](../src/app/learn/logistic-regression/log-loss/page.tsx) | **DB19** [Warehouse schemas and measures](../src/app/learn/databases/warehouse-schemas/page.tsx) · **DB20** [Cubes and concept hierarchies](../src/app/learn/databases/cubes/page.tsx) |
+| Fri 22 | **ML4** [k-nearest neighbours by hand](../src/app/learn/k-nearest-neighbors/by-hand/page.tsx) · **ML5** [Naive Bayes by hand](../src/app/learn/naive-bayes/by-hand/page.tsx)<br>Read first: [Classification by majority vote](../src/app/learn/k-nearest-neighbors/classification-by-majority-vote/page.tsx) · [The role of k](../src/app/learn/k-nearest-neighbors/the-role-of-k/page.tsx) · [The Bayes classifier & Bayes error](../src/app/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error/page.tsx) · [Bayes' rule as a classifier](../src/app/learn/naive-bayes/bayes-rule-as-a-classifier/page.tsx) · [The conditional independence assumption](../src/app/learn/naive-bayes/conditional-independence/page.tsx) · [Generative vs discriminative](../src/app/learn/naive-bayes/generative-vs-discriminative/page.tsx) | **AI1** [States and uninformed search](../src/app/learn/search-and-reasoning/page.tsx) · **AI2** [Uniform cost and iterative deepening](../src/app/learn/search-and-reasoning/uniform-cost-and-deepening/page.tsx) |
+| Sat 23 | **ML6** [Linear discriminants](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) · **ML7** [Support vector machines by hand](../src/app/learn/support-vector-machines/by-hand/page.tsx)<br>Read first: [The generative twin: naive Bayes & LDA](../src/app/learn/logistic-regression/generative-twin-naive-bayes-lda/page.tsx) · [Support vector machines](../src/app/learn/support-vector-machines/page.tsx) · [The maximum-margin hyperplane](../src/app/learn/support-vector-machines/the-maximum-margin-hyperplane/page.tsx) · [Soft margin: slack & C](../src/app/learn/support-vector-machines/soft-margin-slack-and-c/page.tsx) · [The kernel trick](../src/app/learn/support-vector-machines/the-kernel-trick/page.tsx) | **AI3** [Greedy search and A*](../src/app/learn/search-and-reasoning/greedy-and-a-star/page.tsx) · **AI4** [Heuristics you can trust](../src/app/learn/search-and-reasoning/heuristics/page.tsx) |
+| Sun 24 | **ML8** [Decision trees by hand](../src/app/learn/decision-trees/by-hand/page.tsx)<br>Read first: [What makes a good split?](../src/app/learn/decision-trees/what-makes-a-good-split/page.tsx) · [Gini, entropy & information gain](../src/app/learn/decision-trees/impurity-measures/page.tsx) <br>Mixed sets: [programming](../src/app/learn/programming-and-algorithms/mixed-programming/page.tsx), [linear algebra with calculus](../src/app/learn/math-foundations/mixed-linear-algebra-and-calculus/page.tsx) | **AI5** [Minimax](../src/app/learn/search-and-reasoning/minimax/page.tsx) |
+| Mon 25 | **ML9** [Networks by hand](../src/app/learn/perceptron-to-mlp/by-hand/page.tsx)<br>Read first: [The perceptron](../src/app/learn/perceptron-to-mlp/the-perceptron/page.tsx) · [The XOR problem](../src/app/learn/perceptron-to-mlp/the-xor-problem/page.tsx) · [The backward pass](../src/app/learn/backpropagation/the-backward-pass/page.tsx) · [A forward pass by hand](../src/app/learn/perceptron-to-mlp/a-forward-pass-by-hand/page.tsx) · [Parameters, and what they cost](../src/app/learn/architecture-design/parameters-and-cost/page.tsx) | **AI6** [Alpha-beta pruning](../src/app/learn/search-and-reasoning/alpha-beta-pruning/page.tsx) · **AI7** [Propositional logic](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) |
+| Tue 26 | **ML10** [Bias, variance and cross-validation by hand](../src/app/learn/model-selection/by-hand/page.tsx) · **ML11** [Metrics by hand](../src/app/learn/evaluation/by-hand/page.tsx)<br>Read first: [Bias-variance, revisited](../src/app/learn/linear-regression/bias-variance-revisited/page.tsx) · [How many folds?](../src/app/learn/model-selection/how-many-folds/page.tsx) · [Cross-validation](../src/app/learn/model-selection/cross-validation/page.tsx) · [Regression, classification or ranking?](../src/app/learn/data-workflow/regression-classification-or-ranking/page.tsx) · [The confusion matrix](../src/app/learn/evaluation/the-confusion-matrix/page.tsx) · [Precision, recall & F1](../src/app/learn/evaluation/precision-recall-and-f1/page.tsx) · [ROC, AUC & precision–recall curves](../src/app/learn/evaluation/roc-auc-and-pr-curves/page.tsx) | **AI8** [Models and entailment](../src/app/learn/search-and-reasoning/models-and-entailment/page.tsx) · **AI9** [Normal forms and resolution](../src/app/learn/search-and-reasoning/normal-forms-and-resolution/page.tsx) |
+| Wed 27 | **ML12** [k-means and k-medoids by hand](../src/app/learn/k-means/by-hand/page.tsx) · **ML13** [Hierarchical clustering](../src/app/learn/k-means/hierarchical-clustering/page.tsx)<br>Read first: [The k-means idea](../src/app/learn/k-means/the-k-means-idea/page.tsx) · [Assign & update (Lloyd's algorithm)](../src/app/learn/k-means/assign-and-update/page.tsx) · [The objective: inertia](../src/app/learn/k-means/the-objective-inertia/page.tsx) · [k-medoids (PAM)](../src/app/learn/k-means/k-medoids/page.tsx) · [k-means vs DBSCAN, GMM, hierarchical](../src/app/learn/k-means/vs-dbscan-gmm-hierarchical/page.tsx) | **AI10** [From sentences to predicate logic](../src/app/learn/search-and-reasoning/predicate-logic/page.tsx) · **AI11** [Quantifiers](../src/app/learn/search-and-reasoning/quantifiers/page.tsx) |
+| Thu 28 | **ML14** [Principal components by hand](../src/app/learn/pca/by-hand/page.tsx)<br>Read first: [Why reduce dimensions at all?](../src/app/learn/pca/why-reduce/page.tsx) · [Centering & the covariance matrix](../src/app/learn/pca/centering-and-covariance/page.tsx) · [Eigenvectors: the axes of the cloud](../src/app/learn/pca/eigenvectors/page.tsx) · [The scree plot & explained variance](../src/app/learn/pca/scree-and-explained-variance/page.tsx) | **AI12** [Bayesian networks](../src/app/learn/search-and-reasoning/bayesian-networks/page.tsx) · **AI13** [Reading independence from a graph](../src/app/learn/search-and-reasoning/independence-from-a-graph/page.tsx) |
+| Fri 29 | Catch up on maths | **AI14** [Variable elimination](../src/app/learn/search-and-reasoning/variable-elimination/page.tsx) · **AI15** [Inference by sampling](../src/app/learn/search-and-reasoning/inference-by-sampling/page.tsx) |
+| Sat 30 | Mixed sets: [databases](../src/app/learn/databases/mixed-databases/page.tsx), [machine learning](../src/app/learn/model-selection/mixed-machine-learning/page.tsx), [search, logic and uncertainty](../src/app/learn/search-and-reasoning/mixed-search-and-logic/page.tsx) |  |
 
 <!-- /calendar -->
 
@@ -189,14 +191,14 @@ Linked pages are ready. The rest appear here as they're built.
 |---|---|
 | **Sun 31 Jan** | **The 2025 paper**, timed |
 | 1 to 3 Feb | Repair. Then the algorithms and database questions from the official CS papers, 2024 to 2026 |
-| **Thu 4 Feb** | **Timed paper 1** |
+| **Thu 4 Feb** | **[Timed paper 1](../src/app/learn/revision/paper-one/page.tsx)** |
 | 5 to 6 Feb | Repair. Then the probability questions from the official ST (Statistics) papers. That syllabus goes further than yours, so skip what you haven't met |
 | **Sun 7 Feb** | **The 2026 paper**, timed, at your real session hour |
-| 8 to 9 Feb | Repair |
-| **Wed 10 Feb** | **Timed paper 2** |
+| 8 to 9 Feb | Repair. Then the last mixed set, [where subjects meet](../src/app/learn/search-and-reasoning/where-subjects-meet/page.tsx) |
+| **Wed 10 Feb** | **[Timed paper 2](../src/app/learn/revision/paper-two/page.tsx)** |
 | 11 Feb | Repair |
 | 12 Feb | Every problem still waiting under Practice. The [official mock test](https://gate2027.iitm.ac.in/mock_test_links), to get used to the screen and its calculator |
-| 13 Feb | The seven summaries. Stop early |
+| 13 Feb | The seven summaries: [probability and statistics](../src/app/learn/revision/probability-and-statistics/page.tsx), [linear algebra](../src/app/learn/revision/linear-algebra/page.tsx), [calculus](../src/app/learn/revision/calculus/page.tsx), [programming](../src/app/learn/revision/programming-and-algorithms/page.tsx), [databases](../src/app/learn/revision/databases/page.tsx), [machine learning](../src/app/learn/revision/machine-learning/page.tsx), [search and logic](../src/app/learn/revision/search-and-logic/page.tsx). Stop early |
 | **14 Feb** | **The exam** |
 
 ### How to know it's working

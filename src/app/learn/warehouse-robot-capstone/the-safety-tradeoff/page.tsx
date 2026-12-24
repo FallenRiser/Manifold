@@ -18,8 +18,7 @@ export default function TheSafetyTradeoff() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 3 · Learn it", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 3 · Learn it"]}
         title={<>The safety trade-off</>}
         intro={<>
           This is the capstone&rsquo;s second hard truth, and it arrives with a twist. There genuinely is a
@@ -164,8 +163,8 @@ Exp. SARSA   :  21.0  16.4  16.5  16.4  16.4  21.0  21.2  16.4  21.1  21.0    ri
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/expected-sarsa", label: <>← Expected SARSA</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/algorithm-comparison", label: <>Next up · Algorithm comparison →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/expected-sarsa", label: "Expected SARSA" }}
+          next={{ href: "/learn/warehouse-robot-capstone/algorithm-comparison", label: "Algorithm comparison" }}
         />
       </div>
     </article>

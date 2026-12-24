@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { DiagnosticQuadrant } from "@/components/figures/nnReg/RegFigures";
 
@@ -17,8 +17,7 @@ export default function WhenToRegularisePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The gap", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>When to regularise, and when not to</>}
         intro={<>Every regulariser in this track does the same fundamental thing: it gives up a little
           training fit in exchange for a little generalisation. That is a good trade only when you have
@@ -210,8 +209,8 @@ export default function WhenToRegularisePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/capacity-and-generalisation", label: <>&#8592; Capacity, complexity, and generalisation</> }}
-          next={{ href: "/learn/nn-regularisation/l2-penalty", label: <>Next up &middot; The L2 penalty on weights &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/capacity-and-generalisation", label: "Capacity, complexity, and generalisation" }}
+          next={{ href: "/learn/nn-regularisation/l2-penalty", label: "The L2 penalty on weights" }}
         />
       </div>
     </article>

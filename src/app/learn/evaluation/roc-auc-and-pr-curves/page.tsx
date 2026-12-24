@@ -16,11 +16,7 @@ export default function RocPrPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 9 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>ROC, AUC &amp; precision–recall curves</>}
         intro={<>
           Precision and recall describe the model <em>at one threshold</em>. But the threshold is a
@@ -137,8 +133,8 @@ export default function RocPrPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/precision-recall-and-f1", label: <>← Precision, recall &amp; F1</> }}
-          next={{ href: "/learn/evaluation/calibration", label: <>Next up · Calibration →</> }}
+          prev={{ href: "/learn/evaluation/precision-recall-and-f1", label: "Precision, recall & F1" }}
+          next={{ href: "/learn/evaluation/calibration", label: "Calibration: is 0.8 really 80%?" }}
         />
       </div>
     </article>

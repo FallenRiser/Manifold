@@ -1,7 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { WorkOrder, TransferBox, PlaybookRule } from "@/components/capstone/warehouse";
 import { WAREHOUSE_SETUP } from "@/lib/runtimeSetup";
@@ -18,8 +17,7 @@ export default function TransferNear() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 6 · Transfer", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 6 · Transfer"]}
         title={<>Transfer test I · A new warehouse</>}
         intro={<>
           A capstone that only works on the one problem it was built for has taught you a trick, not a skill. So we
@@ -114,8 +112,8 @@ learned EMPTY-leg policy on the new floor:
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/takeaways", label: <>← Verdict, playbook & notebook</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/transfer-far", label: <>Next up · Transfer test II · Inventory control →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/takeaways", label: "Verdict, playbook & notebook" }}
+          next={{ href: "/learn/warehouse-robot-capstone/transfer-far", label: "Transfer test II · Inventory control (far)" }}
         />
       </div>
     </article>

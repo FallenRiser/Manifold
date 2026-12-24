@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ModelFreePreview() {
   const code = `import numpy as np
@@ -40,8 +38,7 @@ print("V(6) =", round(V[6], 1), " (exact solve gave -20.0)")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>What if we don&rsquo;t know the rules?</>}
         intro={<>One assumption has been silently holding up this entire track: that we <em>know</em> the
           dynamics <M>P</M> and the reward <M>R</M>. We built the gridworld&rsquo;s tables by hand and computed
@@ -119,8 +116,8 @@ V(6) = -20.9  (exact solve gave -20.0)`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/large-state-spaces", label: <>← Too many states to enumerate</> }}
-          next={{ href: "/learn/markov-decision-processes/the-throughline", label: <>Next · The throughline →</> }}
+          prev={{ href: "/learn/markov-decision-processes/large-state-spaces", label: "Too many states to enumerate" }}
+          next={{ href: "/learn/markov-decision-processes/the-throughline", label: "The throughline" }}
         />
       </div>
     </article>

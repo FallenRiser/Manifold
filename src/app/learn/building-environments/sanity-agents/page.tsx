@@ -20,8 +20,7 @@ export default function SanityAgents() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Sanity agents, and a sailor who can&rsquo;t lose</>}
         intro={<>The contract checker proved the boat is <em>well-behaved</em>. It said nothing about whether the world is{" "}
           <em>right</em> — whether the task is too easy, impossible, or subtly broken. You can find most of that out
@@ -170,8 +169,8 @@ the expert              200     0        0     48.3 s   1.00`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/where-the-course-ends", label: <>← Where the course ends</> }}
-          next={{ href: "/learn/building-environments/paying-the-boat", label: <>Next · Paying the boat →</> }}
+          prev={{ href: "/learn/building-environments/where-the-course-ends", label: "Where the course ends" }}
+          next={{ href: "/learn/building-environments/paying-the-boat", label: "Paying the boat: −1 per second, investigated" }}
         />
       </div>
     </article>

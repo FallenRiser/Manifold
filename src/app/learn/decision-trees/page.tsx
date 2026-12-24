@@ -4,7 +4,6 @@ import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { DECISION_TREES_DONE, DECISION_TREES_TOTAL } from "@/lib/decisionTreesTrack";
 
 export const metadata = {
   title: "Decision trees — Manifold",
@@ -18,11 +17,7 @@ export default function DecisionTreesHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Trees & ensembles", color: TREES },
-          { label: DECISION_TREES_DONE >= DECISION_TREES_TOTAL ? `Complete · ${DECISION_TREES_TOTAL} pages` : `In progress · ${DECISION_TREES_DONE} of ${DECISION_TREES_TOTAL} pages`, color: "var(--c-neural)" },
-        ]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Splitting the space</>}
         intro={<>
           You can pin down almost anything with a good string of yes/no questions — twenty of them, the
@@ -118,8 +113,8 @@ export default function DecisionTreesHubPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/decision-trees/what-makes-a-good-split", label: <>Next up · What makes a good split? →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/decision-trees/what-makes-a-good-split", label: "What makes a good split?" }}
         />
       </div>
     </article>

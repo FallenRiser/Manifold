@@ -193,9 +193,8 @@ export default function TheKernelTrickPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 18 minutes"
-        title={<>A space you never build</>}
+        chips={["Classification", "Theory"]}
+        title={<>The kernel trick</>}
         intro={<>Page 10 ended on an observation that looked like a curiosity: the dual never asks
           where a point is, only how it relates to other points. Nothing in the objective, the
           constraints or the prediction rule touches a coordinate. This page takes that
@@ -515,14 +514,8 @@ export default function TheKernelTrickPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Support vectors, exactly",
-          href: "/learn/support-vector-machines/support-vectors-exactly",
-        }}
-        next={{
-          label: "Kernels you'll actually use",
-          href: "/learn/support-vector-machines/kernels-you-will-actually-use",
-        }}
+        prev={{ href: "/learn/support-vector-machines/support-vectors-exactly", label: "Support vectors, exactly" }}
+        next={{ href: "/learn/support-vector-machines/kernels-you-will-actually-use", label: "Kernels you'll actually use" }}
       />
     </article>
   );

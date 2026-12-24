@@ -19,7 +19,7 @@ export const metadata = {
     "Line up tasks so that nothing comes before what it needs. Two ways to do it by hand, how to count the possible orders, what a loop does, and how the longest chain sets the finish date. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function TopologicalOrderPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>Topological order</>}
         intro={<>Socks before shoes. Shirt before jacket. Nobody says whether socks come before the shirt. With five clothes you just get dressed. With two
           hundred tasks, you need a method.</>}
@@ -57,21 +56,21 @@ export default function TopologicalOrderPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Six tasks with these arrows: A→C, B→C, B→D, C→E, D→E, D→F. How many different orders put every arrow forward?</>}
           options={["1", "4", "14", "720"]}
           nudge="Locked in. The lab counts them for you, and shows how."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>The number under a task is how many it still waits for. Line them all up, then restart and begin with the other ready task. What happens to
             the number of orders left? Then add the arrow from E to B.</>}
           insight={<>The orders split by who goes first: 5 begin with A, 9 begin with B, and that makes 14. That&rsquo;s how you count them on paper too. With the
             extra arrow, B waits for E and E waits for B, so only A can ever be taken. And F gets stuck as well. It isn&rsquo;t in the loop, it&rsquo;s
             just behind it.</>}
         >
-          <TopoLab accent={SKY} />
+          <TopoLab accent={IRIS} />
         </LabFrame>
 
         <h2>Or search first and read backwards</h2>
@@ -95,7 +94,7 @@ export default function TopologicalOrderPage() {
           neighbours in the line have no arrow between them, swap them, and you&rsquo;ve got a second order.
         </p>
 
-        <Callout color={SKY} title="Before in the list isn’t the same as needed first">
+        <Callout color={IRIS} title="Before in the list isn’t the same as needed first">
           <p style={{ marginBottom: 0 }}>
             An order may put A before D when nothing connects them. It only means that nobody objected. To claim that A <em>must</em> come before D, you need a
             route of arrows from A to D. No route, and some other valid order has D first.
@@ -203,7 +202,7 @@ export default function TopologicalOrderPage() {
           trap={<>Adding the biggest task of each round: <M>{r`5 + 4 + 4 = 13`}</M>. Those three tasks aren&rsquo;t on one chain, so they overlap.</>}
         />
 
-        <Proof title="an order exists exactly when there is no loop" color={SKY}>
+        <Proof title="an order exists exactly when there is no loop" color={IRIS}>
           <p>
             <strong>A loop rules it out.</strong> If <M>{r`a \to b \to \cdots \to a`}</M>, then in any line-up <M>a</M> would have to stand before itself.
           </p>
@@ -234,11 +233,11 @@ export default function TopologicalOrderPage() {
           Listing every order works for five tasks and collapses at seven. In these four, look for a symmetry (which of two is first?), or for a limit that
           can&rsquo;t be beaten and a plan that reaches it. Then there&rsquo;s nothing left to list.
         </p>
-        <Practice accent={SKY} problems={TOPO_PROBLEMS} />
+        <Practice accent={IRIS} problems={TOPO_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/bridges-and-strong-pieces", label: <>← Bridges and strong pieces</> }}
-          next={{ href: "/learn/programming-and-algorithms/shortest-paths-with-weights", label: <>Next up · Shortest paths with weights →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/bridges-and-strong-pieces", label: "Bridges and strong pieces" }}
+          next={{ href: "/learn/programming-and-algorithms/shortest-paths-with-weights", label: "Shortest paths with weights" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Every neural network trains this way: <Link href="/learn/backpropagation/the-computational-graph" style={link}>the computational graph</Link> is worked

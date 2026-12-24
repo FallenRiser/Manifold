@@ -15,8 +15,7 @@ export default function ChainRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>The chain rule</>}
         intro={<>Models are built by stacking functions: a loss of a prediction of a layer of a layer of the inputs.
           To train them you need the derivative of that whole stack — and the chain rule is the one tool that gets it,
@@ -61,8 +60,8 @@ export default function ChainRulePage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/gradients", label: <>← Gradients &amp; partial derivatives</> }}
-          next={{ href: "/learn/math-foundations/convexity", label: <>Next up · Convex sets &amp; convex functions →</> }}
+          prev={{ href: "/learn/math-foundations/gradients", label: "Gradients & partial derivatives" }}
+          next={{ href: "/learn/math-foundations/convexity", label: "Convex sets & convex functions" }}
         />
       </div>
     </article>

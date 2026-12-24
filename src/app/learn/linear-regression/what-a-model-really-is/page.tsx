@@ -47,8 +47,7 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>What a model really is</>}
         intro={<>
           A model is just a function — a rule that turns inputs into a number. The &ldquo;machine
@@ -104,7 +103,7 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
           <li>The <strong>MSE</strong> hits its lowest point when your line matches the dashed one.
             Any deviation — tilt it, raise it, lower it — and the error grows.</li>
           <li>There is exactly <strong>one pair of (m, b)</strong> that minimises the error. Not
-            a range, not a judgment call — one answer. That&rsquo;s what makes this tractable for a computer.</li>
+            a range, not a judgement call — one answer. That&rsquo;s what makes this tractable for a computer.</li>
         </ul>
 
         <h2>Parameters vs hyperparameters</h2>
@@ -142,7 +141,10 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/why-predict-at-all", label: <>← Why predict at all?</> }} next={{ href: "/learn/linear-regression", label: <>Next up · The line of best fit →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/why-predict-at-all", label: "Why predict at all?" }}
+          next={{ href: "/learn/linear-regression", label: "The line of best fit" }}
+        />
       </div>
     </article>
   );

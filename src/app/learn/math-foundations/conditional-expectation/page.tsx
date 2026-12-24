@@ -25,8 +25,7 @@ export default function ConditionalExpectationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Conditional expectation and variance</>}
         intro={<>A shop can&rsquo;t say how many customers will come tomorrow, or what each one will spend. It still wants to know what to expect in the till, and how
           far off that could be.</>}
@@ -217,8 +216,8 @@ export default function ConditionalExpectationPage() {
         <Practice accent={LIME} problems={CONDITIONAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/joint-distributions", label: <>← Two variables at once</> }}
-          next={{ href: "/learn/math-foundations/independence", label: <>Next up · Independence, covariance &amp; correlation →</> }}
+          prev={{ href: "/learn/math-foundations/joint-distributions", label: "Two variables at once" }}
+          next={{ href: "/learn/math-foundations/independence", label: "Independence, covariance & correlation" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: the split into &ldquo;inside&rdquo; and &ldquo;between&rdquo; is how a{" "}

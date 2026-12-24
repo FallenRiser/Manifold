@@ -17,9 +17,8 @@ export default function ModelZooPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "Upgrade 3 · The model zoo", color: "var(--c-trees)" }]}
-        time="about 14 minutes"
-        title={<>Beyond linear — the model zoo</>}
+        chips={["Capstone", "Act 4 · Three upgrades"]}
+        title={<>Upgrade 3: beyond linear, the model zoo</>}
         intro={<>
           We squeezed the linear model as far as it goes. Now we stop hand-engineering structure and let stronger
         learners <em>find</em> it. This is the open-ended part of any real project — try the zoo, measure honestly,
@@ -57,7 +56,7 @@ export default function ModelZooPage() {
           <li><strong>HistGradientBoosting</strong> — sklearn&rsquo;s histogram-binned boosting. Builds shallow trees in
             sequence, each correcting the last. Fast and excellent out of the box.</li>
           <li><strong>XGBoost &amp; LightGBM</strong> — the two libraries that win most tabular competitions.
-            Regularized gradient boosting with smarter split-finding (XGBoost level-wise, LightGBM leaf-wise).</li>
+            Regularised gradient boosting with smarter split-finding (XGBoost level-wise, LightGBM leaf-wise).</li>
         </ul>
 
         <h2>Run the whole zoo, judged the same way</h2>
@@ -133,10 +132,13 @@ elapsed: 41.2s`}</CodeOutput>
             even dozens of polynomial terms only half-captured, then chose the tools built for exactly that. And we didn&rsquo;t
             stop at one: running the whole zoo under identical CV, then stacking the best three, is how you find the
             real ceiling instead of trusting the first model that looked good. The importances and PDPs confirm the
-            winner learned the <em>real</em> story — geography and non-linear income — not an artifact.
+            winner learned the <em>real</em> story — geography and non-linear income — not an artefact.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/censored-regression", label: <>← Upgrade 2: Tobit</> }} next={{ href: "/learn/california-housing-capstone/model-selection", label: <>Next up · Final model selection →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/censored-regression", label: "Upgrade 2: Tobit & censored regression" }}
+          next={{ href: "/learn/california-housing-capstone/model-selection", label: "Final model selection" }}
+        />
       </div>
     </article>
   );

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -54,8 +53,7 @@ print(f"batch TD          :  V(A) = {td[0]:.3f}   V(B) = {td[1]:.3f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Batch TD vs MC</>}
         intro={<>Here is a small experiment that pins down, exactly, what makes TD different from Monte Carlo. Give
           both methods the <em>same</em> fixed handful of episodes and let each converge on it completely. They
@@ -195,8 +193,8 @@ batch TD          :  V(A) = 0.750   V(B) = 0.750`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/what-td-converges-to", label: <>← What TD converges to</> }}
-          next={{ href: "/learn/learning/sarsa", label: <>Next · SARSA: on-policy control →</> }}
+          prev={{ href: "/learn/learning/what-td-converges-to", label: "What TD converges to" }}
+          next={{ href: "/learn/learning/sarsa", label: "SARSA: on-policy control" }}
         />
       </div>
     </article>

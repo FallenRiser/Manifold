@@ -19,8 +19,7 @@ export default function TheWarehouse() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 2 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 2 · Lock the harness"]}
         title={<>The warehouse field guide</>}
         intro={<>
           Act 1 chose the state, the reward and the discount. Before a single agent learns anything, we write down
@@ -207,8 +206,8 @@ steps: 23    * = carrying the package`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/choosing-the-discount", label: <>← Choosing the discount</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/what-success-means", label: <>Next up · What counts as success? →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/choosing-the-discount", label: "Choosing the discount" }}
+          next={{ href: "/learn/warehouse-robot-capstone/what-success-means", label: "What counts as success?" }}
         />
       </div>
     </article>

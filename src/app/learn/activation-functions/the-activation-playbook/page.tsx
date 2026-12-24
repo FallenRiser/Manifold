@@ -83,8 +83,7 @@ export default function PlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Choosing & designing", color: CORAL }, { label: "Tier 2 · reference", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The activation playbook</>}
         intro={<>Everything the track measured, compressed into a decision procedure, a symptom table and eleven
           rules. Every rule names the measurement it comes from, so you can check any of them rather than trust
@@ -286,8 +285,8 @@ export default function PlaybookPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/designing-a-new-one", label: <>← Designing a new one</> }}
-          next={{ href: "/learn/activation-functions", label: <>Back to the track index →</> }}
+          prev={{ href: "/learn/activation-functions/designing-a-new-one", label: "Designing a new one" }}
+          next={{ href: "/learn/architecture-design", label: "Architecture design", lead: "Next track:" }}
         />
       </div>
     </article>

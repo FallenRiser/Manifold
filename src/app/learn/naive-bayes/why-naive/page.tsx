@@ -15,11 +15,7 @@ export default function WhyNaivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-neural)" },
-        ]}
-        time="about 7 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Why it is called naive</>}
         intro={<>The last page left us with a paradox: conditional independence is almost always false, so a
           method built on it ought to fail. Naive Bayes doesn&rsquo;t — it is a workhorse, especially for
@@ -112,8 +108,8 @@ export default function WhyNaivePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/conditional-independence", label: <>&larr; The conditional independence assumption</> }}
-          next={{ href: "/learn/naive-bayes/probabilities-break-decisions-survive", label: <>Next up &middot; Probabilities break, decisions survive &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/conditional-independence", label: "The conditional independence assumption" }}
+          next={{ href: "/learn/naive-bayes/probabilities-break-decisions-survive", label: "Probabilities break, decisions survive" }}
         />
       </div>
     </article>

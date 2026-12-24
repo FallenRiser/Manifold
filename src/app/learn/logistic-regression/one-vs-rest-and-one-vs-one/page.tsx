@@ -17,12 +17,16 @@ ovo  = OneVsOneClassifier(LogisticRegression()).fit(Xtr, ytr)    # 3 pairwise mo
 for name, m in [("softmax", soft), ("one-vs-rest", ovr), ("one-vs-one", ovo)]:
     print(f"{name:12s} test accuracy = {m.score(Xte, yte):.3f}")`;
 
+export const metadata = {
+  title: "One-vs-rest & one-vs-one — Manifold",
+  description: "Building a many-class classifier out of two-class ones: one against all the rest, or every pair against each other, what each costs and when to use it.",
+};
+
 export default function OvrOvoPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>One-vs-rest &amp; one-vs-one</>}
         intro={<>
           Softmax handles many classes natively. But there&rsquo;s an older, model-agnostic trick:
@@ -84,7 +88,7 @@ one-vs-one   test accuracy = 0.928`}</CodeOutput>
           thing the decompositions can&rsquo;t: a single, jointly-trained probability distribution
           that sums to 1 and is calibrated across all classes at once. OvR&rsquo;s <M>K</M> scores
           come from <M>K</M> separate fits and don&rsquo;t naturally form a distribution (you have to
-          normalize them post hoc, and the result isn&rsquo;t truly calibrated). For a model that
+          normalise them post hoc, and the result isn&rsquo;t truly calibrated). For a model that
           already speaks multiclass, wrapping it in OvR/OvO throws away its best feature.
         </p>
 
@@ -121,8 +125,8 @@ one-vs-one   test accuracy = 0.928`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/softmax-and-multinomial", label: <>← Softmax &amp; multinomial</> }}
-          next={{ href: "/learn/logistic-regression/calibration", label: <>Next up · Calibration →</> }}
+          prev={{ href: "/learn/logistic-regression/softmax-and-multinomial", label: "Softmax & multinomial logistic regression" }}
+          next={{ href: "/learn/logistic-regression/by-hand", label: "Logistic regression by hand" }}
         />
       </div>
     </article>

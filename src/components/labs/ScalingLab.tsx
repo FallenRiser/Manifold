@@ -93,7 +93,7 @@ export function ScalingLab() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
         <span style={head}>Distance is dominated by the bigger scale</span>
         <button onClick={() => setScaled((s) => !s)} style={toggle(scaled)}>
-          {scaled ? "✓ Standardized features" : "Raw features"}
+          {scaled ? "✓ Standardised features" : "Raw features"}
         </button>
       </div>
 
@@ -116,7 +116,7 @@ export function ScalingLab() {
         The real groups differ in <strong>age</strong> (young vs. older), at every income. On{" "}
         <strong>raw</strong> features, income spans 0–100k while age spans only ~20 units — so squared
         distance is almost entirely income, and k-means slices the plot vertically, ignoring the real
-        structure. Hit <strong>Standardize</strong> and both features get equal say: the age-based
+        structure. Hit <strong>Standardise</strong> and both features get equal say: the age-based
         groups snap into place. Scaling isn&rsquo;t cosmetic here — it changes the answer.
       </div>
     </div>

@@ -15,8 +15,7 @@ export default function GradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Gradients &amp; partial derivatives</>}
         intro={<>Real models have thousands or millions of parameters, so their loss is a function of many variables.
           The gradient is how calculus scales up: one slope per variable, packed into a vector that points straight
@@ -65,12 +64,12 @@ export default function GradientsPage() {
           Differentiate the gradient again and you get the <strong>Hessian</strong>, the matrix of second
           derivatives — the local <em>curvature</em>. When the Hessian is <Link href="/learn/math-foundations/spd-matrices" style={link}>positive
           semidefinite</Link> everywhere, the function is <Link href="/learn/math-foundations/convexity" style={link}>convex</Link>:
-          one bowl, one minimum. Newton&rsquo;s method and second-order optimizers use it to take smarter steps.
+          one bowl, one minimum. Newton&rsquo;s method and second-order optimisers use it to take smarter steps.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/integrals", label: <>← Integrals you need for probability</> }}
-          next={{ href: "/learn/math-foundations/chain-rule", label: <>Next up · The chain rule →</> }}
+          prev={{ href: "/learn/math-foundations/integrals", label: "Integrals you need for probability" }}
+          next={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
         />
       </div>
     </article>

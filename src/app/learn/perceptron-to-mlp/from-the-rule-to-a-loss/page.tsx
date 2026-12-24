@@ -17,8 +17,7 @@ export default function FromRuleToLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Making it learn", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>From the rule to <em>a loss</em></>}
         intro={<>Chapter 1 diagnosed the perceptron rule&rsquo;s problem precisely: it has no way to say that one
           set of weights is better than another. Here is the fix, what it buys, and the one genuinely uncomfortable
@@ -213,8 +212,8 @@ export default function FromRuleToLossPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/a-forward-pass-by-hand", label: <>← A forward pass by hand</> }}
-          next={{ href: "/learn/perceptron-to-mlp/the-training-loop", label: <>Next up · The training loop →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/a-forward-pass-by-hand", label: "A forward pass by hand" }}
+          next={{ href: "/learn/perceptron-to-mlp/the-training-loop", label: "The training loop" }}
         />
       </div>
     </article>

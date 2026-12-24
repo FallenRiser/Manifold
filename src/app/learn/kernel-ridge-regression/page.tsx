@@ -2,7 +2,6 @@ import Link from "next/link";
 import { KernelRidgeLab } from "@/components/labs/KernelRidgeLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { KRR_DONE, KRR_TOTAL } from "@/lib/kernelRidgeTrack";
 
 export const metadata = {
   title: "Kernel ridge regression — Manifold",
@@ -14,8 +13,7 @@ export default function KRRHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: KRR_DONE >= KRR_TOTAL ? `Complete · ${KRR_TOTAL} pages` : `In progress · ${KRR_DONE} of ${KRR_TOTAL} pages`, color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Bending ridge regression</>}
         intro={<>
           Ridge regression is fast, stable, and closed-form — but it can only draw straight lines (or whatever
@@ -74,7 +72,10 @@ export default function KRRHubPage() {
             regression</Link>, which kernelises a different loss.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/polynomial-regression", label: <>← Polynomial &amp; basis functions</> }} next={{ href: "/learn/kernel-ridge-regression/the-kernel-trick", label: <>Next up · The kernel trick →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/polynomial-regression", label: "Polynomial regression" }}
+          next={{ href: "/learn/kernel-ridge-regression/the-kernel-trick", label: "The kernel trick" }}
+        />
       </div>
     </article>
   );

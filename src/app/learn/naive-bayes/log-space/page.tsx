@@ -26,11 +26,7 @@ print("sum of logs       :", round(log_sum, 3))`;
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Working in log-space</>}
         intro={<>The Naive Bayes score is a product of one probability per feature. On a document of a few hundred
           words that is a product of a few hundred numbers, each well below one. Multiply enough of them and
@@ -121,8 +117,8 @@ print("sum of logs       :", round(log_sum, 3))`;
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/laplace-smoothing", label: <>&larr; Laplace smoothing</> }}
-          next={{ href: "/learn/naive-bayes/naive-bayes-for-text", label: <>Next up &middot; Naive Bayes for text &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/laplace-smoothing", label: "Laplace smoothing & the zero-frequency problem" }}
+          next={{ href: "/learn/naive-bayes/naive-bayes-for-text", label: "Naive Bayes for text" }}
         />
       </div>
     </article>

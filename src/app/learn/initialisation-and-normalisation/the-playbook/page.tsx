@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { DecisionPoint } from "@/components/DecisionPoint";
 import { Dumbbell } from "@/components/figures/Dumbbell";
@@ -19,8 +19,7 @@ export default function ThePlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The interaction", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The init &amp; norm playbook</>}
         intro={<>Everything in this track collapses into one ordered decision list — and you have{" "}
           <strong>earned</strong> every item on it, because each was measured, not asserted. This is the
@@ -229,8 +228,8 @@ export default function ThePlaybookPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/modern-defaults", label: <>← The modern default, and when to deviate</> }}
-          next={{ href: "/learn/nn-regularisation", label: <>Next track · Regularisation →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/modern-defaults", label: "The modern default and when to deviate" }}
+          next={{ href: "/learn/nn-regularisation", label: "Regularisation", lead: "Next track:" }}
         />
       </div>
     </article>

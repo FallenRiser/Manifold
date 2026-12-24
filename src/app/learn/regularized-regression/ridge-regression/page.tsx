@@ -14,11 +14,10 @@ export default function RidgePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Ridge regression</>}
         intro={<>
-          Ridge is the first and gentlest regularizer: penalise the <em>squared</em> size of the coefficients.
+          Ridge is the first and gentlest regulariser: penalise the <em>squared</em> size of the coefficients.
         It shrinks them all smoothly toward zero, never to zero — the workhorse fix for unstable,
         correlated, or high-variance least-squares fits.
         </>}
@@ -27,7 +26,7 @@ export default function RidgePage() {
       <div className="lesson">
         <h2>The objective</h2>
         <p>
-          Ridge regression — also called L2 regularization or Tikhonov regularization — minimises the usual
+          Ridge regression — also called L2 regularisation or Tikhonov regularisation — minimises the usual
           squared error plus <M>{String.raw`\lambda`}</M> times the sum of squared coefficients:
         </p>
         <MathBlock>{String.raw`\min_{\boldsymbol{\beta}} \; \sum_{i=1}^{n}\big(y_i - \mathbf{x}_i^\top\boldsymbol{\beta}\big)^2 \;+\; \lambda \sum_{j=1}^{p} \beta_j^2`}</MathBlock>
@@ -58,7 +57,7 @@ export default function RidgePage() {
 
         <h2>When ridge is the right call</h2>
         <ul style={ul}>
-          <li><strong>Correlated features</strong> — ridge spreads weight sensibly across them instead of letting OLS produce huge canceling coefficients (its own page next).</li>
+          <li><strong>Correlated features</strong> — ridge spreads weight sensibly across them instead of letting OLS produce huge cancelling coefficients (its own page next).</li>
           <li><strong>Many features, all plausibly relevant</strong> — when you believe most features contribute a little, shrinking-not-dropping is the honest model.</li>
           <li><strong>p close to or exceeding n</strong> — OLS has no unique solution there; ridge always does (the closed form is always invertible).</li>
           <li><strong>You want stability over interpretability</strong> — ridge gives a steadier, lower-variance fit; if you need a short list of features, that&rsquo;s Lasso&rsquo;s job.</li>
@@ -71,7 +70,10 @@ export default function RidgePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/penalty-vs-constraint", label: <>← Penalty vs constraint</> }} next={{ href: "/learn/regularized-regression/the-closed-form-solution", label: <>Next up · The closed-form solution →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/penalty-vs-constraint", label: "Penalty vs constraint: two views" }}
+          next={{ href: "/learn/regularized-regression/the-closed-form-solution", label: "The closed-form solution" }}
+        />
       </div>
     </article>
   );

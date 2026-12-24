@@ -5,9 +5,9 @@ import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Approximate nearest neighbors — Manifold",
+  title: "Approximate nearest neighbours — Manifold",
   description:
-    "When exact search is hopeless — millions of high-dimensional vectors — you trade a sliver of accuracy for orders-of-magnitude speed. LSH, trees, graphs, and quantization, and how to reason about the recall–speed dial.",
+    "When exact search is hopeless — millions of high-dimensional vectors — you trade a sliver of accuracy for orders-of-magnitude speed. LSH, trees, graphs, and quantisation, and how to reason about the recall–speed dial.",
 };
 
 const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontSize: 12.5, color: "var(--muted)", fontWeight: 500, borderBottom: "1px solid var(--border-strong)" };
@@ -17,9 +17,8 @@ export default function ApproximateNNPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · scaling the search", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
-        title={<>Approximate nearest neighbors</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Approximate nearest neighbours</>}
         intro={<>
           At web scale — millions of high-dimensional embeddings — every exact structure has collapsed back to
         a full scan. The way out is to stop demanding the <em>exact</em> nearest neighbours and accept the ones
@@ -70,7 +69,7 @@ export default function ApproximateNNPage() {
                 <td style={td}>State-of-the-art recall/speed; higher memory, the common default.</td>
               </tr>
               <tr>
-                <td style={td}><strong>Quantization</strong> (PQ / IVF, FAISS)</td>
+                <td style={td}><strong>Quantisation</strong> (PQ / IVF, FAISS)</td>
                 <td style={td}>Compress vectors into compact codes; compare in the compressed space.</td>
                 <td style={td}>Massive memory savings for billions of vectors; some precision lost.</td>
               </tr>
@@ -131,7 +130,10 @@ export default function ApproximateNNPage() {
             <Link href="/map" style={{ color: "var(--brand)", textDecoration: "none" }}>curriculum map</Link>.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/ball-trees", label: <>← Ball trees</> }} next={{ href: "/learn/k-nearest-neighbors/k-nn-regression-in-depth", label: <>Next up · k-NN regression in depth →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/ball-trees", label: "Ball trees" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-nn-regression-in-depth", label: "k-NN regression in depth" }}
+        />
       </div>
     </article>
   );

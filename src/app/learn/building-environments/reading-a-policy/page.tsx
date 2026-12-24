@@ -19,8 +19,7 @@ export default function ReadingAPolicy() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Reading a policy off its buttons</>}
         intro={<>Six million decisions later the duellist wins 92 of 200. That number tells you it
           works and nothing whatsoever about what it does — and &ldquo;it works&rdquo; is the least
@@ -322,8 +321,8 @@ export default function ReadingAPolicy() {
         />
 
         <PrevNext
-          prev={{ label: "Coding the harder fight", href: "/learn/building-environments/coding-the-harder-fight" }}
-          next={{ label: "Sim vs the real game", href: "/learn/building-environments/sim-vs-the-real-game" }}
+          prev={{ href: "/learn/building-environments/coding-the-harder-fight", label: "Coding the harder fight" }}
+          next={{ href: "/learn/building-environments/sim-vs-the-real-game", label: "Sim vs the real game" }}
         />
       </div>
     </article>

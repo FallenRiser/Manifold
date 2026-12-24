@@ -43,8 +43,7 @@ export default function ResidualVsFittedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Diagnostics", color: "var(--brand)" }]}
-        time="about 4 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Residual-vs-fitted</>}
         intro={<>
           If you only ever look at one plot after fitting a linear model, make it
@@ -100,7 +99,7 @@ export default function ResidualVsFittedPage() {
         <Callout color="var(--c-neural)" title={<>The Scale-Location variant</>}>
           Sometimes it's hard to see if the spread is changing just by
             eyeballing a cloud of points. The <strong>Scale-Location plot</strong>
-            {" "}plots the square root of the absolute standardized residuals
+            {" "}plots the square root of the absolute standardised residuals
             against fitted values. This folds the negative residuals up, so a
             flat trend line means homoscedasticity, and an upward sloping trend
             line screams heteroscedasticity.
@@ -114,7 +113,10 @@ export default function ResidualVsFittedPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/multicollinearity", label: <>← Multicollinearity</> }} next={{ href: "/learn/linear-regression/heteroscedasticity-in-depth", label: <>Next up · Heteroscedasticity in depth →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/multicollinearity", label: "Multicollinearity" }}
+          next={{ href: "/learn/linear-regression/heteroscedasticity-in-depth", label: "Heteroscedasticity in depth" }}
+        />
       </div>
     </article>
   );

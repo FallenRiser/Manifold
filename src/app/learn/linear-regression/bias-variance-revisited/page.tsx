@@ -53,15 +53,14 @@ for d in [1, 3, 9]:
 export const metadata = {
   title: "Bias-variance, revisited — Manifold",
   description:
-    "Tying the mathematical tools of regularization and transformations back to the fundamental tradeoff of machine learning.",
+    "Tying the mathematical tools of regularisation and transformations back to the fundamental tradeoff of machine learning.",
 };
 
 export default function BiasVarianceRevisitedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Fixing", color: "var(--brand)" }]}
-        time="about 3 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Bias-variance, revisited</>}
         intro={<>
           Every decision you make in building a regression model moves you along
@@ -72,7 +71,7 @@ export default function BiasVarianceRevisitedPage() {
 
       <Backlinks label="Related" items={[
         { label: "Cross-validation", href: "/learn/linear-regression/cross-validation-bias-variance" },
-        { label: "Regularization", href: "/learn/linear-regression/regularization" },
+        { label: "Regularisation", href: "/learn/linear-regression/regularization" },
         { label: "Polynomial & interaction terms", href: "/learn/linear-regression/polynomial-and-interaction-terms" },
       ]} />
 
@@ -97,7 +96,7 @@ export default function BiasVarianceRevisitedPage() {
         <ul style={{ paddingLeft: "1.4em", lineHeight: 1.85, color: "var(--muted)", fontSize: 15 }}>
           <li><strong style={{ color: "var(--ink)" }}>Adding polynomial terms.</strong> Bending the straight line to fit curves drastically reduces bias, but higher degrees (like x⁵) invite massive variance.</li>
           <li><strong style={{ color: "var(--ink)" }}>Adding interaction terms.</strong> Allowing the effect of x₁ to depend on x₂ makes the model much more nuanced, but exponentially increases the number of parameters.</li>
-          <li><strong style={{ color: "var(--ink)" }}>Decreasing regularization (λ → 0).</strong> Removing the penalty lets the coefficients grow to fit the training data exactly.</li>
+          <li><strong style={{ color: "var(--ink)" }}>Decreasing regularisation (λ → 0).</strong> Removing the penalty lets the coefficients grow to fit the training data exactly.</li>
         </ul>
 
         <h2>Levers that reduce variance (and increase bias)</h2>
@@ -106,17 +105,17 @@ export default function BiasVarianceRevisitedPage() {
           error), you need to constrain its flexibility.
         </p>
         <ul style={{ paddingLeft: "1.4em", lineHeight: 1.85, color: "var(--muted)", fontSize: 15 }}>
-          <li><strong style={{ color: "var(--ink)" }}>Increasing regularization (λ).</strong> Ridge and Lasso act as shock absorbers. They prevent the model from assigning wild coefficients to chase noise. You gain generalisation by accepting slightly worse training predictions.</li>
+          <li><strong style={{ color: "var(--ink)" }}>Increasing regularisation (λ).</strong> Ridge and Lasso act as shock absorbers. They prevent the model from assigning wild coefficients to chase noise. You gain generalisation by accepting slightly worse training predictions.</li>
           <li><strong style={{ color: "var(--ink)" }}>Dropping features.</strong> Simply throwing away highly collinear or irrelevant features reduces the hypothesis space the model can explore.</li>
           <li><strong style={{ color: "var(--ink)" }}>Getting more data.</strong> This is the only "free lunch". Quadrupling your sample size allows you to support a complex model without increasing its variance.</li>
         </ul>
 
-        <Callout color="var(--c-neural)" title={<>The art of modeling</>}>
+        <Callout color="var(--c-neural)" title={<>The art of modelling</>}>
           Modern machine learning practice often follows a simple recipe: start
             by building a model so complex that it achieves near-zero bias
             (massively overfits the training set). Then, apply heavy
-            regularization (like Ridge, Lasso, or Dropout in neural networks) to
-            squeeze the variance out until test error is minimized.
+            regularisation (like Ridge, Lasso, or Dropout in neural networks) to
+            squeeze the variance out until test error is minimised.
         </Callout>
 
         <h2>Measure the decomposition yourself</h2>
@@ -128,11 +127,11 @@ export default function BiasVarianceRevisitedPage() {
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <Quiz
-          title="Checkpoint · Fixing & optimizing"
+          title="Checkpoint · Fixing & optimising"
           questions={[
             {
               q: <>You turn the ridge penalty λ up. What happens to bias and variance?</>,
-              options: ["Both go down — that's why we regularize", "Bias up, variance down — you're buying stability with a little systematic error", "Bias down, variance up", "Neither moves; only the coefficients shrink"],
+              options: ["Both go down — that's why we regularise", "Bias up, variance down — you're buying stability with a little systematic error", "Bias down, variance up", "Neither moves; only the coefficients shrink"],
               answer: 1,
               explain: <>Shrinking coefficients toward zero makes the model less able to chase the data (higher bias) but far less sensitive to which sample you drew (lower variance). The sweet spot in the middle is what the λ-CV curve finds.</>,
             },
@@ -151,7 +150,10 @@ export default function BiasVarianceRevisitedPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/regularization", label: <>← Regularization</> }} next={{ href: "/learn/linear-regression/confidence-intervals", label: <>Next up · Confidence intervals →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/regularization", label: "Regularisation" }}
+          next={{ href: "/learn/linear-regression/confidence-intervals", label: "Confidence intervals" }}
+        />
       </div>
     </article>
   );

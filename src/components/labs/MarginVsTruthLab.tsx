@@ -1,9 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  angleBetween, maxMarginFit, perceptronFit, sampleWithBand, type Pt,
-} from "./svmSolver";
+import { angleBetween, maxMarginFit, perceptronFit, sampleWithBand } from "./svmSolver";
 
 // Two boundaries that both separate the training data, drawn against the boundary that actually
 // generated it.

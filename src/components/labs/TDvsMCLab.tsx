@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 // TD(0) vs constant-alpha Monte Carlo on Sutton & Barto's 5-state random walk
 // (Example 6.2). Both methods learn from the SAME stream of episodes, so the reader

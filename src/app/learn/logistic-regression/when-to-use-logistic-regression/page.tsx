@@ -13,8 +13,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>When to use it — vs trees, SVMs, k-NN</>}
         intro={<>
           Logistic regression is almost never the single most accurate model on a Kaggle leaderboard. It is,
@@ -166,8 +165,8 @@ export default function WhenToUsePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/generative-twin-naive-bayes-lda", label: <>← The generative twin</> }}
-          next={{ href: "/learn/logistic-regression/case-credit-default", label: <>Next up · Case A: credit default →</> }}
+          prev={{ href: "/learn/logistic-regression/linear-discriminants", label: "Linear discriminants" }}
+          next={{ href: "/learn/logistic-regression/case-credit-default", label: "Case A: credit default prediction" }}
         />
       </div>
     </article>

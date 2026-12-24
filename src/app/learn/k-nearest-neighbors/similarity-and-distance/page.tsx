@@ -13,8 +13,7 @@ export default function SimilarityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Similarity & distance</>}
         intro={<>
           Most algorithms have a model and use distance as a helper. k-NN has <em>no</em> model — so the
@@ -74,7 +73,10 @@ export default function SimilarityPage() {
         <h2>Distance, three ways</h2>
         <CodeBlock setup={KNN_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-classification-landscape", label: <>← The classification landscape</> }} next={{ href: "/learn/k-nearest-neighbors/from-1-nn-to-k-nn", label: <>Next up · From 1-NN to k-NN →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-classification-landscape", label: "The classification landscape" }}
+          next={{ href: "/learn/k-nearest-neighbors/from-1-nn-to-k-nn", label: "From 1-NN to k-NN" }}
+        />
       </div>
     </article>
   );

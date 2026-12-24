@@ -6,20 +6,19 @@ import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Why regularize? — Manifold",
+  title: "Why regularise? — Manifold",
   description:
-    "Ordinary least squares fits the training data as hard as it can — and that's exactly the problem. Regularization adds a penalty on the coefficients to trade a little training fit for far better generalization.",
+    "Ordinary least squares fits the training data as hard as it can — and that's exactly the problem. Regularisation adds a penalty on the coefficients to trade a little training fit for far better generalisation.",
 };
 
 export default function RegHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
-        title={<>Why regularize?</>}
+        chips={["Regression", "Core idea"]}
+        title={<>Why regularise?</>}
         intro={<>
-          Linear regression fits the training data as closely as it possibly can. Regularization is the
+          Linear regression fits the training data as closely as it possibly can. Regularisation is the
         deliberate act of stopping it from trying too hard — and it&rsquo;s one of the highest-leverage ideas
         in all of machine learning.
         </>}
@@ -42,9 +41,9 @@ export default function RegHubPage() {
           failure mode of flexible models.
         </p>
 
-        <h2>The fix: penalize big coefficients</h2>
+        <h2>The fix: penalise big coefficients</h2>
         <p>
-          Regularization changes the objective. Instead of minimising just the training error, we minimise
+          Regularisation changes the objective. Instead of minimising just the training error, we minimise
           the error <em>plus</em> a penalty that grows with the size of the coefficients:
         </p>
         <MathBlock>{String.raw`\min_{\boldsymbol{\beta}} \; \underbrace{\sum_{i=1}^{n}\big(y_i - \mathbf{x}_i^\top\boldsymbol{\beta}\big)^2}_{\text{fit the data}} \; + \; \underbrace{\lambda \, \lVert \boldsymbol{\beta} \rVert}_{\text{stay small}}`}</MathBlock>
@@ -92,13 +91,16 @@ export default function RegHubPage() {
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <Callout color="var(--c-regression)" title={<>Why this matters everywhere</>}>
-          Regularization isn&rsquo;t a regression-only trick. The exact same penalty-on-the-weights idea is{" "}
+          Regularisation isn&rsquo;t a regression-only trick. The exact same penalty-on-the-weights idea is{" "}
             weight decay in neural networks, the soft margin in SVMs, and the prior in Bayesian models. Ridge
             and Lasso are the cleanest place to understand it completely — penalty, geometry, and the
             bias–variance payoff all visible at once — so it pays off across the entire field.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression", label: <>← Linear regression</> }} next={{ href: "/learn/regularized-regression/overfitting-and-bias-variance", label: <>Next up · Overfitting &amp; the bias–variance tradeoff →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/why-predict-at-all", label: "Linear regression" }}
+          next={{ href: "/learn/regularized-regression/overfitting-and-bias-variance", label: "Overfitting & the bias–variance tradeoff" }}
+        />
       </div>
     </article>
   );

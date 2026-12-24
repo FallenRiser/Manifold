@@ -12,11 +12,7 @@ export default function EvaluationChecklistPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 6 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>The evaluation checklist</>}
         intro={<>
           You now have every piece. This page is the assembly instructions — a short routine to run before you
@@ -114,8 +110,8 @@ export default function EvaluationChecklistPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/cross-validation", label: <>← Cross-validation</> }}
-          next={{ href: "/map", label: <>Apply it · explore the tracks →</> }}
+          prev={{ href: "/learn/evaluation/cross-validation", label: "One split isn't enough: cross-validation" }}
+          next={{ href: "/learn/model-selection", label: "Model selection", lead: "Next track:" }}
         />
       </div>
     </article>

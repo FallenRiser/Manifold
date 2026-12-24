@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { REG_NN_DONE, REG_NN_TOTAL } from "@/lib/regularisationTrack";
-import { PredictPrompt } from "@/components/PredictPrompt";
 import { LearningCurve } from "@/components/figures/LearningCurve";
 import { ES_CURVE } from "@/components/figures/nnReg/curves";
+import { PredictPrompt } from "@/components/PredictPrompt";
 
 export const metadata = {
   title: "Regularisation — Manifold",
@@ -51,11 +50,7 @@ export default function RegularisationHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: REG_NN_DONE >= REG_NN_TOTAL ? `Complete · ${REG_NN_TOTAL} pages` : `${REG_NN_DONE} of ${REG_NN_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's sixth track"
+        chips={["Neural networks", "Core idea"]}
         title={<>Closing the gap, <em>honestly</em></>}
         intro={<>The architecture track taught you to <strong>diagnose</strong> a train–test gap. This
           track teaches you to <strong>close</strong> it — with the neural network&rsquo;s own toolkit:
@@ -157,8 +152,8 @@ export default function RegularisationHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation", label: <>← Initialisation &amp; normalisation</> }}
-          next={{ href: "/learn/nn-regularisation/the-gap-revisited", label: <>Start · The train–test gap, revisited →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation", label: "Initialisation and normalisation" }}
+          next={{ href: "/learn/nn-regularisation/the-gap-revisited", label: "The train-test gap, revisited" }}
         />
       </div>
     </article>

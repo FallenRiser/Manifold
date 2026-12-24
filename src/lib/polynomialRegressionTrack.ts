@@ -8,6 +8,7 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 export const POLY_TRACK: TrackChapter[] = [
   {
     title: "Bending the line",
+    tier: 1,
     pages: [
       { title: "Why straight lines fail", href: "/learn/polynomial-regression" },
       { title: "Polynomial regression", href: "/learn/polynomial-regression/polynomial-features" },
@@ -16,6 +17,7 @@ export const POLY_TRACK: TrackChapter[] = [
   },
   {
     title: "The basis-function view",
+    tier: 2,
     pages: [
       { title: "Basis functions: the big idea", href: "/learn/polynomial-regression/basis-functions" },
       { title: "The trouble with high degrees", href: "/learn/polynomial-regression/runge-and-instability" },
@@ -26,14 +28,16 @@ export const POLY_TRACK: TrackChapter[] = [
   },
   {
     title: "Controlling flexibility",
+    tier: 2,
     pages: [
       { title: "Bias–variance & the degree", href: "/learn/polynomial-regression/bias-variance-and-the-degree" },
       { title: "Choosing the number of bases", href: "/learn/polynomial-regression/choosing-the-number-of-bases" },
-      { title: "Regularizing the basis", href: "/learn/polynomial-regression/regularizing-the-basis" },
+      { title: "Regularising the basis", href: "/learn/polynomial-regression/regularizing-the-basis" },
     ],
   },
   {
     title: "In the wild",
+    tier: 2,
     pages: [
       { title: "Pipelines, scaling & leakage", href: "/learn/polynomial-regression/pipelines-scaling-and-leakage" },
       { title: "When to use it (vs kernels, trees)", href: "/learn/polynomial-regression/when-to-use-basis-regression" },

@@ -57,8 +57,7 @@ for degree in [1, 2, 3, 7]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Polynomial &amp; interaction terms</>}
         intro={<>
           Real relationships bend. Study time improves grades — but only up to a
@@ -121,7 +120,7 @@ for degree in [1, 2, 3, 7]:
           area is worth more than the same space in a cheap suburb. Capture
           this with a product term:
         </p>
-        <MathBlock>{String.raw`\hat y = \theta_0 + \theta_1\cdot\text{sqft} + \theta_2\cdot\text{location} + \textcolor{#5872cc}{\theta_3\cdot(\text{sqft} \times \text{location})}`}</MathBlock>
+        <MathBlock>{String.raw`\hat y = \theta_0 + \theta_1\cdot\text{sqft} + \theta_2\cdot\text{location} + \underbrace{\theta_3\cdot(\text{sqft} \times \text{location})}_{\text{the new term}}`}</MathBlock>
         <p>
           Again, the model sees only columns — the product column is just
           another feature. A positive θ₃ means the slope on sqft increases
@@ -161,7 +160,7 @@ for degree in [1, 2, 3, 7]:
           questions={[
             {
               q: <>You add x² and x³ as features and fit with OLS. Is the model still &ldquo;linear regression&rdquo;?</>,
-              options: ["No — the curve is visibly non-linear", "Yes — it's linear in the coefficients, which is all OLS needs", "Only if the coefficients are small", "Only after standardizing"],
+              options: ["No — the curve is visibly non-linear", "Yes — it's linear in the coefficients, which is all OLS needs", "Only if the coefficients are small", "Only after standardising"],
               answer: 1,
               explain: <>&ldquo;Linear&rdquo; refers to the <em>parameters</em>, not the shape: ŷ = w₁x + w₂x² + w₃x³ + b is a plain weighted sum of (engineered) features, so every OLS tool still applies. The non-linearity was moved into the features.</>,
             },
@@ -169,7 +168,7 @@ for degree in [1, 2, 3, 7]:
               q: <>Gradient descent zig-zags badly on a dataset where one feature spans 0–1 and another spans 0–10,000. Why does scaling fix it?</>,
               options: ["Scaling removes outliers", "Wildly different scales make the loss contours long and thin; scaling rounds them so the gradient points at the minimum", "Scaling increases the learning rate automatically", "It doesn't — scaling only matters for trees"],
               answer: 1,
-              explain: <>Elongated elliptical contours send the negative gradient nearly perpendicular to the minimum → zig-zag. Standardized features give near-circular contours and a nearly straight descent path — the contour lab from the feature-scaling page.</>,
+              explain: <>Elongated elliptical contours send the negative gradient nearly perpendicular to the minimum → zig-zag. Standardised features give near-circular contours and a nearly straight descent path — the contour lab from the feature-scaling page.</>,
             },
             {
               q: <>Encoding a 4-category feature for a model with an intercept, you use one-hot dummies. How many columns?</>,
@@ -180,7 +179,10 @@ for degree in [1, 2, 3, 7]:
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/categorical-features", label: <>← Categorical features</> }} next={{ href: "/learn/linear-regression/the-five-assumptions", label: <>Next up · The five assumptions →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/categorical-features", label: "Categorical features" }}
+          next={{ href: "/learn/linear-regression/the-five-assumptions", label: "The five assumptions" }}
+        />
       </div>
     </article>
 

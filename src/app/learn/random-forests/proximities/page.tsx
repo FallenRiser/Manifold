@@ -14,8 +14,7 @@ export default function ProximitiesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Proximities, outliers &amp; missing data</>}
         intro={<>
           A random forest gives you more than predictions. Baked into a trained forest is a notion of{" "}
@@ -70,8 +69,8 @@ export default function ProximitiesPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/limits-of-forests", label: <>← Bias & the limits of forests</> }}
-          next={{ href: "/learn/random-forests/isolation-forests", label: <>Next up · Isolation forests: anomaly detection →</> }}
+          prev={{ href: "/learn/random-forests/limits-of-forests", label: "Bias & the limits of forests" }}
+          next={{ href: "/learn/random-forests/isolation-forests", label: "Isolation forests: anomaly detection" }}
         />
       </div>
     </article>

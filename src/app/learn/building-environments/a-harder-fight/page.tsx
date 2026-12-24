@@ -17,8 +17,7 @@ export default function AHarderFight() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>A harder fight</>}
         intro={<>The duellist won two hundred out of two hundred, and that is the problem. An environment an agent
           has solved has stopped asking anything. So here is the same fight with the doors its answer walked
@@ -299,8 +298,8 @@ export default function AHarderFight() {
       </div>
 
       <PrevNext
-        prev={{ label: "Watch it fight", href: "/learn/building-environments/watch-it-fight" }}
-        next={{ label: "Coding the harder fight", href: "/learn/building-environments/coding-the-harder-fight" }}
+        prev={{ href: "/learn/building-environments/watch-it-fight", label: "Watch it fight" }}
+        next={{ href: "/learn/building-environments/coding-the-harder-fight", label: "Coding the harder fight" }}
       />
     </article>
   );

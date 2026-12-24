@@ -15,8 +15,7 @@ export default function FirstLookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>Load &amp; look: what is one row?</>}
         intro={<>
           Before any cleaning, plotting, or modelling, spend five disciplined minutes just <em>meeting</em> the data.
@@ -118,8 +117,8 @@ within a single id, how many distinct values?
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/research-questions", label: <>← Research questions &amp; hypotheses</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/integrity", label: <>Next up · Integrity audit →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/research-questions", label: "Research questions & hypotheses" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/integrity", label: "Integrity audit: can I trust every row?" }}
         />
       </div>
     </article>

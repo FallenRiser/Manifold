@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function BatchNormAtTestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>BatchNorm at test time</>}
         intro={<>BatchNorm has a split personality. During training it standardises using the current
           minibatch&rsquo;s statistics. At test time that is impossible or unwise — you may be classifying
@@ -203,8 +200,8 @@ export default function BatchNormAtTestPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/learned-affine", label: <>&#8592; The learned affine parameters</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/when-batchnorm-helps", label: <>Next up &middot; When BatchNorm helps, and when it does not &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/learned-affine", label: "The learned affine parameters" }}
+          next={{ href: "/learn/initialisation-and-normalisation/when-batchnorm-helps", label: "When BatchNorm helps, and when it does not" }}
         />
       </div>
     </article>

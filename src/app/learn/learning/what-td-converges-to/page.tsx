@@ -38,8 +38,7 @@ for s in (6, 9, 12):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>What TD converges to</>}
         intro={<>TD updates an estimate using an estimate. At the start both are wrong. It should, by all rights,
           chase its own tail forever — and instead it lands squarely on the true value function. The reason is worth
@@ -160,8 +159,8 @@ for s in (6, 9, 12):
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/td-vs-monte-carlo", label: <>← TD vs Monte Carlo</> }}
-          next={{ href: "/learn/learning/batch-td-vs-mc", label: <>Next · Batch TD vs MC →</> }}
+          prev={{ href: "/learn/learning/td-vs-monte-carlo", label: "TD vs Monte Carlo" }}
+          next={{ href: "/learn/learning/batch-td-vs-mc", label: "Batch TD vs MC" }}
         />
       </div>
     </article>

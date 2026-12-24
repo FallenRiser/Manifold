@@ -19,8 +19,7 @@ export default function WhatBestFitMeans() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>What &ldquo;best fit&rdquo; means now</>}
         intro={<>With a table, being correct needed no definition: every state could hold its exact value at the
           same time. With ten weights and a thousand states, some estimates <em>must</em> be wrong — so
@@ -141,8 +140,8 @@ VE of the uniform optimum     : 0.0548`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/generalisation-not-storage", label: <>← Generalisation, not storage</> }}
-          next={{ href: "/learn/function-approximation/gradient-descent-on-values", label: <>Next · Gradient descent on values →</> }}
+          prev={{ href: "/learn/function-approximation/generalisation-not-storage", label: "Generalisation, not storage" }}
+          next={{ href: "/learn/function-approximation/gradient-descent-on-values", label: "Gradient descent on values" }}
         />
       </div>
     </article>

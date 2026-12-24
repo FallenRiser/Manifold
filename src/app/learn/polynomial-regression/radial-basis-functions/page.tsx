@@ -16,8 +16,7 @@ export default function RadialBasisFunctionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Radial basis functions</>}
         intro={<>
           High-degree polynomials failed because they&rsquo;re global — one wiggle disturbs the whole curve.
@@ -112,14 +111,14 @@ export default function RadialBasisFunctionsPage() {
               q: "Placing an RBF centre at every training point and adding a ridge penalty gives you…",
               options: ["A polynomial", "Kernel ridge regression — the bridge from basis functions to kernel methods", "A decision tree"],
               answer: 1,
-              explain: "One bump per point plus regularization is exactly kernel ridge regression; the infinite-bump limit is a Gaussian process. RBF regression is the on-ramp to kernel methods.",
+              explain: "One bump per point plus regularisation is exactly kernel ridge regression; the infinite-bump limit is a Gaussian process. RBF regression is the on-ramp to kernel methods.",
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/runge-and-instability", label: <>← The trouble with high degrees</> }}
-          next={{ href: "/learn/polynomial-regression/splines", label: <>Next up · Piecewise: splines →</> }}
+          prev={{ href: "/learn/polynomial-regression/runge-and-instability", label: "The trouble with high degrees" }}
+          next={{ href: "/learn/polynomial-regression/splines", label: "Piecewise: splines" }}
         />
       </div>
     </article>

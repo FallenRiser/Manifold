@@ -5,15 +5,14 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Capstone: preprocessing pipeline — Manifold",
   description:
-    "Turning the data-quality findings into one clean, leakage-safe preprocessing pipeline: drop the ID, fix impossible values, median-impute, log-transform skew, and standardize — all fit on training data only.",
+    "Turning the data-quality findings into one clean, leakage-safe preprocessing pipeline: drop the ID, fix impossible values, median-impute, log-transform skew, and standardise — all fit on training data only.",
 };
 
 export default function PreprocessingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "3 · The linear baseline", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 3 · The linear baseline"]}
         title={<>Preprocessing pipeline</>}
         intro={<>
           Five decisions, each with a reason, assembled into one function applied identically to train and test.
@@ -28,7 +27,7 @@ export default function PreprocessingPage() {
           <li><strong>Negative populations → <code>NaN</code></strong> — they&rsquo;re corrupted, not extreme; treat as missing rather than keep nonsense or invent a value.</li>
           <li><strong>Median-impute</strong> the resulting gaps plus the 1,313 missing ages — robust to skew and outliers, and computed on <em>training</em> data only.</li>
           <li><strong>Log-transform</strong> the heavily skewed positives (population, occupancy, rooms, rooms-per-household) — pulls in the tail, defuses the 1,243-occupancy leverage, keeps every row.</li>
-          <li><strong>Standardize</strong> — required for fair penalties and for comparable coefficients later; fit inside the pipeline so it re-fits per CV fold.</li>
+          <li><strong>Standardise</strong> — required for fair penalties and for comparable coefficients later; fit inside the pipeline so it re-fits per CV fold.</li>
         </ul>
 
         <h2>The pipeline</h2>
@@ -47,11 +46,14 @@ design matrix: (16512, 10)  -> ready for modeling`}</CodeOutput>
           Every statistic the pipeline learns — the medians, the scaler&rsquo;s means and standard deviations — is
             computed on the <em>training</em> data and reused on the test data, never re-fit. Re-fitting per split
             leaks information and inflates your scores. Wrapping the scaler in a scikit-learn <code>Pipeline</code>
-            makes this automatic inside cross-validation, which is why the modeling page uses pipelines
+            makes this automatic inside cross-validation, which is why the modelling page uses pipelines
             everywhere rather than transforming the data up front.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/data-quality", label: <>← Data quality &amp; cleaning</> }} next={{ href: "/learn/california-housing-capstone/linear-models", label: <>Next up · Baseline &amp; regularized models →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/data-quality", label: "Data quality & cleaning" }}
+          next={{ href: "/learn/california-housing-capstone/linear-models", label: "Baseline & regularised models" }}
+        />
       </div>
     </article>
   );

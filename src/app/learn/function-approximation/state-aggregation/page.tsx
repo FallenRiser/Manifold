@@ -20,8 +20,7 @@ export default function TheResolutionDial() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The resolution dial</>}
         intro={<>State aggregation has one knob: how many groups. Turn it down and every state shares with many
           others; turn it all the way up and you are back to a table. It looks like more groups should simply be
@@ -149,8 +148,8 @@ export default function TheResolutionDial() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/linear-function-approximation", label: <>← Linear function approximation</> }}
-          next={{ href: "/learn/function-approximation/tile-coding", label: <>Next · Coarse coding &amp; tile coding →</> }}
+          prev={{ href: "/learn/function-approximation/linear-function-approximation", label: "Linear function approximation" }}
+          next={{ href: "/learn/function-approximation/tile-coding", label: "Coarse coding & tile coding" }}
         />
       </div>
     </article>

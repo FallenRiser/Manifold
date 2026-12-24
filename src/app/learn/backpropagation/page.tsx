@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
-import { BP_DONE, BP_TOTAL } from "@/lib/backpropTrack";
 
 export const metadata = {
   title: "Backpropagation & training — Manifold",
@@ -49,11 +48,7 @@ export default function BackpropHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: BP_DONE >= BP_TOTAL ? `Complete · ${BP_TOTAL} pages` : `${BP_DONE} of ${BP_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's second track"
+        chips={["Neural networks", "Core idea"]}
         title={<>Backpropagation</>}
         intro={<>The algorithm that made neural networks trainable is a first-year calculus identity applied
           carefully. It is not deep, and it is not clever. What it is, is <em>cheap</em> — and the entire history
@@ -123,7 +118,7 @@ export default function BackpropHub() {
         <h2>Where the boundaries are</h2>
         <p>
           This track covers the optimisation you need to <em>read a training run</em> — learning rate, batch size,
-          momentum, Adam — and stops there; the full treatment of optimisers belongs to the Optimization pillar.
+          momentum, Adam — and stops there; the full treatment of optimisers belongs to the Optimisation pillar.
           It <em>diagnoses</em> vanishing and exploding gradients but does not fix them:{" "}
           <strong>Initialisation &amp; normalisation</strong> owns the fixes, and{" "}
           <strong>Activation functions</strong> owns the choice of bend. Reading those three in order is the
@@ -131,8 +126,8 @@ export default function BackpropHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/when-to-reach-for-a-network", label: <>← Perceptron → MLP</> }}
-          next={{ href: "/learn/backpropagation/the-cost-of-a-gradient", label: <>Start · The cost of a gradient →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp", label: "From the perceptron to the MLP" }}
+          next={{ href: "/learn/backpropagation/the-cost-of-a-gradient", label: "The cost of a gradient" }}
         />
       </div>
     </article>

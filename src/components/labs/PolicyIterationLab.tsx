@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 
 // Policy iteration, made watchable. The reader drives the two levers by hand on a
 // goal-and-pit gridworld: "Evaluate" runs one sweep of policy evaluation (value

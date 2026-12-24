@@ -33,8 +33,7 @@ export default function From1to_kPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>From 1-NN to k-NN</>}
         intro={<>
           The simplest neighbour rule uses just one neighbour. Seeing exactly how it fails is the cleanest
@@ -129,7 +128,10 @@ export default function From1to_kPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/similarity-and-distance", label: <>← Similarity &amp; distance</> }} next={{ href: "/learn/k-nearest-neighbors/the-algorithm-end-to-end", label: <>Next up · The algorithm, end to end →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/similarity-and-distance", label: "Similarity & distance" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-algorithm-end-to-end", label: "The algorithm, end to end" }}
+        />
       </div>
     </article>
   );

@@ -19,8 +19,7 @@ export default function XorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "One neuron is not enough", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The XOR problem</>}
         intro={<>Most limitations in machine learning are soft: this model is a bit worse, that one needs more data.
           This one is not. Here are four points, with no noise, no ambiguity and no missing information, that a
@@ -207,8 +206,8 @@ probabilities: [0.5 0.5 0.5 0.5]`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/what-the-guarantee-misses", label: <>← What the guarantee does not cover</> }}
-          next={{ href: "/learn/perceptron-to-mlp/two-layers-and-the-bend", label: <>Next up · Two layers, and the bend →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/what-the-guarantee-misses", label: "What the guarantee does not cover" }}
+          next={{ href: "/learn/perceptron-to-mlp/two-layers-and-the-bend", label: "Two layers, and the bend" }}
         />
       </div>
     </article>

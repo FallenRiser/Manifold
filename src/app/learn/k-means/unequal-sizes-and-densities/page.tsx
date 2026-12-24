@@ -17,8 +17,7 @@ export default function UnequalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Unequal sizes & densities</>}
         intro={<>
           Make the clusters perfectly round and k-means can <em>still</em> get them wrong — if they differ
@@ -36,7 +35,7 @@ export default function UnequalPage() {
         <ul style={ul}>
           <li>
             <strong>Density.</strong> A large, diffuse cluster racks up big squared distances simply
-            because its points are far from any center. k-means can lower total inertia by shrinking that
+            because its points are far from any centre. k-means can lower total inertia by shrinking that
             expensive cluster and letting a neighbouring tight cluster absorb its near edge — even though
             those stolen points clearly belong to the diffuse group.
           </li>
@@ -70,7 +69,7 @@ export default function UnequalPage() {
           The decision boundary between two centroids is their perpendicular bisector — the geometric
           midpoint, regardless of how many points or how much spread each side has. A sensible clustering
           would put the boundary closer to the small/tight cluster (it owns less space); k-means can&rsquo;t,
-          because it weighs only distance to a center, not the cluster&rsquo;s density or population.
+          because it weighs only distance to a centre, not the cluster&rsquo;s density or population.
         </p>
 
         <Callout color="var(--c-clustering)" title={<>The principled fix: Gaussian mixtures</>}>
@@ -84,7 +83,10 @@ export default function UnequalPage() {
         <h2>See the effect</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/non-spherical-clusters", label: <>← Non-spherical clusters</> }} next={{ href: "/learn/k-means/the-failure-mode-gallery", label: <>Next up · The failure-mode gallery →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/non-spherical-clusters", label: "Non-spherical clusters" }}
+          next={{ href: "/learn/k-means/the-failure-mode-gallery", label: "The failure-mode gallery" }}
+        />
       </div>
     </article>
   );

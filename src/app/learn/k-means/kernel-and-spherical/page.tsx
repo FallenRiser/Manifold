@@ -15,11 +15,10 @@ export default function KernelSphericalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Variants", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Kernel & spherical k-means</>}
         intro={<>
-          The previous variants changed the <em>center</em>. These two change the <em>space</em> — letting
+          The previous variants changed the <em>centre</em>. These two change the <em>space</em> — letting
         k-means find non-linear clusters, or cluster by direction instead of magnitude.
         </>}
       />
@@ -86,7 +85,10 @@ export default function KernelSphericalPage() {
         <h2>Both, in practice</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/fuzzy-c-means", label: <>← Fuzzy c-means</> }} next={{ href: "/learn/k-means/bisecting-k-means", label: <>Next up · Bisecting k-means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/fuzzy-c-means", label: "Fuzzy c-means" }}
+          next={{ href: "/learn/k-means/bisecting-k-means", label: "Bisecting k-means" }}
+        />
       </div>
     </article>
   );

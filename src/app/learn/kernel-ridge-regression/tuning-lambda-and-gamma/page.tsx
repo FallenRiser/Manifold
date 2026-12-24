@@ -16,8 +16,7 @@ export default function TuningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in depth", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Tuning λ and γ</>}
         intro={<>
           Kernel ridge&rsquo;s two dials pull on the same bias–variance rope from different ends. Tune either alone
@@ -113,7 +112,10 @@ export default function TuningPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/choosing-the-kernel", label: <>← Choosing the kernel</> }} next={{ href: "/learn/kernel-ridge-regression/the-computational-cost", label: <>Next up · The computational cost →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/choosing-the-kernel", label: "Choosing the kernel" }}
+          next={{ href: "/learn/kernel-ridge-regression/the-computational-cost", label: "The computational cost" }}
+        />
       </div>
     </article>
   );

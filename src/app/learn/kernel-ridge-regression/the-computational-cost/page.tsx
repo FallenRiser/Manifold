@@ -17,8 +17,7 @@ export default function CostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in depth", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The computational cost</>}
         intro={<>
           Kernel ridge&rsquo;s power comes from working with all pairwise similarities — and so does its limit. The
@@ -109,7 +108,10 @@ export default function CostPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/tuning-lambda-and-gamma", label: <>← Tuning λ and γ</> }} next={{ href: "/learn/kernel-ridge-regression/the-representer-theorem", label: <>Next up · The representer theorem →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/tuning-lambda-and-gamma", label: "Tuning λ and γ" }}
+          next={{ href: "/learn/kernel-ridge-regression/the-representer-theorem", label: "The representer theorem" }}
+        />
       </div>
     </article>
   );

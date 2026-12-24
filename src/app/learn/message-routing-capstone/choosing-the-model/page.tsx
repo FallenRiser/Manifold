@@ -82,8 +82,7 @@ export default function ChoosingTheModelPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Choosing the model: two finalists, one router</>}
         intro={<>
           Seven pages of rungs end with two models that route new threads equally well. This page puts the whole act
@@ -253,8 +252,8 @@ export default function ChoosingTheModelPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/pretrained-embeddings`, label: <>← Pretrained embeddings</> }}
-          next={{ href: `${R}/reading-the-errors`, label: <>Reading the errors →</> }}
+          prev={{ href: "/learn/message-routing-capstone/pretrained-embeddings", label: "Pretrained embeddings" }}
+          next={{ href: "/learn/message-routing-capstone/reading-the-errors", label: "Reading the errors" }}
         />
       </div>
     </article>

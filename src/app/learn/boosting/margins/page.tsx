@@ -16,8 +16,7 @@ export default function MarginsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Margins &amp; resistance to overfitting</>}
         intro={<>
           On the previous run, AdaBoost&rsquo;s training error reached zero at 28 stumps — and its test error kept
@@ -120,8 +119,8 @@ export default function MarginsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/adaboost-exponential-loss", label: <>← Why AdaBoost works: exponential loss</> }}
-          next={{ href: "/learn/boosting/multiclass", label: <>Next up · Multiclass &amp; real-valued boosting →</> }}
+          prev={{ href: "/learn/boosting/adaboost-exponential-loss", label: "Why AdaBoost works: exponential loss" }}
+          next={{ href: "/learn/boosting/multiclass", label: "Multiclass & real-valued boosting" }}
         />
       </div>
     </article>

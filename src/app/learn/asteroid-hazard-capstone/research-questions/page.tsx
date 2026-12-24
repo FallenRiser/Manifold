@@ -14,8 +14,7 @@ export default function ResearchQuestionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 1 · Frame the field", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Capstone", "Act 1 · Frame the field"]}
         title={<>Research questions &amp; hypotheses</>}
         intro={<>
           The field research handed us strong hunches. The discipline now is to write them down as{" "}
@@ -83,8 +82,8 @@ export default function ResearchQuestionsPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/neo-field-guide", label: <>← The NEO field guide</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/first-look", label: <>Next up · Load &amp; look: what is one row? →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/neo-field-guide", label: "The NEO field guide" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/first-look", label: "Load & look: what is one row?" }}
         />
       </div>
     </article>

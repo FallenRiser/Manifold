@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function EarlyStoppingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Early stopping and data augmentation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Early stopping</>}
         intro={<>The cheapest regulariser in the toolkit does not touch the loss, the weights, or the
           architecture. It just decides <em>when to quit</em>. Track a held-out error each epoch, keep the
@@ -272,8 +269,8 @@ export default function EarlyStoppingPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/ensemble-interpretation", label: <>← The ensemble interpretation</> }}
-          next={{ href: "/learn/nn-regularisation/patience", label: <>Next up · Patience and the validation curve →</> }}
+          prev={{ href: "/learn/nn-regularisation/ensemble-interpretation", label: "The ensemble interpretation" }}
+          next={{ href: "/learn/nn-regularisation/patience", label: "Patience and the validation curve" }}
         />
       </div>
     </article>

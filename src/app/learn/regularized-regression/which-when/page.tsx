@@ -22,8 +22,7 @@ export default function WhichWhenPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Reference", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Ridge vs Lasso vs Elastic-net: which when</>}
         intro={<>
           Three penalties, one decision. This page distils the whole track into a practical guide: what each
@@ -79,7 +78,7 @@ export default function WhichWhenPage() {
         </ol>
 
         <Callout color="var(--c-regression)" title={<>The honest default</>}>
-          For a strong, low-effort baseline on most tabular regression: <strong>standardize, then
+          For a strong, low-effort baseline on most tabular regression: <strong>standardise, then
             cross-validated elastic-net</strong>. It subsumes ridge and lasso, handles correlation gracefully,
             gives you sparsity when the data supports it, and rarely loses to either pure penalty. Reach for
             plain ridge when you specifically want to keep every feature, and plain lasso when you specifically
@@ -116,7 +115,10 @@ export default function WhichWhenPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/the-full-path-and-warm-starts", label: <>← The full path &amp; warm starts</> }} next={{ href: "/learn/regularized-regression/ridge-as-a-gaussian-prior", label: <>Next up · Ridge as a Gaussian prior →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/the-full-path-and-warm-starts", label: "The full path & warm starts" }}
+          next={{ href: "/learn/regularized-regression/ridge-as-a-gaussian-prior", label: "Ridge as a Gaussian prior (MAP)" }}
+        />
       </div>
     </article>
   );

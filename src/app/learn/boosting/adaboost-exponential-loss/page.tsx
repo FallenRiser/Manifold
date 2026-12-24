@@ -14,8 +14,7 @@ export default function ExpLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Why AdaBoost works: exponential loss</>}
         intro={<>
           For a decade after its invention, AdaBoost worked so well that its success was itself a puzzle. The
@@ -107,8 +106,8 @@ export default function ExpLossPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/adaboost", label: <>← AdaBoost by hand</> }}
-          next={{ href: "/learn/boosting/margins", label: <>Next up · Margins &amp; resistance to overfitting →</> }}
+          prev={{ href: "/learn/boosting/adaboost", label: "AdaBoost by hand" }}
+          next={{ href: "/learn/boosting/margins", label: "Margins & resistance to overfitting" }}
         />
       </div>
     </article>

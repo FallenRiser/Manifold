@@ -14,7 +14,7 @@ const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none
 const RULES: [string, string, string][] = [
   ["Variance threshold", "Keep enough components to reach 90% / 95% / 99% cumulative variance.", "General compression & denoising when you want a faithful copy."],
   ["The elbow", "Keep the components before the scree plot flattens.", "Quick exploration; when a compact, defensible cut matters more than exact fidelity."],
-  ["Kaiser / average-eigenvalue", "Keep components whose eigenvalue exceeds the average (on standardized data, > 1).", "Standardized data; a fast rule of thumb, but often keeps too many."],
+  ["Kaiser / average-eigenvalue", "Keep components whose eigenvalue exceeds the average (on standardised data, > 1).", "Standardised data; a fast rule of thumb, but often keeps too many."],
   ["Fixed budget", "k = 2 or 3, no matter what the variance says.", "Visualisation — you can only plot 2–3 axes regardless of what's optimal."],
   ["Downstream cross-validation", "Treat k as a hyperparameter; pick the k that maximises the end model's CV score.", "PCA as preprocessing — the only rule that optimises what you actually care about."],
 ];
@@ -23,8 +23,7 @@ export default function ChoosingKPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>Choosing k in practice</>}
         intro={<>The honest answer to &ldquo;how many components?&rdquo; is &ldquo;it depends what you&rsquo;re
           reducing for.&rdquo; Compression, visualisation, and preprocessing pull toward different <M>k</M>. Here are
@@ -73,13 +72,13 @@ export default function ChoosingKPage() {
         <h2>Cautions</h2>
         <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
           <li><strong>Variance is not importance.</strong> A high-variance direction can be irrelevant to your label, and a low-variance one can be decisive. For <em>supervised</em> goals, cross-validate rather than trusting variance — or reach for <Link href="/learn/pca/vs-alternatives" style={link}>a supervised method like LDA</Link>.</li>
-          <li><strong>The threshold depends on scaling.</strong> &ldquo;95% of variance&rdquo; means something completely different before and after <Link href="/learn/pca/standardize-first" style={link}>standardizing</Link> — always decide scaling first.</li>
+          <li><strong>The threshold depends on scaling.</strong> &ldquo;95% of variance&rdquo; means something completely different before and after <Link href="/learn/pca/standardize-first" style={link}>standardising</Link> — always decide scaling first.</li>
           <li><strong>Kaiser over-keeps.</strong> The &ldquo;eigenvalue &gt; 1&rdquo; rule is popular but notoriously generous; use it as a ceiling, not a target.</li>
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/pca/scree-and-explained-variance", label: <>← The scree plot &amp; explained variance</> }}
-          next={{ href: "/learn/pca/standardize-first", label: <>Next up · Standardize before you PCA →</> }}
+          prev={{ href: "/learn/pca/scree-and-explained-variance", label: "The scree plot & explained variance" }}
+          next={{ href: "/learn/pca/standardize-first", label: "Standardise before you PCA" }}
         />
       </div>
     </article>

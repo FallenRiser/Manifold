@@ -15,8 +15,7 @@ export default function GaussianPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Probability", "Core idea"]}
         title={<>The Gaussian, up close</>}
         intro={<>No distribution earns more attention than the Gaussian — the bell curve. It&rsquo;s the default model
           for measurement noise, the shape sums drift toward, and the assumption baked into least squares and
@@ -30,7 +29,7 @@ export default function GaussianPage() {
           Only two parameters: the <strong>mean</strong> <M>{String.raw`\mu`}</M> slides the bell left and right, and
           the <strong>standard deviation</strong> <M>{String.raw`\sigma`}</M> sets its width. The exponent is a
           negative squared distance from the mean — which is exactly why <em>assuming Gaussian noise leads to squared-error
-          loss</em>: maximizing Gaussian likelihood is minimizing sum of squares. That single fact links this page to
+          loss</em>: maximising Gaussian likelihood is minimising sum of squares. That single fact links this page to
           all of <Link href="/learn/linear-regression/why-squared-error" style={link}>least-squares regression</Link>.
         </p>
 
@@ -75,8 +74,8 @@ export default function GaussianPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/independence", label: <>← Independence, covariance &amp; correlation</> }}
-          next={{ href: "/learn/math-foundations/mgf", label: <>Next up · Moment-generating functions →</> }}
+          prev={{ href: "/learn/math-foundations/independence", label: "Independence, covariance & correlation" }}
+          next={{ href: "/learn/math-foundations/mgf", label: "Moment-generating functions" }}
         />
       </div>
     </article>

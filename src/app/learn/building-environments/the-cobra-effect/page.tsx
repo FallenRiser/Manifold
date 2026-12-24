@@ -38,8 +38,7 @@ export default function TheCobraEffect() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The cobra effect: pay per fire put out</>}
         intro={<>The{" "}
           <Link href="/learn/building-environments/reward-is-a-values-decision" style={link}>previous page</Link> found
@@ -534,8 +533,8 @@ export default function TheCobraEffect() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/training-the-crew", label: <>← Training the crew: DQN vs PPO</> }}
-          next={{ href: "/learn/building-environments/what-the-crew-learned", label: <>What the crew learned →</> }}
+          prev={{ href: "/learn/building-environments/training-the-crew", label: "Training the crew: DQN vs PPO" }}
+          next={{ href: "/learn/building-environments/what-the-crew-learned", label: "What the crew learned" }}
         />
       </div>
     </article>

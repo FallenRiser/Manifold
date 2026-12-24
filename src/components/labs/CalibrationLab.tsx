@@ -15,7 +15,7 @@ const MODELS = {
     extreme: 39, // % of predictions beyond [0.05, 0.95]
     pred: [0.01, 0.04, 0.08, 0.16, 0.35, 0.63, 0.84, 0.93, 0.98, 0.99],
     obs: [0.02, 0.03, 0.06, 0.12, 0.36, 0.73, 0.85, 0.91, 0.96, 0.98],
-    note: "Logistic regression is calibrated almost by construction: it directly minimizes log loss, a proper scoring rule, so the probabilities it emits match observed frequencies. When it says 0.8, about 80% of those cases really are positive — the points hug the diagonal.",
+    note: "Logistic regression is calibrated almost by construction: it directly minimises log loss, a proper scoring rule, so the probabilities it emits match observed frequencies. When it says 0.8, about 80% of those cases really are positive — the points hug the diagonal.",
   },
   nb: {
     label: "Naive Bayes",

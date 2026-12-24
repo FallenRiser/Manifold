@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { NormAxesGrid } from "@/components/figures/initNorm/NormAxes";
 
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhichNormWhenPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Which normalisation when</>}
         intro={<>You now have five members of one family: BatchNorm, LayerNorm, GroupNorm,
           InstanceNorm and RMSNorm. They differ only in which axes they pool over, but that choice
@@ -167,8 +164,8 @@ export default function WhichNormWhenPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/rmsnorm", label: <>← RMSNorm</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/the-interaction", label: <>Next up · Init × activation × normalisation →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/rmsnorm", label: "RMSNorm" }}
+          next={{ href: "/learn/initialisation-and-normalisation/the-interaction", label: "Init × activation × normalisation" }}
         />
       </div>
     </article>

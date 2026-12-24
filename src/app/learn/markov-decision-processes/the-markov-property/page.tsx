@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheMarkovProperty() {
   const code = `import numpy as np
@@ -31,8 +29,7 @@ print("it sums to 1:", P[6, 1].sum())`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The Markov property</>}
         intro={<>Everything in this track rests on a single, powerful assumption — powerful enough that the whole
           object is named after it. The claim is that to predict and control the future, the present is all you
@@ -120,8 +117,8 @@ it sums to 1: 1.0`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/exploration-vs-exploitation", label: <>← Exploration vs exploitation</> }}
-          next={{ href: "/learn/markov-decision-processes/anatomy-of-an-mdp", label: <>Next · Anatomy of an MDP →</> }}
+          prev={{ href: "/learn/markov-decision-processes/exploration-vs-exploitation", label: "Exploration vs exploitation" }}
+          next={{ href: "/learn/markov-decision-processes/anatomy-of-an-mdp", label: "Anatomy of an MDP" }}
         />
       </div>
     </article>

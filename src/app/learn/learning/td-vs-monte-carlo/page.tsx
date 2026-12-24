@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -48,8 +47,7 @@ for method, alpha in [("TD", 0.10), ("MC", 0.02)]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>TD vs Monte Carlo</>}
         intro={<>Two ways to estimate a value from experience, and a clean trade-off between them. Monte Carlo waits
           for the true return — unbiased, but noisy, and only at the end. TD bootstraps after one step — biased, but
@@ -150,8 +148,8 @@ MC a=0.02:  RMS after  1 ep = 0.232   10 ep = 0.199   100 ep = 0.077`}</CodeOutp
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/temporal-difference-learning", label: <>← Learning from one step</> }}
-          next={{ href: "/learn/learning/what-td-converges-to", label: <>Next · What TD converges to →</> }}
+          prev={{ href: "/learn/learning/temporal-difference-learning", label: "Learning from one step" }}
+          next={{ href: "/learn/learning/what-td-converges-to", label: "What TD converges to" }}
         />
       </div>
     </article>

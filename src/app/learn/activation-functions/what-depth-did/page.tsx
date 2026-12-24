@@ -19,8 +19,7 @@ export default function WhatDepthDidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The squashing era", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What depth did to both</>}
         intro={<>Sigmoid and tanh are fine activations in a two-layer network. Everything on the previous two pages
           only becomes decisive when the factors start multiplying — so here is the measurement, over the whole zoo,
@@ -154,8 +153,8 @@ export default function WhatDepthDidPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/tanh-and-zero-centring", label: <>← tanh &amp; zero-centring</> }}
-          next={{ href: "/learn/activation-functions/relu", label: <>Next up · ReLU, and what it bought →</> }}
+          prev={{ href: "/learn/activation-functions/tanh-and-zero-centring", label: "tanh & zero-centring" }}
+          next={{ href: "/learn/activation-functions/relu", label: "ReLU, and what it bought" }}
         />
       </div>
     </article>

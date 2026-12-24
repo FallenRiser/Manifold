@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { Backlinks } from "@/components/Backlinks";
 
@@ -16,8 +15,7 @@ export default function TheThroughline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Synthesis", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The throughline</>}
         intro={<>You arrived able to solve a known world by dynamic programming. You leave able to <em>learn</em> one
           you were never handed — to act, sample, and bootstrap your way to an optimal policy from experience alone.
@@ -48,7 +46,7 @@ export default function TheThroughline() {
             <strong>On-policy or off-policy.</strong> <strong>SARSA</strong> learns the value of the policy it
             follows; <strong>Q-learning</strong> learns the optimal policy while behaving otherwise. The cliff made
             the difference vivid; Expected SARSA lowered SARSA&rsquo;s variance; off-policy unlocked replay and
-            learning from logs — at the cost of importance-sampling variance or the max&rsquo;s <em>maximization
+            learning from logs — at the cost of importance-sampling variance or the max&rsquo;s <em>maximisation
             bias</em>, which Double Q-learning cures.
           </li>
           <li>
@@ -107,7 +105,7 @@ export default function TheThroughline() {
         </ul>
         <p>
           Both keep everything you built here — sampled backups, TD errors, bootstrapping, the on/off-policy
-          distinction, generalized policy iteration. The table becomes a network; the greedy step may become a
+          distinction, generalised policy iteration. The table becomes a network; the greedy step may become a
           gradient; the ideas endure.
         </p>
 
@@ -183,8 +181,8 @@ export default function TheThroughline() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/what-learning-still-assumes", label: <>← What learning still assumes</> }}
-          next={{ href: "/map", label: <>The curriculum map →</> }}
+          prev={{ href: "/learn/learning/what-learning-still-assumes", label: "What learning still assumes" }}
+          next={{ href: "/learn/function-approximation", label: "Function approximation", lead: "Next track:" }}
         />
       </div>
     </article>

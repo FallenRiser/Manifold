@@ -38,11 +38,7 @@ export default function WideVsDeepPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Spending parameters", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Wide-shallow vs deep-narrow</>}
         intro={<>The question everyone asks first is &ldquo;more layers or wider layers?&rdquo; This page puts
           roughly the same number of parameters into six different shapes and measures what happens. The answer,
@@ -278,8 +274,8 @@ export default function WideVsDeepPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/when-depth-hurts", label: <>&larr; When depth hurts</> }}
-          next={{ href: "/learn/architecture-design/the-grid", label: <>Next up &middot; The depth &times; width grid &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/when-depth-hurts", label: "When depth hurts" }}
+          next={{ href: "/learn/architecture-design/the-grid", label: "The depth × width grid" }}
         />
       </div>
     </article>

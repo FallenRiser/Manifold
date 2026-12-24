@@ -21,8 +21,7 @@ export default function GeneralisationNotStorage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Generalisation, not storage</>}
         intro={<>A table is a filing cabinet: one drawer per state, and opening one tells you nothing about the
           others. The fix is not a bigger cabinet. It is to stop filing and start <em>computing</em> — and the
@@ -145,8 +144,8 @@ v(201) = 0.000   <- never visited, next group along`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation", label: <>← When you can&rsquo;t store a value per state</> }}
-          next={{ href: "/learn/function-approximation/what-best-fit-means", label: <>Next · What &ldquo;best fit&rdquo; means now →</> }}
+          prev={{ href: "/learn/function-approximation", label: "When you can't store a value per state" }}
+          next={{ href: "/learn/function-approximation/what-best-fit-means", label: "What 'best fit' means now" }}
         />
       </div>
     </article>

@@ -17,8 +17,7 @@ export default function LandscapeEffectPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Weight decay", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The effect on the loss landscape</>}
         intro={<>Everything so far has described weight decay through its update rule. Here is the same
           thing seen from above, as a change to the shape of the loss surface the optimiser is walking
@@ -212,8 +211,8 @@ export default function LandscapeEffectPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/how-much-decay", label: <>&#8592; How much decay</> }}
-          next={{ href: "/learn/nn-regularisation/randomly-removing-units", label: <>Next up &middot; Randomly removing units &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/how-much-decay", label: "How much decay" }}
+          next={{ href: "/learn/nn-regularisation/randomly-removing-units", label: "Randomly removing units" }}
         />
       </div>
     </article>

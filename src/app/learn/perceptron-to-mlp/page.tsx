@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { PM_DONE, PM_TOTAL } from "@/lib/perceptronMlpTrack";
 
 export const metadata = {
   title: "Perceptron → multilayer perceptron — Manifold",
@@ -48,11 +47,7 @@ export default function PerceptronMlpHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: PM_DONE >= PM_TOTAL ? `Complete · ${PM_TOTAL} pages` : `${PM_DONE} of ${PM_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's first track"
+        chips={["Neural networks", "Core idea"]}
         title={<>A neuron is a linear model <em>with a switch</em></>}
         intro={<>Neural networks have a reputation for being a different kind of thing — biological, mysterious,
           requiring new intuition. They are not. If you understand logistic regression, you already understand one
@@ -136,8 +131,8 @@ export default function PerceptronMlpHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/perceptron-to-mlp/the-perceptron", label: <>Start · The perceptron →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/perceptron-to-mlp/the-perceptron", label: "The perceptron" }}
         />
       </div>
     </article>

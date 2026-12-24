@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LargeStateSpaces() {
   const code = `import numpy as np
@@ -30,8 +28,7 @@ print("A camera image   :  256^(H*W*3) -- effectively continuous, uncountable")`
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Too many states to enumerate</>}
         intro={<>Every method in this track shares a quiet assumption: that you can keep a number for each state
           in a table. On a 16-cell grid that is trivially true. On almost any real problem it is wildly false —
@@ -104,8 +101,8 @@ A camera image   :  256^(H*W*3) -- effectively continuous, uncountable`}</CodeOu
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/when-markov-breaks", label: <>← When the Markov assumption breaks</> }}
-          next={{ href: "/learn/markov-decision-processes/model-free-preview", label: <>Next · What if we don’t know the rules? →</> }}
+          prev={{ href: "/learn/markov-decision-processes/when-markov-breaks", label: "When the Markov assumption breaks" }}
+          next={{ href: "/learn/markov-decision-processes/model-free-preview", label: "What if we don’t know the rules?" }}
         />
       </div>
     </article>

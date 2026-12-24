@@ -75,7 +75,7 @@ const py = (r: number) => Y0 - (r / YMAX) * (Y0 - Y1);
 export function ErrorAnalysisLab() {
   const [key, setKey] = useState("conf");
   const [pick, setPick] = useState<number | null>(null);
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-data)";
 
   const sl = SLICINGS.find((s) => s.key === key)!;
   const bw = (X1 - X0) / sl.slices.length;

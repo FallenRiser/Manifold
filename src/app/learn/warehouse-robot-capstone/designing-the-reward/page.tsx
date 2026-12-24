@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -14,14 +13,12 @@ export const metadata = {
 };
 
 const OLIVE = "var(--c-warehouse)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DesigningTheReward() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 1 · Frame it", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 1 · Frame it"]}
         title={<>Designing the reward</>}
         intro={<>
           The reward function is the only sentence the agent will ever read, and it reads it with hostile
@@ -144,8 +141,8 @@ export default function DesigningTheReward() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/designing-the-state", label: <>← Designing the state</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/choosing-the-discount", label: <>Next up · Choosing the discount →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/designing-the-state", label: "Designing the state" }}
+          next={{ href: "/learn/warehouse-robot-capstone/choosing-the-discount", label: "Choosing the discount" }}
         />
       </div>
     </article>

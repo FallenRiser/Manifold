@@ -18,8 +18,7 @@ export default function Sarsa() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 3 · Learn it", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 3 · Learn it"]}
         title={<>SARSA: valuing the policy you run</>}
         intro={<>
           The smallest interesting change in this whole capstone: take Q-learning and swap one term in the target.
@@ -129,8 +128,8 @@ export default function Sarsa() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/q-learning", label: <>← The first agent: Q-learning</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/expected-sarsa", label: <>Next up · Expected SARSA →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/q-learning", label: "The first agent: Q-learning" }}
+          next={{ href: "/learn/warehouse-robot-capstone/expected-sarsa", label: "Expected SARSA" }}
         />
       </div>
     </article>

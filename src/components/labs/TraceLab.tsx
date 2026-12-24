@@ -34,7 +34,7 @@ function layout(t: Trace) {
   return { top, H: Math.max(y, stackH + 8, 120) };
 }
 
-export function TraceLab({ cases, accent = "var(--c-metrics)" }: { cases: string[]; accent?: string }) {
+export function TraceLab({ cases, accent = "var(--c-code)" }: { cases: string[]; accent?: string }) {
   const [pick, setPick] = useState(cases[0]);
   const [at, setAt] = useState(0);
   const t = TRACES[pick];

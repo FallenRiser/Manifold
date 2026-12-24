@@ -19,7 +19,7 @@ export const metadata = {
     "Two sorted lists join in a single walk, and that's all merge sort needs. Counting comparisons exactly, the version without recursion, inverted pairs for free, and the cheapest order for joining files. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function MergeSortPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Searching and sorting", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Searching and sorting", "Core idea"]}
         title={<>Merge sort</>}
         intro={<>Two queues, each already in order of height, have to become one. You only ever compare the two people at the front. That&rsquo;s the one trick
           merge sort knows, and it&rsquo;s enough to sort anything.</>}
@@ -42,20 +41,20 @@ export default function MergeSortPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>You join two sorted lists of four. What are the fewest and the most comparisons it could take?</>}
           options={["4 and 7", "4 and 8", "1 and 7", "always 8"]}
           nudge="Locked in. Click numbers in the lab to deal them out differently, and hunt for both."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through the join. Then click a number to move it to the other list. Keep four in each, and find a deal that needs only 4 comparisons and
             one that needs 7.</>}
           insight={<>Every comparison places exactly one item, so the count is 8 minus whatever gets copied at the end. The most gets copied when one list is
             entirely smaller than the other. Only one item does when the two largest numbers, 7 and 8, are in different lists.</>}
         >
-          <MergeLab accent={SKY} />
+          <MergeLab accent={IRIS} />
         </LabFrame>
 
         <p>So for lists of <M>m</M> and <M>k</M> items:</p>
@@ -68,7 +67,7 @@ export default function MergeSortPage() {
         return v
     m = len(v) // 2
     return merge(merge_sort(v[:m]), merge_sort(v[m:]))`}</Snippet>
-        <MergeLevels accent={SKY} />
+        <MergeLevels accent={IRIS} />
         <p>
           Two calls on half the list, and about <M>n</M> steps to join: <M>{r`T(n) = 2T(n/2) + n`}</M>. Every level handles all <M>n</M> items once, and there are
           about <M>{r`\log_2 n`}</M> levels, so it&rsquo;s <M>{r`\Theta(n\log n)`}</M>. Nothing in that depends on the order of the list. Best, worst and average
@@ -116,7 +115,7 @@ export default function MergeSortPage() {
           list, but it gives up the guarantee.
         </p>
 
-        <Callout color={SKY} title="Merge sort doesn't notice that you're already sorted">
+        <Callout color={IRIS} title="Merge sort doesn't notice that you're already sorted">
           <p style={{ marginBottom: 0 }}>
             On a sorted list it makes a little over half as many comparisons as on a shuffled one, but it still splits all the way down and copies everything back. That&rsquo;s <M>{r`n\log n`}</M>,
             not <M>n</M>. Python&rsquo;s own <code>sorted</code> is a merge sort that fixes this: it first looks for stretches that are already in order and joins
@@ -202,7 +201,7 @@ export default function MergeSortPage() {
             feeding the big file.</>}
         />
 
-        <Proof title="why no method that compares can beat n log n" color={SKY}>
+        <Proof title="why no method that compares can beat n log n" color={IRIS}>
           <p>
             Take any method that learns about the list only by comparing two items at a time. Each comparison has two outcomes. After <M>c</M> comparisons there
             are at most <M>{r`2^c`}</M> different histories, and a given history always ends with the same rearrangement.
@@ -227,11 +226,11 @@ export default function MergeSortPage() {
           All four are about one join, looked at closely: who runs out first, and what&rsquo;s left. Answer that for the last join, notice that the smaller joins ask
           the same question, and the big numbers fall out.
         </p>
-        <Practice accent={SKY} problems={MERGE_PROBLEMS} />
+        <Practice accent={IRIS} problems={MERGE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/simple-sorts", label: <>← Selection, bubble and insertion sort</> }}
-          next={{ href: "/learn/programming-and-algorithms/quicksort", label: <>Next up · Quicksort →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/simple-sorts", label: "Selection, bubble and insertion sort" }}
+          next={{ href: "/learn/programming-and-algorithms/quicksort", label: "Quicksort" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Inverted pairs turn up when you judge a classifier. The <Link href="/learn/evaluation/roc-auc-and-pr-curves" style={link}>area under a ROC curve</Link> is

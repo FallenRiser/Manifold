@@ -546,8 +546,8 @@ The rules:
 1. **The palette is computed, never typed.** `scripts/palette.mjs` holds the hues and writes
    `src/app/palette.css`; it prints every contrast ratio and `--check` fails on a low one or a stale
    file. Do not edit `palette.css` by hand.
-2. **Bottle green replaces grey and brown.** It is the ink in the light theme and the ground in the
-   dark one. The dark ladder is still spaced in L\*, not in hex: perceived lightness compresses toward
+2. **Bottle green replaces grey and brown in the light theme.** *(Changed 2026-12-25: the dark theme is
+   plain black, with no tint, and bands keep their full colour in it.)* The dark ladder is still spaced in L\*, not in hex: perceived lightness compresses toward
    black, so a dark ramp needs bigger steps than a light one.
 3. **Every hue has four jobs.** `--c-*` is text and HTML accents (4.5:1 or better). `--mark-*` is dots,
    lines and bars (3:1 or better); charts get it automatically, because inside an `<svg>` and in empty
@@ -557,7 +557,7 @@ The rules:
 4. **Each track wears one family.** `LessonShell` sets `data-fam` from `src/lib/families.ts`, which
    provides `--fam`, `--fam-mark`, `--fam-field`, `--fam-pop`, `--fam-on` and the band. Shared parts
    use those, never a hard-coded family. A new track must be added to `families.ts` (its colour) and
-   `BandShape.tsx` (its drawing).
+   `trackDots.ts` and `bandPlan.ts` (what its dots turn into).
 5. **Families:** regression blue, classification pink, clustering aqua, trees green, neural orange,
    dimension reduction violet, RL sun yellow, foundations lime, evaluation and workflow sky, learning
    theory and model selection orchid. Foundations moved from amber because amber and RL gold were

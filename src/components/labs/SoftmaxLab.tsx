@@ -93,7 +93,7 @@ export function SoftmaxLab() {
           <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.5, marginTop: 4 }}>
             Softmax turns the three linear scores into one probability distribution. Drag toward a
             cluster and its class dominates; park the dot on a three-way border and the mass splits.
-            Because they share one normalizer, the three always sum to 100% — the model is forced to
+            Because they share one normaliser, the three always sum to 100% — the model is forced to
             pick <em>among</em> the classes, not rate each in isolation.
           </div>
         </div>

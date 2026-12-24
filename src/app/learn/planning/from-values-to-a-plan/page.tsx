@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -16,7 +15,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function FromValuesToAPlan() {
   const code = `import numpy as np
@@ -46,8 +44,7 @@ print("extracted policy:"); show(arr)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>From values to a <em>plan</em></>}
         intro={<>Value iteration hands you a table of numbers, not a set of instructions. Turning that value function
           into an actual policy — a plan — is a single greedy pass. And there is a bonus hiding in the timing: the
@@ -176,8 +173,8 @@ extracted policy:
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/knowing-when-to-stop", label: <>← Knowing when to stop</> }}
-          next={{ href: "/learn/planning/generalized-policy-iteration", label: <>Next chapter · Generalized policy iteration →</> }}
+          prev={{ href: "/learn/planning/knowing-when-to-stop", label: "Knowing when to stop" }}
+          next={{ href: "/learn/planning/generalized-policy-iteration", label: "Generalised policy iteration" }}
         />
       </div>
     </article>

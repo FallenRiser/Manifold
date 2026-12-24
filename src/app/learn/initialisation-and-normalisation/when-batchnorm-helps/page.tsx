@@ -20,8 +20,7 @@ export default function WhenBatchNormHelpsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>When BatchNorm helps, and when it does not</>}
         intro={<>BatchNorm is not a universal upgrade you sprinkle on every network. It has a home turf
           where it is close to essential, and several regimes where it degrades or actively hurts. This
@@ -219,8 +218,8 @@ export default function WhenBatchNormHelpsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/batchnorm-at-test", label: <>&#8592; BatchNorm at test time</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/layer-norm", label: <>Next up &middot; Layer normalisation &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/batchnorm-at-test", label: "BatchNorm at test time" }}
+          next={{ href: "/learn/initialisation-and-normalisation/layer-norm", label: "Layer normalisation" }}
         />
       </div>
     </article>

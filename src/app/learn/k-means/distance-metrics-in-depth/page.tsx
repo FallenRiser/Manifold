@@ -16,8 +16,7 @@ export default function DistanceMetricsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Distance metrics in depth</>}
         intro={<>
           &ldquo;Nearest&rdquo; only means something once you fix a notion of distance. k-Means defaults to
@@ -71,7 +70,7 @@ export default function DistanceMetricsPage() {
         <MathBlock>{String.raw`d_M(\mathbf{x},\mathbf{y}) = \sqrt{(\mathbf{x}-\mathbf{y})^\top \Sigma^{-1} (\mathbf{x}-\mathbf{y})}`}</MathBlock>
         <p>
           It effectively measures distance in &ldquo;standard-deviation&rdquo; units and accounts for correlated
-          features. Standardizing your data and using Euclidean distance is a simplified version of this
+          features. Standardising your data and using Euclidean distance is a simplified version of this
           idea (the diagonal-covariance case).
         </p>
 
@@ -108,7 +107,10 @@ export default function DistanceMetricsPage() {
             answers.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/similarity-and-distance", label: <>← Similarity &amp; distance</> }} next={{ href: "/learn/k-means/the-curse-of-dimensionality", label: <>Next up · The curse of dimensionality →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/similarity-and-distance", label: "Similarity & distance" }}
+          next={{ href: "/learn/k-means/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
+        />
       </div>
     </article>
   );

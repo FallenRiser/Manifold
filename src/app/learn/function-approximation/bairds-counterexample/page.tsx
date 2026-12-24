@@ -5,7 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { FA_SETUP } from "@/lib/runtimeSetup";
-import { BairdStates, TriadDiagram, DqnDiagram } from "@/components/figures/fa/FaDiagrams";
+import { BairdStates } from "@/components/figures/fa/FaDiagrams";
 import { Curve } from "@/components/figures/fa/Curve";
 import { BAIRD_X, BAIRD_SERIES } from "@/components/figures/fa/data";
 
@@ -22,8 +22,7 @@ export default function BairdsCounterexample() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Baird&rsquo;s counterexample</>}
         intro={<>The two-state example could be waved away as a contrivance. This one cannot: it is the standard
           counterexample in the field, it is deliberately built out of nothing but benign parts, and it is the
@@ -162,8 +161,8 @@ on a problem with no rewards, an exact representation, and a small step size.`}<
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/when-td-diverges", label: <>← When TD diverges</> }}
-          next={{ href: "/learn/function-approximation/the-three-ingredients", label: <>Next · The three ingredients →</> }}
+          prev={{ href: "/learn/function-approximation/when-td-diverges", label: "When TD diverges" }}
+          next={{ href: "/learn/function-approximation/the-three-ingredients", label: "The three ingredients" }}
         />
       </div>
     </article>

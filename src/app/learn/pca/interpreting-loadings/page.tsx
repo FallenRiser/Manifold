@@ -30,7 +30,7 @@ function LoadingsFig() {
   return (
     <figure style={{ margin: "1.6rem 0" }}>
       <div style={{ background: "var(--canvas)", border: "1px solid var(--border-strong)", borderRadius: 14, padding: 14 }}>
-        <svg viewBox={`0 0 ${VW} ${VH}`} style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="PC1 loadings for the standardized wine data">
+        <svg viewBox={`0 0 ${VW} ${VH}`} style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="PC1 loadings for the standardised wine data">
           <line x1={MID} y1={PAD} x2={MID} y2={VH - PAD} stroke="var(--border-strong)" strokeWidth={1} />
           {LOAD.map(([name, w], i) => {
             const y = PAD + i * rowH + rowH / 2;
@@ -47,7 +47,7 @@ function LoadingsFig() {
         </svg>
       </div>
       <figcaption style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 8 }}>
-        PC1 loadings on the standardized <code>load_wine</code> data (real run). The big positive weights are all
+        PC1 loadings on the standardised <code>load_wine</code> data (real run). The big positive weights are all
         phenolic compounds moving together — so PC1 reads as an <strong>&ldquo;overall phenol content&rdquo;</strong>
         axis, not any single measurement.
       </figcaption>
@@ -59,8 +59,7 @@ export default function InterpretingLoadingsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>Reading components: loadings &amp; biplots</>}
         intro={<>A component is a direction in feature space, which means it&rsquo;s a recipe: so much of feature A, so
           much of feature B. Those coefficients — the <em>loadings</em> — are how you translate an abstract
@@ -101,14 +100,14 @@ export default function InterpretingLoadingsPage() {
           <strong>Signs are arbitrary.</strong> An eigenvector and its negation are equally valid, so PC1 pointing
           &ldquo;up&rdquo; vs &ldquo;down&rdquo; is meaningless — only relative signs within a component matter.
           <strong> Components need not be interpretable.</strong> PCA optimises variance, not meaning; a tidy story
-          like &ldquo;phenol content&rdquo; is a bonus, not a guarantee. And <strong>standardize first</strong>, or
+          like &ldquo;phenol content&rdquo; is a bonus, not a guarantee. And <strong>standardise first</strong>, or
           the loadings just rank features by scale — the trap from the{" "}
-          <Link href="/learn/pca/standardize-first" style={link}>standardizing page</Link>.
+          <Link href="/learn/pca/standardize-first" style={link}>standardising page</Link>.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/whitening", label: <>← Whitening &amp; decorrelation</> }}
-          next={{ href: "/learn/pca/when-pca-fails", label: <>Next up · When PCA fails →</> }}
+          prev={{ href: "/learn/pca/whitening", label: "Whitening & decorrelation" }}
+          next={{ href: "/learn/pca/when-pca-fails", label: "When PCA fails" }}
         />
       </div>
     </article>

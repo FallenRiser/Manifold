@@ -132,10 +132,10 @@ export default function Home() {
           <Shelf groups={FAMILIES} />
 
           <h3 className="shelf-head">The craft every algorithm leans on</h3>
-          <Shelf groups={PILLARS} unit="chapters" quiet />
+          <Shelf groups={PILLARS} unit="chapters" />
 
           <h3 className="shelf-head">The mathematics underneath, the guarantees above</h3>
-          <Shelf groups={FOUNDATIONS} unit="chapters" quiet />
+          <Shelf groups={FOUNDATIONS} unit="chapters" />
 
           <p style={{ fontSize: 14, margin: "22px 0 0" }}>
             <Link href="/map" style={{ color: "var(--ink)", textDecoration: "none", fontWeight: 500 }}>

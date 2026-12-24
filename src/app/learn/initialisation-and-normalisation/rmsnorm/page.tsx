@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -14,14 +13,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RmsNormPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond batch normalisation", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 6 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>RMSNorm</>}
         intro={<>Layer normalisation does two things to a sample&rsquo;s features: it re-centres
           them to zero mean, then re-scales them to unit variance. Zhang &amp; Sennrich (2019) asked
@@ -192,8 +189,8 @@ correlation               = 0.992082`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/group-and-instance", label: <>← Group and instance normalisation</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/which-norm-when", label: <>Next up · Which normalisation when →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/group-and-instance", label: "Group and instance normalisation" }}
+          next={{ href: "/learn/initialisation-and-normalisation/which-norm-when", label: "Which normalisation when" }}
         />
       </div>
     </article>

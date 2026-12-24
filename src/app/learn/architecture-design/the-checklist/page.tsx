@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
-import { Quiz } from "@/components/Quiz";
 import { DecisionPoint } from "@/components/DecisionPoint";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "The architecture checklist — Manifold",
@@ -17,11 +16,7 @@ export default function TheChecklistPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Putting it together", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 6 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The architecture checklist</>}
         intro={
           <>
@@ -211,8 +206,8 @@ export default function TheChecklistPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/when-its-not-architecture", label: <>&larr; When the architecture is not the problem</> }}
-          next={{ href: "/learn/initialisation-and-normalisation", label: <>Next track &middot; Initialisation &amp; normalisation &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/when-its-not-architecture", label: "When the architecture is not the problem" }}
+          next={{ href: "/learn/initialisation-and-normalisation", label: "Initialisation and normalisation", lead: "Next track:" }}
         />
       </div>
     </article>

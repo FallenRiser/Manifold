@@ -103,7 +103,7 @@ export function ElasticNetMixLab() {
       </div>
 
       <div style={caption}>
-        The blue region is the elastic-net budget; the gray ellipses are the loss, centered on the unpenalized
+        The blue region is the elastic-net budget; the grey ellipses are the loss, centred on the unpenalised
         OLS estimate. The solution is where the smallest ellipse first touches the region. Slide α toward{" "}
         <strong>0</strong> and the region rounds into ridge&rsquo;s <strong>circle</strong> — the touch point drifts but
         both coefficients stay nonzero. Slide toward <strong>1</strong> and it sharpens into lasso&rsquo;s{" "}

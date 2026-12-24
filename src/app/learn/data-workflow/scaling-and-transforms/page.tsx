@@ -10,7 +10,7 @@ export const metadata = {
     "Which models need scaling and which are indifferent, why the choice of scaler is a decision about outliers, and when a log transform is a modelling statement rather than a cosmetic fix.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const NEEDS: { model: string; needs: string; why: string }[] = [
@@ -34,8 +34,7 @@ export default function ScalingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Preparing features", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Scaling &amp; transforms</>}
         intro={<>Scaling is taught as hygiene — something you do to every dataset before doing anything else. It
           is nothing of the kind. It is essential for one group of models, irrelevant to another, and the choice
@@ -51,7 +50,7 @@ export default function ScalingPage() {
         </p>
 
         <LabFrame
-          accent={SKY}
+          accent={AMBER}
           tryThis={<>Look at the unscaled distances first and work out which column is producing them. Then scale, and see which neighbours change.</>}
           insight={<>Unscaled, the distances are almost entirely determined by the column with the widest range — the other two features contribute rounding error. After scaling, every feature gets a comparable say and the nearest neighbours change completely. Note what did <em>not</em> happen: no information was added. The features were always there; scaling only stopped one of them from drowning the rest.</>}
         >
@@ -69,13 +68,13 @@ export default function ScalingPage() {
           ))}
         </div>
 
-        <Callout color={SKY} title={<>The regularisation case is the one people forget</>}>
+        <Callout color={AMBER} title={<>The regularisation case is the one people forget</>}>
           Ridge and lasso penalise <M>{String.raw`\sum \beta_j^2`}</M> or{" "}
           <M>{String.raw`\sum |\beta_j|`}</M>. If a feature is measured in thousands, its coefficient is
           correspondingly tiny, and the penalty barely touches it; a feature measured in units gets a large
           coefficient and absorbs almost all the penalty. <strong>Unscaled regularisation regularises your units,
           not your model.</strong> The{" "}
-          <Link href="/learn/regularized-regression" style={link}>regularized regression track</Link> makes this
+          <Link href="/learn/regularized-regression" style={link}>regularised regression track</Link> makes this
           concrete on real coefficient paths.
         </Callout>
 
@@ -84,7 +83,7 @@ export default function ScalingPage() {
           {SCALERS.map((s) => (
             <div key={s.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
               <div style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
-                <span className="font-display" style={{ fontSize: 13, fontWeight: 500, color: SKY }}>{s.name}</span>
+                <span className="font-display" style={{ fontSize: 13, fontWeight: 500, color: AMBER }}>{s.name}</span>
                 <span style={{ fontSize: 12 }}><M>{s.formula}</M></span>
               </div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5, marginTop: 3 }}>{s.when}.</div>
@@ -125,7 +124,7 @@ export default function ScalingPage() {
             deliberately.</li>
         </ul>
 
-        <Callout color={SKY} title={<>If you are shipping a tree-based model</>}>
+        <Callout color={AMBER} title={<>If you are shipping a tree-based model</>}>
           Skip most of this. Trees split on order, so any monotone transform — log, square root, rank — produces
           an <em>identical</em> model. Scaling gains you nothing at all. Time spent tuning a scaler for a
           gradient-boosted model is time spent producing no change, and the fact that it is so widely done anyway
@@ -133,8 +132,8 @@ export default function ScalingPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/encoding-categoricals", label: <>← Encoding categoricals</> }}
-          next={{ href: "/learn/data-workflow/feature-engineering", label: <>Next up · Feature engineering →</> }}
+          prev={{ href: "/learn/data-workflow/encoding-categoricals", label: "Encoding categoricals" }}
+          next={{ href: "/learn/data-workflow/feature-engineering", label: "Feature engineering" }}
         />
       </div>
     </article>

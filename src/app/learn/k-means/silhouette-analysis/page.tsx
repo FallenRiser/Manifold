@@ -13,8 +13,7 @@ export default function SilhouettePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Silhouette analysis</>}
         intro={<>
           The elbow reads one global number off a curve. Silhouette analysis goes finer — it scores{" "}
@@ -70,7 +69,10 @@ export default function SilhouettePage() {
         <h2>Compute it both ways</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/the-elbow-method", label: <>← The elbow method</> }} next={{ href: "/learn/k-means/the-gap-statistic", label: <>Next up · The gap statistic →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-elbow-method", label: "The elbow method" }}
+          next={{ href: "/learn/k-means/the-gap-statistic", label: "The gap statistic" }}
+        />
       </div>
     </article>
   );

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-const N = 12;
 // A small noisy dataset that a high-degree polynomial will massively overfit
 const PTS = [
   { x: 1, y: 3.1 },
@@ -73,7 +72,7 @@ export function RegularizationLab() {
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
         <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
-          Ridge Regularization (L2 Penalty)
+          Ridge Regularisation (L2 Penalty)
         </span>
       </div>
 

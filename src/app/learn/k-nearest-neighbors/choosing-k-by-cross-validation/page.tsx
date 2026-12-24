@@ -17,8 +17,7 @@ export default function ChoosingKByCVPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · choosing k", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Choosing k by cross-validation</>}
         intro={<>
           The last two pages said k must be judged on held-out data. This one turns that into a recipe:
@@ -118,7 +117,10 @@ export default function ChoosingKByCVPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/bias-and-variance-in-k-nn", label: <>← Bias &amp; variance in k-NN</> }} next={{ href: "/learn/k-nearest-neighbors/distance-metrics-for-k-nn", label: <>Next up · Distance metrics for k-NN →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/bias-and-variance-in-k-nn", label: "Bias & variance in k-NN" }}
+          next={{ href: "/learn/k-nearest-neighbors/distance-metrics-for-k-nn", label: "Distance metrics for k-NN" }}
+        />
       </div>
     </article>
   );

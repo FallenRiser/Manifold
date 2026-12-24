@@ -57,6 +57,12 @@ export const ALG_TRACK: TrackChapter[] = [
       { title: "All pairs at once", href: at("all-pairs-shortest-paths") },
     ],
   },
+  {
+    title: "Everything together",
+    pages: [
+      { title: "Mixed set: programming & algorithms", href: at("mixed-programming") },
+    ],
+  },
 ];
 
 export const ALG_TOTAL = ALG_TRACK.reduce((n, c) => n + c.pages.length, 0);

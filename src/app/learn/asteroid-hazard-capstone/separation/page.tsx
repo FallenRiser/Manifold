@@ -16,8 +16,7 @@ export default function SeparationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 3 · Explore & analyse", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 3 · Explore & analyse"]}
         title={<>What separates the classes?</>}
         intro={<>
           Now the central exploratory question of any classification problem: for each feature, do the two classes{" "}
@@ -28,7 +27,7 @@ export default function SeparationPage() {
 
       <div className="lesson">
         <AnalystQuestion>
-          Feature by feature, do the classes separate — and am I sure that separation is <em>real</em>, not an artifact
+          Feature by feature, do the classes separate — and am I sure that separation is <em>real</em>, not an artefact
           of something I already know?
         </AnalystQuestion>
 
@@ -112,8 +111,8 @@ export default function SeparationPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/distributions", label: <>← Distributions &amp; transforms</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/hypotheses", label: <>Next up · From plots to testable checks →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/distributions", label: "Distributions & transforms" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/hypotheses", label: "From plots to testable checks" }}
         />
       </div>
     </article>

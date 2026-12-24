@@ -13,9 +13,8 @@ export default function SpatialFeaturesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "Upgrade 1 · Geography", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
-        title={<>Upgrade 1 · Spatial feature engineering</>}
+        chips={["Capstone", "Act 4 · Three upgrades"]}
+        title={<>Upgrade 1: spatial feature engineering</>}
         intro={<>
           <strong>Diagnosis:</strong> geography is the dominant signal but it&rsquo;s non-linear, and raw latitude/longitude
         let a linear model only tilt a flat plane across the state. <strong>Fix:</strong> keep the linear model, but
@@ -82,7 +81,10 @@ added: dist_coast, dist_sf, dist_la, + 12 region one-hots`}</CodeOutput>
             a model can use. It&rsquo;s also why a domain expert with a linear model can beat a novice with a fancy one.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/diagnostics", label: <>← Diagnostics: what it misses</> }} next={{ href: "/learn/california-housing-capstone/censored-regression", label: <>Next up · Upgrade 2: Tobit &amp; censored regression →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/diagnostics", label: "Diagnostics: what it misses" }}
+          next={{ href: "/learn/california-housing-capstone/censored-regression", label: "Upgrade 2: Tobit & censored regression" }}
+        />
       </div>
     </article>
   );

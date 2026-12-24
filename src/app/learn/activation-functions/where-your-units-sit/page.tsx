@@ -20,8 +20,7 @@ export default function WhereUnitsSitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What an activation is for", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Where your units <em>actually</em> sit</>}
         intro={<>The anatomy table measures a property of a <em>function</em>: what fraction of the input line has a
           negligible slope. A network does not experience the input line. It experiences the handful of values its
@@ -209,8 +208,8 @@ def where_do_units_sit(zs, deriv):
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/saturation", label: <>← Saturation</> }}
-          next={{ href: "/learn/activation-functions/the-step", label: <>Next up · The step, and why it could not be trained →</> }}
+          prev={{ href: "/learn/activation-functions/saturation", label: "Saturation" }}
+          next={{ href: "/learn/activation-functions/the-step", label: "The step, and why it could not be trained" }}
         />
       </div>
     </article>

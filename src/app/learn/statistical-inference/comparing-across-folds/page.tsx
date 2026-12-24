@@ -18,11 +18,11 @@ export const metadata = {
     "Comparing two training recipes by cross-validation: the paired t on fold leads, why folds are not independent, the Nadeau–Bengio corrected t-test for repeated cross-validation, and Dietterich's 5 × 2 CV test. On a world with known truth, over 2,000 fresh datasets: with no gap, a t-test that trusts the 100 leads of ten repeated 10-fold runs raises a false alarm 44% of the time, the corrected test 1%, one 10-fold run 5–7%; and on your training rows ten repetitions turn p = 0.39 into p = 0.003 without a single new case. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function FoldsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Comparing across folds</>}
         intro={<>The last page compared two fitted models on one test set. Often there is no test set yet, only training
           data, and the question is which way of training to use. Cross-validation answers it by scoring both recipes on
@@ -89,7 +88,7 @@ export default function FoldsPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Run the same 10-fold cross-validation ten times, each time reshuffling which rows go in which fold,
             and test all 100 fold leads with the same paired t. The data are the same 2,000 rows. What p-value comes
             out?</>}
@@ -157,11 +156,11 @@ export default function FoldsPage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Start in the no-gap world, built from the two recipes&rsquo; real verdicts by swapping them case by
             case on a coin flip, so the two are mirror images with no gap at all. Draw 1,000 datasets. In the left panel
-            each band holds the latest 20 intervals for one test; lime ones exclude zero, which here are false alarms.
-            The naive band is a column of short lime dashes. Then switch to the model&rsquo;s recipe against the
+            each band holds the latest 20 intervals for one test; mint green ones exclude zero, which here are false alarms.
+            The naive band is a column of short mint green dashes. Then switch to the model&rsquo;s recipe against the
             challenger&rsquo;s, where the true gap at 1,800 rows is only +0.07 points, and to the depth-4 tree, a point
             behind: watch which tests find it, and the 5 &times; 2 band&rsquo;s truth line sitting further left.</>}
           insight={<>Over 2,000 datasets with no gap, the naive repeated test rejects 43.7% of the time, one 10-fold run
@@ -204,7 +203,7 @@ export default function FoldsPage() {
           was trained on, and retraining on new data would most likely shrink the lead.
         </p>
 
-        <Callout color={LIME} title="Dietterich, Nadeau and Bengio, Bouckaert and Frank">
+        <Callout color={MINT} title="Dietterich, Nadeau and Bengio, Bouckaert and Frank">
           <p style={{ marginBottom: 0 }}>
             Thomas Dietterich&rsquo;s 1998 paper simulated the tests machine-learning papers were using to claim one
             algorithm beats another. The paired t on repeated random train/test splits was the worst: it raised false alarms
@@ -356,7 +355,7 @@ export default function FoldsPage() {
 
         <Practice
           problems={CVCOMPARE_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. A lead is the second recipe&rsquo;s accuracy minus the first&rsquo;s on one
             test fold, in points. Tests are two-sided at 0.05, with the t points <M>{String.raw`t_4 = 2.776`}</M>,{" "}
             <M>{String.raw`t_5 = 2.571`}</M>, <M>{String.raw`t_9 = 2.262`}</M>, <M>{String.raw`t_{14} = 2.145`}</M>,{" "}
@@ -428,7 +427,7 @@ export default function FoldsPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every test so far has leaned on a formula for a standard error: binomial, t, chi-squared, or the correction on
             this page. Some scores have no such formula. F1 and the area under the ROC curve are not averages of
@@ -448,8 +447,8 @@ export default function FoldsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/two-models-one-test-set", label: <>← Two models, one test set</> }}
-          next={{ href: "/learn/statistical-inference/when-there-is-no-formula", label: <>When there is no formula →</> }}
+          prev={{ href: "/learn/statistical-inference/two-models-one-test-set", label: "Two models, one test set" }}
+          next={{ href: "/learn/statistical-inference/when-there-is-no-formula", label: "When there is no formula" }}
         />
       </div>
     </article>

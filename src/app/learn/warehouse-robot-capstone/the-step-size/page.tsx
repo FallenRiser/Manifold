@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { WorkOrder, TransferBox, PlaybookRule } from "@/components/capstone/warehouse";
 import { WAREHOUSE_SETUP } from "@/lib/runtimeSetup";
@@ -20,8 +20,7 @@ export default function TheStepSize() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 4 · Make it work", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 4 · Make it work"]}
         title={<>The step size α</>}
         intro={<>
           Act 3 ended with a lottery: the same algorithm, re-run, sometimes finds the best route and sometimes
@@ -142,8 +141,8 @@ export default function TheStepSize() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/algorithm-comparison", label: <>← Algorithm comparison</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/exploration-schedule", label: <>Next up · The exploration schedule →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/algorithm-comparison", label: "Algorithm comparison" }}
+          next={{ href: "/learn/warehouse-robot-capstone/exploration-schedule", label: "The exploration schedule" }}
         />
       </div>
     </article>

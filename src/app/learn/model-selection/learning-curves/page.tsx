@@ -18,8 +18,7 @@ export default function LearningCurvesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Reading learning curves</>}
         intro={<>The single most useful plot in applied machine learning, because it answers the most expensive
           question you will be asked: <em>would more data help?</em> — before anyone spends a quarter finding out.</>}
@@ -35,7 +34,7 @@ export default function LearningCurvesPage() {
         <p>
           Training score starts high — a model fits ten points effortlessly — and falls as <M>n</M> grows and the
           data becomes harder to accommodate. Validation score starts low and rises as the model has enough data
-          to generalize. They converge toward a common asymptote, and{" "}
+          to generalise. They converge toward a common asymptote, and{" "}
           <strong>where they meet, and how quickly, is the diagnosis.</strong>
         </p>
 
@@ -59,7 +58,7 @@ export default function LearningCurvesPage() {
 
         <p>
           Both curves in the lab are real 5-fold cross-validated accuracies on the digits dataset — not
-          idealized shapes, which is why the tree&rsquo;s
+          idealised shapes, which is why the tree&rsquo;s
           validation curve even dips slightly at n = 1,113 before recovering. A depth-2 tree can produce at most
           four leaves, so on a ten-class problem it is structurally incapable of exceeding roughly a third
           correct. Its training accuracy is <em>also</em> 32%: it cannot even fit the data it has seen. That is
@@ -70,7 +69,7 @@ export default function LearningCurvesPage() {
         <ul>
           <li>
             <strong>Converged, at a low ceiling</strong> → approximation-limited. Richer model, better features,
-            weaker regularization. <em>Do not collect more data.</em>
+            weaker regularisation. <em>Do not collect more data.</em>
           </li>
           <li>
             <strong>Still separated, validation still climbing</strong> → estimation-limited. More data is exactly
@@ -99,8 +98,8 @@ export default function LearningCurvesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/information-criteria", label: <>← AIC, BIC &amp; MDL</> }}
-          next={{ href: "/learn/model-selection/one-standard-error-rule", label: <>Next up · The one-standard-error rule →</> }}
+          prev={{ href: "/learn/model-selection/information-criteria", label: "Information criteria: AIC, BIC & MDL" }}
+          next={{ href: "/learn/model-selection/one-standard-error-rule", label: "The one-standard-error rule" }}
         />
       </div>
     </article>

@@ -36,11 +36,7 @@ export default function MemoryAndComputePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Spending parameters", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Memory and compute budgets</>}
         intro={<>Test accuracy is the goal, but it is not the only constraint. Two networks with identical
           accuracy can differ by an order of magnitude in memory or compute cost, and at deployment scale
@@ -307,8 +303,8 @@ export default function MemoryAndComputePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/width-schedules", label: <>&larr; Funnel, constant, or inverted?</> }}
-          next={{ href: "/learn/architecture-design/the-gradient-problem", label: <>Next up &middot; The gradient problem, revisited &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/width-schedules", label: "Funnel, constant, or inverted?" }}
+          next={{ href: "/learn/architecture-design/the-gradient-problem", label: "The gradient problem, revisited" }}
         />
       </div>
     </article>

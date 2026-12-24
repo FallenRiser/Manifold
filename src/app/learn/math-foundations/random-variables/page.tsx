@@ -27,8 +27,7 @@ export default function RandomVariablesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Beginner", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Beginner"]}
         title={<>Random variables and their mass function</>}
         intro={<>Roll two dice and keep the larger number. The 36 equally likely pairs have turned into six results, and those
           aren&rsquo;t equally likely at all. Which one would you bet on?</>}
@@ -257,8 +256,8 @@ export default function RandomVariablesPage() {
         <Practice accent={LIME} problems={MASS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/bayes", label: <>← Bayes&rsquo; rule: from effect to cause</> }}
-          next={{ href: "/learn/math-foundations/expectation-and-variance", label: <>Next up · Expectation and first-step thinking →</> }}
+          prev={{ href: "/learn/math-foundations/bayes", label: "Bayes' rule: from effect to cause" }}
+          next={{ href: "/learn/math-foundations/expectation-and-variance", label: "Expectation and first-step thinking" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a classifier&rsquo;s output is a mass function over the classes, and{" "}

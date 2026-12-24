@@ -19,7 +19,7 @@ export const metadata = {
     "A queue makes a search spread out in rings, so the first time you arrive is by a shortest route. The method by hand, which orders are possible, counting shortest routes, two-colouring, grids and several starts. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function BreadthFirstPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>Breadth-first search</>}
         intro={<>You want to meet a stranger through as few introductions as possible. Ask everyone you know. Then everyone they know. The first time the stranger turns up,
           you&rsquo;ve found the shortest chain.</>}
@@ -54,19 +53,19 @@ while line:
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Look at the queue at any moment. How many different distances can the nodes waiting in it have?</>}
           options={["always just 1", "at most 2", "at most 3", "any number"]}
           nudge="Locked in. The lab says how far away the waiting nodes are, after every step."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through it and watch the distances in the queue. Then switch the neighbour order and run it again. What changes, and what doesn&rsquo;t?</>}
           insight={<>The queue holds one distance, or two that are next to each other, and never more. Switching the order changes which nodes come first and which edges
             get used. Every distance stays the same, because it belongs to the graph and not to the search.</>}
         >
-          <LayersLab accent={SKY} />
+          <LayersLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -112,7 +111,7 @@ while line:
             <Link href="/learn/programming-and-algorithms/shortest-paths-with-weights" style={link}>another method</Link>.</li>
         </ul>
 
-        <Callout color={SKY} title="Mark a node when it joins the queue, not when it leaves">
+        <Callout color={IRIS} title="Mark a node when it joins the queue, not when it leaves">
           <p style={{ marginBottom: 0 }}>
             If you wait until a node is taken out, it can be added again by every neighbour that sees it in the meantime. The distances can still come out right if you&rsquo;re
             careful, but the queue fills up with copies. In the code above, writing <code>dist[v]</code> is the mark, and it happens before the append.
@@ -206,7 +205,7 @@ while line:
           trap={<>Using the edge between 5 and 6. A route such as 1-2-5-6-7 is real, but it has 4 edges.</>}
         />
 
-        <Proof title="why the first arrival is by a shortest route" color={SKY}>
+        <Proof title="why the first arrival is by a shortest route" color={IRIS}>
           <p>
             Write <M>{r`\delta(v)`}</M> for the true distance from the start <M>s</M> and <M>{r`d(v)`}</M> for the number the search writes down.
           </p>
@@ -233,11 +232,11 @@ while line:
           Most of these graphs are too big to search by hand, and none of them is drawn. Think about the rings instead: how fast they can grow, which way round they&rsquo;re small, and what
           an edge inside one of them means.
         </p>
-        <Practice accent={SKY} problems={BFS_PROBLEMS} />
+        <Practice accent={IRIS} problems={BFS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/euler-trails", label: <>← Trails that use every edge</> }}
-          next={{ href: "/learn/programming-and-algorithms/depth-first-search", label: <>Next up · Depth-first search →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/euler-trails", label: "Trails that use every edge" }}
+          next={{ href: "/learn/programming-and-algorithms/depth-first-search", label: "Depth-first search" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           An agent that learns to reach a goal works outwards in rings too, one per sweep:{" "}

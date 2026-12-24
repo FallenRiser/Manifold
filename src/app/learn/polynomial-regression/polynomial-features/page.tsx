@@ -12,8 +12,7 @@ export default function PolynomialFeaturesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Polynomial regression</>}
         intro={<>
           The mechanic behind the curve: don&rsquo;t change the model, change the <em>columns</em>. Expand a feature into
@@ -60,10 +59,13 @@ export default function PolynomialFeaturesPage() {
           With <M>{String.raw`p`}</M> features and degree <M>{String.raw`d`}</M>, the number of polynomial terms
             grows like <M>{String.raw`\binom{p+d}{d}`}</M> — 10 features at degree 3 is already 286 columns. This
             blow-up is why polynomial regression is mostly used for a <em>few</em> features, and why the next
-            chapters reach for smarter bases (and regularization) to stay in control.
+            chapters reach for smarter bases (and regularisation) to stay in control.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/polynomial-regression", label: <>← Why straight lines fail</> }} next={{ href: "/learn/polynomial-regression/linear-in-parameters", label: <>Next up · Still linear in the parameters →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/polynomial-regression", label: "Why straight lines fail" }}
+          next={{ href: "/learn/polynomial-regression/linear-in-parameters", label: "Still linear in the parameters" }}
+        />
       </div>
     </article>
   );

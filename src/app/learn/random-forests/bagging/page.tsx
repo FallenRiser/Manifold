@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BootstrapLab } from "@/components/labs/BootstrapLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
@@ -17,8 +16,7 @@ export default function BaggingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Bagging: training on bootstraps</>}
         intro={<>
           Averaging trees only helps if the trees <em>differ</em> — identical trees make identical mistakes.
@@ -87,8 +85,8 @@ export default function BaggingPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests", label: <>← Averaging trees</> }}
-          next={{ href: "/learn/random-forests/out-of-bag-error", label: <>Next up · Out-of-bag error →</> }}
+          prev={{ href: "/learn/random-forests", label: "Averaging trees" }}
+          next={{ href: "/learn/random-forests/out-of-bag-error", label: "Out-of-bag error" }}
         />
       </div>
     </article>

@@ -25,8 +25,7 @@ export default function MaximaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Maxima and minima</>}
         intro={<>You walk through fog, and the ground under your feet is perfectly level. You might be on a hilltop, at the bottom of a valley, or on a ledge halfway up. How do you find
           out?</>}
@@ -201,8 +200,8 @@ export default function MaximaPage() {
         <Practice accent={LIME} problems={MAXIMA_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/taylor-series", label: <>← Series and Taylor expansion</> }}
-          next={{ href: "/learn/math-foundations/optimising-on-an-interval", label: <>Next up · Optimising over an interval →</> }}
+          prev={{ href: "/learn/math-foundations/taylor-series", label: "Series and Taylor expansion" }}
+          next={{ href: "/learn/math-foundations/optimising-on-an-interval", label: "Optimising over an interval" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: with millions of weights, most level points of a loss are neither hills nor valleys. They&rsquo;re{" "}

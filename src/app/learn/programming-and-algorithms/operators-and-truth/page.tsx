@@ -18,7 +18,7 @@ export const metadata = {
     "Which operation goes first, why −7 // 2 is −4, and what “and” and “or” really give back. Remainders, chained comparisons, bits and rounding. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function OperatorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Operators and truth</>}
         intro={<>A museum lets you in free if you&rsquo;re under 12 or over 65 and it&rsquo;s Monday. So does a ten-year-old get in free on Friday? English leaves you guessing. Python
           doesn&rsquo;t.</>}
@@ -57,20 +56,20 @@ export default function OperatorsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>What is <code>0 and 1 / 0 or 7</code>?</>}
           options={["0", "7", "True", "an error"]}
           nudge="Locked in. It's the last one in the lab."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Work each expression out by clicking the operator that can go next. If you&rsquo;re wrong, it tells you which one is stronger. In the last one, watch what happens to the
             division by zero.</>}
           insight={<><code>and</code> and <code>or</code> look at their left side first, and stop if that settles it. So a dangerous right side is never touched. And they don&rsquo;t answer True or
             False. They hand back one of the two values they were given, which is why the answer is 7.</>}
         >
-          <EvalOrderLab accent={SKY} />
+          <EvalOrderLab accent={IRIS} />
         </LabFrame>
 
         <h2>Three kinds of dividing</h2>
@@ -96,7 +95,7 @@ export default function OperatorsPage() {
           included.
         </p>
 
-        <Callout color={SKY} title="x == 1 or 2 is always true">
+        <Callout color={IRIS} title="x == 1 or 2 is always true">
           <p style={{ marginBottom: 0 }}>
             It reads like English and means <code>(x == 1) or 2</code>. If the comparison fails, you get 2, and 2 counts as true. Write <code>x == 1 or x == 2</code>, or{" "}
             <code>x in (1, 2)</code>.
@@ -189,7 +188,7 @@ export default function OperatorsPage() {
           trap={<>Reading <code>^</code> as a power. In Python that&rsquo;s <code>**</code>.</>}
         />
 
-        <Proof title="why the quotient and remainder always fit, and why there is only one pair" color={SKY}>
+        <Proof title="why the quotient and remainder always fit, and why there is only one pair" color={IRIS}>
           <p>
             Take <M>{r`b > 0`}</M> and any whole number <M>a</M>. The multiples of <M>b</M> are spaced <M>b</M> apart along the whole line, so exactly one of them, <M>bq</M>, satisfies
           </p>
@@ -208,11 +207,11 @@ export default function OperatorsPage() {
         <p>
           Every one of these can be run by brute force, for a very long time. Look for a pattern that repeats, or things that cancel in groups, or rewrite the condition until you recognise it.
         </p>
-        <Practice accent={SKY} problems={OPERATOR_PROBLEMS} />
+        <Practice accent={IRIS} problems={OPERATOR_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms", label: <>← Names and what they point to</> }}
-          next={{ href: "/learn/programming-and-algorithms/strings-and-slices", label: <>Next up · Strings and slices →</> }}
+          prev={{ href: "/learn/programming-and-algorithms", label: "Names and what they point to" }}
+          next={{ href: "/learn/programming-and-algorithms/strings-and-slices", label: "Strings and slices" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A comparison that counts as 0 or 1 is how accuracy gets measured: <Link href="/learn/evaluation/the-confusion-matrix" style={link}>the four cells of a confusion matrix</Link> are four

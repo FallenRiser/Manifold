@@ -14,8 +14,7 @@ export default function SimilarityAndDistancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Similarity &amp; distance</>}
         intro={<>
           Every clustering algorithm needs to answer one question: how far apart are these two points?
@@ -75,7 +74,10 @@ export default function SimilarityAndDistancePage() {
           each contributes fairly. We give this its own page later in the track.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means/the-unsupervised-landscape", label: <>← The unsupervised landscape</> }} next={{ href: "/learn/k-means/distance-metrics-in-depth", label: <>Next up · Distance metrics in depth →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-unsupervised-landscape", label: "The unsupervised landscape" }}
+          next={{ href: "/learn/k-means/distance-metrics-in-depth", label: "Distance metrics in depth" }}
+        />
       </div>
     </article>
   );

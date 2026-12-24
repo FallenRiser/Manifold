@@ -25,8 +25,7 @@ export default function PartitionedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Partitioned matrices</>}
         intro={<>Your data set is too large for memory, and you need <M>{r`X^\top X`}</M> anyway. So you cut it into pieces, work on each, and put the results together. When is that allowed?</>}
       />
@@ -296,8 +295,8 @@ export default function PartitionedPage() {
         <Practice accent={LIME} problems={BLOCK_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/spd-matrices", label: <>← Quadratic forms</> }}
-          next={{ href: "/learn/math-foundations/svd", label: <>Next up · The singular value decomposition →</> }}
+          prev={{ href: "/learn/math-foundations/spd-matrices", label: "Quadratic forms" }}
+          next={{ href: "/learn/math-foundations/svd", label: "The singular value decomposition" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: to test a model, you leave out one data point, fit again, and repeat for every point. Leaving out a point is a small change of a big matrix, so{" "}

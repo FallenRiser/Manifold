@@ -17,8 +17,7 @@ export default function MetricsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>Choose the metric by cost</>}
         intro={<>
           Modelling has not started, and it shouldn&rsquo;t until the harness is locked. The first piece of that harness
@@ -169,8 +168,8 @@ size rule (rank by -H)
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/hypotheses", label: <>← From plots to testable checks</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/the-split", label: <>Next up · The split: the leakage trap →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/hypotheses", label: "From plots to testable checks" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/the-split", label: "The split: the leakage trap" }}
         />
       </div>
     </article>

@@ -16,8 +16,7 @@ export default function DecisionBoundaryPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The decision boundary</>}
         intro={<>
           With one feature, the model&rsquo;s &ldquo;mind changes&rdquo; at a single point on the
@@ -107,8 +106,8 @@ export default function DecisionBoundaryPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/the-sigmoid", label: <>← The sigmoid</> }}
-          next={{ href: "/learn/logistic-regression/log-loss", label: <>Next up · Log loss →</> }}
+          prev={{ href: "/learn/logistic-regression/the-sigmoid", label: "The sigmoid" }}
+          next={{ href: "/learn/logistic-regression/log-loss", label: "Log loss" }}
         />
       </div>
     </article>

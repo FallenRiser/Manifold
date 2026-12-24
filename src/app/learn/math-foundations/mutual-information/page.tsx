@@ -15,8 +15,7 @@ export default function MutualInformationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Information theory", "Core idea"]}
         title={<>Mutual information</>}
         intro={<>How much does knowing one variable tell you about another? <Link href="/learn/math-foundations/independence" style={link}>Correlation</Link>
           answers this only for straight-line relationships. Mutual information answers it in full generality — catching
@@ -67,8 +66,8 @@ export default function MutualInformationPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/kl-divergence", label: <>← Cross-entropy &amp; KL divergence</> }}
-          next={{ href: "/learn/math-foundations/bregman", label: <>Next up · Bregman divergences →</> }}
+          prev={{ href: "/learn/math-foundations/kl-divergence", label: "Cross-entropy & KL divergence" }}
+          next={{ href: "/learn/math-foundations/bregman", label: "Bregman divergences" }}
         />
       </div>
     </article>

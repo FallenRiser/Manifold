@@ -19,7 +19,7 @@ export const metadata = {
     "Go as deep as you can, then back up. The start and finish times form nested brackets, and they name every edge: tree, back, forward or cross. Orders, cycles, components, stack or recursion. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function DepthFirstPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>Depth-first search</>}
         intro={<>You&rsquo;re in a maze with a ball of string. Take any corridor you haven&rsquo;t tried. At a dead end, follow the string back to the last junction that has one left. You can&rsquo;t
           miss a room.</>}
@@ -52,19 +51,19 @@ export default function DepthFirstPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A search visits all 7 nodes of a graph. The first node starts at time 1. When does it finish?</>}
           options={["7", "8", "13", "14"]}
           nudge="Locked in. Run the lab to the end and look at the longest bar."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through it and say what each edge will be called before the lab does. Then take the arrows away and run it again. Which names never appear?</>}
           insight={<>A bar is always inside another bar or completely clear of it. They never half overlap, because a node can&rsquo;t finish before the nodes it called. And without arrows there are only
             tree and back edges, because any other edge would already have been followed from its other end.</>}
         >
-          <DepthLab accent={SKY} />
+          <DepthLab accent={IRIS} />
         </LabFrame>
 
         <h2>Brackets</h2>
@@ -117,7 +116,7 @@ export default function DepthFirstPage() {
           own stack.
         </p>
 
-        <Callout color={SKY} title="Swapping the queue for a stack isn&rsquo;t quite enough">
+        <Callout color={IRIS} title="Swapping the queue for a stack isn&rsquo;t quite enough">
           <p style={{ marginBottom: 0 }}>
             Take the breadth-first code, use a stack, and keep marking nodes when they&rsquo;re <em>added</em>. It still finds everything, but it isn&rsquo;t depth-first: a node gets claimed by the first
             neighbour that sees it, not by the deepest one. With a stack, mark a node when you <em>take it off</em>. Expect the order to differ from the recursive version too, since the last neighbour added comes
@@ -211,7 +210,7 @@ export default function DepthFirstPage() {
           trap={<>Calling 5 → 4 a back edge because it goes to a lower number. Node 4 had already finished, so it isn&rsquo;t on the stack, and there&rsquo;s no cycle through it.</>}
         />
 
-        <Proof title="brackets, undirected graphs, and cycles" color={SKY}>
+        <Proof title="brackets, undirected graphs, and cycles" color={IRIS}>
           <p>
             <strong>Two nodes&rsquo; times nest or stay apart.</strong> Say <M>u</M> starts before <M>v</M>. If <M>u</M> has finished by the time <M>v</M> starts, they&rsquo;re apart. If not, <M>u</M> is still on the stack
             when <M>v</M> goes on top of it. A stack gives back the top first, so <M>v</M> finishes before <M>u</M>, and <M>v</M>&rsquo;s interval lies inside <M>u</M>&rsquo;s. In that case <M>v</M> is below{" "}
@@ -235,11 +234,11 @@ export default function DepthFirstPage() {
         <p>
           You could trace all four, given an afternoon. Ask instead what&rsquo;s left after a node is taken away, how big a branch is, or which way an edge is allowed to run. The times do the rest.
         </p>
-        <Practice accent={SKY} problems={DFS_PROBLEMS} />
+        <Practice accent={IRIS} problems={DFS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/breadth-first-search", label: <>← Breadth-first search</> }}
-          next={{ href: "/learn/programming-and-algorithms/bridges-and-strong-pieces", label: <>Next up · Bridges and strong pieces →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/breadth-first-search", label: "Breadth-first search" }}
+          next={{ href: "/learn/programming-and-algorithms/bridges-and-strong-pieces", label: "Bridges and strong pieces" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Training a network needs every node&rsquo;s gradient after the nodes that use it. That&rsquo;s a depth-first finish order read backwards, and it&rsquo;s the heart of{" "}

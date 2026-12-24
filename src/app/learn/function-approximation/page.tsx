@@ -3,10 +3,9 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
-import { FA_DONE, FA_TOTAL } from "@/lib/functionApproximationTrack";
-import { FA_SETUP } from "@/lib/runtimeSetup";
 import { Staircase } from "@/components/figures/fa/Staircase";
 import { WALK_STATES, WALK_MU, AGG_VS_TRUE } from "@/components/figures/fa/data";
+import { FA_SETUP } from "@/lib/runtimeSetup";
 
 export const metadata = {
   title: "Function approximation — Manifold",
@@ -21,14 +20,7 @@ export default function FunctionApproximationHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Reinforcement learning", color: GOLD },
-          {
-            label: FA_DONE >= FA_TOTAL ? `Complete · ${FA_TOTAL} pages` : `${FA_DONE} of ${FA_TOTAL} pages`,
-            color: GOLD,
-          },
-        ]}
-        time="the scaling turn"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>When you can&rsquo;t store a value <em>per state</em></>}
         intro={<>Three tracks have quietly shared one assumption, and it is not the one you think. Planning assumed
           a known model, and the <Link href="/learn/learning" style={link}>Learning</Link> track threw it away. But
@@ -151,7 +143,8 @@ after 1000 steps it would hold 1000 cells, each written exactly once.`}</CodeOut
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/the-throughline", label: <>← Learning: the throughline</> }}
+          prev={{ href: "/learn/learning", label: "Learning" }}
+          next={{ href: "/learn/function-approximation/generalisation-not-storage", label: "Generalisation, not storage" }}
         />
       </div>
     </article>

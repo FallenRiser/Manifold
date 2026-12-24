@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
-import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
 import { DepthVsWidthLab } from "@/components/labs/DepthVsWidthLab";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "The depth × width grid — Manifold",
@@ -18,11 +17,7 @@ export default function TheGridPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Spending parameters", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The depth &times; width grid</>}
         intro={<>The previous page traced a diagonal: fixed budget, trade depth for width. This page fills in the
           entire rectangle. Six depths, five widths, thirty cells — each one a fully trained network measured on
@@ -197,8 +192,8 @@ export default function TheGridPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/wide-vs-deep", label: <>&larr; Wide-shallow vs deep-narrow</> }}
-          next={{ href: "/learn/architecture-design/width-schedules", label: <>Next up &middot; Funnel, constant, or inverted? &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/wide-vs-deep", label: "Wide-shallow vs deep-narrow" }}
+          next={{ href: "/learn/architecture-design/width-schedules", label: "Funnel, constant, or inverted?" }}
         />
       </div>
     </article>

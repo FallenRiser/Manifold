@@ -9,7 +9,7 @@ export const metadata = {
     "The structural fix for preprocessing leakage: make it impossible rather than remembering not to do it. Pipelines, ColumnTransformer, and the splitters that encode what deployment means.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const WRONG = `# The version that reports 0.878 on data with no signal in it.
@@ -63,8 +63,7 @@ export default function PipelinesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Data quality & leakage", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Pipelines &amp; the fold</>}
         intro={<>The previous page listed a dozen steps that must be fitted inside the fold. Remembering all of
           them, every time, forever, is not a plan. Making the mistake structurally impossible is.</>}
@@ -86,7 +85,7 @@ export default function PipelinesPage() {
         </p>
         <CodeBlock fromScratch={RIGHT} />
 
-        <Callout color={SKY} title={<>Why this beats discipline</>}>
+        <Callout color={AMBER} title={<>Why this beats discipline</>}>
           The leaky version requires you to remember a rule on every line, every time, for the life of the
           project — including the lines added in a hurry six months from now by someone who has not read this
           page. The pipeline version requires you to remember it <em>once</em>, at the point where you build the
@@ -119,7 +118,7 @@ export default function PipelinesPage() {
           {SPLITS.map((s) => (
             <div key={s.deployment} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
               <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.5 }}>Deployment means: {s.deployment}</div>
-              <div style={{ fontSize: 12.5, color: SKY, lineHeight: 1.5, marginTop: 2 }}>→ {s.splitter}</div>
+              <div style={{ fontSize: 12.5, color: AMBER, lineHeight: 1.5, marginTop: 2 }}>→ {s.splitter}</div>
             </div>
           ))}
         </div>
@@ -130,7 +129,7 @@ export default function PipelinesPage() {
           the same time.
         </p>
 
-        <Callout color={SKY} title={<>The ranking, from the measurements in this pillar</>}>
+        <Callout color={AMBER} title={<>The ranking, from the measurements in this pillar</>}>
           Preprocessing leakage on a wide dataset: <strong>+0.378</strong> of pure invention. Group leakage:{" "}
           <strong>0.525</strong> of R². Temporal leakage: <strong>0.616</strong> of R². Against these, choosing 5
           folds versus 10 is a rounding error. Spend your care on what the split simulates and on what was fitted
@@ -151,7 +150,7 @@ export default function PipelinesPage() {
         </p>
 
         <Quiz
-          accent={SKY}
+          accent={AMBER}
           title="Chapter checkpoint · data quality &amp; leakage"
           questions={[
             {
@@ -188,8 +187,8 @@ export default function PipelinesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/the-many-faces-of-leakage", label: <>← The many faces of leakage</> }}
-          next={{ href: "/learn/data-workflow/preprocessing-is-modelling", label: <>Next chapter · Preprocessing is modelling →</> }}
+          prev={{ href: "/learn/data-workflow/the-many-faces-of-leakage", label: "The many faces of leakage" }}
+          next={{ href: "/learn/data-workflow/preprocessing-is-modelling", label: "Preprocessing is modelling" }}
         />
       </div>
     </article>

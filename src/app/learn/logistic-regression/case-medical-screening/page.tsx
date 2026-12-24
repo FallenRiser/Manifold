@@ -17,8 +17,7 @@ export default function CaseMedicalScreeningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-neural)" }]}
-        time="about 11 minutes"
+        chips={["Classification", "Case study"]}
         title={<>Case B: medical screening &amp; thresholds</>}
         intro={<>
           Same model, a world away in stakes. A screening test estimates each patient&rsquo;s probability of
@@ -138,8 +137,8 @@ export default function CaseMedicalScreeningPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/case-credit-default", label: <>← Case A: credit default</> }}
-          next={{ href: "/learn/evaluation", label: <>Go deeper · the Evaluation &amp; Metrics pillar →</> }}
+          prev={{ href: "/learn/logistic-regression/case-credit-default", label: "Case A: credit default prediction" }}
+          next={{ href: "/learn/k-nearest-neighbors", label: "k-nearest neighbours", lead: "Next track:" }}
         />
       </div>
     </article>

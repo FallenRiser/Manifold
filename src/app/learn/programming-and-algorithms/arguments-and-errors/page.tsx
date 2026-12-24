@@ -18,7 +18,7 @@ export const metadata = {
     "How a call fills in its parameters, and the two ways a call can end: with a value, or with an error that somebody else has to catch. Defaults, *args and **kwargs, try, except, else and finally. With a stepping lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function ArgumentsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Arguments and errors</>}
         intro={<>You order a pizza: a size, and as many toppings as you like. Back comes a pizza, or a phone call to say that the oven is broken. A Python function works in just that
           way.</>}
@@ -72,19 +71,19 @@ finally:                 # always, whatever happened
     tidy_up()`}</Snippet>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A <code>try</code> block says <code>return x</code>, and there&rsquo;s a <code>finally</code> underneath. Does the <code>finally</code> still run?</>}
           options={["No, return leaves at once", "Yes, before the function is left", "Only if there was an error"]}
           nudge="Locked in. In the lab, watch what happens on the way out of the call."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through each program and say which line comes next before you press the button. In the third one, count how many calls the error leaves before somebody catches it.</>}
           insight={<>The lines after the one that failed are skipped, however harmless they are. <code>finally</code> runs every time. And in the third program the <code>except</code> in{" "}
             <code>inner</code> is no help, because it waits for another kind of error. So two calls are abandoned, and <code>y + 1</code> is never reached.</>}
         >
-          <TraceLab cases={["caught", "smooth", "escapes"]} accent={SKY} />
+          <TraceLab cases={["caught", "smooth", "escapes"]} accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -111,7 +110,7 @@ finally:                 # always, whatever happened
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeCalls} />
         <CodeOutput>{outCalls}</CodeOutput>
 
-        <Callout color={SKY} title="A bare except hides your own typos">
+        <Callout color={IRIS} title="A bare except hides your own typos">
           <p style={{ marginBottom: 0 }}>
             <code>except:</code> with nothing after it catches everything, including the <code>NameError</code> from a misspelled word inside the <code>try</code>. The program runs, the answer is wrong, and
             nothing tells you. Catch the one error you expect, around the one line that can cause it.
@@ -191,7 +190,7 @@ finally:                 # always, whatever happened
           trap={<>Printing 5 3 0 <M>{r`-1`}</M>. All arguments of a call are worked out before the call is made.</>}
         />
 
-        <Proof title="the order things happen in when you call a function" color={SKY}>
+        <Proof title="the order things happen in when you call a function" color={IRIS}>
           <p>For <code>print(f(g(2), h=k(3)))</code> Python goes through these steps, every time:</p>
           <ol>
             <li>Find out what <code>print</code> is, then what <code>f</code> is.</li>
@@ -211,11 +210,11 @@ finally:                 # always, whatever happened
         <p>
           Long chains of calls again. Ask what one call contributes, on the way in and on the way out, including when it&rsquo;s left because of an error. Then add up.
         </p>
-        <Practice accent={SKY} problems={ARGUMENT_PROBLEMS} />
+        <Practice accent={IRIS} problems={ARGUMENT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/loops-and-comprehensions", label: <>← Loops, comprehensions and generators</> }}
-          next={{ href: "/learn/programming-and-algorithms/scope-and-closures", label: <>Next up · Scope and closures →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/loops-and-comprehensions", label: "Loops, comprehensions and generators" }}
+          next={{ href: "/learn/programming-and-algorithms/scope-and-closures", label: "Scope and closures" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Every setting you give a model is an argument with a default. Knowing which defaults you&rsquo;ve silently accepted is half of{" "}

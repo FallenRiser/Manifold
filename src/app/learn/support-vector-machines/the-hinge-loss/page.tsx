@@ -18,9 +18,8 @@ export default function HingeLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
-        title={<>The price list</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>The hinge loss</>}
         intro={<>The soft-margin problem arrived with <M>{String.raw`n`}</M> extra variables and{" "}
           <M>{String.raw`2n`}</M> constraints, which makes it look like a considerably bigger
           thing than the hard margin. It is not. Every one of those slack variables has its value
@@ -273,14 +272,8 @@ export default function HingeLossPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Soft margin: slack & C",
-          href: "/learn/support-vector-machines/soft-margin-slack-and-c",
-        }}
-        next={{
-          label: "Hinge vs log loss, and where sparsity comes from",
-          href: "/learn/support-vector-machines/hinge-vs-log-loss-and-sparsity",
-        }}
+        prev={{ href: "/learn/support-vector-machines/soft-margin-slack-and-c", label: "Soft margin: slack & C" }}
+        next={{ href: "/learn/support-vector-machines/hinge-vs-log-loss-and-sparsity", label: "Hinge vs log loss, and where sparsity comes from" }}
       />
     </article>
   );

@@ -13,8 +13,7 @@ export default function DataQualityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "2 · Understand the data", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 2 · Understand the data"]}
         title={<>Data quality & cleaning</>}
         intro={<>
           This is the unglamorous, decisive part. None of these issues throws an error — the model would train
@@ -47,7 +46,7 @@ skew:  TotalRooms 18.6   AvgOccupancy 87.9
           </li>
           <li>
             <strong>52-room averages.</strong> Same story for <code>TotalRooms</code> (up to 142) and{" "}
-            <code>RoomsPerHousehold</code> — ratio artifacts, not mansions.
+            <code>RoomsPerHousehold</code> — ratio artefacts, not mansions.
           </li>
           <li>
             <strong>Heavy skew.</strong> Skewness near 88 for occupancy and 19 for rooms violates the rough
@@ -66,7 +65,7 @@ skew:  TotalRooms 18.6   AvgOccupancy 87.9
             {
               label: "Delete them — 20 rows out of 16,512 is nothing",
               verdict: "miss",
-              response: <>The trap: deletion is impossible at prediction time. The test set has the same artifacts, and you must score <em>every</em> row — there is no &ldquo;delete&rdquo; in production. Whatever you do must work on data you can&rsquo;t drop.</>,
+              response: <>The trap: deletion is impossible at prediction time. The test set has the same artefacts, and you must score <em>every</em> row — there is no &ldquo;delete&rdquo; in production. Whatever you do must work on data you can&rsquo;t drop.</>,
             },
             {
               label: "Set the impossible values to missing, then impute",
@@ -83,7 +82,7 @@ skew:  TotalRooms 18.6   AvgOccupancy 87.9
 
         <Callout color="var(--c-housing)" title={<>The judgement: correct, transform, or impute — rarely delete</>}>
           Deletion is tempting but wrong here: it discards rows that are fine on every other feature, and it&rsquo;s
-            impossible at prediction time — the test set has the same artifacts and you must score every row.
+            impossible at prediction time — the test set has the same artefacts and you must score every row.
             So: <strong>impossible values</strong> (negative pop) become missing and get imputed;{" "}
             <strong>extreme-but-real outliers</strong> (occupancy, rooms) get neutralised by a log transform that
             keeps the row while killing its leverage; <strong>missing values</strong> get a median fill computed
@@ -91,7 +90,10 @@ skew:  TotalRooms 18.6   AvgOccupancy 87.9
             turns these decisions into one clean pipeline.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/eda", label: <>← EDA: distributions &amp; signal</> }} next={{ href: "/learn/california-housing-capstone/preprocessing", label: <>Next up · Preprocessing pipeline →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/eda", label: "EDA: distributions & signal" }}
+          next={{ href: "/learn/california-housing-capstone/preprocessing", label: "Preprocessing pipeline" }}
+        />
       </div>
     </article>
   );

@@ -17,8 +17,7 @@ export default function GradientDescentPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Gradient descent</>}
         intro={<>Here&rsquo;s where linear algebra and calculus finally do something: <em>learning</em>. Gradient
           descent is the loop underneath nearly every trained model — from linear regression to giant neural networks.
@@ -77,8 +76,8 @@ export default function GradientDescentPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/convexity", label: <>← Convex sets &amp; convex functions</> }}
-          next={{ href: "/learn/math-foundations/lagrange-multipliers", label: <>Next up · Constrained optimization &amp; Lagrange multipliers →</> }}
+          prev={{ href: "/learn/math-foundations/convexity", label: "Convex sets & convex functions" }}
+          next={{ href: "/learn/math-foundations/lagrange-multipliers", label: "Constrained optimisation & Lagrange multipliers" }}
         />
       </div>
     </article>

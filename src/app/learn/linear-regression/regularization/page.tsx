@@ -7,9 +7,9 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 
 export const metadata = {
-  title: "Regularization — Manifold",
+  title: "Regularisation — Manifold",
   description:
-    "When a model has too many features, it memorises the noise. Regularization adds a penalty for complexity, forcing the model to earn its coefficients.",
+    "When a model has too many features, it memorises the noise. Regularisation adds a penalty for complexity, forcing the model to earn its coefficients.",
 };
 
 export default function RegularizationPage() {
@@ -62,13 +62,12 @@ for name, pipe in fits:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Fixing", color: "var(--brand)" }]}
-        time="about 7 minutes"
-        title={<>Regularization</>}
+        chips={["Regression", "Practitioner"]}
+        title={<>Regularisation</>}
         intro={<>
           Ordinary Least Squares is greedy. It will contort its coefficients into
         massive, opposing numbers just to shave a fraction off the training
-        error. Regularization stops the madness.
+        error. Regularisation stops the madness.
         </>}
       />
 
@@ -78,7 +77,7 @@ for name, pipe in fits:
             <div>
               <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: "var(--c-regression)", marginBottom: 2 }}>This is the short version</div>
               <div style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.5 }}>
-                Regularization has its own full track — the geometry of sparsity, elastic-net, choosing λ by CV, the Bayesian view, and a worked capstone.
+                Regularisation has its own full track — the geometry of sparsity, elastic-net, choosing λ by CV, the Bayesian view, and a worked capstone.
               </div>
             </div>
             <span style={{ color: "var(--c-regression)", fontSize: 14, whiteSpace: "nowrap", fontWeight: 600 }}>Full track →</span>
@@ -87,7 +86,7 @@ for name, pipe in fits:
 
         <h2>The penalty term</h2>
         <p>
-          Normally, we minimise the Sum of Squared Errors (SSE). Regularization
+          Normally, we minimise the Sum of Squared Errors (SSE). Regularisation
           changes the game by adding a <strong>penalty term</strong> to the cost
           function. The model now has to balance two competing goals: fit the
           data, but keep the coefficients as small as possible.
@@ -149,8 +148,8 @@ for name, pipe in fits:
             your features matters immensely. If feature A is measured in miles
             (small coefficient) and feature B is measured in inches (massive
             coefficient), Ridge will unfairly crush feature B just because of its
-            units. <strong>Always standardize your features (z-score) before
-            applying regularization.</strong>
+            units. <strong>Always standardise your features (z-score) before
+            applying regularisation.</strong>
         </Callout>
 
         <h2>The code</h2>
@@ -161,7 +160,10 @@ for name, pipe in fits:
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/weighted-least-squares", label: <>← Weighted least squares</> }} next={{ href: "/learn/linear-regression/bias-variance-revisited", label: <>Next up · Bias-variance, revisited →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/weighted-least-squares", label: "Weighted least squares" }}
+          next={{ href: "/learn/linear-regression/bias-variance-revisited", label: "Bias–variance, revisited" }}
+        />
       </div>
 
     </article>

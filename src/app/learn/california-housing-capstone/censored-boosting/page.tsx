@@ -19,9 +19,8 @@ export default function CensoredBoostingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "Bonus · Combining the upgrades", color: "var(--c-trees)" }]}
-        time="about 12 minutes"
-        title={<>Bonus · Censored boosting &amp; per-prediction SHAP</>}
+        chips={["Capstone", "Epilogue"]}
+        title={<>Censored boosting &amp; SHAP</>}
         intro={<>
           The takeaways page listed &ldquo;combine the upgrades&rdquo; as future work. This page is that work, actually
         done: a LightGBM that carries the Tobit likelihood inside its objective — cap-awareness married to ensemble
@@ -35,7 +34,7 @@ export default function CensoredBoostingPage() {
           The throughline of this whole site is that a supervised model is <em>a model form + a loss function + an
           optimiser</em> — and gradient boosting takes that literally. At each round it only asks the loss for two
           numbers per row: the gradient and the hessian of the loss with respect to the current prediction. Swap in
-          any loss with those two derivatives and the machinery — leaf-wise trees, histogram splits, regularization —
+          any loss with those two derivatives and the machinery — leaf-wise trees, histogram splits, regularisation —
           carries over untouched.
         </p>
         <p>
@@ -110,7 +109,7 @@ mean error on cap-zone blocks:  plain -0.556   censored -0.439`}</CodeOutput>
         </p>
         <div style={figWrap}>
           <LatentValueFig />
-          <div style={cap}>Mean prediction for the capped holdout blocks. The plain model (gray) can only chase the
+          <div style={cap}>Mean prediction for the capped holdout blocks. The plain model (grey) can only chase the
             recorded ceiling from below. The censored model&rsquo;s latent scale (pink) estimates what the cap hid —{" "}
             <strong>58% of its capped-block predictions land above 5.0</strong>, which is what &ldquo;the model knows 5.0
             means at least 5.0&rdquo; looks like in production.</div>
@@ -187,7 +186,10 @@ mean error on cap-zone blocks:  plain -0.556   censored -0.439`}</CodeOutput>
             when it&rsquo;s wrong. Those are the two moves that turn a finished project into a maintained product.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/takeaways", label: <>← Predictions &amp; takeaways</> }} next={{ href: "/learn/california-housing-capstone", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/takeaways", label: "Predictions & takeaways" }}
+          next={{ href: "/learn/california-housing-capstone", label: "Back to overview", lead: "" }}
+        />
       </div>
     </article>
   );

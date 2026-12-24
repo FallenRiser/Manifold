@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheReturn() {
   const code = `import numpy as np
@@ -37,8 +35,7 @@ print("G_t at each step         :", series)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The return we <em>maximise</em></>}
         intro={<>We finally have a clean statement of the goal. Not &ldquo;get reward&rdquo; — get the most{" "}
           <em>return</em>: the discounted sum of everything you will earn from here on. Written one way it is a
@@ -186,8 +183,8 @@ G_t at each step         : [3.122, 4.58, 6.2, 8.0, 10.0]`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/the-discount-factor", label: <>← The discount factor</> }}
-          next={{ href: "/learn/markov-decision-processes/policies", label: <>Next chapter · A policy is a way of behaving →</> }}
+          prev={{ href: "/learn/markov-decision-processes/the-discount-factor", label: "The discount factor" }}
+          next={{ href: "/learn/markov-decision-processes/policies", label: "A policy is a way of behaving" }}
         />
       </div>
     </article>

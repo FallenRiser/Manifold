@@ -20,8 +20,7 @@ export default function InvariantsAndPropertyTests() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 24 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Invariants and property tests</>}
         intro={<>Every test in this chapter so far compared two versions of a system: your fire against the
           environment&rsquo;s, your helicopter against its, your step against its. That needs a second version, and it only
@@ -263,8 +262,8 @@ first case: world 1055, drop at step 16, cell (2, 12) was burning with 1 fire ti
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/a-grid-you-can-vectorise", label: <>← A grid you can vectorise</> }}
-          next={{ href: "/learn/building-environments/baselines", label: <>Next · Baselines a fire chief would try →</> }}
+          prev={{ href: "/learn/building-environments/a-grid-you-can-vectorise", label: "A grid you can vectorise" }}
+          next={{ href: "/learn/building-environments/baselines", label: "Baselines a fire chief would try" }}
         />
       </div>
     </article>

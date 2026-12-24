@@ -21,11 +21,11 @@ export const metadata = {
     "A decision guide to every test in the track: what you are asking, what you have and what the score is lead to one of seventeen endings, each with its formula, its Python call, its answer on real data and how often its tempting neighbour goes wrong. Then one full report on two models, twenty candidates judged four ways on 1,000 labelled cases (choosing and testing on the same cases claims a false win 12% of the time), a twelve-line checklist, four worked examples, thirteen mixed problems with solutions and the track's closing quiz.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -54,8 +54,7 @@ export default function WhichTestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 50 minutes, with the practice and the closing quiz"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Which test, and the checklist</>}
         intro={<>Nineteen pages have built a test or an interval for every common situation. In practice nobody hands you
           the situation with a label on it: you have two models, some scores and a question. This page is the way from
@@ -102,7 +101,7 @@ export default function WhichTestPage() {
 
         <h2>The map</h2>
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>The map opens on the most common question in machine learning: two models, the same test cases, right or
             wrong. Change one answer at a time and watch the test change. For each ending, compare the two bars: the right
             tool, and the neighbour that is easy to reach for by mistake.</>}
@@ -149,7 +148,7 @@ export default function WhichTestPage() {
         </p>
 
         <DecisionPoint
-          accent={LIME}
+          accent={MINT}
           question={<>The challenger&rsquo;s lead is +3.8 points, interval +0.8 to +6.8, p = 0.018, on 500 cases. It costs a
             little more to run, and a gain under 2 points would not pay for it. What do you do?</>}
           options={[
@@ -193,7 +192,7 @@ export default function WhichTestPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>Suppose the shipped model is as good as the twenty candidates. The best of the twenty on 1,000 cases is
             tested against it on the same 1,000 cases, at 0.05. How often does the project claim a win?</>}
           options={["About 2%", "About 5%", "About 12%", "About 64%"]}
@@ -264,7 +263,7 @@ export default function WhichTestPage() {
         </p>
 
         <DecisionPoint
-          accent={LIME}
+          accent={MINT}
           question={<>You have 1,000 labelled cases, twenty different configurations and a shipped model. Your manager will quote
             the improvement you report in a budget. How do you spend the cases?</>}
           options={[
@@ -365,7 +364,7 @@ export default function WhichTestPage() {
         </ol>
 
         <DecisionPoint
-          accent={LIME}
+          accent={MINT}
           question={<>A colleague&rsquo;s report reads: &ldquo;Accuracy 0.93 on 20,000 cases, interval 0.926 to 0.934. The
             cases are a random tenth of last year&rsquo;s messages, the other nine tenths trained the model.&rdquo; It will run
             on next month&rsquo;s messages. What do you ask about first?</>}
@@ -397,7 +396,7 @@ export default function WhichTestPage() {
           ]}
         />
 
-        <Callout color={LIME} title="Checklists with a record">
+        <Callout color={MINT} title="Checklists with a record">
           <p style={{ marginBottom: 0 }}>
             Written reporting rules have a history of their own. Medicine agreed on the CONSORT statement in 1996, a
             checklist and flow diagram for reporting randomised trials, and many journals now ask authors to complete it.
@@ -542,7 +541,7 @@ export default function WhichTestPage() {
 
         <Practice
           problems={VERDICT_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, drawn from the whole track and mixed on purpose: no statement says which method it wants, so
             find its place on the map first. Tests are two-sided at 0.05, <M>{String.raw`z = 1.96`}</M> for 95% and 0.8416 for
             80% power. The third band has progressive hints: take the first early and the second late.</>}
@@ -608,11 +607,11 @@ export default function WhichTestPage() {
 
         <Quiz
           title="The track, in ten questions"
-          accent={LIME}
+          accent={MINT}
           questions={QUIZ}
         />
 
-        <Callout color={LIME} title="Where to use it">
+        <Callout color={MINT} title="Where to use it">
           <p style={{ marginBottom: 0 }}>
             That is the end of the track. The next place to apply it is{" "}
             <Link href="/learn/model-selection" style={link}>model selection</Link>, where the choosing is done by
@@ -633,8 +632,8 @@ export default function WhichTestPage() {
         />
 
         <PrevNext
-          prev={{ href: `${L}/many-comparisons`, label: <>← Many comparisons</> }}
-          next={{ href: "/learn/model-selection", label: <>Model selection →</> }}
+          prev={{ href: "/learn/statistical-inference/many-comparisons", label: "Many comparisons" }}
+          next={{ href: "/learn/model-selection", label: "Model selection", lead: "Next track:" }}
         />
       </div>
     </article>

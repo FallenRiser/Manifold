@@ -19,7 +19,7 @@ export const metadata = {
     "Fast on ten rows and hopeless on ten million: how to tell in advance. Counting steps, big O and theta, nested loops that aren't quadratic, and solving recurrences by adding up levels. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function GrowthPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Core idea"]}
         title={<>Growth rates and recurrences</>}
         intro={<>Your script checks 1,000 customers for duplicates in a second. The boss sends you a million. Do you wait seventeen minutes, or eleven
           days? You can know before you press Run.</>}
@@ -81,7 +80,7 @@ export default function GrowthPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Change one number: 3 calls on half the input instead of 2, with the same work of its own. What happens to{" "}
             <M>{r`n\log n`}</M>?</>}
           options={["Still n log n", "About n^1.58", "n²", "2ⁿ"]}
@@ -89,14 +88,14 @@ export default function GrowthPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Compare merge sort with &ldquo;tree walk&rdquo; and &ldquo;one half, scan&rdquo;. In each one, which level does the most work? Then find
             settings where all the bars are equal.</>}
           insight={<>Everything depends on how the work changes from one level to the next, which is <M>{r`a/b^d`}</M>. Growing: the bottom level decides, and it
             has <M>{r`n^{\log_b a}`}</M> calls. Shrinking: the top level decides, <M>{r`n^d`}</M>. Equal: every level counts, and you pay an extra{" "}
             <M>{r`\log n`}</M>.</>}
         >
-          <WorkLab accent={SKY} />
+          <WorkLab accent={IRIS} />
         </LabFrame>
 
         <p>Those three outcomes are usually called the <strong>master theorem</strong>. For <M>{r`T(n) = a\,T(n/b) + n^d`}</M>:</p>
@@ -122,7 +121,7 @@ export default function GrowthPage() {
           <li><M>{r`T(n) = 2T(n-1) + 1`}</M>: the calls double <M>n</M> times, so <M>{r`\Theta(2^n)`}</M>.</li>
         </ul>
 
-        <Callout color={SKY} title="The best, the worst, and the usual">
+        <Callout color={IRIS} title="The best, the worst, and the usual">
           <p style={{ marginBottom: 0 }}>
             One algorithm can have several growth rates, because the input matters as well as its size. Quicksort is <M>{r`n\log n`}</M> on average and{" "}
             <M>{r`n^2`}</M> when every split is lopsided. &ldquo;Worst case&rdquo; and &ldquo;big O&rdquo; aren&rsquo;t the same thing: the first picks the input, the
@@ -202,7 +201,7 @@ export default function GrowthPage() {
             reason.</>}
         />
 
-        <Proof title="the three cases, added up" color={SKY}>
+        <Proof title="the three cases, added up" color={IRIS}>
           <p>
             Level <M>k</M> of <M>{r`T(n) = aT(n/b) + n^d`}</M> has <M>{r`a^k`}</M> calls on size <M>{r`n/b^k`}</M>, so it costs
           </p>
@@ -221,7 +220,7 @@ export default function GrowthPage() {
 
         <Quiz
           title="Checkpoint · reading Python"
-          accent={SKY}
+          accent={IRIS}
           questions={[
             { q: <>A function does <code>items = items + [1]</code> to a list you passed in. Your list…</>, options: ["gains a 1", "is unchanged", "is emptied"], answer: 1, explain: <><code>+</code> builds a new list and the assignment moves the function&rsquo;s own name to it. <code>items += [1]</code> would have changed yours.</> },
             { q: <>Three functions made in a loop all return the same number. Why?</>, options: ["they were copied", "they share one loop variable and read it when called", "Python caches them"], answer: 1, explain: <>A closure holds on to the name, not to the value it had. Freeze it with a default: <code>lambda i=i: i</code>.</> },
@@ -233,11 +232,11 @@ export default function GrowthPage() {
         <p>
           Counting the loops and naming a power is the trap in all four. Add up what actually happens, and look for one of the three sums above.
         </p>
-        <Practice accent={SKY} problems={GROWTH_PROBLEMS} />
+        <Practice accent={IRIS} problems={GROWTH_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/reading-recursion", label: <>← Reading recursion</> }}
-          next={{ href: "/learn/programming-and-algorithms/stacks", label: <>Next up · Stacks →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/reading-recursion", label: "Reading recursion" }}
+          next={{ href: "/learn/programming-and-algorithms/stacks", label: "Stacks" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           You&rsquo;ll use this on models too: <Link href="/learn/k-nearest-neighbors/the-brute-force-cost" style={link}>why nearest neighbours is slow to

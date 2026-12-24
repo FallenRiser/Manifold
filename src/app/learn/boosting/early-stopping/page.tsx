@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -19,8 +18,7 @@ export default function EarlyStoppingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Early stopping &amp; staged prediction</>}
         intro={<>
           Here is the single most important operational difference between a forest and a booster.{" "}
@@ -147,12 +145,11 @@ export default function EarlyStoppingPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/tree-knobs", label: <>← Tree structure &amp; the other knobs</> }}
-          next={{ href: "/learn/boosting/newton-boosting", label: <>Next up · Newton boosting: XGBoost&rsquo;s second-order step →</> }}
+          prev={{ href: "/learn/boosting/tree-knobs", label: "Tree structure & the other knobs" }}
+          next={{ href: "/learn/boosting/newton-boosting", label: "Newton boosting: XGBoost's second-order step" }}
         />
       </div>
     </article>
   );
 }
 
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };

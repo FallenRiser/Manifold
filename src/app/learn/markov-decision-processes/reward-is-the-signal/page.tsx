@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RewardIsTheSignal() {
   const code = `import numpy as np
@@ -38,8 +36,7 @@ print("best / worst episode:", max(returns), "/", min(returns))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Reward is the <em>only</em> signal</>}
         intro={<>Before we can talk about states, policies, or value, we have to be honest about how little the
           agent is actually told. It does not receive corrections, gradients, or advice. It receives a single
@@ -144,8 +141,8 @@ best / worst episode: -3.0 / -155.0`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes", label: <>← Learning by acting</> }}
-          next={{ href: "/learn/markov-decision-processes/the-agent-environment-loop", label: <>Next · The agent–environment loop →</> }}
+          prev={{ href: "/learn/markov-decision-processes", label: "Learning by acting" }}
+          next={{ href: "/learn/markov-decision-processes/the-agent-environment-loop", label: "The agent–environment loop" }}
         />
       </div>
     </article>

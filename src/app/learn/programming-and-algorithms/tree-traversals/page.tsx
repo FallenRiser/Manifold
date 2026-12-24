@@ -19,7 +19,7 @@ export const metadata = {
     "Preorder, inorder and postorder are one walk around the tree that speaks at three different moments. Reading them off a picture, rebuilding a tree from two lists, and when two lists aren't enough. With a walking lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -28,8 +28,7 @@ export default function TraversalsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Core idea"]}
         title={<>Tree traversals</>}
         intro={<>To copy a folder, you make the folder first and then fill it. To delete one, you empty it first. Both jobs visit the same folders in the same
           walk. They only act at different moments.</>}
@@ -55,20 +54,20 @@ export default function TraversalsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>You move the <code>print</code> to the very end of the function. When does the root get printed?</>}
           options={["First", "Somewhere in the middle", "Last", "It depends on the tree"]}
           nudge="Locked in. Choose “after” in the lab and run the walk."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step around the tree and watch the dot. Then switch between the three moments without moving it: the dot stays, only the printed list changes.
             On the expression tree, compare &ldquo;between&rdquo; with &ldquo;after&rdquo;.</>}
           insight={<>The path never changes. Before, the root comes first; after, it comes last; between, it splits the list into its left side and its right
             side. On the expression, inorder reads like the formula but has lost its brackets. Postorder needs none.</>}
         >
-          <TreeWalkLab accent={SKY} />
+          <TreeWalkLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -116,7 +115,7 @@ export default function TraversalsPage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeRebuild} />
         <CodeOutput>{outRebuild}</CodeOutput>
 
-        <Callout color={SKY} title="Inorder has to be one of the two">
+        <Callout color={IRIS} title="Inorder has to be one of the two">
           <p>
             Preorder says &ldquo;1, then 2&rdquo; and postorder says &ldquo;2, then 1&rdquo;. Is 2 the left child of 1, or the right? Both lists look the same either
             way. So preorder with postorder can&rsquo;t place an <strong>only child</strong>, and every node that has one doubles the number of trees that fit.
@@ -213,7 +212,7 @@ export default function TraversalsPage() {
           trap={<>Taking the root from the <em>front</em> of the postorder out of habit. 4 is a leaf.</>}
         />
 
-        <Proof title="what two lists can and can't tell you" color={SKY}>
+        <Proof title="what two lists can and can't tell you" color={IRIS}>
           <p>
             <strong>Preorder and inorder fix the tree</strong> when the labels are different. For no nodes or one it&rsquo;s clear. Suppose it&rsquo;s true for
             every smaller tree. The root is the first item of the preorder, so it&rsquo;s forced. Its place in the inorder forces which labels are on the left and
@@ -236,11 +235,11 @@ export default function TraversalsPage() {
           None of these needs a tree drawn node by node. Think in groups: above, below, left and right of a node. Each order puts the groups in a fixed sequence,
           so a position in a list is a sum of group sizes.
         </p>
-        <Practice accent={SKY} problems={TRAVERSAL_PROBLEMS} />
+        <Practice accent={IRIS} problems={TRAVERSAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/binary-trees", label: <>← Binary trees: shape and counting</> }}
-          next={{ href: "/learn/programming-and-algorithms/binary-search-trees", label: <>Next up · Binary search trees →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/binary-trees", label: "Binary trees: shape and counting" }}
+          next={{ href: "/learn/programming-and-algorithms/binary-search-trees", label: "Binary search trees" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           The forward pass of a neural network has the same rule as postorder. In its{" "}

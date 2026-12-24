@@ -28,8 +28,7 @@ export default function EigenvectorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Eigenvalues and eigenvectors</>}
         intro={<>Draw arrows on a rubber sheet and stretch it. Most of them now point somewhere else. A few stay on their old line, only longer or shorter. Which ones, and by how much?</>}
       />
@@ -362,8 +361,8 @@ export default function EigenvectorsPage() {
         <Practice accent={LIME} problems={EIGEN_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/four-subspaces", label: <>← Rank, nullity and the four subspaces</> }}
-          next={{ href: "/learn/math-foundations/diagonalisation", label: <>Next up · Diagonalising a matrix →</> }}
+          prev={{ href: "/learn/math-foundations/four-subspaces", label: "Rank, nullity and the four subspaces" }}
+          next={{ href: "/learn/math-foundations/diagonalisation", label: "Diagonalising a matrix" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a cloud of data has a covariance matrix, and its eigenvectors are <Link href="/learn/pca/eigenvectors" style={link}>the axes of the cloud</Link>. The{" "}

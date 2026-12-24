@@ -9,7 +9,7 @@ import NoiseFeatureLab from "@/components/labs/NoiseFeatureLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "Which model, on which data — Manifold",
+  title: "SVM vs logistic regression vs forest — Manifold",
   description:
     "An rbf SVM, logistic regression and a random forest on six real datasets, then three experiments that explain the results: useless features, a truth that really is a line, and more data.",
 };
@@ -120,9 +120,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
-        title={<>Which model, on which data</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>SVM vs logistic regression vs forest</>}
         intro={<>Most tabular classification problems end up as a choice between three models: a
           kernel SVM, logistic regression and a random forest. This page runs all three on six
           datasets, then takes apart the results with three experiments, one for each thing that
@@ -338,14 +337,8 @@ export default function Page() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Probabilities from an SVM",
-          href: "/learn/support-vector-machines/probabilities-from-an-svm",
-        }}
-        next={{
-          label: "When to use an SVM",
-          href: "/learn/support-vector-machines/when-to-use-an-svm",
-        }}
+        prev={{ href: "/learn/support-vector-machines/probabilities-from-an-svm", label: "Probabilities from an SVM" }}
+        next={{ href: "/learn/support-vector-machines/when-to-use-an-svm", label: "When to use an SVM" }}
       />
     </article>
   );

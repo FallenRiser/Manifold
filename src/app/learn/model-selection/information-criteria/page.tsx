@@ -20,10 +20,9 @@ export default function InformationCriteriaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Information criteria: AIC, BIC &amp; MDL</>}
-        intro={<>Structural risk minimization with a penalty you can compute in closed form and no data held out.
+        intro={<>Structural risk minimisation with a penalty you can compute in closed form and no data held out.
           Two of these differ by a single factor and answer genuinely different questions — which is the part worth
           getting right.</>}
       />
@@ -111,7 +110,7 @@ export default function InformationCriteriaPage() {
           Information criteria are fast — one fit, no held-out data — which is genuinely valuable when <M>n</M> is
           small or fits are expensive. But they need a <strong>likelihood</strong>, which rules out most of modern
           ML: random forests, gradient boosting, SVMs and neural networks have no clean one. And they need{" "}
-          <M>k</M>, the number of free parameters, which is ill-defined the moment you regularize — a ridge model
+          <M>k</M>, the number of free parameters, which is ill-defined the moment you regularise — a ridge model
           with 60 features doesn&rsquo;t have 60 free parameters, it has an{" "}
           <Link href="/learn/regularized-regression/degrees-of-freedom" style={link}>effective degrees of
           freedom</Link> that depends on <M>{String.raw`\lambda`}</M>. Cross-validation needs neither, which is
@@ -127,7 +126,7 @@ export default function InformationCriteriaPage() {
               q: <>Why can&rsquo;t the ridge penalty <M>{String.raw`\lambda`}</M> be chosen by minimising the training objective?</>,
               options: [
                 "The training objective is non-convex in λ",
-                "It is always minimised at λ = 0, since the unpenalized class contains all the others",
+                "It is always minimised at λ = 0, since the unpenalised class contains all the others",
                 "λ only affects the penalty term, which isn't part of the loss",
               ],
               answer: 1,
@@ -146,19 +145,19 @@ export default function InformationCriteriaPage() {
             {
               q: <>In what sense is early stopping a form of capacity control rather than just saving time?</>,
               options: [
-                "It isn't — it's purely a compute optimisation with a regularizing side effect",
+                "It isn't — it's purely a compute optimisation with a regularising side effect",
                 "The set of functions reachable in t gradient steps grows with t, so the step budget indexes a nested family of classes",
                 "It reduces the number of parameters in the network",
               ],
               answer: 1,
-              explain: <>Bounded step sizes mean bounded parameter travel, so <M>{String.raw`\mathcal H_1 \subset \mathcal H_2 \subset \cdots`}</M> indexed by <M>t</M> — a structure in the SRM sense. The parameter count never changes; the reachable set does. Hardt et al. make it a theorem: SGD&rsquo;s stability degrades with steps taken, so the generalization bound widens as you train.</>,
+              explain: <>Bounded step sizes mean bounded parameter travel, so <M>{String.raw`\mathcal H_1 \subset \mathcal H_2 \subset \cdots`}</M> indexed by <M>t</M> — a structure in the SRM sense. The parameter count never changes; the reachable set does. Hardt et al. make it a theorem: SGD&rsquo;s stability degrades with steps taken, so the generalisation bound widens as you train.</>,
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/early-stopping", label: <>← Early stopping</> }}
-          next={{ href: "/learn/model-selection/learning-curves", label: <>Next up · Reading learning curves →</> }}
+          prev={{ href: "/learn/model-selection/early-stopping", label: "Early stopping" }}
+          next={{ href: "/learn/model-selection/learning-curves", label: "Reading learning curves" }}
         />
       </div>
     </article>

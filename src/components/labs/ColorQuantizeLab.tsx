@@ -104,7 +104,7 @@ export function ColorQuantizeLab() {
         </figure>
         <figure style={fig}>
           <canvas ref={outRef} width={SIZE} height={SIZE} style={canvas} />
-          <figcaption style={cap}>quantized — {k} colours</figcaption>
+          <figcaption style={cap}>quantised — {k} colours</figcaption>
         </figure>
       </div>
 
@@ -120,7 +120,7 @@ export function ColorQuantizeLab() {
       <div style={caption}>
         Each pixel is a point in 3-D RGB space; k-means finds the <strong>k</strong> colours that best
         represent the whole image, then every pixel is repainted with its cluster&rsquo;s colour. This is{" "}
-        <em>vector quantization</em> — the centroids are a learned palette. Drop k and the image needs
+        <em>vector quantisation</em> — the centroids are a learned palette. Drop k and the image needs
         fewer bits to store (the basis of indexed-colour formats like GIF), at the cost of visible
         banding.
       </div>

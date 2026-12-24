@@ -56,8 +56,7 @@ export default function ComputationalGraphPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The problem", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The computational graph</>}
         intro={<>The idea that makes backpropagation general rather than a trick for one architecture: stop thinking
           about the network as a formula to differentiate, and start thinking about it as a graph of small
@@ -230,8 +229,8 @@ class Multiply:
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-chain-rule", label: <>← The chain rule, as influence</> }}
-          next={{ href: "/learn/backpropagation/the-backward-pass", label: <>Next up · The backward pass →</> }}
+          prev={{ href: "/learn/backpropagation/the-chain-rule", label: "The chain rule, as influence" }}
+          next={{ href: "/learn/backpropagation/the-backward-pass", label: "The backward pass" }}
         />
       </div>
     </article>

@@ -11,13 +11,13 @@ The syllabus decides what gets taught. The past papers come second: they test wh
 | Section | Syllabus phrases | Finished | Begun | Nothing yet | Skills taught and practised | Pages ready |
 |---|---|---|---|---|---|---|
 | Probability & statistics | 23 | 23 | 0 | 0 | 111 of 111 | 26 of 26 |
-| Linear algebra | 18 | 17 | 1 | 0 | 75 of 81 | 14 of 15 |
+| Linear algebra | 18 | 18 | 0 | 0 | 81 of 81 | 15 of 15 |
 | Calculus & optimisation | 6 | 6 | 0 | 0 | 45 of 45 | 7 of 7 |
 | Programming & algorithms | 13 | 13 | 0 | 0 | 122 of 122 | 30 of 30 |
-| Databases & warehousing | 16 | 8 | 4 | 4 | 82 of 104 | 16 of 20 |
-| Machine learning | 21 | 0 | 20 | 1 | 0 of 92 | 0 of 14 |
-| Search, logic, uncertainty | 8 | 0 | 0 | 8 | 0 of 77 | 0 of 15 |
-| **All seven** | **105** | **67** | **25** | **13** | **435 of 632** | **93 of 127** |
+| Databases & warehousing | 16 | 16 | 0 | 0 | 104 of 104 | 20 of 20 |
+| Machine learning | 21 | 21 | 0 | 0 | 92 of 92 | 14 of 14 |
+| Search, logic, uncertainty | 8 | 8 | 0 | 0 | 77 of 77 | 15 of 15 |
+| **All seven** | **105** | **105** | **0** | **0** | **632 of 632** | **127 of 127** |
 
 ## 2. Phrase by phrase
 
@@ -70,7 +70,7 @@ The syllabus decides what gets taught. The past papers come second: they test wh
 | Nullity | Finished |  | [LA8](../src/app/learn/math-foundations/four-subspaces/page.tsx) |
 | Projections | Finished |  | [LA12](../src/app/learn/math-foundations/projections/page.tsx) |
 | LU decomposition | Finished |  | [LA6](../src/app/learn/math-foundations/lu-decomposition/page.tsx) |
-| Singular value decomposition | Begun | [math-foundations/svd](../src/app/learn/math-foundations/svd/page.tsx) | LA15 |
+| Singular value decomposition | Finished |  | [LA15](../src/app/learn/math-foundations/svd/page.tsx) |
 
 ### Calculus & optimisation
 
@@ -113,53 +113,53 @@ The syllabus decides what gets taught. The past papers come second: they test wh
 | Normal forms | Finished |  | [DB10](../src/app/learn/databases/functional-dependencies/page.tsx) · [DB11](../src/app/learn/databases/finding-keys/page.tsx) · [DB12](../src/app/learn/databases/normal-forms/page.tsx) · [DB13](../src/app/learn/databases/splitting-tables/page.tsx) |
 | File organisation | Finished |  | [DB14](../src/app/learn/databases/file-organisation/page.tsx) |
 | Indexing | Finished |  | [DB15](../src/app/learn/databases/indexes/page.tsx) · [DB16](../src/app/learn/databases/b-plus-trees/page.tsx) |
-| Data types | Nothing yet |  | DB17 |
-| Normalisation of values | Begun | [data-workflow/scaling-and-transforms](../src/app/learn/data-workflow/scaling-and-transforms/page.tsx) | DB17 |
-| Discretisation | Begun | [data-workflow/preprocessing-is-modelling](../src/app/learn/data-workflow/preprocessing-is-modelling/page.tsx) | DB18 |
-| Sampling | Begun | [model-selection/train-validation-test](../src/app/learn/model-selection/train-validation-test/page.tsx) | DB18 |
-| Compression | Begun | [pca/low-rank-approximation](../src/app/learn/pca/low-rank-approximation/page.tsx) | DB18 |
-| Multidimensional schemas | Nothing yet |  | DB19 |
-| Concept hierarchies | Nothing yet |  | DB20 |
-| Measures: categories and computation | Nothing yet |  | DB19 |
+| Data types | Finished |  | [DB17](../src/app/learn/databases/types-and-scaling/page.tsx) |
+| Normalisation of values | Finished |  | [DB17](../src/app/learn/databases/types-and-scaling/page.tsx) |
+| Discretisation | Finished |  | [DB18](../src/app/learn/databases/bins-samples-and-codes/page.tsx) |
+| Sampling | Finished |  | [DB18](../src/app/learn/databases/bins-samples-and-codes/page.tsx) |
+| Compression | Finished |  | [DB18](../src/app/learn/databases/bins-samples-and-codes/page.tsx) |
+| Multidimensional schemas | Finished |  | [DB19](../src/app/learn/databases/warehouse-schemas/page.tsx) |
+| Concept hierarchies | Finished |  | [DB20](../src/app/learn/databases/cubes/page.tsx) |
+| Measures: categories and computation | Finished |  | [DB19](../src/app/learn/databases/warehouse-schemas/page.tsx) |
 
 ### Machine learning
 
 | In the syllabus | State | Explained today, without exercises | Pages that teach and drill it |
 |---|---|---|---|
-| Regression and classification problems | Begun | [data-workflow/regression-classification-or-ranking](../src/app/learn/data-workflow/regression-classification-or-ranking/page.tsx) · [evaluation/the-confusion-matrix](../src/app/learn/evaluation/the-confusion-matrix/page.tsx) · [evaluation/precision-recall-and-f1](../src/app/learn/evaluation/precision-recall-and-f1/page.tsx) · [evaluation/roc-auc-and-pr-curves](../src/app/learn/evaluation/roc-auc-and-pr-curves/page.tsx) | ML1 · ML11 |
-| Simple linear regression | Begun | [linear-regression/what-best-means](../src/app/learn/linear-regression/what-best-means/page.tsx) · [linear-regression/why-squared-error](../src/app/learn/linear-regression/why-squared-error/page.tsx) | ML1 |
-| Multiple linear regression | Begun | [linear-regression/multiple-linear-regression](../src/app/learn/linear-regression/multiple-linear-regression/page.tsx) · [linear-regression/the-normal-equation](../src/app/learn/linear-regression/the-normal-equation/page.tsx) | ML2 |
-| Ridge regression | Begun | [regularized-regression/ridge-regression](../src/app/learn/regularized-regression/ridge-regression/page.tsx) | ML2 |
-| Logistic regression | Begun | [logistic-regression/the-sigmoid](../src/app/learn/logistic-regression/the-sigmoid/page.tsx) · [logistic-regression/the-decision-boundary](../src/app/learn/logistic-regression/the-decision-boundary/page.tsx) · [logistic-regression/log-loss](../src/app/learn/logistic-regression/log-loss/page.tsx) | ML3 |
-| k-nearest neighbours | Begun | [k-nearest-neighbors/classification-by-majority-vote](../src/app/learn/k-nearest-neighbors/classification-by-majority-vote/page.tsx) · [k-nearest-neighbors/the-role-of-k](../src/app/learn/k-nearest-neighbors/the-role-of-k/page.tsx) · [k-nearest-neighbors/the-bayes-classifier-and-bayes-error](../src/app/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error/page.tsx) | ML4 |
-| Naive Bayes | Begun | [naive-bayes/bayes-rule-as-a-classifier](../src/app/learn/naive-bayes/bayes-rule-as-a-classifier/page.tsx) · [naive-bayes/conditional-independence](../src/app/learn/naive-bayes/conditional-independence/page.tsx) · [naive-bayes/generative-vs-discriminative](../src/app/learn/naive-bayes/generative-vs-discriminative/page.tsx) | ML5 |
-| Linear discriminant analysis | Begun | [logistic-regression/generative-twin-naive-bayes-lda](../src/app/learn/logistic-regression/generative-twin-naive-bayes-lda/page.tsx) | ML6 |
-| Support vector machine | Begun | [support-vector-machines](../src/app/learn/support-vector-machines/page.tsx) · [support-vector-machines/the-maximum-margin-hyperplane](../src/app/learn/support-vector-machines/the-maximum-margin-hyperplane/page.tsx) · [support-vector-machines/soft-margin-slack-and-c](../src/app/learn/support-vector-machines/soft-margin-slack-and-c/page.tsx) · [support-vector-machines/the-kernel-trick](../src/app/learn/support-vector-machines/the-kernel-trick/page.tsx) | ML7 |
-| Decision trees | Begun | [decision-trees/what-makes-a-good-split](../src/app/learn/decision-trees/what-makes-a-good-split/page.tsx) · [decision-trees/impurity-measures](../src/app/learn/decision-trees/impurity-measures/page.tsx) | ML8 |
-| Bias-variance trade-off | Begun | [linear-regression/bias-variance-revisited](../src/app/learn/linear-regression/bias-variance-revisited/page.tsx) | ML10 |
-| Leave-one-out | Begun | [model-selection/how-many-folds](../src/app/learn/model-selection/how-many-folds/page.tsx) | ML10 |
-| k-fold cross-validation | Begun | [model-selection/cross-validation](../src/app/learn/model-selection/cross-validation/page.tsx) | ML10 |
-| Multi-layer perceptron | Begun | [perceptron-to-mlp/the-perceptron](../src/app/learn/perceptron-to-mlp/the-perceptron/page.tsx) · [perceptron-to-mlp/the-xor-problem](../src/app/learn/perceptron-to-mlp/the-xor-problem/page.tsx) · [backpropagation/the-backward-pass](../src/app/learn/backpropagation/the-backward-pass/page.tsx) | ML9 |
-| Feed-forward networks | Begun | [perceptron-to-mlp/a-forward-pass-by-hand](../src/app/learn/perceptron-to-mlp/a-forward-pass-by-hand/page.tsx) · [architecture-design/parameters-and-cost](../src/app/learn/architecture-design/parameters-and-cost/page.tsx) | ML9 |
-| k-means | Begun | [k-means/the-k-means-idea](../src/app/learn/k-means/the-k-means-idea/page.tsx) · [k-means/assign-and-update](../src/app/learn/k-means/assign-and-update/page.tsx) · [k-means/the-objective-inertia](../src/app/learn/k-means/the-objective-inertia/page.tsx) | ML12 |
-| k-medoids | Begun | [k-means/k-medoids](../src/app/learn/k-means/k-medoids/page.tsx) | ML12 |
-| Hierarchical clustering, top-down and bottom-up | Begun | [k-means/vs-dbscan-gmm-hierarchical](../src/app/learn/k-means/vs-dbscan-gmm-hierarchical/page.tsx) | ML13 |
-| Single and multiple linkage | Nothing yet |  | ML13 |
-| Dimensionality reduction | Begun | [pca/why-reduce](../src/app/learn/pca/why-reduce/page.tsx) | ML14 |
-| Principal component analysis | Begun | [pca/centering-and-covariance](../src/app/learn/pca/centering-and-covariance/page.tsx) · [pca/eigenvectors](../src/app/learn/pca/eigenvectors/page.tsx) · [pca/scree-and-explained-variance](../src/app/learn/pca/scree-and-explained-variance/page.tsx) | ML14 |
+| Regression and classification problems | Finished |  | [ML1](../src/app/learn/linear-regression/a-line-by-hand/page.tsx) · [ML11](../src/app/learn/evaluation/by-hand/page.tsx) |
+| Simple linear regression | Finished |  | [ML1](../src/app/learn/linear-regression/a-line-by-hand/page.tsx) |
+| Multiple linear regression | Finished |  | [ML2](../src/app/learn/regularized-regression/ridge-by-hand/page.tsx) |
+| Ridge regression | Finished |  | [ML2](../src/app/learn/regularized-regression/ridge-by-hand/page.tsx) |
+| Logistic regression | Finished |  | [ML3](../src/app/learn/logistic-regression/by-hand/page.tsx) |
+| k-nearest neighbours | Finished |  | [ML4](../src/app/learn/k-nearest-neighbors/by-hand/page.tsx) |
+| Naive Bayes | Finished |  | [ML5](../src/app/learn/naive-bayes/by-hand/page.tsx) |
+| Linear discriminant analysis | Finished |  | [ML6](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) |
+| Support vector machine | Finished |  | [ML7](../src/app/learn/support-vector-machines/by-hand/page.tsx) |
+| Decision trees | Finished |  | [ML8](../src/app/learn/decision-trees/by-hand/page.tsx) |
+| Bias-variance trade-off | Finished |  | [ML10](../src/app/learn/model-selection/by-hand/page.tsx) |
+| Leave-one-out | Finished |  | [ML10](../src/app/learn/model-selection/by-hand/page.tsx) |
+| k-fold cross-validation | Finished |  | [ML10](../src/app/learn/model-selection/by-hand/page.tsx) |
+| Multi-layer perceptron | Finished |  | [ML9](../src/app/learn/perceptron-to-mlp/by-hand/page.tsx) |
+| Feed-forward networks | Finished |  | [ML9](../src/app/learn/perceptron-to-mlp/by-hand/page.tsx) |
+| k-means | Finished |  | [ML12](../src/app/learn/k-means/by-hand/page.tsx) |
+| k-medoids | Finished |  | [ML12](../src/app/learn/k-means/by-hand/page.tsx) |
+| Hierarchical clustering, top-down and bottom-up | Finished |  | [ML13](../src/app/learn/k-means/hierarchical-clustering/page.tsx) |
+| Single and multiple linkage | Finished |  | [ML13](../src/app/learn/k-means/hierarchical-clustering/page.tsx) |
+| Dimensionality reduction | Finished |  | [ML14](../src/app/learn/pca/by-hand/page.tsx) |
+| Principal component analysis | Finished |  | [ML14](../src/app/learn/pca/by-hand/page.tsx) |
 
 ### Search, logic, uncertainty
 
 | In the syllabus | State | Explained today, without exercises | Pages that teach and drill it |
 |---|---|---|---|
-| Uninformed search | Nothing yet |  | AI1 · AI2 |
-| Informed search | Nothing yet |  | AI3 · AI4 |
-| Adversarial search | Nothing yet |  | AI5 · AI6 |
-| Propositional logic | Nothing yet |  | AI7 · AI8 · AI9 |
-| Predicate logic | Nothing yet |  | AI10 · AI11 |
-| Conditional independence representation | Nothing yet |  | AI12 · AI13 |
-| Exact inference by variable elimination | Nothing yet |  | AI14 |
-| Approximate inference by sampling | Nothing yet |  | AI15 |
+| Uninformed search | Finished |  | [AI1](../src/app/learn/search-and-reasoning/page.tsx) · [AI2](../src/app/learn/search-and-reasoning/uniform-cost-and-deepening/page.tsx) |
+| Informed search | Finished |  | [AI3](../src/app/learn/search-and-reasoning/greedy-and-a-star/page.tsx) · [AI4](../src/app/learn/search-and-reasoning/heuristics/page.tsx) |
+| Adversarial search | Finished |  | [AI5](../src/app/learn/search-and-reasoning/minimax/page.tsx) · [AI6](../src/app/learn/search-and-reasoning/alpha-beta-pruning/page.tsx) |
+| Propositional logic | Finished |  | [AI7](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) · [AI8](../src/app/learn/search-and-reasoning/models-and-entailment/page.tsx) · [AI9](../src/app/learn/search-and-reasoning/normal-forms-and-resolution/page.tsx) |
+| Predicate logic | Finished |  | [AI10](../src/app/learn/search-and-reasoning/predicate-logic/page.tsx) · [AI11](../src/app/learn/search-and-reasoning/quantifiers/page.tsx) |
+| Conditional independence representation | Finished |  | [AI12](../src/app/learn/search-and-reasoning/bayesian-networks/page.tsx) · [AI13](../src/app/learn/search-and-reasoning/independence-from-a-graph/page.tsx) |
+| Exact inference by variable elimination | Finished |  | [AI14](../src/app/learn/search-and-reasoning/variable-elimination/page.tsx) |
+| Approximate inference by sampling | Finished |  | [AI15](../src/app/learn/search-and-reasoning/inference-by-sampling/page.tsx) |
 
 ## 3. Page by page, in study order
 
@@ -214,7 +214,7 @@ What you can do after each page. A linked title is ready. The last two columns a
 | LA12 | [Projections and idempotent matrices](../src/app/learn/math-foundations/projections/page.tsx) | project on a line, a plane and a column space; P² = P and symmetry; eigenvalues, rank and trace; I - P; distance to a plane; least squares as a projection; the centring matrix | 7 | 2024 Q49, 2025 Q50, 2026 Q22, 2026 Q52 |
 | LA13 | [Quadratic forms](../src/app/learn/math-foundations/spd-matrices/page.tsx) | write one as xᵀAx with A symmetric; positive, negative, semi and indefinite; tests by eigenvalues, minors and pivots; largest and smallest value on the unit circle; complete the square | 2 | 2025 Q38 |
 | LA14 | [Partitioned matrices](../src/app/learn/math-foundations/partitioned-matrices/page.tsx) | multiply in blocks; inverse and determinant of block triangular matrices; the Schur complement; rank by blocks |  |  |
-| LA15 | Singular values by hand | from AᵀA to U, Σ, V; singular values against eigenvalues; rank, norm and rank-one sums; best low-rank approximation; condition number; the pseudo-inverse | 2 | 2024 Q61 |
+| LA15 | [Singular values by hand](../src/app/learn/math-foundations/svd/page.tsx) | from AᵀA to U, Σ, V; singular values against eigenvalues; rank, norm and rank-one sums; best low-rank approximation; condition number; the pseudo-inverse | 2 | 2024 Q61 |
 
 ### Calculus & optimisation
 
@@ -283,49 +283,49 @@ What you can do after each page. A linked title is ready. The last two columns a
 | DB14 | [How files are stored](../src/app/learn/databases/file-organisation/page.tsx) | blocks and records; spanned or not; heap, sorted and hashed files; block reads for search, insert and scan |  |  |
 | DB15 | [Indexes](../src/app/learn/databases/indexes/page.tsx) | dense and sparse; primary, clustering and secondary; several levels; entries and blocks needed; hash against ordered; which index helps which query | 2 | 2024 Q55 |
 | DB16 | [B+ trees](../src/app/learn/databases/b-plus-trees/page.tsx) | order from the block size; fewest and most keys; height; search, range search, insert and split, delete and merge; B-tree against B+ tree | 3 | 2026 Q32, 2026 Q41 |
-| DB17 | Data types and normalising values | nominal, ordinal, interval and ratio; SQL types; min-max, z-score and decimal scaling, forwards and backwards; which survive an outlier |  |  |
-| DB18 | Discretising, sampling and compressing | equal width and equal depth bins; smoothing; entropy splits; random, stratified, cluster and systematic samples; run-length, dictionary and Huffman codes; lossy against lossless; reduction by components |  |  |
-| DB19 | Warehouse schemas and measures | facts and dimensions; star, snowflake and constellation; warehouse against transactional; distributive, algebraic and holistic measures; which can be built from parts; additive or not |  |  |
-| DB20 | Cubes and concept hierarchies | roll-up, drill-down, slice, dice, pivot; hierarchies by schema and by value; count cuboids and cells; CUBE, ROLLUP and GROUPING SETS; what to precompute | 5 | 2025 Q46, 2026 Q18, 2026 Q43 |
+| DB17 | [Data types and normalising values](../src/app/learn/databases/types-and-scaling/page.tsx) | nominal, ordinal, interval and ratio; SQL types; min-max, z-score and decimal scaling, forwards and backwards; which survive an outlier |  |  |
+| DB18 | [Discretising, sampling and compressing](../src/app/learn/databases/bins-samples-and-codes/page.tsx) | equal width and equal depth bins; smoothing; entropy splits; random, stratified, cluster and systematic samples; run-length, dictionary and Huffman codes; lossy against lossless; reduction by components |  |  |
+| DB19 | [Warehouse schemas and measures](../src/app/learn/databases/warehouse-schemas/page.tsx) | facts and dimensions; star, snowflake and constellation; warehouse against transactional; distributive, algebraic and holistic measures; which can be built from parts; additive or not |  |  |
+| DB20 | [Cubes and concept hierarchies](../src/app/learn/databases/cubes/page.tsx) | roll-up, drill-down, slice, dice, pivot; hierarchies by schema and by value; count cuboids and cells; CUBE, ROLLUP and GROUPING SETS; what to precompute | 5 | 2025 Q46, 2026 Q18, 2026 Q43 |
 
 ### Machine learning
 
 | Id | Page | What you can do afterwards | Past marks | Tested by |
 |---|---|---|---|---|
-| ML1 | A line by hand | slope and intercept by least squares; through the origin; residuals and what they add to; R squared; the line goes through the means; regression or classification? |  |  |
-| ML2 | Several features and ridge, by hand | the normal equation; when it has no single answer; the hat matrix; ridge by hand; what the penalty does to size, bias and variance |  |  |
-| ML3 | Logistic regression by hand | odds and log odds; probability from the weights; the boundary; log loss; one gradient step; what a coefficient means; several classes |  |  |
-| ML4 | k-nearest neighbours by hand | the three usual distances; votes and weighted votes; choose k; scaling changes the answer; boundary of one neighbour; regression by neighbours; cost and dimension |  |  |
-| ML5 | Naive Bayes by hand | scores from a table; smoothing; count parameters with and without the assumption; Gaussian version; when the shape of the boundary is linear; missing values | 1 | 2024 Q20 |
-| ML6 | Linear discriminants | between and within scatter; Fisher's direction; the shared-covariance model and its boundary; the threshold; how many directions; against logistic regression and principal components | 4 | 2024 Q22, 2025 Q55, 2026 Q23 |
-| ML7 | Support vector machines by hand | margin and its width; find the widest by geometry; support vectors; dual weights; slack, C and hinge loss; kernels as inner products; what happens when a point moves |  |  |
-| ML8 | Decision trees by hand | entropy, Gini and error; information gain and gain ratio; numeric splits; count splits; depth and overfitting; pruning; regression trees |  |  |
-| ML9 | Networks by hand | perceptron updates; logic gates; count weights and biases; forward pass; one backward pass; activation functions and their slopes; softmax with cross-entropy; what depth adds |  |  |
-| ML10 | Bias, variance and cross-validation by hand | split an error into its parts; read a learning curve; count fits in k-fold, leave-one-out and nested schemes; leave-one-out by shortcut; stratify; leakage |  |  |
-| ML11 | Metrics by hand | the four counts; accuracy, precision, recall, specificity and F1; move the threshold; ROC points and area as a ranking; macro and micro; regression errors |  |  |
-| ML12 | k-means and k-medoids by hand | assign and update; the objective; it never rises, and why it stops; effect of the start; number of steps and cost; medoids and swap cost; when each fails |  |  |
-| ML13 | Hierarchical clustering | bottom-up merges; single, complete, average, centroid and Ward linkage; draw and cut a dendrogram; chaining; top-down splitting; single linkage and the shortest tree; cost | 5 | 2024 Q42, 2025 Q30, 2026 Q36 |
-| ML14 | Principal components by hand | centre and build the covariance; components of a 2 by 2; scores; variance explained; reconstruct and the error left; scaling; links to singular values |  |  |
+| ML1 | [A line by hand](../src/app/learn/linear-regression/a-line-by-hand/page.tsx) | slope and intercept by least squares; through the origin; residuals and what they add to; R squared; the line goes through the means; regression or classification? |  |  |
+| ML2 | [Several features and ridge, by hand](../src/app/learn/regularized-regression/ridge-by-hand/page.tsx) | the normal equation; when it has no single answer; the hat matrix; ridge by hand; what the penalty does to size, bias and variance |  |  |
+| ML3 | [Logistic regression by hand](../src/app/learn/logistic-regression/by-hand/page.tsx) | odds and log odds; probability from the weights; the boundary; log loss; one gradient step; what a coefficient means; several classes |  |  |
+| ML4 | [k-nearest neighbours by hand](../src/app/learn/k-nearest-neighbors/by-hand/page.tsx) | the three usual distances; votes and weighted votes; choose k; scaling changes the answer; boundary of one neighbour; regression by neighbours; cost and dimension |  |  |
+| ML5 | [Naive Bayes by hand](../src/app/learn/naive-bayes/by-hand/page.tsx) | scores from a table; smoothing; count parameters with and without the assumption; Gaussian version; when the shape of the boundary is linear; missing values | 1 | 2024 Q20 |
+| ML6 | [Linear discriminants](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) | between and within scatter; Fisher's direction; the shared-covariance model and its boundary; the threshold; how many directions; against logistic regression and principal components | 4 | 2024 Q22, 2025 Q55, 2026 Q23 |
+| ML7 | [Support vector machines by hand](../src/app/learn/support-vector-machines/by-hand/page.tsx) | margin and its width; find the widest by geometry; support vectors; dual weights; slack, C and hinge loss; kernels as inner products; what happens when a point moves |  |  |
+| ML8 | [Decision trees by hand](../src/app/learn/decision-trees/by-hand/page.tsx) | entropy, Gini and error; information gain and gain ratio; numeric splits; count splits; depth and overfitting; pruning; regression trees |  |  |
+| ML9 | [Networks by hand](../src/app/learn/perceptron-to-mlp/by-hand/page.tsx) | perceptron updates; logic gates; count weights and biases; forward pass; one backward pass; activation functions and their slopes; softmax with cross-entropy; what depth adds |  |  |
+| ML10 | [Bias, variance and cross-validation by hand](../src/app/learn/model-selection/by-hand/page.tsx) | split an error into its parts; read a learning curve; count fits in k-fold, leave-one-out and nested schemes; leave-one-out by shortcut; stratify; leakage |  |  |
+| ML11 | [Metrics by hand](../src/app/learn/evaluation/by-hand/page.tsx) | the four counts; accuracy, precision, recall, specificity and F1; move the threshold; ROC points and area as a ranking; macro and micro; regression errors |  |  |
+| ML12 | [k-means and k-medoids by hand](../src/app/learn/k-means/by-hand/page.tsx) | assign and update; the objective; it never rises, and why it stops; effect of the start; number of steps and cost; medoids and swap cost; when each fails |  |  |
+| ML13 | [Hierarchical clustering](../src/app/learn/k-means/hierarchical-clustering/page.tsx) | bottom-up merges; single, complete, average, centroid and Ward linkage; draw and cut a dendrogram; chaining; top-down splitting; single linkage and the shortest tree; cost | 5 | 2024 Q42, 2025 Q30, 2026 Q36 |
+| ML14 | [Principal components by hand](../src/app/learn/pca/by-hand/page.tsx) | centre and build the covariance; components of a 2 by 2; scores; variance explained; reconstruct and the error left; scaling; links to singular values |  |  |
 
 ### Search, logic, uncertainty
 
 | Id | Page | What you can do afterwards | Past marks | Tested by |
 |---|---|---|---|---|
-| AI1 | States and uninformed search | states, actions, goals; tree against graph search; breadth-first and depth-first; complete, optimal, time and memory; count nodes; when the goal is tested | 3 | 2024 Q44, 2026 Q13 |
-| AI2 | Uniform cost and iterative deepening | order by path cost; when it matches breadth-first; depth limits; iterative deepening and its total work; from both ends |  |  |
-| AI3 | Greedy search and A* | greedy best-first; f = g + h step by step; ties; reopen a node; iterative deepening A*; hill climbing, in outline | 2 | 2025 Q44 |
-| AI4 | Heuristics you can trust | admissible and consistent; one implies the other; combine, scale and compare them; build one by relaxing the rules; what breaks optimality | 1 | 2024 Q23 |
-| AI5 | Minimax | values up a game tree; best move; more than two players; chance nodes; depth cut-offs and evaluation | 1 | 2026 Q30 |
-| AI6 | Alpha-beta pruning | the window; which leaves are skipped; order of moves and best case; the value never changes | 3 | 2024 Q25, 2025 Q43 |
-| AI7 | Propositional logic | truth tables; implication, converse, contrapositive; equivalences; tautology, satisfiable, contradiction; count models; if, only if, unless | 4 | 2024 Q29, 2025 Q15, 2026 Q38 |
-| AI8 | Models and entailment | what follows from a knowledge base; validity against satisfiability; sound and complete; the inference rules; inference by checking models | 1 | 2026 Q24 |
-| AI9 | Normal forms and resolution | convert to CNF and DNF; the resolution step; prove by refutation; Horn clauses; forward and backward chaining |  |  |
-| AI10 | From sentences to predicate logic | predicates, functions, constants; all with implies, some with and; only, none, exactly one, at most one | 3 | 2024 Q54, 2026 Q14 |
-| AI11 | Quantifiers | order of quantifiers; negate them; which move across and, or; scope and renaming; true or false in a small world; unification and Skolem constants | 2 | 2026 Q48 |
-| AI12 | Bayesian networks | factorise the joint; count parameters; joint, marginal and posterior from the tables; effect of the order of variables | 2 | 2024 Q64 |
-| AI13 | Reading independence from a graph | chain, fork and collider; blocked paths; conditioning opens a collider and its descendants; Markov blanket; same independences, different arrows | 1 | 2024 Q24 |
-| AI14 | Variable elimination | factors; multiply and sum out; the order and the largest table; drop what doesn't matter; evidence; cost on a tree |  |  |
-| AI15 | Inference by sampling | prior sampling; rejection and how much is wasted; likelihood weighting; Gibbs; estimate and its error; which are consistent | 1 | 2025 Q26 |
+| AI1 | [States and uninformed search](../src/app/learn/search-and-reasoning/page.tsx) | states, actions, goals; tree against graph search; breadth-first and depth-first; complete, optimal, time and memory; count nodes; when the goal is tested | 3 | 2024 Q44, 2026 Q13 |
+| AI2 | [Uniform cost and iterative deepening](../src/app/learn/search-and-reasoning/uniform-cost-and-deepening/page.tsx) | order by path cost; when it matches breadth-first; depth limits; iterative deepening and its total work; from both ends |  |  |
+| AI3 | [Greedy search and A*](../src/app/learn/search-and-reasoning/greedy-and-a-star/page.tsx) | greedy best-first; f = g + h step by step; ties; reopen a node; iterative deepening A*; hill climbing, in outline | 2 | 2025 Q44 |
+| AI4 | [Heuristics you can trust](../src/app/learn/search-and-reasoning/heuristics/page.tsx) | admissible and consistent; one implies the other; combine, scale and compare them; build one by relaxing the rules; what breaks optimality | 1 | 2024 Q23 |
+| AI5 | [Minimax](../src/app/learn/search-and-reasoning/minimax/page.tsx) | values up a game tree; best move; more than two players; chance nodes; depth cut-offs and evaluation | 1 | 2026 Q30 |
+| AI6 | [Alpha-beta pruning](../src/app/learn/search-and-reasoning/alpha-beta-pruning/page.tsx) | the window; which leaves are skipped; order of moves and best case; the value never changes | 3 | 2024 Q25, 2025 Q43 |
+| AI7 | [Propositional logic](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) | truth tables; implication, converse, contrapositive; equivalences; tautology, satisfiable, contradiction; count models; if, only if, unless | 4 | 2024 Q29, 2025 Q15, 2026 Q38 |
+| AI8 | [Models and entailment](../src/app/learn/search-and-reasoning/models-and-entailment/page.tsx) | what follows from a knowledge base; validity against satisfiability; sound and complete; the inference rules; inference by checking models | 1 | 2026 Q24 |
+| AI9 | [Normal forms and resolution](../src/app/learn/search-and-reasoning/normal-forms-and-resolution/page.tsx) | convert to CNF and DNF; the resolution step; prove by refutation; Horn clauses; forward and backward chaining |  |  |
+| AI10 | [From sentences to predicate logic](../src/app/learn/search-and-reasoning/predicate-logic/page.tsx) | predicates, functions, constants; all with implies, some with and; only, none, exactly one, at most one | 3 | 2024 Q54, 2026 Q14 |
+| AI11 | [Quantifiers](../src/app/learn/search-and-reasoning/quantifiers/page.tsx) | order of quantifiers; negate them; which move across and, or; scope and renaming; true or false in a small world; unification and Skolem constants | 2 | 2026 Q48 |
+| AI12 | [Bayesian networks](../src/app/learn/search-and-reasoning/bayesian-networks/page.tsx) | factorise the joint; count parameters; joint, marginal and posterior from the tables; effect of the order of variables | 2 | 2024 Q64 |
+| AI13 | [Reading independence from a graph](../src/app/learn/search-and-reasoning/independence-from-a-graph/page.tsx) | chain, fork and collider; blocked paths; conditioning opens a collider and its descendants; Markov blanket; same independences, different arrows | 1 | 2024 Q24 |
+| AI14 | [Variable elimination](../src/app/learn/search-and-reasoning/variable-elimination/page.tsx) | factors; multiply and sum out; the order and the largest table; drop what doesn't matter; evidence; cost on a tree |  |  |
+| AI15 | [Inference by sampling](../src/app/learn/search-and-reasoning/inference-by-sampling/page.tsx) | prior sampling; rejection and how much is wasted; likelihood weighting; Gibbs; estimate and its error; which are consistent | 1 | 2025 Q26 |
 
 ## 4. What the papers look like
 
@@ -337,12 +337,12 @@ What you can do after each page. A linked title is ready. The last two columns a
 |---|---|---|---|---|---|---|---|---|
 | Probability & statistics | 15 | 19 | 21 | 18.3 | 16 | 100% | 0% | 0% |
 | Programming & algorithms | 20 | 14 | 14 | 16.0 | 12 | 100% | 0% | 0% |
-| Machine learning | 15 | 14 | 14 | 14.3 | 14 | 77% | 23% | 0% |
-| Databases & warehousing | 7 | 11 | 18 | 12.0 | 11 | 86% | 0% | 14% |
-| Linear algebra | 10 | 12 | 8 | 10.0 | 11 | 93% | 7% | 0% |
-| Search, logic, uncertainty | 10 | 6 | 8 | 8.0 | 11 | 0% | 0% | 100% |
+| Machine learning | 15 | 14 | 14 | 14.3 | 14 | 100% | 0% | 0% |
+| Databases & warehousing | 7 | 11 | 18 | 12.0 | 11 | 100% | 0% | 0% |
+| Linear algebra | 10 | 12 | 8 | 10.0 | 11 | 100% | 0% | 0% |
+| Search, logic, uncertainty | 10 | 6 | 8 | 8.0 | 11 | 100% | 0% | 0% |
 | Calculus & optimisation | 8 | 9 | 2 | 6.3 | 10 | 100% | 0% | 0% |
-| **All seven** | 85 | 85 | 85 | 85.0 | 85 | **84%** | **5%** | **11%** |
+| **All seven** | 85 | 85 | 85 | 85.0 | 85 | **100%** | **0%** | **0%** |
 
 ### Level
 
@@ -369,7 +369,7 @@ What you can do after each page. A linked title is ready. The last two columns a
 | Shapes | 5 | 2 | 1 |
 | Reasoning | 0 | 1 | 3 |
 
-Taught **with** exercises: 69% of past marks.
+Taught **with** exercises: 85% of past marks.
 
 ## 5. Every past question
 
@@ -388,16 +388,16 @@ Described in our own words. The papers and keys are on the [official download pa
 | 17 | MCQ | 1 | Machine learning | 2 | Possible support vectors for six points | Taught | [support-vector-machines/support-vectors-exactly](../src/app/learn/support-vector-machines/support-vectors-exactly/page.tsx) |
 | 18 | MCQ | 1 | Machine learning | 1 | Generative, discriminative or neither | Taught | [naive-bayes/generative-vs-discriminative](../src/app/learn/naive-bayes/generative-vs-discriminative/page.tsx) |
 | 19 | MCQ | 1 | Machine learning | 2 | k-means regions are convex | Taught | [k-means/hard-assignment-and-voronoi](../src/app/learn/k-means/hard-assignment-and-voronoi/page.tsx) |
-| 20 | MCQ | 1 | Machine learning | 2 | Counting naive Bayes parameters | Started | ML5 Naive Bayes by hand |
+| 20 | MCQ | 1 | Machine learning | 2 | Counting naive Bayes parameters | Taught | [naive-bayes/by-hand](../src/app/learn/naive-bayes/by-hand/page.tsx) |
 | 21 | MCQ | 1 | Programming & algorithms | 1 | Expected probes when inserting in a hash table | Taught | [programming-and-algorithms/hash-tables](../src/app/learn/programming-and-algorithms/hash-tables/page.tsx) |
-| 22 | MCQ | 1 | Machine learning | 2 | The equation Fisher's direction satisfies | Started | ML6 Linear discriminants |
-| 23 | MCQ | 1 | Search, logic, uncertainty | 2 | Combining two admissible heuristics | Missing | AI4 Heuristics you can trust |
-| 24 | MCQ | 1 | Search, logic, uncertainty | 2 | Independence read off a factorised joint | Missing | AI13 Reading independence from a graph |
-| 25 | MCQ | 1 | Search, logic, uncertainty | 1 | What alpha and beta store | Missing | AI6 Alpha-beta pruning |
+| 22 | MCQ | 1 | Machine learning | 2 | The equation Fisher's direction satisfies | Taught | [logistic-regression/linear-discriminants](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) |
+| 23 | MCQ | 1 | Search, logic, uncertainty | 2 | Combining two admissible heuristics | Taught | [search-and-reasoning/heuristics](../src/app/learn/search-and-reasoning/heuristics/page.tsx) |
+| 24 | MCQ | 1 | Search, logic, uncertainty | 2 | Independence read off a factorised joint | Taught | [search-and-reasoning/independence-from-a-graph](../src/app/learn/search-and-reasoning/independence-from-a-graph/page.tsx) |
+| 25 | MCQ | 1 | Search, logic, uncertainty | 1 | What alpha and beta store | Taught | [search-and-reasoning/alpha-beta-pruning](../src/app/learn/search-and-reasoning/alpha-beta-pruning/page.tsx) |
 | 26 | MCQ | 1 | Databases & warehousing | 2 | Set difference to check one table covers another | Taught | [databases/sets-and-division](../src/app/learn/databases/sets-and-division/page.tsx) |
 | 27 | MCQ | 1 | Databases & warehousing | 1 | z-score of one value | Taught | [data-workflow/scaling-and-transforms](../src/app/learn/data-workflow/scaling-and-transforms/page.tsx) |
 | 28 | MSQ | 1 | Programming & algorithms | 2 | Which traversals fix a full binary tree | Taught | [programming-and-algorithms/tree-traversals](../src/app/learn/programming-and-algorithms/tree-traversals/page.tsx) |
-| 29 | MSQ | 1 | Search, logic, uncertainty | 2 | Spotting tautologies | Missing | AI7 Propositional logic |
+| 29 | MSQ | 1 | Search, logic, uncertainty | 2 | Spotting tautologies | Taught | [search-and-reasoning/propositional-logic](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) |
 | 30 | NAT | 1 | Programming & algorithms | 2 | Quicksort swaps on a sorted array | Taught | [programming-and-algorithms/quicksort](../src/app/learn/programming-and-algorithms/quicksort/page.tsx) |
 | 31 | NAT | 1 | Databases & warehousing | 1 | Rows returned by a join with filters | Taught | [databases/joins-and-groups](../src/app/learn/databases/joins-and-groups/page.tsx) |
 | 32 | NAT | 1 | Programming & algorithms | 1 | Trace a double-ended queue | Taught | [programming-and-algorithms/queues-and-deques](../src/app/learn/programming-and-algorithms/queues-and-deques/page.tsx) |
@@ -410,9 +410,9 @@ Described in our own words. The papers and keys are on the [official download pa
 | 39 | MCQ | 2 | Programming & algorithms | 2 | Trace an array loop | Taught | [programming-and-algorithms/lists-sets-and-dictionaries](../src/app/learn/programming-and-algorithms/lists-sets-and-dictionaries/page.tsx) |
 | 40 | MCQ | 2 | Programming & algorithms | 2 | Recurrence for binary search | Taught | [programming-and-algorithms/linear-and-binary-search](../src/app/learn/programming-and-algorithms/linear-and-binary-search/page.tsx) |
 | 41 | MCQ | 2 | Programming & algorithms | 2 | What a recursive swap does to a list | Taught | [programming-and-algorithms/reading-recursion](../src/app/learn/programming-and-algorithms/reading-recursion/page.tsx) |
-| 42 | MCQ | 2 | Machine learning | 2 | Single-linkage merges from a distance table | Started | ML13 Hierarchical clustering |
+| 42 | MCQ | 2 | Machine learning | 2 | Single-linkage merges from a distance table | Taught | [k-means/hierarchical-clustering](../src/app/learn/k-means/hierarchical-clustering/page.tsx) |
 | 43 | MCQ | 2 | Machine learning | 2 | Weights that make two ReLU networks equal | Taught | [perceptron-to-mlp/many-equivalent-solutions](../src/app/learn/perceptron-to-mlp/many-equivalent-solutions/page.tsx) |
-| 44 | MCQ | 2 | Search, logic, uncertainty | 2 | States expanded by breadth- and depth-first search | Missing | AI1 States and uninformed search |
+| 44 | MCQ | 2 | Search, logic, uncertainty | 2 | States expanded by breadth- and depth-first search | Taught | [search-and-reasoning](../src/app/learn/search-and-reasoning/page.tsx) |
 | 45 | MCQ | 2 | Programming & algorithms | 2 | Array after two passes of three sorts | Taught | [programming-and-algorithms/simple-sorts](../src/app/learn/programming-and-algorithms/simple-sorts/page.tsx) |
 | 46 | MSQ | 2 | Databases & warehousing | 2 | Which dependencies follow from a set | Taught | [databases/functional-dependencies](../src/app/learn/databases/functional-dependencies/page.tsx) |
 | 47 | MSQ | 2 | Linear algebra | 2 | Which sets are subspaces | Taught | [math-foundations/vectors](../src/app/learn/math-foundations/vectors/page.tsx) |
@@ -422,17 +422,17 @@ Described in our own words. The papers and keys are on the [official download pa
 | 51 | MSQ | 2 | Programming & algorithms | 2 | Valid topological orders | Taught | [programming-and-algorithms/topological-order](../src/app/learn/programming-and-algorithms/topological-order/page.tsx) |
 | 52 | MSQ | 2 | Programming & algorithms | 2 | Bounds linking height, leaves and nodes | Taught | [programming-and-algorithms/binary-trees](../src/app/learn/programming-and-algorithms/binary-trees/page.tsx) |
 | 53 | MSQ | 2 | Machine learning | 1 | Which pictures are linearly separable | Taught | [perceptron-to-mlp/the-xor-problem](../src/app/learn/perceptron-to-mlp/the-xor-problem/page.tsx) |
-| 54 | MSQ | 2 | Search, logic, uncertainty | 2 | Translate an 'all except' sentence into logic | Missing | AI10 From sentences to predicate logic |
+| 54 | MSQ | 2 | Search, logic, uncertainty | 2 | Translate an 'all except' sentence into logic | Taught | [search-and-reasoning/predicate-logic](../src/app/learn/search-and-reasoning/predicate-logic/page.tsx) |
 | 55 | MSQ | 2 | Databases & warehousing | 2 | Hash index or B+ tree for a query | Taught | [databases/indexes](../src/app/learn/databases/indexes/page.tsx) |
 | 56 | NAT | 2 | Probability & statistics | 2 | Area where one uniform beats another | Taught | [math-foundations/joint-distributions](../src/app/learn/math-foundations/joint-distributions/page.tsx) |
 | 57 | NAT | 2 | Probability & statistics | 1 | Mean and variance of an exponential | Taught | [math-foundations/uniform-and-exponential](../src/app/learn/math-foundations/uniform-and-exponential/page.tsx) |
 | 58 | NAT | 2 | Probability & statistics | 2 | Bayes with a complement | Taught | [math-foundations/bayes](../src/app/learn/math-foundations/bayes/page.tsx) |
 | 59 | NAT | 2 | Probability & statistics | 2 | Conditional mean from a joint density | Taught | [math-foundations/conditional-expectation](../src/app/learn/math-foundations/conditional-expectation/page.tsx) |
 | 60 | NAT | 2 | Calculus & optimisation | 2 | Limit of a log over a square | Taught | [math-foundations/limits](../src/app/learn/math-foundations/limits/page.tsx) |
-| 61 | NAT | 2 | Linear algebra | 2 | Singular values of a rank-one matrix | Started | LA15 Singular values by hand |
+| 61 | NAT | 2 | Linear algebra | 2 | Singular values of a rank-one matrix | Taught | [math-foundations/svd](../src/app/learn/math-foundations/svd/page.tsx) |
 | 62 | NAT | 2 | Machine learning | 2 | Information gain by hand | Taught | [decision-trees/what-makes-a-good-split](../src/app/learn/decision-trees/what-makes-a-good-split/page.tsx) |
 | 63 | NAT | 2 | Machine learning | 1 | Smallest k that flips a neighbour vote | Taught | [k-nearest-neighbors/the-role-of-k](../src/app/learn/k-nearest-neighbors/the-role-of-k/page.tsx) |
-| 64 | NAT | 2 | Search, logic, uncertainty | 2 | Joint probability from a four-node network | Missing | AI12 Bayesian networks |
+| 64 | NAT | 2 | Search, logic, uncertainty | 2 | Joint probability from a four-node network | Taught | [search-and-reasoning/bayesian-networks](../src/app/learn/search-and-reasoning/bayesian-networks/page.tsx) |
 | 65 | NAT | 2 | Probability & statistics | 2 | Covariance of two coin variables | Taught | [math-foundations/independence](../src/app/learn/math-foundations/independence/page.tsx) |
 
 ### 2025
@@ -443,7 +443,7 @@ Described in our own words. The papers and keys are on the [official download pa
 | 12 | MCQ | 1 | Linear algebra | 2 | Cost of elimination on a triangular matrix | Taught | [math-foundations/gaussian-elimination](../src/app/learn/math-foundations/gaussian-elimination/page.tsx) |
 | 13 | MCQ | 1 | Linear algebra | 3 | Row sums give an eigenvalue, so a null vector | Taught | [math-foundations/eigenvectors](../src/app/learn/math-foundations/eigenvectors/page.tsx) |
 | 14 | MCQ | 1 | Calculus & optimisation | 2 | Tenth derivative at zero | Taught | [math-foundations/taylor-series](../src/app/learn/math-foundations/taylor-series/page.tsx) |
-| 15 | MCQ | 1 | Search, logic, uncertainty | 1 | Equivalent propositional forms | Missing | AI7 Propositional logic |
+| 15 | MCQ | 1 | Search, logic, uncertainty | 1 | Equivalent propositional forms | Taught | [search-and-reasoning/propositional-logic](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) |
 | 16 | MCQ | 1 | Databases & warehousing | 1 | What a lost dependency costs | Taught | [databases/splitting-tables](../src/app/learn/databases/splitting-tables/page.tsx) |
 | 17 | MCQ | 1 | Databases & warehousing | 1 | Read a nested relational algebra expression | Taught | [databases/relational-algebra](../src/app/learn/databases/relational-algebra/page.tsx) |
 | 18 | MCQ | 1 | Programming & algorithms | 2 | Linear probing by hand | Taught | [programming-and-algorithms/hash-tables](../src/app/learn/programming-and-algorithms/hash-tables/page.tsx) |
@@ -454,11 +454,11 @@ Described in our own words. The papers and keys are on the [official download pa
 | 23 | MCQ | 1 | Programming & algorithms | 1 | List extend against append | Taught | [programming-and-algorithms/lists-sets-and-dictionaries](../src/app/learn/programming-and-algorithms/lists-sets-and-dictionaries/page.tsx) |
 | 24 | MSQ | 1 | Calculus & optimisation | 2 | Which combinations stay differentiable | Taught | [math-foundations/continuity-and-differentiability](../src/app/learn/math-foundations/continuity-and-differentiability/page.tsx) |
 | 25 | MSQ | 1 | Linear algebra | 1 | Facts about orthonormal vectors | Taught | [math-foundations/orthogonal-matrices](../src/app/learn/math-foundations/orthogonal-matrices/page.tsx) |
-| 26 | MSQ | 1 | Search, logic, uncertainty | 1 | Exact or approximate inference | Missing | AI15 Inference by sampling |
+| 26 | MSQ | 1 | Search, logic, uncertainty | 1 | Exact or approximate inference | Taught | [search-and-reasoning/inference-by-sampling](../src/app/learn/search-and-reasoning/inference-by-sampling/page.tsx) |
 | 27 | MSQ | 1 | Programming & algorithms | 1 | What binary search needs | Taught | [programming-and-algorithms/linear-and-binary-search](../src/app/learn/programming-and-algorithms/linear-and-binary-search/page.tsx) |
 | 28 | MSQ | 1 | Linear algebra | 2 | Identity plus a rank-one matrix | Taught | [math-foundations/eigenvectors](../src/app/learn/math-foundations/eigenvectors/page.tsx) |
 | 29 | MSQ | 1 | Programming & algorithms | 2 | Insertion sort swaps with an unknown entry | Taught | [programming-and-algorithms/simple-sorts](../src/app/learn/programming-and-algorithms/simple-sorts/page.tsx) |
-| 30 | MSQ | 1 | Machine learning | 1 | Single against complete linkage | Started | ML13 Hierarchical clustering |
+| 30 | MSQ | 1 | Machine learning | 1 | Single against complete linkage | Taught | [k-means/hierarchical-clustering](../src/app/learn/k-means/hierarchical-clustering/page.tsx) |
 | 31 | NAT | 1 | Probability & statistics | 2 | Bayes with three boxes | Taught | [math-foundations/bayes](../src/app/learn/math-foundations/bayes/page.tsx) |
 | 32 | NAT | 1 | Calculus & optimisation | 2 | Limit at infinity with a square root | Taught | [math-foundations/limits](../src/app/learn/math-foundations/limits/page.tsx) |
 | 33 | NAT | 1 | Databases & warehousing | 1 | Rows above a nested maximum | Taught | [databases/nested-queries](../src/app/learn/databases/nested-queries/page.tsx) |
@@ -471,10 +471,10 @@ Described in our own words. The papers and keys are on the [official download pa
 | 40 | MCQ | 2 | Probability & statistics | 2 | Normal approximation to a binomial | Taught | [statistical-inference/z-tests](../src/app/learn/statistical-inference/z-tests/page.tsx) |
 | 41 | MCQ | 2 | Probability & statistics | 3 | Rounding down an exponential | Taught | [math-foundations/uniform-and-exponential](../src/app/learn/math-foundations/uniform-and-exponential/page.tsx) |
 | 42 | MCQ | 2 | Machine learning | 2 | Gradients through a small ReLU network | Taught | [backpropagation/the-backward-pass](../src/app/learn/backpropagation/the-backward-pass/page.tsx) |
-| 43 | MCQ | 2 | Search, logic, uncertainty | 3 | Leaf values that trigger alpha-beta cuts | Missing | AI6 Alpha-beta pruning |
-| 44 | MCQ | 2 | Search, logic, uncertainty | 2 | A* expansion order | Missing | AI3 Greedy search and A* |
+| 43 | MCQ | 2 | Search, logic, uncertainty | 3 | Leaf values that trigger alpha-beta cuts | Taught | [search-and-reasoning/alpha-beta-pruning](../src/app/learn/search-and-reasoning/alpha-beta-pruning/page.tsx) |
+| 44 | MCQ | 2 | Search, logic, uncertainty | 2 | A* expansion order | Taught | [search-and-reasoning/greedy-and-a-star](../src/app/learn/search-and-reasoning/greedy-and-a-star/page.tsx) |
 | 45 | MCQ | 2 | Probability & statistics | 1 | At least one, by the complement | Taught | [statistical-inference/many-comparisons](../src/app/learn/statistical-inference/many-comparisons/page.tsx) |
-| 46 | MCQ | 2 | Databases & warehousing | 2 | Rows from GROUP BY CUBE | Missing | DB20 Cubes and concept hierarchies |
+| 46 | MCQ | 2 | Databases & warehousing | 2 | Rows from GROUP BY CUBE | Taught | [databases/cubes](../src/app/learn/databases/cubes/page.tsx) |
 | 47 | MCQ | 2 | Programming & algorithms | 2 | Trace a loop over Python sets | Taught | [programming-and-algorithms/lists-sets-and-dictionaries](../src/app/learn/programming-and-algorithms/lists-sets-and-dictionaries/page.tsx) |
 | 48 | MSQ | 2 | Machine learning | 1 | Properties of ReLU | Taught | [activation-functions/relu](../src/app/learn/activation-functions/relu/page.tsx) |
 | 49 | MSQ | 2 | Calculus & optimisation | 2 | Cubic on a closed interval | Taught | [math-foundations/optimising-on-an-interval](../src/app/learn/math-foundations/optimising-on-an-interval/page.tsx) |
@@ -483,7 +483,7 @@ Described in our own words. The papers and keys are on the [official download pa
 | 52 | MSQ | 2 | Linear algebra | 3 | A matrix that keeps every length | Taught | [math-foundations/orthogonal-matrices](../src/app/learn/math-foundations/orthogonal-matrices/page.tsx) |
 | 53 | MSQ | 2 | Machine learning | 2 | Hard-margin SVM on four points | Taught | [support-vector-machines/the-maximum-margin-hyperplane](../src/app/learn/support-vector-machines/the-maximum-margin-hyperplane/page.tsx) |
 | 54 | MSQ | 2 | Probability & statistics | 1 | Mean and variance of a proportion | Taught | [statistical-inference/estimators-and-bias](../src/app/learn/statistical-inference/estimators-and-bias/page.tsx) |
-| 55 | MSQ | 2 | Machine learning | 2 | Nearest-mean classifier is linear | Started | ML6 Linear discriminants |
+| 55 | MSQ | 2 | Machine learning | 2 | Nearest-mean classifier is linear | Taught | [logistic-regression/linear-discriminants](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) |
 | 56 | MSQ | 2 | Databases & warehousing | 2 | Keys, foreign keys and NULL | Taught | [databases/keys-and-null](../src/app/learn/databases/keys-and-null/page.tsx) |
 | 57 | MSQ | 2 | Databases & warehousing | 2 | Candidate keys and BCNF | Taught | [databases/finding-keys](../src/app/learn/databases/finding-keys/page.tsx) |
 | 58 | MSQ | 2 | Programming & algorithms | 3 | Edges a shortest path rules out | Taught | [programming-and-algorithms/graphs-and-paths](../src/app/learn/programming-and-algorithms/graphs-and-paths/page.tsx) |
@@ -501,42 +501,42 @@ Described in our own words. The papers and keys are on the [official download pa
 |---|---|---|---|---|---|---|---|
 | 11 | MCQ | 1 | Machine learning | 1 | Angle between two components | Taught | [pca/eigenvectors](../src/app/learn/pca/eigenvectors/page.tsx) |
 | 12 | MCQ | 1 | Machine learning | 1 | Splits in leave-one-out | Taught | [model-selection/how-many-folds](../src/app/learn/model-selection/how-many-folds/page.tsx) |
-| 13 | MCQ | 1 | Search, logic, uncertainty | 1 | Which search is not uninformed | Missing | AI1 States and uninformed search |
-| 14 | MCQ | 1 | Search, logic, uncertainty | 2 | Spot the wrong translation into logic | Missing | AI10 From sentences to predicate logic |
+| 13 | MCQ | 1 | Search, logic, uncertainty | 1 | Which search is not uninformed | Taught | [search-and-reasoning](../src/app/learn/search-and-reasoning/page.tsx) |
+| 14 | MCQ | 1 | Search, logic, uncertainty | 2 | Spot the wrong translation into logic | Taught | [search-and-reasoning/predicate-logic](../src/app/learn/search-and-reasoning/predicate-logic/page.tsx) |
 | 15 | MCQ | 1 | Programming & algorithms | 2 | Expected-time recurrence for quicksort | Taught | [programming-and-algorithms/quicksort](../src/app/learn/programming-and-algorithms/quicksort/page.tsx) |
 | 16 | MCQ | 1 | Programming & algorithms | 2 | Mutable default argument | Taught | [programming-and-algorithms](../src/app/learn/programming-and-algorithms/page.tsx) |
 | 17 | MCQ | 1 | Databases & warehousing | 2 | All candidate keys from a dependency cycle | Taught | [databases/finding-keys](../src/app/learn/databases/finding-keys/page.tsx) |
-| 18 | MCQ | 1 | Databases & warehousing | 1 | Drill-down or roll-up | Missing | DB20 Cubes and concept hierarchies |
+| 18 | MCQ | 1 | Databases & warehousing | 1 | Drill-down or roll-up | Taught | [databases/cubes](../src/app/learn/databases/cubes/page.tsx) |
 | 19 | MCQ | 1 | Probability & statistics | 2 | Random subset with an even product | Taught | [math-foundations/shares-and-overlaps](../src/app/learn/math-foundations/shares-and-overlaps/page.tsx) |
 | 20 | MCQ | 1 | Probability & statistics | 2 | Positive solutions among non-negative ones | Taught | [math-foundations/shares-and-overlaps](../src/app/learn/math-foundations/shares-and-overlaps/page.tsx) |
 | 21 | MCQ | 1 | Linear algebra | 2 | High power of a rotation | Taught | [math-foundations/orthogonal-matrices](../src/app/learn/math-foundations/orthogonal-matrices/page.tsx) |
 | 22 | MCQ | 1 | Linear algebra | 2 | Plane through a ball | Taught | [math-foundations/projections](../src/app/learn/math-foundations/projections/page.tsx) |
-| 23 | MSQ | 1 | Machine learning | 1 | Match tasks to algorithms | Started | ML6 Linear discriminants |
-| 24 | MSQ | 1 | Search, logic, uncertainty | 2 | What entailment means | Missing | AI8 Models and entailment |
+| 23 | MSQ | 1 | Machine learning | 1 | Match tasks to algorithms | Taught | [logistic-regression/linear-discriminants](../src/app/learn/logistic-regression/linear-discriminants/page.tsx) |
+| 24 | MSQ | 1 | Search, logic, uncertainty | 2 | What entailment means | Taught | [search-and-reasoning/models-and-entailment](../src/app/learn/search-and-reasoning/models-and-entailment/page.tsx) |
 | 25 | MSQ | 1 | Programming & algorithms | 2 | Rebuild a tree from two traversals | Taught | [programming-and-algorithms/tree-traversals](../src/app/learn/programming-and-algorithms/tree-traversals/page.tsx) |
 | 26 | MSQ | 1 | Databases & warehousing | 1 | Operations that cannot break a foreign key | Taught | [databases/keys-and-null](../src/app/learn/databases/keys-and-null/page.tsx) |
 | 27 | MSQ | 1 | Calculus & optimisation | 2 | Cubic on a half-open interval | Taught | [math-foundations/optimising-on-an-interval](../src/app/learn/math-foundations/optimising-on-an-interval/page.tsx) |
 | 28 | MSQ | 1 | Probability & statistics | 2 | t with one degree of freedom against the normal | Taught | [statistical-inference/students-t](../src/app/learn/statistical-inference/students-t/page.tsx) |
 | 29 | NAT | 1 | Machine learning | 1 | One gradient step | Taught | [math-foundations/gradient-descent](../src/app/learn/math-foundations/gradient-descent/page.tsx) |
-| 30 | NAT | 1 | Search, logic, uncertainty | 1 | Best opening move by minimax | Missing | AI5 Minimax |
+| 30 | NAT | 1 | Search, logic, uncertainty | 1 | Best opening move by minimax | Taught | [search-and-reasoning/minimax](../src/app/learn/search-and-reasoning/minimax/page.tsx) |
 | 31 | NAT | 1 | Programming & algorithms | 1 | Most comparisons in a binary search | Taught | [programming-and-algorithms/linear-and-binary-search](../src/app/learn/programming-and-algorithms/linear-and-binary-search/page.tsx) |
 | 32 | NAT | 1 | Databases & warehousing | 2 | Pointers that fit in a B+ tree node | Taught | [databases/b-plus-trees](../src/app/learn/databases/b-plus-trees/page.tsx) |
 | 33 | NAT | 1 | Probability & statistics | 3 | Functions that undo themselves | Taught | [math-foundations/counting](../src/app/learn/math-foundations/counting/page.tsx) |
 | 34 | NAT | 1 | Probability & statistics | 1 | Memoryless exponential | Taught | [math-foundations/uniform-and-exponential](../src/app/learn/math-foundations/uniform-and-exponential/page.tsx) |
 | 35 | NAT | 1 | Calculus & optimisation | 1 | Product of two geometric series | Taught | [math-foundations/taylor-series](../src/app/learn/math-foundations/taylor-series/page.tsx) |
-| 36 | MCQ | 2 | Machine learning | 1 | First merge by Manhattan distance | Started | ML13 Hierarchical clustering |
+| 36 | MCQ | 2 | Machine learning | 1 | First merge by Manhattan distance | Taught | [k-means/hierarchical-clustering](../src/app/learn/k-means/hierarchical-clustering/page.tsx) |
 | 37 | MCQ | 2 | Machine learning | 1 | What a ridge penalty does | Taught | [regularized-regression/ridge-regression](../src/app/learn/regularized-regression/ridge-regression/page.tsx) |
-| 38 | MCQ | 2 | Search, logic, uncertainty | 2 | Encode 'only if' in propositional logic | Missing | AI7 Propositional logic |
+| 38 | MCQ | 2 | Search, logic, uncertainty | 2 | Encode 'only if' in propositional logic | Taught | [search-and-reasoning/propositional-logic](../src/app/learn/search-and-reasoning/propositional-logic/page.tsx) |
 | 39 | MCQ | 2 | Programming & algorithms | 2 | Count the calls in a double recursion | Taught | [programming-and-algorithms/reading-recursion](../src/app/learn/programming-and-algorithms/reading-recursion/page.tsx) |
 | 40 | MCQ | 2 | Programming & algorithms | 2 | Reachability is the same for both searches | Taught | [programming-and-algorithms/breadth-first-search](../src/app/learn/programming-and-algorithms/breadth-first-search/page.tsx) |
 | 41 | MCQ | 2 | Databases & warehousing | 3 | Insert into a full B+ tree | Taught | [databases/b-plus-trees](../src/app/learn/databases/b-plus-trees/page.tsx) |
 | 42 | MCQ | 2 | Databases & warehousing | 2 | Evaluate a two-table algebra expression | Taught | [databases/relational-algebra](../src/app/learn/databases/relational-algebra/page.tsx) |
-| 43 | MCQ | 2 | Databases & warehousing | 2 | Cuboids from concept hierarchies | Missing | DB20 Cubes and concept hierarchies |
+| 43 | MCQ | 2 | Databases & warehousing | 2 | Cuboids from concept hierarchies | Taught | [databases/cubes](../src/app/learn/databases/cubes/page.tsx) |
 | 44 | MCQ | 2 | Probability & statistics | 3 | Variance of a product of independents | Taught | [math-foundations/independence](../src/app/learn/math-foundations/independence/page.tsx) |
 | 45 | MCQ | 2 | Probability & statistics | 3 | Poisson sum seen as a central limit | Taught | [math-foundations/lln-and-clt](../src/app/learn/math-foundations/lln-and-clt/page.tsx) |
 | 46 | MCQ | 2 | Linear algebra | 2 | Angle from a sum of eigenvalues | Taught | [math-foundations/eigenvectors](../src/app/learn/math-foundations/eigenvectors/page.tsx) |
 | 47 | MSQ | 2 | Machine learning | 2 | Accuracy, precision and recall from counts | Taught | [evaluation/precision-recall-and-f1](../src/app/learn/evaluation/precision-recall-and-f1/page.tsx) |
-| 48 | MSQ | 2 | Search, logic, uncertainty | 2 | Quantifier statements that fail | Missing | AI11 Quantifiers |
+| 48 | MSQ | 2 | Search, logic, uncertainty | 2 | Quantifier statements that fail | Taught | [search-and-reasoning/quantifiers](../src/app/learn/search-and-reasoning/quantifiers/page.tsx) |
 | 49 | MSQ | 2 | Programming & algorithms | 2 | Comparisons in bubble and insertion sort | Taught | [programming-and-algorithms/simple-sorts](../src/app/learn/programming-and-algorithms/simple-sorts/page.tsx) |
 | 50 | MSQ | 2 | Programming & algorithms | 2 | Closures that share or do not share a list | Taught | [programming-and-algorithms/scope-and-closures](../src/app/learn/programming-and-algorithms/scope-and-closures/page.tsx) |
 | 51 | MSQ | 2 | Databases & warehousing | 2 | SQL for the size of each person's team | Taught | [databases/joins-and-groups](../src/app/learn/databases/joins-and-groups/page.tsx) |

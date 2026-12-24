@@ -16,8 +16,7 @@ export default function SplinesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Piecewise: splines</>}
         intro={<>
           Splines take the local idea to its natural conclusion: instead of one curve over the whole range, fit
@@ -121,8 +120,8 @@ export default function SplinesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/radial-basis-functions", label: <>← Radial basis functions</> }}
-          next={{ href: "/learn/polynomial-regression/natural-and-smoothing-splines", label: <>Next up · Natural &amp; smoothing splines →</> }}
+          prev={{ href: "/learn/polynomial-regression/radial-basis-functions", label: "Radial basis functions" }}
+          next={{ href: "/learn/polynomial-regression/natural-and-smoothing-splines", label: "Natural & smoothing splines" }}
         />
       </div>
     </article>

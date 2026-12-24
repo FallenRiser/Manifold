@@ -19,7 +19,7 @@ export const metadata = {
     "Smaller on the left, larger on the right, at every node. Searching, inserting and deleting, why the arrival order decides the height, and how to tell a real search path from a fake one. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -28,8 +28,7 @@ export default function SearchTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Core idea"]}
         title={<>Binary search trees</>}
         intro={<>You find a name in a phone book by opening it somewhere and asking: before or after this page? A search tree is a pile of names stored as exactly
           those questions.</>}
@@ -63,20 +62,20 @@ export default function SearchTreesPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>Seven keys arrive already sorted: 2, 4, 6, 8, 10, 12, 14. In the tree they build, how many looks can one search take?</>}
           options={["3", "4", "7", "14"]}
           nudge="Locked in. Choose “sorted” in the lab, then look for 15."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Look for 9 in all four trees. The keys are the same, so why does the number of looks change? Then empty the tree and find an order of your own
             with height 4.</>}
           insight={<>The bar is the gap where your key could still be. Each look cuts it at the key it meets. A root in the middle cuts off half. Sorted keys cut off
             one at a time, and the tree is just a list, standing up. The first arrivals matter most, because everyone after them has to walk past.</>}
         >
-          <SearchTreeLab accent={SKY} />
+          <SearchTreeLab accent={IRIS} />
         </LabFrame>
 
         <h2>Who arrives first decides the shape</h2>
@@ -111,7 +110,7 @@ export default function SearchTreesPage() {
           &ldquo;above 30&rdquo;, for good.
         </p>
 
-        <Callout color={SKY} title="Checking each child isn't enough">
+        <Callout color={IRIS} title="Checking each child isn't enough">
           <p style={{ marginBottom: 0 }}>
             A common wrong test asks, at each node, only whether the left child is smaller and the right child is larger. A 25 can sit happily to the right
             of a 12 and still be on the wrong side of a 20 further up. Pass the window down instead, or read the inorder and see if it&rsquo;s sorted.
@@ -215,7 +214,7 @@ export default function SearchTreesPage() {
           trap={<>Multiplying <M>{r`2 \times 1`}</M> and stopping. The sides don&rsquo;t have to arrive one after the other.</>}
         />
 
-        <Proof title="sorted inorder, and why the next key always fits" color={SKY}>
+        <Proof title="sorted inorder, and why the next key always fits" color={IRIS}>
           <p>
             <strong>The rule gives a sorted inorder.</strong> For one node it&rsquo;s clear. In a larger tree, the left side comes out sorted and the right side comes
             out sorted, because both are smaller search trees. Every key on the left is below the root and every key on the right is above it, so{" "}
@@ -242,11 +241,11 @@ export default function SearchTreesPage() {
           All four are about arrival orders, and all four look like they need every order tried. Ask instead which keys can affect the outcome at all. Usually it&rsquo;s a
           handful, and only who comes first among them matters.
         </p>
-        <Practice accent={SKY} problems={BST_PROBLEMS} />
+        <Practice accent={IRIS} problems={BST_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/tree-traversals", label: <>← Tree traversals</> }}
-          next={{ href: "/learn/programming-and-algorithms/heaps", label: <>Next up · Heaps →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/tree-traversals", label: "Tree traversals" }}
+          next={{ href: "/learn/programming-and-algorithms/heaps", label: "Heaps" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Use a different feature for the question on each row, and you get the <Link href="/learn/k-nearest-neighbors/k-d-trees" style={link}>k-d tree</Link>, which

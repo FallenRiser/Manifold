@@ -17,8 +17,7 @@ export default function UnionBoundPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>The union bound argument</>}
         intro={<>The previous page left us stuck: the guarantee we have covers a hypothesis fixed in advance, and the
           hypothesis we care about was chosen by looking at the data. The repair is almost embarrassingly simple, and
@@ -98,7 +97,7 @@ export default function UnionBoundPage() {
 
         <h2>Reading the price tag</h2>
         <p>
-          The result of that derivation is the first real generalization bound in this track:
+          The result of that derivation is the first real generalisation bound in this track:
         </p>
         <MathBlock>{String.raw`\varepsilon(M, n, \delta) \;=\; \sqrt{\frac{\ln M + \ln(2/\delta)}{2n}}`}</MathBlock>
         <p>
@@ -126,7 +125,7 @@ export default function UnionBoundPage() {
           gets touched once.
         </p>
 
-        <Callout color={ORCHID} title={<>The trap this formalizes</>}>
+        <Callout color={ORCHID} title={<>The trap this formalises</>}>
           &ldquo;We tried a few thresholds on the test set and picked the best&rdquo; is a union bound over
           thresholds — usually harmless, since <M>{String.raw`\ln M`}</M> is small. &ldquo;We ran a neural
           architecture search over 50,000 configurations and reported the winner&rsquo;s test score&rdquo; is a union
@@ -150,8 +149,8 @@ export default function UnionBoundPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/no-free-lunch", label: <>← No free lunch</> }}
-          next={{ href: "/learn/learning-theory/finite-hypothesis-classes", label: <>Next up · Finite hypothesis classes →</> }}
+          prev={{ href: "/learn/learning-theory/no-free-lunch", label: "No free lunch" }}
+          next={{ href: "/learn/learning-theory/finite-hypothesis-classes", label: "Finite hypothesis classes" }}
         />
       </div>
     </article>

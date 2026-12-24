@@ -9,7 +9,7 @@ import CGridLab from "@/components/labs/CGridLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "A plateau with cliffs — Manifold",
+  title: "Choosing C and gamma — Manifold",
   description:
     "What the C × gamma grid actually looks like, what tuning it honestly buys once features are scaled, why the best cell of a grid search always flatters itself, and how to choose from a flat top.",
 };
@@ -136,9 +136,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 16 minutes"
-        title={<>A plateau with cliffs</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Choosing C and gamma</>}
         intro={<>An rbf SVM has two numbers you choose before it sees any data. The usual advice
           is to search a grid of them. This page looks at the whole grid instead of just its
           winner. It turns out to be mostly a flat plateau with cliffs on two sides, and the
@@ -395,14 +394,8 @@ f(x) \;=\; \sum_i \alpha_i\, y_i\, e^{-\gamma \lVert x - x_i\rVert^2} \;+\; b \\
       </div>
 
       <PrevNext
-        prev={{
-          label: "Scaling, and why an SVM can't skip it",
-          href: "/learn/support-vector-machines/scaling-and-why-an-svm-cannot-skip-it",
-        }}
-        next={{
-          label: "Multi-class: one-vs-one & one-vs-rest",
-          href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest",
-        }}
+        prev={{ href: "/learn/support-vector-machines/scaling-and-why-an-svm-cannot-skip-it", label: "Scaling, and why an SVM can't skip it" }}
+        next={{ href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest", label: "Multi-class: one-vs-one & one-vs-rest" }}
       />
     </article>
   );

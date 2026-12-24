@@ -20,8 +20,7 @@ export default function DesigningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Choosing & designing", color: CORAL }, { label: "Tier 2→3", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Designing a new one</>}
         intro={<>The point of learning the property space is that you can work backwards from it. Here is the
           procedure, run for real on the function a reinforcement-learning search took thousands of GPU-hours to
@@ -199,8 +198,8 @@ export default function DesigningPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-output-layer", label: <>← The output layer is a different question</> }}
-          next={{ href: "/learn/activation-functions/the-activation-playbook", label: <>Next up · The activation playbook →</> }}
+          prev={{ href: "/learn/activation-functions/the-output-layer", label: "The output layer is a different question" }}
+          next={{ href: "/learn/activation-functions/the-activation-playbook", label: "The activation playbook" }}
         />
       </div>
     </article>

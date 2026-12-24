@@ -1,7 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
 import { GuessSlider } from "@/components/capstone/GuessSlider";
 import { WorkOrder, TransferBox, PlaybookRule } from "@/components/capstone/warehouse";
 import { WAREHOUSE_SETUP } from "@/lib/runtimeSetup";
@@ -18,8 +17,7 @@ export default function Baselines() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 2 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 2 · Lock the harness"]}
         title={<>Baselines: the number to beat</>}
         intro={<>
           A learned agent&rsquo;s score means nothing on its own. Before we train anything we establish two
@@ -157,8 +155,8 @@ hand-coded   |  -3560.04       3.2%   110.50   246.5`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/what-success-means", label: <>← What counts as success?</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/the-oracle", label: <>Next up · The oracle: knowing your ceiling →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/what-success-means", label: "What counts as success?" }}
+          next={{ href: "/learn/warehouse-robot-capstone/the-oracle", label: "The oracle: knowing your ceiling" }}
         />
       </div>
     </article>

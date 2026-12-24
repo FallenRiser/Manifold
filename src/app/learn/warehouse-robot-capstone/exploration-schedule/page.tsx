@@ -20,8 +20,7 @@ export default function ExplorationSchedule() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 4 · Make it work", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 4 · Make it work"]}
         title={<>The exploration schedule</>}
         intro={<>
           The lottery that ended Act 3 — good route or bad route, decided by luck — was never really about the
@@ -143,8 +142,8 @@ anneal 1.0 -> 0.05  | 21.10    10/10       0`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/the-step-size", label: <>← The step size α</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/optimism-and-initialisation", label: <>Next up · Optimism and initialisation →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/the-step-size", label: "The step size α" }}
+          next={{ href: "/learn/warehouse-robot-capstone/optimism-and-initialisation", label: "Optimism and initialisation" }}
         />
       </div>
     </article>

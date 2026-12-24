@@ -25,8 +25,7 @@ export default function LeakyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The ReLU family", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The leaky answers</>}
         intro={<>If the problem is a derivative of exactly zero, the fix writes itself: make it not exactly zero.
           Three functions do this in three ways, and the honest report is that they solve the stated problem
@@ -200,8 +199,8 @@ export default function LeakyPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/dying-relu", label: <>← Dying ReLU</> }}
-          next={{ href: "/learn/activation-functions/selu", label: <>Next up · SELU &amp; self-normalising nets →</> }}
+          prev={{ href: "/learn/activation-functions/dying-relu", label: "Dying ReLU" }}
+          next={{ href: "/learn/activation-functions/selu", label: "SELU & self-normalising nets" }}
         />
       </div>
     </article>

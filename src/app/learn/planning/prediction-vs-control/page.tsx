@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -17,7 +16,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function PredictionVsControl() {
   const code = `import numpy as np
@@ -40,8 +38,7 @@ show(V)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Prediction vs <em>control</em></>}
         intro={<>Dynamic programming answers two different questions, and it is worth being crisp about which is
           which. One is a measurement; the other is a search. The last track spent all its energy on the
@@ -139,8 +136,8 @@ show(V)`;
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning", label: <>← Planning with a map</> }}
-          next={{ href: "/learn/planning/evaluation-and-improvement", label: <>Next · Evaluation and improvement →</> }}
+          prev={{ href: "/learn/planning", label: "Planning with a map" }}
+          next={{ href: "/learn/planning/evaluation-and-improvement", label: "Evaluation and improvement" }}
         />
       </div>
     </article>

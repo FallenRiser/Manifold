@@ -31,8 +31,7 @@ export default function RegressionCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Case study"]}
         title={<>Case: a regression tree, end to end</>}
         intro={<>
           The Titanic case was classification; this one is regression, on the California housing data behind the
@@ -120,7 +119,7 @@ AveOccup     +0.224`}</CodeOutput>
             {
               q: <>The tree's predictions never exceeded 5.00, the training maximum. What property is this?</>,
               options: [
-                "A rounding artifact",
+                "A rounding artefact",
                 "No extrapolation — a leaf predicts the mean of its training targets, which can't exceed the largest one",
                 "The Gini criterion",
               ],
@@ -151,8 +150,8 @@ AveOccup     +0.224`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/case-a-titanic", label: <>← Case: predicting who survived</> }}
-          next={{ href: "/learn/random-forests", label: <>Next track · Random forests →</> }}
+          prev={{ href: "/learn/decision-trees/case-a-titanic", label: "Case: predicting who survived" }}
+          next={{ href: "/learn/random-forests", label: "Random forests", lead: "Next track:" }}
         />
       </div>
     </article>

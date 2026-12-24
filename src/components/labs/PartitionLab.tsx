@@ -44,7 +44,7 @@ function sortTree(v: number[], lo: number, hi: number, rule: number): { t?: Tree
   return { t: { v: String(p), l: a.t, r: b.t }, looks: hi - lo + a.looks + b.looks, deep: 1 + Math.max(a.deep, b.deep) };
 }
 
-export function PartitionLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function PartitionLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [list, setList] = useState(0);
   const [rule, setRule] = useState(0);
   const [k, setK] = useState(4);

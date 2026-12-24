@@ -18,9 +18,8 @@ export default function DualProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 16 minutes"
-        title={<>The problem, inside out</>}
+        chips={["Classification", "Theory"]}
+        title={<>The dual problem</>}
         intro={<>Page 9 built a Lagrangian and found conditions the answer has to satisfy. Two of
           those conditions say what <M>{String.raw`w`}</M> and the slack must be — so they can be
           substituted straight back in. Do that and every primal variable cancels, leaving a
@@ -245,14 +244,8 @@ export default function DualProblemPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "Lagrangian duality & the KKT conditions",
-          href: "/learn/support-vector-machines/lagrangian-duality-and-kkt",
-        }}
-        next={{
-          label: "Support vectors, exactly",
-          href: "/learn/support-vector-machines/support-vectors-exactly",
-        }}
+        prev={{ href: "/learn/support-vector-machines/lagrangian-duality-and-kkt", label: "Lagrangian duality & the KKT conditions" }}
+        next={{ href: "/learn/support-vector-machines/support-vectors-exactly", label: "Support vectors, exactly" }}
       />
     </article>
   );

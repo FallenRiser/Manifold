@@ -40,8 +40,7 @@ export default function TransformationsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Fixing", color: "var(--brand)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Transformations</>}
         intro={<>
           You don't always have to switch to a complex non-linear model. Sometimes,
@@ -86,7 +85,7 @@ export default function TransformationsPage() {
             body="A 1% increase in x is associated with a β₁% increase in y (this is pure elasticity)." color="var(--good)" />
         </div>
 
-        <h2>The Box-Cox Transformation</h2>
+        <h2>The Box–Cox transformation</h2>
         <p>
           What if log isn't quite right? What if you need a square root, or an
           inverse transformation? The <strong>Box-Cox transformation</strong>
@@ -121,7 +120,10 @@ export default function TransformationsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/cross-validation-bias-variance", label: <>← Cross-validation & bias–variance</> }} next={{ href: "/learn/linear-regression/weighted-least-squares", label: <>Next up · Weighted least squares →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/cross-validation-bias-variance", label: "Cross-validation & bias–variance" }}
+          next={{ href: "/learn/linear-regression/weighted-least-squares", label: "Weighted least squares" }}
+        />
       </div>
     </article>
   );

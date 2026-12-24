@@ -5,15 +5,14 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "The full path & warm starts — Manifold",
   description:
-    "Computing the whole regularization path costs little more than a single fit, thanks to warm starts and the path's smoothness. That efficiency is why CV over hundreds of λ values is practical.",
+    "Computing the whole regularisation path costs little more than a single fit, thanks to warm starts and the path's smoothness. That efficiency is why CV over hundreds of λ values is practical.",
 };
 
 export default function FullPathPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The full path & warm starts</>}
         intro={<>
           Cross-validating over a hundred values of λ sounds expensive. It isn&rsquo;t — the trick is to never solve
@@ -24,7 +23,7 @@ export default function FullPathPage() {
       <div className="lesson">
         <h2>Warm starts: reuse the last solution</h2>
         <p>
-          Solve the penalized problem along a grid of λ values from <strong>strong to weak</strong>. The
+          Solve the penalised problem along a grid of λ values from <strong>strong to weak</strong>. The
           solution changes only a little between adjacent λ, so initialise each fit from the previous solution
           rather than from zero — a <strong>warm start</strong>. The solver then needs just a few iterations to
           nudge to the new optimum instead of converging from scratch. Across the whole grid, the total work is
@@ -62,7 +61,10 @@ export default function FullPathPage() {
         <h2>Compute the path efficiently</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: <>← Cross-validating the penalty</> }} next={{ href: "/learn/regularized-regression/which-when", label: <>Next up · Ridge vs Lasso vs Elastic-net: which when →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: "Cross-validating the penalty" }}
+          next={{ href: "/learn/regularized-regression/which-when", label: "Ridge vs Lasso vs Elastic-net: which when" }}
+        />
       </div>
     </article>
   );

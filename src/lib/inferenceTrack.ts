@@ -1,7 +1,7 @@
 import type { TrackChapter } from "@/lib/linearRegressionTrack";
 
 // Statistical inference — the Foundations track for "is this number real?". Accent = amber
-// --c-fundamentals, beside Math foundations. Plan and authority: docs/statistical-inference-plan.md.
+// --c-inference, beside Math foundations. Plan and authority: docs/statistical-inference-plan.md.
 //
 // One running world for the whole track (INFERENCE_SETUP): 100,000 future cases with the true
 // accuracies known, so every interval and test can be checked against the truth it is estimating.

@@ -13,8 +13,7 @@ export default function BisectingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Variants", color: "var(--c-metrics)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Bisecting k-means</>}
         intro={<>
           Instead of placing all <em>k</em> centroids at once, build the clustering one split at a time. The
@@ -78,7 +77,10 @@ export default function BisectingPage() {
         <h2>The split loop</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/kernel-and-spherical", label: <>← Kernel &amp; spherical k-means</> }} next={{ href: "/learn/k-means/k-means-as-em", label: <>Next up · k-means as EM (link to GMM) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/kernel-and-spherical", label: "Kernel & spherical k-means" }}
+          next={{ href: "/learn/k-means/k-means-as-em", label: "k-means as EM (link to GMM)" }}
+        />
       </div>
     </article>
   );

@@ -19,8 +19,7 @@ export default function L2PenaltyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Weight decay", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The L2 penalty on weights</>}
         intro={<>The first regulariser every textbook reaches for is the simplest one to write down:
           add a term to the loss that grows with the size of the weights. The optimiser, now trying to
@@ -254,8 +253,8 @@ export default function L2PenaltyPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/when-to-regularise", label: <>&#8592; When to regularise</> }}
-          next={{ href: "/learn/nn-regularisation/weight-decay-vs-l2", label: <>Next up &middot; Weight decay is not L2 regularisation &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/when-to-regularise", label: "When to regularise and when not to" }}
+          next={{ href: "/learn/nn-regularisation/weight-decay-vs-l2", label: "Weight decay is not L2 regularisation" }}
         />
       </div>
     </article>

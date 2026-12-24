@@ -48,8 +48,7 @@ export default function EDAPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "2 · Understand the data", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 2 · Understand the data"]}
         title={<>EDA: distributions & signal</>}
         intro={<>
           Exploration has two jobs: find the signal, and find what&rsquo;s broken. This page is the signal; the next is
@@ -112,14 +111,17 @@ export default function EDAPage() {
           correlation buries it.
         </p>
 
-        <Callout color="var(--c-housing)" title={<>What EDA already told us about modeling</>}>
+        <Callout color="var(--c-housing)" title={<>What EDA already told us about modelling</>}>
           Before fitting anything: income gives a clean linear backbone, the target is censored at the top,
             and geography is the biggest signal but is non-linear and only weakly <em>linearly</em> correlated.
             That single paragraph predicts the entire shape of this project — a decent linear baseline, a known
             cap bias, and large gains waiting from spatial features and a non-linear model.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/framing", label: <>← Framing the problem</> }} next={{ href: "/learn/california-housing-capstone/data-quality", label: <>Next up · Data quality &amp; cleaning →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/framing", label: "Framing the problem" }}
+          next={{ href: "/learn/california-housing-capstone/data-quality", label: "Data quality & cleaning" }}
+        />
       </div>
     </article>
   );

@@ -51,8 +51,7 @@ export default function IntegralsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "From the beginning", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Beginner"]}
         title={<>Integrals you need for probability</>}
         intro={<>Draw <M>{r`1/x`}</M> and <M>{r`1/x^2`}</M> and you can hardly tell them apart. Both sink towards zero and never arrive. But the area
           under one of them stops growing, and the area under the other never does.</>}
@@ -269,8 +268,8 @@ export default function IntegralsPage() {
         <Practice accent={LIME} problems={INTEGRAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/optimising-on-an-interval", label: <>← Optimising over an interval</> }}
-          next={{ href: "/learn/math-foundations/gradients", label: <>Next up · Gradients &amp; partial derivatives →</> }}
+          prev={{ href: "/learn/math-foundations/optimising-on-an-interval", label: "Optimising over an interval" }}
+          next={{ href: "/learn/math-foundations/gradients", label: "Gradients & partial derivatives" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <Link href="/learn/math-foundations/densities" style={link}>densities</Link>, where every probability is an area under a

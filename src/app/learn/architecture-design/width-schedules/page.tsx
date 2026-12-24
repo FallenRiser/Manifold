@@ -3,7 +3,7 @@ import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { Dumbbell } from "@/components/figures/Dumbbell";
-import { NetworkDiagram, NetworkPair } from "@/components/figures/arch/NetworkDiagram";
+import { NetworkPair } from "@/components/figures/arch/NetworkDiagram";
 import { SCHEDULES } from "@/components/figures/arch/data";
 
 export const metadata = {
@@ -35,11 +35,7 @@ export default function WidthSchedulesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Spending parameters", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Funnel, constant, or inverted?</>}
         intro={<>Once you have decided on depth, a second question appears: should the layers get narrower toward
           the output, stay the same width throughout, or get wider? This is the &ldquo;width schedule&rdquo;
@@ -279,8 +275,8 @@ export default function WidthSchedulesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-grid", label: <>&larr; The depth &times; width grid</> }}
-          next={{ href: "/learn/architecture-design/memory-and-compute", label: <>Next up &middot; Memory and compute budgets &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/the-grid", label: "The depth × width grid" }}
+          next={{ href: "/learn/architecture-design/memory-and-compute", label: "Memory and compute budgets" }}
         />
       </div>
     </article>

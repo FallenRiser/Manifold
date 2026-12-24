@@ -34,11 +34,7 @@ for n in (30, 150, 1000):                       # grow the training set
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Naive Bayes vs logistic regression</>}
         intro={<>These two are not rivals from different worlds — they are two halves of one idea. Naive Bayes
           models how each class <em>generates</em> the features and inverts with Bayes&rsquo; rule; logistic
@@ -137,8 +133,8 @@ for n in (30, 150, 1000):                       # grow the training set
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/calibration", label: <>← Calibration</> }}
-          next={{ href: "/learn/naive-bayes/hidden-linear-classifier", label: <>Next up · The hidden linear classifier →</> }}
+          prev={{ href: "/learn/naive-bayes/by-hand", label: "Naive Bayes by hand" }}
+          next={{ href: "/learn/naive-bayes/hidden-linear-classifier", label: "The hidden linear classifier" }}
         />
       </div>
     </article>

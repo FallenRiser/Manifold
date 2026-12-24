@@ -17,8 +17,7 @@ export default function DecorrelatingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Decorrelating the trees</>}
         intro={<>
           This is the idea that turns plain bagging into a <em>random forest</em>, and the reason forests work
@@ -87,8 +86,8 @@ export default function DecorrelatingPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/out-of-bag-error", label: <>← Out-of-bag error</> }}
-          next={{ href: "/learn/random-forests/the-algorithm", label: <>Next up · The random forest algorithm →</> }}
+          prev={{ href: "/learn/random-forests/out-of-bag-error", label: "Out-of-bag error" }}
+          next={{ href: "/learn/random-forests/the-algorithm", label: "The random forest algorithm" }}
         />
       </div>
     </article>

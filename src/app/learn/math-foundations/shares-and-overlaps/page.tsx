@@ -25,8 +25,7 @@ export default function SharesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Beginner", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Beginner"]}
         title={<>Shares, subsets and overlaps</>}
         intro={<>Ten identical GPUs, four teams. How many ways are there to share them out? Listing them would take the
           afternoon. Drawing three bars takes a second.</>}
@@ -242,8 +241,8 @@ export default function SharesPage() {
         <Practice accent={LIME} problems={SHARES_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/counting", label: <>← Counting: orders and choices</> }}
-          next={{ href: "/learn/math-foundations/events-and-conditioning", label: <>Next up · Events and conditional probability →</> }}
+          prev={{ href: "/learn/math-foundations/counting", label: "Counting: orders and choices" }}
+          next={{ href: "/learn/math-foundations/events-and-conditioning", label: "Events and conditional probability" }}
         />
       </div>
     </article>

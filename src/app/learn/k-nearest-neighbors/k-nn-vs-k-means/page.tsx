@@ -26,8 +26,7 @@ export default function KnnVsKmeansPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · strengths & kin", color: "var(--c-classification)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>k-NN vs k-means (the name trap)</>}
         intro={<>
           No two algorithms are confused more often, purely because they share a letter. k-<em>Nearest
@@ -120,7 +119,10 @@ export default function KnnVsKmeansPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-nn-vs-logistic-regression-svm-trees", label: <>← k-NN vs logistic, SVM, trees</> }} next={{ href: "/learn/k-nearest-neighbors/case-a-digit-recognition", label: <>Next up · Case A: digit recognition →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-nn-vs-logistic-regression-svm-trees", label: "k-NN vs logistic regression, SVM, trees" }}
+          next={{ href: "/learn/k-nearest-neighbors/case-a-digit-recognition", label: "Case A: handwritten digit recognition" }}
+        />
       </div>
     </article>
   );

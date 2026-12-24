@@ -29,15 +29,19 @@ for C in [0.001, 0.01, 0.1, 1.0, 10.0]:
     clf = LogisticRegression(penalty="l2", C=C, max_iter=5000).fit(Xs, y)
     print(f"C={C:7.3f}  coefs={clf.coef_[0].round(3)}")`;
 
+export const metadata = {
+  title: "Regularised logistic regression — Manifold",
+  description: "Ridge and lasso penalties on a classifier, what scikit-learn's C really means, and why the penalty is switched on whether you asked for it or not.",
+};
+
 export default function RegularizedLogisticPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
-        title={<>Regularized logistic regression</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Regularised logistic regression</>}
         intro={<>
-          You already met this idea in regression: penalize big coefficients to fight overfitting.
+          You already met this idea in regression: penalise big coefficients to fight overfitting.
           It transfers to classification almost unchanged — and scikit-learn turns it on by default,
           whether you asked or not.
         </>}
@@ -48,7 +52,7 @@ export default function RegularizedLogisticPage() {
           Logistic regression overfits for the same reasons linear regression does: too many
           features, correlated features, or too few rows, and the coefficients balloon to chase
           noise. And there&rsquo;s a failure mode unique to classification — when the classes are
-          perfectly separable, the unpenalized coefficients run to <em>infinity</em> (the next-but-one
+          perfectly separable, the unpenalised coefficients run to <em>infinity</em> (the next-but-one
           page is devoted to it). Both problems have the same cure: add a penalty on coefficient size
           to the log-loss objective.
         </p>
@@ -59,17 +63,17 @@ export default function RegularizedLogisticPage() {
           L2 (ridge-style) shrinks every coefficient smoothly toward zero; L1 (lasso-style) drives
           the weakest ones to exactly zero, doubling as feature selection — the identical trade-off
           the{" "}
-          <Link href="/learn/regularized-regression" style={{ color: "var(--brand)" }}>regularized
+          <Link href="/learn/regularized-regression" style={{ color: "var(--brand)" }}>regularised
           regression track</Link> covers in depth. Only the loss it&rsquo;s bolted onto has changed.
         </p>
 
         <h2>scikit-learn&rsquo;s <code>C</code>, and its silent default</h2>
         <p>
-          One notation trap: scikit-learn parameterizes the penalty by <code>C</code>, which is the{" "}
+          One notation trap: scikit-learn parameterises the penalty by <code>C</code>, which is the{" "}
           <em>inverse</em> strength — <M>{String.raw`C = 1/\lambda`}</M>. Small <code>C</code> means
           heavy shrinkage; large <code>C</code> means almost none. And the default is{" "}
           <code>C = 1.0</code> with L2 <em>on</em> — so unless you say otherwise, every
-          scikit-learn logistic model you have ever trained was regularized. Watch the standardized
+          scikit-learn logistic model you have ever trained was regularised. Watch the standardised
           coefficients grow as the penalty relaxes:
         </p>
 
@@ -82,9 +86,9 @@ C= 10.000  coefs=[-0.135 -0.487  0.681  0.539]`}</CodeOutput>
 
         <PathFig />
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: "-0.4rem" }}>
-          Standardized coefficients vs <code>C</code> (log scale). At heavy penalty (left) every
+          Standardised coefficients vs <code>C</code> (log scale). At heavy penalty (left) every
           coefficient is crushed toward zero — the model barely commits to anything. As{" "}
-          <code>C</code> grows they fan out to their unpenalized values and then flatten: past{" "}
+          <code>C</code> grows they fan out to their unpenalised values and then flatten: past{" "}
           <code>C ≈ 1</code> there&rsquo;s nothing left to constrain.
         </p>
 
@@ -104,17 +108,17 @@ C= 10.000  coefs=[-0.135 -0.487  0.681  0.539]`}</CodeOutput>
           better, so training error votes for <code>C = ∞</code> every time.
         </p>
 
-        <Callout color={ACCENT} title={<>Always standardize first</>}>
+        <Callout color={ACCENT} title={<>Always standardise first</>}>
           A penalty judges coefficients by magnitude, and magnitude depends on feature scale. Feed
-          raw features to a penalized model and it will punish the coefficient of a small-unit
+          raw features to a penalised model and it will punish the coefficient of a small-unit
           feature (like income-in-dollars) far harder than a large-unit one — an arbitrary,
-          unintended bias. Standardize, <em>then</em> regularize. This is the one case where
-          standardization changes the answer, not just the units (see the previous chapter).
+          unintended bias. Standardise, <em>then</em> regularise. This is the one case where
+          standardisation changes the answer, not just the units (see the previous chapter).
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/statistical-significance-of-coefficients", label: <>← Statistical significance</> }}
-          next={{ href: "/learn/logistic-regression/class-imbalance-and-class-weights", label: <>Next up · Class imbalance &amp; class weights →</> }}
+          prev={{ href: "/learn/logistic-regression/statistical-significance-of-coefficients", label: "Statistical significance of coefficients" }}
+          next={{ href: "/learn/logistic-regression/class-imbalance-and-class-weights", label: "Class imbalance & class weights" }}
         />
       </div>
     </article>

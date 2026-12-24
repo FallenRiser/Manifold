@@ -44,8 +44,7 @@ export default function HomoscedasticityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Homoscedasticity</>}
         intro={<>
           <em>Homos</em> = same, <em>skedasticity</em> = scatter. The variance of
@@ -135,7 +134,10 @@ export default function HomoscedasticityPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/independence-of-errors", label: <>← Independence of errors</> }} next={{ href: "/learn/linear-regression/normality-of-residuals", label: <>Next up · Normality of residuals →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/independence-of-errors", label: "Independence of errors" }}
+          next={{ href: "/learn/linear-regression/normality-of-residuals", label: "Normality of residuals" }}
+        />
       </div>
     </article>
   );

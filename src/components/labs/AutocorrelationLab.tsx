@@ -75,7 +75,7 @@ export function AutocorrelationLab() {
       <div style={caption}>
         At <strong>ρ = 0</strong> the residuals are a memoryless cloud around zero — independence holds, and
         Durbin–Watson sits near <strong>2</strong>. Slide ρ up and each residual starts inheriting its predecessor:
-        the points organize into <strong style={{ color: "var(--bad)" }}>long runs and slow waves</strong>, and DW
+        the points organise into <strong style={{ color: "var(--bad)" }}>long runs and slow waves</strong>, and DW
         falls toward 0. That pattern is the tell for autocorrelation — common in time series and spatial data — and
         it means your standard errors are too small and every p-value is overconfident, even though the coefficients
         themselves stay unbiased.

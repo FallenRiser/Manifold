@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
-import { NetworkDiagram, NetworkPair } from "@/components/figures/arch/NetworkDiagram";
+import { NetworkDiagram } from "@/components/figures/arch/NetworkDiagram";
 
 export const metadata = {
   title: "Composition and feature hierarchy — Manifold",
@@ -17,8 +17,7 @@ export default function CompositionAndHierarchyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Depth", color: CORAL }, { label: "Tier 1 · theory", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Composition and feature hierarchy</>}
         intro={<>The previous page said that depth lets a network reuse its own computations. This page
           makes that claim precise: the function a deep network computes is a <strong>chain of
@@ -267,8 +266,8 @@ export default function CompositionAndHierarchyPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/what-depth-buys", label: <>&#8592; What depth buys</> }}
-          next={{ href: "/learn/architecture-design/the-depth-tax", label: <>Next up &middot; The depth tax &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/what-depth-buys", label: "What depth buys" }}
+          next={{ href: "/learn/architecture-design/the-depth-tax", label: "The depth tax" }}
         />
       </div>
     </article>

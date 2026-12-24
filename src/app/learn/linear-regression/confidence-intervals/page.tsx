@@ -44,8 +44,7 @@ export default function ConfidenceIntervalsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Inference", color: "var(--brand)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Confidence intervals</>}
         intro={<>
           Your model outputs a coefficient: <code>4.2</code>. That is the single
@@ -138,7 +137,10 @@ export default function ConfidenceIntervalsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/bias-variance-revisited", label: <>← Bias-variance, revisited</> }} next={{ href: "/learn/linear-regression/hypothesis-tests-and-p-values", label: <>Next up · Hypothesis tests & p-values →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/bias-variance-revisited", label: "Bias–variance, revisited" }}
+          next={{ href: "/learn/linear-regression/hypothesis-tests-and-p-values", label: "Hypothesis tests & p-values" }}
+        />
       </div>
     </article>
   );

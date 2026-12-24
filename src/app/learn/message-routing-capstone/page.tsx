@@ -148,8 +148,8 @@ export default function RoutingCapstoneHubPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/support-vector-machines/when-to-use-an-svm", label: <>← When to use an SVM</> }}
-          next={{ href: "/learn/message-routing-capstone/the-job", label: <>Next up · What job is the model doing? →</> }}
+          prev={{ href: "/learn/support-vector-machines/when-to-use-an-svm", label: "When to use an SVM" }}
+          next={{ href: "/learn/message-routing-capstone/the-job", label: "What job is the model doing?" }}
         />
       </div>
     </article>

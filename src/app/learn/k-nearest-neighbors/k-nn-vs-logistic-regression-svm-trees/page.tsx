@@ -29,8 +29,7 @@ export default function KnnVsOthersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · strengths & kin", color: "var(--c-classification)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>k-NN vs logistic regression, SVM, trees</>}
         intro={<>
           The best way to understand a method is to set it beside its rivals. Each of these four classifiers
@@ -114,7 +113,10 @@ export default function KnnVsOthersPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/when-to-use-k-nn", label: <>← When to use k-NN</> }} next={{ href: "/learn/k-nearest-neighbors/k-nn-vs-k-means", label: <>Next up · k-NN vs k-means (the name trap) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/when-to-use-k-nn", label: "When to use k-NN" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-nn-vs-k-means", label: "k-NN vs k-means (the name trap)" }}
+        />
       </div>
     </article>
   );

@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhenMarkovBreaks() {
   const code = `import numpy as np
@@ -36,8 +34,7 @@ print("cost of the hidden state       :", full_observability - best_memoryless)`
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>When the Markov assumption breaks</>}
         intro={<>Everything so far assumed the state tells the agent everything relevant. Reality rarely obliges:
           a robot sees a camera frame, not its true position; a poker player sees their cards, not yours. When the
@@ -129,8 +126,8 @@ cost of the hidden state       : 1.0`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/convergence-rate", label: <>← How fast it converges</> }}
-          next={{ href: "/learn/markov-decision-processes/large-state-spaces", label: <>Next · Too many states to enumerate →</> }}
+          prev={{ href: "/learn/markov-decision-processes/convergence-rate", label: "How fast it converges" }}
+          next={{ href: "/learn/markov-decision-processes/large-state-spaces", label: "Too many states to enumerate" }}
         />
       </div>
     </article>

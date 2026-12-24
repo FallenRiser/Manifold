@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AnatomyOfAnMdp() {
   const code = `import numpy as np
@@ -42,8 +40,7 @@ print("R[5]:", R[5], "  (all four moves from cell 5 cost -1)")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Anatomy of an <em>MDP</em></>}
         intro={<>Now we assemble the object. A Markov decision process is nothing more than five things written
           down precisely — the states, the actions, the rules for how actions move you, the rewards, and how much
@@ -123,8 +120,8 @@ R[5]: [-1. -1. -1. -1.]   (all four moves from cell 5 cost -1)`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/the-markov-property", label: <>← The Markov property</> }}
-          next={{ href: "/learn/markov-decision-processes/the-discount-factor", label: <>Next · The discount factor →</> }}
+          prev={{ href: "/learn/markov-decision-processes/the-markov-property", label: "The Markov property" }}
+          next={{ href: "/learn/markov-decision-processes/the-discount-factor", label: "The discount factor" }}
         />
       </div>
     </article>

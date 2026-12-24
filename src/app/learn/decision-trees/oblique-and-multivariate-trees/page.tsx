@@ -14,8 +14,7 @@ export default function ObliqueTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Oblique &amp; multivariate trees</>}
         intro={<>
           Every split you&rsquo;ve seen tests one feature against a threshold — a cut perpendicular to an axis.
@@ -81,8 +80,8 @@ export default function ObliqueTreesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/the-algorithm-family", label: <>← The algorithm family</> }}
-          next={{ href: "/learn/decision-trees/class-weights-and-cost-sensitive", label: <>Next up · Class weights & cost-sensitive trees →</> }}
+          prev={{ href: "/learn/decision-trees/the-algorithm-family", label: "The algorithm family: ID3, C4.5, CHAID" }}
+          next={{ href: "/learn/decision-trees/class-weights-and-cost-sensitive", label: "Class weights & cost-sensitive trees" }}
         />
       </div>
     </article>

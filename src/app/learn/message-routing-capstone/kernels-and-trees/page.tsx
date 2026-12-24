@@ -119,8 +119,7 @@ export default function KernelsAndTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Kernels and trees: the fourth rung</>}
         intro={<>
           Every rung so far draws a straight boundary through the words. Four models that bend it get a search of
@@ -362,8 +361,8 @@ export default function KernelsAndTreesPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/linear-svm`, label: <>← Linear SVM</> }}
-          next={{ href: `${R}/better-features`, label: <>Next up · Better features →</> }}
+          prev={{ href: "/learn/message-routing-capstone/linear-svm", label: "The linear SVM" }}
+          next={{ href: "/learn/message-routing-capstone/better-features", label: "Better features" }}
         />
       </div>
     </article>

@@ -18,7 +18,7 @@ export const metadata = {
     "Twenty looks to find one number among a million. What binary search needs, how many looks it takes at most and on average, the loop that never ends, and searching for an answer when there's no list at all. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -26,8 +26,7 @@ export default function SearchPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Searching and sorting", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Searching and sorting", "Core idea"]}
         title={<>Linear and binary search</>}
         intro={<>You open a 1,000-page dictionary in the middle, see M, and forget about half the book. Ten looks later at most, you&rsquo;re on the right page. What allowed you to skip the
           rest?</>}
@@ -65,18 +64,18 @@ export default function SearchPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A sorted list holds a million numbers. What&rsquo;s the most looks binary search can ever need?</>}
           options={["20", "about 100", "1,000", "500,000"]}
           nudge="Locked in. See how quickly twelve numbers run out, then double your way up to a million."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Look for 46, then for 4, then for something that isn&rsquo;t there. After each search, look at the row that appears at the bottom.</>}
           insight={<>Nothing takes more than 4 looks, and five of the twelve numbers need all 4. Only 4 and 9, right at the front, are found sooner by reading from the left.</>}
         >
-          <HalvingLab accent={SKY} />
+          <HalvingLab accent={IRIS} />
         </LabFrame>
 
         <h2>Counting the looks</h2>
@@ -113,7 +112,7 @@ while lo < hi:
           time, can be found the same way.
         </p>
 
-        <Callout color={SKY} title="The loop that never ends">
+        <Callout color={IRIS} title="The loop that never ends">
           <p style={{ marginBottom: 0 }}>
             With two places left, <code>(lo + hi) // 2</code> is <code>lo</code>. So a branch that says <code>lo = mid</code> changes nothing, and the loop runs for ever. Test every binary search on two items before you trust it. If you need{" "}
             <code>lo = mid</code>, round up instead: <code>(lo + hi + 1) // 2</code>.
@@ -192,7 +191,7 @@ while lo < hi:
           trap={<>Answering 188, the rounded-up 187.5. At that moment both printers are in the middle of a page.</>}
         />
 
-        <Proof title="no search that only compares can do better" color={SKY}>
+        <Proof title="no search that only compares can do better" color={IRIS}>
           <p>
             <strong>Binary search needs at most <M>{r`\lfloor \log_2 n \rfloor + 1`}</M> looks.</strong> With <M>m</M> places left, the middle one is looked at, and the larger side keeps at most{" "}
             <M>{r`\lfloor m/2 \rfloor`}</M> places. After <M>j</M> looks that fail, at most <M>{r`\lfloor n/2^j \rfloor`}</M> are left. That&rsquo;s 0 as soon as <M>{r`2^j > n`}</M>, so for{" "}
@@ -215,11 +214,11 @@ while lo < hi:
           Three of these four have no ordinary sorted list to search. Look for a yes-or-no test that flips once, or for what one look rules out. When a loop is too long to trace, say what&rsquo;s true of <code>lo</code> and{" "}
           <code>hi</code> in every round.
         </p>
-        <Practice accent={SKY} problems={SEARCH_PROBLEMS} />
+        <Practice accent={IRIS} problems={SEARCH_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/hash-tables", label: <>← Hash tables</> }}
-          next={{ href: "/learn/programming-and-algorithms/simple-sorts", label: <>Next up · Selection, bubble and insertion sort →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/hash-tables", label: "Hash tables" }}
+          next={{ href: "/learn/programming-and-algorithms/simple-sorts", label: "Selection, bubble and insertion sort" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Can you halve in several directions at once? <Link href="/learn/k-nearest-neighbors/k-d-trees" style={link}>A k-d tree</Link> does it to find nearest neighbours, until there are too many directions.

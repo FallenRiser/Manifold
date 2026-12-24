@@ -18,9 +18,8 @@ export default function DualityKktPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 16 minutes"
-        title={<>What the rules are worth</>}
+        chips={["Classification", "Theory"]}
+        title={<>Lagrangian duality &amp; the KKT conditions</>}
         intro={<>Constraints are awkward to optimise against and easy to bargain with. This page
           swaps one for the other: instead of forbidding a violation, charge for it. Doing that
           turns out to hand you a second version of the problem, a certificate that your answer is
@@ -294,14 +293,8 @@ export default function DualityKktPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "The primal problem",
-          href: "/learn/support-vector-machines/the-primal-problem",
-        }}
-        next={{
-          label: "The dual problem",
-          href: "/learn/support-vector-machines/the-dual-problem",
-        }}
+        prev={{ href: "/learn/support-vector-machines/the-primal-problem", label: "The primal problem" }}
+        next={{ href: "/learn/support-vector-machines/the-dual-problem", label: "The dual problem" }}
       />
     </article>
   );

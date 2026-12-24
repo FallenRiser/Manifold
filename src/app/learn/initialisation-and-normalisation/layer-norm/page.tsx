@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LayerNormPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Layer normalisation</>}
         intro={<>BatchNorm normalises each feature down the batch, so its statistics depend on
           which other samples happen to share the mini-batch. Layer normalisation, introduced by
@@ -245,8 +242,8 @@ export default function LayerNormPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/when-batchnorm-helps", label: <>← When BatchNorm helps</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/group-and-instance", label: <>Next up · Group and instance normalisation →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/when-batchnorm-helps", label: "When BatchNorm helps, and when it does not" }}
+          next={{ href: "/learn/initialisation-and-normalisation/group-and-instance", label: "Group and instance normalisation" }}
         />
       </div>
     </article>

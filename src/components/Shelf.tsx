@@ -9,11 +9,10 @@ import type { Group } from "@/lib/siteMap";
 //
 // Everything numeric is derived from the track modules (src/lib/catalog.ts), and the track list is
 // the WHOLE list, planned entries included, so a tile is honest about what is not built yet instead
-// of quietly showing only the finished parts. `quiet` is the softer tile for the pillars and
-// foundations, so the algorithm families stay the loudest thing on the page.
-export function Shelf({ groups, unit = "tracks", quiet = false }: { groups: Group[]; unit?: "tracks" | "chapters"; quiet?: boolean }) {
+// of quietly showing only the finished parts. Every tile is as bright as the next.
+export function Shelf({ groups, unit = "tracks" }: { groups: Group[]; unit?: "tracks" | "chapters" }) {
   return (
-    <div className={`tiles tiles-${groups.length}${quiet ? " quiet" : ""}`}>
+    <div className={`tiles tiles-${groups.length} ${unit}`}>
       {groups.map((g) => (
         <Tile key={g.name} group={g} unit={unit} />
       ))}
@@ -51,7 +50,7 @@ function Tile({ group, unit }: { group: Group; unit: "tracks" | "chapters" }) {
                 <Link href={t.href}>
                   <span>{t.title}</span>
                   <span className="tile-n">
-                    {k && perTrackCounts ? (t.partial && k.done < k.total ? `${k.done}/${k.total}` : k.done) : "→"}
+                    {k && perTrackCounts ? (!t.partial ? k.done : k.done < k.total ? `${k.done}/${k.total}` : "→") : "→"}
                   </span>
                 </Link>
               ) : (

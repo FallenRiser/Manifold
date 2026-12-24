@@ -28,7 +28,7 @@ const line = (ys: number[]) => ys.map((a, k) => `${px(PS[k]).toFixed(2)},${py(a)
 export function LeakageLab() {
   const [i, setI] = useState(4);
   const [leaky, setLeaky] = useState(true);
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-data)";
 
   const reported = leaky ? LEAKY[i] : HONEST[i];
   const invented = reported - TRUTH;

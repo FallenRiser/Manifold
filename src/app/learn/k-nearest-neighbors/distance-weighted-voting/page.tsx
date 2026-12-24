@@ -14,8 +14,7 @@ export default function DistanceWeightedVotingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · distance & weighting", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Distance-weighted voting</>}
         intro={<>
           Standard k-NN gives every one of the k neighbours an equal vote — the closest point and the kth,
@@ -97,7 +96,10 @@ export default function DistanceWeightedVotingPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/why-feature-scaling-matters", label: <>← Why feature scaling matters</> }} next={{ href: "/learn/k-nearest-neighbors/the-curse-of-dimensionality", label: <>Next up · The curse of dimensionality →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/why-feature-scaling-matters", label: "Why feature scaling matters" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
+        />
       </div>
     </article>
   );

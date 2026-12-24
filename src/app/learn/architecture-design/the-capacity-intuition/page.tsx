@@ -36,11 +36,7 @@ print(f"depth-2, width-32:  train={tr}  test={te}  gap={round(tr - te, 4)}")
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-rl)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The capacity intuition</>}
         intro={<>Capacity is the word everyone reaches for when they want to say &ldquo;how powerful is this
           network.&rdquo; The intuition is simple — more parameters, more complex functions — but the
@@ -272,8 +268,8 @@ print(f"depth-2, width-32:  train={tr}  test={te}  gap={round(tr - te, 4)}")
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/parameters-and-cost", label: <>&#8592; Parameters, and what they cost</> }}
-          next={{ href: "/learn/architecture-design/what-width-buys", label: <>Next up &middot; What width buys &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/parameters-and-cost", label: "Parameters, and what they cost" }}
+          next={{ href: "/learn/architecture-design/what-width-buys", label: "What width buys" }}
         />
       </div>
     </article>

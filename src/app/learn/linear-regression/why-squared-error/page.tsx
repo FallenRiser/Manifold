@@ -13,8 +13,7 @@ export default function WhySquaredErrorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>Why squared error?</>}
         intro={<>
           We&rsquo;ve been squaring our mistakes without really asking why. It turns out that one
@@ -110,7 +109,10 @@ export default function WhySquaredErrorPage() {
             (or a robust loss like Huber, which blends the two) is the better choice.</em>
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/the-cost-function", label: <>← The cost function</> }} next={{ href: "/learn/linear-regression/the-loss-surface", label: <>Next up · The loss surface →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/the-cost-function", label: "The cost function" }}
+          next={{ href: "/learn/linear-regression/the-loss-surface", label: "The loss surface" }}
+        />
       </div>
     </article>
   );

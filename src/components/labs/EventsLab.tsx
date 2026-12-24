@@ -44,7 +44,7 @@ export function EventsLab() {
               ...[1, 2, 3, 4, 5, 6].map((c) => {
                 const i = (r - 1) * 6 + c - 1, out = given && !inB[i];
                 return (
-                  <span key={i} style={{ width: 36, height: 36, borderRadius: 9, display: "grid", placeItems: "center", font: "600 13px/1 ui-monospace, monospace", opacity: out ? 0.18 : 1, transition: "opacity var(--t-3), background-color var(--t-2)", background: inA[i] ? A : "var(--surface-2)", color: inA[i] ? "var(--surface)" : "var(--muted)", boxShadow: inB[i] ? `inset 0 0 0 3px ${B}` : "none" }}>
+                  <span key={i} style={{ width: 36, height: 36, borderRadius: 9, display: "grid", placeItems: "center", font: "600 13px/1 ui-monospace, monospace", opacity: out ? 0.18 : 1, transition: "opacity var(--t-3), background-color var(--t-2)", background: inA[i] ? A : "var(--surface-2)", color: inA[i] ? "var(--on-fundamentals)" : "var(--muted)", boxShadow: inB[i] ? `inset 0 0 0 3px ${B}` : "none" }}>
                     {r + c}
                   </span>
                 );

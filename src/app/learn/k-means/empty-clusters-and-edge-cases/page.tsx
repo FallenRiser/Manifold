@@ -13,8 +13,7 @@ export default function EdgeCasesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Empty clusters & edge cases</>}
         intro={<>
           The clean two-step loop hides a few awkward situations. None are fatal, but each forces a
@@ -93,7 +92,10 @@ export default function EdgeCasesPage() {
         <h2>Handle an empty cluster from scratch</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/computational-complexity", label: <>← Computational complexity</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/computational-complexity", label: "Computational complexity" }}
+          next={{ href: "/learn/k-means/accelerated-elkan", label: "Accelerated k-means (Elkan)" }}
+        />
       </div>
     </article>
   );

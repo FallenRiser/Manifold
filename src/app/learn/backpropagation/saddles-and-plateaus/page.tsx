@@ -67,8 +67,7 @@ export default function SaddlesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Training dynamics", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Saddles, plateaus &amp; why noise helps</>}
         intro={<>The standard worry about non-convex optimisation is getting stuck in a bad local minimum. In the
           dimensions neural networks actually live in, that worry is close to misplaced — and what replaces it
@@ -239,8 +238,8 @@ export default function SaddlesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/momentum-and-adaptive-methods", label: <>← Momentum &amp; adaptive methods</> }}
-          next={{ href: "/learn/backpropagation/vanishing-gradients", label: <>Next up · Vanishing gradients →</> }}
+          prev={{ href: "/learn/backpropagation/momentum-and-adaptive-methods", label: "Momentum & adaptive methods" }}
+          next={{ href: "/learn/backpropagation/vanishing-gradients", label: "Vanishing gradients" }}
         />
       </div>
     </article>

@@ -25,8 +25,7 @@ export default function KeysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Databases", "Beginner"]}
         title={<>Keys, foreign keys and NULL</>}
         intro={<>You delete a customer who still has three orders. Should the database refuse, delete the orders too, or leave them without an owner? It will do exactly what you told it on the
           day you made the table.</>}
@@ -239,8 +238,8 @@ export default function KeysPage() {
         <Practice accent={SKY} problems={KEY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/from-diagram-to-tables", label: <>← From diagram to tables</> }}
-          next={{ href: "/learn/databases/relational-algebra", label: <>Next up · Relational algebra: select, project, join →</> }}
+          prev={{ href: "/learn/databases/from-diagram-to-tables", label: "From diagram to tables" }}
+          next={{ href: "/learn/databases/relational-algebra", label: "Relational algebra: select, project, join" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: NULL behaves the same way when you ask questions, and there it&rsquo;s easier to miss. In your data tools it returns as{" "}

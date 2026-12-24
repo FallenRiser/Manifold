@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
-import { ResidualBlock, ResidualStack } from "@/components/figures/arch/ResidualBlock";
+import { ResidualStack } from "@/components/figures/arch/ResidualBlock";
 import { LayerTrace } from "@/components/figures/LayerTrace";
 import { GRAD_BY_LAYER } from "@/components/figures/arch/data";
 
@@ -13,17 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhySkipWorksPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Skip connections", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Why F(x) + x changes everything</>}
         intro={
           <>
@@ -278,14 +272,8 @@ export default function WhySkipWorksPage() {
         />
 
         <PrevNext
-          prev={{
-            href: "/learn/architecture-design/skip-connections",
-            label: <>&larr; Skip connections</>,
-          }}
-          next={{
-            href: "/learn/architecture-design/residual-blocks",
-            label: <>Next up &middot; Residual blocks in practice &rarr;</>,
-          }}
+          prev={{ href: "/learn/architecture-design/skip-connections", label: "Skip connections" }}
+          next={{ href: "/learn/architecture-design/residual-blocks", label: "Residual blocks in practice" }}
         />
       </div>
     </article>

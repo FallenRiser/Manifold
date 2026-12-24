@@ -16,11 +16,7 @@ export default function CalibrationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>Calibration: is 0.8 really 80%?</>}
         intro={<>
           A model can rank perfectly and still lie about probabilities — saying &ldquo;0.95&rdquo; for
@@ -154,8 +150,8 @@ export default function CalibrationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/roc-auc-and-pr-curves", label: <>← ROC, AUC &amp; PR curves</> }}
-          next={{ href: "/learn/evaluation/cost-sensitive-thresholds", label: <>Next up · Cost-sensitive thresholds →</> }}
+          prev={{ href: "/learn/evaluation/roc-auc-and-pr-curves", label: "ROC, AUC & precision–recall curves" }}
+          next={{ href: "/learn/evaluation/cost-sensitive-thresholds", label: "Cost-sensitive thresholds" }}
         />
       </div>
     </article>

@@ -15,8 +15,7 @@ export default function NuSvrPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · a variant", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>ν-SVR: controlling the support vectors</>}
         intro={<>
           The awkward thing about <M>{String.raw`\varepsilon`}</M> is that you must set it in the units of{" "}
@@ -109,7 +108,10 @@ export default function NuSvrPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma", label: <>← Hyperparameters: C, ε, γ</> }} next={{ href: "/learn/support-vector-regression/kernel-ridge-vs-svr", label: <>Next up · Kernel ridge vs SVR →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma", label: "Hyperparameters: C, ε, γ" }}
+          next={{ href: "/learn/support-vector-regression/kernel-ridge-vs-svr", label: "Kernel ridge vs SVR" }}
+        />
       </div>
     </article>
   );

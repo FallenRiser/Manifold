@@ -17,8 +17,7 @@ export default function SmoothnessPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The smooth moderns", color: CORAL }, { label: "Tier 2→3", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>What smoothness <em>actually</em> buys</>}
         intro={<>The functions that replaced ReLU are all smooth, and the reason usually given — &ldquo;gradient
           descent likes smooth functions&rdquo; — does not survive contact with the evidence. Here are three
@@ -167,8 +166,8 @@ export default function SmoothnessPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/gelu-and-swish", label: <>← GELU &amp; Swish</> }}
-          next={{ href: "/learn/activation-functions/the-rest-of-the-zoo", label: <>Next up · The rest of the zoo →</> }}
+          prev={{ href: "/learn/activation-functions/gelu-and-swish", label: "GELU & Swish" }}
+          next={{ href: "/learn/activation-functions/the-rest-of-the-zoo", label: "The rest of the zoo" }}
         />
       </div>
     </article>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function PlanningVsLearning() {
   const code = `import numpy as np
@@ -41,8 +39,7 @@ print("TD backup at state 6 (uses one sample):  ", round(td_backup(V, 6), 2))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Synthesis", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Planning vs <em>learning</em></>}
         intro={<>One assumption has silently underwritten this entire track: that we <em>have</em> the model — that{" "}
           <M>P</M> and <M>R</M> are tables we can read and sum over. Every algorithm here, from policy iteration to
@@ -130,7 +127,7 @@ TD backup at state 6 (uses one sample):   -0.1`}</CodeOutput>
         </ul>
 
         <Callout color={GOLD} title={<>What you keep</>}>
-          Everything conceptual survives the crossing. Value functions, the Bellman equations, generalized policy
+          Everything conceptual survives the crossing. Value functions, the Bellman equations, generalised policy
           iteration, the contraction that guarantees convergence, greedy improvement — all of it carries directly
           into learning. The Learning track is not a fresh start; it is this track with the model replaced by
           experience. You have already built the machine; the next track unplugs it from the blueprint and runs it in
@@ -138,8 +135,8 @@ TD backup at state 6 (uses one sample):   -0.1`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/planning-by-sampling", label: <>← Planning by sampling</> }}
-          next={{ href: "/learn/planning/the-throughline", label: <>Next · The throughline →</> }}
+          prev={{ href: "/learn/planning/planning-by-sampling", label: "Planning by sampling" }}
+          next={{ href: "/learn/planning/the-throughline", label: "The throughline" }}
         />
       </div>
     </article>

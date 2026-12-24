@@ -16,11 +16,7 @@ export default function CostSensitivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>Cost-sensitive thresholds</>}
         intro={<>
           Precision, recall, F1, AUC — every one is a stand-in for the question you actually care about:
@@ -132,8 +128,8 @@ export default function CostSensitivePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/calibration", label: <>← Calibration</> }}
-          next={{ href: "/learn/evaluation/rmse-vs-mae", label: <>Next up · RMSE vs MAE (regression) →</> }}
+          prev={{ href: "/learn/evaluation/calibration", label: "Calibration: is 0.8 really 80%?" }}
+          next={{ href: "/learn/evaluation/rmse-vs-mae", label: "RMSE vs MAE: which error?" }}
         />
       </div>
     </article>

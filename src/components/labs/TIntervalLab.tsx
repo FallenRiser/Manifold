@@ -22,7 +22,7 @@ const D = ti as unknown as {
   seeds: { truth: number[]; world: number; m: number; "5": SeedN; "10": SeedN };
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -88,10 +88,10 @@ export default function TIntervalLab() {
 
   const marks: React.ReactNode[] = [];
   shown.forEach((v, j) => {
-    const color = v.ok ? "var(--muted)" : LIME;
+    const color = v.ok ? "var(--muted)" : MINT;
     marks.push(<line key={`l${j}`} x1={cx(j)} x2={cx(j)} y1={py(v.hi)} y2={py(v.lo)} stroke={color} strokeWidth={v.ok ? 1.6 : 2.6} opacity={v.ok ? 0.55 : 1} />);
     if (isFold) marks.push(<line key={`t${j}`} x1={r1(cx(j) - tick)} x2={r1(cx(j) + tick)} y1={py(v.truth)} y2={py(v.truth)} stroke="var(--ink)" strokeWidth={1.6} />);
-    else marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(v.mean)} r={1.5} fill={v.ok ? "var(--ink)" : LIME} opacity={v.ok ? 0.6 : 1} />);
+    else marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(v.mean)} r={1.5} fill={v.ok ? "var(--ink)" : MINT} opacity={v.ok ? 0.6 : 1} />);
   });
   const target = shown[0].truth;
 
@@ -118,14 +118,14 @@ export default function TIntervalLab() {
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? MINT : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
   const tile: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", minWidth: 0 };
   const panel: React.CSSProperties = { margin: "0 0 10px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 8px 6px" };
   const action: React.CSSProperties = {
-    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${LIME}`,
+    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${MINT}`,
     background: "var(--surface)", color: "var(--ink)", fontWeight: 600,
   };
   const pick = (f: () => void) => () => { f(); setBatch(0); };

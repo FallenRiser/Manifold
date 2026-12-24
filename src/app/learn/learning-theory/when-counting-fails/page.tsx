@@ -42,7 +42,7 @@ function BehavioursFigure() {
           <line key={i} x1={x} y1={AX - 22} x2={x} y2={AX + 22} stroke="var(--brand-2)" strokeWidth={1.5} strokeDasharray="3 2" />
         ))}
         <text x={166} y={AX - 30} fontSize={9.5} fill="var(--brand-2)" textAnchor="middle">three different thresholds</text>
-        <text x={166} y={AX + 38} fontSize={9.5} fill="var(--brand-2)" textAnchor="middle">one identical labeling</text>
+        <text x={166} y={AX + 38} fontSize={9.5} fill="var(--brand-2)" textAnchor="middle">one identical labelling</text>
         <text x={FW / 2} y={FH - 6} fontSize={10} fill="var(--muted)" textAnchor="middle">
           5 points ⇒ exactly 6 distinct labelings, not ∞
         </text>
@@ -55,8 +55,7 @@ export default function WhenCountingFailsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>When counting hypotheses fails</>}
         intro={<>Every bound so far has an <M>{String.raw`\ln|\mathcal H|`}</M> in it, and every model you have
           ever trained has <M>{String.raw`|\mathcal H| = \infty`}</M>. This short page is the pivot: the one change
@@ -135,14 +134,14 @@ export default function WhenCountingFailsPage() {
           general — there are one-parameter classes with infinite capacity, and we&rsquo;ll build one explicitly on
           the{" "}
           <Link href="/learn/learning-theory/vc-dimension" style={link}>next page</Link>. Parameters are a
-          convenient proxy, never the definition. Modern over-parameterized networks are exactly where that
+          convenient proxy, never the definition. Modern over-parameterised networks are exactly where that
           distinction stops being pedantry and starts being the whole puzzle — which the{" "}
           <Link href="/learn/learning-theory/when-the-bounds-break" style={link}>final chapter</Link> takes head on.
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/empirical-risk-minimization", label: <>← Empirical risk minimization</> }}
-          next={{ href: "/learn/learning-theory/vc-dimension", label: <>Next up · Shattering &amp; VC dimension →</> }}
+          prev={{ href: "/learn/learning-theory/empirical-risk-minimization", label: "Empirical risk minimisation" }}
+          next={{ href: "/learn/learning-theory/vc-dimension", label: "Shattering & VC dimension" }}
         />
       </div>
     </article>

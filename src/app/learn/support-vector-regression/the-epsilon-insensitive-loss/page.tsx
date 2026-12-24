@@ -13,8 +13,7 @@ export default function EpsInsensitiveLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the ε-insensitive idea", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The ε-insensitive loss</>}
         intro={<>
           Every regression method is defined by what it considers an &ldquo;error.&rdquo; SVR&rsquo;s answer is
@@ -90,7 +89,10 @@ export default function EpsInsensitiveLossPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression", label: <>← Regression with a tube</> }} next={{ href: "/learn/support-vector-regression/the-tube-and-support-vectors", label: <>Next up · The tube &amp; support vectors →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression", label: "Regression with a tube" }}
+          next={{ href: "/learn/support-vector-regression/the-tube-and-support-vectors", label: "The tube & support vectors" }}
+        />
       </div>
     </article>
   );

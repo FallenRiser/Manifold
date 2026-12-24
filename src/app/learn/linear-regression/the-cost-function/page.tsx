@@ -51,8 +51,7 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>The cost function</>}
         intro={<>
           Twelve residuals are twelve opinions. To compare two lines, we need them all to agree on
@@ -143,7 +142,10 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/what-is-error", label: <>← What is error?</> }} next={{ href: "/learn/linear-regression/why-squared-error", label: <>Next up · Why squared error? →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/what-is-error", label: "What is error?" }}
+          next={{ href: "/learn/linear-regression/why-squared-error", label: "Why squared error?" }}
+        />
       </div>
     </article>
   );

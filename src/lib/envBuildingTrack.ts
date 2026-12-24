@@ -72,7 +72,7 @@ export const ENV_TRACK: TrackChapter[] = [
   },
   {
     title: "World 3 · Boss fight: plan & build",
-    tier: 3,
+    tier: 2,
     pages: [
       { title: "The brief: thirty seconds, one boss", href: "/learn/building-environments/the-duel-brief" },
       { title: "A moveset as a state machine", href: "/learn/building-environments/a-moveset-as-a-state-machine" },
@@ -85,7 +85,7 @@ export const ENV_TRACK: TrackChapter[] = [
   },
   {
     title: "World 3 · test & train",
-    tier: 3,
+    tier: 2,
     pages: [
       { title: "Scripted players and a difficulty dial", href: "/learn/building-environments/scripted-players-and-a-difficulty-dial" },
       { title: "Curriculum: one move, then the set", href: "/learn/building-environments/curriculum-one-move-then-the-set" },

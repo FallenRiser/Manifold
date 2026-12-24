@@ -25,8 +25,7 @@ export default function DiagonalisationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Diagonalising a matrix</>}
         intro={<>Each month, one in ten Finch users moves to Wren, and three in ten Wren users move to Finch. Where do the two apps stand after fifty months? Nobody wants to multiply fifty matrices.</>}
       />
@@ -302,8 +301,8 @@ export default function DiagonalisationPage() {
         <Practice accent={LIME} problems={DIAGONAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/eigenvectors", label: <>← Eigenvalues and eigenvectors</> }}
-          next={{ href: "/learn/math-foundations/orthogonal-matrices", label: <>Next up · Orthogonal matrices and rotations →</> }}
+          prev={{ href: "/learn/math-foundations/eigenvectors", label: "Eigenvalues and eigenvectors" }}
+          next={{ href: "/learn/math-foundations/orthogonal-matrices", label: "Orthogonal matrices and rotations" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a covariance matrix is symmetric, so the spectral theorem hands <Link href="/learn/pca/eigenvectors" style={link}>principal component analysis</Link> its perpendicular axes. And in

@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
-import { LEARNING_SETUP } from "@/lib/runtimeSetup";
 
 export const metadata = {
   title: "Eligibility traces — Manifold",
@@ -40,8 +38,7 @@ for lam in (0.0, 0.4, 0.8, 0.9, 0.95):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Eligibility traces</>}
         intro={<>n-step returns forced a choice: which <em>n</em>? Eligibility traces refuse to choose. They average
           over <em>all</em> n-step returns at once, weighted by a single parameter <M>\lambda</M> — and, remarkably,
@@ -155,8 +152,8 @@ for lam in (0.0, 0.4, 0.8, 0.9, 0.95):
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/n-step-returns", label: <>← n-step returns</> }}
-          next={{ href: "/learn/learning/what-learning-still-assumes", label: <>Next · What learning still assumes →</> }}
+          prev={{ href: "/learn/learning/n-step-returns", label: "n-step returns" }}
+          next={{ href: "/learn/learning/what-learning-still-assumes", label: "What learning still assumes" }}
         />
       </div>
     </article>

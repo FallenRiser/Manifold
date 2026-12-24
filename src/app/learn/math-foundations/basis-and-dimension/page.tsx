@@ -25,8 +25,7 @@ export default function BasisPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Basis and dimension</>}
         intro={<>Your data has a column for height in centimetres, one for height in inches, and one for weight. That&rsquo;s three columns. How many of them tell you something new?</>}
       />
@@ -222,8 +221,8 @@ export default function BasisPage() {
         <Practice accent={LIME} problems={BASIS_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/vectors", label: <>← Vectors, spaces and subspaces</> }}
-          next={{ href: "/learn/math-foundations/norms", label: <>Next up · Norms &amp; distance →</> }}
+          prev={{ href: "/learn/math-foundations/vectors", label: "Vectors, spaces and subspaces" }}
+          next={{ href: "/learn/math-foundations/norms", label: "Norms & distance" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <Link href="/learn/pca" style={link}>principal component analysis</Link> is a search for a better basis, one in which most of the coordinates are close to 0.

@@ -49,8 +49,7 @@ export default function BatchVsSGDPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Batch, stochastic, and mini-batch</>}
         intro={<>
           Every gradient descent variant is the same algorithm. The only question is: how many
@@ -185,7 +184,10 @@ export default function BatchVsSGDPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/descent-on-the-surface", label: <>← Descent on the surface</> }} next={{ href: "/learn/linear-regression/when-do-we-stop", label: <>Next up · When do we stop? →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/descent-on-the-surface", label: "Descent on the surface" }}
+          next={{ href: "/learn/linear-regression/when-do-we-stop", label: "When do we stop?" }}
+        />
       </div>
     </article>
   );

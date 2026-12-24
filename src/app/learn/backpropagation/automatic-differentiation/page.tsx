@@ -16,8 +16,7 @@ export default function AutodiffPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Doing it for real", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Automatic differentiation</>}
         intro={<>You will not write a backward pass again after this track. Understanding what replaces it — and
           the one thing it is <em>not</em> — is what turns a framework from a black box into a tool you can
@@ -209,8 +208,8 @@ print(x.grad)      # dz/dx = 2 * (3x) * 3 = 18x = 36`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/gradient-checking", label: <>← Gradient checking</> }}
-          next={{ href: "/learn/backpropagation/backprop-bugs", label: <>Next up · The bugs you will actually hit →</> }}
+          prev={{ href: "/learn/backpropagation/gradient-checking", label: "Gradient checking" }}
+          next={{ href: "/learn/backpropagation/backprop-bugs", label: "The bugs you will actually hit" }}
         />
       </div>
     </article>

@@ -62,8 +62,7 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Feature scaling</>}
         intro={<>
           Square footage runs from 500 to 5,000. Bedroom count runs from 1 to 8.
@@ -148,7 +147,10 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/multiple-linear-regression", label: <>← Multiple linear regression</> }} next={{ href: "/learn/linear-regression/categorical-features", label: <>Next up · Categorical features →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/multiple-linear-regression", label: "Multiple linear regression" }}
+          next={{ href: "/learn/linear-regression/categorical-features", label: "Categorical features" }}
+        />
       </div>
 
     </article>

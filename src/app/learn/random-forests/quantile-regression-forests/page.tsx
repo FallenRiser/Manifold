@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { QuantileForestLab } from "@/components/labs/QuantileForestLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
@@ -17,8 +16,7 @@ export default function QuantileForestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Quantile forests &amp; prediction intervals</>}
         intro={<>
           &ldquo;The house is worth $340k&rdquo; is far less useful than &ldquo;$300k–$390k, most likely
@@ -96,8 +94,8 @@ print("mean interval width:  ", round((hi - lo).mean(), 3))`}
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/regression-forests", label: <>← Regression forests</> }}
-          next={{ href: "/learn/random-forests/why-averaging-works", label: <>Next up · Why averaging works →</> }}
+          prev={{ href: "/learn/random-forests/regression-forests", label: "Regression forests" }}
+          next={{ href: "/learn/random-forests/why-averaging-works", label: "Why averaging works" }}
         />
       </div>
     </article>
@@ -105,4 +103,3 @@ print("mean interval width:  ", round((hi - lo).mean(), 3))`}
 }
 
 const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };

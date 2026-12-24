@@ -66,8 +66,7 @@ export default function BackwardPassPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The algorithm", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The backward pass</>}
         intro={<>Now the actual algorithm. It is one quantity per layer, defined in terms of the layer after it —
           and once you have that quantity, every weight gradient in the network is one multiplication away.</>}
@@ -219,8 +218,8 @@ export default function BackwardPassPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-computational-graph", label: <>← The computational graph</> }}
-          next={{ href: "/learn/backpropagation/backprop-by-hand", label: <>Next up · Backprop by hand →</> }}
+          prev={{ href: "/learn/backpropagation/the-computational-graph", label: "The computational graph" }}
+          next={{ href: "/learn/backpropagation/backprop-by-hand", label: "Backprop by hand" }}
         />
       </div>
     </article>

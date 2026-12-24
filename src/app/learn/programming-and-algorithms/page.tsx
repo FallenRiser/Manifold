@@ -17,15 +17,14 @@ export const metadata = {
     "Why changing one list can change another, why a function can alter your data without returning anything, and why a default argument remembers. The one picture that explains all three, with a lab that steps through real Python, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function NamesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Beginner"]}
         title={<>Names and what they point to</>}
         intro={<>You pass a list to a function. It returns nothing, yet your list has changed. Nobody warned you. One picture explains
           why, and most &ldquo;what does this print?&rdquo; questions come down to it.</>}
@@ -44,7 +43,7 @@ export default function NamesPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<><code>a = [1, 2]</code>, then <code>b = a</code>, then <code>c = a[:]</code>. You append 3 to <code>b</code> and 9 to{" "}
             <code>c</code>. What is <code>a</code> now?</>}
           options={["[1, 2]", "[1, 2, 3]", "[1, 2, 9]", "[1, 2, 3, 9]"]}
@@ -52,14 +51,14 @@ export default function NamesPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step slowly and watch the arrows, not the values. In each program, find the moment when two arrows reach the same
             box, or when an arrow leaves one box for another.</>}
           insight={<>There are only two things a line can do. It can move an arrow (<code>x = …</code>), which nobody else notices. Or it can
             change a box (<code>x.append</code>, <code>x[0] = …</code>), which everyone pointing at it sees. Ask which one it is and the output
             follows.</>}
         >
-          <TraceLab cases={["alias", "argument", "default", "grid"]} accent={SKY} />
+          <TraceLab cases={["alias", "argument", "default", "grid"]} accent={IRIS} />
         </LabFrame>
 
         <h2>Some objects can change and some can&rsquo;t</h2>
@@ -88,7 +87,7 @@ export default function NamesPage() {
           <strong>shallow copy</strong>. For a full copy, use <code>copy.deepcopy</code>.
         </p>
 
-        <Callout color={SKY} title="The copied row">
+        <Callout color={IRIS} title="The copied row">
           <p style={{ marginBottom: 0 }}>
             <code>[[0] * 3] * 3</code> looks like a 3 by 3 grid. It&rsquo;s one row with three arrows to it, so writing in one row writes in all of
             them. Build grids with <code>[[0] * 3 for _ in range(3)]</code>, which makes a new row each time round.
@@ -197,7 +196,7 @@ export default function NamesPage() {
           trap={<>Getting <code>[1, 1, 0]</code>: seeing that the rows are shared but forgetting that the loop still goes round three times.</>}
         />
 
-        <Proof title="when 'is' surprises you" color={SKY}>
+        <Proof title="when 'is' surprises you" color={IRIS}>
           <p>
             Python is free to reuse an immutable object, because nobody could ever tell. The standard interpreter keeps the small integers
             from −5 to 256 ready-made, so <code>a = 256; b = 256; a is b</code> is <code>True</code>. For 257 typed at two separate prompts it&rsquo;s
@@ -218,11 +217,11 @@ export default function NamesPage() {
           The last four look like long traces. Each is short if you first count how many <em>different</em> objects there are, and only then
           follow the changes.
         </p>
-        <Practice accent={SKY} problems={NAMES_PROBLEMS} />
+        <Practice accent={IRIS} problems={NAMES_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/programming-and-algorithms/operators-and-truth", label: <>Next up · Operators and truth →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/programming-and-algorithms/operators-and-truth", label: "Operators and truth" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           New to reading code at all? Any <Link href="/learn/linear-regression/roll-downhill" style={link}>lesson with a Run button</Link> lets you

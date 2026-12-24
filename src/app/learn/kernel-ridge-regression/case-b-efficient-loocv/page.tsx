@@ -15,8 +15,7 @@ export default function CaseBLoocvPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "In the wild · a real run", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Case study"]}
         title={<>Case B: efficient leave-one-out CV</>}
         intro={<>
           Case A showed KRR&rsquo;s cost — a dense model. This case shows what that density buys back: a tuning
@@ -121,7 +120,10 @@ export default function CaseBLoocvPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/case-a-dense-vs-sparse", label: <>← Case A: dense vs sparse</> }} next={{ href: "/learn/support-vector-regression", label: <>Next track · Support vector regression →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/case-a-dense-vs-sparse", label: "Case A: dense vs sparse" }}
+          next={{ href: "/learn/support-vector-regression", label: "Support vector regression", lead: "Next track:" }}
+        />
       </div>
     </article>
   );

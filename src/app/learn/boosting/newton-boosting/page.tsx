@@ -7,7 +7,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 export const metadata = {
   title: "Newton boosting: XGBoost's second-order step — Manifold",
   description:
-    "XGBoost's leap: expand the loss to second order, so every split and every leaf value uses the curvature (Hessian), not just the slope (gradient) — and bake an explicit regularization penalty into the objective. The result is the split-gain formula that made XGBoost the tabular champion.",
+    "XGBoost's leap: expand the loss to second order, so every split and every leaf value uses the curvature (Hessian), not just the slope (gradient) — and bake an explicit regularisation penalty into the objective. The result is the split-gain formula that made XGBoost the tabular champion.",
 };
 
 const TREES = "var(--c-trees)";
@@ -16,8 +16,7 @@ export default function NewtonBoostingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Newton boosting: XGBoost&rsquo;s second-order step</>}
         intro={<>
           Classic gradient boosting is <em>first-order</em> — it follows the slope of the loss. XGBoost (Chen &amp;
@@ -121,8 +120,8 @@ export default function NewtonBoostingPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/early-stopping", label: <>← Early stopping &amp; staged prediction</> }}
-          next={{ href: "/learn/boosting/histogram", label: <>Next up · Histogram boosting: LightGBM &amp; speed →</> }}
+          prev={{ href: "/learn/boosting/early-stopping", label: "Early stopping & staged prediction" }}
+          next={{ href: "/learn/boosting/histogram", label: "Histogram boosting: LightGBM & speed" }}
         />
       </div>
     </article>

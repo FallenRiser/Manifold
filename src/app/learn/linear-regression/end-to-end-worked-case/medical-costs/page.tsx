@@ -7,7 +7,7 @@ import { LessonHeader, PrevNext } from "@/components/lesson";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
-  title: "Case C: Medical Costs — Manifold",
+  title: "Case C: medical costs — Manifold",
   description: "The advanced linear-regression case: an interaction effect (smoking × age), heteroscedasticity you model rather than transform away, and statistical inference — confidence intervals, p-values, and prediction intervals.",
 };
 
@@ -144,9 +144,8 @@ export default function MedicalCostsCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Inference", color: "var(--brand)" }]}
-        time="Case C · ~18 min"
-        title={<>Case C: Medical costs</>}
+        chips={["Regression", "Case study"]}
+        title={<>Case C: medical costs</>}
         intro={<>
           The final step up: a relationship that <em>bends</em> between groups (an interaction),
         error that grows with the prediction, and the question Cases A and B never asked —{" "}
@@ -287,7 +286,7 @@ export default function MedicalCostsCasePage() {
           questions={[
             {
               q: <>Train R² 0.95, test R² 0.55. Diagnosis?</>,
-              options: ["Underfitting — add features", "Overfitting — the model memorised training noise; regularize, simplify, or get more data", "Data leakage", "The test set is broken"],
+              options: ["Underfitting — add features", "Overfitting — the model memorised training noise; regularise, simplify, or get more data", "Data leakage", "The test set is broken"],
               answer: 1,
               explain: <>A large train–test gap is the signature of variance: the model fits patterns that don&rsquo;t generalise. Underfitting would show <em>both</em> numbers low; leakage usually shows test suspiciously <em>high</em>.</>,
             },
@@ -306,7 +305,10 @@ export default function MedicalCostsCasePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: <>← Case B</> }} next={{ href: "/map", label: <>Back to the map →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: "Case B: house prices" }}
+          next={{ href: "/learn/regularized-regression", label: "Ridge, Lasso and Elastic-net", lead: "Next track:" }}
+        />
       </div>
     </article>
   );

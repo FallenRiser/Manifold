@@ -27,7 +27,7 @@ function stops(t: Tree | undefined, path = ""): Stop[] {
   return [at(0), ...stops(t.l, path + "L"), at(1), ...stops(t.r, path + "R"), at(2)];
 }
 
-export function TreeWalkLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function TreeWalkLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [when, setWhen] = useState(0);
   const [at, setAt] = useState(8);

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { LT_DONE, LT_TOTAL } from "@/lib/learningTheoryTrack";
 
 export const metadata = {
   title: "Learning theory — Manifold",
   description:
-    "Why does a model that fits the data you have say anything about the data you don't? The Tier-3 track behind that question: risk and the generalization gap, no free lunch, PAC learnability, VC dimension and Rademacher complexity, margins, algorithmic stability, and the honest place where the classical bounds stop working.",
+    "Why does a model that fits the data you have say anything about the data you don't? The Tier-3 track behind that question: risk and the generalisation gap, no free lunch, PAC learnability, VC dimension and Rademacher complexity, margins, algorithmic stability, and the honest place where the classical bounds stop working.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -14,7 +13,7 @@ const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none
 
 const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] = [
   {
-    name: "Generalization: the central question",
+    name: "Generalisation: the central question",
     href: "/learn/learning-theory/risk-and-empirical-risk",
     blurb: "What we actually want, what we can actually measure, and the gap between them that everything else is about.",
     topics: "risk · empirical risk · the gap · no free lunch · the union bound · finite classes",
@@ -49,12 +48,7 @@ export default function LearningTheoryHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Learning theory", color: ORCHID },
-          { label: LT_DONE >= LT_TOTAL ? `Complete · ${LT_TOTAL} pages` : `${LT_DONE} of ${LT_TOTAL} pages`, color: ORCHID },
-          { label: "Tier 3 · theory", color: ORCHID },
-        ]}
-        time="a foundations track"
+        chips={["Learning theory", "Theory"]}
         title={<>Why does learning work <em>at all</em>?</>}
         intro={<>You fit a model on a few thousand examples. Then you show it something it has never seen and expect
           it to be right. Nothing about fitting the first set logically forces anything about the second — and yet it
@@ -120,15 +114,15 @@ export default function LearningTheoryHub() {
           A VC bound for a modest neural network can &ldquo;guarantee&rdquo; an error rate above 1, which is a way of
           guaranteeing nothing at all. That is not a reason to skip the theory — it is the most interesting thing
           about it. The bounds are wrong as predictions and right as <em>explanations</em>: they tell you which knob
-          controls generalization, in which direction, and why. The final chapter faces the failure directly, up to
+          controls generalisation, in which direction, and why. The final chapter faces the failure directly, up to
           and including{" "}
           <Link href="/learn/learning-theory/when-the-bounds-break" style={link}>double descent</Link>, where the
           textbook U-curve simply stops being the shape of reality.
         </p>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/learning-theory/risk-and-empirical-risk", label: <>Start · Risk, empirical risk &amp; the gap →</> }}
+          prev={{ href: "/learn/model-selection", label: "Model selection" }}
+          next={{ href: "/learn/learning-theory/risk-and-empirical-risk", label: "Risk, empirical risk & the gap" }}
         />
       </div>
     </article>

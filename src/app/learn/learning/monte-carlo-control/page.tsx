@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -43,8 +43,7 @@ print("policy learned from experience alone:"); show(arrows)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Monte Carlo control</>}
         intro={<>Prediction tells you how good a policy is. <strong>Control</strong> finds the best one. The recipe
           is the loop you already know — evaluate, then improve, then repeat — but with two adjustments forced by
@@ -53,7 +52,7 @@ print("policy learned from experience alone:"); show(arrows)`;
       />
 
       <div className="lesson">
-        <h2>Generalized policy iteration, sampled</h2>
+        <h2>Generalised policy iteration, sampled</h2>
         <p>
           <Link href="/learn/planning/generalized-policy-iteration" style={link}>GPI</Link> has not changed: hold a
           value estimate and a policy, make the value consistent with the policy (evaluation), make the policy greedy
@@ -128,8 +127,8 @@ print("policy learned from experience alone:"); show(arrows)`;
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/first-visit-vs-every-visit", label: <>← First-visit vs every-visit</> }}
-          next={{ href: "/learn/learning/the-trouble-with-monte-carlo", label: <>Next · The trouble with Monte Carlo →</> }}
+          prev={{ href: "/learn/learning/first-visit-vs-every-visit", label: "First-visit vs every-visit" }}
+          next={{ href: "/learn/learning/the-trouble-with-monte-carlo", label: "The trouble with Monte Carlo" }}
         />
       </div>
     </article>

@@ -27,8 +27,7 @@ export default function KRRvsSVRPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in practice", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Kernel ridge vs SVR</>}
         intro={<>
           These two are the same method in every way but one: the loss. Kernel ridge uses squared error, SVR uses
@@ -115,7 +114,10 @@ export default function KRRvsSVRPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/nu-svr", label: <>← ν-SVR: controlling the support vectors</> }} next={{ href: "/learn/support-vector-regression/scaling-svr-to-large-n", label: <>Next up · Scaling SVR to large n →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/nu-svr", label: "ν-SVR: controlling the support vectors" }}
+          next={{ href: "/learn/support-vector-regression/scaling-svr-to-large-n", label: "Scaling SVR to large n" }}
+        />
       </div>
     </article>
   );

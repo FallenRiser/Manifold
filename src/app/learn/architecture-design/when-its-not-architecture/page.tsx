@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
-import { Quiz } from "@/components/Quiz";
 import { DiagnosticPanels } from "@/components/figures/arch/ArchFigures";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "When the architecture is not the problem — Manifold",
@@ -17,11 +16,7 @@ export default function WhenItsNotArchitecturePage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Putting it together", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>When the architecture is not the problem</>}
         intro={
           <>
@@ -194,8 +189,8 @@ export default function WhenItsNotArchitecturePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-playbook", label: <>&larr; The architecture playbook</> }}
-          next={{ href: "/learn/architecture-design/the-checklist", label: <>Next up &middot; The architecture checklist &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/the-playbook", label: "The architecture playbook" }}
+          next={{ href: "/learn/architecture-design/the-checklist", label: "The architecture checklist" }}
         />
       </div>
     </article>

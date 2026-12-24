@@ -50,8 +50,7 @@ export default function CrossValidationBiasVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Evaluation", color: "var(--good)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Cross-validation &amp; bias–variance</>}
         intro={<>
           Evaluating a model on the data it trained on is like giving a student an
@@ -62,7 +61,7 @@ export default function CrossValidationBiasVariancePage() {
 
       <Backlinks label="Related" items={[
         { label: "Bias–variance revisited", href: "/learn/linear-regression/bias-variance-revisited" },
-        { label: "Regularization", href: "/learn/linear-regression/regularization" },
+        { label: "Regularisation", href: "/learn/linear-regression/regularization" },
         { label: "R² and adjusted R²", href: "/learn/linear-regression/r-squared-and-adjusted" },
       ]} />
 
@@ -90,7 +89,7 @@ export default function CrossValidationBiasVariancePage() {
           the test set?
         </p>
 
-        <h2>k-Fold Cross Validation</h2>
+        <h2>k-fold cross-validation</h2>
         <p>
           To eliminate the luck of the draw, we use k-Fold Cross Validation.
         </p>
@@ -113,7 +112,7 @@ export default function CrossValidationBiasVariancePage() {
 
         <CrossValidationLab />
 
-        <h2>The Bias-Variance Tradeoff</h2>
+        <h2>The bias–variance trade-off</h2>
         <p>
           When you evaluate your models via cross-validation, you'll discover
           they fail in one of two distinct ways.
@@ -167,12 +166,15 @@ export default function CrossValidationBiasVariancePage() {
               q: <>Why prefer 5-fold cross-validation over a single train/test split?</>,
               options: ["It trains one model instead of five", "Every row gets scored while unseen, and the estimate doesn't hinge on one lucky (or cursed) split", "It prevents overfitting during training", "It's faster"],
               answer: 1,
-              explain: <>One split gives one noisy number that depends on which rows landed in the test set. CV rotates the held-out fold so all data contributes to the estimate — costlier (k fits) but far more stable. It <em>measures</em> generalization; it doesn&rsquo;t by itself prevent overfitting.</>,
+              explain: <>One split gives one noisy number that depends on which rows landed in the test set. CV rotates the held-out fold so all data contributes to the estimate — costlier (k fits) but far more stable. It <em>measures</em> generalisation; it doesn&rsquo;t by itself prevent overfitting.</>,
             },
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/rmse-vs-mae", label: <>← RMSE vs MAE</> }} next={{ href: "/learn/linear-regression/transformations", label: <>Next up · Transformations →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/rmse-vs-mae", label: "RMSE vs MAE" }}
+          next={{ href: "/learn/linear-regression/transformations", label: "Transformations" }}
+        />
       </div>
     </article>
   );

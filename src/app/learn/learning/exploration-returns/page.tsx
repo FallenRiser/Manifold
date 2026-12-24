@@ -32,8 +32,7 @@ for eps in (0.0, 0.1, 0.5):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Exploration <em>returns</em></>}
         intro={<>Planning let us ignore a problem that reinforcement learning was born to solve. With the model
           gone, an agent can only ever learn about actions it <em>takes</em> — so if it always takes what currently
@@ -217,8 +216,8 @@ eps=0.5:  chose greedy 'right' 61.2% of the time`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/prediction-and-control-again", label: <>← Prediction and control, again</> }}
-          next={{ href: "/learn/learning/monte-carlo-prediction", label: <>Next · Monte Carlo prediction →</> }}
+          prev={{ href: "/learn/learning/prediction-and-control-again", label: "Prediction and control, again" }}
+          next={{ href: "/learn/learning/monte-carlo-prediction", label: "Monte Carlo prediction" }}
         />
       </div>
     </article>

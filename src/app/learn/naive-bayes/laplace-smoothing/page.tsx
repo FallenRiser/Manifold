@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const TEAL = "var(--c-classification)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LaplaceSmoothingPage() {
   const fromScratch = `# a deliberately SPARSE corpus: big vocab, short docs, few training docs
@@ -35,11 +33,7 @@ for a in (1e-10, 0.1, 1.0, 5.0):                 # sweep the smoothing strength
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Laplace smoothing &amp; the zero-frequency problem</>}
         intro={<>Naive Bayes multiplies one probability per feature, and multiplication has a brutal failure
           mode: if any single factor is exactly zero, the whole product is zero. In a counting model an unseen
@@ -183,8 +177,8 @@ for a in (1e-10, 0.1, 1.0, 5.0):                 # sweep the smoothing strength
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/choosing-the-flavour", label: <>&larr; Choosing the flavour</> }}
-          next={{ href: "/learn/naive-bayes/log-space", label: <>Next up &middot; Working in log-space &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/choosing-the-flavour", label: "Choosing the flavour" }}
+          next={{ href: "/learn/naive-bayes/log-space", label: "Working in log-space" }}
         />
       </div>
     </article>

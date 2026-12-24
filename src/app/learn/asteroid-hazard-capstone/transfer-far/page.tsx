@@ -14,8 +14,7 @@ export default function TransferFarPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: BANK }, { label: "Act 6 · Transfer test", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 6 · Transfer test"]}
         title={<>Transfer test II · Bank marketing <span style={{ color: "var(--faint)", fontWeight: 400 }}>(far)</span></>}
         intro={<>
           The real exam. This dataset is from a field with no connection to the sky — retail-bank telemarketing — so the
@@ -127,8 +126,8 @@ export default function TransferFarPage() {
         </TransferBox>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/transfer-near", label: <>← Transfer test I · Pulsars</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone", label: <>↑ Back to the capstone overview</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/transfer-near", label: "Transfer test I · Pulsars (near)" }}
+          next={{ href: "/learn/asteroid-hazard-capstone", label: "Back to the capstone overview", lead: "" }}
         />
       </div>
     </article>

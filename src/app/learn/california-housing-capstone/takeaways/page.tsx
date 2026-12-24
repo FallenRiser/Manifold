@@ -12,8 +12,7 @@ export default function TakeawaysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: <>Decision &amp; delivery</>, color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 5 · Decide & deliver"]}
         title={<>Predictions & takeaways</>}
         intro={<>
           The last mile: turn the chosen model into test predictions — with one more sanity pass that catches a
@@ -65,7 +64,7 @@ after clip(0.15, 5.0): min = 0.438  max = 5.00`}</CodeOutput>
           <li><strong>Frame before you fit.</strong> The most consequential insight — the censored target — came from five minutes of looking, and shaped every model decision after.</li>
           <li><strong>EDA is a hunt for what&rsquo;s broken.</strong> Negative populations and 1,243-person households wouldn&rsquo;t error; domain sense caught them where statistics alone wouldn&rsquo;t.</li>
           <li><strong>Build a baseline, then earn every upgrade.</strong> We didn&rsquo;t jump to boosting — each upgrade answered a specific diagnosed weakness, so we can justify it, not just defend a score.</li>
-          <li><strong>Regularization is insurance, not magic.</strong> With n ≫ p it tied OLS; we chose ridge anyway for stable, interpretable coefficients under multicollinearity.</li>
+          <li><strong>Regularisation is insurance, not magic.</strong> With n ≫ p it tied OLS; we chose ridge anyway for stable, interpretable coefficients under multicollinearity.</li>
           <li><strong>Match the model to the data-generating process.</strong> The censored target needed a censored model — Tobit recovered the true income effect OLS attenuated by 18%.</li>
           <li><strong>The best model depends on the question.</strong> A stacking ensemble for prediction, Tobit for inference, linear for transparency — and we can name each because we built the whole ladder.</li>
           <li><strong>Validate the way you&rsquo;ll deploy.</strong> Random CV reported 0.86; holding out whole regions reported 0.70. Spatial leakage inflates the score — the honest number depends on whether you&rsquo;ll predict interspersed blocks or genuinely new places.</li>
@@ -75,7 +74,7 @@ after clip(0.15, 5.0): min = 0.438  max = 5.00`}</CodeOutput>
         <h2>Defend it: the interview test</h2>
         <p>
           A capstone you can&rsquo;t defend is a tutorial you followed. Try answering each of these out loud —
-          they&rsquo;re the questions a hiring panel (or a skeptical stakeholder) would actually ask — then check
+          they&rsquo;re the questions a hiring panel (or a sceptical stakeholder) would actually ask — then check
           yourself.
         </p>
         {DEFEND.map((d) => (
@@ -126,7 +125,7 @@ after clip(0.15, 5.0): min = 0.438  max = 5.00`}</CodeOutput>
         <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px", margin: "1.6rem 0" }}>
           <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: "var(--ink)", marginBottom: 6 }}>You&rsquo;ve completed the California housing capstone</div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.6 }}>
-            From framing and EDA through a regularized linear baseline, then three diagnostic-driven upgrades —
+            From framing and EDA through a regularised linear baseline, then three diagnostic-driven upgrades —
             spatial features, a censored Tobit model (unbiased effects), and the full model zoo culminating in a
             stacking ensemble (R² 0.858) — to a justified final choice and sane, delivered predictions. Every number
             computed from the real data.
@@ -135,7 +134,10 @@ after clip(0.15, 5.0): min = 0.438  max = 5.00`}</CodeOutput>
           </p>
         </div>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/model-selection", label: <>← Final model selection</> }} next={{ href: "/learn/california-housing-capstone/censored-boosting", label: <>Bonus · Censored boosting &amp; SHAP →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/model-selection", label: "Final model selection" }}
+          next={{ href: "/learn/california-housing-capstone/censored-boosting", label: "Censored boosting & SHAP" }}
+        />
       </div>
     </article>
   );
@@ -166,8 +168,8 @@ const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", font
 
 const DEFEND: { q: string; a: React.ReactNode }[] = [
   {
-    q: "Why didn't regularization improve your score?",
-    a: <>Because there was almost no overfitting to fight: 16,512 rows against 10 features. OLS&rsquo;s variance was already low, so ridge/lasso/elastic-net all tied it at R² 0.653. We kept ridge anyway — not for accuracy, but for stable, interpretable coefficients under multicollinearity (VIF up to ~14). Regularization is insurance, and the premium was worth it for a different benefit than the one people expect.</>,
+    q: "Why didn't regularisation improve your score?",
+    a: <>Because there was almost no overfitting to fight: 16,512 rows against 10 features. OLS&rsquo;s variance was already low, so ridge/lasso/elastic-net all tied it at R² 0.653. We kept ridge anyway — not for accuracy, but for stable, interpretable coefficients under multicollinearity (VIF up to ~14). Regularisation is insurance, and the premium was worth it for a different benefit than the one people expect.</>,
   },
   {
     q: "Your R² is 0.858. Would you quote that for predicting a brand-new town?",

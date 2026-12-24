@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -15,14 +14,12 @@ export const metadata = {
 };
 
 const OLIVE = "var(--c-warehouse)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ChoosingTheDiscount() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 1 · Frame it", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 1 · Frame it"]}
         title={<>Choosing the discount</>}
         intro={<>
           <M>\gamma</M> is the parameter people copy from a paper without thinking — 0.99, next question. On this
@@ -191,8 +188,8 @@ export default function ChoosingTheDiscount() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/designing-the-reward", label: <>← Designing the reward</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/the-warehouse", label: <>Next act · The warehouse field guide →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/designing-the-reward", label: "Designing the reward" }}
+          next={{ href: "/learn/warehouse-robot-capstone/the-warehouse", label: "The warehouse field guide" }}
         />
       </div>
     </article>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -14,14 +13,12 @@ export const metadata = {
 };
 
 const OLIVE = "var(--c-warehouse)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function OptimismAndInitialisation() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 4 · Make it work", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 4 · Make it work"]}
         title={<>Optimism and initialisation</>}
         intro={<>
           We have started every agent with a Q-table full of zeros, as if that were the natural, neutral choice. It
@@ -129,8 +126,8 @@ q0 = 50  (optimistic) : return    21.05   delivered 100.0%`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/exploration-schedule", label: <>← The exploration schedule</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/tuning-protocol", label: <>Next up · Tuning without fooling yourself →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/exploration-schedule", label: "The exploration schedule" }}
+          next={{ href: "/learn/warehouse-robot-capstone/tuning-protocol", label: "Tuning without fooling yourself" }}
         />
       </div>
     </article>

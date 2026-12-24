@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { RegressionTreeLab } from "@/components/labs/RegressionTreeLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
@@ -17,8 +16,7 @@ export default function RegressionTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Regression trees</>}
         intro={<>
           Nothing about a tree is tied to categories. Point it at a numeric target and the same greedy
@@ -85,8 +83,8 @@ export default function RegressionTreesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/impurity-measures", label: <>← Gini, entropy & information gain</> }}
-          next={{ href: "/learn/decision-trees/numeric-and-categorical-splits", label: <>Next up · Numeric & categorical splits →</> }}
+          prev={{ href: "/learn/decision-trees/impurity-measures", label: "Gini, entropy & information gain" }}
+          next={{ href: "/learn/decision-trees/numeric-and-categorical-splits", label: "Numeric & categorical splits" }}
         />
       </div>
     </article>

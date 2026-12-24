@@ -9,7 +9,7 @@ import SmoStepLab from "@/components/labs/SmoStepLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "Two at a time — Manifold",
+  title: "Solving it: SMO — Manifold",
   description:
     "The dual has one equality constraint, and it makes single-variable ascent illegal: two is the smallest legal move. That turns fitting an SVM into a formula applied over and over, where all the engineering is in choosing which two.",
 };
@@ -227,9 +227,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 17 minutes"
-        title={<>Two at a time</>}
+        chips={["Classification", "Theory"]}
+        title={<>Solving it: SMO</>}
         intro={<>Thirteen pages of this track have ended with &ldquo;and then you solve
           it&rdquo;. This one does not hand that to a library. The solver inside every SVM you
           have fitted is a formula for two variables applied a few thousand times, and the only
@@ -575,14 +574,8 @@ y_i = y_j:\quad L = \max(0,\; \alpha_i + \alpha_j - C), \quad H = \min(C,\; \alp
       </div>
 
       <PrevNext
-        prev={{
-          label: "Kernels you'll actually use",
-          href: "/learn/support-vector-machines/kernels-you-will-actually-use",
-        }}
-        next={{
-          label: "Scaling, and why an SVM can't skip it",
-          href: "/learn/support-vector-machines/scaling-and-why-an-svm-cannot-skip-it",
-        }}
+        prev={{ href: "/learn/support-vector-machines/kernels-you-will-actually-use", label: "Kernels you'll actually use" }}
+        next={{ href: "/learn/support-vector-machines/by-hand", label: "Support vector machines by hand" }}
       />
     </article>
   );

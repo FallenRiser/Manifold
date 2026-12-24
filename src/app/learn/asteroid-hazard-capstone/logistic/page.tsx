@@ -16,8 +16,7 @@ export default function LogisticPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Logistic regression — the honest first model</>}
         intro={<>
           The harness is locked, so we can finally fit — and we start at the bottom rung, deliberately. The first model
@@ -94,8 +93,8 @@ grouped-split scores:  ROC-AUC 0.877   PR-AUC 0.309`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/baselines", label: <>← Baselines: the number to beat</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/decision-tree", label: <>Next up · Decision tree →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/baselines", label: "Baselines: the number to beat" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/decision-tree", label: "Decision tree" }}
         />
       </div>
     </article>

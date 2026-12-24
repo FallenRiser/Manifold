@@ -8,15 +8,14 @@ import { RESTARTS, INIT_DIST } from "@/components/figures/kmeans/data.generated"
 export const metadata = {
   title: "Random restarts — Manifold",
   description:
-    "The simplest defence against bad initialization: run k-means many times from different seeds and keep the lowest-inertia result. That's exactly what n_init does.",
+    "The simplest defence against bad initialisation: run k-means many times from different seeds and keep the lowest-inertia result. That's exactly what n_init does.",
 };
 
 export default function RandomRestartsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 4 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Random restarts</>}
         intro={<>
           If one run can fall into a bad local minimum, run it several times and keep the best. It&rsquo;s
@@ -82,7 +81,10 @@ export default function RandomRestartsPage() {
         <h2>Best-of-m, by hand and by library</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/the-initialization-problem", label: <>← The initialization problem</> }} next={{ href: "/learn/k-means/k-means-plus-plus", label: <>Next up · k-means++ →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-initialization-problem", label: "The initialisation problem" }}
+          next={{ href: "/learn/k-means/k-means-plus-plus", label: "k-means++" }}
+        />
       </div>
     </article>
   );

@@ -20,8 +20,7 @@ export default function DyingReluPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The ReLU family", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Dying ReLU</>}
         intro={<>The one genuinely new failure mode ReLU introduced. It is usually described in a sentence and left
           as a warning; it is far more useful counted, because the count tells you both how it happens and — the part
@@ -172,8 +171,8 @@ print(f"{dead} of {a.shape[1]} units are dead")`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/relu", label: <>← ReLU, and what it bought</> }}
-          next={{ href: "/learn/activation-functions/the-leaky-answers", label: <>Next up · The leaky answers →</> }}
+          prev={{ href: "/learn/activation-functions/relu", label: "ReLU, and what it bought" }}
+          next={{ href: "/learn/activation-functions/the-leaky-answers", label: "The leaky answers" }}
         />
       </div>
     </article>

@@ -14,8 +14,7 @@ export default function FunctionalGradientPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Boosting as functional gradient descent</>}
         intro={<>
           Every method in this track is one algorithm wearing different clothes. This page states that algorithm
@@ -98,8 +97,8 @@ export default function FunctionalGradientPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/tuning", label: <>← Choosing &amp; tuning a booster</> }}
-          next={{ href: "/learn/boosting/bias-variance", label: <>Next up · Bias, variance &amp; why it isn&rsquo;t bagging →</> }}
+          prev={{ href: "/learn/boosting/tuning", label: "Choosing & tuning a booster" }}
+          next={{ href: "/learn/boosting/bias-variance", label: "Bias, variance & why it isn't bagging" }}
         />
       </div>
     </article>

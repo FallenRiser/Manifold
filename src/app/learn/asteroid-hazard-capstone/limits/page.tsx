@@ -14,8 +14,7 @@ export default function LimitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 6 · Interpret & hand off", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Act 6 · Interpret & hand off"]}
         title={<>Limits: what the model can never know</>}
         intro={<>
           A trustworthy write-up spends as much care on what a model <em>can&rsquo;t</em> do as on what it can. These
@@ -99,8 +98,8 @@ export default function LimitsPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/interpretation", label: <>← Interpretation</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/takeaways", label: <>Next up · Verdict, playbook &amp; notebook →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/interpretation", label: "Interpretation: does the model agree with reality?" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/takeaways", label: "Verdict, playbook & notebook" }}
         />
       </div>
     </article>

@@ -28,8 +28,7 @@ export default function BallTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · scaling the search", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Ball trees</>}
         intro={<>
           A k-d tree&rsquo;s axis-aligned boxes are its weakness: in many dimensions they get thin and leaky. Ball
@@ -126,7 +125,10 @@ export default function BallTreesPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-d-trees", label: <>← k-d trees</> }} next={{ href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors", label: <>Next up · Approximate nearest neighbors →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-d-trees", label: "k-d trees" }}
+          next={{ href: "/learn/k-nearest-neighbors/approximate-nearest-neighbors", label: "Approximate nearest neighbours" }}
+        />
       </div>
     </article>
   );

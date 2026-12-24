@@ -52,8 +52,7 @@ export default function WhatIsAGradientPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>What is a gradient?</>}
         intro={<>
           Last page we said the ball &ldquo;rolls downhill&rdquo; following the gradient. But what{" "}
@@ -123,7 +122,10 @@ export default function WhatIsAGradientPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/roll-downhill", label: <>← Roll downhill</> }} next={{ href: "/learn/linear-regression/the-update-rule", label: <>Next up · The update rule →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/roll-downhill", label: "Roll downhill" }}
+          next={{ href: "/learn/linear-regression/the-update-rule", label: "The update rule" }}
+        />
       </div>
     </article>
   );

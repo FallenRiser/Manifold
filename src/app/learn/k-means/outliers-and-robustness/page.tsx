@@ -26,8 +26,7 @@ export default function OutliersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Outliers & robustness</>}
         intro={<>
           k-Means is built on two things that outliers attack directly: squared distance and the mean.
@@ -78,11 +77,11 @@ export default function OutliersPage() {
             beyond a sensible distance, or use an outlier detector). Simplest and often enough.
           </li>
           <li>
-            <strong>Robust scaling.</strong> Center by the median and scale by the IQR instead of mean/std,
+            <strong>Robust scaling.</strong> Centre by the median and scale by the IQR instead of mean/std,
             so the <em>scaling</em> step itself isn&rsquo;t distorted by extremes.
           </li>
           <li>
-            <strong>Switch to k-medoids.</strong> Use actual data points (medoids) as centers and minimise
+            <strong>Switch to k-medoids.</strong> Use actual data points (medoids) as centres and minimise
             absolute, not squared, distance — far less sway from extremes. (Its own variant page.)
           </li>
           <li>
@@ -101,7 +100,10 @@ export default function OutliersPage() {
         <h2>Robust preprocessing</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/why-scaling-matters", label: <>← Why scaling matters</> }} next={{ href: "/learn/k-means/categorical-and-mixed-data", label: <>Next up · Categorical &amp; mixed data →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/why-scaling-matters", label: "Why scaling matters" }}
+          next={{ href: "/learn/k-means/categorical-and-mixed-data", label: "Categorical & mixed data" }}
+        />
       </div>
     </article>
   );

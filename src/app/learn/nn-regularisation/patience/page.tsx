@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function PatiencePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Early stopping and data augmentation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Patience and the validation curve</>}
         intro={<>The idea of early stopping is simple; the mechanics are where it goes right or wrong. A
           real validation curve is <em>noisy</em> — it wobbles up and down from epoch to epoch even while
@@ -194,8 +191,8 @@ export default function PatiencePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/early-stopping", label: <>← Early stopping</> }}
-          next={{ href: "/learn/nn-regularisation/data-augmentation", label: <>Next up · Data augmentation →</> }}
+          prev={{ href: "/learn/nn-regularisation/early-stopping", label: "Early stopping" }}
+          next={{ href: "/learn/nn-regularisation/data-augmentation", label: "Data augmentation" }}
         />
       </div>
     </article>

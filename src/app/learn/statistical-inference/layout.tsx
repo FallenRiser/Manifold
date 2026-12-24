@@ -9,7 +9,7 @@ export default function StatisticalInferenceLayout({ children }: { children: Rea
         <TrackSidebar
           track={INF_TRACK}
           title="Statistical inference"
-          accent="var(--c-fundamentals)"
+          accent="var(--c-inference)"
           done={INF_DONE}
           total={INF_TOTAL}
         />

@@ -18,8 +18,7 @@ export default function LearningRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The unit", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The perceptron learning rule</>}
         intro={<>You have a neuron with three numbers in it and no idea what they should be. The rule that fixes
           that is one line long, predates backpropagation by nearly thirty years, and comes with a guarantee that
@@ -222,8 +221,8 @@ def perceptron(X, y, lr=0.5, epochs=100):
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/the-perceptron", label: <>← The perceptron</> }}
-          next={{ href: "/learn/perceptron-to-mlp/what-the-guarantee-misses", label: <>Next up · What the guarantee does not cover →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/the-perceptron", label: "The perceptron" }}
+          next={{ href: "/learn/perceptron-to-mlp/what-the-guarantee-misses", label: "What the guarantee does not cover" }}
         />
       </div>
     </article>

@@ -100,7 +100,7 @@ export function CostFunctionLab() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-start" }}>
           <div style={infoBox}>
             <div style={infoLabel}>eᵢ²</div>
-            <div style={infoNote}>always positive — no canceling</div>
+            <div style={infoNote}>always positive — no cancelling</div>
           </div>
           <div style={infoBox}>
             <div style={{ ...infoLabel, color: "var(--c-neural)" }}>{sumE2.toFixed(2)}</div>

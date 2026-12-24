@@ -57,7 +57,7 @@ function step(t: Node, path: string): { t: Node; said: string } {
   return { t: v, said: `${words(t)} is ${show(v)}.` };
 }
 
-export function EvalOrderLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function EvalOrderLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [past, setPast] = useState<{ t: Node; said: string }[]>([{ t: PRESETS[0].t, said: "Click the operator that can be worked out first." }]);
   const [no, setNo] = useState("");

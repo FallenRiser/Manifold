@@ -198,8 +198,7 @@ export default function PretrainedEmbeddingsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 15 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Pretrained embeddings: a model that has read other text</>}
         intro={<>
           Every rung so far learned what words mean from these 11,314 posts and nothing else. This one borrows a
@@ -446,8 +445,8 @@ export default function PretrainedEmbeddingsPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/better-features`, label: <>← Better features</> }}
-          next={{ href: `${R}/choosing-the-model`, label: <>Next up · Choosing the model →</> }}
+          prev={{ href: "/learn/message-routing-capstone/better-features", label: "Better features" }}
+          next={{ href: "/learn/message-routing-capstone/choosing-the-model", label: "Choosing the model" }}
         />
       </div>
     </article>

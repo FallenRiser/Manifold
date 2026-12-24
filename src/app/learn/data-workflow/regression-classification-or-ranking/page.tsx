@@ -9,7 +9,7 @@ export const metadata = {
     "The task type is not dictated by the data — it is chosen, and the choice follows from the shape of the action. Why thresholding early throws away information you cannot get back.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const TASKS: { task: string; when: string; metric: string; tell: string }[] = [
@@ -43,8 +43,7 @@ export default function TaskChoicePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Framing", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
-        time="about 7 minutes"
+        chips={["The data workflow", "Core idea"]}
         title={<>Regression, classification or ranking?</>}
         intro={<>This gets treated as a property of the data — continuous target means regression, categories mean
           classification. It isn&rsquo;t. It is a choice, and it follows from the shape of the action, not the
@@ -63,7 +62,7 @@ export default function TaskChoicePage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {TASKS.map((t) => (
             <div key={t.task} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 3 }}>{t.task}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: AMBER, marginBottom: 3 }}>{t.task}</div>
               <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.55 }}>Use it when {t.when}.</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}>Judged by {t.metric}.</div>
               <div style={{ fontSize: 12, color: "var(--faint)", lineHeight: 1.5, marginTop: 3 }}>The tell: {t.tell}.</div>
@@ -84,7 +83,7 @@ export default function TaskChoicePage() {
           matters and manufactured a hard problem that doesn&rsquo;t.
         </p>
 
-        <Callout color={SKY} title={<>The rule</>}>
+        <Callout color={AMBER} title={<>The rule</>}>
           <strong>Predict the finest-grained thing you can, and threshold the prediction, not the target.</strong>{" "}
           A regression output can be turned into any classification you like afterwards — and the threshold
           becomes a runtime dial you can move when the business changes its mind, rather than a retraining job.
@@ -110,7 +109,7 @@ export default function TaskChoicePage() {
         </p>
 
         <DecisionPoint
-          accent={SKY}
+          accent={AMBER}
           question={<>A logistics team wants to know which of 12,000 shipments will be delayed, so they can pre-emptively re-route. They have the capacity to re-route about 300 per day. How do you frame it?</>}
           options={[
             {
@@ -142,8 +141,8 @@ export default function TaskChoicePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/what-you-know-at-prediction-time", label: <>← What you know at prediction time</> }}
-          next={{ href: "/learn/data-workflow/the-framing-contract", label: <>Next up · The framing contract →</> }}
+          prev={{ href: "/learn/data-workflow/what-you-know-at-prediction-time", label: "What you know at prediction time" }}
+          next={{ href: "/learn/data-workflow/the-framing-contract", label: "The framing contract" }}
         />
       </div>
     </article>

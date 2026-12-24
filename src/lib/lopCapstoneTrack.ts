@@ -68,7 +68,7 @@ export const LOP_CAP_TRACK: TrackChapter[] = [
   {
     title: "Conclude & transfer",
     pages: [
-      { title: "Verdict, artifacts & model card" },
+      { title: "Verdict, artefacts & model card" },
       { title: "The Deep-RL option (and its real cost)" },
       { title: "Transfer: cloning any real-time skill" },
     ],

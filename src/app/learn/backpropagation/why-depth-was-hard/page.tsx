@@ -47,8 +47,7 @@ export default function WhyDepthWasHardPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "When gradients misbehave", color: CORAL }, { label: "Tier 2 · context", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Why depth was hard for <em>twenty years</em></>}
         intro={<>Backpropagation was published in its modern form in 1986. Deep networks did not reliably work until
           around 2012. That gap is not a story about compute, and the algorithm did not change — everything that
@@ -189,8 +188,8 @@ export default function WhyDepthWasHardPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/exploding-gradients", label: <>← Exploding gradients &amp; clipping</> }}
-          next={{ href: "/learn/backpropagation/the-backprop-playbook", label: <>Next up · The backprop playbook →</> }}
+          prev={{ href: "/learn/backpropagation/exploding-gradients", label: "Exploding gradients & clipping" }}
+          next={{ href: "/learn/backpropagation/the-backprop-playbook", label: "The backprop playbook" }}
         />
       </div>
     </article>

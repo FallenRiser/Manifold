@@ -29,7 +29,7 @@ export const KM_TRACK: TrackChapter[] = [
     title: "The algorithm",
     tier: 1,
     pages: [
-      { title: "Assign & update (Lloyd's)", href: "/learn/k-means/assign-and-update" },
+      { title: "Assign & update", href: "/learn/k-means/assign-and-update" },
       { title: "Why it converges", href: "/learn/k-means/why-it-converges" },
       { title: "Computational complexity", href: "/learn/k-means/computational-complexity" },
       { title: "Empty clusters & edge cases", href: "/learn/k-means/empty-clusters-and-edge-cases" },
@@ -38,10 +38,10 @@ export const KM_TRACK: TrackChapter[] = [
     ],
   },
   {
-    title: "Initialization",
+    title: "Initialisation",
     tier: 2,
     pages: [
-      { title: "The initialization problem", href: "/learn/k-means/the-initialization-problem" },
+      { title: "The initialisation problem", href: "/learn/k-means/the-initialization-problem" },
       { title: "Random restarts", href: "/learn/k-means/random-restarts" },
       { title: "k-means++", href: "/learn/k-means/k-means-plus-plus" },
     ],
@@ -83,6 +83,7 @@ export const KM_TRACK: TrackChapter[] = [
       { title: "Unequal sizes & densities", href: "/learn/k-means/unequal-sizes-and-densities" },
       { title: "The failure-mode gallery", href: "/learn/k-means/the-failure-mode-gallery" },
       { title: "k-means vs DBSCAN, GMM, hierarchical", href: "/learn/k-means/vs-dbscan-gmm-hierarchical" },
+      { title: "Hierarchical clustering", href: "/learn/k-means/hierarchical-clustering" },
     ],
   },
   {
@@ -90,8 +91,9 @@ export const KM_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "k-medoids (PAM)", href: "/learn/k-means/k-medoids" },
+      { title: "k-means & k-medoids by hand", href: "/learn/k-means/by-hand" },
       { title: "k-medians & k-modes", href: "/learn/k-means/k-medians-and-k-modes" },
-      { title: "Fuzzy c-means (soft assignment)", href: "/learn/k-means/fuzzy-c-means" },
+      { title: "Fuzzy c-means", href: "/learn/k-means/fuzzy-c-means" },
       { title: "Kernel & spherical k-means", href: "/learn/k-means/kernel-and-spherical" },
       { title: "Bisecting k-means", href: "/learn/k-means/bisecting-k-means" },
       { title: "k-means as EM (link to GMM)", href: "/learn/k-means/k-means-as-em" },
@@ -111,7 +113,7 @@ export const KM_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "When to use k-means", href: "/learn/k-means/when-to-use-k-means" },
-      { title: "Case A: image colour quantization", href: "/learn/k-means/case-image-quantization" },
+      { title: "Case A: image colour quantisation", href: "/learn/k-means/case-image-quantization" },
       { title: "Case B: customer segmentation", href: "/learn/k-means/case-customer-segmentation" },
       { title: "Case C: clustering embeddings", href: "/learn/k-means/case-clustering-embeddings" },
     ],

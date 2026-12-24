@@ -15,8 +15,7 @@ export default function SVRWorkedExamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in practice", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Case study"]}
         title={<>A worked example</>}
         intro={<>
           The full SVR pipeline on the same nonlinear benchmark we used for kernel ridge — so we can read the
@@ -92,7 +91,10 @@ export default function SVRWorkedExamplePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/when-to-use-svr", label: <>← When to use SVR</> }} next={{ href: "/learn/support-vector-regression/case-a-forecasting", label: <>Next up · Case A: forecasting a chaotic series →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/when-to-use-svr", label: "When to use SVR" }}
+          next={{ href: "/learn/support-vector-regression/case-a-forecasting", label: "Case A: forecasting a chaotic series" }}
+        />
       </div>
     </article>
   );

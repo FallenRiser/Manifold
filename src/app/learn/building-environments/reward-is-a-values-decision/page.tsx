@@ -21,8 +21,7 @@ export default function RewardIsAValuesDecision() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Reward is a values decision</>}
         intro={<>Everything else in this world can be wrong in a way a test catches. The{" "}
           <Link href="/learn/building-environments/invariants-and-property-tests" style={link}>invariants page</Link>{" "}
@@ -369,8 +368,8 @@ export default function RewardIsAValuesDecision() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/pilot-or-commander", label: <>← Pilot or commander: choosing the action</> }}
-          next={{ href: "/learn/building-environments/training-the-crew", label: <>Training the crew: DQN vs PPO →</> }}
+          prev={{ href: "/learn/building-environments/pilot-or-commander", label: "Pilot or commander: choosing the action" }}
+          next={{ href: "/learn/building-environments/training-the-crew", label: "Training the crew: DQN vs PPO" }}
         />
       </div>
     </article>

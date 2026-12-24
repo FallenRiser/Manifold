@@ -26,8 +26,7 @@ export default function SplittingTablesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 60 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Splitting tables safely</>}
         intro={<>You cut a table in two, so that each fact is written once. A week later you join the two parts, and there are two lessons in the list that nobody ever booked.</>}
       />
@@ -304,8 +303,8 @@ export default function SplittingTablesPage() {
         <Practice accent={SKY} problems={SPLIT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/normal-forms", label: <>← Normal forms</> }}
-          next={{ href: "/learn/databases/file-organisation", label: <>Next up · How files are stored →</> }}
+          prev={{ href: "/learn/databases/normal-forms", label: "Normal forms" }}
+          next={{ href: "/learn/databases/file-organisation", label: "How files are stored" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: before you train a model, you join tables all day. If the shared column isn&rsquo;t a key of one of them, the join invents rows, and your model learns from them without a complaint. Counting rows before and

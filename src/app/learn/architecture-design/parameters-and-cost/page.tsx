@@ -34,11 +34,7 @@ print("real network parameters:", real, " | formula:", count_params((32, 32)))`;
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-rl)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Parameters, and what they cost</>}
         intro={<>Before you can decide whether a network is too big or too small, you need to know how big it is.
           That is a counting exercise with one surprise: width enters the formula squared, which means the
@@ -266,8 +262,8 @@ print("real network parameters:", real, " | formula:", count_params((32, 32)))`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/what-you-are-choosing", label: <>&#8592; What you are actually choosing</> }}
-          next={{ href: "/learn/architecture-design/the-capacity-intuition", label: <>Next up &middot; The capacity intuition &#8594;</> }}
+          prev={{ href: "/learn/architecture-design/what-you-are-choosing", label: "What you are actually choosing" }}
+          next={{ href: "/learn/architecture-design/the-capacity-intuition", label: "The capacity intuition" }}
         />
       </div>
     </article>

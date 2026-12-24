@@ -46,8 +46,7 @@ export default function MulticollinearityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Multicollinearity</>}
         intro={<>
           A coefficient tells you the effect of feature A <em>holding feature B
@@ -57,7 +56,7 @@ export default function MulticollinearityPage() {
       />
 
       <Backlinks label="Related" items={[
-        { label: "Regularization", href: "/learn/linear-regression/regularization" },
+        { label: "Regularisation", href: "/learn/linear-regression/regularization" },
         { label: "Feature scaling", href: "/learn/linear-regression/feature-scaling" },
         { label: "Multiple linear regression", href: "/learn/linear-regression/multiple-linear-regression" },
       ]} />
@@ -70,7 +69,7 @@ export default function MulticollinearityPage() {
           both legs for 100 people and fit a regression. Because left and right
           legs are almost perfectly correlated, the model can't isolate their
           individual effects. It might assign a huge positive coefficient to the
-          left leg and a huge negative one to the right leg — canceling each
+          left leg and a huge negative one to the right leg — cancelling each
           other out to arrive at the correct overall prediction.
         </p>
         <p>
@@ -165,7 +164,10 @@ export default function MulticollinearityPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/normality-of-residuals", label: <>← Normality of residuals</> }} next={{ href: "/learn/linear-regression/residual-vs-fitted", label: <>Next up · Residual-vs-fitted →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/normality-of-residuals", label: "Normality of residuals" }}
+          next={{ href: "/learn/linear-regression/residual-vs-fitted", label: "Residual-vs-fitted" }}
+        />
       </div>
     </article>
   );

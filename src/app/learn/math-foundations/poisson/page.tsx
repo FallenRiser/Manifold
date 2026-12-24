@@ -25,8 +25,7 @@ export default function PoissonPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Poisson</>}
         intro={<>A help desk gets 3 calls an hour on average. Some hours bring none and some bring seven. There&rsquo;s no list of people who
           might have called, so what would you even put in for <M>n</M>?</>}
@@ -224,8 +223,8 @@ export default function PoissonPage() {
         <Practice accent={LIME} problems={POISSON_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/binomial", label: <>← Uniform, Bernoulli and binomial</> }}
-          next={{ href: "/learn/math-foundations/densities", label: <>Next up · Density: probability as area →</> }}
+          prev={{ href: "/learn/math-foundations/binomial", label: "Uniform, Bernoulli and binomial" }}
+          next={{ href: "/learn/math-foundations/densities", label: "Density: probability as area" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           The next page uses integrals. If yours are rusty, do <Link href="/learn/math-foundations/integrals" style={link}>Integrals you need for

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -14,14 +13,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function OtherSchemesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The named initialisations", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Other schemes</>}
         intro={<>Xavier and He are the two you will reach for by default, but they are two answers to a
           question that has many. Every scheme below is chasing the same goal — keep the variance from
@@ -247,8 +244,8 @@ fan_in  128 -> fan_out  784
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/xavier-vs-he", label: <>&#8592; Xavier vs He, measured</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/covariate-shift", label: <>Next up &middot; The internal covariate shift story &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/xavier-vs-he", label: "Xavier vs He, measured" }}
+          next={{ href: "/learn/initialisation-and-normalisation/covariate-shift", label: "The internal covariate shift story" }}
         />
       </div>
     </article>

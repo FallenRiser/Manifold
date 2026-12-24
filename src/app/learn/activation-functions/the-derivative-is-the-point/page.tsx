@@ -17,8 +17,7 @@ export default function DerivativePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What an activation is for", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The derivative <em>is the point</em></>}
         intro={<>Pick up any reference on activation functions and you get a page of curves. Curves are the forward
           pass. Learning happens on the backward pass, and the backward pass never looks at the curve — it multiplies
@@ -149,8 +148,8 @@ export default function DerivativePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-non-negotiable", label: <>← Non-linear, or nothing</> }}
-          next={{ href: "/learn/activation-functions/saturation", label: <>Next up · Saturation →</> }}
+          prev={{ href: "/learn/activation-functions/the-non-negotiable", label: "Non-linear, or nothing" }}
+          next={{ href: "/learn/activation-functions/saturation", label: "Saturation" }}
         />
       </div>
     </article>

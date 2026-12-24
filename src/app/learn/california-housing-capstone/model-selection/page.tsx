@@ -14,8 +14,7 @@ export default function ModelSelectionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: <>Decision &amp; delivery</>, color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 5 · Decide & deliver"]}
         title={<>Final model selection</>}
         intro={<>
           Nine models, one decision. Selecting isn&rsquo;t just &ldquo;take the highest number&rdquo; — it&rsquo;s weighing accuracy
@@ -59,7 +58,7 @@ export default function ModelSelectionPage() {
           <div style={figWrap}><ActualVsPredictedFig /><div style={cap}>Actual vs predicted (out-of-fold). Points
             hug the diagonal across the whole range — no systematic bias. The flat line of dots at the top is the{" "}
             <strong>5.0 cap</strong>: true values pinned at the ceiling that the model can only approach.</div></div>
-          <div style={figWrap}><LearningCurveFig /><div style={cap}>Learning curve. Training R² (gray) and
+          <div style={figWrap}><LearningCurveFig /><div style={cap}>Learning curve. Training R² (grey) and
             validation R² (green) are still <strong>converging</strong> — the gap narrows as data grows and validation
             is inching up at 11k rows. Healthy fit; <strong>more data would still help</strong>.</div></div>
         </div>
@@ -139,7 +138,7 @@ export default function ModelSelectionPage() {
         <p>
           The task is to <strong>predict</strong> test-block prices, so out-of-sample accuracy is the deciding
           criterion — and the <strong>stacking ensemble wins</strong> (R² 0.858), a hair above XGBoost alone (0.856).
-          Here judgment enters: that 0.002 costs us three models to train and serve instead of one. For a
+          Here judgement enters: that 0.002 costs us three models to train and serve instead of one. For a
           competition leaderboard, ship the ensemble. For a production system that has to be maintained and debugged,
           <strong> XGBoost alone is the wiser pick</strong> — 99.8% of the gain at a third of the complexity. We&rsquo;ll
           carry the ensemble forward as the headline result and note XGBoost as the pragmatic alternative.
@@ -162,7 +161,10 @@ export default function ModelSelectionPage() {
             algorithm: you end up able to <em>justify</em> your choice, not just defend a score.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/gradient-boosting", label: <>← Upgrade 3: the model zoo</> }} next={{ href: "/learn/california-housing-capstone/takeaways", label: <>Next up · Predictions &amp; takeaways →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/gradient-boosting", label: "Upgrade 3: beyond linear, the model zoo" }}
+          next={{ href: "/learn/california-housing-capstone/takeaways", label: "Predictions & takeaways" }}
+        />
       </div>
     </article>
   );

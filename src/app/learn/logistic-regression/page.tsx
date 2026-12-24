@@ -6,7 +6,6 @@ import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { CodeBlock } from "@/components/CodeBlock";
 import { LOGISTIC_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { LOG_DONE, LOG_TOTAL } from "@/lib/logisticRegressionTrack";
 
 const ACCENT = "var(--c-classification)";
 
@@ -31,8 +30,7 @@ export default function LogisticHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: LOG_DONE >= LOG_TOTAL ? `Complete · ${LOG_TOTAL} pages` : `In progress · ${LOG_DONE} of ${LOG_TOTAL} pages`, color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>From numbers to categories</>}
         intro={<>
           Spam or not. Default or repay. Disease or healthy. Half of applied machine learning is
@@ -124,7 +122,10 @@ export default function LogisticHubPage() {
           loss — the anatomy strip above is the whole story.
         </Callout>
 
-        <PrevNext next={{ href: "/learn/logistic-regression/the-sigmoid", label: <>Next up · The sigmoid →</> }} />
+        <PrevNext
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/logistic-regression/the-sigmoid", label: "The sigmoid" }}
+        />
       </div>
     </article>
   );

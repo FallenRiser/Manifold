@@ -25,8 +25,7 @@ export default function FourSpacesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Rank, nullity and the four subspaces</>}
         intro={<>A thermostat reads four sensors and uses only their average. Raise one by a degree and lower another, and nothing happens. How much of its input does a matrix ignore?</>}
       />
@@ -297,8 +296,8 @@ export default function FourSpacesPage() {
         <Practice accent={LIME} problems={FOUR_SPACES_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/determinants", label: <>← Determinants</> }}
-          next={{ href: "/learn/math-foundations/eigenvectors", label: <>Next up · Eigenvalues and eigenvectors →</> }}
+          prev={{ href: "/learn/math-foundations/determinants", label: "Determinants" }}
+          next={{ href: "/learn/math-foundations/eigenvectors", label: "Eigenvalues and eigenvectors" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a table of real data seldom has a low rank, but it&rsquo;s often very close to one that does. Keeping only a few rank-one pieces is called a{" "}

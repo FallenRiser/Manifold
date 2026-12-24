@@ -2,23 +2,21 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { KNNLab } from "@/components/labs/KNNLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { KNN_DONE, KNN_TOTAL } from "@/lib/knnTrack";
 
 export const metadata = {
   title: "What is k-NN? — Manifold",
   description:
-    "k-Nearest Neighbors is the simplest idea in machine learning: to label something new, look at the labelled things most like it and let them vote. No training, no model — just the data itself.",
+    "k-Nearest Neighbours is the simplest idea in machine learning: to label something new, look at the labelled things most like it and let them vote. No training, no model — just the data itself.",
 };
 
 export default function KNNHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: KNN_DONE >= KNN_TOTAL ? `Complete · ${KNN_TOTAL} pages` : `In progress · ${KNN_DONE} of ${KNN_TOTAL} pages`, color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>What is k-NN?</>}
         intro={<>
-          k-Nearest Neighbors is the most intuitive algorithm in all of machine learning, and a perfect
+          k-Nearest Neighbours is the most intuitive algorithm in all of machine learning, and a perfect
         entry to classification: to decide what something is, look at the things most similar to it and
         let them vote. That&rsquo;s the whole idea.
         </>}
@@ -32,7 +30,7 @@ export default function KNNHubPage() {
           optimiser={<>None — &ldquo;training&rdquo; is just memorising the data</>}
         />
 
-        <h2>You are who your neighbors are</h2>
+        <h2>You are who your neighbours are</h2>
         <p>
           Want to guess whether a fruit is a lemon or a lime? Find the few fruits in your basket most
           similar in size and colour, and go with the majority. Want to know if an email is spam? Find the
@@ -87,7 +85,10 @@ export default function KNNHubPage() {
           three real cases. Onward.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means", label: <>← k-Means clustering</> }} next={{ href: "/learn/k-nearest-neighbors/the-classification-landscape", label: <>Next up · The classification landscape →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/logistic-regression", label: "Logistic regression" }}
+          next={{ href: "/learn/k-nearest-neighbors/the-classification-landscape", label: "The classification landscape" }}
+        />
       </div>
     </article>
   );

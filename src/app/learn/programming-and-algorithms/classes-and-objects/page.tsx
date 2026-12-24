@@ -18,7 +18,7 @@ export const metadata = {
     "An object is a bag of names with a link to its class, and one rule about where Python looks explains the rest: self, shared attributes, inheritance, super and operators of your own. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -27,8 +27,7 @@ export default function ObjectsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reading Python", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Reading Python", "Core idea"]}
         title={<>Classes and objects</>}
         intro={<>At a bank, the rules for savings accounts are written down once. Your account holds only what&rsquo;s yours: a name and a balance. A class is the rule book. An object is one
           account.</>}
@@ -64,7 +63,7 @@ a.deposit(50)`}</Snippet>
         <p>When you <strong>write</strong> <code>a.x = 5</code>, there&rsquo;s no search. It always goes into the object&rsquo;s own bag.</p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A class says <code>legs = 4</code>. <code>a</code> and <code>b</code> are two objects of it. Now run <code>a.legs = 3</code> and then <code>Dog.legs = 5</code>. What are{" "}
             <code>a.legs</code> and <code>b.legs</code>?</>}
           options={["3 and 4", "3 and 5", "5 and 5", "3 and 3"]}
@@ -72,13 +71,13 @@ a.deposit(50)`}</Snippet>
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Look up <code>legs</code> for a and for b. Run the two lines and look again. Then choose <code>speak()</code>, and see where it finds the method and where it finds the sound.</>}
           insight={<>After <code>a.legs = 3</code> the search for <code>a</code> ends one step earlier, and the class can change as it likes. <code>b</code> has nothing of its own, so it sees 5. And{" "}
             <code>speak</code> is written in <code>Dog</code>, but <code>self</code> is still the puppy, so the search for <code>sound</code> starts at the puppy again and finds
             &ldquo;yip&rdquo;.</>}
         >
-          <LookupLab accent={SKY} />
+          <LookupLab accent={IRIS} />
         </LabFrame>
 
         <h2>Shared or not?</h2>
@@ -123,7 +122,7 @@ a.deposit(50)`}</Snippet>
           <code>__str__</code> is written once, in <code>Shape</code>, and prints the right area for each kind, because <code>self.area()</code> starts its search at the object.
         </p>
 
-        <Callout color={SKY} title="Two equal objects aren't equal until you say so">
+        <Callout color={IRIS} title="Two equal objects aren't equal until you say so">
           <p style={{ marginBottom: 0 }}>
             Without an <code>__eq__</code>, <code>a == b</code> asks whether they&rsquo;re the <em>same object</em>, just like <code>is</code>. Two points with the same x and y come out as different. Write{" "}
             <code>__eq__</code> to compare what&rsquo;s inside.
@@ -204,7 +203,7 @@ a.deposit(50)`}</Snippet>
           trap={<>Adding first and doubling afterwards, which gives (8, 2).</>}
         />
 
-        <Proof title="the order Python searches in, exactly" color={SKY}>
+        <Proof title="the order Python searches in, exactly" color={IRIS}>
           <p>
             Every class carries a fixed list called its <strong>method resolution order</strong>: the class itself, then all its ancestors, in the order they&rsquo;re searched. You can print it with{" "}
             <code>D.__mro__</code>. It obeys two rules:
@@ -229,11 +228,11 @@ a.deposit(50)`}</Snippet>
         <p>
           Which object is <code>self</code>, and where does the search start? Three of the four come down to that. The other asks you to turn a class into a recurrence and forget that it&rsquo;s about objects.
         </p>
-        <Practice accent={SKY} problems={OBJECT_PROBLEMS} />
+        <Practice accent={IRIS} problems={OBJECT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/scope-and-closures", label: <>← Scope and closures</> }}
-          next={{ href: "/learn/programming-and-algorithms/reading-recursion", label: <>Next up · Reading recursion →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/scope-and-closures", label: "Scope and closures" }}
+          next={{ href: "/learn/programming-and-algorithms/reading-recursion", label: "Reading recursion" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Models in Python libraries are objects of just this kind: settings go in when you make one, <code>fit</code> stores what was learned in <code>self</code>, and <code>predict</code> reads it back. You can see it at

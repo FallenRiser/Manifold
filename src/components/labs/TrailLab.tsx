@@ -15,7 +15,7 @@ const FIGS: Fig[] = [
 ];
 const key = (u: string, v: string) => (u < v ? `${u}-${v}` : `${v}-${u}`);
 
-export function TrailLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function TrailLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [path, setPath] = useState<string[]>([]);
   const [no, setNo] = useState("");

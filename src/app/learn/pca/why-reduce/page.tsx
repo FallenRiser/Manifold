@@ -55,8 +55,7 @@ export default function WhyReducePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Dimensionality reduction", "Core idea"]}
         title={<>Why reduce dimensions at all?</>}
         intro={<>Before the how, the why. Adding columns feels like adding information, and sometimes it is. But past a
           point, extra dimensions cost you more than they pay — in what you can see, what you can store, how much
@@ -128,8 +127,8 @@ export default function WhyReducePage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca", label: <>← Fewer dimensions, same story</> }}
-          next={{ href: "/learn/pca/maximize-variance", label: <>Next up · The direction of most spread →</> }}
+          prev={{ href: "/learn/pca", label: "Fewer dimensions, same story" }}
+          next={{ href: "/learn/pca/maximize-variance", label: "The direction of most spread" }}
         />
       </div>
     </article>

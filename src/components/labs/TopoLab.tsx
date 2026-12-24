@@ -17,7 +17,7 @@ const ready = (g: string, done: string[]) => TASKS.filter((v) => !done.includes(
 const count = (g: string, done: string[]): number =>
   done.length === TASKS.length ? 1 : ready(g, done).reduce((n, v) => n + count(g, [...done, v]), 0);
 
-export function TopoLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function TopoLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [done, setDone] = useState<string[]>([]);
   const [tried, setTried] = useState("");

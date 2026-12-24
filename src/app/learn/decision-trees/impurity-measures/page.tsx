@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 
@@ -31,8 +30,7 @@ export default function ImpurityMeasuresPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Gini, entropy &amp; information gain</>}
         intro={<>
           &ldquo;Impurity&rdquo; can be scored three classic ways. They agree on the extremes — zero for a
@@ -115,8 +113,8 @@ export default function ImpurityMeasuresPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/growing-the-tree", label: <>← Growing the whole tree</> }}
-          next={{ href: "/learn/decision-trees/regression-trees", label: <>Next up · Regression trees →</> }}
+          prev={{ href: "/learn/decision-trees/growing-the-tree", label: "Growing the whole tree" }}
+          next={{ href: "/learn/decision-trees/regression-trees", label: "Regression trees" }}
         />
       </div>
     </article>

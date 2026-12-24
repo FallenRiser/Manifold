@@ -23,8 +23,7 @@ export default function CursePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>The curse of dimensionality</>}
         intro={<>
           k-Means is built entirely on distances. In high dimensions, distances quietly lose their meaning —
@@ -123,7 +122,10 @@ export default function CursePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/distance-metrics-in-depth", label: <>← Distance metrics in depth</> }} next={{ href: "/learn/k-means/the-k-means-idea", label: <>Next up · The k-means idea →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/distance-metrics-in-depth", label: "Distance metrics in depth" }}
+          next={{ href: "/learn/k-means/the-k-means-idea", label: "The k-means idea" }}
+        />
       </div>
     </article>
   );

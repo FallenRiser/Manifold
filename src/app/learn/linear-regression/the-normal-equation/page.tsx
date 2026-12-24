@@ -53,8 +53,7 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>The normal equation</>}
         intro={<>
           Gradient descent finds the minimum by rolling downhill, one step at a
@@ -98,7 +97,7 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
             border: "1.5px solid color-mix(in srgb, var(--brand) 25%, var(--border))",
           }}
         >
-          <M>{String.raw`\textcolor{#5872cc}{\theta^*} = (X^\top X)^{-1} X^\top y`}</M>
+          <M>{String.raw`\boldsymbol{\theta^*} = (X^\top X)^{-1} X^\top y`}</M>
         </div>
         <p>
           That's the normal equation. One formula. No hyperparameters, no loop
@@ -161,8 +160,8 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/when-do-we-stop", label: <>← When do we stop?</> }}
-          next={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: <>Next up · Closed-form vs gradient descent →</> }}
+          prev={{ href: "/learn/linear-regression/a-line-by-hand", label: "A line by hand" }}
+          next={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: "Closed-form vs gradient descent" }}
         />
       </div>
     </article>

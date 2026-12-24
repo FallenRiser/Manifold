@@ -12,8 +12,7 @@ export default function IndependenceOfErrorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Independence of errors</>}
         intro={<>
           The model assumes each observation's error is its own — unrelated to any
@@ -87,7 +86,10 @@ export default function IndependenceOfErrorsPage() {
             collected.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/linearity", label: <>← Linearity</> }} next={{ href: "/learn/linear-regression/homoscedasticity", label: <>Next up · Homoscedasticity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/linearity", label: "Linearity" }}
+          next={{ href: "/learn/linear-regression/homoscedasticity", label: "Homoscedasticity" }}
+        />
       </div>
     </article>
   );

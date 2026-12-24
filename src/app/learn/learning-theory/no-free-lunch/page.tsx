@@ -5,7 +5,7 @@ import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 export const metadata = {
   title: "No free lunch — Manifold",
   description:
-    "Averaged over all possible problems, every learning algorithm is equally good — and equally useless. The no-free-lunch theorem is why generalization requires assumptions, and why 'which model is best?' is never answerable without saying best at what.",
+    "Averaged over all possible problems, every learning algorithm is equally good — and equally useless. The no-free-lunch theorem is why generalisation requires assumptions, and why 'which model is best?' is never answerable without saying best at what.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -76,8 +76,7 @@ export default function NoFreeLunchPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>No free lunch</>}
         intro={<>Before we start proving that learning works, we have to be honest about a result that says it
           can&rsquo;t. The no-free-lunch theorem is not a technicality to be routed around — understanding exactly
@@ -97,7 +96,7 @@ export default function NoFreeLunchPage() {
 
         <p>
           All four have zero training error. Nothing in the data prefers one over another. And if the unseen points
-          were labeled by an adversary rather than by nature, whichever one your algorithm picks, there&rsquo;s a
+          were labelled by an adversary rather than by nature, whichever one your algorithm picks, there&rsquo;s a
           world in which it&rsquo;s exactly wrong. With <M>k</M> unseen points there are{" "}
           <M>{String.raw`2^k`}</M> such completions, and your training set is equally compatible with all of them.
         </p>
@@ -106,7 +105,7 @@ export default function NoFreeLunchPage() {
         <p>
           Wolpert&rsquo;s no-free-lunch theorem makes that observation exact. In its cleanest form: fix any
           learning algorithm <M>{String.raw`\mathcal A`}</M> and any sample size <M>n</M>. Then, averaged uniformly
-          over <em>all</em> possible labeling functions on a finite domain,
+          over <em>all</em> possible labelling functions on a finite domain,
         </p>
         <MathBlock>{String.raw`\mathbb E_{f}\big[R_f(\mathcal A(S))\big] \;=\; \tfrac12 \quad\text{for every algorithm } \mathcal A.`}</MathBlock>
         <p>
@@ -119,7 +118,7 @@ export default function NoFreeLunchPage() {
           <p>
             The proof is a pairing argument, and it needs no machinery at all. Let the domain be finite, let{" "}
             <M>S</M> be the sample, and consider any point <M>x</M> not in <M>S</M>. Take the set{" "}
-            <M>{String.raw`\mathcal F`}</M> of all <M>{String.raw`2^{|X|}`}</M> binary labeling functions on the
+            <M>{String.raw`\mathcal F`}</M> of all <M>{String.raw`2^{|X|}`}</M> binary labelling functions on the
             domain, and pair them up: match each <M>f</M> with the function <M>{String.raw`f'`}</M> that is{" "}
             <em>identical to <M>f</M> everywhere except at <M>x</M></em>, where it is flipped.
           </p>
@@ -155,7 +154,7 @@ export default function NoFreeLunchPage() {
           possible problems, and that uniform average is a fantasy nobody lives in.
         </p>
         <p>
-          The reason is that the space of &ldquo;all possible labeling functions&rdquo; is overwhelmingly dominated
+          The reason is that the space of &ldquo;all possible labelling functions&rdquo; is overwhelmingly dominated
           by pure noise. Almost every one of those <M>{String.raw`2^{|X|}`}</M> functions is a random scramble with
           no structure whatsoever: no smoothness, no locality, no relationship between similar inputs. Real problems
           are an unimaginably thin slice of that space. Nearby X-rays have similar diagnoses; similar loan profiles
@@ -164,7 +163,7 @@ export default function NoFreeLunchPage() {
         </p>
 
         <Callout color={ORCHID} title={<>The lesson, in one sentence</>}>
-          Generalization is impossible without assumptions, so <strong>every working algorithm is a bet about what
+          Generalisation is impossible without assumptions, so <strong>every working algorithm is a bet about what
           kind of structure the world has</strong> — and the bet is called <em>inductive bias</em>. Linear regression
           bets on additive linear effects. k-NN bets that nearby points share labels. Trees bet on axis-aligned
           rectangles. Convolutional networks bet on translation invariance. None is universally right; each wins on
@@ -193,8 +192,8 @@ export default function NoFreeLunchPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/risk-and-empirical-risk", label: <>← Risk, empirical risk &amp; the gap</> }}
-          next={{ href: "/learn/learning-theory/the-union-bound-argument", label: <>Next up · The union bound argument →</> }}
+          prev={{ href: "/learn/learning-theory/risk-and-empirical-risk", label: "Risk, empirical risk & the gap" }}
+          next={{ href: "/learn/learning-theory/the-union-bound-argument", label: "The union bound argument" }}
         />
       </div>
     </article>

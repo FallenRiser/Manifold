@@ -27,8 +27,7 @@ export default function UniformExponentialPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Uniform and exponential</>}
         intro={<>Taxis pass at random moments, one every 10 minutes on average. You&rsquo;ve already waited 10 minutes. How much longer
           should you expect to stand there?</>}
@@ -227,8 +226,8 @@ export default function UniformExponentialPage() {
         <Practice accent={LIME} problems={EXPONENTIAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/densities", label: <>← Density: probability as area</> }}
-          next={{ href: "/learn/math-foundations/distributions", label: <>Next up · Distributions you&rsquo;ll actually meet →</> }}
+          prev={{ href: "/learn/math-foundations/densities", label: "Density: probability as area" }}
+          next={{ href: "/learn/math-foundations/distributions", label: "Distributions you'll actually meet" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: put two exponentials back to back and you get the sharp-peaked density behind{" "}

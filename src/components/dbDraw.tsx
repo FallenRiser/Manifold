@@ -6,7 +6,7 @@
 //   outline  "Order: id*, date, customer>Customer, note?"                ? may be empty
 //   fds      "AB -> C, C -> D"   or   "course room -> teacher"
 
-const SKY = "var(--c-metrics)";
+const SKY = "var(--fam, var(--c-metrics))"; // the colour of the track the drawing stands in
 const f1 = (v: number) => Math.round(v * 10) / 10;
 
 export const parseCols = (s: string) => s.trim().split(/\s+/).map((c) => ({ name: c.replace(/[*>]/g, ""), key: c.includes("*"), points: c.includes(">") }));

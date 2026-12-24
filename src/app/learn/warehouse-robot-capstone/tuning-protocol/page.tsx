@@ -20,8 +20,7 @@ export default function TuningProtocol() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 4 · Make it work", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 4 · Make it work"]}
         title={<>Tuning without fooling yourself</>}
         intro={<>
           We just found three knobs that each rescue a broken agent. That is exactly the situation in which it is
@@ -257,8 +256,8 @@ export default function TuningProtocol() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/optimism-and-initialisation", label: <>← Optimism and initialisation</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/reading-the-policy", label: <>Next act · Evaluate & interpret →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/optimism-and-initialisation", label: "Optimism and initialisation" }}
+          next={{ href: "/learn/warehouse-robot-capstone/reading-the-policy", label: "Reading the learned policy" }}
         />
       </div>
     </article>

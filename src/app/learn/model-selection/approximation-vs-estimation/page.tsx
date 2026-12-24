@@ -22,8 +22,7 @@ export default function ApproxEstPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>Approximation vs estimation, in practice</>}
         intro={<>The most valuable diagnostic in applied machine learning, because the two halves of your error
           have <em>opposite</em> cures — and reaching for the wrong one can cost a team months.</>}
@@ -76,12 +75,12 @@ export default function ApproxEstPage() {
             <tr>
               <td style={td}>high</td><td style={td}>small</td>
               <td style={{ ...td, color: "var(--warn)" }}>approximation</td>
-              <td style={{ ...td, color: "var(--muted)" }}>richer class, better features, weaker regularization. <strong>Not more data.</strong></td>
+              <td style={{ ...td, color: "var(--muted)" }}>richer class, better features, weaker regularisation. <strong>Not more data.</strong></td>
             </tr>
             <tr>
               <td style={td}>low</td><td style={td}>large</td>
               <td style={{ ...td, color: "var(--warn)" }}>estimation</td>
-              <td style={{ ...td, color: "var(--muted)" }}>more data, stronger regularization, smaller class</td>
+              <td style={{ ...td, color: "var(--muted)" }}>more data, stronger regularisation, smaller class</td>
             </tr>
             <tr>
               <td style={td}>high</td><td style={td}>large</td>
@@ -131,13 +130,13 @@ export default function ApproxEstPage() {
           One warning about the diagnosis: it assumes a small gap means you&rsquo;ve found nearly the best member
           of your class. As the{" "}
           <Link href="/learn/learning-theory/when-the-bounds-break" style={link}>double descent</Link> results
-          show, hugely over-parameterized models can have zero training error, a large apparent gap, and still be
+          show, hugely over-parameterised models can have zero training error, a large apparent gap, and still be
           excellent. The table is a reliable guide in the classical regime and a starting hypothesis outside it.
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/what-youre-choosing", label: <>← What you&rsquo;re actually choosing</> }}
-          next={{ href: "/learn/model-selection/the-selection-trap", label: <>Next up · The selection trap →</> }}
+          prev={{ href: "/learn/model-selection/what-youre-choosing", label: "What you're actually choosing" }}
+          next={{ href: "/learn/model-selection/the-selection-trap", label: "The selection trap" }}
         />
       </div>
     </article>

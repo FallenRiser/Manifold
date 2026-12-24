@@ -10,14 +10,14 @@
 export type Tone = "on" | "soft" | "warm" | "dim" | undefined;
 export type Tree = { v: string; l?: Tree; r?: Tree };
 
-const SKY = "var(--c-metrics)";
+const SKY = "var(--fam, var(--c-metrics))"; // the colour of the track the drawing stands in
 const MONO = "ui-monospace, monospace";
 const look = (t: Tone, accent: string) =>
   t === "on" ? { fill: accent, stroke: accent, ink: "var(--surface)" }
   : t === "warm" ? { fill: "var(--c-neural)", stroke: "var(--c-neural)", ink: "var(--surface)" }
   : t === "soft" ? { fill: `color-mix(in srgb, ${accent} 22%, var(--surface))`, stroke: accent, ink: "var(--ink)" }
   : { fill: "var(--surface)", stroke: "var(--border-strong)", ink: "var(--ink)" };
-const halo: React.CSSProperties = { paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4, strokeLinejoin: "round" };
+const halo: React.CSSProperties = { paintOrder: "stroke", stroke: "var(--ground, var(--surface))", strokeWidth: 4, strokeLinejoin: "round" };
 const f1 = (v: number) => Math.round(v * 10) / 10;
 
 // ---- trees -------------------------------------------------------------------------------------
@@ -88,10 +88,13 @@ export function TreeDraw({ t, label, tone, edgeTone, sub, onPick, accent = SKY, 
       {spots.map((s) => {
         const k = tone?.(s.v, s.path), c = look(k, accent), note = sub?.(s.v, s.path);
         return (
-          <g key={s.path || "root"} opacity={k === "dim" ? 0.35 : 1} onClick={onPick && (() => onPick(s.v, s.path))} style={onPick ? { cursor: "pointer" } : undefined}>
-            <circle cx={X(s)} cy={Y(s)} r={R} fill={c.fill} stroke={c.stroke} strokeWidth={1.8} />
-            <text x={X(s)} y={Y(s) + 5} textAnchor="middle" fontSize={s.v.length > 2 ? 12 : 14.5} fontWeight={600} fontFamily={MONO} fill={c.ink}>{s.v}</text>
-            {note !== undefined && <text x={X(s)} y={Y(s) + R + 14} textAnchor="middle" fontSize={12} fill="var(--muted)" style={halo}>{note}</text>}
+          <g key={s.path || "root"} onClick={onPick && (() => onPick(s.v, s.path))} style={onPick ? { cursor: "pointer" } : undefined}>
+            {k === "dim" && <circle cx={X(s)} cy={Y(s)} r={R} fill="var(--surface)" />}
+            <g opacity={k === "dim" ? 0.45 : 1}>
+              <circle cx={X(s)} cy={Y(s)} r={R} fill={c.fill} stroke={c.stroke} strokeWidth={1.8} />
+              <text x={X(s)} y={Y(s) + 5} textAnchor="middle" fontSize={s.v.length > 2 ? 12 : 14.5} fontWeight={600} fontFamily={MONO} fill={c.ink}>{s.v}</text>
+              {note !== undefined && <text x={X(s)} y={Y(s) + R + 15} textAnchor="middle" fontSize={14} fill="var(--muted)" style={halo}>{note}</text>}
+            </g>
           </g>
         );
       })}
@@ -110,7 +113,7 @@ export const parseEdges = (s: string): Edge[] =>
     return { u: m[1], v: m[3], w: m[4], one: m[2] === ">", at: m[5] ? Number(m[5]) : 0.5 };
   });
 
-export function GraphDraw({ g, at, label, tone, edgeTone, sub, above = [], onPick, accent = SKY, unit = 78, max }: {
+export function GraphDraw({ g, at, label, tone, edgeTone, sub, noteSize = 12.5, above = [], onPick, accent = SKY, unit = 78, max }: {
   g: string | Edge[];
   /** grid position of every node: { A: [0, 0], B: [1, 0.5] } */
   at: Record<string, [number, number]>;
@@ -119,6 +122,8 @@ export function GraphDraw({ g, at, label, tone, edgeTone, sub, above = [], onPic
   edgeTone?: (u: string, v: string) => Tone;
   /** a small note under a node */
   sub?: (id: string) => string | number | undefined;
+  /** how large the notes are written. 14.5 or more if the question is about them */
+  noteSize?: number;
   /** nodes whose note goes above instead, because an edge leaves downwards */
   above?: string[];
   onPick?: (id: string) => void;
@@ -154,10 +159,13 @@ export function GraphDraw({ g, at, label, tone, edgeTone, sub, above = [], onPic
       {Object.keys(at).map((n) => {
         const k = tone?.(n), c = look(k, accent), note = sub?.(n);
         return (
-          <g key={n} opacity={k === "dim" ? 0.35 : 1} onClick={onPick && (() => onPick(n))} style={onPick ? { cursor: "pointer" } : undefined}>
-            <circle cx={X(n)} cy={Y(n)} r={R} fill={c.fill} stroke={c.stroke} strokeWidth={1.8} />
-            <text x={X(n)} y={Y(n) + 5} textAnchor="middle" fontSize={n.length > 2 ? 12 : 15} fontWeight={600} fill={c.ink}>{n}</text>
-            {note !== undefined && <text x={X(n)} y={above.includes(n) ? Y(n) - R - 7 : Y(n) + R + 15} textAnchor="middle" fontSize={12.5} fill="var(--muted)" style={halo}>{note}</text>}
+          <g key={n} onClick={onPick && (() => onPick(n))} style={onPick ? { cursor: "pointer" } : undefined}>
+            {k === "dim" && <circle cx={X(n)} cy={Y(n)} r={R} fill="var(--surface)" />}
+            <g opacity={k === "dim" ? 0.45 : 1}>
+              <circle cx={X(n)} cy={Y(n)} r={R} fill={c.fill} stroke={c.stroke} strokeWidth={1.8} />
+              <text x={X(n)} y={Y(n) + 5} textAnchor="middle" fontSize={n.length > 2 ? 12 : 15} fontWeight={600} fill={c.ink}>{n}</text>
+              {note !== undefined && <text x={X(n)} y={above.includes(n) ? Y(n) - R - 7 : Y(n) + R + 15} textAnchor="middle" fontSize={noteSize} fill="var(--muted)" style={halo}>{note}</text>}
+            </g>
           </g>
         );
       })}

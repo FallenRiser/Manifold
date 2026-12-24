@@ -8,7 +8,7 @@ export const metadata = {
     "The test is whether someone else can produce your number from your repository next quarter. Seeds, data versions, the notebook problem, and why the pipeline is the reproducible artefact.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const LEVELS: { level: string; means: string; cost: string }[] = [
@@ -49,8 +49,7 @@ export default function ReproducibilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 7 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Reproducibility</>}
         intro={<>Not a virtue you perform for a code review. It is the property that decides whether your results
           are evidence about the world or an anecdote about one afternoon.</>}
@@ -61,7 +60,7 @@ export default function ReproducibilityPage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {LEVELS.map((l, i) => (
             <div key={l.level} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: SKY, flexShrink: 0, width: 16 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: AMBER, flexShrink: 0, width: 16 }}>{i + 1}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)" }}>{l.level}</div>
                 <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.55, marginTop: 2 }}>{l.means}</div>
@@ -90,7 +89,7 @@ export default function ReproducibilityPage() {
         </ul>
         <CodeBlock fromScratch={CODE} />
 
-        <Callout color={SKY} title={<>Seeds are for reproducibility, not for results</>}>
+        <Callout color={AMBER} title={<>Seeds are for reproducibility, not for results</>}>
           Reporting the score from your best seed out of ten is selection on noise — the same mechanism that turns
           200 coin flips into a reported 0.5975 in the{" "}
           <Link href="/learn/model-selection/the-selection-trap" style={link}>model selection pillar</Link>. If
@@ -143,8 +142,8 @@ export default function ReproducibilityPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/what-to-do-next", label: <>← What to do next</> }}
-          next={{ href: "/learn/data-workflow/drift-and-monitoring", label: <>Next up · Drift &amp; monitoring →</> }}
+          prev={{ href: "/learn/data-workflow/what-to-do-next", label: "What to do next" }}
+          next={{ href: "/learn/data-workflow/drift-and-monitoring", label: "Drift & monitoring" }}
         />
       </div>
     </article>

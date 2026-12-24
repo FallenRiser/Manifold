@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { Dumbbell } from "@/components/figures/Dumbbell";
 import { ORDER } from "@/components/figures/arch/data";
@@ -12,17 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheOrderOfOperationsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "The diagnostic loop", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The order of operations</>}
         intro={
           <>
@@ -189,8 +183,8 @@ export default function TheOrderOfOperationsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/underfit-fit-overfit", label: <>&larr; Underfit, fit, overfit</> }}
-          next={{ href: "/learn/architecture-design/sensible-defaults", label: <>Next up &middot; Sensible starting points &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/underfit-fit-overfit", label: "Underfit, fit, overfit" }}
+          next={{ href: "/learn/architecture-design/sensible-defaults", label: "Sensible starting points" }}
         />
       </div>
     </article>

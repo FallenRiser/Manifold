@@ -30,7 +30,7 @@ function rounds(g: string): Round[] {
   return out;
 }
 
-export function AllPairsLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function AllPairsLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [at, setAt] = useState(0);
   const all = rounds(PRESETS[pick].g), now = all[at], k = at - 1;

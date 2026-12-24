@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function KnowingWhenToStop() {
   const code = `import numpy as np
@@ -43,8 +41,7 @@ for k in range(1, 8):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Knowing when to stop</>}
         intro={<>Policy iteration has a perfect stopping test — halt when the policy stops changing. Value iteration
           does not: its values only reach <M>{String.raw`V^*`}</M> in the limit, creeping closer forever. So you need
@@ -148,8 +145,8 @@ sweep 7: delta=0.000  bound=0.000  (true error 0.000)`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/planning/value-iteration-is-truncated-pi", label: <>← Truncated policy iteration</> }}
-          next={{ href: "/learn/planning/from-values-to-a-plan", label: <>Next · From values to a plan →</> }}
+          prev={{ href: "/learn/planning/value-iteration-is-truncated-pi", label: "Value iteration is truncated policy iteration" }}
+          next={{ href: "/learn/planning/from-values-to-a-plan", label: "From values to a plan" }}
         />
       </div>
     </article>

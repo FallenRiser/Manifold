@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Dumbbell } from "@/components/figures/Dumbbell";
@@ -19,8 +19,7 @@ export default function CapacityAndGeneralisationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The gap", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Capacity, complexity, and generalisation</>}
         intro={<>The obvious hypothesis, once you see a gap, is that the network is too big. Shrink it,
           the reasoning goes, and the gap should shrink too. It is worth measuring that hypothesis
@@ -246,8 +245,8 @@ export default function CapacityAndGeneralisationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/the-gap-revisited", label: <>&#8592; The train&ndash;test gap, revisited</> }}
-          next={{ href: "/learn/nn-regularisation/when-to-regularise", label: <>Next up &middot; When to regularise, and when not to &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/the-gap-revisited", label: "The train-test gap, revisited" }}
+          next={{ href: "/learn/nn-regularisation/when-to-regularise", label: "When to regularise and when not to" }}
         />
       </div>
     </article>

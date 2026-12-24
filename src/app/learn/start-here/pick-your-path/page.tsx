@@ -13,8 +13,7 @@ export default function PickYourPathPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Start here", color: ACCENT }]}
-        time="about 3 minutes"
+        chips={["Start here", "Beginner"]}
         title={<>Pick your path</>}
         intro={<>
           You&rsquo;ve met the big idea, the three families, and the three-part anatomy. Time to
@@ -90,8 +89,8 @@ export default function PickYourPathPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/start-here/how-to-read-this-site", label: <>← How to read this site</> }}
-          next={{ href: "/learn/linear-regression/why-predict-at-all", label: <>Begin · Linear regression →</> }}
+          prev={{ href: "/learn/start-here/how-to-read-this-site", label: "How to read this site" }}
+          next={{ href: "/learn/linear-regression/why-predict-at-all", label: "Linear regression", lead: "Next track:" }}
         />
       </div>
     </article>

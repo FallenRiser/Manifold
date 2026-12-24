@@ -46,11 +46,15 @@ export const DB_TRACK: TrackChapter[] = [
   {
     title: "Preparing and summing up",
     pages: [
-      { title: "Data types and normalising values" },
-      { title: "Discretising, sampling and compressing" },
-      { title: "Warehouse schemas and measures" },
-      { title: "Cubes and concept hierarchies" },
+      { title: "Data types and normalising values", href: at("types-and-scaling") },
+      { title: "Discretising, sampling and compressing", href: at("bins-samples-and-codes") },
+      { title: "Warehouse schemas and measures", href: at("warehouse-schemas") },
+      { title: "Cubes and concept hierarchies", href: at("cubes") },
     ],
+  },
+  {
+    title: "Everything together",
+    pages: [{ title: "Mixed set: databases", href: at("mixed-databases") }],
   },
 ];
 

@@ -30,11 +30,7 @@ print("x^2 coefficients :", coef.round(3), " -> nonzero, so the boundary curves"
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>The decision boundary</>}
         intro={<>We&rsquo;ve argued about probabilities and decisions in the abstract. Now make it geometric:
           what shape does Naive Bayes actually carve through feature space? The answer depends on the flavour,
@@ -164,8 +160,8 @@ print("x^2 coefficients :", coef.round(3), " -> nonzero, so the boundary curves"
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/probabilities-break-decisions-survive", label: <>&larr; Probabilities break, decisions survive</> }}
-          next={{ href: "/learn/naive-bayes/gaussian-nb", label: <>Next up &middot; Gaussian Naive Bayes &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/probabilities-break-decisions-survive", label: "Probabilities break, decisions survive" }}
+          next={{ href: "/learn/naive-bayes/gaussian-nb", label: "Gaussian Naive Bayes" }}
         />
       </div>
     </article>

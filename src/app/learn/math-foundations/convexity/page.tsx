@@ -8,7 +8,7 @@ import { ConvexityLab } from "@/components/labs/ConvexityLab";
 export const metadata = {
   title: "Convex sets & convex functions — Manifold",
   description:
-    "A convex function has a single valley and no traps — which is why convex losses are the ones we can optimize with confidence. The test is simple: the chord between any two points never dips below the curve.",
+    "A convex function has a single valley and no traps — which is why convex losses are the ones we can optimise with confidence. The test is simple: the chord between any two points never dips below the curve.",
 };
 
 const LIME = "var(--c-fundamentals)";
@@ -18,8 +18,7 @@ export default function ConvexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Convex sets &amp; convex functions</>}
         intro={<>Why can we trust gradient descent on some problems and not others? The dividing line is convexity. A
           convex loss has exactly one valley, so downhill always leads home; a non-convex one can trap you in a local
@@ -52,7 +51,7 @@ export default function ConvexityPage() {
             Switch to the non-convex double-well and try again.</>}
           insight={<>On the convex curve the chord is always on or above it, no matter where you drag. On the
             double-well you can straddle the hump and the chord cuts underneath — the visual signature of
-            non-convexity, and of the local minima that trap naive optimizers.</>}
+            non-convexity, and of the local minima that trap naive optimisers.</>}
         >
           <ConvexityLab />
         </LabFrame>
@@ -80,8 +79,8 @@ export default function ConvexityPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/chain-rule", label: <>← The chain rule</> }}
-          next={{ href: "/learn/math-foundations/gradient-descent", label: <>Next up · Gradient descent →</> }}
+          prev={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
+          next={{ href: "/learn/math-foundations/gradient-descent", label: "Gradient descent" }}
         />
       </div>
     </article>

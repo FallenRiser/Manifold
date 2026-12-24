@@ -18,8 +18,7 @@ export default function FailureModes() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 5 · Stress-test", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 5 · Stress-test"]}
         title={<>Failure modes</>}
         intro={<>
           We have an agent that reaches the ceiling and a policy we have read and understood. Now we try to break
@@ -145,8 +144,8 @@ the worst 1% of episodes average -55.62`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/reading-the-policy", label: <>← Reading the learned policy</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/limits", label: <>Next up · Limits: what it can never know →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/reading-the-policy", label: "Reading the learned policy" }}
+          next={{ href: "/learn/warehouse-robot-capstone/limits", label: "Limits: what it can never know" }}
         />
       </div>
     </article>

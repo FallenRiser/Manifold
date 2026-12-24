@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
-import { ACT_DONE, ACT_TOTAL } from "@/lib/activationsTrack";
 
 export const metadata = {
   title: "Activation functions — Manifold",
@@ -49,11 +48,7 @@ export default function ActivationsHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: ACT_DONE >= ACT_TOTAL ? `Complete · ${ACT_TOTAL} pages` : `${ACT_DONE} of ${ACT_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's third track"
+        chips={["Neural networks", "Core idea"]}
         title={<>Activation functions</>}
         intro={<>Every course gives you the same table of curves and asks you to remember which is which. That table
           is the least useful thing about the subject. What you actually need is the ability to look at a stuck
@@ -132,8 +127,8 @@ export default function ActivationsHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-backprop-playbook", label: <>← Backpropagation</> }}
-          next={{ href: "/learn/activation-functions/the-non-negotiable", label: <>Start · Non-linear, or nothing →</> }}
+          prev={{ href: "/learn/backpropagation", label: "Backpropagation" }}
+          next={{ href: "/learn/activation-functions/the-non-negotiable", label: "Non-linear, or nothing" }}
         />
       </div>
     </article>

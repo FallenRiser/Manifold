@@ -45,7 +45,9 @@ import { LT_TOTAL, LT_DONE } from "./learningTheoryTrack";
 import { INF_TOTAL, INF_DONE } from "./inferenceTrack";
 import { ALG_TOTAL, ALG_DONE } from "./algorithmsTrack";
 import { DB_TOTAL, DB_DONE } from "./databasesTrack";
+import { SR_TOTAL, SR_DONE } from "./searchTrack";
 import { START_TOTAL, START_DONE } from "./startHereTrack";
+import { REV_TOTAL, REV_DONE } from "./revisionTrack";
 
 import { CAP_TOTAL, CAP_DONE } from "./housingCapstoneTrack";
 import { NEO_TOTAL, NEO_DONE } from "./neoCapstoneTrack";
@@ -98,7 +100,9 @@ export const TRACK_COUNTS: Record<string, Counts> = {
   "/learn/statistical-inference": c(INF_DONE, INF_TOTAL),
   "/learn/programming-and-algorithms": c(ALG_DONE, ALG_TOTAL),
   "/learn/databases": c(DB_DONE, DB_TOTAL),
+  "/learn/search-and-reasoning": c(SR_DONE, SR_TOTAL),
   "/learn/start-here": c(START_DONE, START_TOTAL),
+  "/learn/revision": c(REV_DONE, REV_TOTAL),
 };
 
 export const CAPSTONE_COUNTS: Record<string, Counts> = {

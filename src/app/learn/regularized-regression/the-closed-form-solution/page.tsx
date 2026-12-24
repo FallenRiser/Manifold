@@ -13,8 +13,7 @@ export default function ClosedFormPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The closed-form solution</>}
         intro={<>
           Unlike Lasso, ridge has an exact algebraic solution — and it&rsquo;s almost identical to ordinary least
@@ -69,7 +68,10 @@ export default function ClosedFormPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/ridge-regression", label: <>← Ridge regression</> }} next={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: <>Next up · The shrinkage effect &amp; coefficient paths →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/ridge-regression", label: "Ridge regression" }}
+          next={{ href: "/learn/regularized-regression/ridge-by-hand", label: "Several features and ridge, by hand" }}
+        />
       </div>
     </article>
   );

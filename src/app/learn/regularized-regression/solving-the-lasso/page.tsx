@@ -13,8 +13,7 @@ export default function SolvingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Solving the Lasso</>}
         intro={<>
           Ridge had a tidy formula; Lasso doesn&rsquo;t. The absolute value has a kink, so calculus alone can&rsquo;t
@@ -60,7 +59,7 @@ export default function SolvingPage() {
         <h2>The other solvers</h2>
         <ul style={ul}>
           <li><strong>LARS</strong> (Least Angle Regression) walks the exact piecewise-linear path, adding one feature at a time — great for getting the whole path and for <M>{String.raw`p \gg n`}</M>.</li>
-          <li><strong>Proximal gradient / ISTA &amp; FISTA</strong> — gradient descent on the smooth loss followed by a soft-threshold &ldquo;proximal&rdquo; step each iteration; FISTA adds momentum for faster convergence. The standard view in modern convex optimization.</li>
+          <li><strong>Proximal gradient / ISTA &amp; FISTA</strong> — gradient descent on the smooth loss followed by a soft-threshold &ldquo;proximal&rdquo; step each iteration; FISTA adds momentum for faster convergence. The standard view in modern convex optimisation.</li>
           <li><strong>ADMM</strong> — splits the problem into a smooth part and an L1 part solved alternately; handy for distributed or structured variants.</li>
         </ul>
 
@@ -68,7 +67,10 @@ export default function SolvingPage() {
         <p>This is the entire Lasso solver in a dozen lines — the same loop powering the lab in this chapter:</p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/lasso-for-feature-selection", label: <>← Lasso for feature selection</> }} next={{ href: "/learn/regularized-regression/when-the-lasso-struggles", label: <>Next up · When the Lasso struggles →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/lasso-for-feature-selection", label: "Lasso for feature selection" }}
+          next={{ href: "/learn/regularized-regression/when-the-lasso-struggles", label: "When the Lasso struggles" }}
+        />
       </div>
     </article>
   );

@@ -14,8 +14,7 @@ export default function FuzzyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Variants", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Fuzzy c-means</>}
         intro={<>
           Hard assignment forces every point to pick one cluster, even when it sits squarely between two.
@@ -48,8 +47,8 @@ export default function FuzzyPage() {
           The algorithm alternates exactly like k-means, but with soft quantities:
         </p>
         <ul style={ul}>
-          <li><strong>Update memberships</strong> — each <M>{String.raw`u_{ij}`}</M> from the point&rsquo;s relative distances to all centers.</li>
-          <li><strong>Update centers</strong> — each center is the <em>membership-weighted</em> mean of all points (not just its hard members).</li>
+          <li><strong>Update memberships</strong> — each <M>{String.raw`u_{ij}`}</M> from the point&rsquo;s relative distances to all centres.</li>
+          <li><strong>Update centres</strong> — each centre is the <em>membership-weighted</em> mean of all points (not just its hard members).</li>
         </ul>
         <p>
           As <M>{String.raw`m \to 1`}</M> the memberships sharpen toward 0/1 and fuzzy c-means becomes
@@ -78,7 +77,10 @@ export default function FuzzyPage() {
             information you will discard yourself.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/k-medians-and-k-modes", label: <>← k-medians &amp; k-modes</> }} next={{ href: "/learn/k-means/kernel-and-spherical", label: <>Next up · Kernel &amp; spherical k-means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/k-medians-and-k-modes", label: "k-medians & k-modes" }}
+          next={{ href: "/learn/k-means/kernel-and-spherical", label: "Kernel & spherical k-means" }}
+        />
       </div>
     </article>
   );

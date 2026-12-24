@@ -16,8 +16,7 @@ export default function RungeInstabilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The trouble with high degrees</>}
         intro={<>
           If a degree-3 curve fits better than a line, surely degree-15 fits better still? It does not. Push the
@@ -88,9 +87,9 @@ export default function RungeInstabilityPage() {
             Runge&rsquo;s phenomenon essentially vanishes — the reason the next chapter is about them.
           </li>
           <li>
-            <strong>Regularize.</strong> Keep the polynomial basis but add a ridge penalty on the weights,
+            <strong>Regularise.</strong> Keep the polynomial basis but add a ridge penalty on the weights,
             forbidding the giant cancelling coefficients that instability needs. This stabilises the inverse and
-            tames the swings — the &ldquo;regularizing the basis&rdquo; page later.
+            tames the swings — the &ldquo;regularising the basis&rdquo; page later.
           </li>
         </ul>
         <p>
@@ -143,8 +142,8 @@ export default function RungeInstabilityPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/basis-functions", label: <>← Basis functions: the big idea</> }}
-          next={{ href: "/learn/polynomial-regression/radial-basis-functions", label: <>Next up · Radial basis functions →</> }}
+          prev={{ href: "/learn/polynomial-regression/basis-functions", label: "Basis functions: the big idea" }}
+          next={{ href: "/learn/polynomial-regression/radial-basis-functions", label: "Radial basis functions" }}
         />
       </div>
     </article>

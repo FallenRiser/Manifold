@@ -89,8 +89,7 @@ export default function LayerMatrixPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The forward pass", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>A layer is a matrix multiply</>}
         intro={<>The circles-and-arrows diagram is charming and completely unnecessary. It is a picture of a matrix
           multiplication, and once you can read one as the other, a forward pass stops being a diagram to trace and
@@ -214,8 +213,8 @@ layer 4: 16 x  1 +   1 =    17
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/why-non-linearity", label: <>← Why non-linearity is non-negotiable</> }}
-          next={{ href: "/learn/perceptron-to-mlp/shapes", label: <>Next up · Shapes, and how to keep them straight →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/why-non-linearity", label: "Why non-linearity is non-negotiable" }}
+          next={{ href: "/learn/perceptron-to-mlp/shapes", label: "Shapes, and how to keep them straight" }}
         />
       </div>
     </article>

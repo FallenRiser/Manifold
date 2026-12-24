@@ -16,8 +16,7 @@ export default function CostSensitivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Cost-sensitive decisions</>}
         intro={<>
           This is where the whole track pays off. You have honest probabilities and a curve of
@@ -118,7 +117,8 @@ export default function CostSensitivePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/roc-auc-and-thresholds", label: <>← ROC, AUC &amp; choosing a threshold</> }}
+          prev={{ href: "/learn/logistic-regression/roc-auc-and-thresholds", label: "ROC, AUC & choosing a threshold" }}
+          next={{ href: "/learn/logistic-regression/maximum-likelihood", label: "Maximum likelihood: where log loss comes from" }}
         />
       </div>
     </article>

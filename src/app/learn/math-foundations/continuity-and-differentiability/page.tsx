@@ -25,8 +25,7 @@ export default function ContinuityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Calculus & optimisation", "Core idea"]}
         title={<>Continuity and differentiability</>}
         intro={<>Two pieces of railway track have to meet. Ends at the same height are enough for them to join. For a train to pass at full speed, they need something
           more.</>}
@@ -218,8 +217,8 @@ export default function ContinuityPage() {
         <Practice accent={LIME} problems={CONTINUITY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/derivatives", label: <>← Derivatives: the rate of change</> }}
-          next={{ href: "/learn/math-foundations/taylor-series", label: <>Next up · Series and Taylor expansion →</> }}
+          prev={{ href: "/learn/math-foundations/derivatives", label: "Derivatives: the rate of change" }}
+          next={{ href: "/learn/math-foundations/taylor-series", label: "Series and Taylor expansion" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: <Link href="/learn/activation-functions/relu" style={link}>ReLU</Link> has a corner at 0, and networks train with it anyway. The{" "}

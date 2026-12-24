@@ -5,18 +5,16 @@ import { M, MathBlock } from "@/components/Math";
 export const metadata = {
   title: "Strength & correlation: Breiman's bound — Manifold",
   description:
-    "Breiman's 2001 generalization bound for random forests: error ≤ ρ̄(1−s²)/s². It says a forest wins by making its trees strong (accurate) and uncorrelated (diverse) — the theoretical home of the max_features trade-off.",
+    "Breiman's 2001 generalisation bound for random forests: error ≤ ρ̄(1−s²)/s². It says a forest wins by making its trees strong (accurate) and uncorrelated (diverse) — the theoretical home of the max_features trade-off.",
 };
 
 const TREES = "var(--c-trees)";
-const SKY = "var(--c-metrics)";
 
 export default function StrengthCorrelationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Strength &amp; correlation: Breiman&rsquo;s bound</>}
         intro={<>
           The <Link href="/learn/random-forests/why-averaging-works" style={link}>variance formula</Link> told
@@ -41,7 +39,7 @@ export default function StrengthCorrelationPage() {
 
         <h2>The bound</h2>
         <p>
-          Breiman proved that a random forest&rsquo;s generalization error <M>{String.raw`PE^*`}</M> is bounded
+          Breiman proved that a random forest&rsquo;s generalisation error <M>{String.raw`PE^*`}</M> is bounded
           by these two quantities alone:
         </p>
         <MathBlock>{String.raw`PE^* \;\le\; \frac{\bar{\rho}\,(1 - s^2)}{s^2}`}</MathBlock>
@@ -84,8 +82,8 @@ export default function StrengthCorrelationPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/why-averaging-works", label: <>← Why averaging works</> }}
-          next={{ href: "/learn/random-forests/limits-of-forests", label: <>Next up · Bias & the limits of forests →</> }}
+          prev={{ href: "/learn/random-forests/why-averaging-works", label: "Why averaging works" }}
+          next={{ href: "/learn/random-forests/limits-of-forests", label: "Bias & the limits of forests" }}
         />
       </div>
     </article>

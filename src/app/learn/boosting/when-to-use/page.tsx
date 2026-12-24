@@ -14,8 +14,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>When to use boosting (and when not)</>}
         intro={<>
           You can build a gradient booster; the last skill is knowing when to. Boosting is the strongest tabular
@@ -113,8 +112,8 @@ export default function WhenToUsePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/case-a-tabular", label: <>← Case: boosting beats the forest</> }}
-          next={{ href: "/map", label: <>Next family · Stacking, on the map →</> }}
+          prev={{ href: "/learn/boosting/case-a-tabular", label: "Case: boosting beats the forest" }}
+          next={{ href: "/learn/asteroid-hazard-capstone", label: "The asteroid capstone", lead: "Next track:" }}
         />
       </div>
     </article>

@@ -26,7 +26,7 @@ function target({ items, at, up }: State): number | null {
 }
 const pathOf = (i: number) => (i + 1).toString(2).slice(1).replace(/0/g, "L").replace(/1/g, "R");
 
-export function HeapLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function HeapLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [s, set] = useState(start);
   const [fresh, setFresh] = useState(1);
   const to = target(s), n = s.items.length, busy = to !== null;

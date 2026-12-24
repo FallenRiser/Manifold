@@ -9,18 +9,14 @@ const ACCENT = "var(--c-metrics)";
 
 export const metadata = {
   title: "Precision, recall & F1 — Manifold",
-  description: "Precision and recall name the two mistakes a classifier makes. F1 blends them — but only when you can't say which mistake is worse. Learn which to optimize, and when.",
+  description: "Precision and recall name the two mistakes a classifier makes. F1 blends them — but only when you can't say which mistake is worse. Learn which to optimise, and when.",
 };
 
 export default function PrecisionRecallF1Page() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Intuition", color: "var(--c-neural)" },
-        ]}
-        time="about 9 minutes"
+        chips={["Evaluation & metrics", "Core idea"]}
         title={<>Precision, recall &amp; F1</>}
         intro={<>
           Two numbers replace the one that lied to us. Precision asks &ldquo;when I flag something, am
@@ -144,8 +140,8 @@ export default function PrecisionRecallF1Page() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/the-confusion-matrix", label: <>← The confusion matrix</> }}
-          next={{ href: "/learn/evaluation/roc-auc-and-pr-curves", label: <>Next up · ROC, AUC &amp; PR curves →</> }}
+          prev={{ href: "/learn/evaluation/the-confusion-matrix", label: "The confusion matrix" }}
+          next={{ href: "/learn/evaluation/roc-auc-and-pr-curves", label: "ROC, AUC & precision–recall curves" }}
         />
       </div>
     </article>

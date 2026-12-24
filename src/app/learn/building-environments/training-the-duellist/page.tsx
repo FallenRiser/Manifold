@@ -18,8 +18,7 @@ export default function TrainingTheDuellist() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Training the duellist</>}
         intro={<>Plan, parameterise, code, test — and only now, train. Everything that follows is deliberately
           unglamorous: the same scorer the scripted players were measured with, a budget quoted in decisions, a network
@@ -204,8 +203,8 @@ export default function TrainingTheDuellist() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-training-loop", label: <>&larr; The training loop, line by line</> }}
-          next={{ href: "/learn/building-environments/the-turtle", label: <>The turtle: reward hacking a duel →</> }}
+          prev={{ href: "/learn/building-environments/the-training-loop", label: "The training loop, line by line" }}
+          next={{ href: "/learn/building-environments/the-turtle", label: "The turtle: reward hacking a duel" }}
         />
       </div>
     </article>

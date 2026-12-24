@@ -16,8 +16,7 @@ export default function RedundancyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>Redundancy: one feature in disguise</>}
         intro={<>
           Ten columns does not mean ten pieces of information. Some columns are copies, rescalings, or exact formulas of
@@ -108,8 +107,8 @@ corr(log est_diameter_min, absolute_magnitude): -1.000000`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/integrity", label: <>← Integrity audit</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/distributions", label: <>Next up · Distributions &amp; transforms →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/integrity", label: "Integrity audit: can I trust every row?" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/distributions", label: "Distributions & transforms" }}
         />
       </div>
     </article>

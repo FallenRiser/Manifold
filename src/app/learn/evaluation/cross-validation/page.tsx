@@ -16,11 +16,7 @@ export default function CrossValidationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 9 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>One split isn&rsquo;t enough: cross-validation</>}
         intro={<>
           Everything so far — precision, RMSE, AUC — is measured on held-out data, because a model graded on
@@ -132,8 +128,8 @@ export default function CrossValidationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/r-squared", label: <>← R² &amp; adjusted R²</> }}
-          next={{ href: "/learn/evaluation/the-evaluation-checklist", label: <>Next up · The evaluation checklist →</> }}
+          prev={{ href: "/learn/evaluation/by-hand", label: "Metrics by hand" }}
+          next={{ href: "/learn/evaluation/the-evaluation-checklist", label: "The evaluation checklist" }}
         />
       </div>
     </article>

@@ -19,7 +19,7 @@ export const metadata = {
     "Which edge, or which node, is holding a graph together? And when edges have a direction, who can get back home? Bridges, cut nodes, strongly connected pieces and what turning every arrow round tells you. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function ConnectivityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>Bridges and strong pieces</>}
         intro={<>One road is closed and nobody notices. Another is closed and half the island is cut off. And in a town of one-way streets, is there always a way back home? Both questions are about what
           holds a graph together.</>}
@@ -48,19 +47,19 @@ export default function ConnectivityPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>In a town of one-way streets you can drive from A to B, and from B to C. Which of these can you be sure of?</>}
           options={["From C to A", "From A to C", "From B to A", "All of them"]}
           nudge="Locked in. The second half of the lab is a town like that."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>With two-way roads, find every road and every crossing that breaks the town. Then switch to one-way roads and tap each crossing in turn. Into how many strong pieces does the town fall?</>}
           insight={<>Three roads are bridges: 3&ndash;4, 5&ndash;7 and 6&ndash;8, exactly the ones on no cycle. With one-way roads, {"{1, 2, 3}"} and {"{4, 5, 6}"} are strong pieces. You can go from the first to the
             second and never come back. 7 and 8 are pieces of their own: a dead end, and a place nobody can get to.</>}
         >
-          <CutLab accent={SKY} />
+          <CutLab accent={IRIS} />
         </LabFrame>
 
         <h2>With arrows, both ways count</h2>
@@ -91,7 +90,7 @@ export default function ConnectivityPage() {
           The bridge search needs only one depth-first pass. For each node it keeps the earliest start time that can be reached from its branch with one back edge. If that never gets above the tree edge, the edge is a bridge.
         </p>
 
-        <Callout color={SKY} title="Connected if you ignore the arrows isn’t strongly connected">
+        <Callout color={IRIS} title="Connected if you ignore the arrows isn’t strongly connected">
           <p style={{ marginBottom: 0 }}>
             A row of arrows 1 → 2 → 3 is in one piece on paper, and it has three strong pieces. Every node of a strong piece with more than one member needs an arrow in and an arrow out. So a node with nothing
             coming in, or nothing going out, is always a strong piece by itself.
@@ -181,7 +180,7 @@ export default function ConnectivityPage() {
           trap={<>Stopping at 3 for both. Three pairs of computers cure all the bridges, but without the switch they&rsquo;re three separate pairs.</>}
         />
 
-        <Proof title="why there is always a last way out, and how depth-first search finds the pieces" color={SKY}>
+        <Proof title="why there is always a last way out, and how depth-first search finds the pieces" color={IRIS}>
           <p>
             <strong>The shrunken picture has no loops.</strong> Suppose pieces <M>{r`X_1 \to X_2 \to \cdots \to X_1`}</M> formed one. Inside each piece you can get from anywhere to anywhere. So from any node of <M>{r`X_1`}</M>{" "}
             you could travel round to <M>{r`X_2`}</M> and back again, and the two would be a single piece.
@@ -202,11 +201,11 @@ export default function ConnectivityPage() {
         <p>
           Too many nodes to draw, or a rule instead of a picture. Merge cycles that overlap into one lump, and count lumps. Everything on a common round trip behaves as a single node.
         </p>
-        <Practice accent={SKY} problems={CONNECTIVITY_PROBLEMS} />
+        <Practice accent={IRIS} problems={CONNECTIVITY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/depth-first-search", label: <>← Depth-first search</> }}
-          next={{ href: "/learn/programming-and-algorithms/topological-order", label: <>Next up · Topological order →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/depth-first-search", label: "Depth-first search" }}
+          next={{ href: "/learn/programming-and-algorithms/topological-order", label: "Topological order" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           An agent that can walk into a state it can&rsquo;t get out of has met a strong piece with no way out. In{" "}

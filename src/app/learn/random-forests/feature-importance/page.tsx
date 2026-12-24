@@ -15,8 +15,7 @@ export default function ForestImportancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Feature importance in a forest</>}
         intro={<>
           A single tree&rsquo;s importances are jumpy — reshuffle the data and they lurch. A forest averages
@@ -113,8 +112,8 @@ for j in np.argsort(perm.importances_mean)[::-1]:
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/the-algorithm", label: <>← The random forest algorithm</> }}
-          next={{ href: "/learn/random-forests/hyperparameters", label: <>Next up · The hyperparameters →</> }}
+          prev={{ href: "/learn/random-forests/the-algorithm", label: "The random forest algorithm" }}
+          next={{ href: "/learn/random-forests/hyperparameters", label: "The hyperparameters" }}
         />
       </div>
     </article>

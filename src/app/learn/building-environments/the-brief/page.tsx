@@ -21,8 +21,7 @@ export default function TheBrief() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 13 minutes"
+        chips={["Reinforcement learning", "Beginner"]}
         title={<>The brief: reach an upwind mark</>}
         intro={<>This chapter builds the sailboat from nothing, and it starts where every environment should: with no
           code at all. Before a single constant, you need to know what the task is, why this task, and what you are
@@ -202,8 +201,8 @@ over 200 starts: 0 rounded the mark`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/plan-parameterise-code-test-train", label: <>← Plan, parameterise, code, test, train</> }}
-          next={{ href: "/learn/building-environments/parameterising-a-boat", label: <>Next · Parameterising a boat →</> }}
+          prev={{ href: "/learn/building-environments/plan-parameterise-code-test-train", label: "Plan, parameterise, code, test, train" }}
+          next={{ href: "/learn/building-environments/parameterising-a-boat", label: "Parameterising a boat: the polar diagram" }}
         />
       </div>
     </article>

@@ -15,8 +15,7 @@ export default function RoleOfKPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · choosing k", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>The role of k</>}
         intro={<>
           k-NN has almost no knobs — no weights to fit, no loss to minimise. Its behaviour is governed by a
@@ -132,7 +131,10 @@ export default function RoleOfKPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/decision-boundaries", label: <>← Decision boundaries</> }} next={{ href: "/learn/k-nearest-neighbors/bias-and-variance-in-k-nn", label: <>Next up · Bias &amp; variance in k-NN →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/decision-boundaries", label: "Decision boundaries" }}
+          next={{ href: "/learn/k-nearest-neighbors/bias-and-variance-in-k-nn", label: "Bias & variance in k-NN" }}
+        />
       </div>
     </article>
   );

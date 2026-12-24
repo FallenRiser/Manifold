@@ -35,7 +35,7 @@ model.fit(x.reshape(-1, 1), y)
 print("stopped after", model.n_iter_, "iterations")`;
 
 export const metadata = {
-  title: "When do we stop? - Manifold",
+  title: "When do we stop? — Manifold",
   description: "Gradient descent is an iterative method. Learn the practical stopping signals: small gradients, tiny improvements, and validation patience.",
 };
 
@@ -43,8 +43,7 @@ export default function WhenDoWeStopPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>When do we stop?</>}
         intro={<>
           Gradient descent does not hand you a single dramatic finish line. It quietly gets less
@@ -177,7 +176,10 @@ export default function WhenDoWeStopPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/batch-vs-sgd", label: <>{"<-"} Batch, stochastic, mini-batch</> }} next={{ href: "/learn/linear-regression/the-normal-equation", label: <>Next up · The normal equation →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/batch-vs-sgd", label: "Batch, stochastic, and mini-batch" }}
+          next={{ href: "/learn/linear-regression/a-line-by-hand", label: "A line by hand" }}
+        />
       </div>
     </article>
   );

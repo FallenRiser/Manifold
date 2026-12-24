@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
@@ -14,8 +13,7 @@ export default function MissingValuesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Missing values &amp; surrogate splits</>}
         intro={<>
           A split asks &ldquo;is <code>age ≤ 30</code>?&rdquo; — but what if a row&rsquo;s age is blank? Most
@@ -119,8 +117,8 @@ export default function MissingValuesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/numeric-and-categorical-splits", label: <>← Numeric & categorical splits</> }}
-          next={{ href: "/learn/decision-trees/how-trees-overfit", label: <>Next up · How a tree overfits →</> }}
+          prev={{ href: "/learn/decision-trees/numeric-and-categorical-splits", label: "Numeric & categorical splits" }}
+          next={{ href: "/learn/decision-trees/how-trees-overfit", label: "How a tree overfits" }}
         />
       </div>
     </article>

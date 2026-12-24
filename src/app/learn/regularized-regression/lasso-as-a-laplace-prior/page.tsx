@@ -21,8 +21,7 @@ export default function LassoPriorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Theory"]}
         title={<>Lasso as a Laplace prior (MAP)</>}
         intro={<>
           Ridge was MAP under a Gaussian prior. Change the prior to a <strong>Laplace</strong> distribution and
@@ -71,7 +70,7 @@ export default function LassoPriorPage() {
 
         <Callout color="var(--c-regression)" title={<>One caveat: MAP ≠ the full Bayesian answer</>}>
           Lasso is the <em>mode</em> (MAP) of the Laplace-prior posterior, not the posterior mean. The full
-            Bayesian Lasso posterior actually puts zero probability on exact zeros — the sparsity is an artifact
+            Bayesian Lasso posterior actually puts zero probability on exact zeros — the sparsity is an artefact
             of taking the mode, where the cusp pins the optimum at zero. This is a subtle but important point:
             &ldquo;Lasso = Bayesian&rdquo; is true for the MAP estimate specifically. It still gives the right intuition
             for <em>why</em> L1 is sparse: the prior believes in zeros.
@@ -81,14 +80,17 @@ export default function LassoPriorPage() {
         <p>
           You now have the full correspondence. <strong>Gaussian prior → L2 penalty → ridge</strong> (smooth
           shrinkage). <strong>Laplace prior → L1 penalty → lasso</strong> (sparse). Elastic-net corresponds to a
-          prior that blends the two. Choosing a regularizer is choosing what you believe about the coefficients
+          prior that blends the two. Choosing a regulariser is choosing what you believe about the coefficients
           before seeing data — which is a genuinely useful way to think about it.
         </p>
 
         <h2>MAP equals Lasso</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/ridge-as-a-gaussian-prior", label: <>← Ridge as a Gaussian prior</> }} next={{ href: "/learn/regularized-regression/degrees-of-freedom", label: <>Next up · Degrees of freedom &amp; effective complexity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/ridge-as-a-gaussian-prior", label: "Ridge as a Gaussian prior (MAP)" }}
+          next={{ href: "/learn/regularized-regression/degrees-of-freedom", label: "Degrees of freedom & effective complexity" }}
+        />
       </div>
     </article>
   );

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function StateValueFunction() {
   const code = `import numpy as np
@@ -41,8 +39,7 @@ for s in (4, 5, 6):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The state-value function</>}
         intro={<>Here is the idea the whole track has been walking toward. Instead of judging a policy by rolling
           it out and squinting at noisy totals, we attach to every state a single number: how much return you can
@@ -126,8 +123,8 @@ V_random(6) ~  -20.1   (exact: see landscape)`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/policies", label: <>← A policy is a way of behaving</> }}
-          next={{ href: "/learn/markov-decision-processes/action-value-function", label: <>Next · The action-value function →</> }}
+          prev={{ href: "/learn/markov-decision-processes/policies", label: "A policy is a way of behaving" }}
+          next={{ href: "/learn/markov-decision-processes/action-value-function", label: "The action-value function" }}
         />
       </div>
     </article>

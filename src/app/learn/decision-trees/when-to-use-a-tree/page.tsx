@@ -14,8 +14,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>When to use a single tree</>}
         intro={<>
           Time for the honest verdict. A lone decision tree is one of the most useful models to <em>understand</em>{" "}
@@ -112,8 +111,8 @@ export default function WhenToUsePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/probabilities-and-calibration", label: <>← Probabilities & calibration</> }}
-          next={{ href: "/learn/decision-trees/case-a-titanic", label: <>Next up · Case: predicting who survived →</> }}
+          prev={{ href: "/learn/decision-trees/probabilities-and-calibration", label: "Probabilities & calibration" }}
+          next={{ href: "/learn/decision-trees/case-a-titanic", label: "Case: predicting who survived" }}
         />
       </div>
     </article>

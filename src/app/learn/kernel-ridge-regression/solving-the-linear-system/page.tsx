@@ -15,8 +15,7 @@ export default function SolvingLinearSystemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · under the hood", color: "var(--c-regression)" }]}
-        time="about 10 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Solving the linear system</>}
         intro={<>
           The <Link href="/learn/kernel-ridge-regression/the-kernel-ridge-solution" style={inlineLink}>solution</Link>{" "}
@@ -133,7 +132,10 @@ export default function SolvingLinearSystemPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/the-kernel-ridge-solution", label: <>← The kernel ridge solution</> }} next={{ href: "/learn/kernel-ridge-regression/choosing-the-kernel", label: <>Next up · Choosing the kernel →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/the-kernel-ridge-solution", label: "The kernel ridge solution" }}
+          next={{ href: "/learn/kernel-ridge-regression/choosing-the-kernel", label: "Choosing the kernel" }}
+        />
       </div>
     </article>
   );

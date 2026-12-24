@@ -34,8 +34,7 @@ for s in (8, 6, 2):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Prediction and control, <em>again</em></>}
         intro={<>The two questions have not changed since planning: <strong>how good is this policy</strong>{" "}
           (prediction), and <strong>what is the best policy</strong> (control). What changes is what you are allowed
@@ -55,7 +54,7 @@ for s in (8, 6, 2):
           </li>
           <li>
             <strong>Control.</strong> Find the best policy, <M>{String.raw`\pi^*`}</M>. This is still{" "}
-            <Link href="/learn/planning/generalized-policy-iteration" style={link}>generalized policy iteration</Link>
+            <Link href="/learn/planning/generalized-policy-iteration" style={link}>generalised policy iteration</Link>
             {" "}— evaluate the current policy, improve it by acting greedily, repeat — only now every evaluation runs
             on samples rather than a summed-out model.
           </li>
@@ -126,8 +125,8 @@ state  2:  from V -> down (uses P,R)   from Q -> down (just argmax)`}</CodeOutpu
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/the-sampled-backup", label: <>← The sampled backup</> }}
-          next={{ href: "/learn/learning/exploration-returns", label: <>Next · Exploration returns →</> }}
+          prev={{ href: "/learn/learning/the-sampled-backup", label: "The sampled backup" }}
+          next={{ href: "/learn/learning/exploration-returns", label: "Exploration returns" }}
         />
       </div>
     </article>

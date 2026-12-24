@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { Quiz } from "@/components/Quiz";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function HowManyIterations() {
   const code = `import numpy as np
@@ -44,8 +42,7 @@ for k in range(0, 8):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>How few iterations it takes</>}
         intro={<>The worst-case bound on policy iteration is a finite but astronomical{" "}
           <M>{String.raw`|\mathcal{A}|^{|\mathcal{S}|}`}</M>. Reality is nothing like that. In practice policy
@@ -175,8 +172,8 @@ after 6 evaluation sweeps: greedy policy optimal? True`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/planning/watching-policy-iteration", label: <>← Watching it run</> }}
-          next={{ href: "/learn/planning/value-iteration", label: <>Next chapter · Value iteration →</> }}
+          prev={{ href: "/learn/planning/watching-policy-iteration", label: "Watching policy iteration run" }}
+          next={{ href: "/learn/planning/value-iteration", label: "Value iteration" }}
         />
       </div>
     </article>

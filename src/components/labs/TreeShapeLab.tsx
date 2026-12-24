@@ -19,7 +19,7 @@ const PRESETS: { name: string; spots: number[] }[] = [
   { name: "all full", spots: Array.from({ length: SPOTS }, (_, i) => i) },
 ];
 
-export function TreeShapeLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function TreeShapeLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [spots, setSpots] = useState(START);
   const has = new Set(spots);
   const kids = (i: number) => [2 * i + 1, 2 * i + 2].filter((k) => has.has(k)).length;

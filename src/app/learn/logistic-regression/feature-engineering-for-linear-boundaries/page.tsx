@@ -20,16 +20,20 @@ poly = make_pipeline(PolynomialFeatures(2, include_bias=False),
                      LogisticRegression(max_iter=5000)).fit(Xc, yc)
 print("with degree-2 terms: ", round(poly.score(Xc, yc), 3))`;
 
+export const metadata = {
+  title: "Feature engineering for linear boundaries — Manifold",
+  description: "Logistic regression only draws straight boundaries. Give it squares and products to work with, and a straight line in the new space is a curve in the old one.",
+};
+
 export default function FeatureEngineeringPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Feature engineering for linear boundaries</>}
         intro={<>
           Logistic regression can only draw straight boundaries. That sounds like a hard ceiling —
-          until you realize you get to choose what &ldquo;straight&rdquo; is drawn <em>in</em>.
+          until you realise you get to choose what &ldquo;straight&rdquo; is drawn <em>in</em>.
         </>}
       />
 
@@ -74,7 +78,7 @@ with degree-2 terms:  0.945`}</CodeOutput>
         <PredictPrompt
           accent={ACCENT}
           prompt={<>You keep adding higher and higher polynomial degrees to squeeze out more training accuracy. What eventually goes wrong?</>}
-          options={["Nothing — more features is always better", "It overfits: the boundary contorts around noise and generalizes worse", "The solver refuses to run"]}
+          options={["Nothing — more features is always better", "It overfits: the boundary contorts around noise and generalises worse", "The solver refuses to run"]}
           nudge={<>Think back to the polynomial regression track — the same Runge-style instability applies to boundaries.</>}
         />
 
@@ -85,7 +89,7 @@ with degree-2 terms:  0.945`}</CodeOutput>
           polynomial terms and the boundary will wrap itself around individual noisy points, acing
           the training set and failing on new data. Three habits keep it honest: add features you can{" "}
           <em>justify</em> (a squared term because you expect a sweet-spot effect, an interaction
-          because two factors plausibly combine), <strong>regularize</strong> once the feature count
+          because two factors plausibly combine), <strong>regularise</strong> once the feature count
           grows (the previous page&rsquo;s penalty), and <strong>cross-validate</strong> to confirm
           the new features help on held-out data, not just training data.
         </p>
@@ -116,16 +120,16 @@ with degree-2 terms:  0.945`}</CodeOutput>
             },
             {
               q: "The main risk of aggressively engineering features is…",
-              options: ["The model trains too slowly", "Overfitting — extra degrees of freedom let the boundary memorize noise", "Losing the probability interpretation"],
+              options: ["The model trains too slowly", "Overfitting — extra degrees of freedom let the boundary memorise noise", "Losing the probability interpretation"],
               answer: 1,
-              explain: "Each added feature is capacity to overfit. Justify features, regularize as the count grows, and cross-validate to confirm they help on held-out data — the same discipline the polynomial regression track teaches.",
+              explain: "Each added feature is capacity to overfit. Justify features, regularise as the count grows, and cross-validate to confirm they help on held-out data — the same discipline the polynomial regression track teaches.",
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/class-imbalance-and-class-weights", label: <>← Class imbalance &amp; class weights</> }}
-          next={{ href: "/learn/logistic-regression/when-perfect-separation-breaks-everything", label: <>Next up · When perfect separation breaks everything →</> }}
+          prev={{ href: "/learn/logistic-regression/class-imbalance-and-class-weights", label: "Class imbalance & class weights" }}
+          next={{ href: "/learn/logistic-regression/when-perfect-separation-breaks-everything", label: "When perfect separation breaks everything" }}
         />
       </div>
     </article>

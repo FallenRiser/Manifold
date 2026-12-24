@@ -43,7 +43,7 @@ const ROWS: Row[] = [
   {
     mode: "Outliers",
     cause: "Squared distance + non-robust mean update",
-    symptom: "Centroid dragged off-cluster; a center wasted on noise",
+    symptom: "Centroid dragged off-cluster; a centre wasted on noise",
     fix: "Remove outliers, robust scaling, k-medoids/medians",
   },
   {
@@ -70,8 +70,7 @@ export default function GalleryPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Reference", color: "var(--c-metrics)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>The failure-mode gallery</>}
         intro={<>
           Every weakness we&rsquo;ve met, on one page. When a clustering looks wrong, scan the symptom column,
@@ -149,7 +148,10 @@ export default function GalleryPage() {
           it can&rsquo;t.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-means/unequal-sizes-and-densities", label: <>← Unequal sizes &amp; densities</> }} next={{ href: "/learn/k-means/vs-dbscan-gmm-hierarchical", label: <>Next up · k-means vs DBSCAN, GMM, hierarchical →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/unequal-sizes-and-densities", label: "Unequal sizes & densities" }}
+          next={{ href: "/learn/k-means/vs-dbscan-gmm-hierarchical", label: "k-means vs DBSCAN, GMM, hierarchical" }}
+        />
       </div>
     </article>
   );

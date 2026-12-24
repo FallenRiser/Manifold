@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RealTimeDynamicProgramming() {
   const code = `import numpy as np
@@ -44,8 +42,7 @@ print("it visits", len(path), "of", nS - 2, "non-terminal states")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Real-time dynamic programming</>}
         intro={<>Full sweeps update every state, but most of them may be irrelevant — a state no good trajectory ever
           reaches does not need an accurate value. Real-time DP takes the curse of dimensionality head-on by refusing
@@ -90,7 +87,7 @@ it visits 3 of 14 non-terminal states`}</CodeOutput>
           prompt="RTDP only backs up states it visits. What makes it provably converge to an optimal policy from the start?"
           options={[
             "Nothing — it's just a heuristic with no guarantee",
-            "Optimistic initialization: if V starts as an upper bound on V*, RTDP is proven to converge to optimal over the relevant states (Barto, Bradtke & Singh 1995)",
+            "Optimistic initialisation: if V starts as an upper bound on V*, RTDP is proven to converge to optimal over the relevant states (Barto, Bradtke & Singh 1995)",
             "It must eventually visit every state",
           ]}
           nudge="Locked in. Start high (optimistic) and RTDP converges on exactly the states that matter — no full enumeration needed."
@@ -132,8 +129,8 @@ it visits 3 of 14 non-terminal states`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/the-curse-of-dimensionality", label: <>← The curse of dimensionality</> }}
-          next={{ href: "/learn/planning/planning-by-sampling", label: <>Next · Planning by sampling →</> }}
+          prev={{ href: "/learn/planning/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
+          next={{ href: "/learn/planning/planning-by-sampling", label: "Planning by sampling" }}
         />
       </div>
     </article>

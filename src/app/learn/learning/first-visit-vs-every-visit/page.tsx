@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -44,8 +43,7 @@ for fv in (True, False):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>First-visit vs every-visit</>}
         intro={<>A wandering agent can pass through the same state several times in one episode. When you average
           returns, do you count only the <em>first</em> time it saw each state, or <em>every</em> time? It sounds
@@ -158,8 +156,8 @@ every-visit:  max error vs truth = 0.008`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/monte-carlo-prediction", label: <>← Monte Carlo prediction</> }}
-          next={{ href: "/learn/learning/monte-carlo-control", label: <>Next · Monte Carlo control →</> }}
+          prev={{ href: "/learn/learning/monte-carlo-prediction", label: "Monte Carlo prediction" }}
+          next={{ href: "/learn/learning/monte-carlo-control", label: "Monte Carlo control" }}
         />
       </div>
     </article>

@@ -4,7 +4,7 @@
   --cta: #fecf00;
   --cta-text: #05241c;
   --cta-edge: #c39806;
-  --deep: #0e2720;
+  --deep: #0d0d0d;
   --pop-regression: #1464fe;
   --on-regression: #ffffff;
   --pop-classification: #ff4298;
@@ -25,6 +25,12 @@
   --on-metrics: #05241c;
   --pop-theory: #c719c8;
   --on-theory: #ffffff;
+  --pop-inference: #33ebb6;
+  --on-inference: #05241c;
+  --pop-code: #908ffe;
+  --on-code: #05241c;
+  --pop-data: #ffa839;
+  --on-data: #05241c;
   --pop-housing: #bf4306;
   --on-housing: #ffffff;
   --pop-space: #5e37e3;
@@ -94,6 +100,18 @@
   --c-theory: var(--t-theory);
   --mark-theory: #c719c8;
   --field-theory: #fee5fd;
+  --t-inference: #007659;
+  --c-inference: var(--t-inference);
+  --mark-inference: #0aa47d;
+  --field-inference: #ccfbe7;
+  --t-code: #5e56c7;
+  --c-code: var(--t-code);
+  --mark-code: #8683f9;
+  --field-code: #ecedfe;
+  --t-data: #915903;
+  --c-data: var(--t-data);
+  --mark-data: #d87903;
+  --field-data: #ffebd6;
   --t-housing: #b63d00;
   --c-housing: var(--t-housing);
   --mark-housing: #bf4306;
@@ -129,91 +147,117 @@
 }
 .dark {
   color-scheme: dark;
-  --paper: #091e18;
-  --surface: #142f27;
-  --surface-2: #1e3c33;
-  --border: #2f4e44;
-  --border-strong: #45665b;
-  --ink: #e7f3ef;
-  --muted: #a9bfb7;
-  --faint: #8ca59c;
-  --panel: #0e2720;
-  --canvas: #0b221c;
-  --brand: #e7f3ef;
+  --paper: #000000;
+  --surface: #141414;
+  --surface-2: #222222;
+  --border: #2e2e2e;
+  --border-strong: #4d4d4d;
+  --ink: #f5f5f5;
+  --muted: #b8b8b8;
+  --faint: #989898;
+  --panel: #0d0d0d;
+  --canvas: #0a0a0a;
+  --brand: #f5f5f5;
   --brand-2: var(--t-classification);
   --brand-3: var(--t-rl);
-  --t-regression: #6b9fff;
+  --t-regression: #5d94ff;
   --c-regression: var(--t-regression);
-  --mark-regression: #6b9fff;
-  --field-regression: #0e3176;
-  --t-classification: #ff6da7;
+  --mark-regression: #5d94ff;
+  --field-regression: #082b6f;
+  --t-classification: #ff539d;
   --c-classification: var(--t-classification);
-  --mark-classification: #ff6da7;
-  --field-classification: #640b36;
+  --mark-classification: #ff539d;
+  --field-classification: #5e0331;
   --t-clustering: #07d0d6;
   --c-clustering: var(--t-clustering);
   --mark-clustering: #07d0d6;
-  --field-clustering: #003f41;
+  --field-clustering: #013a3b;
   --t-trees: #05cd5a;
   --c-trees: var(--t-trees);
   --mark-trees: #05cd5a;
-  --field-trees: #004318;
-  --t-neural: #ff834d;
+  --field-trees: #003d15;
+  --t-neural: #fe722e;
   --c-neural: var(--t-neural);
-  --mark-neural: #ff834d;
-  --field-neural: #702103;
-  --t-dimred: #b18bff;
+  --mark-neural: #fe722e;
+  --field-neural: #651a00;
+  --t-dimred: #a97cff;
   --c-dimred: var(--t-dimred);
-  --mark-dimred: #b18bff;
-  --field-dimred: #3f226e;
+  --mark-dimred: #a97cff;
+  --field-dimred: #3a1c68;
   --t-rl: #fecf00;
   --c-rl: var(--t-rl);
   --mark-rl: #fecf00;
-  --field-rl: #424412;
+  --field-rl: #423401;
   --t-fundamentals: #b8e101;
   --c-fundamentals: var(--t-fundamentals);
   --mark-fundamentals: #b8e101;
-  --field-fundamentals: #344c16;
+  --field-fundamentals: #2e3d00;
   --t-metrics: #24c0fe;
   --c-metrics: var(--t-metrics);
   --mark-metrics: #24c0fe;
-  --field-metrics: #003c54;
-  --t-theory: #e475e2;
+  --field-metrics: #00374d;
+  --t-theory: #e25fe1;
   --c-theory: var(--t-theory);
-  --mark-theory: #e475e2;
-  --field-theory: #561656;
-  --t-housing: #fb794a;
+  --mark-theory: #e25fe1;
+  --field-theory: #500f51;
+  --t-inference: #33ebb6;
+  --c-inference: var(--t-inference);
+  --mark-inference: #33ebb6;
+  --field-inference: #013c2b;
+  --t-code: #908ffe;
+  --c-code: var(--t-code);
+  --mark-code: #908ffe;
+  --field-code: #2b226e;
+  --t-data: #ffa839;
+  --c-data: var(--t-data);
+  --mark-data: #ffa839;
+  --field-data: #502d00;
+  --t-housing: #f17041;
   --c-housing: var(--t-housing);
-  --mark-housing: #fb794a;
-  --field-housing: #611c00;
-  --t-space: #9892fe;
+  --mark-housing: #f17041;
+  --field-housing: #591900;
+  --t-space: #8f87fe;
   --c-space: var(--t-space);
-  --mark-space: #9892fe;
-  --field-space: #322773;
+  --mark-space: #8f87fe;
+  --field-space: #2e216d;
   --t-warehouse: #b9cb11;
   --c-warehouse: var(--t-warehouse);
   --mark-warehouse: #b9cb11;
-  --field-warehouse: #353b00;
-  --t-post: #67a2ef;
+  --field-warehouse: #303600;
+  --t-post: #609ae7;
   --c-post: var(--t-post);
-  --mark-post: #67a2ef;
-  --field-post: #003470;
-  --t-krat: #fe7283;
+  --mark-post: #609ae7;
+  --field-post: #002f67;
+  --t-krat: #f16778;
   --c-krat: var(--t-krat);
-  --mark-krat: #fe7283;
-  --field-krat: #680921;
-  --t-bad: #ff7569;
+  --mark-krat: #f16778;
+  --field-krat: #62011c;
+  --t-bad: #fe5f55;
   --bad: var(--t-bad);
-  --mark-bad: #ff7569;
-  --field-bad: #690c0d;
+  --mark-bad: #fe5f55;
+  --field-bad: #620307;
   --t-good: #05cd5a;
   --good: var(--t-good);
   --mark-good: #05cd5a;
-  --field-good: #004318;
-  --t-warn: #ff834d;
+  --field-good: #003d15;
+  --t-warn: #fe722e;
   --warn: var(--t-warn);
-  --mark-warn: #ff834d;
-  --field-warn: #702103;
+  --mark-warn: #fe722e;
+  --field-warn: #651a00;
+  --cta-text: #0a0a0a;
+  --on-classification: #0a0a0a;
+  --on-clustering: #0a0a0a;
+  --on-trees: #0a0a0a;
+  --on-neural: #0a0a0a;
+  --on-rl: #0a0a0a;
+  --on-fundamentals: #0a0a0a;
+  --on-metrics: #0a0a0a;
+  --on-inference: #0a0a0a;
+  --on-code: #0a0a0a;
+  --on-data: #0a0a0a;
+  --on-warehouse: #0a0a0a;
+  --on-good: #0a0a0a;
+  --on-warn: #0a0a0a;
 }
 
 /* Marks are not text, so they can be brighter. Inside a chart, and in empty elements (which can only
@@ -230,6 +274,9 @@ svg,
   --c-fundamentals: var(--mark-fundamentals);
   --c-metrics: var(--mark-metrics);
   --c-theory: var(--mark-theory);
+  --c-inference: var(--mark-inference);
+  --c-code: var(--mark-code);
+  --c-data: var(--mark-data);
   --c-housing: var(--mark-housing);
   --c-space: var(--mark-space);
   --c-warehouse: var(--mark-warehouse);
@@ -240,6 +287,7 @@ svg,
   --warn: var(--mark-warn);
   --brand-2: var(--mark-classification);
   --brand-3: var(--mark-rl);
+  --fam: var(--fam-mark);
 }
 svg text {
   --c-regression: var(--t-regression);
@@ -252,6 +300,9 @@ svg text {
   --c-fundamentals: var(--t-fundamentals);
   --c-metrics: var(--t-metrics);
   --c-theory: var(--t-theory);
+  --c-inference: var(--t-inference);
+  --c-code: var(--t-code);
+  --c-data: var(--t-data);
   --c-housing: var(--t-housing);
   --c-space: var(--t-space);
   --c-warehouse: var(--t-warehouse);
@@ -262,36 +313,25 @@ svg text {
   --warn: var(--t-warn);
   --brand-2: var(--t-classification);
   --brand-3: var(--t-rl);
+  --fam: var(--fam-t);
 }
 
 /* What a track's pages wear. LessonShell sets data-fam. */
-[data-fam="regression"] { --fam: var(--c-regression); --fam-mark: var(--mark-regression); --fam-field: var(--field-regression); --fam-pop: var(--pop-regression); --fam-on: var(--on-regression); --band: var(--pop-regression); --band-ink: var(--on-regression); --band-dot: var(--on-regression); }
-.dark [data-fam="regression"] { --band: var(--field-regression); --band-ink: var(--ink); --band-dot: var(--c-regression); }
-[data-fam="classification"] { --fam: var(--c-classification); --fam-mark: var(--mark-classification); --fam-field: var(--field-classification); --fam-pop: var(--pop-classification); --fam-on: var(--on-classification); --band: var(--pop-classification); --band-ink: var(--on-classification); --band-dot: var(--on-classification); }
-.dark [data-fam="classification"] { --band: var(--field-classification); --band-ink: var(--ink); --band-dot: var(--c-classification); }
-[data-fam="clustering"] { --fam: var(--c-clustering); --fam-mark: var(--mark-clustering); --fam-field: var(--field-clustering); --fam-pop: var(--pop-clustering); --fam-on: var(--on-clustering); --band: var(--pop-clustering); --band-ink: var(--on-clustering); --band-dot: var(--on-clustering); }
-.dark [data-fam="clustering"] { --band: var(--field-clustering); --band-ink: var(--ink); --band-dot: var(--c-clustering); }
-[data-fam="trees"] { --fam: var(--c-trees); --fam-mark: var(--mark-trees); --fam-field: var(--field-trees); --fam-pop: var(--pop-trees); --fam-on: var(--on-trees); --band: var(--pop-trees); --band-ink: var(--on-trees); --band-dot: var(--on-trees); }
-.dark [data-fam="trees"] { --band: var(--field-trees); --band-ink: var(--ink); --band-dot: var(--c-trees); }
-[data-fam="neural"] { --fam: var(--c-neural); --fam-mark: var(--mark-neural); --fam-field: var(--field-neural); --fam-pop: var(--pop-neural); --fam-on: var(--on-neural); --band: var(--pop-neural); --band-ink: var(--on-neural); --band-dot: var(--on-neural); }
-.dark [data-fam="neural"] { --band: var(--field-neural); --band-ink: var(--ink); --band-dot: var(--c-neural); }
-[data-fam="dimred"] { --fam: var(--c-dimred); --fam-mark: var(--mark-dimred); --fam-field: var(--field-dimred); --fam-pop: var(--pop-dimred); --fam-on: var(--on-dimred); --band: var(--pop-dimred); --band-ink: var(--on-dimred); --band-dot: var(--on-dimred); }
-.dark [data-fam="dimred"] { --band: var(--field-dimred); --band-ink: var(--ink); --band-dot: var(--c-dimred); }
-[data-fam="rl"] { --fam: var(--c-rl); --fam-mark: var(--mark-rl); --fam-field: var(--field-rl); --fam-pop: var(--pop-rl); --fam-on: var(--on-rl); --band: var(--pop-rl); --band-ink: var(--on-rl); --band-dot: var(--on-rl); }
-.dark [data-fam="rl"] { --band: var(--pop-rl); --band-ink: var(--on-rl); --band-dot: var(--on-rl); }
-[data-fam="fundamentals"] { --fam: var(--c-fundamentals); --fam-mark: var(--mark-fundamentals); --fam-field: var(--field-fundamentals); --fam-pop: var(--pop-fundamentals); --fam-on: var(--on-fundamentals); --band: var(--pop-fundamentals); --band-ink: var(--on-fundamentals); --band-dot: var(--on-fundamentals); }
-.dark [data-fam="fundamentals"] { --band: var(--pop-fundamentals); --band-ink: var(--on-fundamentals); --band-dot: var(--on-fundamentals); }
-[data-fam="metrics"] { --fam: var(--c-metrics); --fam-mark: var(--mark-metrics); --fam-field: var(--field-metrics); --fam-pop: var(--pop-metrics); --fam-on: var(--on-metrics); --band: var(--pop-metrics); --band-ink: var(--on-metrics); --band-dot: var(--on-metrics); }
-.dark [data-fam="metrics"] { --band: var(--field-metrics); --band-ink: var(--ink); --band-dot: var(--c-metrics); }
-[data-fam="theory"] { --fam: var(--c-theory); --fam-mark: var(--mark-theory); --fam-field: var(--field-theory); --fam-pop: var(--pop-theory); --fam-on: var(--on-theory); --band: var(--pop-theory); --band-ink: var(--on-theory); --band-dot: var(--on-theory); }
-.dark [data-fam="theory"] { --band: var(--field-theory); --band-ink: var(--ink); --band-dot: var(--c-theory); }
-[data-fam="housing"] { --fam: var(--c-housing); --fam-mark: var(--mark-housing); --fam-field: var(--field-housing); --fam-pop: var(--pop-housing); --fam-on: var(--on-housing); --band: var(--pop-housing); --band-ink: var(--on-housing); --band-dot: var(--on-housing); }
-.dark [data-fam="housing"] { --band: var(--field-housing); --band-ink: var(--ink); --band-dot: var(--c-housing); }
-[data-fam="space"] { --fam: var(--c-space); --fam-mark: var(--mark-space); --fam-field: var(--field-space); --fam-pop: var(--pop-space); --fam-on: var(--on-space); --band: var(--pop-space); --band-ink: var(--on-space); --band-dot: var(--on-space); }
-.dark [data-fam="space"] { --band: var(--field-space); --band-ink: var(--ink); --band-dot: var(--c-space); }
-[data-fam="warehouse"] { --fam: var(--c-warehouse); --fam-mark: var(--mark-warehouse); --fam-field: var(--field-warehouse); --fam-pop: var(--pop-warehouse); --fam-on: var(--on-warehouse); --band: var(--pop-warehouse); --band-ink: var(--on-warehouse); --band-dot: var(--on-warehouse); }
-.dark [data-fam="warehouse"] { --band: var(--field-warehouse); --band-ink: var(--ink); --band-dot: var(--c-warehouse); }
-[data-fam="post"] { --fam: var(--c-post); --fam-mark: var(--mark-post); --fam-field: var(--field-post); --fam-pop: var(--pop-post); --fam-on: var(--on-post); --band: var(--pop-post); --band-ink: var(--on-post); --band-dot: var(--on-post); }
-.dark [data-fam="post"] { --band: var(--field-post); --band-ink: var(--ink); --band-dot: var(--c-post); }
-[data-fam="krat"] { --fam: var(--c-krat); --fam-mark: var(--mark-krat); --fam-field: var(--field-krat); --fam-pop: var(--pop-krat); --fam-on: var(--on-krat); --band: var(--pop-krat); --band-ink: var(--on-krat); --band-dot: var(--on-krat); }
-.dark [data-fam="krat"] { --band: var(--field-krat); --band-ink: var(--ink); --band-dot: var(--c-krat); }
+[data-fam="regression"] { --fam: var(--c-regression); --fam-t: var(--t-regression); --fam-mark: var(--mark-regression); --fam-field: var(--field-regression); --fam-pop: var(--pop-regression); --fam-on: var(--on-regression); --band: var(--pop-regression); --band-ink: var(--on-regression); --band-dot: var(--on-regression); --band-2: #ffe14d; --band-3: #8ff3f5; }
+[data-fam="classification"] { --fam: var(--c-classification); --fam-t: var(--t-classification); --fam-mark: var(--mark-classification); --fam-field: var(--field-classification); --fam-pop: var(--pop-classification); --fam-on: var(--on-classification); --band: var(--pop-classification); --band-ink: var(--on-classification); --band-dot: var(--on-classification); --band-2: #ffffff; --band-3: #ffe14d; }
+[data-fam="clustering"] { --fam: var(--c-clustering); --fam-t: var(--t-clustering); --fam-mark: var(--mark-clustering); --fam-field: var(--field-clustering); --fam-pop: var(--pop-clustering); --fam-on: var(--on-clustering); --band: var(--pop-clustering); --band-ink: var(--on-clustering); --band-dot: var(--on-clustering); --band-2: #ffffff; --band-3: #6a1fe0; }
+[data-fam="trees"] { --fam: var(--c-trees); --fam-t: var(--t-trees); --fam-mark: var(--mark-trees); --fam-field: var(--field-trees); --fam-pop: var(--pop-trees); --fam-on: var(--on-trees); --band: var(--pop-trees); --band-ink: var(--on-trees); --band-dot: var(--on-trees); --band-2: #ffe14d; --band-3: #ffffff; }
+[data-fam="neural"] { --fam: var(--c-neural); --fam-t: var(--t-neural); --fam-mark: var(--mark-neural); --fam-field: var(--field-neural); --fam-pop: var(--pop-neural); --fam-on: var(--on-neural); --band: var(--pop-neural); --band-ink: var(--on-neural); --band-dot: var(--on-neural); --band-2: #ffe14d; --band-3: #ffffff; }
+[data-fam="dimred"] { --fam: var(--c-dimred); --fam-t: var(--t-dimred); --fam-mark: var(--mark-dimred); --fam-field: var(--field-dimred); --fam-pop: var(--pop-dimred); --fam-on: var(--on-dimred); --band: var(--pop-dimred); --band-ink: var(--on-dimred); --band-dot: var(--on-dimred); --band-2: #cdf52a; --band-3: #ffb0d6; }
+[data-fam="rl"] { --fam: var(--c-rl); --fam-t: var(--t-rl); --fam-mark: var(--mark-rl); --fam-field: var(--field-rl); --fam-pop: var(--pop-rl); --fam-on: var(--on-rl); --band: var(--pop-rl); --band-ink: var(--on-rl); --band-dot: var(--on-rl); --band-2: #1757f0; --band-3: #e8155f; }
+[data-fam="fundamentals"] { --fam: var(--c-fundamentals); --fam-t: var(--t-fundamentals); --fam-mark: var(--mark-fundamentals); --fam-field: var(--field-fundamentals); --fam-pop: var(--pop-fundamentals); --fam-on: var(--on-fundamentals); --band: var(--pop-fundamentals); --band-ink: var(--on-fundamentals); --band-dot: var(--on-fundamentals); --band-2: #6b2be8; --band-3: #f0246f; }
+[data-fam="metrics"] { --fam: var(--c-metrics); --fam-t: var(--t-metrics); --fam-mark: var(--mark-metrics); --fam-field: var(--field-metrics); --fam-pop: var(--pop-metrics); --fam-on: var(--on-metrics); --band: var(--pop-metrics); --band-ink: var(--on-metrics); --band-dot: var(--on-metrics); --band-2: #ffffff; --band-3: #ffe94a; }
+[data-fam="theory"] { --fam: var(--c-theory); --fam-t: var(--t-theory); --fam-mark: var(--mark-theory); --fam-field: var(--field-theory); --fam-pop: var(--pop-theory); --fam-on: var(--on-theory); --band: var(--pop-theory); --band-ink: var(--on-theory); --band-dot: var(--on-theory); --band-2: #ffe14d; --band-3: #8ff3f5; }
+[data-fam="inference"] { --fam: var(--c-inference); --fam-t: var(--t-inference); --fam-mark: var(--mark-inference); --fam-field: var(--field-inference); --fam-pop: var(--pop-inference); --fam-on: var(--on-inference); --band: var(--pop-inference); --band-ink: var(--on-inference); --band-dot: var(--on-inference); --band-2: #1a4fe6; --band-3: #f0246f; }
+[data-fam="code"] { --fam: var(--c-code); --fam-t: var(--t-code); --fam-mark: var(--mark-code); --fam-field: var(--field-code); --fam-pop: var(--pop-code); --fam-on: var(--on-code); --band: var(--pop-code); --band-ink: var(--on-code); --band-dot: var(--on-code); --band-2: #ffffff; --band-3: #eaff52; }
+[data-fam="data"] { --fam: var(--c-data); --fam-t: var(--t-data); --fam-mark: var(--mark-data); --fam-field: var(--field-data); --fam-pop: var(--pop-data); --fam-on: var(--on-data); --band: var(--pop-data); --band-ink: var(--on-data); --band-dot: var(--on-data); --band-2: #5a28d6; --band-3: #ffffff; }
+[data-fam="housing"] { --fam: var(--c-housing); --fam-t: var(--t-housing); --fam-mark: var(--mark-housing); --fam-field: var(--field-housing); --fam-pop: var(--pop-housing); --fam-on: var(--on-housing); --band: var(--pop-housing); --band-ink: var(--on-housing); --band-dot: var(--on-housing); --band-2: #ffe14d; --band-3: #ffc0a0; }
+[data-fam="space"] { --fam: var(--c-space); --fam-t: var(--t-space); --fam-mark: var(--mark-space); --fam-field: var(--field-space); --fam-pop: var(--pop-space); --fam-on: var(--on-space); --band: var(--pop-space); --band-ink: var(--on-space); --band-dot: var(--on-space); --band-2: #ffe14d; --band-3: #ffffff; }
+[data-fam="warehouse"] { --fam: var(--c-warehouse); --fam-t: var(--t-warehouse); --fam-mark: var(--mark-warehouse); --fam-field: var(--field-warehouse); --fam-pop: var(--pop-warehouse); --fam-on: var(--on-warehouse); --band: var(--pop-warehouse); --band-ink: var(--on-warehouse); --band-dot: var(--on-warehouse); --band-2: #ffffff; --band-3: #b3341f; }
+[data-fam="post"] { --fam: var(--c-post); --fam-t: var(--t-post); --fam-mark: var(--mark-post); --fam-field: var(--field-post); --fam-pop: var(--pop-post); --fam-on: var(--on-post); --band: var(--pop-post); --band-ink: var(--on-post); --band-dot: var(--on-post); --band-2: #ffe14d; --band-3: #ffffff; }
+[data-fam="krat"] { --fam: var(--c-krat); --fam-t: var(--t-krat); --fam-mark: var(--mark-krat); --fam-field: var(--field-krat); --fam-pop: var(--pop-krat); --fam-on: var(--on-krat); --band: var(--pop-krat); --band-ink: var(--on-krat); --band-dot: var(--on-krat); --band-2: #ffe14d; --band-3: #ffffff; }

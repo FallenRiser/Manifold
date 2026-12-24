@@ -5,7 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { FA_SETUP } from "@/lib/runtimeSetup";
-import { TileCoding, GeneralisationFootprint } from "@/components/figures/fa/TileCoding";
+import { GeneralisationFootprint } from "@/components/figures/fa/TileCoding";
 
 export const metadata = {
   title: "What generalisation costs you — Manifold",
@@ -20,8 +20,7 @@ export default function WhatGeneralisationCosts() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>What generalisation costs you</>}
         intro={<>We dropped the table so that experience in one state could move the estimates of others. Every
           page since has leaned on that. This page is the bill: the same sharing that lets you learn about states
@@ -156,8 +155,8 @@ Fourier, 6 features         right edge moved 0.314   left edge (never visited) m
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/the-width-dial", label: <>← The width dial</> }}
-          next={{ href: "/learn/function-approximation/when-td-diverges", label: <>Next · When TD diverges →</> }}
+          prev={{ href: "/learn/function-approximation/the-width-dial", label: "The width dial: how far should experience spread?" }}
+          next={{ href: "/learn/function-approximation/when-td-diverges", label: "When TD diverges" }}
         />
       </div>
     </article>

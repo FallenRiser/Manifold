@@ -18,8 +18,7 @@ export default function CaseCreditDefaultPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-neural)" }]}
-        time="about 11 minutes"
+        chips={["Classification", "Case study"]}
         title={<>Case A: credit default prediction</>}
         intro={<>
           Everything the track built, run once on a single problem. A lender wants to predict which borrowers
@@ -147,8 +146,8 @@ export default function CaseCreditDefaultPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/when-to-use-logistic-regression", label: <>← When to use it</> }}
-          next={{ href: "/learn/logistic-regression/case-medical-screening", label: <>Next up · Case B: medical screening →</> }}
+          prev={{ href: "/learn/logistic-regression/when-to-use-logistic-regression", label: "When to use it (vs trees, SVMs, k-NN)" }}
+          next={{ href: "/learn/logistic-regression/case-medical-screening", label: "Case B: medical screening & thresholds" }}
         />
       </div>
     </article>

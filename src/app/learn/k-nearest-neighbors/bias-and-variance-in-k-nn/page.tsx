@@ -29,8 +29,7 @@ export default function BiasVarianceKNNPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · choosing k", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Bias &amp; variance in k-NN</>}
         intro={<>
           Most models make the bias–variance trade-off abstract. k-NN makes it arithmetic: the variance of a
@@ -155,7 +154,10 @@ export default function BiasVarianceKNNPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-role-of-k", label: <>← The role of k</> }} next={{ href: "/learn/k-nearest-neighbors/choosing-k-by-cross-validation", label: <>Next up · Choosing k by cross-validation →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-role-of-k", label: "The role of k" }}
+          next={{ href: "/learn/k-nearest-neighbors/choosing-k-by-cross-validation", label: "Choosing k by cross-validation" }}
+        />
       </div>
     </article>
   );

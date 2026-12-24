@@ -14,8 +14,7 @@ export default function WeakLearnersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Weak learners &amp; the boosting question</>}
         intro={<>
           Boosting is unusual among machine-learning methods: it began not as an algorithm looking for a use, but
@@ -90,8 +89,8 @@ export default function WeakLearnersPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/boosting", label: <>← Learning from mistakes</> }}
-          next={{ href: "/learn/boosting/adaboost", label: <>Next up · AdaBoost by hand →</> }}
+          prev={{ href: "/learn/boosting", label: "Learning from mistakes" }}
+          next={{ href: "/learn/boosting/adaboost", label: "AdaBoost by hand" }}
         />
       </div>
     </article>

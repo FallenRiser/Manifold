@@ -18,9 +18,8 @@ export default function SupportVectorsExactlyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
-        time="about 17 minutes"
-        title={<>Three kinds of point</>}
+        chips={["Classification", "Theory"]}
+        title={<>Support vectors, exactly</>}
         intro={<>Page 7 showed that most of a training set can be deleted without moving the
           boundary. It got there from the loss, where the only thing you can see about a point is
           whether it pulls. The dual has a finer instrument — a price — and the price sorts a
@@ -307,14 +306,8 @@ export default function SupportVectorsExactlyPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "The dual problem",
-          href: "/learn/support-vector-machines/the-dual-problem",
-        }}
-        next={{
-          label: "The kernel trick",
-          href: "/learn/support-vector-machines/the-kernel-trick",
-        }}
+        prev={{ href: "/learn/support-vector-machines/the-dual-problem", label: "The dual problem" }}
+        next={{ href: "/learn/support-vector-machines/the-kernel-trick", label: "The kernel trick" }}
       />
     </article>
   );

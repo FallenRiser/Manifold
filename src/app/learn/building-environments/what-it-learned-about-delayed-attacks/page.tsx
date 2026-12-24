@@ -17,8 +17,7 @@ export default function DelayedAttacks() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What it learned about delayed attacks</>}
         intro={<>The brief made three promises and this page pays the first: that the attacks which hold a
           finished-looking windup are the hard part of this world. Paying it properly means deciding, in advance, what
@@ -230,8 +229,8 @@ export default function DelayedAttacks() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-turtle", label: <>← The turtle: reward hacking a duel</> }}
-          next={{ href: "/learn/building-environments/watch-it-fight", label: <>Watch it fight &rarr;</> }}
+          prev={{ href: "/learn/building-environments/the-turtle", label: "The turtle: reward hacking a duel" }}
+          next={{ href: "/learn/building-environments/watch-it-fight", label: "Watch it fight" }}
         />
       </div>
     </article>

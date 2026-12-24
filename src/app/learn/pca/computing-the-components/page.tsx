@@ -40,8 +40,7 @@ export default function ComputingComponentsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Dimensionality reduction", "Theory"]}
         title={<>Computing the components: power iteration</>}
         intro={<>Every page so far has said &ldquo;eigen-decompose <M>{String.raw`\Sigma`}</M>&rdquo; and moved on, as
           if the eigenvectors simply appear. They don&rsquo;t — there&rsquo;s an algorithm, and it&rsquo;s remarkably
@@ -126,7 +125,7 @@ eigh : lambda1=3.68114  v1=[0.8858,0.4641]`}</CodeOutput>
           Power iteration is the <em>idea</em>; real solvers are faster and sturdier. For a full eigen-decomposition,
           LAPACK uses the <strong>QR algorithm</strong> (essentially power iteration on a whole basis at once, with
           shifts to speed convergence). For PCA specifically, libraries skip <M>{String.raw`\Sigma`}</M> entirely and
-          take the <Link href="/learn/pca/svd" style={link}>SVD</Link> of the data; the <strong>randomized SVD</strong>
+          take the <Link href="/learn/pca/svd" style={link}>SVD</Link> of the data; the <strong>randomised SVD</strong>
           that scikit-learn uses for big data is, under the hood, block power iteration that estimates just the top{" "}
           <M>k</M> directions in a handful of matrix multiplies. Same principle, industrial polish.
         </Callout>
@@ -138,8 +137,8 @@ eigh : lambda1=3.68114  v1=[0.8858,0.4641]`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/pca/rayleigh-and-eigen", label: <>← The Rayleigh quotient &amp; why eigenvectors</> }}
-          next={{ href: "/learn/pca/whitening", label: <>Next up · Whitening &amp; decorrelation →</> }}
+          prev={{ href: "/learn/pca/rayleigh-and-eigen", label: "The Rayleigh quotient & why eigenvectors" }}
+          next={{ href: "/learn/pca/whitening", label: "Whitening & decorrelation" }}
         />
       </div>
     </article>

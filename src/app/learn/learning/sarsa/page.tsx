@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -40,8 +39,7 @@ print("SARSA greedy policy:"); show(arrows)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>SARSA: on-policy control</>}
         intro={<>Take the TD update, point it at action values <M>Q</M>, and wrap it in ε-greedy behaviour. That is
           SARSA — the first algorithm that <em>learns to act</em> from raw experience, no model anywhere. Its defining
@@ -81,7 +79,7 @@ print("SARSA greedy policy:"); show(arrows)`;
         <h2>Control = SARSA + greedy improvement</h2>
         <p>
           SARSA as written evaluates the current ε-greedy policy. To turn evaluation into <em>control</em>, we lean
-          on generalized policy iteration: the behaviour policy is <em>always</em> ε-greedy with respect to the
+          on generalised policy iteration: the behaviour policy is <em>always</em> ε-greedy with respect to the
           latest <M>Q</M>. So every time <M>Q</M> improves, the policy improves with it — evaluation and improvement
           interleaved at the finest possible grain, one step at a time. With enough exploration (the ε-soft / GLIE
           conditions of Chapter 1), this converges to the optimal action-value function.
@@ -117,8 +115,8 @@ print("SARSA greedy policy:"); show(arrows)`;
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/batch-td-vs-mc", label: <>← Batch TD vs MC</> }}
-          next={{ href: "/learn/learning/q-learning", label: <>Next · Q-learning →</> }}
+          prev={{ href: "/learn/learning/batch-td-vs-mc", label: "Batch TD vs MC" }}
+          next={{ href: "/learn/learning/q-learning", label: "Q-learning: off-policy control" }}
         />
       </div>
     </article>

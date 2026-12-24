@@ -12,8 +12,7 @@ export default function RepresenterTheoremPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Theory"]}
         title={<>The representer theorem</>}
         intro={<>
           The kernel trick works in a possibly infinite-dimensional space, yet we solve for a finite vector α.
@@ -120,7 +119,10 @@ export default function RepresenterTheoremPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/the-computational-cost", label: <>← The computational cost</> }} next={{ href: "/learn/kernel-ridge-regression/kernel-ridge-and-gaussian-processes", label: <>Next up · Kernel ridge &amp; Gaussian processes →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/the-computational-cost", label: "The computational cost" }}
+          next={{ href: "/learn/kernel-ridge-regression/kernel-ridge-and-gaussian-processes", label: "Kernel ridge & Gaussian processes" }}
+        />
       </div>
     </article>
   );

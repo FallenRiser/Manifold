@@ -3,7 +3,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
-  title: "Extremely randomized trees — Manifold",
+  title: "Extremely randomised trees — Manifold",
   description:
     "Extra-Trees push randomness one step further: instead of searching for the best split threshold, pick thresholds at random. Slightly more bias, less variance, and much faster to train.",
 };
@@ -14,11 +14,10 @@ export default function ExtraTreesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 5 minutes"
-        title={<>Extremely randomized trees</>}
+        chips={["Trees & ensembles", "Practitioner"]}
+        title={<>Extremely randomised trees</>}
         intro={<>
-          If a little randomness decorrelates trees and helps, why not more? Extra-Trees (Extremely Randomized
+          If a little randomness decorrelates trees and helps, why not more? Extra-Trees (Extremely Randomised
           Trees) take the idea to its logical end — and get a faster, sometimes better forest almost for free.
         </>}
       />
@@ -73,8 +72,8 @@ et.fit(X_train, y_train)`}
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/hyperparameters", label: <>← The hyperparameters</> }}
-          next={{ href: "/learn/random-forests/imbalanced-forests", label: <>Next up · Imbalanced & weighted forests →</> }}
+          prev={{ href: "/learn/random-forests/hyperparameters", label: "The hyperparameters" }}
+          next={{ href: "/learn/random-forests/imbalanced-forests", label: "Imbalanced & weighted forests" }}
         />
       </div>
     </article>

@@ -26,8 +26,7 @@ export default function SqlNestedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>SQL: nested and correlated queries</>}
         intro={<>Which dishes cost more than the average? First you need the average, and then you can compare. That&rsquo;s two questions. In SQL, one of them can sit inside the other.</>}
       />
@@ -231,8 +230,8 @@ WHERE m.stars > Mean.mean`}</Snippet>
         <Practice accent={SKY} problems={SQL_NESTED_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/joins-and-groups", label: <>← SQL: joins and groups</> }}
-          next={{ href: "/learn/databases/functional-dependencies", label: <>Next up · Functional dependencies →</> }}
+          prev={{ href: "/learn/databases/joins-and-groups", label: "SQL: joins and groups" }}
+          next={{ href: "/learn/databases/functional-dependencies", label: "Functional dependencies" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: comparing each row with its own group is one of the best sources of features. &ldquo;This order against the customer&rsquo;s usual one&rdquo; says more than the amount alone. See{" "}

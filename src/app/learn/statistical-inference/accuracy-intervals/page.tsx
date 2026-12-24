@@ -18,11 +18,11 @@ export const metadata = {
     "Why the plug-in interval p̂ ± 1.96√(p̂(1 − p̂)/n) fails on few cases and near 0 or 1, measured exactly on the world: on 100 cases it catches the model's confidently-wrong rate a quarter of the time. Wilson's interval, the Clopper–Pearson interval, the saw-tooth of coverage, and the rule of three for a count of zero. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function AccuracyIntervalsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 40 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>An interval for an accuracy</>}
         intro={<>Every interval so far has treated an accuracy as roughly normal and plugged <M>{String.raw`\hat p`}</M>{" "}
           into its standard error. That costs nothing on 500 cases at 0.84, and a great deal on 20 cases, or for a rate
@@ -123,7 +122,7 @@ export default function AccuracyIntervalsPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>On 50 cases, averaged over every true rate from 0.001 to 0.999, which 95% interval covers closest to
             95%?</>}
           options={["The plug-in interval", "Wilson's interval", "Clopper–Pearson, the exact one", "All three, within a point"]}
@@ -143,10 +142,10 @@ export default function AccuracyIntervalsPage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Start with the plug-in interval on 50 cases and drag the rate from the middle towards 1. The curve
             saw-tooths around 0.95, then collapses near the edge, and the bars show why: the tallest bar there, 50 of 50,
-            is lime. Switch to Wilson and to Clopper&ndash;Pearson at the same rate. Then jump to the confidently-wrong
+            is mint green. Switch to Wilson and to Clopper&ndash;Pearson at the same rate. Then jump to the confidently-wrong
             rate and try 100 and 500 cases.</>}
           insight={<>On 50 cases the plug-in interval averages 0.9015 over all rates, Wilson&rsquo;s 0.9517 and
             Clopper&ndash;Pearson&rsquo;s 0.9693, never below 0.9527. At a rate of 0.003, the plug-in interval covers
@@ -178,7 +177,7 @@ export default function AccuracyIntervalsPage() {
           needs about 3,000 clean cases (problem 7 counts them exactly for 1%).
         </p>
 
-        <Callout color={LIME} title="An old fix, slowly adopted">
+        <Callout color={MINT} title="An old fix, slowly adopted">
           <p style={{ marginBottom: 0 }}>
             Edwin Bidwell Wilson published his interval in 1927, and Clopper and Pearson theirs in 1934, yet the plug-in
             interval stayed the textbook default for most of the century. In 1998 Agresti and Coull showed that the
@@ -322,7 +321,7 @@ export default function AccuracyIntervalsPage() {
 
         <Practice
           problems={WILSON_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. <M>{String.raw`z = 1.96`}</M> and <M>{String.raw`z^2 = 3.8416`}</M> throughout;
             a rate is a count out of <M>n</M>, whether it counts right answers or errors. The third band has progressive
             hints: take the first early and the second late.</>}
@@ -380,7 +379,7 @@ export default function AccuracyIntervalsPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Wilson&rsquo;s interval is built by running a test at every candidate rate and keeping the rates that pass. The
             next chapter starts from{" "}
@@ -407,8 +406,8 @@ export default function AccuracyIntervalsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/t-intervals", label: <>← Intervals when σ is unknown</> }}
-          next={{ href: "/learn/statistical-inference/the-logic-of-a-test", label: <>The logic of a test →</> }}
+          prev={{ href: "/learn/statistical-inference/t-intervals", label: "Intervals when σ is unknown" }}
+          next={{ href: "/learn/statistical-inference/the-logic-of-a-test", label: "The logic of a test" }}
         />
       </div>
     </article>

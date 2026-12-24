@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const TEAL = "var(--c-classification)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function HiddenLinearClassifierPage() {
   const fromScratch = `from sklearn.datasets import make_classification
@@ -29,11 +27,7 @@ print("intercept :", round(nb.intercept_[0], 2))`;
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Theory", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Classification", "Theory"]}
         title={<>The hidden linear classifier</>}
         intro={<>The last page measured a crossover between Naive Bayes and logistic regression and claimed they
           share a hypothesis space. This page proves it. Take the Naive Bayes decision rule, move to log-space,
@@ -163,8 +157,8 @@ print("intercept :", round(nb.intercept_[0], 2))`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/vs-logistic-regression", label: <>← Naive Bayes vs logistic regression</> }}
-          next={{ href: "/learn/naive-bayes/when-to-use-it", label: <>Next up · When to reach for Naive Bayes →</> }}
+          prev={{ href: "/learn/naive-bayes/vs-logistic-regression", label: "Naive Bayes vs logistic regression" }}
+          next={{ href: "/learn/naive-bayes/when-to-use-it", label: "When to reach for Naive Bayes" }}
         />
       </div>
     </article>

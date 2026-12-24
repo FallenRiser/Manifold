@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { Quiz } from "@/components/Quiz";
@@ -15,8 +15,7 @@ export default function CaseBRecommendationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Regression", color: "var(--c-regression)" }, { label: "Case study", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Case study"]}
         title={<>Case B: recommendation &amp; collaborative filtering</>}
         intro={<>
           &ldquo;Customers who bought this also bought…&rdquo; is, underneath, k-NN. Collaborative filtering finds
@@ -74,7 +73,7 @@ export default function CaseBRecommendationPage() {
           Two hard limits. <strong>Sparsity &amp; cold-start</strong>: a brand-new user or item has no ratings, so
             it has no neighbours — k-NN simply can&rsquo;t score it. <strong>Scale</strong>: millions of users make
             all-pairs similarity infeasible. The modern answer keeps the spirit and changes the representation —
-            learn dense <em>embeddings</em> (matrix factorization, two-tower models) for users and items, then run{" "}
+            learn dense <em>embeddings</em> (matrix factorisation, two-tower models) for users and items, then run{" "}
             <Link href="/learn/k-nearest-neighbors/approximate-nearest-neighbors" style={inlineLink}>approximate
             nearest-neighbour</Link> search over those vectors. It&rsquo;s k-NN all the way down, just over learned
             features instead of raw ratings.
@@ -104,7 +103,10 @@ export default function CaseBRecommendationPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/case-a-digit-recognition", label: <>← Case A: digit recognition</> }} next={{ href: "/learn/k-nearest-neighbors/case-c-similarity-and-anomaly", label: <>Next up · Case C: similarity search &amp; anomaly →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/case-a-digit-recognition", label: "Case A: handwritten digit recognition" }}
+          next={{ href: "/learn/k-nearest-neighbors/case-c-similarity-and-anomaly", label: "Case C: similarity search & anomaly detection" }}
+        />
       </div>
     </article>
   );
@@ -132,5 +134,4 @@ global-mean baseline RMSE: 1.3059
 user-based k-NN CF (k=20) RMSE: 1.1394
 improvement over baseline: 12.7%`;
 
-const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
 const inlineLink: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };

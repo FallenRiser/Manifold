@@ -16,11 +16,7 @@ export default function RSquaredPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Evaluation & metrics", "Practitioner"]}
         title={<>R² &amp; adjusted R²</>}
         intro={<>
           RMSE is in the units of your target, which makes it concrete but not comparable across problems —
@@ -135,8 +131,8 @@ export default function RSquaredPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/rmse-vs-mae", label: <>← RMSE vs MAE</> }}
-          next={{ href: "/learn/evaluation/cross-validation", label: <>Next up · Cross-validation →</> }}
+          prev={{ href: "/learn/evaluation/rmse-vs-mae", label: "RMSE vs MAE: which error?" }}
+          next={{ href: "/learn/evaluation/by-hand", label: "Metrics by hand" }}
         />
       </div>
     </article>

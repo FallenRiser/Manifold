@@ -4,21 +4,20 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Standardize first — Manifold",
+  title: "Standardise first — Manifold",
   description:
-    "Regularization penalizes coefficient size, and a coefficient's size depends on its feature's scale. Without standardizing, the penalty falls unfairly on small-scale features — so scaling isn't optional, it's part of the model.",
+    "Regularisation penalises coefficient size, and a coefficient's size depends on its feature's scale. Without standardising, the penalty falls unfairly on small-scale features — so scaling isn't optional, it's part of the model.",
 };
 
 export default function StandardizePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
-        title={<>Standardize first</>}
+        chips={["Regression", "Practitioner"]}
+        title={<>Standardise first</>}
         intro={<>
-          This is the one step you can never skip with penalized regression. Plain OLS is immune to feature
-        scale; the moment you add a penalty, scale changes the answer — so standardizing is part of the model,
+          This is the one step you can never skip with penalised regression. Plain OLS is immune to feature
+        scale; the moment you add a penalty, scale changes the answer — so standardising is part of the model,
         not a nicety.
         </>}
       />
@@ -33,13 +32,13 @@ export default function StandardizePage() {
           any effect, and that large coefficient gets punished harder — purely because of the units.
         </p>
         <p>
-          So an unscaled penalized model effectively decides which features to shrink based on their{" "}
+          So an unscaled penalised model effectively decides which features to shrink based on their{" "}
           <strong>arbitrary units</strong>, not their importance. Income in dollars (coefficients ~0.00001)
           would be barely penalised; the same income in thousands of dollars (coefficients ~0.01) would be
           penalised a thousand times more. That&rsquo;s nonsense — and it silently corrupts the fit.
         </p>
 
-        <h2>The fix: standardize every feature</h2>
+        <h2>The fix: standardise every feature</h2>
         <p>
           Put all features on a common scale before fitting. Subtract each feature&rsquo;s mean and divide by its
           standard deviation:
@@ -59,7 +58,7 @@ export default function StandardizePage() {
             to the validation/test data — re-fitting per split leaks information. Inside cross-validation the
             scaler must be re-fit on each fold&rsquo;s training portion, which is why you wrap scaler + model in a{" "}
             <strong>Pipeline</strong>. And the <strong>intercept is handled separately</strong> — it&rsquo;s not
-            penalised and not standardized; centering the target absorbs it. Libraries do this for you, but
+            penalised and not standardised; centring the target absorbs it. Libraries do this for you, but
             only if you let the Pipeline own the scaling.
         </Callout>
 
@@ -67,7 +66,7 @@ export default function StandardizePage() {
         <p>
           If you read the k-Means track, this is the identical principle:{" "}
           <Link href="/learn/k-means/why-scaling-matters" style={inlineLink}>distance-based methods are dominated
-          by large-scale features</Link>. Penalized regression is the same story from the coefficient side —
+          by large-scale features</Link>. Penalised regression is the same story from the coefficient side —
           any method that compares features by a common yardstick (a distance, a penalty) needs them on a
           common scale first. It&rsquo;s one of the most universal preprocessing rules in ML.
         </p>
@@ -75,7 +74,10 @@ export default function StandardizePage() {
         <h2>Always wrap it in a Pipeline</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/tuning-the-mix", label: <>← Tuning the mix</> }} next={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: <>Next up · Cross-validating the penalty →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/tuning-the-mix", label: "Tuning the mix" }}
+          next={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: "Cross-validating the penalty" }}
+        />
       </div>
     </article>
   );

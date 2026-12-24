@@ -19,7 +19,7 @@ export const metadata = {
     "Always know who's next without sorting everyone. How a heap lives in a plain list, adding and taking by swaps, building one in linear time, heapsort, and where the third smallest can hide. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function HeapsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Core idea"]}
         title={<>Heaps</>}
         intro={<>An emergency room. People keep arriving, and the most urgent one goes next. Nobody needs the whole room sorted. You only ever need to know
           who&rsquo;s first.</>}
@@ -73,19 +72,19 @@ export default function HeapsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A heap holds 1,000 items and you add one more. At most how many swaps can that take?</>}
           options={["1", "9", "about 500", "1,000"]}
           nudge="Locked in. Add a 1 in the lab and see who it meets on the way up."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Add 1 and swap until it settles. Then add 12. After that, keep taking the smallest and watch the last line.</>}
           insight={<>A number only ever meets the ones on its own path, one per level. With 1,000 items that&rsquo;s at most 9 swaps. The row underneath is hardly ever
             sorted, and yet the numbers you take come out in perfect order.</>}
         >
-          <HeapLab accent={SKY} />
+          <HeapLab accent={IRIS} />
         </LabFrame>
 
         <p>So the cost of a repair is the height, and a heap of <M>n</M> items has height <M>{r`\lfloor \log_2 n \rfloor`}</M>.</p>
@@ -116,7 +115,7 @@ export default function HeapsPage() {
           <M>{r`O(n \log n)`}</M> whatever order the list was in. To sort in place, use a max-heap and swap the top with the last item, so the largest numbers collect at the end. Equal items may change places, so it isn&rsquo;t stable.
         </p>
 
-        <Callout color={SKY} title="A heap is not a sorted list">
+        <Callout color={IRIS} title="A heap is not a sorted list">
           <p style={{ marginBottom: 0 }}>
             <code>[1, 9, 2, 10, 11, 3]</code> is a perfectly good heap, with 9 in second place. You can trust the top, and you can trust each path downwards. That
             still says a lot about position. The <M>k</M>-th smallest has at most <M>{r`k - 1`}</M> smaller numbers above it, so it&rsquo;s at most{" "}
@@ -199,7 +198,7 @@ export default function HeapsPage() {
           trap={<>Answering &ldquo;index 2&rdquo;, as if the list were sorted.</>}
         />
 
-        <Proof title="building takes fewer swaps than there are items" color={SKY}>
+        <Proof title="building takes fewer swaps than there are items" color={IRIS}>
           <p>
             Take a full tree of height <M>h</M>, so <M>{r`n = 2^{h+1} - 1`}</M>. An item with <M>j</M> levels below it sinks at most <M>j</M> places, and there are{" "}
             <M>{r`2^{h-j}`}</M> such items: one with <M>h</M> levels below, two with <M>{r`h-1`}</M>, and so on. The total is at most
@@ -228,11 +227,11 @@ export default function HeapsPage() {
           You could draw every heap and trace every swap. Don&rsquo;t. Ask which places are possible, or what is still true after each round. The top is forced, a path only goes
           one way, and most items sit near the bottom. One of those three settles each problem.
         </p>
-        <Practice accent={SKY} problems={HEAP_PROBLEMS} />
+        <Practice accent={IRIS} problems={HEAP_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/binary-search-trees", label: <>← Binary search trees</> }}
-          next={{ href: "/learn/programming-and-algorithms/hash-tables", label: <>Next up · Hash tables →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/binary-search-trees", label: "Binary search trees" }}
+          next={{ href: "/learn/programming-and-algorithms/hash-tables", label: "Hash tables" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Keeping the k best of many is what a <Link href="/learn/k-nearest-neighbors/the-algorithm-end-to-end" style={link}>nearest-neighbour search</Link> does for

@@ -12,8 +12,7 @@ export default function NonSphericalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Non-spherical clusters</>}
         intro={<>
           Every assumption k-means makes is now going to bite. The first and most visual: it assumes
@@ -69,7 +68,10 @@ export default function NonSphericalPage() {
         <h2>Reproduce the failure</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/clustering-after-dimensionality-reduction", label: <>← Clustering after dimensionality reduction</> }} next={{ href: "/learn/k-means/unequal-sizes-and-densities", label: <>Next up · Unequal sizes &amp; densities →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/clustering-after-dimensionality-reduction", label: "Clustering after dimensionality reduction" }}
+          next={{ href: "/learn/k-means/unequal-sizes-and-densities", label: "Unequal sizes & densities" }}
+        />
       </div>
     </article>
   );

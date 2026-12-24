@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -49,8 +48,7 @@ print(f"Q-learning  greedy path {greedy_return(Qq):>4.0f}    online (last 100) {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>SARSA vs Q-learning: <em>the cliff</em></>}
         intro={<>This is the experiment that makes the on-policy / off-policy distinction impossible to forget. Put a
           cliff between start and goal. Q-learning finds the optimal path along the very edge; SARSA takes a safe
@@ -138,8 +136,8 @@ Q-learning  greedy path  -13    online (last 100)  -43.8`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/q-learning", label: <>← Q-learning</> }}
-          next={{ href: "/learn/learning/expected-sarsa", label: <>Next · Expected SARSA →</> }}
+          prev={{ href: "/learn/learning/q-learning", label: "Q-learning: off-policy control" }}
+          next={{ href: "/learn/learning/expected-sarsa", label: "Expected SARSA" }}
         />
       </div>
     </article>

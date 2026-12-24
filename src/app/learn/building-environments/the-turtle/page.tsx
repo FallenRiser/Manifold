@@ -18,8 +18,7 @@ export default function TheTurtle() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 16 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The turtle: reward hacking a duel</>}
         intro={<>Every world in this track has been hacked by something. World 1&rsquo;s boat learned to sail off the
           course; World 2&rsquo;s crew learned to be paid per fire and started letting fires burn. This world offers two
@@ -190,8 +189,8 @@ export default function TheTurtle() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/training-the-duellist", label: <>← Training the duellist</> }}
-          next={{ href: "/learn/building-environments/what-it-learned-about-delayed-attacks", label: <>What it learned about delayed attacks →</> }}
+          prev={{ href: "/learn/building-environments/training-the-duellist", label: "Training the duellist" }}
+          next={{ href: "/learn/building-environments/what-it-learned-about-delayed-attacks", label: "What it learned about delayed attacks" }}
         />
       </div>
     </article>

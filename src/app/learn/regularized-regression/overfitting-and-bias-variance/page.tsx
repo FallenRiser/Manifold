@@ -6,7 +6,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Overfitting & the bias–variance tradeoff — Manifold",
   description:
-    "Regularization is bias–variance control with a dial. Adding a penalty deliberately introduces bias to slash variance — and on noisy data that trade lowers total error.",
+    "Regularisation is bias–variance control with a dial. Adding a penalty deliberately introduces bias to slash variance — and on noisy data that trade lowers total error.",
 };
 
 // bias↑ and variance↓ as λ grows; total error is U-shaped. illustrative.
@@ -23,11 +23,10 @@ export default function BiasVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Overfitting & the bias–variance tradeoff</>}
         intro={<>
-          Regularization is the bias–variance tradeoff made adjustable. To see <em>why</em> a penalty helps,
+          Regularisation is the bias–variance tradeoff made adjustable. To see <em>why</em> a penalty helps,
         you have to see what overfitting actually is — too much variance — and what the penalty trades for
         it.
         </>}
@@ -59,7 +58,7 @@ export default function BiasVariancePage() {
           what the penalty attacks.
         </p>
 
-        <h2>Regularization buys variance with bias</h2>
+        <h2>Regularisation buys variance with bias</h2>
         <p>
           Shrinking the coefficients makes the model less flexible. That <em>adds</em> a little bias (the fit
           can no longer reach every point) but <em>removes</em> a lot of variance (it stops chasing noise).
@@ -95,7 +94,10 @@ export default function BiasVariancePage() {
         <h2>Measure the U-curve yourself</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["Trace the U-curve", "RidgeCV"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression", label: <>← Why regularize?</> }} next={{ href: "/learn/regularized-regression/shrinkage-the-core-idea", label: <>Next up · Shrinkage: the core idea →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression", label: "Why regularise?" }}
+          next={{ href: "/learn/regularized-regression/shrinkage-the-core-idea", label: "Shrinkage: the core idea" }}
+        />
       </div>
     </article>
   );

@@ -19,8 +19,7 @@ export default function NotIidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>When your data isn&rsquo;t i.i.d.</>}
         intro={<>Every bound and every procedure in this pillar rests on one assumption: your data are independent
           draws from a single distribution. Real datasets violate it constantly, and a random split turns each
@@ -115,8 +114,8 @@ export default function NotIidPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/one-standard-error-rule", label: <>← The one-standard-error rule</> }}
-          next={{ href: "/learn/model-selection/the-checklist", label: <>Next up · The model-selection checklist →</> }}
+          prev={{ href: "/learn/model-selection/one-standard-error-rule", label: "The one-standard-error rule" }}
+          next={{ href: "/learn/model-selection/by-hand", label: "Bias, variance & cross-validation by hand" }}
         />
       </div>
     </article>

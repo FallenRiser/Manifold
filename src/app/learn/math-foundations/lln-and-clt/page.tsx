@@ -28,8 +28,7 @@ export default function LlnCltPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>The law of large numbers &amp; the CLT</>}
         intro={<>One die is as flat as can be. Add up thirty of them and the total makes a bell. Do it with a crooked die, or a rare yes-or-no, and you get the same bell
           again.</>}
@@ -262,8 +261,8 @@ export default function LlnCltPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/mgf", label: <>← Moment-generating functions</> }}
-          next={{ href: "/learn/math-foundations/mixed-probability", label: <>Next up · Mixed set: probability &amp; statistics →</> }}
+          prev={{ href: "/learn/math-foundations/mgf", label: "Moment-generating functions" }}
+          next={{ href: "/learn/math-foundations/mixed-probability", label: "Mixed set: probability & statistics" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: training minimises an average loss over data as a stand-in for the loss in the world, and the law of large numbers is what allows it. The{" "}

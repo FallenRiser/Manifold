@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -14,14 +13,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhyNormReducesSensitivityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The interaction", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Why normalisation reduces init sensitivity</>}
         intro={<>The previous page asserted that normalisation makes the init choice nearly
           irrelevant. This page proves the mechanism. The short version: initialisation tries to get
@@ -237,8 +234,8 @@ export default function WhyNormReducesSensitivityPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/the-interaction", label: <>← Init × activation × normalisation</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/modern-defaults", label: <>Next up · The modern default, and when to deviate →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/the-interaction", label: "Init × activation × normalisation" }}
+          next={{ href: "/learn/initialisation-and-normalisation/modern-defaults", label: "The modern default and when to deviate" }}
         />
       </div>
     </article>

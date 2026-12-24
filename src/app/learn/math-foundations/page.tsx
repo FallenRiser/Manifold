@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { MF_DONE, MF_TOTAL } from "@/lib/mathFoundationsTrack";
 
 export const metadata = {
   title: "Math foundations — Manifold",
   description:
-    "The Tier-0 track underneath everything else: linear algebra, calculus and optimization, probability, concentration inequalities, and information theory — each built from scratch, with a visual and an interactive for every idea. Read it front to back, or dip in when a track sends you here.",
+    "The Tier-0 track underneath everything else: linear algebra, calculus and optimisation, probability, concentration inequalities, and information theory — each built from scratch, with a visual and an interactive for every idea. Read it front to back, or dip in when a track sends you here.",
 };
 
 const LIME = "var(--c-fundamentals)";
@@ -13,9 +12,9 @@ const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none
 
 const STRANDS: { name: string; href: string; blurb: string; topics: string }[] = [
   { name: "Linear algebra", href: "/learn/math-foundations/vectors", blurb: "The language of data: vectors, matrices as transformations, eigenvectors and the SVD.", topics: "vectors · basis · norms · dot product · matrices · elimination · rank · LU · determinants · eigenvalues · rotations · projections · quadratic forms · SVD" },
-  { name: "Calculus & optimization", href: "/learn/math-foundations/functions-and-growth", blurb: "How models learn: limits, derivatives, maxima, integrals, gradients, and the descent that trains everything.", topics: "functions · limits · derivatives · continuity · Taylor · maxima · integrals · gradients · chain rule · convexity · gradient descent · Lagrange · duality · subgradients" },
+  { name: "Calculus & optimisation", href: "/learn/math-foundations/functions-and-growth", blurb: "How models learn: limits, derivatives, maxima, integrals, gradients, and the descent that trains everything.", topics: "functions · limits · derivatives · continuity · Taylor · maxima · integrals · gradients · chain rule · convexity · gradient descent · Lagrange · duality · subgradients" },
   { name: "Probability", href: "/learn/math-foundations/counting", blurb: "Reasoning under uncertainty, from counting outcomes to Bayes, distributions and the CLT.", topics: "counting · events · Bayes · mass functions · expectation · binomial · Poisson · densities · exponential · joint tables · covariance · Gaussian · MGFs · LLN & CLT" },
-  { name: "Concentration inequalities", href: "/learn/math-foundations/markov-chebyshev", blurb: "Why averages are trustworthy — the bounds behind generalization and learning theory.", topics: "Markov · Chebyshev · Hoeffding · Chernoff · Azuma · McDiarmid" },
+  { name: "Concentration inequalities", href: "/learn/math-foundations/markov-chebyshev", blurb: "Why averages are trustworthy — the bounds behind generalisation and learning theory.", topics: "Markov · Chebyshev · Hoeffding · Chernoff · Azuma · McDiarmid" },
   { name: "Information theory", href: "/learn/math-foundations/entropy", blurb: "Measuring information: entropy, KL divergence, and the losses they define.", topics: "entropy · cross-entropy · KL · mutual information · Bregman" },
 ];
 
@@ -23,11 +22,7 @@ export default function MathFoundationsHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Math foundations", color: LIME },
-          { label: MF_DONE >= MF_TOTAL ? `Complete · ${MF_TOTAL} pages` : `${MF_DONE} of ${MF_TOTAL} pages`, color: "var(--c-fundamentals)" },
-        ]}
-        time="a reference track"
+        chips={["Math foundations", "Core idea"]}
         title={<>The math under the machine</>}
         intro={<>Every algorithm on this site rests on a small set of mathematical ideas — a vector here, a gradient
           there, a covariance, a probability. This track builds all of them from the ground up, in the same
@@ -72,8 +67,8 @@ export default function MathFoundationsHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/math-foundations/vectors", label: <>Start · Vectors, spaces and subspaces →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/math-foundations/vectors", label: "Vectors, spaces and subspaces" }}
         />
       </div>
     </article>

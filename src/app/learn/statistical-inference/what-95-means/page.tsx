@@ -18,11 +18,11 @@ export const metadata = {
     "The z-interval, and what its 95% promises: a long-run rate of the recipe across test sets you did not draw, not a probability about the one interval in front of you. On the world, ten thousand test sets per size show the rate, the 1/√n law, and the reading most people get wrong: a fresh test set's score lands inside your 95% interval only 83% of the time. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -47,8 +47,7 @@ export default function What95MeansPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 35 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>What 95% means</>}
         intro={<>Your 500 cases scored 0.824, and the last three pages built everything needed to say how far that could
           be from the truth. This page builds the first interval and pins down what its &ldquo;95%&rdquo; promises. That
@@ -111,7 +110,7 @@ export default function What95MeansPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>You build a 95% interval from your 500 cases. A colleague scores the same model on a fresh test set of
             500. How often does their score land inside your interval?</>}
           options={["About 95%", "About 90%", "About 83%", "About 70%"]}
@@ -144,7 +143,7 @@ export default function What95MeansPage() {
         </p>
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>At 500 cases and 95%, draw several hundreds and watch the running tally settle near 0.95 while single
             hundreds wander. Change the level and watch the misses change; change the cases per test set and watch the
             intervals shrink while the miss rate stays. Then ask about the next test set&rsquo;s score instead.</>}
@@ -185,7 +184,7 @@ export default function What95MeansPage() {
           </li>
         </ul>
 
-        <Callout color={LIME} title="Why 95% and not 94%">
+        <Callout color={MINT} title="Why 95% and not 94%">
           <p style={{ marginBottom: 0 }}>
             Nothing in the mathematics picks 95%. It became the default through Ronald Fisher&rsquo;s tables in the 1920s,
             where a deviation of about two standard errors was offered as a convenient line, and the habit stuck. The level
@@ -356,7 +355,7 @@ export default function What95MeansPage() {
 
         <Practice
           problems={INTERVAL_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. <M>z</M> is 1.645, 1.960 or 2.576 for 90%, 95% or 99% unless a problem says
             otherwise, and accuracies are treated as normal with the plug-in standard error. The third band has
             progressive hints: take the first early and the second late.</>}
@@ -413,7 +412,7 @@ export default function What95MeansPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             The plug-in standard error worked because 500 cases estimate <M>{String.raw`\sigma`}</M> well. Five fold scores
             or ten seeds do not, and the z-interval built from them covers far less than it claims. The{" "}
@@ -439,8 +438,8 @@ export default function What95MeansPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/students-t", label: <>← Student&rsquo;s t</> }}
-          next={{ href: "/learn/statistical-inference/t-intervals", label: <>Intervals when σ is unknown →</> }}
+          prev={{ href: "/learn/statistical-inference/students-t", label: "Student's t" }}
+          next={{ href: "/learn/statistical-inference/t-intervals", label: "Intervals when σ is unknown" }}
         />
       </div>
     </article>

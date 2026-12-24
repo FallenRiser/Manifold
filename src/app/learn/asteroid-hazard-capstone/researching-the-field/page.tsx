@@ -13,8 +13,7 @@ export default function ResearchingTheFieldPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 1 · Frame the field", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Act 1 · Frame the field"]}
         title={<>Researching an unfamiliar field</>}
         intro={<>
           You&rsquo;ve been handed a table of asteroid data. You are not an astronomer. That is completely normal —
@@ -96,8 +95,8 @@ export default function ResearchingTheFieldPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone", label: <>← Overview &amp; goal</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/neo-field-guide", label: <>Next up · The NEO field guide →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone", label: "Overview & goal" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/neo-field-guide", label: "The NEO field guide" }}
         />
       </div>
     </article>

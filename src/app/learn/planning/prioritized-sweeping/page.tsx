@@ -10,9 +10,9 @@ import { TotalsBar } from "@/components/figures/planning/PlanningCharts";
 import { PRIO_ORDER, BACKUP_COUNTS, PRIO_WASTED } from "@/components/figures/planning/data.generated";
 
 export const metadata = {
-  title: "Prioritized sweeping — Manifold",
+  title: "Prioritised sweeping — Manifold",
   description:
-    "If you can update states in any order, update the ones that matter most first. Prioritized sweeping keeps a queue ordered by Bellman error and propagates changes backward to predecessors — reaching the optimum with fewer backups.",
+    "If you can update states in any order, update the ones that matter most first. Prioritised sweeping keeps a queue ordered by Bellman error and propagates changes backward to predecessors — reaching the optimum with fewer backups.",
 };
 
 const GOLD = "var(--c-rl)";
@@ -66,10 +66,9 @@ print("prioritized-sweeping backups:", prioritized())`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
-        title={<>Prioritized sweeping</>}
-        intro={<>Asynchronous DP gave you permission to update states in any order. Prioritized sweeping asks the
+        chips={["Reinforcement learning", "Practitioner"]}
+        title={<>Prioritised sweeping</>}
+        intro={<>Asynchronous DP gave you permission to update states in any order. Prioritised sweeping asks the
           obvious follow-up: which order is best? Answer — update the state whose value is currently most wrong, then
           propagate that correction backward to the states that depend on it. Effort flows to where it changes the
           most, and the total work drops.</>}
@@ -84,7 +83,7 @@ print("prioritized-sweeping backups:", prioritized())`;
         </p>
         <MathBlock>{String.raw`e(s) = \Big|\, \max_a\big[R(s,a) + \gamma\sum_{s'}P(s'\mid s,a)V(s')\big] - V(s) \,\Big|.`}</MathBlock>
         <p>
-          Prioritized sweeping keeps a priority queue of states ordered by <M>{String.raw`e(s)`}</M>. It repeatedly
+          Prioritised sweeping keeps a priority queue of states ordered by <M>{String.raw`e(s)`}</M>. It repeatedly
           pops the most-wrong state, backs it up, and then — the clever part — checks that state&rsquo;s{" "}
           <strong>predecessors</strong> (the states that can reach it in one step). If backing up <M>s</M> changed
           its value, the states that lead into <M>s</M> now have larger Bellman error, so they get pushed onto the
@@ -97,7 +96,7 @@ prioritized-sweeping backups: 14`}</CodeOutput>
         <p>
           Fourteen single-state backups against 98, for the same optimum — and 14 is not an arbitrary number.
           This grid has exactly 14 non-terminal states, so the queue has spent <em>one</em> backup on each,
-          in an order it worked out for itself. There was no wasted work left to remove. Prioritized sweeping
+          in an order it worked out for itself. There was no wasted work left to remove. Prioritised sweeping
           never touches a state that is already correct, and the moment a reward or a change appears, it
           focuses all its effort on the region that change actually affects.
         </p>
@@ -130,7 +129,7 @@ prioritized-sweeping backups: 14`}</CodeOutput>
           scale={14}
           grids={[
             { values: BACKUP_COUNTS[0].counts, policy: TERMINALS_ONLY, label: "uniform: backups per cell", scale: 7 },
-            { values: PRIO_ORDER, policy: TERMINALS_ONLY, label: "prioritized: the order cells are backed up" },
+            { values: PRIO_ORDER, policy: TERMINALS_ONLY, label: "prioritised: the order cells are backed up" },
           ]}
           caption={<>Left, the uniform schedule spends exactly seven backups on every cell, including the
             ones that were already correct after the first. Right, the priority queue visits each cell
@@ -144,8 +143,8 @@ prioritized-sweeping backups: 14`}</CodeOutput>
           unit=" backups"
           rows={[
             { label: "uniform sweeps", value: PRIO_WASTED.uniform, color: "var(--muted)" },
-            { label: "prioritized, as first written", value: PRIO_WASTED.pageTotal, color: "var(--bad)", note: `${PRIO_WASTED.wasted} of these changed nothing` },
-            { label: "prioritized, with the queue fixed", value: PRIO_WASTED.textbook, color: "var(--good)", note: "one backup per non-terminal state" },
+            { label: "prioritised, as first written", value: PRIO_WASTED.pageTotal, color: "var(--bad)", note: `${PRIO_WASTED.wasted} of these changed nothing` },
+            { label: "prioritised, with the queue fixed", value: PRIO_WASTED.textbook, color: "var(--good)", note: "one backup per non-terminal state" },
           ]}
           caption={<>The middle bar is the version this page shipped with, and it is a cautionary tale
             worth keeping. It re-queues every predecessor after every pop, never checks whether the
@@ -157,25 +156,25 @@ prioritized-sweeping backups: 14`}</CodeOutput>
 
         <h2>Where the idea leads</h2>
         <p>
-          Prioritized sweeping is the sharpest expression of the GPI freedom: not just <em>any</em> order, but the{" "}
+          Prioritised sweeping is the sharpest expression of the GPI freedom: not just <em>any</em> order, but the{" "}
           <em>best</em> order, chosen on the fly from the Bellman error. It matters most in two settings you will
           meet soon. In <Link href="/learn/planning/real-time-dynamic-programming" style={link}>real-time DP</Link>,
-          an agent prioritizes the states it actually encounters. And in model-free learning (the next track),
-          prioritized replay — replaying the transitions with the largest TD error first — is this exact idea applied
+          an agent prioritises the states it actually encounters. And in model-free learning (the next track),
+          prioritised replay — replaying the transitions with the largest TD error first — is this exact idea applied
           to sampled experience, and is a standard ingredient of deep RL systems like DQN.
         </p>
 
         <Callout color={GOLD} title={<>A hierarchy of schedules</>}>
           Trace the chapter&rsquo;s arc. <strong>Synchronous sweeps</strong> update everything, blindly.{" "}
           <strong>Asynchronous / in-place</strong> updates one state at a time and lets order help.{" "}
-          <strong>Prioritized sweeping</strong> chooses that order optimally from the Bellman error, and propagates
+          <strong>Prioritised sweeping</strong> chooses that order optimally from the Bellman error, and propagates
           corrections only where they are felt. Each step spends the same kind of backup more wisely — all of it the
-          same generalized policy iteration, just with an ever-smarter schedule.
+          same generalised policy iteration, just with an ever-smarter schedule.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/asynchronous-dp", label: <>← Asynchronous dynamic programming</> }}
-          next={{ href: "/learn/planning/modified-policy-iteration", label: <>Next · Modified policy iteration →</> }}
+          prev={{ href: "/learn/planning/asynchronous-dp", label: "Asynchronous dynamic programming" }}
+          next={{ href: "/learn/planning/modified-policy-iteration", label: "Modified policy iteration" }}
         />
       </div>
     </article>

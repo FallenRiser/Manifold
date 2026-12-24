@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheThroughline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Synthesis", color: GOLD }]}
-        time="about 6 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The throughline</>}
         intro={<>You arrived thinking reinforcement learning was trial and error with a robot. You leave able to
           write a decision problem as a precise object, say exactly what any way of behaving is worth, and read
@@ -163,8 +160,8 @@ export default function TheThroughline() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/model-free-preview", label: <>← What if we don’t know the rules?</> }}
-          next={{ href: "/map", label: <>The curriculum map →</> }}
+          prev={{ href: "/learn/markov-decision-processes/model-free-preview", label: "What if we don’t know the rules?" }}
+          next={{ href: "/learn/planning", label: "Planning", lead: "Next track:" }}
         />
       </div>
     </article>

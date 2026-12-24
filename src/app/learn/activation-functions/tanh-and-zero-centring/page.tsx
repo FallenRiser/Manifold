@@ -16,8 +16,7 @@ export default function TanhPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The squashing era", color: CORAL }, { label: "Tier 1→2", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>tanh &amp; zero-centring</>}
         intro={<>tanh is algebraically just a stretched, shifted sigmoid. Two differences follow from that stretch,
           and one of them is a property almost nobody can state precisely — so we will measure it rather than
@@ -185,8 +184,8 @@ export default function TanhPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/sigmoid", label: <>← Sigmoid</> }}
-          next={{ href: "/learn/activation-functions/what-depth-did", label: <>Next up · What depth did to both →</> }}
+          prev={{ href: "/learn/activation-functions/sigmoid", label: "Sigmoid" }}
+          next={{ href: "/learn/activation-functions/what-depth-did", label: "What depth did to both" }}
         />
       </div>
     </article>

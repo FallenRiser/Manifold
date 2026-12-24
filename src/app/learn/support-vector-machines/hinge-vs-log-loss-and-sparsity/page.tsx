@@ -18,9 +18,8 @@ export default function HingeVsLogLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 14 minutes"
-        title={<>Who still gets a vote</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Hinge vs log loss, and where sparsity comes from</>}
         intro={<>Logistic regression and a linear SVM are built the same way: a penalty on the
           coefficients plus a per-point loss. They differ in one place only — which loss — and it
           looks like a detail. It decides whether a model is defined by a handful of its training
@@ -239,14 +238,8 @@ export default function HingeVsLogLossPage() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "The hinge loss",
-          href: "/learn/support-vector-machines/the-hinge-loss",
-        }}
-        next={{
-          label: "The primal problem",
-          href: "/learn/support-vector-machines/the-primal-problem",
-        }}
+        prev={{ href: "/learn/support-vector-machines/the-hinge-loss", label: "The hinge loss" }}
+        next={{ href: "/learn/support-vector-machines/the-primal-problem", label: "The primal problem" }}
       />
     </article>
   );

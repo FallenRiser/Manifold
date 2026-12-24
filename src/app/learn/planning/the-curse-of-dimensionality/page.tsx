@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheCurseOfDimensionality() {
   const code = `# States are usually described by several variables. If each of d variables can take
@@ -33,8 +31,7 @@ print("Robot joint angles: continuous -> uncountably many states")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The curse of dimensionality</>}
         intro={<>Dynamic programming is polynomial in the number of states — and that is exactly why it fails on real
           problems, because the number of states is almost never small. It grows exponentially in the number of
@@ -127,8 +124,8 @@ Robot joint angles: continuous -> uncountably many states`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/the-cost-of-a-sweep", label: <>← The cost of a sweep</> }}
-          next={{ href: "/learn/planning/real-time-dynamic-programming", label: <>Next · Real-time dynamic programming →</> }}
+          prev={{ href: "/learn/planning/the-cost-of-a-sweep", label: "The cost of a sweep" }}
+          next={{ href: "/learn/planning/real-time-dynamic-programming", label: "Real-time dynamic programming" }}
         />
       </div>
     </article>

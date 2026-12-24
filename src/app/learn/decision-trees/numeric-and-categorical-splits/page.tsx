@@ -15,8 +15,7 @@ export default function SplitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Numeric &amp; categorical splits</>}
         intro={<>
           &ldquo;Try every split&rdquo; is easy to say. What are the splits, exactly, and how many? The answer
@@ -124,8 +123,8 @@ export default function SplitsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/regression-trees", label: <>← Regression trees</> }}
-          next={{ href: "/learn/decision-trees/missing-values-and-surrogate-splits", label: <>Next up · Missing values & surrogate splits →</> }}
+          prev={{ href: "/learn/decision-trees/regression-trees", label: "Regression trees" }}
+          next={{ href: "/learn/decision-trees/missing-values-and-surrogate-splits", label: "Missing values & surrogate splits" }}
         />
       </div>
     </article>

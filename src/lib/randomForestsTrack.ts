@@ -30,7 +30,7 @@ export const RANDOM_FORESTS_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "The hyperparameters", href: "/learn/random-forests/hyperparameters" },
-      { title: "Extremely randomized trees", href: "/learn/random-forests/extra-trees" },
+      { title: "Extremely randomised trees", href: "/learn/random-forests/extra-trees" },
       { title: "Imbalanced & weighted forests", href: "/learn/random-forests/imbalanced-forests" },
       { title: "Forest vs tree vs boosting", href: "/learn/random-forests/forest-vs-tree-vs-boosting" },
     ],

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
@@ -14,8 +13,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>When to use a random forest</>}
         intro={<>
           If a single tree is the model you reach for to <em>understand</em> data, the random forest is the one
@@ -102,8 +100,8 @@ export default function WhenToUsePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/importance-for-correlated-features", label: <>← Importance for correlated features</> }}
-          next={{ href: "/learn/random-forests/case-a-covertype", label: <>Next up · Case: the forest as a default →</> }}
+          prev={{ href: "/learn/random-forests/importance-for-correlated-features", label: "Importance for correlated features" }}
+          next={{ href: "/learn/random-forests/case-a-covertype", label: "Case: the forest as a default" }}
         />
       </div>
     </article>

@@ -19,8 +19,7 @@ export default function CodingTheHarderFight() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Coding the harder fight</>}
         intro={<>Every cell on this page runs. It is the v2 world in six pieces — the moveset as
           data, how the boss picks, how it closes, the posture economy, the deflect window, and
@@ -331,8 +330,8 @@ export default function CodingTheHarderFight() {
         />
 
         <PrevNext
-          prev={{ label: "A harder fight", href: "/learn/building-environments/a-harder-fight" }}
-          next={{ label: "Reading a policy off its buttons", href: "/learn/building-environments/reading-a-policy" }}
+          prev={{ href: "/learn/building-environments/a-harder-fight", label: "A harder fight" }}
+          next={{ href: "/learn/building-environments/reading-a-policy", label: "Reading a policy off its buttons" }}
         />
       </div>
     </article>

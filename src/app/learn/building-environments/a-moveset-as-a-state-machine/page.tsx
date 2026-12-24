@@ -18,8 +18,7 @@ export default function MovesetStateMachine() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>A moveset as a state machine</>}
         intro={<>The brief showed you the boss&rsquo;s five attacks drawn as frames and moved on. This page writes
           them. There is one design decision on it and everything else follows: the boss&rsquo;s attacks are{" "}
@@ -227,8 +226,8 @@ export default function MovesetStateMachine() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-duel-brief", label: <>← The brief: thirty seconds, one boss</> }}
-          next={{ href: "/learn/building-environments/frames-hitboxes-and-i-frames", label: <>Frames, hitboxes and i-frames →</> }}
+          prev={{ href: "/learn/building-environments/the-duel-brief", label: "The brief: thirty seconds, one boss" }}
+          next={{ href: "/learn/building-environments/frames-hitboxes-and-i-frames", label: "Frames, hitboxes and i-frames" }}
         />
       </div>
     </article>

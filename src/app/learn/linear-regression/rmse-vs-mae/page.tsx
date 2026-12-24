@@ -38,8 +38,7 @@ export default function RmseVsMaePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Evaluation", color: "var(--good)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>RMSE vs MAE</>}
         intro={<>
           R² tells you how much variance you explained. But if you want to know
@@ -76,8 +75,8 @@ export default function RmseVsMaePage() {
         </p>
         <MathBlock>{String.raw`\mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} (y_i - \hat y_i)^2}`}</MathBlock>
         <p>
-          Because OLS minimizes the sum of squared errors, RMSE is the metric
-          that the algorithm itself is optimizing.
+          Because OLS minimises the sum of squared errors, RMSE is the metric
+          that the algorithm itself is optimising.
         </p>
 
         <h2>The quadratic penalty</h2>
@@ -120,7 +119,10 @@ export default function RmseVsMaePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/r-squared-and-adjusted", label: <>← R² and adjusted R²</> }} next={{ href: "/learn/linear-regression/cross-validation-bias-variance", label: <>Next up · Cross-validation & bias–variance →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/r-squared-and-adjusted", label: "R² and adjusted R²" }}
+          next={{ href: "/learn/linear-regression/cross-validation-bias-variance", label: "Cross-validation & bias–variance" }}
+        />
       </div>
     </article>
   );

@@ -6,7 +6,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 export const metadata = {
   title: "Stochastic gradient boosting — Manifold",
   description:
-    "Borrowing the forest's best trick: fit each boosting tree on a random subsample of rows, and consider only a random subset of features per split. A dash of randomness decorrelates the trees, regularizes the ensemble, and speeds up training — often for free.",
+    "Borrowing the forest's best trick: fit each boosting tree on a random subsample of rows, and consider only a random subset of features per split. A dash of randomness decorrelates the trees, regularises the ensemble, and speeds up training — often for free.",
 };
 
 const TREES = "var(--c-trees)";
@@ -15,8 +15,7 @@ export default function StochasticPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Stochastic gradient boosting</>}
         intro={<>
           Friedman noticed that boosting could borrow the one idea that makes a random forest work: injected
@@ -93,8 +92,8 @@ export default function StochasticPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/shrinkage", label: <>← The learning rate &amp; shrinkage</> }}
-          next={{ href: "/learn/boosting/tree-knobs", label: <>Next up · Tree structure &amp; the other knobs →</> }}
+          prev={{ href: "/learn/boosting/shrinkage", label: "The learning rate & shrinkage" }}
+          next={{ href: "/learn/boosting/tree-knobs", label: "Tree structure & the other knobs" }}
         />
       </div>
     </article>

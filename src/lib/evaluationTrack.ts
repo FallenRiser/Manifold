@@ -30,6 +30,7 @@ export const EVAL_TRACK: TrackChapter[] = [
     pages: [
       { title: "RMSE vs MAE: which error?", href: "/learn/evaluation/rmse-vs-mae" },
       { title: "R² & adjusted R²", href: "/learn/evaluation/r-squared" },
+      { title: "Metrics by hand", href: "/learn/evaluation/by-hand" },
     ],
   },
   {

@@ -22,8 +22,7 @@ export default function SemiGradientSarsa() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Semi-gradient SARSA</>}
         intro={<>Everything so far has <em>predicted</em>: given a fixed policy, how good is each state? Now we
           want the agent to choose its own actions and get better at the task. That needs action values, and it
@@ -177,8 +176,8 @@ weights learned : 1536`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/semi-gradient-td", label: <>← Semi-gradient TD(0)</> }}
-          next={{ href: "/learn/function-approximation/mountain-car", label: <>Next · Mountain Car: what it actually learned →</> }}
+          prev={{ href: "/learn/function-approximation/semi-gradient-td", label: "Semi-gradient TD(0)" }}
+          next={{ href: "/learn/function-approximation/mountain-car", label: "Mountain Car: what it actually learned" }}
         />
       </div>
     </article>

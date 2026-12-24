@@ -27,8 +27,7 @@ export default function Pipeline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 12 minutes"
+        chips={["Reinforcement learning", "Beginner"]}
         title={<>Plan, parameterise, code, test, train</>}
         intro={<>Three worlds in this track, one way of building each. This page lays out the five stages, and then
           does something tutorials rarely do: shows the real build log of the sailboat you have been running, including
@@ -175,8 +174,8 @@ THE CEILING (from physics, before any learning)
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/terminated-vs-truncated", label: <>← Terminated vs truncated</> }}
-          next={{ href: "/learn/building-environments/the-brief", label: <>Next · World 1: the brief →</> }}
+          prev={{ href: "/learn/building-environments/terminated-vs-truncated", label: "Terminated vs truncated" }}
+          next={{ href: "/learn/building-environments/the-brief", label: "The brief: reach an upwind mark" }}
         />
       </div>
     </article>
@@ -200,6 +199,3 @@ print("THE CEILING (from physics, before any learning)")
 print(f"  best upwind angle       {BEST_ANGLE:.1f} deg, making {BEST_VMG:.3f} m/s toward the wind")
 print(f"  fastest conceivable     {(MARK_DIST - ARRIVE) / BEST_VMG:.1f} s for {MARK_DIST - ARRIVE:.0f} m of upwind progress")`;
 
-const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--ink)" };
-const td: React.CSSProperties = { padding: "8px 12px", color: "var(--muted)", lineHeight: 1.5, verticalAlign: "top" };
-const tdStrong: React.CSSProperties = { ...td, color: "var(--ink)", fontWeight: 600, fontFamily: "ui-monospace, monospace" };

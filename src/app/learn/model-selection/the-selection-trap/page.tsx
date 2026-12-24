@@ -63,8 +63,7 @@ export default function SelectionTrapPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 7 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>The selection trap</>}
         intro={<>One sentence to carry out of this whole pillar: <strong>the winner&rsquo;s validation score is not
           an estimate of the winner&rsquo;s performance.</strong> Here is what that costs, measured.</>}
@@ -181,8 +180,8 @@ export default function SelectionTrapPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/approximation-vs-estimation", label: <>← Approximation vs estimation</> }}
-          next={{ href: "/learn/model-selection/train-validation-test", label: <>Next up · Train, validation, test →</> }}
+          prev={{ href: "/learn/model-selection/approximation-vs-estimation", label: "Approximation vs estimation, in practice" }}
+          next={{ href: "/learn/model-selection/train-validation-test", label: "Train, validation, test" }}
         />
       </div>
     </article>

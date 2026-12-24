@@ -18,8 +18,7 @@ export default function BatchSizePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Training dynamics", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Batch size &amp; gradient noise</>}
         intro={<>The gradient over your whole training set is the most accurate descent direction available, and
           computing it is usually the wrong thing to do. Understanding why is the difference between treating small
@@ -187,8 +186,8 @@ export default function BatchSizePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/learning-rate-schedules", label: <>← The learning rate</> }}
-          next={{ href: "/learn/backpropagation/momentum-and-adaptive-methods", label: <>Next up · Momentum &amp; adaptive methods →</> }}
+          prev={{ href: "/learn/backpropagation/learning-rate-schedules", label: "Learning-rate schedules" }}
+          next={{ href: "/learn/backpropagation/momentum-and-adaptive-methods", label: "Momentum & adaptive methods" }}
         />
       </div>
     </article>

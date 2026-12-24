@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -47,8 +46,7 @@ print(f"DP truth V(12) = {truth:+.3f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Intuition", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The sampled backup</>}
         intro={<>Here is the entire pivot from planning to learning, in one sentence you can hold in your head:{" "}
           <strong>where you used to sum over the model, you now average over experience.</strong> That swap is so
@@ -166,8 +164,8 @@ DP truth V(12) = -0.248`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning", label: <>← Learning from experience</> }}
-          next={{ href: "/learn/learning/prediction-and-control-again", label: <>Next · Prediction and control, again →</> }}
+          prev={{ href: "/learn/learning", label: "Learning from experience" }}
+          next={{ href: "/learn/learning/prediction-and-control-again", label: "Prediction and control, again" }}
         />
       </div>
     </article>

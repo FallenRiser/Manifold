@@ -24,8 +24,7 @@ export default function GapStatisticPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>The gap statistic</>}
         intro={<>
           Elbow and silhouette both assume there <em>are</em> clusters. The gap statistic asks a deeper
@@ -95,7 +94,10 @@ export default function GapStatisticPage() {
         <h2>Compute the gap</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/silhouette-analysis", label: <>← Silhouette analysis</> }} next={{ href: "/learn/k-means/information-criteria-x-means", label: <>Next up · Information criteria (X-means) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/silhouette-analysis", label: "Silhouette analysis" }}
+          next={{ href: "/learn/k-means/information-criteria-x-means", label: "Information criteria (X-means)" }}
+        />
       </div>
     </article>
   );

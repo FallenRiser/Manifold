@@ -10,8 +10,7 @@ export default function WhatBestMeansPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>What &ldquo;best&rdquo; means</>}
         intro={<>
           We&rsquo;ve been saying &ldquo;the best line&rdquo; for a few pages. It&rsquo;s time to
@@ -143,7 +142,10 @@ export default function WhatBestMeansPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/the-loss-surface", label: <>← The loss surface</> }} next={{ href: "/learn/linear-regression/roll-downhill", label: <>Next up · Roll downhill →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/the-loss-surface", label: "The loss surface" }}
+          next={{ href: "/learn/linear-regression/roll-downhill", label: "Roll downhill" }}
+        />
       </div>
     </article>
   );

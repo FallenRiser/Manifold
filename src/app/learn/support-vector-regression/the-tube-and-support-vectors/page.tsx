@@ -15,8 +15,7 @@ export default function TubeAndSupportVectorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · the ε-insensitive idea", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The tube &amp; support vectors</>}
         intro={<>
           The ε-insensitive loss splits your data into two kinds of point: the ones the model can ignore, and the
@@ -115,7 +114,10 @@ export default function TubeAndSupportVectorsPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/the-epsilon-insensitive-loss", label: <>← The ε-insensitive loss</> }} next={{ href: "/learn/support-vector-regression/soft-margin-c-and-slack", label: <>Next up · Soft margin: C &amp; slack →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/the-epsilon-insensitive-loss", label: "The ε-insensitive loss" }}
+          next={{ href: "/learn/support-vector-regression/soft-margin-c-and-slack", label: "Soft margin: C & slack" }}
+        />
       </div>
     </article>
   );

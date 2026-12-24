@@ -13,8 +13,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>When to use it — vs kernels, trees</>}
         intro={<>
           Basis regression sits in a sweet spot: more flexible than a line, far more transparent than a black box.
@@ -127,7 +126,7 @@ export default function WhenToUsePage() {
               options: [
                 "It only works for one feature",
                 "The number of terms grows roughly as p^d — combinatorial explosion with many features",
-                "It can't be regularized",
+                "It can't be regularised",
               ],
               answer: 1,
               explain: "A degree-d expansion over p features produces on the order of pᵈ interaction terms. That blows up compute and variance, which is why basis regression is a low-dimensional tool.",
@@ -152,8 +151,8 @@ export default function WhenToUsePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/pipelines-scaling-and-leakage", label: <>← Pipelines, scaling &amp; leakage</> }}
-          next={{ href: "/learn/polynomial-regression/worked-example", label: <>Next up · A worked example →</> }}
+          prev={{ href: "/learn/polynomial-regression/pipelines-scaling-and-leakage", label: "Pipelines, scaling & leakage" }}
+          next={{ href: "/learn/polynomial-regression/worked-example", label: "A worked example" }}
         />
       </div>
     </article>

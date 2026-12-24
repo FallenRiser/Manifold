@@ -54,7 +54,7 @@ const BW = (X1 - X0) / CENTRES.length;
 
 export function MissingnessLab() {
   const [mech, setMech] = useState<Mech>("MCAR");
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-data)";
   const d = DATA[mech];
   const bias = d.naive;
   const flagPays = d.r2.flag - d.r2.mean;

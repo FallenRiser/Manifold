@@ -20,8 +20,7 @@ export default function TargetNetworks() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Target networks</>}
         intro={<>The second of DQN&rsquo;s two ideas is one line: build your targets from a frozen copy of the
           network instead of the live one. Chapter 4 showed it rescuing the standard counterexample outright. On
@@ -148,8 +147,8 @@ no target network (bootstrap off the live net) last 25   160.0   best  426`}</Co
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/experience-replay", label: <>← Experience replay</> }}
-          next={{ href: "/learn/function-approximation/dqn-assembled", label: <>Next · DQN, assembled →</> }}
+          prev={{ href: "/learn/function-approximation/experience-replay", label: "Experience replay" }}
+          next={{ href: "/learn/function-approximation/dqn-assembled", label: "DQN, assembled" }}
         />
       </div>
     </article>

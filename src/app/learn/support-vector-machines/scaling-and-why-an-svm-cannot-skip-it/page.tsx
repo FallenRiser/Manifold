@@ -9,7 +9,7 @@ import UnitsDialLab from "@/components/labs/UnitsDialLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "A distance has units — Manifold",
+  title: "Scaling, and why an SVM can't skip it — Manifold",
   description:
     "An rbf SVM sees nothing but squared distances, and a squared distance is a sum over features weighted by the units each one was recorded in. Change the units and you change the model. Why scaling is not optional for an SVM, which scaler, and which models never needed it.",
 };
@@ -174,9 +174,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
-        title={<>A distance has units</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Scaling, and why an SVM can&rsquo;t skip it</>}
         intro={<>Every SVM on this track so far was handed features already on one scale, and it
           was never said why. This page is the why. The kernel compares points by distance, a
           distance adds up the features in whatever units they arrived in, and so whoever
@@ -474,14 +473,8 @@ x_j \;\to\; k\,x_j \quad\Longrightarrow\quad w_j \;\to\; \frac{w_j}{k} \\[6pt]
       </div>
 
       <PrevNext
-        prev={{
-          label: "Solving it: SMO",
-          href: "/learn/support-vector-machines/solving-it-smo",
-        }}
-        next={{
-          label: "Choosing C and gamma",
-          href: "/learn/support-vector-machines/choosing-c-and-gamma",
-        }}
+        prev={{ href: "/learn/support-vector-machines/by-hand", label: "Support vector machines by hand" }}
+        next={{ href: "/learn/support-vector-machines/choosing-c-and-gamma", label: "Choosing C and gamma" }}
       />
     </article>
   );

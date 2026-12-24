@@ -11,7 +11,7 @@ function join(a: number[], b: number[]) {
   return { out: [...out, ...a.slice(i), ...b.slice(j)], looks };
 }
 
-export function MergeLevels({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function MergeLevels({ accent = "var(--c-code)" }: { accent?: string }) {
   const rows: { size: number; v: number[]; note: string; joined: boolean }[] = [8, 4, 2, 1].map((size, i) => ({ size, v: LIST, note: ["the list", "cut", "cut again", "single items"][i], joined: false }));
   let v = LIST, total = 0;
   for (const size of [1, 2, 4]) {

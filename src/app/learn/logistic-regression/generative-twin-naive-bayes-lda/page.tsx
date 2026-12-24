@@ -16,8 +16,7 @@ export default function GenerativeTwinPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Theory", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Classification", "Theory"]}
         title={<>The generative twin: naive Bayes &amp; LDA</>}
         intro={<>
           There are two ways to draw a boundary. Logistic regression models the boundary directly. Its
@@ -146,8 +145,8 @@ export default function GenerativeTwinPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/logistic-regression-as-a-glm", label: <>← Logistic regression as a GLM</> }}
-          next={{ href: "/learn/logistic-regression/when-to-use-logistic-regression", label: <>Next up · When to use it →</> }}
+          prev={{ href: "/learn/logistic-regression/logistic-regression-as-a-glm", label: "Logistic regression as a GLM" }}
+          next={{ href: "/learn/logistic-regression/linear-discriminants", label: "Linear discriminants" }}
         />
       </div>
     </article>

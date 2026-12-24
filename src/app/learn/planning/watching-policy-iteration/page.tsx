@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 import { LabFrame } from "@/components/LabFrame";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WatchingPolicyIteration() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Interactive", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Watching policy iteration <em>run</em></>}
         intro={<>The algorithm is short enough to read in a minute, but the way value floods the grid and the arrows
           swing into place is the kind of thing you have to <em>watch</em> to feel. This page hands you the two
@@ -79,8 +76,8 @@ export default function WatchingPolicyIteration() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/planning/why-policy-iteration-works", label: <>← Why it reaches the optimum</> }}
-          next={{ href: "/learn/planning/how-many-iterations", label: <>Next · How few iterations it takes →</> }}
+          prev={{ href: "/learn/planning/why-policy-iteration-works", label: "Why it reaches the optimum" }}
+          next={{ href: "/learn/planning/how-many-iterations", label: "How few iterations it takes" }}
         />
       </div>
     </article>

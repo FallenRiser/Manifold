@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -6,7 +5,7 @@ import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 
 export const metadata = {
-  title: "Maximization bias — Manifold",
+  title: "Maximisation bias — Manifold",
   description:
     "The max of several noisy estimates overestimates the true max — a statistical fact that quietly poisons Q-learning. Why using the same values to both pick and evaluate the best action inflates Q, and by how much.",
 };
@@ -28,9 +27,8 @@ for n in (1, 5, 20, 100):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
-        title={<>Maximization bias</>}
+        chips={["Reinforcement learning", "Theory"]}
+        title={<>Maximisation bias</>}
         intro={<>Q-learning&rsquo;s power came from a <M>{String.raw`\max`}</M>. That same <M>{String.raw`\max`}</M>{" "}
           hides a systematic flaw: the maximum of several <em>noisy</em> estimates is, on average, larger than the
           true maximum — even when every true value is identical. Q-learning takes that inflated max as a learning
@@ -129,8 +127,8 @@ n=100 samples/action:  single estimate -0.000   max estimate +0.154`}</CodeOutpu
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/importance-sampling", label: <>← Importance sampling</> }}
-          next={{ href: "/learn/learning/double-q-learning", label: <>Next · Double Q-learning →</> }}
+          prev={{ href: "/learn/learning/importance-sampling", label: "Importance sampling" }}
+          next={{ href: "/learn/learning/double-q-learning", label: "Double Q-learning" }}
         />
       </div>
     </article>

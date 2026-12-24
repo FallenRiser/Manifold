@@ -21,8 +21,7 @@ export default function KernelsAsSimilarityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · from ridge to kernels", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Kernels as similarity</>}
         intro={<>
           Behind the feature-space formalism, a kernel is something intuitive: a <em>similarity</em> score. It&rsquo;s
@@ -146,7 +145,10 @@ export default function KernelsAsSimilarityPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/the-dual-form-of-ridge", label: <>← The dual form of ridge</> }} next={{ href: "/learn/kernel-ridge-regression/the-kernel-ridge-solution", label: <>Next up · The kernel ridge solution →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/the-dual-form-of-ridge", label: "The dual form of ridge" }}
+          next={{ href: "/learn/kernel-ridge-regression/the-kernel-ridge-solution", label: "The kernel ridge solution" }}
+        />
       </div>
     </article>
   );

@@ -28,8 +28,7 @@ export default function OutputLayerPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Choosing & designing", color: CORAL }, { label: "Tier 1→2", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The output layer is a <em>different question</em></>}
         intro={<>Everything so far has been a trade-off with no right answer. The output activation is not like
           that: it is <em>determined</em> — by what your labels are and which loss you chose — and there is nothing
@@ -237,8 +236,8 @@ loss = nn.CrossEntropyLoss()           # applies log_softmax internally`}
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-property-space", label: <>← The property space</> }}
-          next={{ href: "/learn/activation-functions/designing-a-new-one", label: <>Next up · Designing a new one →</> }}
+          prev={{ href: "/learn/activation-functions/the-property-space", label: "The property space" }}
+          next={{ href: "/learn/activation-functions/designing-a-new-one", label: "Designing a new one" }}
         />
       </div>
     </article>

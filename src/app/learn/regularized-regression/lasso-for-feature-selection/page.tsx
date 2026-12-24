@@ -13,8 +13,7 @@ export default function FeatureSelectionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Lasso for feature selection</>}
         intro={<>
           Lasso&rsquo;s sparsity makes it the default tool for picking features — selection happens <em>inside</em>{" "}
@@ -76,7 +75,10 @@ export default function FeatureSelectionPage() {
         <h2>Select, then optionally debias</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["Relaxed Lasso", "SelectFromModel"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/the-regularization-path", label: <>← The regularization path</> }} next={{ href: "/learn/regularized-regression/solving-the-lasso", label: <>Next up · Solving the Lasso →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/the-regularization-path", label: "The regularisation path" }}
+          next={{ href: "/learn/regularized-regression/solving-the-lasso", label: "Solving the Lasso" }}
+        />
       </div>
     </article>
   );

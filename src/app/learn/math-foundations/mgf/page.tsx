@@ -15,8 +15,7 @@ export default function MgfPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Probability", "Theory"]}
         title={<>Moment-generating functions</>}
         intro={<>A more advanced tool, but a load-bearing one: the moment-generating function is a single function that
           encodes an entire distribution&rsquo;s moments. It turns sums of independent variables into products and is
@@ -68,12 +67,12 @@ export default function MgfPage() {
           You won&rsquo;t compute MGFs day to day. But when you need to reason about the sum or average of many
           independent quantities — a Monte-Carlo estimate, an empirical error rate, a bagged ensemble&rsquo;s vote —
           the MGF is the tool that turns &ldquo;probably close to the mean&rdquo; into a precise, exponential
-          guarantee. It&rsquo;s the quiet engine under generalization theory.
+          guarantee. It&rsquo;s the quiet engine under generalisation theory.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/gaussian", label: <>← The Gaussian, up close</> }}
-          next={{ href: "/learn/math-foundations/lln-and-clt", label: <>Next up · The law of large numbers &amp; the CLT →</> }}
+          prev={{ href: "/learn/math-foundations/gaussian", label: "The Gaussian, up close" }}
+          next={{ href: "/learn/math-foundations/lln-and-clt", label: "The law of large numbers & the CLT" }}
         />
       </div>
     </article>

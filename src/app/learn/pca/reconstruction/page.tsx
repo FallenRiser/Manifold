@@ -19,8 +19,7 @@ export default function ReconstructionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>Reconstruction &amp; what you drop</>}
         intro={<>Dropping components isn&rsquo;t free — but it&rsquo;s cheap, and you can measure the cost exactly.
           The error you incur by keeping only <M>k</M> components equals the variance carried by the ones you threw
@@ -116,8 +115,8 @@ export default function ReconstructionPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/pca/projection-and-scores", label: <>← Projection &amp; the new coordinates</> }}
-          next={{ href: "/learn/pca/scree-and-explained-variance", label: <>Next up · The scree plot &amp; explained variance →</> }}
+          prev={{ href: "/learn/pca/projection-and-scores", label: "Projection & the new coordinates" }}
+          next={{ href: "/learn/pca/scree-and-explained-variance", label: "The scree plot & explained variance" }}
         />
       </div>
     </article>

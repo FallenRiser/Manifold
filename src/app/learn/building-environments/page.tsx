@@ -2,12 +2,11 @@ import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
-import { ENV_DONE, ENV_TOTAL } from "@/lib/envBuildingTrack";
-import { ENV_SETUP } from "@/lib/runtimeSetup";
 import { LabFrame } from "@/components/LabFrame";
 import { RaceReplay } from "@/components/sail/RaceReplay";
 import { HelmLab } from "@/components/sail/HelmLab";
 import { HUB_RACES } from "@/components/sail/data/hubRaces";
+import { ENV_SETUP } from "@/lib/runtimeSetup";
 
 export const metadata = {
   title: "Building environments from scratch — Manifold",
@@ -22,14 +21,7 @@ export default function BuildingEnvironmentsHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Reinforcement learning", color: GOLD },
-          {
-            label: ENV_DONE >= ENV_TOTAL ? `Complete · ${ENV_TOTAL} pages` : `${ENV_DONE} of ${ENV_TOTAL} pages`,
-            color: GOLD,
-          },
-        ]}
-        time="the world-building turn"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Every track handed you <em>a world</em></>}
         intro={<>A gridworld, a cliff, a random walk, a car stuck in a valley, a pole on a cart. Four tracks of
           reinforcement learning, and in every one of them somebody else had already written the world. You called{" "}
@@ -153,8 +145,8 @@ a sailor who can tack     52 s   tacks 1   rounded the mark`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/the-throughline", label: <>← Function approximation: the throughline</> }}
-          next={{ href: "/learn/building-environments/the-reset-step-contract", label: <>Next · The reset/step contract →</> }}
+          prev={{ href: "/learn/function-approximation", label: "Function approximation" }}
+          next={{ href: "/learn/building-environments/the-reset-step-contract", label: "The reset/step contract" }}
         />
       </div>
     </article>

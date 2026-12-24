@@ -72,6 +72,20 @@ def tables(path, start, stop=r"\n    id: |<Worked"):
     return out
 
 
+def mats(path, start, stop=r"\n    id: |<Worked|<Proof"):
+    "every pmatrix after a marker, up to the next problem or example, as exact matrices. None where one holds other letters."
+    t = (ROOT / path).read_text(encoding="utf-8")
+    part = t[t.index(start) + len(start):]
+    end = re.search(stop, part)
+    out = []
+    for m in re.findall(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", part[:end.start()] if end else part):
+        try:
+            out.append(sp.Matrix([[sp.nsimplify(sp.sympify(v), rational=True) for v in row.split("&")] for row in m.split(r"\\")]))
+        except (sp.SympifyError, SyntaxError, TypeError, AttributeError):
+            out.append(None)
+    return out
+
+
 def algs(path, start, stop=r"\n    id: |<Worked"):
     "every algebra or calculus expression, <Alg>{\"...\"}</Alg>, after a marker and up to the next problem or example"
     t = (ROOT / path).read_text(encoding="utf-8")

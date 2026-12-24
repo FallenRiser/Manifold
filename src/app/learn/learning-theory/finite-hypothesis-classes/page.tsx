@@ -21,8 +21,7 @@ export default function FiniteClassesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Finite hypothesis classes</>}
         intro={<>Turn the union bound into something you could actually use: a rule for how much data a class needs.
           Along the way, one of the most quietly beautiful facts in the subject — <M>{String.raw`\ln|\mathcal H|`}</M> is
@@ -40,7 +39,7 @@ export default function FiniteClassesPage() {
         </p>
         <MathBlock>{String.raw`n \;\ge\; \frac{\ln M + \ln(2/\delta)}{2\varepsilon^2}`}</MathBlock>
         <p>
-          This is a <strong>sample complexity</strong> statement, and its shape is worth memorizing:
+          This is a <strong>sample complexity</strong> statement, and its shape is worth memorising:
           logarithmic in the size of the class, logarithmic in the confidence, and — the expensive
           part — <em>quadratic</em> in the precision. Wanting half the error costs four times the data.
         </p>
@@ -49,19 +48,19 @@ export default function FiniteClassesPage() {
         <p>
           There&rsquo;s an important special case. Suppose your class actually contains a hypothesis that is exactly
           right — some <M>{String.raw`h^\star \in \mathcal H`}</M> with <M>{String.raw`R(h^\star) = 0`}</M>. This is
-          called the <strong>realizable</strong> case, and in it the rate improves dramatically, from{" "}
+          called the <strong>realisable</strong> case, and in it the rate improves dramatically, from{" "}
           <M>{String.raw`1/\varepsilon^2`}</M> to <M>{String.raw`1/\varepsilon`}</M>:
         </p>
         <MathBlock>{String.raw`n \;\ge\; \frac{\ln M + \ln(1/\delta)}{\varepsilon}`}</MathBlock>
         <p>
           The reason is intuitive before it&rsquo;s technical. In the agnostic case you must estimate every
           hypothesis&rsquo;s risk accurately, and estimation is governed by variance, which decays like{" "}
-          <M>{String.raw`1/\sqrt n`}</M>. In the realizable case you don&rsquo;t need to estimate anything — you only
+          <M>{String.raw`1/\sqrt n`}</M>. In the realisable case you don&rsquo;t need to estimate anything — you only
           need to <em>eliminate</em>. A bad hypothesis survives only by getting every single training point right by
           luck, and that probability decays exponentially and directly.
         </p>
 
-        <Proof title="the realizable bound, by elimination" color={ORCHID}>
+        <Proof title="the realisable bound, by elimination" color={ORCHID}>
           <p>
             Let <M>{String.raw`\mathcal H`}</M> be finite with <M>{String.raw`|\mathcal H| = M`}</M>, and suppose the
             learner returns any <M>{String.raw`\hat h`}</M> that is <em>consistent</em> with the sample — zero
@@ -106,7 +105,7 @@ export default function FiniteClassesPage() {
           Take the class of <strong>boolean conjunctions</strong> over <M>d</M> binary features — rules like{" "}
           <em>&ldquo;<M>{String.raw`x_1`}</M> and not <M>{String.raw`x_4`}</M> and <M>{String.raw`x_7`}</M>&rdquo;</em>.
           Each feature can appear plain, negated, or not at all, so there are exactly{" "}
-          <M>{String.raw`M = 3^d`}</M> such rules and <M>{String.raw`\ln M = d\ln 3`}</M>. Plug into the realizable
+          <M>{String.raw`M = 3^d`}</M> such rules and <M>{String.raw`\ln M = d\ln 3`}</M>. Plug into the realisable
           bound with <M>{String.raw`\varepsilon = 0.05`}</M> and <M>{String.raw`\delta = 0.05`}</M>:
         </p>
 
@@ -156,7 +155,7 @@ export default function FiniteClassesPage() {
 
         <Quiz
           accent={ORCHID}
-          title="Chapter checkpoint · Generalization"
+          title="Chapter checkpoint · Generalisation"
           questions={[
             {
               q: <>You compute the same formula <M>{String.raw`\frac1n\sum_i \ell(h(x_i), y_i)`}</M> on your training set and on your test set. What actually makes the test number trustworthy and the training number not?</>,
@@ -169,7 +168,7 @@ export default function FiniteClassesPage() {
               explain: <>Both are empirical risk — the arithmetic is identical, and the test set is usually <em>smaller</em>. What matters is independence: Hoeffding&rsquo;s guarantee applies to a hypothesis fixed before the sample was seen. Training data chose <M>h</M>, so it no longer qualifies. And both sets are assumed to come from the <em>same</em> distribution — if they didn&rsquo;t, none of this machinery would apply at all.</>,
             },
             {
-              q: <>Your grid search evaluates 1,000 hypotheses instead of 1. Roughly what happens to the guaranteed generalization gap, holding <M>n</M> fixed?</>,
+              q: <>Your grid search evaluates 1,000 hypotheses instead of 1. Roughly what happens to the guaranteed generalisation gap, holding <M>n</M> fixed?</>,
               options: [
                 "It grows by a factor of about 1,000",
                 "It grows by a factor of about 31 (the square root of 1,000)",
@@ -186,14 +185,14 @@ export default function FiniteClassesPage() {
                 "The theorem applies only to classification, not regression",
               ],
               answer: 1,
-              explain: <>No free lunch is a statement about a <em>uniform average over all labeling functions</em>, a space dominated by structureless noise. It rules out a universal assumption-free learner; it says nothing about which algorithm suits <em>your</em> problem, whose structure is exactly what makes benchmarking informative. The theorem is a reason to benchmark, not a reason to skip it.</>,
+              explain: <>No free lunch is a statement about a <em>uniform average over all labelling functions</em>, a space dominated by structureless noise. It rules out a universal assumption-free learner; it says nothing about which algorithm suits <em>your</em> problem, whose structure is exactly what makes benchmarking informative. The theorem is a reason to benchmark, not a reason to skip it.</>,
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/the-union-bound-argument", label: <>← The union bound argument</> }}
-          next={{ href: "/learn/learning-theory/pac-learnability", label: <>Next up · Probably approximately correct →</> }}
+          prev={{ href: "/learn/learning-theory/the-union-bound-argument", label: "The union bound argument" }}
+          next={{ href: "/learn/learning-theory/pac-learnability", label: "Probably approximately correct" }}
         />
       </div>
     </article>

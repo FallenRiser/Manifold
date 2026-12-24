@@ -105,8 +105,7 @@ export default function TwoLayersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "One neuron is not enough", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Two layers, and <em>the bend</em></>}
         intro={<>The fix for XOR is not a cleverer line. It is two ordinary lines and something that combines them —
           which produces a boundary shape that no single neuron can make, and which turns out to be the entire idea
@@ -289,8 +288,8 @@ for xi, hi in zip(X, np.tanh(X @ mlp.coefs_[0] + mlp.intercepts_[0])):
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/the-xor-problem", label: <>← The XOR problem</> }}
-          next={{ href: "/learn/perceptron-to-mlp/hidden-units-are-features", label: <>Next up · Hidden units are learned features →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/the-xor-problem", label: "The XOR problem" }}
+          next={{ href: "/learn/perceptron-to-mlp/hidden-units-are-features", label: "Hidden units are learned features" }}
         />
       </div>
     </article>

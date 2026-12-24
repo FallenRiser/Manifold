@@ -14,12 +14,16 @@ Xc = sm.add_constant(X)          # add an intercept column
 res = sm.Logit(y, Xc).fit()
 print(res.summary2().tables[1].round(4))`;
 
+export const metadata = {
+  title: "Statistical significance of coefficients — Manifold",
+  description: "Is a coefficient real or noise? Standard errors, z-tests and confidence intervals for logistic regression, worked on credit data.",
+};
+
 export default function SignificancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Statistical significance of coefficients</>}
         intro={<>
           A coefficient of −0.013 for age — is that a real effect, or noise the model dressed up as
@@ -58,7 +62,7 @@ util      3.5727    0.3660   9.7625   0.0000   2.8553   4.2900
 prior     0.7622    0.0957   7.9610   0.0000   0.5746   0.9498`}</CodeOutput>
 
         <p>
-          Read the <code>P&gt;|z|</code> column. Utilization, income, and prior defaults have
+          Read the <code>P&gt;|z|</code> column. Utilisation, income, and prior defaults have
           p-values essentially 0 — with over 7 standard errors between estimate and zero, chance is
           not a plausible explanation. Age sits at p = 0.041: real by the usual 0.05 convention, but
           only just, and its effect is small. The intercept&rsquo;s p = 0.073 isn&rsquo;t
@@ -92,7 +96,7 @@ prior     0.7622    0.0957   7.9610   0.0000   0.5746   0.9498`}</CodeOutput>
           outcome, with honest uncertainty. <code>scikit-learn</code> comes from machine learning,
           where the goal is <em>prediction</em> — and, awkwardly, its default L2 penalty biases the
           coefficients, which would make naive standard errors wrong anyway. Use statsmodels
-          (unpenalized) when you need to defend which features matter; use scikit-learn when you need
+          (unpenalised) when you need to defend which features matter; use scikit-learn when you need
           the best out-of-sample predictions.
         </p>
 
@@ -113,16 +117,16 @@ prior     0.7622    0.0957   7.9610   0.0000   0.5746   0.9498`}</CodeOutput>
             },
             {
               q: "Why does statsmodels give p-values but scikit-learn's LogisticRegression doesn't by default?",
-              options: ["scikit-learn's is a worse implementation", "statsmodels targets inference (unpenalized, with uncertainty); sklearn targets prediction and penalizes by default, which invalidates naive standard errors", "p-values only exist for linear regression"],
+              options: ["scikit-learn's is a worse implementation", "statsmodels targets inference (unpenalised, with uncertainty); sklearn targets prediction and penalises by default, which invalidates naive standard errors", "p-values only exist for linear regression"],
               answer: 1,
-              explain: "Different goals. sklearn's default L2 penalty biases coefficients toward zero, so textbook standard errors wouldn't be valid anyway. For inference, reach for unpenalized statsmodels.",
+              explain: "Different goals. sklearn's default L2 penalty biases coefficients toward zero, so textbook standard errors wouldn't be valid anyway. For inference, reach for unpenalised statsmodels.",
             },
           ]}
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/standardize-before-you-compare", label: <>← Standardize before you compare</> }}
-          next={{ href: "/learn/logistic-regression/regularized-logistic-regression", label: <>Next up · Regularized logistic regression →</> }}
+          prev={{ href: "/learn/logistic-regression/standardize-before-you-compare", label: "Standardise before you compare" }}
+          next={{ href: "/learn/logistic-regression/regularized-logistic-regression", label: "Regularised logistic regression" }}
         />
       </div>
     </article>

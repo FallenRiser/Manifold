@@ -46,8 +46,7 @@ export default function MemoryBillPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The algorithm", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The memory bill</>}
         intro={<>The previous page celebrated backpropagation for costing one backward sweep instead of one forward
           pass per parameter. That accounting is correct and it is only half the ledger. The saving is bought with
@@ -299,8 +298,8 @@ h = cp.checkpoint(block, h, use_reentrant=False)
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/why-it-is-cheap", label: <>← Why it is cheap</> }}
-          next={{ href: "/learn/backpropagation/writing-it-from-scratch", label: <>Next up · Writing it from scratch →</> }}
+          prev={{ href: "/learn/backpropagation/why-it-is-cheap", label: "Why it is cheap" }}
+          next={{ href: "/learn/backpropagation/writing-it-from-scratch", label: "Writing it from scratch" }}
         />
       </div>
     </article>

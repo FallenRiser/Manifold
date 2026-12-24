@@ -15,8 +15,7 @@ export default function InternalMetricsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Internal metrics</>}
         intro={<>
           Clustering is unsupervised — usually there&rsquo;s no ground truth to check against. Internal
@@ -90,7 +89,10 @@ export default function InternalMetricsPage() {
         <h2>Compute all three</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/information-criteria-x-means", label: <>← Information criteria (X-means)</> }} next={{ href: "/learn/k-means/external-metrics", label: <>Next up · External metrics (ARI, NMI) →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/information-criteria-x-means", label: "Information criteria (X-means)" }}
+          next={{ href: "/learn/k-means/external-metrics", label: "External metrics (ARI, NMI)" }}
+        />
       </div>
     </article>
   );

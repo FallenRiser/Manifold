@@ -18,11 +18,11 @@ export const metadata = {
     "A model's test score is one draw from a distribution of scores it could have got. This page builds a world of 100,000 future cases where the true accuracy is known, draws thousands of test sets from it, and derives the spread of the score — the standard error — from first principles. Four worked examples, then thirteen problems with complete solutions, in three bands.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -32,8 +32,7 @@ export default function EveryScoreIsASamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 35 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>Every score is a sample</>}
         intro={<>Your model scores 0.824 on the test set. What you actually want to know is how it will do on the
           cases it has not seen yet, and the test set is only a handful of those, picked at random. Pick a
@@ -110,7 +109,7 @@ export default function EveryScoreIsASamplePage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>With 500 cases per test set the scores spread out by about 0.016 either side of the truth. Go
             to 2,000 cases, four times the data. What happens to the spread?</>}
           options={["It shrinks to a quarter", "It halves", "It shrinks by a little, maybe 10–20%", "It stays about the same"]}
@@ -118,7 +117,7 @@ export default function EveryScoreIsASamplePage() {
         />
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>Draw a few test sets one at a time at 500 cases and watch each score land. Then draw all
             1,000, and switch sizes: 50, then 2,000, then 5,000. Compare the histogram&rsquo;s width with the bracket
             above it.</>}
@@ -214,7 +213,7 @@ export default function EveryScoreIsASamplePage() {
           later in the track does. The cost of plugging in is real but small, and chapter 3 deals with it exactly.
         </p>
 
-        <Callout color={LIME} title="A standard error only measures the luck of the draw">
+        <Callout color={MINT} title="A standard error only measures the luck of the draw">
           <p>
             Everything above assumes the test set was drawn at random from the cases the model will meet. The
             standard error measures how much a score moves between such draws. It knows nothing about whether you
@@ -393,7 +392,7 @@ export default function EveryScoreIsASamplePage() {
 
         <Practice
           problems={SAMPLING_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. Work the first band until it is boring, because the second and third
             assume it is. Every problem has a complete solution, not just an answer, and the third band has
             progressive hints: the first says where to look, the second names the move. Take the first hint early
@@ -469,7 +468,7 @@ export default function EveryScoreIsASamplePage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             The standard error says how far a score typically lands from the truth. Turning that into a statement
             you can act on needs two more things: the <em>shape</em> of the sampling distribution, which the lab
@@ -497,8 +496,8 @@ export default function EveryScoreIsASamplePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/lln-and-clt", label: <>← The law of large numbers &amp; the CLT</> }}
-          next={{ href: "/learn/statistical-inference/describing-a-sample", label: <>Next up · Describing a sample: centre and spread →</> }}
+          prev={{ href: "/learn/math-foundations", label: "Math foundations" }}
+          next={{ href: "/learn/statistical-inference/describing-a-sample", label: "Describing a sample: centre and spread" }}
         />
       </div>
     </article>

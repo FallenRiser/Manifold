@@ -39,8 +39,7 @@ export default function CaseDigitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Dimensionality reduction", "Case study"]}
         title={<>Case: compressing handwritten digits</>}
         intro={<>Time to run the whole pipeline on real data. The <code>load_digits</code> dataset is 1,797 handwritten
           numerals as 8×8 images — 64 pixels each. We&rsquo;ll fit PCA, read its scree plot, pick <M>k</M>, and put a
@@ -50,8 +49,8 @@ export default function CaseDigitsPage() {
       <div className="lesson">
         <h2>Fit and read the spectrum</h2>
         <p>
-          Because every pixel is on the same 0–16 scale and magnitude is meaningful, we <em>center but don&rsquo;t
-          standardize</em> — the exception from the <Link href="/learn/pca/standardize-first" style={link}>scaling
+          Because every pixel is on the same 0–16 scale and magnitude is meaningful, we <em>centre but don&rsquo;t
+          standardise</em> — the exception from the <Link href="/learn/pca/standardize-first" style={link}>scaling
           rule</Link>. Then we ask how many components each variance threshold needs:
         </p>
 
@@ -112,8 +111,8 @@ k=64: pixel MSE =  0.0000  | variance kept = 100.0%`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/vs-alternatives", label: <>← PCA vs LDA, t-SNE &amp; autoencoders</> }}
-          next={{ href: "/learn/pca/case-preprocessing", label: <>Next up · Case: PCA as preprocessing →</> }}
+          prev={{ href: "/learn/pca/vs-alternatives", label: "PCA vs LDA, t-SNE & autoencoders" }}
+          next={{ href: "/learn/pca/case-preprocessing", label: "Case: PCA as preprocessing" }}
         />
       </div>
     </article>

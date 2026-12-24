@@ -42,7 +42,7 @@ function real(edges: Edge[]) {
   return d;
 }
 
-export function DijkstraLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function DijkstraLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [pick, setPick] = useState(0);
   const [at, setAt] = useState(0);
   const edges = parseEdges(PRESETS[pick].g), rows = walk(edges), last = rows.length - 1;

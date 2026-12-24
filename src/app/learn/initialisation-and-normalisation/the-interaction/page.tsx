@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheInteractionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The interaction", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Init × activation × normalisation</>}
         intro={<>You have now met the three levers separately: the initialisation scheme, the
           activation function, and the normalisation layer. The temptation is to treat them as three
@@ -206,8 +203,8 @@ export default function TheInteractionPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/which-norm-when", label: <>← Which normalisation when</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/why-norm-reduces-sensitivity", label: <>Next up · Why normalisation reduces init sensitivity →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/which-norm-when", label: "Which normalisation when" }}
+          next={{ href: "/learn/initialisation-and-normalisation/why-norm-reduces-sensitivity", label: "Why normalisation reduces init sensitivity" }}
         />
       </div>
     </article>

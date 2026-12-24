@@ -42,7 +42,7 @@ export const PLANNING_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "Value iteration", href: "/learn/planning/value-iteration" },
-      { title: "Truncated policy iteration", href: "/learn/planning/value-iteration-is-truncated-pi" },
+      { title: "Value iteration is truncated policy iteration", href: "/learn/planning/value-iteration-is-truncated-pi" },
       { title: "Knowing when to stop", href: "/learn/planning/knowing-when-to-stop" },
       { title: "From values to a plan", href: "/learn/planning/from-values-to-a-plan" },
     ],
@@ -51,9 +51,9 @@ export const PLANNING_TRACK: TrackChapter[] = [
     title: "One loop, many schedules",
     tier: 3,
     pages: [
-      { title: "Generalized policy iteration", href: "/learn/planning/generalized-policy-iteration" },
+      { title: "Generalised policy iteration", href: "/learn/planning/generalized-policy-iteration" },
       { title: "Asynchronous dynamic programming", href: "/learn/planning/asynchronous-dp" },
-      { title: "Prioritized sweeping", href: "/learn/planning/prioritized-sweeping" },
+      { title: "Prioritised sweeping", href: "/learn/planning/prioritized-sweeping" },
       { title: "Modified policy iteration", href: "/learn/planning/modified-policy-iteration" },
     ],
   },

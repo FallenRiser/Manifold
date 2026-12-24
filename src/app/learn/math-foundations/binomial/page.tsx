@@ -27,8 +27,7 @@ export default function BinomialPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Uniform, Bernoulli and binomial</>}
         intro={<>Flip a fair coin 100 times and you expect about 50 heads. But if you did it over and over, how often would you get
           <em> exactly</em> 50?</>}
@@ -249,8 +248,8 @@ export default function BinomialPage() {
         <Practice accent={LIME} problems={BINOMIAL_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/expectation-and-variance", label: <>← Expectation and first-step thinking</> }}
-          next={{ href: "/learn/math-foundations/poisson", label: <>Next up · Poisson →</> }}
+          prev={{ href: "/learn/math-foundations/expectation-and-variance", label: "Expectation and first-step thinking" }}
+          next={{ href: "/learn/math-foundations/poisson", label: "Poisson" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: the number of cases a model gets right on a test set is binomial, and that&rsquo;s why{" "}

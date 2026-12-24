@@ -11,15 +11,14 @@ export const metadata = {
     "MCAR, MAR and MNAR, measured on real runs: why the mechanism decides whether your fix works, why you cannot tell MAR from MNAR in the data, and when a missingness flag is a free 0.07 of R².",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MissingDataPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Data quality & leakage", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 9 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Missing data</>}
         intro={<>&ldquo;Fill it with the mean&rdquo; is not a default. It is a strong claim about why the value is
           absent — and whether that claim is true decides whether your fix repairs the problem or entrenches
@@ -57,7 +56,7 @@ export default function MissingDataPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={AMBER}
           prompt={<>Under MAR, the missingness depends only on x₂ — a column you fully observe. You impute x₁ by regressing it on x₂. Does that recover the true mean of x₁?</>}
           options={[
             "No — 40% of the data is gone, the estimate must stay biased",
@@ -67,14 +66,14 @@ export default function MissingDataPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={AMBER}
           tryThis={<>Start on MCAR and note the bars are level. Switch to MAR, then MNAR, and watch the shape of the hole — then read the two mean estimates underneath before moving on.</>}
           insight={<>MCAR loses rows evenly, and the naive mean (<strong>0.0105</strong>) is fine. MAR tilts hard, the naive mean is <strong>−0.3451</strong> — but imputing x₁ from the observed x₂ brings it back to <strong>0.0123</strong>. MNAR tilts almost identically, the naive mean is <strong>−0.5001</strong>, and imputation only reaches <strong>−0.2961</strong>. The repair works exactly when the cause of the gap is something you recorded.</>}
         >
           <MissingnessLab />
         </LabFrame>
 
-        <Callout color={SKY} title={<>The uncomfortable part: MAR and MNAR look the same</>}>
+        <Callout color={AMBER} title={<>The uncomfortable part: MAR and MNAR look the same</>}>
           Compare the two survival curves in the lab. They tilt the same way, by nearly the same amount.{" "}
           <strong>Nothing in your data distinguishes them</strong> — the distinguishing information is precisely
           the values you do not have. Which mechanism you face is an assumption about the world, defended with
@@ -100,7 +99,7 @@ export default function MissingDataPage() {
             which is precisely right: there, absence carries no information.</li>
         </ul>
 
-        <Proof title="why the indicator helps under MNAR and not MCAR" color={SKY}>
+        <Proof title="why the indicator helps under MNAR and not MCAR" color={AMBER}>
           <p>
             Write the model as <M>{String.raw`\hat y = \beta_1 \tilde x_1 + \beta_2 x_2 + \gamma m`}</M>, where{" "}
             <M>m = 1</M> when <M>{String.raw`x_1`}</M> is missing and{" "}
@@ -152,7 +151,7 @@ export default function MissingDataPage() {
             <Link href="/learn/data-workflow/pipelines-and-the-fold" style={link}>two pages</Link>.</li>
         </ol>
 
-        <Callout color={SKY} title={<>One thing that is not on the list</>}>
+        <Callout color={AMBER} title={<>One thing that is not on the list</>}>
           Deleting the column because it has missing values. Gradient-boosted trees handle missing values natively
           and often extract real signal from the pattern; the housing capstone&rsquo;s{" "}
           <Link href="/learn/california-housing-capstone/data-quality" style={link}>data-quality page</Link> is a
@@ -161,8 +160,8 @@ export default function MissingDataPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/sanity-checks", label: <>← Sanity checks that catch disasters</> }}
-          next={{ href: "/learn/data-workflow/outliers-and-influence", label: <>Next up · Outliers &amp; influence →</> }}
+          prev={{ href: "/learn/data-workflow/sanity-checks", label: "Sanity checks that catch disasters" }}
+          next={{ href: "/learn/data-workflow/outliers-and-influence", label: "Outliers & influence" }}
         />
       </div>
     </article>

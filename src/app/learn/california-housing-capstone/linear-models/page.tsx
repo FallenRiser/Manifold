@@ -4,9 +4,9 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { GuessSlider } from "@/components/capstone/GuessSlider";
 
 export const metadata = {
-  title: "Capstone: baseline & regularized models — Manifold",
+  title: "Capstone: baseline & regularised models — Manifold",
   description:
-    "Building from a trivial mean baseline up to OLS, ridge, lasso, and elastic-net with honest cross-validation — and the instructive result that with 16k rows and 10 features, regularization ties OLS.",
+    "Building from a trivial mean baseline up to OLS, ridge, lasso, and elastic-net with honest cross-validation — and the instructive result that with 16k rows and 10 features, regularisation ties OLS.",
 };
 
 const MODELS = [
@@ -42,12 +42,11 @@ export default function LinearModelsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "3 · The linear baseline", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
-        title={<>Baseline & regularized models</>}
+        chips={["Capstone", "Act 3 · The linear baseline"]}
+        title={<>Baseline & regularised models</>}
         intro={<>
           Now we model — from the bottom up, with honest validation. The result is more instructive than a
-        triumphant one would be: on this data, regularization <em>ties</em> plain OLS, and understanding why is
+        triumphant one would be: on this data, regularisation <em>ties</em> plain OLS, and understanding why is
         the real lesson.
         </>}
       />
@@ -80,16 +79,16 @@ export default function LinearModelsPage() {
         <div style={figWrap}>
           <BarFig />
           <div style={cap}>OLS crushes the mean baseline (1.156 → 0.681, R² 0.653) — but ridge, lasso, and
-            elastic-net all land at the same 0.681. Regularization neither helps nor hurts the score here.</div>
+            elastic-net all land at the same 0.681. Regularisation neither helps nor hurts the score here.</div>
         </div>
 
-        <Callout color="var(--c-housing)" title={<>Why regularization didn&rsquo;t boost accuracy — and why that&rsquo;s the right outcome</>}>
-          Regularization fights overfitting, and here there&rsquo;s almost none to fight:{" "}
+        <Callout color="var(--c-housing)" title={<>Why regularisation didn&rsquo;t boost accuracy — and why that&rsquo;s the right outcome</>}>
+          Regularisation fights overfitting, and here there&rsquo;s almost none to fight:{" "}
             <strong>16,512 rows, only 10 features</strong> (n ≫ p). OLS has ample data to pin down ten
             coefficients, so its variance is already low and a penalty has little to remove. The tells confirm
             it: lasso chose a near-zero λ and kept all 10 features (nothing is redundant enough to drop), and
             ridge&rsquo;s λ buys stability without moving the score. The honest lesson —{" "}
-            <strong>regularization is insurance, not a free accuracy boost</strong>. Its premium is still worth
+            <strong>regularisation is insurance, not a free accuracy boost</strong>. Its premium is still worth
             paying here for what it does deliver: stable, interpretable coefficients despite the multicollinearity
             (VIF up to 13.9 from the engineered features).
         </Callout>
@@ -103,7 +102,10 @@ export default function LinearModelsPage() {
           and where it falls short.
         </p>
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/preprocessing", label: <>← Preprocessing pipeline</> }} next={{ href: "/learn/california-housing-capstone/diagnostics", label: <>Next up · Diagnostics: what it misses →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/preprocessing", label: "Preprocessing pipeline" }}
+          next={{ href: "/learn/california-housing-capstone/diagnostics", label: "Diagnostics: what it misses" }}
+        />
       </div>
     </article>
   );

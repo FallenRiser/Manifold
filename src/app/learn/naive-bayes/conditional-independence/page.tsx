@@ -24,11 +24,7 @@ for d in (5, 10, 20, 30):
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The conditional independence assumption</>}
         intro={<>The last page put Naive Bayes in the generative camp — which means it needs the likelihood{" "}
           <M>{String.raw`P(\mathbf{x} \mid y)`}</M>, the probability of a whole feature vector given the class.
@@ -117,8 +113,8 @@ for d in (5, 10, 20, 30):
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/generative-vs-discriminative", label: <>&larr; Generative vs discriminative</> }}
-          next={{ href: "/learn/naive-bayes/why-naive", label: <>Next up &middot; Why it is called naive &rarr;</> }}
+          prev={{ href: "/learn/naive-bayes/generative-vs-discriminative", label: "Generative vs discriminative" }}
+          next={{ href: "/learn/naive-bayes/why-naive", label: "Why it is called naive" }}
         />
       </div>
     </article>

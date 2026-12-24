@@ -12,8 +12,7 @@ export default function TheFiveAssumptionsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The five assumptions</>}
         intro={<>
           The math of linear regression doesn't care about your data. But the
@@ -102,7 +101,10 @@ export default function TheFiveAssumptionsPage() {
             Fix it before reporting standard errors.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/polynomial-and-interaction-terms", label: <>← Polynomial &amp; interaction terms</> }} next={{ href: "/learn/linear-regression/linearity", label: <>Next up · Linearity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/polynomial-and-interaction-terms", label: "Polynomial & interaction terms" }}
+          next={{ href: "/learn/linear-regression/linearity", label: "Linearity" }}
+        />
       </div>
     </article>
   );

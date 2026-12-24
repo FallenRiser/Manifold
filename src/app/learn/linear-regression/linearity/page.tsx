@@ -11,8 +11,7 @@ export default function LinearityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Linearity</>}
         intro={<>
           The most foundational assumption: the expected value of y changes
@@ -80,7 +79,10 @@ export default function LinearityPage() {
             4. Repeat until residuals look random.
         </Callout>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/the-five-assumptions", label: <>← The five assumptions</> }} next={{ href: "/learn/linear-regression/independence-of-errors", label: <>Next up · Independence of errors →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/the-five-assumptions", label: "The five assumptions" }}
+          next={{ href: "/learn/linear-regression/independence-of-errors", label: "Independence of errors" }}
+        />
       </div>
     </article>
   );

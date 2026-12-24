@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function BellmanOptimality() {
   const code = `import numpy as np
@@ -35,8 +33,7 @@ print("greedy action per state:", [ACTIONS[a][0] for a in greedy])`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>The Bellman <em>optimality</em> equation</>}
         intro={<>One symbol separates &ldquo;the value of my policy&rdquo; from &ldquo;the value of playing
           perfectly.&rdquo; Swap the average-over-my-actions for a maximum-over-all-actions and the Bellman
@@ -125,8 +122,8 @@ greedy action per state: ['u', 'l', 'l', 'd', 'u', 'u', 'u', 'd', 'u', 'u', 'r',
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/optimal-value-functions", label: <>← What “best” means</> }}
-          next={{ href: "/learn/markov-decision-processes/greedy-policies", label: <>Next · From values to a policy →</> }}
+          prev={{ href: "/learn/markov-decision-processes/optimal-value-functions", label: "What “best” means" }}
+          next={{ href: "/learn/markov-decision-processes/greedy-policies", label: "From values to a policy" }}
         />
       </div>
     </article>

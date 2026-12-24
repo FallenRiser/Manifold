@@ -4,7 +4,7 @@
 
 export type Family =
   | "regression" | "classification" | "clustering" | "trees" | "neural" | "dimred" | "rl"
-  | "fundamentals" | "metrics" | "theory"
+  | "fundamentals" | "metrics" | "theory" | "inference" | "code" | "data"
   | "housing" | "space" | "warehouse" | "post" | "krat";
 
 const TRACK_FAMILY: Record<string, Family> = {
@@ -34,14 +34,16 @@ const TRACK_FAMILY: Record<string, Family> = {
   "function-approximation": "rl",
   "building-environments": "rl",
   evaluation: "metrics",
-  "programming-and-algorithms": "metrics",
+  "programming-and-algorithms": "code",
   databases: "metrics",
-  "data-workflow": "metrics",
+  "data-workflow": "data",
   "model-selection": "theory",
+  "search-and-reasoning": "theory",
   "learning-theory": "theory",
   "math-foundations": "fundamentals",
-  "statistical-inference": "fundamentals",
+  "statistical-inference": "inference",
   "start-here": "fundamentals",
+  revision: "fundamentals",
   "california-housing-capstone": "housing",
   "asteroid-hazard-capstone": "space",
   "warehouse-robot-capstone": "warehouse",

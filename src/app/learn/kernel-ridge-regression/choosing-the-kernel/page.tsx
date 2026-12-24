@@ -1,4 +1,4 @@
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { KernelPickerLab } from "@/components/labs/KernelPickerLab";
@@ -14,8 +14,7 @@ export default function ChoosingKernelPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in depth", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Choosing the kernel</>}
         intro={<>
           The kernel decides what functions the model can even represent — it <em>is</em> the inductive bias. Get
@@ -108,7 +107,10 @@ export default function ChoosingKernelPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/solving-the-linear-system", label: <>← Solving the linear system</> }} next={{ href: "/learn/kernel-ridge-regression/tuning-lambda-and-gamma", label: <>Next up · Tuning λ and γ →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/solving-the-linear-system", label: "Solving the linear system" }}
+          next={{ href: "/learn/kernel-ridge-regression/tuning-lambda-and-gamma", label: "Tuning λ and γ" }}
+        />
       </div>
     </article>
   );

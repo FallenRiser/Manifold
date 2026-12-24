@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function SolvingBellmanExactly() {
   const code = `import numpy as np
@@ -34,8 +32,7 @@ show(V)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Solving Bellman <em>exactly</em></>}
         intro={<>The Bellman expectation equation is linear in the values, so evaluating a fixed policy is not an
           approximation problem at all — it is a linear system with a closed-form solution. Seeing it solved in a
@@ -154,8 +151,8 @@ show(V)`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/bellman-expectation", label: <>← The Bellman expectation equation</> }}
-          next={{ href: "/learn/markov-decision-processes/optimal-value-functions", label: <>Next chapter · What “best” means →</> }}
+          prev={{ href: "/learn/markov-decision-processes/bellman-expectation", label: "The Bellman expectation equation" }}
+          next={{ href: "/learn/markov-decision-processes/optimal-value-functions", label: "What “best” means" }}
         />
       </div>
     </article>

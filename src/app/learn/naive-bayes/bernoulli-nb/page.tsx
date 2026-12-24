@@ -8,7 +8,7 @@ import { NB_SETUP } from "@/lib/runtimeSetup";
 export const metadata = {
   title: "Bernoulli Naive Bayes — Manifold",
   description:
-    "The flavour for binary presence/absence features. Each feature is a coin flip per class, and — unlike Multinomial — absence is evidence too. Measured 0.944 on median-binarized wine, and when presence beats frequency.",
+    "The flavour for binary presence/absence features. Each feature is a coin flip per class, and — unlike Multinomial — absence is evidence too. Measured 0.944 on median-binarised wine, and when presence beats frequency.",
 };
 
 const TEAL = "var(--c-classification)";
@@ -53,8 +53,7 @@ print("BernoulliNB on 1-bit-per-feature wine:", round(acc, 3))   # 0.944`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Bernoulli Naive Bayes</>}
         intro={<>The third flavour throws away the counts and keeps only a yes-or-no: does the feature appear at
           all? Bernoulli Naive Bayes models each feature as a coin flip per class — and it does something the
@@ -111,7 +110,7 @@ print("BernoulliNB on 1-bit-per-feature wine:", round(acc, 3))   # 0.944`;
         <h2>The measured result</h2>
         <p>
           To see it on numbers we already trust, take the wine dataset and{" "}
-          <strong>binarize every feature at its median</strong> — each of the 13 continuous measurements becomes
+          <strong>binarise every feature at its median</strong> — each of the 13 continuous measurements becomes
           simply &ldquo;above&rdquo; or &ldquo;below.&rdquo; That throws away a great deal: the exact alcohol
           level collapses to a single bit. Even so, Bernoulli NB reaches <strong>0.944</strong> — against{" "}
           <Link href="/learn/naive-bayes/gaussian-nb" style={link}>Gaussian NB</Link>&rsquo;s{" "}
@@ -157,17 +156,17 @@ print("BernoulliNB on 1-bit-per-feature wine:", round(acc, 3))   # 0.944`;
                 Multinomial.</>,
             },
             {
-              q: <>On median-binarized wine, Bernoulli scores 0.944 vs Gaussian&rsquo;s 0.963. What does the gap
+              q: <>On median-binarised wine, Bernoulli scores 0.944 vs Gaussian&rsquo;s 0.963. What does the gap
                 reflect?</>,
               options: [
                 "Bernoulli is fundamentally weaker and should be avoided",
-                "Binarizing at the median discards the exact values, and that lost information costs about two points here",
+                "Binarising at the median discards the exact values, and that lost information costs about two points here",
                 "The two models used different datasets",
               ],
               answer: 1,
               explain: <>Both see the same split; Bernoulli just gets one bit per feature instead of the real
                 value. Losing that resolution costs only ~0.02 — showing how much signal survives a crude
-                binarization — but the full continuous Gaussian still edges it.</>,
+                binarisation — but the full continuous Gaussian still edges it.</>,
             },
             {
               q: <>Classifying very short SMS messages as spam. Why might Bernoulli beat Multinomial?</>,
@@ -185,8 +184,8 @@ print("BernoulliNB on 1-bit-per-feature wine:", round(acc, 3))   # 0.944`;
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/multinomial-nb", label: <>← Multinomial Naive Bayes</> }}
-          next={{ href: "/learn/naive-bayes/choosing-the-flavour", label: <>Next up · Choosing the flavour →</> }}
+          prev={{ href: "/learn/naive-bayes/multinomial-nb", label: "Multinomial Naive Bayes" }}
+          next={{ href: "/learn/naive-bayes/choosing-the-flavour", label: "Choosing the flavour" }}
         />
       </div>
     </article>

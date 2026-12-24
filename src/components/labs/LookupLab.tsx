@@ -33,7 +33,7 @@ const WRITES: { text: string; box: keyof World; key: string; val: string | null 
   { text: "del a.legs", box: "a", key: "legs", val: null },
 ];
 
-export function LookupLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function LookupLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [w, setW] = useState<World>(START);
   const [who, setWho] = useState<"a" | "b">("a");
   const [ask, setAsk] = useState("sound");

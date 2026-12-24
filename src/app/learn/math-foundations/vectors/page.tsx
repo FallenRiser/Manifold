@@ -26,8 +26,7 @@ export default function VectorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Beginner", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Beginner"]}
         title={<>Vectors, spaces and subspaces</>}
         intro={<>A house, a patient, a photo, a word. Machine learning turns each of them into a list of numbers, and then it does only two things with that list. How far can two moves take
           you?</>}
@@ -247,8 +246,8 @@ export default function VectorsPage() {
         <Practice accent={LIME} problems={SPACE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations", label: <>← Math foundations</> }}
-          next={{ href: "/learn/math-foundations/basis-and-dimension", label: <>Next up · Basis and dimension →</> }}
+          prev={{ href: "/learn/math-foundations", label: "Why the math, and how to read this" }}
+          next={{ href: "/learn/math-foundations/basis-and-dimension", label: "Basis and dimension" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a linear model&rsquo;s predictions all lie in the span of its feature columns. Fitting it means finding the point of that subspace that&rsquo;s closest to the data, and that&rsquo;s where{" "}

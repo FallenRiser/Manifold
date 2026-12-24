@@ -20,8 +20,7 @@ export default function WhatApproximationCantDo() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What approximation still can&rsquo;t do</>}
         intro={<>Dropping the table bought a great deal: continuous states, generalisation, and a network that
           invents its own features. It did not buy everything, and the gaps are precise enough to name — each one
@@ -169,8 +168,8 @@ export default function WhatApproximationCantDo() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/reading-a-learning-curve", label: <>← Reading a learning curve that lies</> }}
-          next={{ href: "/learn/function-approximation/the-throughline", label: <>Next · The throughline →</> }}
+          prev={{ href: "/learn/function-approximation/reading-a-learning-curve", label: "Reading a learning curve that lies" }}
+          next={{ href: "/learn/function-approximation/the-throughline", label: "The throughline" }}
         />
       </div>
     </article>

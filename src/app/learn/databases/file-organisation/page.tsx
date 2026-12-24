@@ -54,8 +54,7 @@ export default function FilesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Databases", "Beginner"]}
         title={<>How files are stored</>}
         intro={<>You ask for one row of 240 bytes. The disk fetches 1,024, because it only hands over whole blocks. So the question is never how many rows you read. It&rsquo;s how many blocks.</>}
       />
@@ -317,8 +316,8 @@ export default function FilesPage() {
         <Practice accent={SKY} problems={FILE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/splitting-tables", label: <>← Splitting tables safely</> }}
-          next={{ href: "/learn/databases/indexes", label: <>Next up · Indexes →</> }}
+          prev={{ href: "/learn/databases/splitting-tables", label: "Splitting tables safely" }}
+          next={{ href: "/learn/databases/indexes", label: "Indexes" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: training a model on data that doesn&rsquo;t fit in memory follows the same rule. You read rows in batches that stand together, because fetching them one by one would take most of the

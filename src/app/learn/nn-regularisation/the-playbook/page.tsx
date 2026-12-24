@@ -19,11 +19,7 @@ export default function ThePlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Combining regularisers", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The regularisation playbook</>}
         intro={<>You now have every tool this track teaches, each one measured on the same overfitting
           network. This chapter turns them into an ordered procedure — the sequence to run when a real
@@ -236,8 +232,8 @@ export default function ThePlaybookPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/batchnorm-as-reg", label: <>&larr; BatchNorm as implicit regularisation</> }}
-          next={{ href: "/learn/nn-regularisation/family-summary", label: <>Next up &middot; The neural networks family: what you now have &rarr;</> }}
+          prev={{ href: "/learn/nn-regularisation/batchnorm-as-reg", label: "BatchNorm as implicit regularisation" }}
+          next={{ href: "/learn/nn-regularisation/family-summary", label: "The neural networks family: what you now have" }}
         />
       </div>
     </article>

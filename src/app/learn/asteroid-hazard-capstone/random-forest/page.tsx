@@ -16,8 +16,7 @@ export default function RandomForestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Random forest — averaging away the variance</>}
         intro={<>
           The single tree bent to reach 0.435, but a single tree is fragile — resample the data and you get a
@@ -101,8 +100,8 @@ for comparison, on the HONEST grouped harness:
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/decision-tree", label: <>← Decision tree</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/gradient-boosting", label: <>Next up · Gradient boosting →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/decision-tree", label: "Decision tree" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/gradient-boosting", label: "Gradient boosting" }}
         />
       </div>
     </article>

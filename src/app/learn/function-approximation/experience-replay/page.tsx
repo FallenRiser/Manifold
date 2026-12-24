@@ -21,8 +21,7 @@ export default function ExperienceReplay() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Experience replay</>}
         intro={<>An agent&rsquo;s experience arrives as a stream: this state, then the one next to it, then the one
           next to that. Every supervised-learning instinct you have assumes the opposite. Fixing that mismatch
@@ -168,8 +167,8 @@ no replay: the last 32 steps, in order last 25 episodes    27.2 steps   best  15
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/from-linear-to-a-network", label: <>← From linear to a neural network</> }}
-          next={{ href: "/learn/function-approximation/target-networks", label: <>Next · Target networks →</> }}
+          prev={{ href: "/learn/function-approximation/from-linear-to-a-network", label: "From linear to a neural network" }}
+          next={{ href: "/learn/function-approximation/target-networks", label: "Target networks" }}
         />
       </div>
     </article>

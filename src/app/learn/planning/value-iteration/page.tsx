@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,7 +14,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ValueIteration() {
   const code = `import numpy as np
@@ -42,8 +40,7 @@ print("pi*:"); show(arr)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Value iteration</>}
         intro={<>Policy iteration kept two objects in play — a policy and its values — and alternated between them.
           Value iteration throws the policy away entirely and works with values alone. It repeats one operation, the
@@ -131,8 +128,8 @@ pi*:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/planning/how-many-iterations", label: <>← How few iterations it takes</> }}
-          next={{ href: "/learn/planning/value-iteration-is-truncated-pi", label: <>Next · Truncated policy iteration →</> }}
+          prev={{ href: "/learn/planning/how-many-iterations", label: "How few iterations it takes" }}
+          next={{ href: "/learn/planning/value-iteration-is-truncated-pi", label: "Value iteration is truncated policy iteration" }}
         />
       </div>
     </article>

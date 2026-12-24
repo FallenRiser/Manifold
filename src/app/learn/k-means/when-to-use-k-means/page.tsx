@@ -13,8 +13,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "In the wild", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>When to use k-means</>}
         intro={<>
           You now know how k-means works, why it converges, and every way it breaks. This page distils all
@@ -30,7 +29,7 @@ export default function WhenToUsePage() {
           <li><strong>Clusters you expect to be roughly round</strong> and comparable in size and spread.</li>
           <li><strong>Large datasets</strong> — its linear <code>O(nkd)</code> cost shines where hierarchical or spectral methods choke.</li>
           <li><strong>You have a sense of <em>k</em></strong>, or are willing to choose it (elbow, silhouette, gap, BIC).</li>
-          <li><strong>You need speed</strong> — for a quick baseline, exploratory pass, or a vector quantizer.</li>
+          <li><strong>You need speed</strong> — for a quick baseline, exploratory pass, or a vector quantiser.</li>
         </ul>
 
         <h2>Red flags — reach for something else</h2>
@@ -46,7 +45,7 @@ export default function WhenToUsePage() {
         <h2>The workflow that works every time</h2>
         <ol style={ol}>
           <li><strong>Understand &amp; clean.</strong> Plot the data; handle missing values; decide what outliers mean for your problem.</li>
-          <li><strong>Scale.</strong> Standardize (or robust-scale) — the single most important and most forgotten step.</li>
+          <li><strong>Scale.</strong> Standardise (or robust-scale) — the single most important and most forgotten step.</li>
           <li><strong>Reduce if high-dimensional.</strong> PCA (or UMAP) to sharpen distances and speed things up.</li>
           <li><strong>Choose <em>k</em>.</strong> Cross-check elbow, silhouette, and the gap statistic — agreement is the signal.</li>
           <li><strong>Seed well, restart.</strong> k-means++ initialisation with a few <code>n_init</code> restarts.</li>
@@ -67,7 +66,7 @@ export default function WhenToUsePage() {
           analytics table, and learned embeddings — each surfacing a different lesson from this track:
         </p>
         <ul style={ul}>
-          <li><Link href="/learn/k-means/case-image-quantization" style={inlineLink}>Case A — image colour quantization</Link>: k-means as a vector quantizer; clustering pixels in colour space.</li>
+          <li><Link href="/learn/k-means/case-image-quantization" style={inlineLink}>Case A — image colour quantisation</Link>: k-means as a vector quantiser; clustering pixels in colour space.</li>
           <li><Link href="/learn/k-means/case-customer-segmentation" style={inlineLink}>Case B — customer segmentation</Link>: the full scale → choose-k → profile pipeline on tabular data.</li>
           <li><Link href="/learn/k-means/case-clustering-embeddings" style={inlineLink}>Case C — clustering embeddings</Link>: high-dimensional vectors, cosine geometry, and the modern workflow.</li>
         </ul>
@@ -91,7 +90,10 @@ export default function WhenToUsePage() {
             job, not the algorithm&rsquo;s.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/bregman-divergences", label: <>← Bregman divergences</> }} next={{ href: "/learn/k-means/case-image-quantization", label: <>Next up · Case A: image colour quantization →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/bregman-divergences", label: "Bregman divergences" }}
+          next={{ href: "/learn/k-means/case-image-quantization", label: "Case A: image colour quantisation" }}
+        />
       </div>
     </article>
   );

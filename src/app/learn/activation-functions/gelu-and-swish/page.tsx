@@ -1,4 +1,4 @@
-import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { LessonHeader, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
@@ -17,8 +17,7 @@ export default function GeluSwishPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The smooth moderns", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>GELU &amp; Swish</>}
         intro={<>Open any transformer and you will find one of these two. They were arrived at by routes with
           nothing in common — one from a probabilistic argument about dropout, one from a reinforcement-learning
@@ -187,8 +186,8 @@ export default function GeluSwishPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/selu", label: <>← SELU &amp; self-normalising nets</> }}
-          next={{ href: "/learn/activation-functions/what-smoothness-buys", label: <>Next up · What smoothness actually buys →</> }}
+          prev={{ href: "/learn/activation-functions/selu", label: "SELU & self-normalising nets" }}
+          next={{ href: "/learn/activation-functions/what-smoothness-buys", label: "What smoothness actually buys" }}
         />
       </div>
     </article>

@@ -58,8 +58,7 @@ export default function UniversalApproximationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What networks are and are not", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Universal approximation</>}
         intro={<>The most quoted theorem in the field, and the most misread. It says something real and surprisingly
           modest, and almost everything people take away from it is an addition they made themselves.</>}
@@ -217,8 +216,8 @@ export default function UniversalApproximationPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/what-can-go-wrong", label: <>← What can go wrong</> }}
-          next={{ href: "/learn/perceptron-to-mlp/many-equivalent-solutions", label: <>Next up · Where an MLP wins →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/by-hand", label: "Networks by hand" }}
+          next={{ href: "/learn/perceptron-to-mlp/many-equivalent-solutions", label: "There is no single best set of weights" }}
         />
       </div>
     </article>

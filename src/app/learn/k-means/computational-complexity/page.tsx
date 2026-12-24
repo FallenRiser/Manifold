@@ -15,8 +15,7 @@ export default function ComplexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Computational complexity</>}
         intro={<>
           k-Means earns its popularity on speed. Knowing exactly where the cost lives tells you when
@@ -98,7 +97,10 @@ export default function ComplexityPage() {
         </p>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/why-it-converges", label: <>← Why it converges</> }} next={{ href: "/learn/k-means/empty-clusters-and-edge-cases", label: <>Next up · Empty clusters &amp; edge cases →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/why-it-converges", label: "Why it converges" }}
+          next={{ href: "/learn/k-means/empty-clusters-and-edge-cases", label: "Empty clusters & edge cases" }}
+        />
       </div>
     </article>
   );

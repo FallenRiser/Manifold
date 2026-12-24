@@ -39,15 +39,14 @@ print("test RMSE:", round(
 
 export const metadata = {
   title: "A worked example — Manifold",
-  description: "The whole polynomial & basis-function track in one pipeline: scale, build a spline basis, regularize, and let cross-validation choose the flexibility — leak-free, from raw data to an honest test score.",
+  description: "The whole polynomial & basis-function track in one pipeline: scale, build a spline basis, regularise, and let cross-validation choose the flexibility — leak-free, from raw data to an honest test score.",
 };
 
 export default function WorkedExamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Case study"]}
         title={<>A worked example</>}
         intro={<>
           One end-to-end pass that uses every idea in the track. We predict energy demand from temperature — a
@@ -69,7 +68,7 @@ export default function WorkedExamplePage() {
         <p>
           Every decision below is a page you&rsquo;ve read: <strong>scale first</strong> (pipelines page), a{" "}
           <strong>cubic spline basis</strong> for local, stable flexibility (splines page), <strong>ridge</strong>
-          to regularize the coefficients (regularizing page), and <strong>cross-validation</strong> to choose the
+          to regularise the coefficients (regularising page), and <strong>cross-validation</strong> to choose the
           knot count and penalty together without touching the test set (choosing-bases page).
         </p>
 
@@ -101,11 +100,11 @@ test RMSE: 3.29`}</CodeOutput>
           The two knobs are coupled: a flexible 12-knot basis wants a firmer penalty than a stiff 4-knot one, so
           the best <code>alpha</code> depends on the knot count. Tuning them separately can miss the jointly-optimal
           pair — which is why they go in the same grid. It&rsquo;s the &ldquo;generous basis + penalty&rdquo; idea
-          from the regularizing page: let flexibility and shrinkage be chosen as a unit.
+          from the regularising page: let flexibility and shrinkage be chosen as a unit.
         </p>
 
         <Callout color={ACCENT} title={<>The template, and the track</>}>
-          <strong>Scale → basis → regularize → cross-validate</strong> is the whole workflow. Straight lines gave
+          <strong>Scale → basis → regularise → cross-validate</strong> is the whole workflow. Straight lines gave
           way to polynomials (still linear in the parameters), polynomials to a general basis, high degrees to
           local bases (RBFs, splines), and the flexibility knob to a penalty tuned by CV — all while never leaving
           the comfort of least squares. That arc is the polynomial &amp; basis-function track: non-linear shapes,
@@ -149,8 +148,8 @@ test RMSE: 3.29`}</CodeOutput>
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/when-to-use-basis-regression", label: <>← When to use it</> }}
-          next={{ href: "/learn/regularized-regression", label: <>Related · Regularized regression →</> }}
+          prev={{ href: "/learn/polynomial-regression/when-to-use-basis-regression", label: "When to use it (vs kernels, trees)" }}
+          next={{ href: "/learn/kernel-ridge-regression", label: "Kernel ridge regression", lead: "Next track:" }}
         />
       </div>
     </article>

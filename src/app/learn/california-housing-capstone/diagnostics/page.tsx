@@ -5,7 +5,7 @@ import { DecisionPoint } from "@/components/DecisionPoint";
 export const metadata = {
   title: "Capstone: diagnostics — what the linear model misses — Manifold",
   description:
-    "Reading the fitted ridge model: standardized coefficients show geography outweighs income, and residual analysis exposes three concrete weaknesses — non-linear geography, the censored target, and missing interactions — each motivating an upgrade.",
+    "Reading the fitted ridge model: standardised coefficients show geography outweighs income, and residual analysis exposes three concrete weaknesses — non-linear geography, the censored target, and missing interactions — each motivating an upgrade.",
 };
 
 const COEF = [
@@ -42,8 +42,7 @@ export default function DiagnosticsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: "var(--c-housing)" }, { label: "3 · The linear baseline", color: "var(--c-metrics)" }]}
-        time="about 9 minutes"
+        chips={["Capstone", "Act 3 · The linear baseline"]}
         title={<>Diagnostics: what it misses</>}
         intro={<>
           A score is not understanding. Reading the coefficients and dissecting the residuals turns the baseline
@@ -53,11 +52,11 @@ export default function DiagnosticsPage() {
 
       <div className="lesson">
         <h2>What the model learned</h2>
-        <p>Because we standardized, the ridge coefficients are directly comparable — price change (in $100k) per
+        <p>Because we standardised, the ridge coefficients are directly comparable — price change (in $100k) per
           one-standard-deviation change in each feature, holding the rest fixed.</p>
         <div style={figWrap}>
           <CoefFig />
-          <div style={cap}>Standardized ridge coefficients. Green raises price, red lowers it. The two biggest
+          <div style={cap}>Standardised ridge coefficients. Green raises price, red lowers it. The two biggest
             drivers are <strong>geographic</strong>, ahead of income.</div>
         </div>
         <ul style={ul}>
@@ -120,7 +119,10 @@ residuals split by the 5.0 cap:
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/california-housing-capstone/linear-models", label: <>← Baseline &amp; regularized models</> }} next={{ href: "/learn/california-housing-capstone/spatial-features", label: <>Next up · Upgrade 1: spatial feature engineering →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/california-housing-capstone/linear-models", label: "Baseline & regularised models" }}
+          next={{ href: "/learn/california-housing-capstone/spatial-features", label: "Upgrade 1: spatial feature engineering" }}
+        />
       </div>
     </article>
   );

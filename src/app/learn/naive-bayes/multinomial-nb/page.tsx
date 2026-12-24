@@ -36,8 +36,7 @@ print("vocab / docs  :", X_train.shape[1], "words /", X_train.shape[0], "train d
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Multinomial Naive Bayes</>}
         intro={<>Swap the bell curve for a bag of words and you get the flavour that made Naive Bayes famous.
           Multinomial Naive Bayes models a document as a bag of word <em>counts</em>, learns each class&rsquo;s
@@ -172,8 +171,8 @@ print("vocab / docs  :", X_train.shape[1], "words /", X_train.shape[0], "train d
         />
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/gaussian-nb", label: <>← Gaussian Naive Bayes</> }}
-          next={{ href: "/learn/naive-bayes/bernoulli-nb", label: <>Next up · Bernoulli Naive Bayes →</> }}
+          prev={{ href: "/learn/naive-bayes/gaussian-nb", label: "Gaussian Naive Bayes" }}
+          next={{ href: "/learn/naive-bayes/bernoulli-nb", label: "Bernoulli Naive Bayes" }}
         />
       </div>
     </article>

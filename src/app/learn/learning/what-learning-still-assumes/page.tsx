@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -12,7 +11,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhatLearningStillAssumes() {
   const code = `# Every method in this track stored one value per state (or state-action). How big is
@@ -25,8 +23,7 @@ for d in (2, 4, 8, 16, 32):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>What learning still assumes</>}
         intro={<>We made a great deal of dropping the model. But look back and one assumption survived every page
           untouched: that we could keep a <em>table</em> with one entry per state, visit every entry, and fill it in.
@@ -105,8 +102,8 @@ for d in (2, 4, 8, 16, 32):
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning/eligibility-traces", label: <>← Eligibility traces</> }}
-          next={{ href: "/learn/learning/the-throughline", label: <>Next · The throughline →</> }}
+          prev={{ href: "/learn/learning/eligibility-traces", label: "Eligibility traces" }}
+          next={{ href: "/learn/learning/the-throughline", label: "The throughline" }}
         />
       </div>
     </article>

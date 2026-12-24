@@ -20,8 +20,7 @@ export default function TransferFar() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 6 · Transfer", color: "var(--c-metrics)" }]}
-        time="about 12 minutes"
+        chips={["Capstone", "Act 6 · Transfer"]}
         title={<>Transfer test II · Inventory control</>}
         intro={<>
           The real test of a skill is whether it survives losing its scaffolding. So we throw away the grid. No
@@ -171,8 +170,8 @@ oracle  order qty (stock 0..8): 12 11 10  9  8  7  0  0  0`}</CodeOutput>
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/transfer-near", label: <>← Transfer test I · A new warehouse</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/takeaways", label: <>Back to the verdict & playbook →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/transfer-near", label: "Transfer test I · A new warehouse (near)" }}
+          next={{ href: "/learn/warehouse-robot-capstone/takeaways", label: "Back to the verdict & playbook", lead: "" }}
         />
       </div>
     </article>

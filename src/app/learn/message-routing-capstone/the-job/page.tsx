@@ -86,8 +86,7 @@ export default function TheJobPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 1 · Frame the job", color: "var(--c-metrics)" }]}
-        time="about 11 minutes"
+        chips={["Capstone", "Act 1 · Frame the job"]}
         title={<>What job is the model doing?</>}
         intro={<>
           A dataset is a pile of labelled examples. A job is a process with a model somewhere inside it. Before
@@ -329,8 +328,8 @@ export default function TheJobPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: R, label: <>← Overview &amp; goal</> }}
-          next={{ href: `${R}/how-the-data-was-made`, label: <>Next up · How the data was made →</> }}
+          prev={{ href: "/learn/message-routing-capstone", label: "Overview & goal" }}
+          next={{ href: "/learn/message-routing-capstone/how-the-data-was-made", label: "How the data was made" }}
         />
       </div>
     </article>

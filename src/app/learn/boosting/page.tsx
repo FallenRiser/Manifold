@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { BOOSTING_DONE, BOOSTING_TOTAL } from "@/lib/boostingTrack";
 
 export const metadata = {
   title: "Boosting — Manifold",
@@ -16,11 +15,7 @@ export default function BoostingHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Trees & ensembles", color: TREES },
-          { label: BOOSTING_DONE >= BOOSTING_TOTAL ? `Complete · ${BOOSTING_TOTAL} pages` : `In progress · ${BOOSTING_DONE} of ${BOOSTING_TOTAL} pages`, color: "var(--c-neural)" },
-        ]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Learning from mistakes</>}
         intro={<>
           A <Link href="/learn/random-forests" style={link}>random forest</Link> is a committee of independent
@@ -117,8 +112,8 @@ export default function BoostingHubPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests", label: <>← Random forests</> }}
-          next={{ href: "/learn/boosting/weak-learners", label: <>Next up · Weak learners &amp; the boosting question →</> }}
+          prev={{ href: "/learn/random-forests", label: "Random forests" }}
+          next={{ href: "/learn/boosting/weak-learners", label: "Weak learners & the boosting question" }}
         />
       </div>
     </article>

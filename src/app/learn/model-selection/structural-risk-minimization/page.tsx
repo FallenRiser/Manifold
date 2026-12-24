@@ -3,9 +3,9 @@ import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Structural risk minimization — Manifold",
+  title: "Structural risk minimisation — Manifold",
   description:
-    "Don't pick one hypothesis class — order a whole nested family by capacity and let a penalized objective choose the level. SRM is the principle that model selection is optimisation over classes, and it names what cross-validation does empirically.",
+    "Don't pick one hypothesis class — order a whole nested family by capacity and let a penalised objective choose the level. SRM is the principle that model selection is optimisation over classes, and it names what cross-validation does empirically.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -60,11 +60,10 @@ export default function SrmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
-        title={<>Structural risk minimization</>}
+        chips={["Model selection", "Practitioner"]}
+        title={<>Structural risk minimisation</>}
         intro={<>Stop choosing <em>a</em> hypothesis class. Order a whole family of them by capacity, and let a
-          single penalized objective pick the level. It is the principle that turns model selection from a habit
+          single penalised objective pick the level. It is the principle that turns model selection from a habit
           into an optimisation problem.</>}
       />
 
@@ -81,7 +80,7 @@ export default function SrmPage() {
           these constantly; SRM just names the object.
         </p>
         <p>
-          Now, instead of minimizing empirical risk inside one class, minimize a{" "}
+          Now, instead of minimising empirical risk inside one class, minimise a{" "}
           <em>bound on true risk</em> across the whole family — empirical risk plus the capacity penalty that
           class&rsquo;s size implies:
         </p>
@@ -118,7 +117,7 @@ export default function SrmPage() {
           <M>{String.raw`\sqrt{\ln k}`}</M>.
         </p>
         <p>
-          This is a real practical distinction. Tuning <M>{String.raw`\lambda`}</M> along a regularization path is
+          This is a real practical distinction. Tuning <M>{String.raw`\lambda`}</M> along a regularisation path is
           searching a structure — cheap, well-behaved, and the reason warm-started paths work. Comparing six
           unrelated model families is not, and deserves more caution per comparison.
         </p>
@@ -129,8 +128,8 @@ export default function SrmPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/nested-cross-validation", label: <>← Nested cross-validation</> }}
-          next={{ href: "/learn/model-selection/regularization-as-capacity", label: <>Next up · Regularization as capacity control →</> }}
+          prev={{ href: "/learn/model-selection/nested-cross-validation", label: "Nested cross-validation" }}
+          next={{ href: "/learn/model-selection/regularization-as-capacity", label: "Regularisation as capacity control" }}
         />
       </div>
     </article>

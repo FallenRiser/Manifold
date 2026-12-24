@@ -8,7 +8,7 @@ export const metadata = {
     "Choose by the shape of the data and the constraints of the deployment, not by what is fashionable. A decision table for the first serious model, and why it should be boring.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const TABLE: { shape: string; reach: string; href?: string; why: string }[] = [
@@ -20,7 +20,7 @@ const TABLE: { shape: string; reach: string; href?: string; why: string }[] = [
   },
   {
     shape: "Tabular, small n (a few hundred), many columns",
-    reach: "Regularized linear or logistic regression",
+    reach: "Regularised linear or logistic regression",
     href: "/learn/regularized-regression",
     why: "boosting needs data to earn its capacity; a penalised linear model degrades gracefully instead",
   },
@@ -52,8 +52,7 @@ export default function FirstModelPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 7 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>The first real model</>}
         intro={<>The choice is far less consequential than it feels, and the ways of getting it wrong are
           consistent enough to tabulate. Read it off the shape of the data and the constraints of the deployment —
@@ -66,15 +65,15 @@ export default function FirstModelPage() {
           {TABLE.map((t) => (
             <div key={t.shape} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{t.shape}</div>
-              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: SKY, margin: "3px 0 2px" }}>
-                {t.href ? <Link href={t.href} style={{ color: SKY, textDecoration: "none" }}>{t.reach} →</Link> : t.reach}
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: AMBER, margin: "3px 0 2px" }}>
+                {t.href ? <Link href={t.href} style={{ color: AMBER, textDecoration: "none" }}>{t.reach} →</Link> : t.reach}
               </div>
               <div style={{ fontSize: 12.5, color: "var(--faint)", lineHeight: 1.5 }}>{t.why}</div>
             </div>
           ))}
         </div>
 
-        <Callout color={SKY} title={<>The two rows that are constraints rather than preferences</>}>
+        <Callout color={AMBER} title={<>The two rows that are constraints rather than preferences</>}>
           Interpretability requirements and latency budgets do not rank model families — they{" "}
           <strong>delete</strong> them. A 40-millisecond serving budget or a regulatory requirement to explain
           every adverse decision eliminates most of the table before performance is discussed. Find these out in
@@ -99,11 +98,11 @@ export default function FirstModelPage() {
         </p>
 
         <DecisionPoint
-          accent={SKY}
+          accent={AMBER}
           question={<>You have 800 rows, 40 mixed-type columns, and a binary target at 12% positive. Your dummy baseline is 0.88 accuracy. What do you fit first?</>}
           options={[
             {
-              label: "Regularized logistic regression in a pipeline, scored with average precision",
+              label: "Regularised logistic regression in a pipeline, scored with average precision",
               verdict: "best",
               response: <>800 rows is not much for 40 columns, and a penalised linear model degrades gracefully where a flexible one will overfit and then be tuned in circles. Just as important: switching from accuracy to average precision. At 12% positive, accuracy is dominated by the negatives — the dummy already gets 0.88 — so it cannot distinguish a useful model from a useless one, which is exactly the trap the <Link href="/learn/data-workflow/start-with-a-baseline" style={link}>previous page</Link> measured.</>,
             },
@@ -142,8 +141,8 @@ export default function FirstModelPage() {
         </ul>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/start-with-a-baseline", label: <>← Start with a baseline</> }}
-          next={{ href: "/learn/data-workflow/error-analysis", label: <>Next up · Error analysis →</> }}
+          prev={{ href: "/learn/data-workflow/start-with-a-baseline", label: "Start with a baseline" }}
+          next={{ href: "/learn/data-workflow/error-analysis", label: "Error analysis" }}
         />
       </div>
     </article>

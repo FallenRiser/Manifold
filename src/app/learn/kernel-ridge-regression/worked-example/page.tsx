@@ -15,8 +15,7 @@ export default function WorkedExamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · apply it", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Case study"]}
         title={<>A worked example</>}
         intro={<>
           Time to run the whole pipeline on real, nonlinear data — scale the features, grid-search λ and γ, and
@@ -97,7 +96,10 @@ export default function WorkedExamplePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/scaling-krr-to-large-n", label: <>← Scaling KRR to large n</> }} next={{ href: "/learn/kernel-ridge-regression/case-a-dense-vs-sparse", label: <>Next up · Case A: dense vs sparse →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/scaling-krr-to-large-n", label: "Scaling KRR to large n" }}
+          next={{ href: "/learn/kernel-ridge-regression/case-a-dense-vs-sparse", label: "Case A: dense vs sparse" }}
+        />
       </div>
     </article>
   );

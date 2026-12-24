@@ -17,8 +17,7 @@ export default function VanishingGradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "When gradients misbehave", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Vanishing gradients</>}
         intro={<>The most consequential failure in the history of neural networks, and the one that kept them
           shallow for twenty years. It is not subtle once you can see it — which is exactly the problem, because
@@ -203,8 +202,8 @@ export default function VanishingGradientsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/saddles-and-plateaus", label: <>← Saddles, plateaus &amp; why noise helps</> }}
-          next={{ href: "/learn/backpropagation/exploding-gradients", label: <>Next up · Exploding gradients &amp; clipping →</> }}
+          prev={{ href: "/learn/backpropagation/saddles-and-plateaus", label: "Saddles, plateaus & why noise helps" }}
+          next={{ href: "/learn/backpropagation/exploding-gradients", label: "Exploding gradients & clipping" }}
         />
       </div>
     </article>

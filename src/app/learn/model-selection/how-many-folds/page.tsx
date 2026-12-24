@@ -19,8 +19,7 @@ export default function HowManyFoldsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
-        time="about 6 minutes"
+        chips={["Model selection", "Practitioner"]}
         title={<>How many folds?</>}
         intro={<>The estimate has its own bias and its own variance, and <M>k</M> trades one against the other. Once
           you see which way each moves, the conventional answers stop being conventions.</>}
@@ -111,8 +110,8 @@ export default function HowManyFoldsPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/model-selection/cross-validation", label: <>← Cross-validation</> }}
-          next={{ href: "/learn/model-selection/nested-cross-validation", label: <>Next up · Nested cross-validation →</> }}
+          prev={{ href: "/learn/model-selection/cross-validation", label: "Cross-validation" }}
+          next={{ href: "/learn/model-selection/nested-cross-validation", label: "Nested cross-validation" }}
         />
       </div>
     </article>

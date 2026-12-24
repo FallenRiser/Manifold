@@ -6,7 +6,7 @@ import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
-  title: "Case B: House Prices — Manifold",
+  title: "Case B: house prices — Manifold",
   description: "A messy, real-world linear-regression case study: a skewed target, features on clashing scales, diagnostics that actually fail, and the fixes — log-transform, scaling, and Ridge.",
 };
 
@@ -14,7 +14,6 @@ export const metadata = {
 // MedInc (median income, tens of $k) vs house value ($100k), capped at 5.0 like the real set
 const INC = [1.5, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.1, 3.3, 3.5, 3.7, 3.9, 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.2, 5.5, 5.8, 6.0, 6.3, 6.6, 7.0, 7.4, 7.8, 8.0, 8.3];
 const PRICE = [1.0, 1.3, 1.1, 1.6, 1.4, 1.9, 1.7, 2.2, 1.9, 2.5, 2.1, 2.8, 2.4, 3.1, 2.6, 3.4, 2.9, 3.8, 3.2, 4.2, 3.5, 4.6, 3.8, 5.0, 4.3, 5.0, 4.6, 5.0, 4.9, 5.0];
-const N = PRICE.length;
 
 // ---- simple OLS  y = a + b·x ----
 function ols(x: number[], y: number[]) {
@@ -196,9 +195,8 @@ export default function HousePricesCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Messy data", color: "var(--warn)" }]}
-        time="Case B · ~15 min"
-        title={<>Case B: House prices</>}
+        chips={["Regression", "Case study"]}
+        title={<>Case B: house prices</>}
         intro={<>
           Same skeleton as Case A — but now the data fights back. 20,640 real California houses with a
         skewed, capped target and features on clashing scales. We run the workflow, watch the
@@ -313,14 +311,14 @@ export default function HousePricesCasePage() {
           ]} />
         </Phase>
 
-        <Phase n="4" title="Fix it — transform, scale, regularize">
+        <Phase n="4" title="Fix it — transform, scale, regularise">
           <p style={pp}>
             Three targeted fixes, each addressing one failure:
           </p>
           <ul style={ul}>
             <li><strong style={{ color: "var(--ink)" }}>Log-transform the target.</strong> A skewed, multiplicative quantity like price becomes near-symmetric in log space — skewness drops from {skewRaw.toFixed(2)} to {skewLog.toFixed(2)} and the fan collapses.</li>
-            <li><strong style={{ color: "var(--ink)" }}>Scale the features.</strong> Income (~1–8) and population (~thousands) live on wildly different scales; <Link href="/learn/linear-regression/regularization">Ridge</Link> only penalises fairly once they&rsquo;re standardized.</li>
-            <li><strong style={{ color: "var(--ink)" }}>Add Ridge regularization.</strong> The L2 penalty tames the collinear room-count coefficients, with α chosen by cross-validation.</li>
+            <li><strong style={{ color: "var(--ink)" }}>Scale the features.</strong> Income (~1–8) and population (~thousands) live on wildly different scales; <Link href="/learn/linear-regression/regularization">Ridge</Link> only penalises fairly once they&rsquo;re standardised.</li>
+            <li><strong style={{ color: "var(--ink)" }}>Add Ridge regularisation.</strong> The L2 penalty tames the collinear room-count coefficients, with α chosen by cross-validation.</li>
           </ul>
           <Figure caption="Residuals vs fitted after the log-transform — the cone is gone, the band is roughly flat, and the equal-variance assumption holds.">
             <svg viewBox="0 0 460 190" style={{ width: "100%", height: "auto", display: "block" }}>
@@ -336,7 +334,7 @@ export default function HousePricesCasePage() {
           <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeFixScratch} withLibrary={codeFixLib} />
           <Backlinks items={[
             { label: "Feature scaling", href: "/learn/linear-regression/feature-scaling" },
-            { label: "Regularization", href: "/learn/linear-regression/regularization" },
+            { label: "Regularisation", href: "/learn/linear-regression/regularization" },
             { label: "Cross-validation", href: "/learn/linear-regression/cross-validation-bias-variance" },
           ]} />
         </Phase>
@@ -352,7 +350,7 @@ export default function HousePricesCasePage() {
             <div style={cmpRow}><span style={cmpH}>&nbsp;</span><span style={cmpH}>Naive OLS</span><span style={cmpH}>After fixes</span></div>
             <div style={cmpRow}><span style={cmpL}>Residuals</span><span style={cmpBad}>fan / skewed</span><span style={cmpGood}>flat / symmetric</span></div>
             <div style={cmpRow}><span style={cmpL}>RMSE vs MAE</span><span style={cmpBad}>RMSE ≫ MAE</span><span style={cmpGood}>gap shrinks</span></div>
-            <div style={cmpRow}><span style={cmpL}>Coefficients</span><span style={cmpBad}>unstable (collinear)</span><span style={cmpGood}>regularized</span></div>
+            <div style={cmpRow}><span style={cmpL}>Coefficients</span><span style={cmpBad}>unstable (collinear)</span><span style={cmpGood}>regularised</span></div>
             <div style={cmpRow}><span style={cmpL}>Trustworthy?</span><span style={cmpBad}>no</span><span style={cmpGood}>yes</span></div>
           </div>
           <Backlinks items={[
@@ -374,7 +372,10 @@ export default function HousePricesCasePage() {
           </p>
         </div>
 
-        <PrevNext prev={{ href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue", label: <>← Case A</> }} next={{ href: "/learn/linear-regression/end-to-end-worked-case/medical-costs", label: <>Case C: Medical costs →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/end-to-end-worked-case/startup-revenue", label: "Case A: startup revenue" }}
+          next={{ href: "/learn/linear-regression/end-to-end-worked-case/medical-costs", label: "Case C: medical costs" }}
+        />
       </div>
     </article>
   );

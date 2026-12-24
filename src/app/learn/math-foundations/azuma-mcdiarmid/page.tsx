@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { Quiz } from "@/components/Quiz";
@@ -6,22 +5,20 @@ import { Quiz } from "@/components/Quiz";
 export const metadata = {
   title: "Azuma & McDiarmid — Manifold",
   description:
-    "The last step of concentration: bounds that survive dependence. Azuma handles martingales, and McDiarmid bounds any function that no single input can change much — the tool that powers modern generalization bounds.",
+    "The last step of concentration: bounds that survive dependence. Azuma handles martingales, and McDiarmid bounds any function that no single input can change much — the tool that powers modern generalisation bounds.",
 };
 
 const LIME = "var(--c-fundamentals)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AzumaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Concentration inequalities", "Theory"]}
         title={<>Azuma &amp; McDiarmid</>}
         intro={<>Hoeffding and Chernoff assume independent terms and look at a plain average. Real quantities in ML are
           often <em>functions</em> of many inputs, with dependence. Azuma and McDiarmid extend exponential
-          concentration to exactly those cases — and McDiarmid is the engine of modern generalization theory.</>}
+          concentration to exactly those cases — and McDiarmid is the engine of modern generalisation theory.</>}
       />
 
       <div className="lesson">
@@ -56,7 +53,7 @@ export default function AzumaPage() {
 
         <h2>Why this is the payoff of the whole chapter</h2>
         <p>
-          The <em>generalization gap</em> — the difference between a model&rsquo;s training error and its true error —
+          The <em>generalisation gap</em> — the difference between a model&rsquo;s training error and its true error —
           is a function of the whole training set, and swapping one example changes it only slightly. That&rsquo;s
           exactly McDiarmid&rsquo;s condition. So McDiarmid + a bound on the <em>expected</em> gap (via{" "}
           <strong>Rademacher complexity</strong>, in learning theory) yields the
@@ -85,9 +82,9 @@ export default function AzumaPage() {
             },
             {
               q: <>The Chernoff method works by applying Markov&rsquo;s inequality to…</>,
-              options: ["X directly", "e^{tX}, then optimizing over t", "the variance of X"],
+              options: ["X directly", "e^{tX}, then optimising over t", "the variance of X"],
               answer: 1,
-              explain: <>Exponentiating amplifies large deviations so Markov bites harder; optimizing t gives the tightest exponential bound.</>,
+              explain: <>Exponentiating amplifies large deviations so Markov bites harder; optimising t gives the tightest exponential bound.</>,
             },
             {
               q: <>McDiarmid&rsquo;s inequality applies when…</>,
@@ -103,8 +100,8 @@ export default function AzumaPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/chernoff", label: <>← Chernoff bounds</> }}
-          next={{ href: "/learn/math-foundations/entropy", label: <>Next up · Entropy: measuring surprise →</> }}
+          prev={{ href: "/learn/math-foundations/chernoff", label: "Chernoff bounds" }}
+          next={{ href: "/learn/math-foundations/entropy", label: "Entropy: measuring surprise" }}
         />
       </div>
     </article>

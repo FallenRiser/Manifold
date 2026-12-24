@@ -18,8 +18,7 @@ export default function WhatBadInitLooksLikePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The starting point matters", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>What bad init looks like</>}
         intro={<>Before you train, before you choose a learning rate, before the first gradient
           flows, you have to fill the weight matrices with numbers. That choice alone can decide
@@ -209,8 +208,8 @@ export default function WhatBadInitLooksLikePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation", label: <>← Init &amp; normalisation</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/the-variance-argument", label: <>Next up · The variance argument →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation", label: "The starting point determines everything" }}
+          next={{ href: "/learn/initialisation-and-normalisation/the-variance-argument", label: "The variance argument" }}
         />
       </div>
     </article>

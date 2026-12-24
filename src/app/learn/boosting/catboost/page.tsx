@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 
@@ -14,8 +13,7 @@ export default function CatBoostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Categorical features: CatBoost &amp; ordered boosting</>}
         intro={<>
           Trees handle categories in principle, but high-cardinality ones — user IDs, zip codes, product SKUs —
@@ -85,8 +83,8 @@ export default function CatBoostPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/histogram", label: <>← Histogram boosting: LightGBM &amp; speed</> }}
-          next={{ href: "/learn/boosting/tuning", label: <>Next up · Choosing &amp; tuning a booster →</> }}
+          prev={{ href: "/learn/boosting/histogram", label: "Histogram boosting: LightGBM & speed" }}
+          next={{ href: "/learn/boosting/tuning", label: "Choosing & tuning a booster" }}
         />
       </div>
     </article>

@@ -18,11 +18,11 @@ export const metadata = {
     "Square a standard normal and add k of them: the chi-squared distribution, with mean k and variance 2k. It is the distribution of a sample variance from normal data, and it gives an interval for a variance. On the world, a pure-noise feature's interval covers the truth 95% of the time; the long-tailed losses' covers it 43% of the time, and more data does not help. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const LIME = "var(--c-fundamentals)";
+const MINT = "var(--c-inference)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))",
+  background: "color-mix(in srgb, var(--c-inference) 7%, var(--surface))",
+  border: "1px solid color-mix(in srgb, var(--c-inference) 28%, var(--border))",
   borderRadius: 12,
   padding: "14px 18px 4px",
   margin: "1.4rem 0",
@@ -54,8 +54,7 @@ export default function ChiSquaredPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 35 minutes, and the practice is most of it"
+        chips={["Statistical inference", "Core idea"]}
         title={<>The chi-squared distribution</>}
         intro={<>Every z-score on the last page divided by a standard deviation <M>{String.raw`\sigma`}</M> that was
           known. It almost never is: it has to be estimated, by <M>s</M>, from the same sample. Before a statistic with{" "}
@@ -175,7 +174,7 @@ export default function ChiSquaredPage() {
         </p>
 
         <PredictPrompt
-          accent={LIME}
+          accent={MINT}
           prompt={<>With samples of 5 values of the noise feature, the 95% interval for the variance covers the truth 95%
             of the time. Take samples of 100 of the world&rsquo;s losses instead, twenty times as much data. How often does
             the same interval cover the true variance?</>}
@@ -184,7 +183,7 @@ export default function ChiSquaredPage() {
         />
 
         <LabFrame
-          accent={LIME}
+          accent={MINT}
           tryThis={<>With squared normals, step <M>k</M> from 1 up to 99 and watch the shape. Then ask for the middle 95%
             and switch between the noise feature and the losses at each <M>k</M>.</>}
           insight={<>At <M>{String.raw`k = 1`}</M> the chi-squared is a spike at zero with a long tail; by 29 it is a
@@ -215,7 +214,7 @@ export default function ChiSquaredPage() {
           the bootstrap on the page about intervals without a formula does the job without the assumption.
         </p>
 
-        <Callout color={LIME} title="Chi-squared statistics that don't need normal data">
+        <Callout color={MINT} title="Chi-squared statistics that don't need normal data">
           <p style={{ marginBottom: 0 }}>
             Most chi-squared statistics in practice are not sample variances, and they reach the chi-squared through the
             central limit theorem rather than through normal data, which makes them far sturdier. A z-statistic squared
@@ -378,7 +377,7 @@ export default function ChiSquaredPage() {
 
         <Practice
           problems={CHISQ_PROBLEMS}
-          accent={LIME}
+          accent={MINT}
           intro={<>Thirteen, in three bands. <M>{String.raw`\chi^2_{k,\,u}`}</M> is the <M>u</M>-quantile, from the table
             above or a computer, and the sample-variance results assume normal data unless a problem says otherwise. The
             third band has progressive hints: take the first early and the second late.</>}
@@ -442,7 +441,7 @@ export default function ChiSquaredPage() {
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
+        <Callout color={MINT} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             A z-score divides by <M>{String.raw`\sigma`}</M>. Divide by <M>s</M> instead and the denominator is random:{" "}
             <M>{String.raw`s/\sigma = \sqrt{\chi^2_{n-1}/(n-1)}`}</M>, independent of the numerator. A standard normal
@@ -469,8 +468,8 @@ export default function ChiSquaredPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/statistical-inference/the-standard-normal", label: <>← The standard normal and z-scores</> }}
-          next={{ href: "/learn/statistical-inference/students-t", label: <>Student&rsquo;s t →</> }}
+          prev={{ href: "/learn/statistical-inference/the-standard-normal", label: "The standard normal and z-scores" }}
+          next={{ href: "/learn/statistical-inference/students-t", label: "Student's t" }}
         />
       </div>
     </article>

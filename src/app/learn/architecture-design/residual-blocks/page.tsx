@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,17 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ResidualBlocksPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Skip connections", color: CORAL },
-          { label: "Tier 2 · mechanics", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Residual blocks in practice</>}
         intro={
           <>
@@ -307,14 +301,8 @@ export default function ResidualBlocksPage() {
         />
 
         <PrevNext
-          prev={{
-            href: "/learn/architecture-design/why-skip-works",
-            label: <>&larr; Why F(x) + x changes everything</>,
-          }}
-          next={{
-            href: "/learn/architecture-design/reading-the-curve",
-            label: <>Next up &middot; Reading the learning curve &rarr;</>,
-          }}
+          prev={{ href: "/learn/architecture-design/why-skip-works", label: "Why F(x) + x changes everything" }}
+          next={{ href: "/learn/architecture-design/reading-the-curve", label: "Reading the learning curve" }}
         />
       </div>
     </article>

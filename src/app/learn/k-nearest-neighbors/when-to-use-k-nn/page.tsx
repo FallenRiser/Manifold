@@ -16,8 +16,7 @@ export default function WhenToUseKnnPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · strengths & kin", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>When to use k-NN</>}
         intro={<>
           You now know k-NN inside out — how it predicts, how to tune and scale it, and why it works. This page
@@ -109,7 +108,10 @@ export default function WhenToUseKnnPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-nn-as-non-parametric-estimation", label: <>← k-NN as non-parametric estimation</> }} next={{ href: "/learn/k-nearest-neighbors/k-nn-vs-logistic-regression-svm-trees", label: <>Next up · k-NN vs logistic, SVM, trees →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-nn-as-non-parametric-estimation", label: "k-NN as non-parametric estimation" }}
+          next={{ href: "/learn/k-nearest-neighbors/k-nn-vs-logistic-regression-svm-trees", label: "k-NN vs logistic regression, SVM, trees" }}
+        />
       </div>
     </article>
   );

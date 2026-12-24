@@ -9,20 +9,19 @@ const ACCENT = "var(--c-classification)";
 
 export const metadata = {
   title: "Softmax & multinomial logistic regression — Manifold",
-  description: "The sigmoid's generalization to K classes. Softmax turns K linear scores into one probability distribution that sums to 1 — logistic regression, natively multiclass.",
+  description: "The sigmoid's generalisation to K classes. Softmax turns K linear scores into one probability distribution that sums to 1 — logistic regression, natively multiclass.",
 };
 
 export default function SoftmaxPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Softmax &amp; multinomial logistic regression</>}
         intro={<>
           Everything so far was two classes. But you rarely classify into just yes/no — you sort
           into digit 0–9, or product category, or disease type. The sigmoid has a natural
-          generalization that handles all K at once.
+          generalisation that handles all K at once.
         </>}
       />
 
@@ -39,7 +38,7 @@ export default function SoftmaxPage() {
         <p>
           Exponentiate every score (making it positive) and divide by the total. The results are
           guaranteed positive and to <strong>sum to exactly 1</strong> — a genuine probability
-          distribution. This is <Term accent={ACCENT} def={<>Also called softmax regression. One joint model over all K classes, trained to maximize the probability of the correct class — the direct multiclass generalization of binary logistic regression.</>}>multinomial logistic regression</Term>,
+          distribution. This is <Term accent={ACCENT} def={<>Also called softmax regression. One joint model over all K classes, trained to maximise the probability of the correct class — the direct multiclass generalisation of binary logistic regression.</>}>multinomial logistic regression</Term>,
           and it&rsquo;s not a workaround bolted on top of binary logistic regression — it{" "}
           <em>is</em> logistic regression, with <M>K</M> classes instead of 2. (Plug in <M>K = 2</M>{" "}
           and the softmax algebra collapses back to the sigmoid exactly.)
@@ -58,7 +57,7 @@ export default function SoftmaxPage() {
           insight={<>Deep in a cluster one bar hits ~100%; on a two-class border the mass splits between exactly those two;
             at the triple point it&rsquo;s a near-even three-way split. The three bars always total 100% because softmax
             shares a single denominator across classes — the model must divide one unit of belief <em>among</em> the
-            classes, never rate them independently. That shared normalizer is the whole difference from the next
+            classes, never rate them independently. That shared normaliser is the whole difference from the next
             page&rsquo;s approach.</>}
         >
           <SoftmaxLab />
@@ -66,13 +65,13 @@ export default function SoftmaxPage() {
 
         <h2>Training: the same machinery, one dimension up</h2>
         <p>
-          The loss generalizes just as cleanly. Binary log loss becomes{" "}
+          The loss generalises just as cleanly. Binary log loss becomes{" "}
           <strong>categorical cross-entropy</strong> — <M>{String.raw`-\log P(\text{true class})`}</M>,
           the same &ldquo;pay for the probability you gave the truth&rdquo; charge, now over <M>K</M>{" "}
           options. The objective stays convex, and the gradient keeps its beautiful form:{" "}
           <M>{String.raw`(\text{predicted probability} - \text{one-hot truth}) \times \text{features}`}</M>.
           Everything you learned about training binary logistic regression — gradient descent,
-          regularization, the works — transfers unchanged. On our three-blob dataset the softmax
+          regularisation, the works — transfers unchanged. On our three-blob dataset the softmax
           model scores <strong>92.8%</strong>.
         </p>
 
@@ -85,8 +84,8 @@ export default function SoftmaxPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/when-perfect-separation-breaks-everything", label: <>← When perfect separation breaks everything</> }}
-          next={{ href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one", label: <>Next up · One-vs-rest &amp; one-vs-one →</> }}
+          prev={{ href: "/learn/logistic-regression/when-perfect-separation-breaks-everything", label: "When perfect separation breaks everything" }}
+          next={{ href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one", label: "One-vs-rest & one-vs-one" }}
         />
       </div>
     </article>

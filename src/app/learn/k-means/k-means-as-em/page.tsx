@@ -7,19 +7,18 @@ import { HardVsSoft } from "@/components/figures/kmeans/KmeansDiagrams";
 export const metadata = {
   title: "k-means as EM (link to GMM) — Manifold",
   description:
-    "k-Means' assign/update loop is Expectation–Maximization in disguise. Seeing it as the hard limit of fitting a Gaussian mixture explains both why it works and exactly where it breaks.",
+    "k-Means' assign/update loop is Expectation–Maximisation in disguise. Seeing it as the hard limit of fitting a Gaussian mixture explains both why it works and exactly where it breaks.",
 };
 
 export default function KMeansAsEMPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>k-means as EM (link to GMM)</>}
         intro={<>
           The deepest way to understand k-means is to see it as a stripped-down special case of fitting a
-        Gaussian mixture with the Expectation–Maximization algorithm. This single view ties the whole
+        Gaussian mixture with the Expectation–Maximisation algorithm. This single view ties the whole
         track together.
         </>}
       />
@@ -92,7 +91,10 @@ export default function KMeansAsEMPage() {
         <h2>Hard EM vs. soft EM, side by side</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/bisecting-k-means", label: <>← Bisecting k-means</> }} next={{ href: "/learn/k-means/np-hardness", label: <>Next up · NP-hardness of optimal clustering →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/bisecting-k-means", label: "Bisecting k-means" }}
+          next={{ href: "/learn/k-means/np-hardness", label: "NP-hardness of optimal clustering" }}
+        />
       </div>
     </article>
   );

@@ -19,8 +19,7 @@ export default function WhatSuccessMeans() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: OLIVE }, { label: "Act 2 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 2 · Lock the harness"]}
         title={<>What counts as success?</>}
         intro={<>
           Supervised learning hands you a test set and, with it, most of your evaluation protocol. Reinforcement
@@ -204,8 +203,8 @@ export default function WhatSuccessMeans() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/warehouse-robot-capstone/the-warehouse", label: <>← The warehouse field guide</> }}
-          next={{ href: "/learn/warehouse-robot-capstone/baselines", label: <>Next up · Baselines: the number to beat →</> }}
+          prev={{ href: "/learn/warehouse-robot-capstone/the-warehouse", label: "The warehouse field guide" }}
+          next={{ href: "/learn/warehouse-robot-capstone/baselines", label: "Baselines: the number to beat" }}
         />
       </div>
     </article>

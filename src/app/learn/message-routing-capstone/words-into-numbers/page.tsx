@@ -55,8 +55,7 @@ export default function WordsIntoNumbersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 2 · First contact", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 2 · First contact"]}
         title={<>Words into numbers</>}
         intro={<>
           A model cannot read. Before the router learns anything, every post has to become a row of numbers, and
@@ -155,7 +154,7 @@ export default function WordsIntoNumbersPage() {
         <h2>Words it has never seen</h2>
         <p>
           The vocabulary is fixed when the router is trained. A word that first appears later has no column, and
-          the vectorizer drops it without a warning. 3.5% of the words in the later new threads are dropped this
+          the vectoriser drops it without a warning. 3.5% of the words in the later new threads are dropped this
           way, and 78.4% of those posts lose at least one. Some are typos (&ldquo;apletalk&rdquo;), some are new
           model numbers (&ldquo;wd2340a&rdquo;), some are names of people and things the earlier posts never
           mentioned. In 126 posts, more than a tenth of the words go.
@@ -163,7 +162,7 @@ export default function WordsIntoNumbersPage() {
 
         <DecisionPoint
           accent={POST}
-          question={<>The vocabulary misses 3.5% of the later posts&rsquo; words. Should you fit the vectorizer on all 18,846 posts, the later ones included, so it knows them?</>}
+          question={<>The vocabulary misses 3.5% of the later posts&rsquo; words. Should you fit the vectoriser on all 18,846 posts, the later ones included, so it knows them?</>}
           options={[
             {
               label: "Yes: a bigger vocabulary can only help",
@@ -177,7 +176,7 @@ export default function WordsIntoNumbersPage() {
             {
               label: "No: freeze the vocabulary with the model, and refit both when you retrain",
               verdict: "best",
-              response: <>The vectorizer is part of the model and ages with it. What fixes unknown words is
+              response: <>The vectoriser is part of the model and ages with it. What fixes unknown words is
                 retraining on newer posts, with labels, which is act 6&rsquo;s question of how often to retrain.
                 Meanwhile the unknown-word share is worth watching as an alarm that the posts have moved on.</>,
             },
@@ -214,20 +213,20 @@ export default function WordsIntoNumbersPage() {
         </Callout>
 
         <Followup>
-          Vectorize your own text and look before you model. Print the twenty most common words and the share of
+          Vectorise your own text and look before you model. Print the twenty most common words and the share of
           words seen only once. Count what share of your newest records&rsquo; words the vocabulary does not know.
           When you compare two ways of weighting, give each its own tuned regularisation: raw counts needed a C
           thirty times smaller than the router&rsquo;s here, and a shared C would have rigged the comparison.
         </Followup>
 
         <SigRule n={6}>
-          <strong>Treat the vectorizer as part of the model:</strong> fit it on training data only, tune each
+          <strong>Treat the vectoriser as part of the model:</strong> fit it on training data only, tune each
           variant separately before comparing them, and read what fills the most common columns.
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/first-look`, label: <>← First look at the posts</> }}
-          next={{ href: `${R}/reading-the-weights`, label: <>Next up · Reading the weights →</> }}
+          prev={{ href: "/learn/message-routing-capstone/first-look", label: "First look at the posts" }}
+          next={{ href: "/learn/message-routing-capstone/reading-the-weights", label: "Reading the weights" }}
         />
       </div>
     </article>

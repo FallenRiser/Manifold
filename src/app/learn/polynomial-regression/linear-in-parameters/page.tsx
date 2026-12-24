@@ -12,8 +12,7 @@ export default function LinearInParametersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Still linear in the parameters</>}
         intro={<>
           A degree-5 fit is unmistakably a curve. So why do we still call it <em>linear</em> regression? Because the
@@ -64,9 +63,9 @@ export default function LinearInParametersPage() {
           learned about least squares carries over verbatim:
         </p>
         <ul style={ul}>
-          <li>A <strong>closed-form solution</strong> — no iterative optimizer required.</li>
+          <li>A <strong>closed-form solution</strong> — no iterative optimiser required.</li>
           <li>A <strong>convex, bowl-shaped loss</strong> with a single global minimum — no local optima to fear.</li>
-          <li><strong>Ridge and lasso</strong> plug in directly (just penalize the same <M>{String.raw`\boldsymbol{\beta}`}</M>).</li>
+          <li><strong>Ridge and lasso</strong> plug in directly (just penalise the same <M>{String.raw`\boldsymbol{\beta}`}</M>).</li>
           <li>The whole <strong>inference toolkit</strong> — standard errors, confidence intervals — still applies.</li>
         </ul>
 
@@ -95,14 +94,17 @@ export default function LinearInParametersPage() {
             },
             {
               q: "The practical payoff of staying linear-in-parameters is…",
-              options: ["The whole OLS toolkit still applies — closed form, diagnostics, regularization", "The model can never overfit", "Predictions stay bounded"],
+              options: ["The whole OLS toolkit still applies — closed form, diagnostics, regularisation", "The model can never overfit", "Predictions stay bounded"],
               answer: 0,
               explain: "One idea, everything transfers. (Overfitting definitely still happens: high-degree polynomials are famous for it, as the next page shows.)",
             },
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/polynomial-regression/polynomial-features", label: <>← Polynomial regression</> }} next={{ href: "/learn/polynomial-regression/basis-functions", label: <>Next up · Basis functions: the big idea →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/polynomial-regression/polynomial-features", label: "Polynomial regression" }}
+          next={{ href: "/learn/polynomial-regression/basis-functions", label: "Basis functions: the big idea" }}
+        />
       </div>
     </article>
   );

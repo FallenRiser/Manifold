@@ -67,8 +67,7 @@ export default function TransferFarPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 7 · Conclude & transfer", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 7 · Conclude & transfer"]}
         title={<>Transfer test II (far): tagging newswire with ninety topics</>}
         intro={<>
           A dataset far from the first: newswire stories from 1987, ninety topics, and a story can carry several of them
@@ -264,8 +263,8 @@ export default function TransferFarPage() {
         </p>
 
         <PrevNext
-          prev={{ href: `${R}/transfer-near`, label: <>← Transfer test I (near)</> }}
-          next={{ href: `${R}/takeaways`, label: <>Back to the verdict &amp; playbook →</> }}
+          prev={{ href: "/learn/message-routing-capstone/transfer-near", label: "Transfer test I (near)" }}
+          next={{ href: "/learn/message-routing-capstone/takeaways", label: "Back to the verdict & playbook", lead: "" }}
         />
       </div>
     </article>

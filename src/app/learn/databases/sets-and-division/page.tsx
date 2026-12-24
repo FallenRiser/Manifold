@@ -25,8 +25,7 @@ export default function DivisionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Databases", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Databases", "Core idea"]}
         title={<>Relational algebra: sets and division</>}
         intro={<>Which cooks make curry? That&rsquo;s a join. Which cooks <em>never</em> make curry, and which make <em>every</em> dish? No row in any table says &ldquo;never&rdquo; or
           &ldquo;every&rdquo;. So how do you find it?</>}
@@ -238,8 +237,8 @@ export default function DivisionPage() {
         <Practice accent={SKY} problems={DIVISION_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/databases/relational-algebra", label: <>← Relational algebra: select, project, join</> }}
-          next={{ href: "/learn/databases/tuple-calculus", label: <>Next up · Tuple calculus →</> }}
+          prev={{ href: "/learn/databases/relational-algebra", label: "Relational algebra: select, project, join" }}
+          next={{ href: "/learn/databases/tuple-calculus", label: "Tuple calculus" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: SQL has no division. You&rsquo;ll write it there as <Link href="/learn/databases/nested-queries" style={link}>&ldquo;there&rsquo;s no dish that this cook doesn&rsquo;t

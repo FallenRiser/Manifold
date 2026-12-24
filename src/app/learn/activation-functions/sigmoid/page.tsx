@@ -18,8 +18,7 @@ export default function SigmoidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The squashing era", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Sigmoid</>}
         intro={<>The soft step. It solved the problem the previous page ended on — it has a derivative you can
           actually use — and in doing so it created the problem that held the field back for two decades. Both facts
@@ -165,8 +164,8 @@ export default function SigmoidPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-step", label: <>← The step, and why it could not be trained</> }}
-          next={{ href: "/learn/activation-functions/tanh-and-zero-centring", label: <>Next up · tanh &amp; zero-centring →</> }}
+          prev={{ href: "/learn/activation-functions/the-step", label: "The step, and why it could not be trained" }}
+          next={{ href: "/learn/activation-functions/tanh-and-zero-centring", label: "tanh & zero-centring" }}
         />
       </div>
     </article>

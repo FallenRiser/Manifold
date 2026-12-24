@@ -41,8 +41,7 @@ export default function NonParametricPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Theory"]}
         title={<>k-NN as non-parametric estimation</>}
         intro={<>
           Step back and k-NN isn&rsquo;t really a &ldquo;classifier&rdquo; at all — it&rsquo;s a way to <em>estimate</em>
@@ -156,7 +155,10 @@ export default function NonParametricPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/consistency-of-k-nn", label: <>← Consistency of k-NN</> }} next={{ href: "/learn/k-nearest-neighbors/when-to-use-k-nn", label: <>Next up · When to use k-NN →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/consistency-of-k-nn", label: "Consistency of k-NN" }}
+          next={{ href: "/learn/k-nearest-neighbors/when-to-use-k-nn", label: "When to use k-NN" }}
+        />
       </div>
     </article>
   );

@@ -5,7 +5,7 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Hoeffding's inequality — Manifold",
   description:
-    "Hoeffding's inequality gives an exponentially small bound on how far an average of bounded variables can stray from its mean. It's the single most-used tool in generalization theory — the reason a validation score is trustworthy.",
+    "Hoeffding's inequality gives an exponentially small bound on how far an average of bounded variables can stray from its mean. It's the single most-used tool in generalisation theory — the reason a validation score is trustworthy.",
 };
 
 const LIME = "var(--c-fundamentals)";
@@ -15,12 +15,11 @@ export default function HoeffdingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Concentration inequalities", "Theory"]}
         title={<>Hoeffding&rsquo;s inequality</>}
         intro={<>Chebyshev&rsquo;s bound decays only like <M>{String.raw`1/n`}</M>. If your variables are{" "}
           <em>bounded</em>, you can do dramatically better: Hoeffding&rsquo;s inequality shrinks the failure
-          probability <em>exponentially</em> in <M>n</M>. It&rsquo;s the workhorse behind generalization guarantees.</>}
+          probability <em>exponentially</em> in <M>n</M>. It&rsquo;s the workhorse behind generalisation guarantees.</>}
       />
 
       <div className="lesson">
@@ -69,8 +68,8 @@ export default function HoeffdingPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/markov-chebyshev", label: <>← Markov &amp; Chebyshev</> }}
-          next={{ href: "/learn/math-foundations/chernoff", label: <>Next up · Chernoff bounds →</> }}
+          prev={{ href: "/learn/math-foundations/markov-chebyshev", label: "Markov & Chebyshev" }}
+          next={{ href: "/learn/math-foundations/chernoff", label: "Chernoff bounds" }}
         />
       </div>
     </article>

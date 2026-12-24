@@ -51,8 +51,7 @@ export default function PropertySpacePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Choosing & designing", color: CORAL }, { label: "Tier 2 · synthesis", color: CORAL }]}
-        time="about 10 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The property space</>}
         intro={<>This is the page the track exists for. Every function in the zoo is a point in a space of five
           properties; the names are labels for points people happened to visit. Learn the axes and you can place a
@@ -193,8 +192,8 @@ export default function PropertySpacePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-bakeoff", label: <>← The bakeoff</> }}
-          next={{ href: "/learn/activation-functions/the-output-layer", label: <>Next up · The output layer is a different question →</> }}
+          prev={{ href: "/learn/activation-functions/the-bakeoff", label: "The bakeoff" }}
+          next={{ href: "/learn/activation-functions/the-output-layer", label: "The output layer is a different question" }}
         />
       </div>
     </article>

@@ -19,8 +19,7 @@ export default function BreakingSymmetryPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The starting point matters", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Breaking symmetry</>}
         intro={<>The variance argument told you the right <em>scale</em> for the weights. But scale
           is only half the job. There is a second, independent requirement that a single number
@@ -221,8 +220,8 @@ export default function BreakingSymmetryPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/the-variance-argument", label: <>← The variance argument</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/xavier", label: <>Next up · Xavier / Glorot →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/the-variance-argument", label: "The variance argument" }}
+          next={{ href: "/learn/initialisation-and-normalisation/xavier", label: "Xavier / Glorot" }}
         />
       </div>
     </article>

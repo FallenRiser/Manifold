@@ -17,8 +17,7 @@ export default function WhyDropoutWorksPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dropout", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Why dropout works</>}
         intro={<>The previous page showed dropout moving test accuracy from 0.751 to 0.777 without a word
           about <em>why</em>. There is no single reason — dropout is one of those techniques where several
@@ -178,8 +177,8 @@ export default function WhyDropoutWorksPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/randomly-removing-units", label: <>← Randomly removing units</> }}
-          next={{ href: "/learn/nn-regularisation/dropout-rate", label: <>Next up · Dropout rate and where to apply it →</> }}
+          prev={{ href: "/learn/nn-regularisation/randomly-removing-units", label: "Randomly removing units" }}
+          next={{ href: "/learn/nn-regularisation/dropout-rate", label: "Dropout rate and where to apply it" }}
         />
       </div>
     </article>

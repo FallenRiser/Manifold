@@ -17,7 +17,7 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 export const SVM_TRACK: TrackChapter[] = [
   {
     title: "The margin idea",
-    tier: 2,
+    tier: 1,
     pages: [
       { title: "A boundary with room to spare", href: "/learn/support-vector-machines" },
       { title: "Functional & geometric margin",
@@ -58,6 +58,7 @@ export const SVM_TRACK: TrackChapter[] = [
         href: "/learn/support-vector-machines/kernels-you-will-actually-use" },
       { title: "Solving it: SMO",
         href: "/learn/support-vector-machines/solving-it-smo" },
+      { title: "Support vector machines by hand", href: "/learn/support-vector-machines/by-hand" },
     ],
   },
   {

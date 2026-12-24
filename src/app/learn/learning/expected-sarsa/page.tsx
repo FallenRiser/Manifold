@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -46,8 +45,7 @@ for a in (0.5, 1.0):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Expected SARSA</>}
         intro={<>SARSA&rsquo;s target has one avoidable source of noise: the <em>random</em> next action it samples.
           Replace that single sampled action with its expectation over the policy, and you remove the noise entirely
@@ -191,8 +189,8 @@ for a in (0.5, 1.0):
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/sarsa-vs-q-learning", label: <>← SARSA vs Q-learning: the cliff</> }}
-          next={{ href: "/learn/learning/on-policy-vs-off-policy", label: <>Next · On-policy vs off-policy →</> }}
+          prev={{ href: "/learn/learning/sarsa-vs-q-learning", label: "SARSA vs Q-learning: the cliff" }}
+          next={{ href: "/learn/learning/on-policy-vs-off-policy", label: "On-policy vs off-policy" }}
         />
       </div>
     </article>

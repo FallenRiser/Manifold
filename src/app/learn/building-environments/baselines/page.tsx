@@ -20,8 +20,7 @@ export default function Baselines() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Baselines a fire chief would try</>}
         intro={<>The sailing world had an expert who could not lose: it proved the task was solvable and set a time to beat.
           The wildfire world has no such expert. Nobody knows the best way to fly this helicopter, and the world is far too
@@ -286,8 +285,8 @@ wind guard minus guard, return: -1.84   standard error 7.390 on separate worlds,
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/invariants-and-property-tests", label: <>← Invariants and property tests</> }}
-          next={{ href: "/learn/building-environments/the-crew-that-learned-nothing", label: <>The crew that learned nothing →</> }}
+          prev={{ href: "/learn/building-environments/invariants-and-property-tests", label: "Invariants and property tests" }}
+          next={{ href: "/learn/building-environments/the-crew-that-learned-nothing", label: "The crew that learned nothing" }}
         />
       </div>
     </article>

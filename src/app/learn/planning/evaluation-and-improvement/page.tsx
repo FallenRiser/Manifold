@@ -45,8 +45,7 @@ print("improved value >= old, everywhere:", bool(np.all(V1 >= V0 - 1e-9)))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Evaluation and improvement</>}
         intro={<>Every dynamic-programming method in this track is built from exactly two operations. One makes the
           values honest about the policy; the other makes the policy greedy about the values. Apply them in turn and
@@ -155,8 +154,8 @@ improved value >= old, everywhere: True`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/planning/prediction-vs-control", label: <>← Prediction vs control</> }}
-          next={{ href: "/learn/planning/a-world-to-plan-in", label: <>Next · A world to plan in →</> }}
+          prev={{ href: "/learn/planning/prediction-vs-control", label: "Prediction vs control" }}
+          next={{ href: "/learn/planning/a-world-to-plan-in", label: "A world to plan in" }}
         />
       </div>
     </article>

@@ -16,8 +16,7 @@ export default function MiniBatchPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>Mini-batch k-means</>}
         intro={<>
           When the full assign step over millions of points is too slow, don&rsquo;t use all the points.
@@ -98,7 +97,7 @@ export default function MiniBatchPage() {
               q: "What Lloyd's converges TO is…",
               options: ["The global minimum of inertia", "A local minimum that depends on where the centroids started", "The same clustering on every run"],
               answer: 1,
-              explain: "Convergence is guaranteed; quality isn't. That gap is the entire reason the next chapter — initialization, restarts, k-means++ — exists.",
+              explain: "Convergence is guaranteed; quality isn't. That gap is the entire reason the next chapter — initialisation, restarts, k-means++ — exists.",
             },
             {
               q: "Mini-batch k-means trades…",
@@ -109,7 +108,10 @@ export default function MiniBatchPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/accelerated-elkan", label: <>← Accelerated k-means (Elkan)</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/accelerated-elkan", label: "Accelerated k-means (Elkan)" }}
+          next={{ href: "/learn/k-means/the-initialization-problem", label: "The initialisation problem" }}
+        />
       </div>
     </article>
   );

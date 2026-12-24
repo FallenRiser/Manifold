@@ -21,8 +21,7 @@ export default function WhenToUseItPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>When to reach for Naive Bayes</>}
         intro={<>It has an unfair reputation as a toy. In truth Naive Bayes is the correct first model in a
           few specific situations — and knowing which ones is worth more than any amount of tuning. Here is
@@ -114,8 +113,8 @@ export default function WhenToUseItPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes/hidden-linear-classifier", label: <>← The hidden linear classifier</> }}
-          next={{ href: "/learn/naive-bayes/the-playbook", label: <>Next up · The Naive Bayes playbook →</> }}
+          prev={{ href: "/learn/naive-bayes/hidden-linear-classifier", label: "The hidden linear classifier" }}
+          next={{ href: "/learn/naive-bayes/the-playbook", label: "The Naive Bayes playbook" }}
         />
       </div>
     </article>

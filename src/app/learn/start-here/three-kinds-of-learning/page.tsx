@@ -12,8 +12,7 @@ export default function ThreeKindsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Start here", color: ACCENT }, { label: "No prerequisites", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Start here", "Beginner"]}
         title={<>The three kinds of learning</>}
         intro={<>
           Every ML method you&rsquo;ll ever meet belongs to one of three families. Telling them
@@ -85,8 +84,8 @@ export default function ThreeKindsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/start-here", label: <>← You already do machine learning</> }}
-          next={{ href: "/learn/start-here/every-model-is-three-choices", label: <>Next up · Every model is three choices →</> }}
+          prev={{ href: "/learn/start-here", label: "You already do machine learning" }}
+          next={{ href: "/learn/start-here/every-model-is-three-choices", label: "Every model is three choices" }}
         />
       </div>
     </article>

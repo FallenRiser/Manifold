@@ -21,8 +21,7 @@ export default function AlgorithmFamilyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>The algorithm family: ID3, C4.5, CHAID</>}
         intro={<>
           &ldquo;Decision tree&rdquo; isn&rsquo;t one algorithm — it&rsquo;s a family with a genuine history.
@@ -107,8 +106,8 @@ export default function AlgorithmFamilyPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/cost-complexity-pruning", label: <>← Cost-complexity pruning</> }}
-          next={{ href: "/learn/decision-trees/oblique-and-multivariate-trees", label: <>Next up · Oblique & multivariate trees →</> }}
+          prev={{ href: "/learn/decision-trees/by-hand", label: "Decision trees by hand" }}
+          next={{ href: "/learn/decision-trees/oblique-and-multivariate-trees", label: "Oblique & multivariate trees" }}
         />
       </div>
     </article>

@@ -40,8 +40,7 @@ export default function UpdateRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>The update rule</>}
         intro={<>
           You've watched the ball roll downhill and understood what a gradient is.
@@ -189,8 +188,8 @@ export default function UpdateRulePage() {
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <PrevNext
-          prev={{ href: "/learn/linear-regression/what-is-a-gradient", label: <>← What is a gradient?</> }}
-          next={{ href: "/learn/linear-regression/learning-rate", label: <>Next up · Learning rate →</> }}
+          prev={{ href: "/learn/linear-regression/what-is-a-gradient", label: "What is a gradient?" }}
+          next={{ href: "/learn/linear-regression/learning-rate", label: "Learning rate" }}
         />
       </div>
     </article>

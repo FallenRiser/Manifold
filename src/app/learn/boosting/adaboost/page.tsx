@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -38,8 +37,7 @@ export default function AdaBoostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 10 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>AdaBoost by hand</>}
         intro={<>
           AdaBoost — <em>adaptive boosting</em> — is the algorithm that turned the theory into practice, and it
@@ -177,8 +175,8 @@ export default function AdaBoostPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/weak-learners", label: <>← Weak learners &amp; the boosting question</> }}
-          next={{ href: "/learn/boosting/adaboost-exponential-loss", label: <>Next up · Why AdaBoost works: exponential loss →</> }}
+          prev={{ href: "/learn/boosting/weak-learners", label: "Weak learners & the boosting question" }}
+          next={{ href: "/learn/boosting/adaboost-exponential-loss", label: "Why AdaBoost works: exponential loss" }}
         />
       </div>
     </article>
@@ -186,4 +184,3 @@ export default function AdaBoostPage() {
 }
 
 const ol: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.9 };
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };

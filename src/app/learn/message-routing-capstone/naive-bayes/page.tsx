@@ -102,8 +102,7 @@ export default function NaiveBayesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Naive Bayes: the first rung</>}
         intro={<>
           The oldest text classifier fits by counting words. In its textbook form it scores seven points under
@@ -292,8 +291,8 @@ export default function NaiveBayesPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/baselines`, label: <>← Baselines</> }}
-          next={{ href: `${R}/logistic-regression`, label: <>Next up · Logistic regression →</> }}
+          prev={{ href: "/learn/message-routing-capstone/baselines", label: "Baselines" }}
+          next={{ href: "/learn/message-routing-capstone/logistic-regression", label: "Logistic regression" }}
         />
       </div>
     </article>

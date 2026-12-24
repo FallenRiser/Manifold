@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function HePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The named initialisations", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>He / Kaiming</>}
         intro={<>Xavier assumed the activation preserves variance. ReLU does not — it deletes half of
           its inputs. He et al.&rsquo;s 2015 paper corrects for exactly that, and the correction is a
@@ -197,8 +194,8 @@ export default function HePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/xavier", label: <>&#8592; Xavier / Glorot</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/xavier-vs-he", label: <>Next up &middot; Xavier vs He, measured &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/xavier", label: "Xavier / Glorot" }}
+          next={{ href: "/learn/initialisation-and-normalisation/xavier-vs-he", label: "Xavier vs He, measured" }}
         />
       </div>
     </article>

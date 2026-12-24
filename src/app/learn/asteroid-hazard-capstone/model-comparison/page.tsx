@@ -59,8 +59,7 @@ export default function ModelComparisonPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Model comparison — did complexity earn its keep?</>}
         intro={<>
           Five models climbed on one locked harness. Now we lay them side by side and ask the only question that matters:
@@ -120,8 +119,8 @@ export default function ModelComparisonPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/gradient-boosting", label: <>← Gradient boosting</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/operating-point", label: <>Next up · Choosing the operating point →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/gradient-boosting", label: "Gradient boosting" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/operating-point", label: "Choosing the operating point" }}
         />
       </div>
     </article>

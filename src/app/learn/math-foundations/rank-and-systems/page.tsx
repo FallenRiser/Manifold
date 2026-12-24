@@ -25,8 +25,7 @@ export default function SystemsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Linear algebra", "Core idea"]}
         title={<>When <M>{r`A\mathbf x = \mathbf b`}</M> has a solution</>}
         intro={<>Two shoppers tell you what they bought and what they paid, and you work out the prices. A third one joins in. Does that help, change nothing, or prove that somebody&rsquo;s
           wrong?</>}
@@ -238,8 +237,8 @@ export default function SystemsPage() {
         <Practice accent={LIME} problems={SYSTEM_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/gaussian-elimination", label: <>← Gaussian elimination</> }}
-          next={{ href: "/learn/math-foundations/lu-decomposition", label: <>Next up · LU decomposition →</> }}
+          prev={{ href: "/learn/math-foundations/gaussian-elimination", label: "Gaussian elimination" }}
+          next={{ href: "/learn/math-foundations/lu-decomposition", label: "LU decomposition" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: two features that move together leave a data matrix close to dependent. In regression that&rsquo;s called{" "}

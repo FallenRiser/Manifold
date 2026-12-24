@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DecisionTreeLab } from "@/components/labs/DecisionTreeLab";
 import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -15,8 +14,7 @@ export default function HowTreesOverfitPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>How a tree overfits</>}
         intro={<>
           Most models have a fixed number of parameters, which caps how much they can contort. A tree
@@ -80,8 +78,8 @@ export default function HowTreesOverfitPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/missing-values-and-surrogate-splits", label: <>← Missing values & surrogate splits</> }}
-          next={{ href: "/learn/decision-trees/pre-pruning", label: <>Next up · Pre-pruning: the stopping knobs →</> }}
+          prev={{ href: "/learn/decision-trees/missing-values-and-surrogate-splits", label: "Missing values & surrogate splits" }}
+          next={{ href: "/learn/decision-trees/pre-pruning", label: "Pre-pruning: the stopping knobs" }}
         />
       </div>
     </article>

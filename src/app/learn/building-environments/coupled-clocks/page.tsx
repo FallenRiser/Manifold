@@ -20,8 +20,7 @@ export default function CoupledClocks() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 22 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Coupled clocks</>}
         intro={<>Nothing in this world runs at one speed. The helicopter acts every step, the fire moves every second
           step, the wind shifts every thirtieth. The last three pages proved each system correct on its own. This page is
@@ -394,8 +393,8 @@ standing by, the four worlds are the same fire: same cells burnt, same wind at e
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-helicopter", label: <>← The helicopter: logistics as a system</> }}
-          next={{ href: "/learn/building-environments/a-grid-you-can-vectorise", label: <>A grid you can vectorise →</> }}
+          prev={{ href: "/learn/building-environments/the-helicopter", label: "The helicopter: logistics as a system" }}
+          next={{ href: "/learn/building-environments/a-grid-you-can-vectorise", label: "A grid you can vectorise" }}
         />
       </div>
     </article>

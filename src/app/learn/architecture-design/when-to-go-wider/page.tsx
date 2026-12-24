@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhenToGoWiderPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Width", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>When to go wider</>}
         intro={<>The width plateau showed you when more width stops helping. This page gives you
           the other side: the diagnostic rule for when width is the right thing to increase, when
@@ -274,8 +271,8 @@ export default function WhenToGoWiderPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/the-width-plateau", label: <>← The width plateau</> }}
-          next={{ href: "/learn/architecture-design/what-depth-buys", label: <>Next up · What depth buys →</> }}
+          prev={{ href: "/learn/architecture-design/the-width-plateau", label: "The width plateau" }}
+          next={{ href: "/learn/architecture-design/what-depth-buys", label: "What depth buys" }}
         />
       </div>
     </article>

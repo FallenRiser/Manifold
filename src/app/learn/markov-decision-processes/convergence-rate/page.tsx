@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -13,7 +12,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ConvergenceRate() {
   const code = `import numpy as np
@@ -34,8 +32,7 @@ for g in (0.5, 0.9, 0.99, 1.0):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>How fast it converges</>}
         intro={<>We know iterative evaluation gets to <M>{String.raw`V^\pi`}</M> eventually. The practical question
           is <em>how many sweeps</em> — and the answer ties back to a number we already met. Convergence is
@@ -148,8 +145,8 @@ for g in (0.5, 0.9, 0.99, 1.0):
         />
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/reading-a-value-landscape", label: <>← Reading a value landscape</> }}
-          next={{ href: "/learn/markov-decision-processes/when-markov-breaks", label: <>Next chapter · When the Markov assumption breaks →</> }}
+          prev={{ href: "/learn/markov-decision-processes/reading-a-value-landscape", label: "Reading a value landscape" }}
+          next={{ href: "/learn/markov-decision-processes/when-markov-breaks", label: "When the Markov assumption breaks" }}
         />
       </div>
     </article>

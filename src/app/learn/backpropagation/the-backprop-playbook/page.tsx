@@ -16,8 +16,7 @@ export default function PlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "When gradients misbehave", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The backprop playbook</>}
         intro={<>The track compressed into a procedure. It is last on purpose: a checklist you can derive is a tool,
           and a checklist you cannot is something you abandon the first time your situation is not on it.</>}
@@ -182,8 +181,8 @@ export default function PlaybookPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/why-depth-was-hard", label: <>← Why depth was hard for twenty years</> }}
-          next={{ href: "/learn/backpropagation", label: <>Back to the track index →</> }}
+          prev={{ href: "/learn/backpropagation/why-depth-was-hard", label: "Why depth was hard for twenty years" }}
+          next={{ href: "/learn/activation-functions", label: "Activation functions", lead: "Next track:" }}
         />
       </div>
     </article>

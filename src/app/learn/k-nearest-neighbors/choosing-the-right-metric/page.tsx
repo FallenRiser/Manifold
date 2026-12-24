@@ -17,8 +17,7 @@ export default function ChoosingMetricPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Tier 2 · in practice", color: "var(--c-classification)" }]}
-        time="about 7 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>Choosing the right metric</>}
         intro={<>
           The distance chapter gave you the catalogue of metrics. This page is the decision: how to shortlist,
@@ -134,7 +133,10 @@ export default function ChoosingMetricPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/ties-and-class-imbalance", label: <>← Ties &amp; class imbalance</> }} next={{ href: "/learn/k-nearest-neighbors/feature-selection-and-weighting", label: <>Next up · Feature selection &amp; weighting →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/ties-and-class-imbalance", label: "Ties & class imbalance" }}
+          next={{ href: "/learn/k-nearest-neighbors/feature-selection-and-weighting", label: "Feature selection & weighting" }}
+        />
       </div>
     </article>
   );

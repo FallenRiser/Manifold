@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
@@ -39,8 +38,7 @@ export default function FeatureImportancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Feature importance &amp; reading a tree</>}
         intro={<>
           A tree&rsquo;s best-loved property is that you can <em>read</em> it. The trained model is a flowchart
@@ -138,8 +136,8 @@ for j in np.argsort(perm.importances_mean)[::-1]:
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/bias-and-variance-of-trees", label: <>← The bias–variance profile</> }}
-          next={{ href: "/learn/decision-trees/probabilities-and-calibration", label: <>Next up · Probabilities & calibration →</> }}
+          prev={{ href: "/learn/decision-trees/bias-and-variance-of-trees", label: "The bias–variance profile" }}
+          next={{ href: "/learn/decision-trees/probabilities-and-calibration", label: "Probabilities & calibration" }}
         />
       </div>
     </article>

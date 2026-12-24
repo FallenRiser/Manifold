@@ -42,8 +42,7 @@ export default function NormalityOfResidualsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Assumptions", color: "var(--warn)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Normality of residuals</>}
         intro={<>
           The most misunderstood assumption. Your predictors don't need to be
@@ -147,7 +146,10 @@ export default function NormalityOfResidualsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/homoscedasticity", label: <>← Homoscedasticity</> }} next={{ href: "/learn/linear-regression/multicollinearity", label: <>Next up · Multicollinearity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/homoscedasticity", label: "Homoscedasticity" }}
+          next={{ href: "/learn/linear-regression/multicollinearity", label: "Multicollinearity" }}
+        />
       </div>
     </article>
   );

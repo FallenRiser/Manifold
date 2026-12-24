@@ -38,8 +38,7 @@ export default function CaseTabularPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Case study"]}
         title={<>Case: boosting beats the forest</>}
         intro={<>
           Back to the forest-cover-type dataset — 25,000 map cells, 54 features, 7 forest types — where the{" "}
@@ -133,8 +132,8 @@ export default function CaseTabularPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/boosting/interpretation", label: <>← Interpreting a boosted model</> }}
-          next={{ href: "/learn/boosting/when-to-use", label: <>Next up · When to use boosting (and when not) →</> }}
+          prev={{ href: "/learn/boosting/interpretation", label: "Interpreting a boosted model" }}
+          next={{ href: "/learn/boosting/when-to-use", label: "When to use boosting (and when not)" }}
         />
       </div>
     </article>

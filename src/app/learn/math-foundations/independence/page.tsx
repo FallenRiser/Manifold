@@ -25,8 +25,7 @@ export default function CovariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 55 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Independence, covariance &amp; correlation</>}
         intro={<>Every point lies exactly on the curve <M>{r`y = x^2`}</M>. Know <M>x</M> and you know <M>y</M> to the last digit. And the correlation between them can be exactly
           zero.</>}
@@ -228,8 +227,8 @@ export default function CovariancePage() {
         <Practice accent={LIME} problems={COVARIANCE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/conditional-expectation", label: <>← Conditional expectation and variance</> }}
-          next={{ href: "/learn/math-foundations/gaussian", label: <>Next up · The Gaussian, up close →</> }}
+          prev={{ href: "/learn/math-foundations/conditional-expectation", label: "Conditional expectation and variance" }}
+          next={{ href: "/learn/math-foundations/gaussian", label: "The Gaussian, up close" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: put all pairwise covariances in a grid and you have the <Link href="/learn/pca/centering-and-covariance" style={link}>covariance matrix</Link> that PCA works on.

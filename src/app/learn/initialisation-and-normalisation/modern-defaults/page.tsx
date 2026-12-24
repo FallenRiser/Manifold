@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ModernDefaultsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The interaction", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The modern default, and when to deviate</>}
         intro={<>The last two pages explained why the three levers interact and why normalisation makes
           the system forgiving. The payoff is practical: there is a <strong>default stack</strong> that
@@ -176,8 +173,8 @@ export default function ModernDefaultsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/why-norm-reduces-sensitivity", label: <>← Why normalisation reduces init sensitivity</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/the-playbook", label: <>Next up · The init &amp; norm playbook →</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/why-norm-reduces-sensitivity", label: "Why normalisation reduces init sensitivity" }}
+          next={{ href: "/learn/initialisation-and-normalisation/the-playbook", label: "The init & norm playbook" }}
         />
       </div>
     </article>

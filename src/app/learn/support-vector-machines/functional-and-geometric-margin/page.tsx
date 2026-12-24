@@ -20,9 +20,8 @@ export default function FunctionalGeometricMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 11 minutes"
-        title={<>Two things called the margin</>}
+        chips={["Classification", "Core idea"]}
+        title={<>Functional &amp; geometric margin</>}
         intro={<>The last page said the SVM picks the boundary with the most room around it. To
           turn that into something a solver can maximise you have to say what &ldquo;room&rdquo;
           means as a number — and the obvious first attempt is not a distance at all. It can be
@@ -287,11 +286,8 @@ export default function FunctionalGeometricMarginPage() {
       </div>
 
       <PrevNext
-        prev={{ label: "A boundary with room to spare", href: "/learn/support-vector-machines" }}
-        next={{
-          label: "The maximum-margin hyperplane",
-          href: "/learn/support-vector-machines/the-maximum-margin-hyperplane",
-        }}
+        prev={{ href: "/learn/support-vector-machines", label: "A boundary with room to spare" }}
+        next={{ href: "/learn/support-vector-machines/the-maximum-margin-hyperplane", label: "The maximum-margin hyperplane" }}
       />
     </article>
   );

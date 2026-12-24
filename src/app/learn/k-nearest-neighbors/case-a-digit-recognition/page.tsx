@@ -32,8 +32,7 @@ export default function CaseADigitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: "Case study", color: "var(--c-classification)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Case study"]}
         title={<>Case A: handwritten digit recognition</>}
         intro={<>
           The demo that made k-NN famous: recognise handwritten digits from pixels alone, no feature
@@ -118,7 +117,10 @@ export default function CaseADigitsPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/k-nn-vs-k-means", label: <>← k-NN vs k-means</> }} next={{ href: "/learn/k-nearest-neighbors/case-b-recommendation", label: <>Next up · Case B: recommendation →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/k-nn-vs-k-means", label: "k-NN vs k-means (the name trap)" }}
+          next={{ href: "/learn/k-nearest-neighbors/case-b-recommendation", label: "Case B: recommendation & collaborative filtering" }}
+        />
       </div>
     </article>
   );

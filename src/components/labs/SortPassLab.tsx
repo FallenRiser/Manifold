@@ -39,7 +39,7 @@ function run(kind: Sort, list: number[]): Pass[] {
 }
 const wrongPairs = (v: number[]) => v.reduce((s, a, i) => s + v.slice(i + 1).filter((b) => b < a).length, 0);
 
-export function SortPassLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function SortPassLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [kind, setKind] = useState<Sort>("selection");
   const [list, setList] = useState(0);
   const [k, setK] = useState(1);

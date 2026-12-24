@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -11,7 +10,7 @@ import { MaxBiasLab } from "@/components/labs/MaxBiasLab";
 export const metadata = {
   title: "Double Q-learning — Manifold",
   description:
-    "The fix for maximization bias: keep two independent value estimates and let one pick the best action while the other values it. Decoupling selection from evaluation removes the optimism — and this exact idea powers Double DQN.",
+    "The fix for maximisation bias: keep two independent value estimates and let one pick the best action while the other values it. Decoupling selection from evaluation removes the optimism — and this exact idea powers Double DQN.",
 };
 
 const GOLD = "var(--c-rl)";
@@ -33,10 +32,9 @@ for n in (2, 10, 40):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Double Q-learning</>}
-        intro={<>Maximization bias came from one noisy table doing two jobs — <em>choosing</em> the best action and{" "}
+        intro={<>Maximisation bias came from one noisy table doing two jobs — <em>choosing</em> the best action and{" "}
           <em>valuing</em> it. The fix is almost too simple: keep two tables, and on each update let one choose while
           the other values. That single decoupling erases the optimism, and the very same trick rescued deep
           Q-learning years later.</>}
@@ -85,7 +83,7 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
           prompt="On Sutton's bias MDP (going 'left' is worse, but its value is noisy), what will plain Q-learning and Double Q-learning do early on?"
           options={[
             "Both immediately avoid 'left'",
-            "Q-learning is fooled into strongly preferring 'left' for many episodes (maximization bias); Double Q-learning tracks the optimal ~5% from the start",
+            "Q-learning is fooled into strongly preferring 'left' for many episodes (maximisation bias); Double Q-learning tracks the optimal ~5% from the start",
             "Double Q-learning prefers 'left' more, being more complex",
           ]}
           nudge="Locked in. The overestimated max makes 'left' look great to Q-learning; the decoupled estimate isn't fooled."
@@ -103,7 +101,7 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
           accent={GOLD}
           tryThis={<>Press <strong>Run experiment</strong>. The red curve (Q-learning) spikes well above the dashed
             optimal line — for dozens of episodes it wrongly picks the bad &ldquo;left&rdquo; action more than half
-            the time, purely from maximization bias — then slowly recovers as its estimates sharpen. The gold curve
+            the time, purely from maximisation bias — then slowly recovers as its estimates sharpen. The gold curve
             (Double Q-learning) hugs the optimal <M>{String.raw`5\%`}</M> throughout. Raise the run count to smooth
             the curves.</>}
           insight={<>Same environment, same exploration; the only difference is whether one noisy table both selects
@@ -114,7 +112,7 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
         </LabFrame>
 
         <Callout color={GOLD} title={<>Why this matters beyond gridworlds</>}>
-          Maximization bias does not go away with neural networks — it gets <em>worse</em>, because a function
+          Maximisation bias does not go away with neural networks — it gets <em>worse</em>, because a function
           approximator&rsquo;s value errors are correlated across actions. <strong>Double DQN</strong> ported this
           exact idea to deep RL: use the online network to <em>select</em> the greedy next action and the slower
           target network to <em>evaluate</em> it. It was one of the most impactful single-line changes in the
@@ -150,7 +148,7 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
                 normalises by the summed weights, trading a vanishing bias for a huge variance reduction.</>,
             },
             {
-              q: <>What causes maximization bias, and how does Double Q-learning remove it?</>,
+              q: <>What causes maximisation bias, and how does Double Q-learning remove it?</>,
               options: [
                 "Too small a learning rate; Double Q-learning raises it",
                 "Using one noisy estimate to both SELECT and EVALUATE the best action overestimates (E[max] ≥ max E); Double Q-learning uses two estimates — one to select, one to evaluate — so the evaluation is unbiased",
@@ -165,8 +163,8 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
         />
 
         <PrevNext
-          prev={{ href: "/learn/learning/maximization-bias", label: <>← Maximization bias</> }}
-          next={{ href: "/learn/learning/n-step-returns", label: <>Next · n-step returns →</> }}
+          prev={{ href: "/learn/learning/maximization-bias", label: "Maximisation bias" }}
+          next={{ href: "/learn/learning/n-step-returns", label: "n-step returns" }}
         />
       </div>
     </article>

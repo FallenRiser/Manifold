@@ -46,8 +46,7 @@ export default function BeautifulGradientPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 9 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The beautiful gradient</>}
         intro={<>
           Time to train the thing. You brace for a chain-rule slog — sigmoid inside a log inside a
@@ -98,7 +97,7 @@ export default function BeautifulGradientPage() {
           data, same convex bowl, different answers. Neither is broken. By default sklearn
           doesn&rsquo;t minimise pure log loss — it minimises log loss{" "}
           <strong>plus an L2 penalty</strong> on the weights (<code>C=1.0</code>), quietly pulling
-          them toward zero. Regularization is so consistently useful for logistic regression that
+          them toward zero. Regularisation is so consistently useful for logistic regression that
           the most popular library in the world <em>turns it on without asking</em>. Both models
           score 88.7% on training data; the shrunken one tends to hold up better on data it
           hasn&rsquo;t seen (here: 88% on the held-out test set, log loss 0.289).
@@ -118,12 +117,12 @@ export default function BeautifulGradientPage() {
           tolerance check or an iteration cap calls it. One caveat worth filing: if your classes
           are <em>perfectly separable</em>, unpenalised weights never stop growing — the model can
           always add confidence for free, and the &ldquo;minimum&rdquo; is off at infinity.
-          (Regularization fixes it; the practice-tier page on perfect separation tells that story.)
+          (Regularisation fixes it; the practice-tier page on perfect separation tells that story.)
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/log-loss", label: <>← Log loss</> }}
-          next={{ href: "/learn/logistic-regression/thresholds-and-the-confusion-matrix", label: <>Next up · Thresholds & the confusion matrix →</> }}
+          prev={{ href: "/learn/logistic-regression/log-loss", label: "Log loss" }}
+          next={{ href: "/learn/logistic-regression/thresholds-and-the-confusion-matrix", label: "Thresholds & the confusion matrix" }}
         />
       </div>
     </article>

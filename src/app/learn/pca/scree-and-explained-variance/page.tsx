@@ -17,8 +17,7 @@ export default function ScreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Practitioner"]}
         title={<>The scree plot &amp; explained variance</>}
         intro={<>PCA hands you as many components as you have features. The eigenvalues tell you which ones matter.
           Plot them in descending order and the shape of that plot — the classic &ldquo;scree&rdquo; — is the single
@@ -70,8 +69,8 @@ export default function ScreePage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/reconstruction", label: <>← Reconstruction &amp; what you drop</> }}
-          next={{ href: "/learn/pca/choosing-k", label: <>Next up · Choosing k in practice →</> }}
+          prev={{ href: "/learn/pca/reconstruction", label: "Reconstruction & what you drop" }}
+          next={{ href: "/learn/pca/choosing-k", label: "Choosing k in practice" }}
         />
       </div>
     </article>

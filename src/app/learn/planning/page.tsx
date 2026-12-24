@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
-import { PLANNING_DONE, PLANNING_TOTAL } from "@/lib/planningTrack";
 import { GridRow } from "@/components/figures/planning/GridField";
 import { V_STAR, PI_STAR } from "@/components/figures/planning/data.generated";
 
@@ -18,14 +17,7 @@ export default function PlanningHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Reinforcement learning", color: GOLD },
-          {
-            label: PLANNING_DONE >= PLANNING_TOTAL ? `Complete · ${PLANNING_TOTAL} pages` : `${PLANNING_DONE} of ${PLANNING_TOTAL} pages`,
-            color: GOLD,
-          },
-        ]}
-        time="the second RL track"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Planning with a <em>map</em></>}
         intro={<>The last track handed you a superpower and stopped short of using it. You can now say exactly what
           any way of behaving is worth — but not yet how to find the <em>best</em> way. This track takes that final
@@ -89,7 +81,7 @@ export default function PlanningHub() {
           <li><strong>The planning problem</strong> — prediction versus control, and the two levers (evaluation and improvement) the whole track pulls.</li>
           <li><strong>Policy iteration</strong> — the evaluate-then-improve loop, why it must reach the optimum, and how astonishingly few steps it takes.</li>
           <li><strong>Value iteration</strong> — collapse evaluation to a single sweep, know when to stop, and read the plan off the values.</li>
-          <li><strong>One loop, many schedules</strong> — generalized policy iteration, asynchronous updates, prioritized sweeping, and the dial between the two algorithms.</li>
+          <li><strong>One loop, many schedules</strong> — generalised policy iteration, asynchronous updates, prioritised sweeping, and the dial between the two algorithms.</li>
           <li><strong>The limits of planning</strong> — the cost of a sweep, the curse of dimensionality, and the ideas (real-time DP, sampling) that lead out of the table.</li>
         </ul>
 
@@ -112,8 +104,8 @@ export default function PlanningHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/the-throughline", label: <>← Finish: the MDP throughline</> }}
-          next={{ href: "/learn/planning/prediction-vs-control", label: <>Start · Prediction vs control →</> }}
+          prev={{ href: "/learn/markov-decision-processes", label: "Markov decision processes" }}
+          next={{ href: "/learn/planning/prediction-vs-control", label: "Prediction vs control" }}
         />
       </div>
     </article>

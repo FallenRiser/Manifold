@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { GridHeatmap } from "@/components/figures/arch/ArchFigures";
 import { GRID, GRID_DEPTHS, GRID_WIDTHS } from "@/components/figures/arch/data";
@@ -18,11 +18,7 @@ export default function ThePlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Putting it together", color: CORAL },
-          { label: "Tier 2 · practitioner", color: CORAL },
-        ]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The architecture playbook</>}
         intro={
           <>
@@ -190,8 +186,8 @@ export default function ThePlaybookPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/sensible-defaults", label: <>&larr; Sensible starting points</> }}
-          next={{ href: "/learn/architecture-design/when-its-not-architecture", label: <>Next up &middot; When the architecture is not the problem &rarr;</> }}
+          prev={{ href: "/learn/architecture-design/sensible-defaults", label: "Sensible starting points" }}
+          next={{ href: "/learn/architecture-design/when-its-not-architecture", label: "When the architecture is not the problem" }}
         />
       </div>
     </article>

@@ -88,8 +88,7 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 14 minutes"
+        chips={["Classification", "Practitioner"]}
         title={<>When to use an SVM</>}
         intro={<>Nineteen pages built the SVM from a single idea, a boundary with room to spare, up
           to a tuned, calibrated, multi-class model. This last page covers two situations you will
@@ -309,14 +308,8 @@ export default function Page() {
       </div>
 
       <PrevNext
-        prev={{
-          label: "SVM vs logistic regression vs forest",
-          href: "/learn/support-vector-machines/svm-vs-logistic-regression-vs-forest",
-        }}
-        next={{
-          label: "Capstone · Message routing",
-          href: "/learn/message-routing-capstone",
-        }}
+        prev={{ href: "/learn/support-vector-machines/svm-vs-logistic-regression-vs-forest", label: "SVM vs logistic regression vs forest" }}
+        next={{ href: "/learn/message-routing-capstone", label: "The message-routing capstone", lead: "Next track:" }}
       />
     </article>
   );

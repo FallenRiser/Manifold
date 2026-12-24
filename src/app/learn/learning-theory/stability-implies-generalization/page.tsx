@@ -3,9 +3,9 @@ import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 
 export const metadata = {
-  title: "Stability implies generalization — Manifold",
+  title: "Stability implies generalisation — Manifold",
   description:
-    "The theorem that makes stability more than an intuition: a β-stable algorithm has expected generalization gap at most β, proved by a symmetry argument that fits in a paragraph. It also explains early stopping, bagging, and why ridge works.",
+    "The theorem that makes stability more than an intuition: a β-stable algorithm has expected generalisation gap at most β, proved by a symmetry argument that fits in a paragraph. It also explains early stopping, bagging, and why ridge works.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -15,18 +15,17 @@ export default function StabilityGeneralizationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 7 minutes"
-        title={<>Stability implies generalization</>}
+        chips={["Learning theory", "Theory"]}
+        title={<>Stability implies generalisation</>}
         intro={<>One theorem, one short proof, and a satisfying amount of practice explained. This is the cleanest
-          argument in the track — no growth functions, no symmetrization, no supremum over a class.</>}
+          argument in the track — no growth functions, no symmetrisation, no supremum over a class.</>}
       />
 
       <div className="lesson">
         <h2>The theorem</h2>
         <p>
           If <M>{String.raw`\mathcal A`}</M> has uniform stability <M>{String.raw`\beta`}</M>, then its expected
-          generalization gap is at most <M>{String.raw`\beta`}</M>:
+          generalisation gap is at most <M>{String.raw`\beta`}</M>:
         </p>
         <MathBlock>{String.raw`\Big|\, \mathbb E_S\big[R(\mathcal A(S)) - \hat R_S(\mathcal A(S))\big] \,\Big| \;\le\; \beta`}</MathBlock>
         <p>
@@ -68,7 +67,7 @@ export default function StabilityGeneralizationPage() {
             <M>{String.raw`z_i`}</M>. Same distribution, different names.
           </p>
           <p>
-            <strong>Step 4 — subtract.</strong> The generalization gap is now the difference between two
+            <strong>Step 4 — subtract.</strong> The generalisation gap is now the difference between two
             expectations of the <em>same loss at the same point</em> <M>{String.raw`z_i`}</M>, differing only in
             whether the algorithm was trained on a sample containing <M>{String.raw`z_i`}</M> or one where it was
             replaced:
@@ -81,7 +80,7 @@ export default function StabilityGeneralizationPage() {
             most <M>{String.raw`\beta`}</M>. <M>{String.raw`\blacksquare`}</M>
           </p>
           <p>
-            No union bound, no capacity, no supremum. The whole argument is: <strong>generalization is the
+            No union bound, no capacity, no supremum. The whole argument is: <strong>generalisation is the
             difference between testing on a point you trained on and one you didn&rsquo;t, and stability is exactly
             the statement that this difference is small.</strong> The two concepts are almost the same thing, seen
             from two directions — which is why the proof can be this short.
@@ -91,8 +90,8 @@ export default function StabilityGeneralizationPage() {
         <h2>Plugging in ridge regression</h2>
         <p>
           Ridge has stability <M>{String.raw`\beta = O(1/(\lambda n))`}</M>, so the theorem immediately gives an
-          expected generalization gap of <M>{String.raw`O(1/(\lambda n))`}</M> — and notice what it doesn&rsquo;t
-          contain. There is no dimension <M>d</M>. Ridge regression with a fixed penalty generalizes at a rate
+          expected generalisation gap of <M>{String.raw`O(1/(\lambda n))`}</M> — and notice what it doesn&rsquo;t
+          contain. There is no dimension <M>d</M>. Ridge regression with a fixed penalty generalises at a rate
           governed by <M>{String.raw`\lambda n`}</M> <em>however many features you have</em>, which the VC bound —
           scaling as <M>{String.raw`\sqrt{d/n}`}</M> — flatly fails to predict.
         </p>
@@ -119,9 +118,9 @@ export default function StabilityGeneralizationPage() {
             derives from the correlation formula.
           </li>
           <li>
-            <strong>Differential privacy implies generalization.</strong> A differentially private algorithm is by
+            <strong>Differential privacy implies generalisation.</strong> A differentially private algorithm is by
             definition insensitive to any single record — which is a stability condition. So privacy guarantees
-            hand you generalization guarantees for free, a connection that founded the field of adaptive data
+            hand you generalisation guarantees for free, a connection that founded the field of adaptive data
             analysis and is the principled answer to the leaderboard problem from{" "}
             <Link href="/learn/learning-theory/the-union-bound-argument" style={link}>chapter one</Link>.
           </li>
@@ -137,8 +136,8 @@ export default function StabilityGeneralizationPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/algorithmic-stability", label: <>← Algorithmic stability</> }}
-          next={{ href: "/learn/learning-theory/when-the-bounds-break", label: <>Next up · When the bounds break →</> }}
+          prev={{ href: "/learn/learning-theory/algorithmic-stability", label: "Algorithmic stability" }}
+          next={{ href: "/learn/learning-theory/when-the-bounds-break", label: "When the bounds break" }}
         />
       </div>
     </article>

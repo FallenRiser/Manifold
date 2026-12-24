@@ -43,8 +43,7 @@ print("value iteration and 1-sweep policy iteration agree:", np.allclose(Va, Vb)
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Theory", color: GOLD }]}
-        time="about 7 minutes"
+        chips={["Reinforcement learning", "Theory"]}
         title={<>Value iteration is <em>truncated</em> policy iteration</>}
         intro={<>The two algorithms look like rivals — one solves a linear system each round, the other just takes a
           max. But they are the same algorithm seen at two settings. Value iteration is exactly policy iteration with
@@ -112,7 +111,7 @@ print("value iteration and 1-sweep policy iteration agree:", np.allclose(Va, Vb)
         <Callout color={GOLD} title={<>Why this unification matters</>}>
           Once you see value iteration and policy iteration as one algorithm at two settings, you stop memorising two
           methods and start reasoning about one trade-off. Every dynamic-programming variant — asynchronous updates,
-          prioritized sweeping, modified policy iteration, even the model-free methods of the next track — is a
+          prioritised sweeping, modified policy iteration, even the model-free methods of the next track — is a
           choice about <em>which states to back up, in what order, and how thoroughly before improving.</em> That is
           the single lens the rest of the track uses.
         </Callout>
@@ -134,8 +133,8 @@ print("value iteration and 1-sweep policy iteration agree:", np.allclose(Va, Vb)
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/planning/value-iteration", label: <>← Value iteration</> }}
-          next={{ href: "/learn/planning/knowing-when-to-stop", label: <>Next · Knowing when to stop →</> }}
+          prev={{ href: "/learn/planning/value-iteration", label: "Value iteration" }}
+          next={{ href: "/learn/planning/knowing-when-to-stop", label: "Knowing when to stop" }}
         />
       </div>
     </article>

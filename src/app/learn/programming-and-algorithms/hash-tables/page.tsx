@@ -20,7 +20,7 @@ export const metadata = {
     "Turn a key into its own address and stop searching. What to do when two keys want the same slot, why clusters grow, how many looks a nearly full table costs, and why deleting needs care. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -28,8 +28,7 @@ export default function HashTablesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Core idea"]}
         title={<>Hash tables</>}
         intro={<>You hand in ticket 417 and the attendant walks straight to hook 417. No searching. Now the tickets have nine digits, and there are still only 1,000
           hooks. What then?</>}
@@ -64,7 +63,7 @@ export default function HashTablesPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>An open-addressing table has 100 slots, and 90 are full. Suppose every look is equally likely to land anywhere. About how many looks does the next key
             need?</>}
           options={["about 2", "about 10", "about 45", "about 90"]}
@@ -72,12 +71,12 @@ export default function HashTablesPage() {
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Put in all nine keys with &ldquo;next slot&rdquo;. Then switch to the keys that want the same slots, and compare the three rules.</>}
           insight={<>With mixed keys the rules hardly differ in a table this small. With keys that want the same slots, &ldquo;next slot&rdquo; builds one long block, and every newcomer
             that touches it has to walk to its end and makes it longer. The other two rules jump out of the crowd.</>}
         >
-          <ProbeLab accent={SKY} />
+          <ProbeLab accent={IRIS} />
         </LabFrame>
 
         <h2>Why a block of full slots keeps growing</h2>
@@ -118,7 +117,7 @@ export default function HashTablesPage() {
           </table>
         </div>
 
-        <Callout color={SKY} title="Deleting leaves a marker, not a hole">
+        <Callout color={IRIS} title="Deleting leaves a marker, not a hole">
           <p style={{ marginBottom: 0 }}>
             With open addressing, a free slot tells a search to give up. So if you empty a slot in the middle of a block, keys stored beyond it can&rsquo;t be found any more, though
             they&rsquo;re still there. Leave a &ldquo;deleted&rdquo; marker instead. Searches walk past it, and a new key may take the place. Chaining doesn&rsquo;t have this problem.
@@ -225,7 +224,7 @@ export default function HashTablesPage() {
           trap={<>Answering 1/6 because six slots are free. The <em>first</em> slot is spread evenly, not the last.</>}
         />
 
-        <Proof title="where 1/(1 − α) comes from" color={SKY}>
+        <Proof title="where 1/(1 − α) comes from" color={IRIS}>
           <p>
             Put <M>n</M> keys in <M>m</M> slots, and let the looks for a new key visit the slots in a random order. Let <M>X</M> be the number of looks until the first free slot. It takes more than{" "}
             <M>i</M> looks exactly when the first <M>i</M> slots are all full:
@@ -246,7 +245,7 @@ export default function HashTablesPage() {
 
         <Quiz
           title="Checkpoint · structures"
-          accent={SKY}
+          accent={IRIS}
           questions={[
             { q: <>You&rsquo;re checking brackets and need the one that was opened last and isn&rsquo;t closed yet. What do you keep them in?</>, options: ["a queue", "a stack", "a heap"], answer: 1, explain: <>Last in, first out. A queue would hand you the oldest bracket, and a heap the smallest thing, whatever that means for brackets.</> },
             { q: <>Orders keep arriving, and you often want every order between 10 and 20 euros, from cheap to dear. Which fits best?</>, options: ["a hash table", "a heap", "a balanced search tree"], answer: 2, explain: <>A search tree keeps the order and can skip whole branches outside the range. Hashing scatters the prices, and a heap only knows the cheapest.</> },
@@ -259,11 +258,11 @@ export default function HashTablesPage() {
           Filling in tables until something shows up is the trap. Ask what doesn&rsquo;t depend on the details: which keys must have come first, how many pairs there are, which slots end up full.
           Then a small count settles it.
         </p>
-        <Practice accent={SKY} problems={HASH_PROBLEMS} />
+        <Practice accent={IRIS} problems={HASH_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/heaps", label: <>← Heaps</> }}
-          next={{ href: "/learn/programming-and-algorithms/linear-and-binary-search", label: <>Next up · Linear and binary search →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/heaps", label: "Heaps" }}
+          next={{ href: "/learn/programming-and-algorithms/linear-and-binary-search", label: "Linear and binary search" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           A <Link href="/learn/naive-bayes/naive-bayes-for-text" style={link}>text classifier that counts words</Link> does one table update for every word it reads. That&rsquo;s why training it is so

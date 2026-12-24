@@ -15,8 +15,7 @@ export default function KRRSolutionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in depth", color: "var(--c-regression)" }]}
-        time="about 7 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The kernel ridge solution</>}
         intro={<>
           Everything so far collapses into a remarkably compact algorithm. Kernel ridge regression fits with a
@@ -107,7 +106,10 @@ export default function KRRSolutionPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/kernels-as-similarity", label: <>← Kernels as similarity</> }} next={{ href: "/learn/kernel-ridge-regression/solving-the-linear-system", label: <>Next up · Solving the linear system →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/kernels-as-similarity", label: "Kernels as similarity" }}
+          next={{ href: "/learn/kernel-ridge-regression/solving-the-linear-system", label: "Solving the linear system" }}
+        />
       </div>
     </article>
   );

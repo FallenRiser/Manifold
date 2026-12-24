@@ -6,15 +6,14 @@ import { LessonHeader, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "What is clustering? — Manifold",
   description:
-    "Clustering finds structure in unlabeled data: groups of points that belong together. k-Means is the canonical algorithm — here's the intuition, interactively.",
+    "Clustering finds structure in unlabelled data: groups of points that belong together. k-Means is the canonical algorithm — here's the intuition, interactively.",
 };
 
 export default function KMeansHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Unsupervised", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Core idea"]}
         title={<>What is clustering?</>}
         intro={<>
           Linear regression had an answer key — every row came with a target to predict. Clustering
@@ -81,7 +80,10 @@ export default function KMeansHubPage() {
           and why that monotonic drop guarantees convergence.
         </p>
 
-        <PrevNext prev={{ href: "/learn/linear-regression", label: <>← Linear regression</> }} next={{ href: "/learn/k-means/the-unsupervised-landscape", label: <>Next up · The unsupervised landscape →</> }} />
+        <PrevNext
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/k-means/the-unsupervised-landscape", label: "The unsupervised landscape" }}
+        />
       </div>
     </article>
   );

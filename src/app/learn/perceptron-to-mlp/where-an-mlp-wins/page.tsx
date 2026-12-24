@@ -18,8 +18,7 @@ export default function WhereMlpWinsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What networks are and are not", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Where an MLP <em>wins</em></>}
         intro={<>Two real experiments that disagree. On one, a network is worth thirty-seven accuracy points over a
           linear model. On the other, two-tenths of one point. Understanding what separates them is more useful than
@@ -212,8 +211,8 @@ for name, model in [("baseline", DummyClassifier(strategy="most_frequent")),
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/many-equivalent-solutions", label: <>← Universal approximation</> }}
-          next={{ href: "/learn/perceptron-to-mlp/where-an-mlp-loses", label: <>Next up · Where an MLP loses →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/many-equivalent-solutions", label: "There is no single best set of weights" }}
+          next={{ href: "/learn/perceptron-to-mlp/where-an-mlp-loses", label: "Where an MLP loses" }}
         />
       </div>
     </article>

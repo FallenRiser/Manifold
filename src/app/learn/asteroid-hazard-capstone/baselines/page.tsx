@@ -15,8 +15,7 @@ export default function BaselinesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 4 · Lock the harness", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>Baselines: the number to beat</>}
         intro={<>
           The harness is locked: PR-AUC on a grouped split. The last thing to fix before the first real model is the{" "}
@@ -83,8 +82,8 @@ export default function BaselinesPage() {
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/the-split", label: <>← The split: the leakage trap</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/logistic", label: <>Next up · Logistic regression →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/the-split", label: "The split: the leakage trap" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/logistic", label: "Logistic regression" }}
         />
       </div>
     </article>

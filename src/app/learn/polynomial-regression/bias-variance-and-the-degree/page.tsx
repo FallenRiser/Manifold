@@ -16,8 +16,7 @@ export default function BiasVarianceDegreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }]}
-        time="about 9 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Bias–variance &amp; the degree</>}
         intro={<>
           Every knob in this track — polynomial degree, number of RBF bumps, number of knots — is really the same
@@ -128,8 +127,8 @@ export default function BiasVarianceDegreePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/polynomial-regression/natural-and-smoothing-splines", label: <>← Natural &amp; smoothing splines</> }}
-          next={{ href: "/learn/polynomial-regression/choosing-the-number-of-bases", label: <>Next up · Choosing the number of bases →</> }}
+          prev={{ href: "/learn/polynomial-regression/natural-and-smoothing-splines", label: "Natural & smoothing splines" }}
+          next={{ href: "/learn/polynomial-regression/choosing-the-number-of-bases", label: "Choosing the number of bases" }}
         />
       </div>
     </article>

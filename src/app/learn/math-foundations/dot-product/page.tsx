@@ -18,8 +18,7 @@ export default function DotProductPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
+        chips={["Linear algebra", "Core idea"]}
         title={<>The dot product &amp; projection</>}
         intro={<>If one operation deserves to be called the heartbeat of machine learning, it&rsquo;s the dot product.
           It takes two vectors and returns a single number that measures how much they point the same way — and from
@@ -76,15 +75,15 @@ export default function DotProductPage() {
 
         <Callout color={LIME} title={<>Every linear prediction is a dot product</>}>
           A linear model computes <M>{String.raw`\hat y = \mathbf{w}\cdot\mathbf{x} + b`}</M> — the dot product of a
-          weight vector with a feature vector. Cosine similarity for text and recommendations is a normalized dot
+          weight vector with a feature vector. Cosine similarity for text and recommendations is a normalised dot
           product. A single neuron computes a dot product then bends it. Learn to read{" "}
           <M>{String.raw`\mathbf{w}^\top\mathbf{x}`}</M> as &ldquo;how much <M>{String.raw`\mathbf x`}</M> points the
           way <M>{String.raw`\mathbf w`}</M> cares about&rdquo; and linear models become transparent.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/norms", label: <>← Norms &amp; distance</> }}
-          next={{ href: "/learn/math-foundations/matrices", label: <>Next up · Matrices as transformations →</> }}
+          prev={{ href: "/learn/math-foundations/norms", label: "Norms & distance" }}
+          next={{ href: "/learn/math-foundations/matrices", label: "Matrices as transformations" }}
         />
       </div>
     </article>

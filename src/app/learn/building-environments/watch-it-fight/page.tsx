@@ -17,8 +17,7 @@ export default function WatchItFight() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 10 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Watch it fight</>}
         intro={<>Two hundred wins from two hundred duels is a number. A probe saying it brute-forces the held windups
           rather than waiting them out is a better number. Neither is the same as watching it, so here it is — the
@@ -186,8 +185,8 @@ export default function WatchItFight() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/what-it-learned-about-delayed-attacks", label: <>← What it learned about delayed attacks</> }}
-          next={{ href: "/learn/building-environments/sim-vs-the-real-game", label: <>Sim vs the real game →</> }}
+          prev={{ href: "/learn/building-environments/what-it-learned-about-delayed-attacks", label: "What it learned about delayed attacks" }}
+          next={{ href: "/learn/building-environments/a-harder-fight", label: "A harder fight" }}
         />
       </div>
     </article>

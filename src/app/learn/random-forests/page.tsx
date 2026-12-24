@@ -4,7 +4,6 @@ import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { RANDOM_FORESTS_DONE, RANDOM_FORESTS_TOTAL } from "@/lib/randomForestsTrack";
 
 export const metadata = {
   title: "Bagging & random forests — Manifold",
@@ -18,11 +17,7 @@ export default function RandomForestsHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Trees & ensembles", color: TREES },
-          { label: RANDOM_FORESTS_DONE >= RANDOM_FORESTS_TOTAL ? `Complete · ${RANDOM_FORESTS_TOTAL} pages` : `In progress · ${RANDOM_FORESTS_DONE} of ${RANDOM_FORESTS_TOTAL} pages`, color: "var(--c-neural)" },
-        ]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Averaging trees</>}
         intro={<>
           A single decision tree, you learned, is <em>low bias but high variance</em> — flexible enough to fit
@@ -104,8 +99,8 @@ export default function RandomForestsHubPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees", label: <>← Decision trees</> }}
-          next={{ href: "/learn/random-forests/bagging", label: <>Next up · Bagging: training on bootstraps →</> }}
+          prev={{ href: "/learn/decision-trees", label: "Decision trees" }}
+          next={{ href: "/learn/random-forests/bagging", label: "Bagging: training on bootstraps" }}
         />
       </div>
     </article>

@@ -6,6 +6,11 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
+export const metadata = {
+  title: "The line of best fit — Manifold",
+  description: "Drag a line through a handful of house prices until it fits, and see what \"best\" means before any formula turns up.",
+};
+
 export default function LineOfBestFitPage() {
   const fromScratch = `import numpy as np
 
@@ -49,8 +54,7 @@ print(f"R²:  {r2_score(y, y_hat):.3f}")`;
     <article>
       {/* page header */}
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>The line of best fit</>}
         intro={<>
           You already do this in your head all the time. Today we&rsquo;ll just slow it down and
@@ -172,7 +176,10 @@ print(f"R²:  {r2_score(y, y_hat):.3f}")`;
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
 
-        <PrevNext prev={{ href: "/learn/linear-regression/what-a-model-really-is", label: <>← What a model really is</> }} next={{ href: "/learn/linear-regression/what-is-error", label: <>Next up · What is error? →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/what-a-model-really-is", label: "What a model really is" }}
+          next={{ href: "/learn/linear-regression/what-is-error", label: "What is error?" }}
+        />
       </div>
     </article>
   );

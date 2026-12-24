@@ -14,35 +14,34 @@ export default function KMediansModesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Variants", color: "var(--c-metrics)" }]}
-        time="about 5 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>k-medians & k-modes</>}
         intro={<>
-          Once you see k-means as &ldquo;assign to nearest center, recompute center,&rdquo; the recipe generalises.
-        Change <em>what the center is</em> and you get a new algorithm tuned for a different kind of data.
+          Once you see k-means as &ldquo;assign to nearest centre, recompute centre,&rdquo; the recipe generalises.
+        Change <em>what the centre is</em> and you get a new algorithm tuned for a different kind of data.
         </>}
       />
 
       <div className="lesson">
         <h2>The pattern</h2>
         <p>
-          The center should be whatever point minimises the distance used. That single principle links the
+          The centre should be whatever point minimises the distance used. That single principle links the
           whole family:
         </p>
         <ul style={ul}>
-          <li><strong>k-means:</strong> squared Euclidean (L2²) → center is the <em>mean</em>.</li>
-          <li><strong>k-medians:</strong> Manhattan (L1) → center is the <em>median</em>.</li>
-          <li><strong>k-modes:</strong> categorical mismatch → center is the <em>mode</em>.</li>
-          <li><strong>k-medoids:</strong> any distance → center is the most central <em>member</em>.</li>
+          <li><strong>k-means:</strong> squared Euclidean (L2²) → centre is the <em>mean</em>.</li>
+          <li><strong>k-medians:</strong> Manhattan (L1) → centre is the <em>median</em>.</li>
+          <li><strong>k-modes:</strong> categorical mismatch → centre is the <em>mode</em>.</li>
+          <li><strong>k-medoids:</strong> any distance → centre is the most central <em>member</em>.</li>
         </ul>
-        <p>In every case the assign/update loop is structurally identical — only the distance and the center formula change.</p>
+        <p>In every case the assign/update loop is structurally identical — only the distance and the centre formula change.</p>
 
         <h2>k-medians — robust by L1</h2>
         <p>
           k-medians minimises the sum of <strong>absolute</strong> distances, and the point that does that
           per coordinate is the <strong>median</strong>. Because the median ignores how far outliers are
           (only their count and side), k-medians is far less sensitive to extreme values than k-means —
-          a different route to robustness than k-medoids, via the L1 norm rather than restricting centers
+          a different route to robustness than k-medoids, via the L1 norm rather than restricting centres
           to real points. It&rsquo;s a natural choice when your features are heavy-tailed.
         </p>
 
@@ -62,7 +61,7 @@ export default function KMediansModesPage() {
         <h2>k-modes — built for categories</h2>
         <p>
           For purely categorical data (colour, country, product), distance becomes a count of mismatched
-          attributes and the center becomes the <strong>mode</strong> — the most frequent value in each
+          attributes and the centre becomes the <strong>mode</strong> — the most frequent value in each
           attribute across the cluster&rsquo;s members. This sidesteps the one-hot trap entirely: no fractional
           centroids, no warped distances. Its mixed-data sibling <strong>k-prototypes</strong> combines
           k-means on numeric features with k-modes on categorical ones, the practical default for real
@@ -73,14 +72,17 @@ export default function KMediansModesPage() {
           All of these inherit k-means&rsquo; strengths (simple, fast-ish, scalable) and its core weakness
             (local minima, sensitivity to initialisation, you still pick k). They don&rsquo;t fix the{" "}
             <em>shape</em> assumption — that needs GMM, DBSCAN, or spectral clustering. What they fix is the
-            mismatch between the <em>center definition</em> and your <em>data type</em>. Match the variant
+            mismatch between the <em>centre definition</em> and your <em>data type</em>. Match the variant
             to your data, then seed it with the same k-means++ idea.
         </Callout>
 
         <h2>Mean vs. median vs. mode update</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/k-medoids", label: <>← k-medoids (PAM)</> }} next={{ href: "/learn/k-means/fuzzy-c-means", label: <>Next up · Fuzzy c-means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/by-hand", label: "k-means & k-medoids by hand" }}
+          next={{ href: "/learn/k-means/fuzzy-c-means", label: "Fuzzy c-means" }}
+        />
       </div>
     </article>
   );

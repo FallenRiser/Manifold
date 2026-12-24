@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -19,8 +18,7 @@ export default function CapacityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Making it learn", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Capacity you can see</>}
         intro={<>&ldquo;How many hidden units?&rdquo; is the first question everyone asks and the last one any
           course answers. Here is the empirical shape of the answer on one honest problem — which will not give you
@@ -164,8 +162,8 @@ export default function CapacityPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/the-training-loop", label: <>← The training loop</> }}
-          next={{ href: "/learn/perceptron-to-mlp/what-can-go-wrong", label: <>Next up · What can go wrong →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/the-training-loop", label: "The training loop" }}
+          next={{ href: "/learn/perceptron-to-mlp/what-can-go-wrong", label: "What can go wrong" }}
         />
       </div>
     </article>

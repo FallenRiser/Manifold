@@ -7,10 +7,10 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 // Pages with an href are built; the rest are the planned roadmap (greyed).
 export const REG_TRACK: TrackChapter[] = [
   {
-    title: "Why regularize",
+    title: "Why regularise",
     tier: 1,
     pages: [
-      { title: "Why regularize?", href: "/learn/regularized-regression" },
+      { title: "Why regularise?", href: "/learn/regularized-regression" },
       { title: "Overfitting & the bias–variance tradeoff", href: "/learn/regularized-regression/overfitting-and-bias-variance" },
       { title: "Shrinkage: the core idea", href: "/learn/regularized-regression/shrinkage-the-core-idea" },
       { title: "Penalty vs constraint: two views", href: "/learn/regularized-regression/penalty-vs-constraint" },
@@ -22,6 +22,7 @@ export const REG_TRACK: TrackChapter[] = [
     pages: [
       { title: "Ridge regression", href: "/learn/regularized-regression/ridge-regression" },
       { title: "The closed-form solution", href: "/learn/regularized-regression/the-closed-form-solution" },
+      { title: "Several features and ridge, by hand", href: "/learn/regularized-regression/ridge-by-hand" },
       { title: "The shrinkage effect & coefficient paths", href: "/learn/regularized-regression/shrinkage-effect-and-paths" },
       { title: "Ridge & multicollinearity", href: "/learn/regularized-regression/ridge-and-multicollinearity" },
       { title: "Choosing λ", href: "/learn/regularized-regression/choosing-lambda" },
@@ -33,7 +34,7 @@ export const REG_TRACK: TrackChapter[] = [
     pages: [
       { title: "The Lasso", href: "/learn/regularized-regression/the-lasso" },
       { title: "Why L1 creates sparsity", href: "/learn/regularized-regression/why-l1-creates-sparsity" },
-      { title: "The regularization path", href: "/learn/regularized-regression/the-regularization-path" },
+      { title: "The regularisation path", href: "/learn/regularized-regression/the-regularization-path" },
       { title: "Lasso for feature selection", href: "/learn/regularized-regression/lasso-for-feature-selection" },
       { title: "Solving the Lasso", href: "/learn/regularized-regression/solving-the-lasso" },
     ],
@@ -51,7 +52,7 @@ export const REG_TRACK: TrackChapter[] = [
     title: "Using it in practice",
     tier: 2,
     pages: [
-      { title: "Standardize first", href: "/learn/regularized-regression/standardize-first" },
+      { title: "Standardise first", href: "/learn/regularized-regression/standardize-first" },
       { title: "Cross-validating the penalty", href: "/learn/regularized-regression/cross-validating-the-penalty" },
       { title: "The full path & warm starts", href: "/learn/regularized-regression/the-full-path-and-warm-starts" },
       { title: "Ridge vs Lasso vs Elastic-net: which when", href: "/learn/regularized-regression/which-when" },

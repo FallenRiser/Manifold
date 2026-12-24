@@ -15,8 +15,7 @@ export default function DimReductionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Clustering after dimensionality reduction</>}
         intro={<>
           k-Means leans entirely on Euclidean distance, and Euclidean distance quietly stops being useful
@@ -98,7 +97,10 @@ export default function DimReductionPage() {
         <h2>PCA → k-means pipeline</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/categorical-and-mixed-data", label: <>← Categorical &amp; mixed data</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/categorical-and-mixed-data", label: "Categorical & mixed data" }}
+          next={{ href: "/learn/k-means/non-spherical-clusters", label: "Non-spherical clusters" }}
+        />
       </div>
     </article>
   );

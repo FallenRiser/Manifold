@@ -17,8 +17,7 @@ export default function ReluPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The ReLU family", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>ReLU, and what it bought</>}
         intro={<>After twenty years of carefully shaped sigmoidal curves, the function that unlocked deep learning
           was <M>{String.raw`\max(0, z)`}</M>. It is worth understanding exactly what that bought, because it is not
@@ -167,8 +166,8 @@ export default function ReluPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/what-depth-did", label: <>← What depth did to both</> }}
-          next={{ href: "/learn/activation-functions/dying-relu", label: <>Next up · Dying ReLU →</> }}
+          prev={{ href: "/learn/activation-functions/what-depth-did", label: "What depth did to both" }}
+          next={{ href: "/learn/activation-functions/dying-relu", label: "Dying ReLU" }}
         />
       </div>
     </article>

@@ -19,8 +19,7 @@ export default function TheGapRevisitedPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The gap", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The train&ndash;test gap, revisited</>}
         intro={<>The architecture track named this number when it taught you to read a learning curve.
           This track is going to close it. Before we can, we need to be precise about what it is, what a
@@ -216,8 +215,8 @@ export default function TheGapRevisitedPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation", label: <>&#8592; What regularisation is for</> }}
-          next={{ href: "/learn/nn-regularisation/capacity-and-generalisation", label: <>Next up &middot; Capacity, complexity, and generalisation &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation", label: "What regularisation is for" }}
+          next={{ href: "/learn/nn-regularisation/capacity-and-generalisation", label: "Capacity, complexity, and generalisation" }}
         />
       </div>
     </article>

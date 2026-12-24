@@ -12,7 +12,7 @@ const f1 = (v: number) => Math.round(v * 10) / 10;
 const spot = (i: number, R: number) => ({ x: f1(130 + R * Math.sin((i * Math.PI) / 3)), y: f1(118 - R * Math.cos((i * Math.PI) / 3)) });
 const START = { taken: 2, size: 3 };
 
-export function RingLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function RingLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [{ taken, size }, set] = useState(START);
   const [spare, setSpare] = useState(false);
   const room = spare ? M - 1 : M;

@@ -29,8 +29,7 @@ export default function TheTrainingLoop() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 20 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>The training loop, line by line</>}
         intro={<>The world is finished and eleven hand-written players have been scored against it. What actually
           trains on it is about forty lines. This page writes them out — one gradient step in plain numpy that you can
@@ -220,8 +219,8 @@ python scripts/boss_train.py bench`}</pre>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/curriculum-one-move-then-the-set", label: <>← Curriculum: one move, then the set</> }}
-          next={{ href: "/learn/building-environments/training-the-duellist", label: <>Training the duellist →</> }}
+          prev={{ href: "/learn/building-environments/curriculum-one-move-then-the-set", label: "Curriculum: one move, then the set" }}
+          next={{ href: "/learn/building-environments/training-the-duellist", label: "Training the duellist" }}
         />
       </div>
     </article>

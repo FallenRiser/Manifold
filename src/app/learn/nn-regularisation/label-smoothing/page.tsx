@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LabelSmoothingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Early stopping and data augmentation", color: CORAL }, { label: "Tier 3 · theory", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Label smoothing and mixup</>}
         intro={<>The regularisers so far act on the model or the inputs. These two act on the{" "}
           <strong>targets</strong>. Both attack the same failure — a network trained to be{" "}
@@ -230,8 +227,8 @@ export default function LabelSmoothingPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/data-augmentation", label: <>← Data augmentation</> }}
-          next={{ href: "/learn/nn-regularisation/interactions", label: <>Next up · The interaction between techniques →</> }}
+          prev={{ href: "/learn/nn-regularisation/data-augmentation", label: "Data augmentation" }}
+          next={{ href: "/learn/nn-regularisation/interactions", label: "The interaction between techniques" }}
         />
       </div>
     </article>

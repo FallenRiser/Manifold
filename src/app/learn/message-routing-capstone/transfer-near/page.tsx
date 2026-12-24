@@ -74,8 +74,7 @@ export default function TransferNearPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 7 · Conclude & transfer", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 7 · Conclude & transfer"]}
         title={<>Transfer test I (near): a spam folder for text messages</>}
         intro={<>
           A new dataset, close to the old one: short English texts, two classes instead of twenty. Run the Playbook on it
@@ -287,8 +286,8 @@ export default function TransferNearPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/takeaways`, label: <>← Verdict, playbook &amp; notebook</> }}
-          next={{ href: `${R}/transfer-far`, label: <>Transfer test II (far) →</> }}
+          prev={{ href: "/learn/message-routing-capstone/takeaways", label: "Verdict, playbook & notebook" }}
+          next={{ href: "/learn/message-routing-capstone/transfer-far", label: "Transfer test II (far)" }}
         />
       </div>
     </article>

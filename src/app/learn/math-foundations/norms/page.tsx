@@ -17,8 +17,7 @@ export default function NormsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
+        chips={["Linear algebra", "Core idea"]}
         title={<>Norms &amp; distance</>}
         intro={<>How &ldquo;big&rdquo; is a vector, and how far apart are two of them? The answer isn&rsquo;t unique —
           there&rsquo;s a whole family of norms, and which one you pick changes what your model prefers. This is one of
@@ -59,7 +58,7 @@ export default function NormsPage() {
 
         <h2>Why the choice matters in ML</h2>
         <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
-          <li><strong>L2</strong> defines squared-error loss and <Link href="/learn/regularized-regression" style={link}>ridge</Link> regularization — it shrinks all weights smoothly.</li>
+          <li><strong>L2</strong> defines squared-error loss and <Link href="/learn/regularized-regression" style={link}>ridge</Link> regularisation — it shrinks all weights smoothly.</li>
           <li><strong>L1</strong> defines <Link href="/learn/regularized-regression" style={link}>lasso</Link>: its pointed diamond drives some weights exactly to zero, producing sparse, feature-selecting models.</li>
           <li><strong>L∞</strong> and worst-case norms appear in robustness and in the <Link href="/learn/math-foundations/hoeffding" style={link}>concentration bounds</Link> later in this track.</li>
         </ul>
@@ -72,8 +71,8 @@ export default function NormsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/basis-and-dimension", label: <>← Basis and dimension</> }}
-          next={{ href: "/learn/math-foundations/dot-product", label: <>Next up · The dot product &amp; projection →</> }}
+          prev={{ href: "/learn/math-foundations/basis-and-dimension", label: "Basis and dimension" }}
+          next={{ href: "/learn/math-foundations/dot-product", label: "The dot product & projection" }}
         />
       </div>
     </article>

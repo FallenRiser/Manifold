@@ -29,7 +29,7 @@ export const LOG_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "Coefficients, odds ratios & effect size", href: "/learn/logistic-regression/coefficients-odds-ratios-effect-size" },
-      { title: "Standardize before you compare", href: "/learn/logistic-regression/standardize-before-you-compare" },
+      { title: "Standardise before you compare", href: "/learn/logistic-regression/standardize-before-you-compare" },
       { title: "Statistical significance of coefficients", href: "/learn/logistic-regression/statistical-significance-of-coefficients" },
     ],
   },
@@ -37,7 +37,7 @@ export const LOG_TRACK: TrackChapter[] = [
     title: "Making it work in practice",
     tier: 2,
     pages: [
-      { title: "Regularized logistic regression", href: "/learn/logistic-regression/regularized-logistic-regression" },
+      { title: "Regularised logistic regression", href: "/learn/logistic-regression/regularized-logistic-regression" },
       { title: "Class imbalance & class weights", href: "/learn/logistic-regression/class-imbalance-and-class-weights" },
       { title: "Feature engineering for linear boundaries", href: "/learn/logistic-regression/feature-engineering-for-linear-boundaries" },
       { title: "When perfect separation breaks everything", href: "/learn/logistic-regression/when-perfect-separation-breaks-everything" },
@@ -49,6 +49,7 @@ export const LOG_TRACK: TrackChapter[] = [
     pages: [
       { title: "Softmax & multinomial logistic regression", href: "/learn/logistic-regression/softmax-and-multinomial" },
       { title: "One-vs-rest & one-vs-one", href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one" },
+      { title: "Logistic regression by hand", href: "/learn/logistic-regression/by-hand" },
     ],
   },
   {
@@ -68,6 +69,7 @@ export const LOG_TRACK: TrackChapter[] = [
       { title: "Convexity of the log-loss objective", href: "/learn/logistic-regression/convexity-of-log-loss" },
       { title: "Logistic regression as a GLM", href: "/learn/logistic-regression/logistic-regression-as-a-glm" },
       { title: "The generative twin: naive Bayes & LDA", href: "/learn/logistic-regression/generative-twin-naive-bayes-lda" },
+      { title: "Linear discriminants", href: "/learn/logistic-regression/linear-discriminants" },
     ],
   },
   {

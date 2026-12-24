@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -48,8 +47,7 @@ for n in (1, 2, 4, 8, 16):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 8 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>n-step returns</>}
         intro={<>TD and Monte Carlo have felt like rivals — bootstrap after one step, or wait for the whole return.
           They are really the two ends of a single dial. n-step returns bootstrap after <em>n</em> real rewards, and
@@ -136,8 +134,8 @@ n=16  (~ Monte Carlo):  RMS = 0.435`}</CodeOutput>
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning/double-q-learning", label: <>← Double Q-learning</> }}
-          next={{ href: "/learn/learning/eligibility-traces", label: <>Next · Eligibility traces →</> }}
+          prev={{ href: "/learn/learning/double-q-learning", label: "Double Q-learning" }}
+          next={{ href: "/learn/learning/eligibility-traces", label: "Eligibility traces" }}
         />
       </div>
     </article>

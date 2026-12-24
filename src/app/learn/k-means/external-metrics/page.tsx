@@ -15,8 +15,7 @@ export default function ExternalMetricsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>External metrics (ARI, NMI)</>}
         intro={<>
           Sometimes you <em>do</em> have true labels — a benchmark dataset, or a held-out gold standard.
@@ -60,7 +59,7 @@ export default function ExternalMetricsPage() {
           chance-correction is what makes ARI trustworthy.
         </p>
 
-        <h2>Normalized Mutual Information</h2>
+        <h2>Normalised mutual information</h2>
         <p>
           NMI takes an information-theory view: how much does knowing the cluster tell you about the true
           class? Mutual information <M>{String.raw`I(U; V)`}</M> captures shared information; dividing by the
@@ -101,7 +100,10 @@ export default function ExternalMetricsPage() {
             trust.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/internal-metrics", label: <>← Internal metrics</> }} next={{ href: "/learn/k-means/cluster-stability", label: <>Next up · Cluster stability →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/internal-metrics", label: "Internal metrics" }}
+          next={{ href: "/learn/k-means/cluster-stability", label: "Cluster stability" }}
+        />
       </div>
     </article>
   );

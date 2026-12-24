@@ -10,8 +10,7 @@ export default function LandscapePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 5 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>The classification landscape</>}
         intro={<>
           k-NN is the front door to <strong>classification</strong> — predicting a category rather than a
@@ -68,7 +67,7 @@ export default function LandscapePage() {
         </p>
 
         <Callout color="var(--c-classification)" title={<>Why this is the ideal first classifier</>}>
-          k-NN needs no optimization, no loss function, no gradient — nothing but a distance and a vote.
+          k-NN needs no optimisation, no loss function, no gradient — nothing but a distance and a vote.
             That makes the core concepts of classification (decision boundaries, the bias–variance
             trade-off, the role of features) visible in their purest form, before they get tangled up with
             training machinery. Master k-NN and you have a baseline every other classifier must beat.
@@ -79,7 +78,10 @@ export default function LandscapePage() {
           actually means. That&rsquo;s next.
         </p>
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors", label: <>← What is k-NN?</> }} next={{ href: "/learn/k-nearest-neighbors/similarity-and-distance", label: <>Next up · Similarity &amp; distance →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors", label: "What is k-NN?" }}
+          next={{ href: "/learn/k-nearest-neighbors/similarity-and-distance", label: "Similarity & distance" }}
+        />
       </div>
     </article>
   );

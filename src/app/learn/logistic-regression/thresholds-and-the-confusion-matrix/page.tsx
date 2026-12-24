@@ -16,8 +16,7 @@ export default function ThresholdsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 10 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Thresholds &amp; the confusion matrix</>}
         intro={<>
           Training is over — the model hands you a probability. But &ldquo;0.62&rdquo; approves no
@@ -115,7 +114,8 @@ export default function ThresholdsPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/the-beautiful-gradient", label: <>← The beautiful gradient</> }}
+          prev={{ href: "/learn/logistic-regression/the-beautiful-gradient", label: "The beautiful gradient" }}
+          next={{ href: "/learn/logistic-regression/coefficients-odds-ratios-effect-size", label: "Coefficients, odds ratios & effect size" }}
         />
       </div>
     </article>

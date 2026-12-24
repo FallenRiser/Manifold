@@ -34,8 +34,7 @@ export default function IntervalsCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Case study"]}
         title={<>Case: prediction intervals on housing</>}
         intro={<>
           The <Link href="/learn/random-forests/case-a-covertype" style={link}>covertype case</Link> showed a
@@ -135,8 +134,8 @@ export default function IntervalsCasePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/case-a-covertype", label: <>← Case: the forest as a default</> }}
-          next={{ href: "/map", label: <>Next family · Boosting, on the map →</> }}
+          prev={{ href: "/learn/random-forests/case-a-covertype", label: "Case: the forest as a default" }}
+          next={{ href: "/learn/boosting", label: "Boosting", lead: "Next track:" }}
         />
       </div>
     </article>

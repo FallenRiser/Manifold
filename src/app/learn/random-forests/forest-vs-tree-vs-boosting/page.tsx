@@ -25,8 +25,7 @@ export default function ComparisonPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Forest vs tree vs boosting</>}
         intro={<>
           Three ways to use decision trees, three different bets. Knowing which to reach for — and why — is the
@@ -125,8 +124,8 @@ export default function ComparisonPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/imbalanced-forests", label: <>← Imbalanced & weighted forests</> }}
-          next={{ href: "/learn/random-forests/regression-forests", label: <>Next up · Regression forests →</> }}
+          prev={{ href: "/learn/random-forests/imbalanced-forests", label: "Imbalanced & weighted forests" }}
+          next={{ href: "/learn/random-forests/regression-forests", label: "Regression forests" }}
         />
       </div>
     </article>

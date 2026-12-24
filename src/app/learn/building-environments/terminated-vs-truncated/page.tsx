@@ -22,8 +22,7 @@ export default function TerminatedVsTruncated() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 14 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Terminated vs truncated</>}
         intro={<>Every episode ends, and your environment has to say <em>how</em> it ended. It sounds like
           bookkeeping. It is not: the answer is fed straight into the learning update, and on our sailboat getting
@@ -187,8 +186,8 @@ zero at the buzzer       rounded the mark  77 / 200   mean finish 50.9 s`}</Code
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/the-reset-step-contract", label: <>← The reset/step contract</> }}
-          next={{ href: "/learn/building-environments/plan-parameterise-code-test-train", label: <>Next · Plan, parameterise, code, test, train →</> }}
+          prev={{ href: "/learn/building-environments/the-reset-step-contract", label: "The reset/step contract" }}
+          next={{ href: "/learn/building-environments/plan-parameterise-code-test-train", label: "Plan, parameterise, code, test, train" }}
         />
       </div>
     </article>
@@ -204,7 +203,3 @@ for bootstrap in (True, False):
     finish = f"{result['mean_time']:.1f} s" if result["mean_time"] else "   -  "
     print(f"{label:24s} rounded the mark {result['arrived']:3d} / 200   mean finish {finish}")`;
 
-const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--ink)" };
-const thR: React.CSSProperties = { ...th, textAlign: "right" };
-const td: React.CSSProperties = { padding: "8px 12px", color: "var(--muted)", lineHeight: 1.5 };
-const tdR: React.CSSProperties = { ...td, textAlign: "right", fontFamily: "ui-monospace, monospace" };

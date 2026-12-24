@@ -14,8 +14,7 @@ export default function CorrelatedImportancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Importance for correlated features</>}
         intro={<>
           Feature importance is the first thing people read off a forest, and correlated features quietly break{" "}
@@ -84,8 +83,8 @@ permutation:         x1 0.024   x2 0.372`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/isolation-forests", label: <>← Isolation forests</> }}
-          next={{ href: "/learn/random-forests/when-to-use", label: <>Next up · When to use a random forest →</> }}
+          prev={{ href: "/learn/random-forests/isolation-forests", label: "Isolation forests: anomaly detection" }}
+          next={{ href: "/learn/random-forests/when-to-use", label: "When to use a random forest" }}
         />
       </div>
     </article>

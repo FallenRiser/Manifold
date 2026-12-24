@@ -24,8 +24,7 @@ export default function PayingTheBoat() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 18 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Paying the boat: −1 per second, investigated</>}
         intro={<>The boat accepts three rewards, and the spec deliberately left the choice to measurement. This page
           tests the one most people write first, finds a result that looks like a dead end, and then does what you
@@ -231,8 +230,8 @@ test, table still learning:    rounded the mark 117   stuck in one cell for the 
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/sanity-agents", label: <>← Sanity agents, and a sailor who can&rsquo;t lose</> }}
-          next={{ href: "/learn/building-environments/what-the-boat-sees", label: <>Next · Designing what the boat sees →</> }}
+          prev={{ href: "/learn/building-environments/sanity-agents", label: "Sanity agents, and a sailor who can't lose" }}
+          next={{ href: "/learn/building-environments/what-the-boat-sees", label: "Designing what the boat sees" }}
         />
       </div>
     </article>
@@ -267,8 +266,3 @@ for keep in (False, True):
     label = "test, table still learning:" if keep else "test, table frozen:"
     print(f"{label:30s} rounded the mark {f:3d}   stuck in one cell for the final 50 s: {st:3d}")`;
 
-const th: React.CSSProperties = { textAlign: "left", padding: "8px 12px", fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--ink)" };
-const thR: React.CSSProperties = { ...th, textAlign: "right" };
-const td: React.CSSProperties = { padding: "8px 12px", color: "var(--muted)", lineHeight: 1.5 };
-const tdR: React.CSSProperties = { ...td, textAlign: "right", fontFamily: "ui-monospace, monospace", color: "var(--ink)" };
-const tdMono: React.CSSProperties = { ...td, fontFamily: "ui-monospace, monospace" };

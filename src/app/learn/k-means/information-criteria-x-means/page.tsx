@@ -15,8 +15,7 @@ export default function XMeansPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Information criteria (X-means)</>}
         intro={<>
           Every method so far sweeps <em>k</em> and judges afterward. X-means flips it: treat clustering as
@@ -105,7 +104,7 @@ export default function XMeansPage() {
           questions={[
             {
               q: "The elbow method gets ambiguous when…",
-              options: ["Clusters overlap or differ a lot in size — the bend smears into a gentle curve", "k exceeds 10", "The data has been standardized"],
+              options: ["Clusters overlap or differ a lot in size — the bend smears into a gentle curve", "k exceeds 10", "The data has been standardised"],
               answer: 0,
               explain: "A crisp elbow needs well-separated, similar clusters. Real data usually gives a rounded curve — which is why silhouette, the gap statistic and information criteria exist.",
             },
@@ -124,7 +123,10 @@ export default function XMeansPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/the-gap-statistic", label: <>← The gap statistic</> }} next={{ href: "/learn/k-means", label: <>Back to overview →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/the-gap-statistic", label: "The gap statistic" }}
+          next={{ href: "/learn/k-means/internal-metrics", label: "Internal metrics" }}
+        />
       </div>
     </article>
   );

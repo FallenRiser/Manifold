@@ -86,8 +86,7 @@ export default function WhenTheWorldChangesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 6 · Build the system around the model", color: "var(--c-metrics)" }]}
-        time="about 14 minutes"
+        chips={["Capstone", "Act 6 · Build the system around the model"]}
         title={<>When the world changes: a forum it has never seen, a subject that moves</>}
         intro={<>
           The router learned twenty forums from one stretch of 1993. This page changes both: a forum opens that the
@@ -285,8 +284,8 @@ export default function WhenTheWorldChangesPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/the-label-budget`, label: <>← The label budget</> }}
-          next={{ href: `${R}/takeaways`, label: <>Verdict, playbook &amp; notebook →</> }}
+          prev={{ href: "/learn/message-routing-capstone/the-label-budget", label: "The label budget" }}
+          next={{ href: "/learn/message-routing-capstone/takeaways", label: "Verdict, playbook & notebook" }}
         />
       </div>
     </article>

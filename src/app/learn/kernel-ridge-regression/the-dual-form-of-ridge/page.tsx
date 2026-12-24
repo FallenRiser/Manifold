@@ -12,8 +12,7 @@ export default function DualFormPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · from ridge to kernels", color: "var(--c-regression)" }]}
-        time="about 9 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>The dual form of ridge</>}
         intro={<>
           The kernel trick needs an algorithm written purely in inner products. Ridge regression doesn&rsquo;t look
@@ -119,7 +118,10 @@ export default function DualFormPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/kernel-ridge-regression/the-kernel-trick", label: <>← The kernel trick</> }} next={{ href: "/learn/kernel-ridge-regression/kernels-as-similarity", label: <>Next up · Kernels as similarity →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/kernel-ridge-regression/the-kernel-trick", label: "The kernel trick" }}
+          next={{ href: "/learn/kernel-ridge-regression/kernels-as-similarity", label: "Kernels as similarity" }}
+        />
       </div>
     </article>
   );

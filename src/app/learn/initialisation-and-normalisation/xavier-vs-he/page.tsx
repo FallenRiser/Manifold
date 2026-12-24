@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { GradRatioBars } from "@/components/figures/initNorm/GradRatioBars";
@@ -12,14 +11,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function XavierVsHePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The named initialisations", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Xavier vs He, measured</>}
         intro={<>You have the two formulas and the arguments behind them. Now put them head to head on
           the same network and read the numbers. The measurement tells a more honest story than either
@@ -214,8 +211,8 @@ export default function XavierVsHePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/he", label: <>&#8592; He / Kaiming</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/other-schemes", label: <>Next up &middot; Other schemes &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/he", label: "He / Kaiming" }}
+          next={{ href: "/learn/initialisation-and-normalisation/other-schemes", label: "Other schemes" }}
         />
       </div>
     </article>

@@ -90,7 +90,7 @@ export function SampleComplexityLab() {
           <line x1={X1 - 118} y1={Y1 + 10} x2={X1 - 104} y2={Y1 + 10} stroke={AGN} strokeWidth={2} />
           <text x={X1 - 100} y={Y1 + 13.5} fontSize={9.5} fill={AGN}>agnostic · 1/ε²</text>
           <line x1={X1 - 118} y1={Y1 + 23} x2={X1 - 104} y2={Y1 + 23} stroke={REAL} strokeWidth={2} />
-          <text x={X1 - 100} y={Y1 + 26.5} fontSize={9.5} fill="var(--muted)">realizable · 1/ε</text>
+          <text x={X1 - 100} y={Y1 + 26.5} fontSize={9.5} fill="var(--muted)">realisable · 1/ε</text>
         </g>
       </svg>
 
@@ -110,9 +110,9 @@ export function SampleComplexityLab() {
       </div>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12, alignItems: "center" }}>
-        <Metric label="realizable" value={Math.ceil(nR).toLocaleString()} sub="a perfect h exists" />
+        <Metric label="realisable" value={Math.ceil(nR).toLocaleString()} sub="a perfect h exists" />
         <Metric label="agnostic" value={Math.ceil(nA).toLocaleString()} accent={AGN} big />
-        <Metric label="the price of noise" value={`×${(nA / nR).toFixed(1)}`} sub="agnostic ÷ realizable" />
+        <Metric label="the price of noise" value={`×${(nA / nR).toFixed(1)}`} sub="agnostic ÷ realisable" />
       </div>
     </div>
   );

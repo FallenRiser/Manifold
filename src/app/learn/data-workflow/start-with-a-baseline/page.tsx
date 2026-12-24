@@ -10,7 +10,7 @@ export const metadata = {
     "A score means nothing on its own. Measured: 98.7% accuracy that is worth +0.04 over guessing, and an R² of −0.03 that proves the mean is a real competitor.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const LADDER: { rung: string; what: string; tells: string }[] = [
@@ -39,8 +39,7 @@ export default function BaselinePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
-        time="about 7 minutes"
+        chips={["The data workflow", "Practitioner"]}
         title={<>Start with a baseline</>}
         intro={<>&ldquo;The model gets 98.7% accuracy&rdquo; is not a result. It is half of one. Without the
           number that trivially-obtainable performance sits at, it carries no information at all.</>}
@@ -65,7 +64,7 @@ export default function BaselinePage() {
         </p>
 
         <GuessSlider
-          accent={SKY}
+          accent={AMBER}
           prompt={<>What does the majority-class baseline score on that imbalanced version?</>}
           min={0.5}
           max={1.0}
@@ -83,7 +82,7 @@ export default function BaselinePage() {
           scale.
         </p>
 
-        <Callout color={SKY} title={<>R² has its origin built in, and it is worth noticing why</>}>
+        <Callout color={AMBER} title={<>R² has its origin built in, and it is worth noticing why</>}>
           <M>{String.raw`R^2`}</M> is defined as the improvement over predicting the mean, so it is a metric with
           a baseline pre-subtracted — which is exactly why it feels more interpretable than RMSE. On the diabetes
           dataset the mean-predictor scores <strong>−0.0275</strong> under cross-validation (slightly negative,
@@ -98,7 +97,7 @@ export default function BaselinePage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {LADDER.map((l, i) => (
             <div key={l.rung} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: SKY, flexShrink: 0, width: 16 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: AMBER, flexShrink: 0, width: 16 }}>{i + 1}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)" }}>{l.rung}</div>
                 <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.55, marginTop: 2 }}>{l.what}</div>
@@ -142,8 +141,8 @@ export default function BaselinePage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/feature-engineering", label: <>← Feature engineering</> }}
-          next={{ href: "/learn/data-workflow/the-first-real-model", label: <>Next up · The first real model →</> }}
+          prev={{ href: "/learn/data-workflow/feature-engineering", label: "Feature engineering" }}
+          next={{ href: "/learn/data-workflow/the-first-real-model", label: "The first real model" }}
         />
       </div>
     </article>

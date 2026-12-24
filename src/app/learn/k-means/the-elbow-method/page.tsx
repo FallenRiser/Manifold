@@ -14,8 +14,7 @@ export default function ElbowMethodPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>The elbow method</>}
         intro={<>
           k-Means needs you to choose <em>k</em> up front — but the data rarely tells you outright. The
@@ -71,7 +70,10 @@ export default function ElbowMethodPage() {
         </p>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/k-means-plus-plus", label: <>← k-means++</> }} next={{ href: "/learn/k-means/silhouette-analysis", label: <>Next up · Silhouette analysis →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/k-means-plus-plus", label: "k-means++" }}
+          next={{ href: "/learn/k-means/silhouette-analysis", label: "Silhouette analysis" }}
+        />
       </div>
     </article>
   );

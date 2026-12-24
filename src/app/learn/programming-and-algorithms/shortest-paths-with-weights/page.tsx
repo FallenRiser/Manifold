@@ -19,7 +19,7 @@ export const metadata = {
     "The route with the fewest roads isn't always the quickest. Dijkstra's method as a table on paper, why one negative edge breaks it, the rounds that fix it, and which method to use when. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -27,8 +27,7 @@ export default function ShortestPathsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Graphs", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Graphs", "Core idea"]}
         title={<>Shortest paths with weights</>}
         intro={<>One slow road takes 45 minutes. Two fast ones take 10 each. Breadth-first search counts roads, so it sends you down the slow one. You need
           to count minutes.</>}
@@ -53,21 +52,21 @@ export default function ShortestPathsPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>That last step hides a condition. When could a place that&rsquo;s already settled still turn out to have a shorter route?</>}
           options={["Never", "When the graph has a loop", "When some edge costs less than 0", "When two routes tie"]}
           nudge="Locked in. Run the lab once, then switch one edge."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step through the first graph and predict each new row before it appears. Which number in the table gets improved after it was first written?
             Then make the edge from B to A cost −4 and do it again.</>}
           insight={<>C drops from 12 to 11 and T from 16 to 14, so a first number is only an offer. The number you <em>settle</em> is safe while no edge is
             negative. With −4, A is settled at 4 and the road through B that makes it 2 turns up too late. C and T were built on A, so they come out wrong as
             well.</>}
         >
-          <DijkstraLab accent={SKY} />
+          <DijkstraLab accent={IRIS} />
         </LabFrame>
 
         <h2>Reading routes out of the table</h2>
@@ -127,7 +126,7 @@ export default function ShortestPathsPage() {
           <M>{r`V^2`}</M> and the plain list is better.
         </p>
 
-        <Callout color={SKY} title="Reached is not settled">
+        <Callout color={IRIS} title="Reached is not settled">
           <p style={{ marginBottom: 0 }}>
             The first number written at a place is only the best route <em>so far</em>. It&rsquo;s final when the place becomes the smallest of all the unsettled
             ones, not when it&rsquo;s first reached. For the same reason, don&rsquo;t stop when the goal gets a number. Stop when the goal is settled.
@@ -216,7 +215,7 @@ export default function ShortestPathsPage() {
             avoid.</>}
         />
 
-        <Proof title="why a settled number is final" color={SKY}>
+        <Proof title="why a settled number is final" color={IRIS}>
           <p>
             Claim: when <M>u</M> is settled, <M>{r`d(u)`}</M> is its true distance, provided no edge is negative. Suppose that held for every place settled so
             far, and <M>u</M> is next.
@@ -244,11 +243,11 @@ export default function ShortestPathsPage() {
           Each of these can be done by listing routes, and there are always more than you&rsquo;d like. Ask what the distances from the two ends already tell you,
           or change what &ldquo;length&rdquo; means and keep the method, or walk the problem backwards.
         </p>
-        <Practice accent={SKY} problems={PATH_PROBLEMS} />
+        <Practice accent={IRIS} problems={PATH_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/topological-order", label: <>← Topological order</> }}
-          next={{ href: "/learn/programming-and-algorithms/all-pairs-shortest-paths", label: <>Next up · All pairs at once →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/topological-order", label: "Topological order" }}
+          next={{ href: "/learn/programming-and-algorithms/all-pairs-shortest-paths", label: "All pairs at once" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Relaxing everything in rounds comes back in reinforcement learning. <Link href="/learn/planning/value-iteration" style={link}>Value iteration</Link> does it to

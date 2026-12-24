@@ -11,8 +11,7 @@ export default function WhatIsErrorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Regression", "Beginner"]}
         title={<>What is error?</>}
         intro={<>
           Every prediction misses by a little. The gap between what the model says and what
@@ -112,7 +111,7 @@ export default function WhatIsErrorPage() {
             },
             {
               q: <>On the OLS best-fit line, the residuals sum to exactly zero. Why can&rsquo;t we use &ldquo;sum of residuals&rdquo; to judge how good a line is?</>,
-              options: ["Because it's too slow to compute", "Because positives and negatives cancel — a terrible line can also sum to zero", "Because residuals are unitless", "We can — that's exactly what OLS minimizes"],
+              options: ["Because it's too slow to compute", "Because positives and negatives cancel — a terrible line can also sum to zero", "Because residuals are unitless", "We can — that's exactly what OLS minimises"],
               answer: 1,
               explain: <>A line that misses wildly high on half the points and wildly low on the other half sums to zero too. That cancellation is the whole motivation for squaring, which is where the next chapter starts.</>,
             },
@@ -125,7 +124,10 @@ export default function WhatIsErrorPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression", label: <>← The line of best fit</> }} next={{ href: "/learn/linear-regression/the-cost-function", label: <>Next up · The cost function →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/linear-regression", label: "The line of best fit" }}
+          next={{ href: "/learn/linear-regression/the-cost-function", label: "The cost function" }}
+        />
       </div>
     </article>
   );

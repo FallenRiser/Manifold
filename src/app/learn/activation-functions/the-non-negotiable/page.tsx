@@ -18,8 +18,7 @@ export default function NonNegotiablePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "What an activation is for", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Non-linear, <em>or nothing</em></>}
         intro={<>Of everything this track will ask you to weigh — range, smoothness, cost, where the slope dies —
           exactly one property is not a trade-off. Get it wrong and you do not have a worse network. You have a
@@ -144,8 +143,8 @@ export default function NonNegotiablePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions", label: <>← Activation functions</> }}
-          next={{ href: "/learn/activation-functions/the-derivative-is-the-point", label: <>Next up · The derivative is the point →</> }}
+          prev={{ href: "/learn/activation-functions", label: "The curve is a design decision" }}
+          next={{ href: "/learn/activation-functions/the-derivative-is-the-point", label: "The derivative is the point" }}
         />
       </div>
     </article>

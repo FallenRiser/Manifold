@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { ARCH_DONE, ARCH_TOTAL } from "@/lib/architectureTrack";
 import { NetworkPair } from "@/components/figures/arch/NetworkDiagram";
 
 export const metadata = {
@@ -61,11 +60,7 @@ export default function ArchitectureDesignHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Neural networks", color: CORAL },
-          { label: ARCH_DONE >= ARCH_TOTAL ? `Complete · ${ARCH_TOTAL} pages` : `${ARCH_DONE} of ${ARCH_TOTAL} pages`, color: CORAL },
-        ]}
-        time="the family's fourth track"
+        chips={["Neural networks", "Core idea"]}
         title={<>Architecture is a search, <em>not a guess</em></>}
         intro={<>&ldquo;How many layers? How many neurons?&rdquo; is the question every learner asks first and
           every course answers last. This track answers it as a <strong>measurement</strong> rather than a
@@ -137,8 +132,8 @@ export default function ArchitectureDesignHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions", label: <>← Activation functions</> }}
-          next={{ href: "/learn/architecture-design/what-you-are-choosing", label: <>Start · What you are actually choosing →</> }}
+          prev={{ href: "/learn/activation-functions", label: "Activation functions" }}
+          next={{ href: "/learn/architecture-design/what-you-are-choosing", label: "What you are actually choosing" }}
         />
       </div>
     </article>

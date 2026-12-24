@@ -19,7 +19,7 @@ const insert = (t: Tree | undefined, k: number): Tree =>
   !t ? { v: String(k) } : k < Number(t.v) ? { ...t, l: insert(t.l, k) } : { ...t, r: insert(t.r, k) };
 const height = (t?: Tree): number => (t ? 1 + Math.max(height(t.l), height(t.r)) : -1);
 
-export function SearchTreeLab({ accent = "var(--c-metrics)" }: { accent?: string }) {
+export function SearchTreeLab({ accent = "var(--c-code)" }: { accent?: string }) {
   const [order, setOrder] = useState(ORDERS[0].order);
   const [want, setWant] = useState(9);
   const root = order.reduce<Tree | undefined>(insert, undefined);

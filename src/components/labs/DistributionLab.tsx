@@ -16,7 +16,7 @@ export function DistributionLab() {
   const [kind, setKind] = useState<Kind>("gaussian");
   const [p1, setP1] = useState(0);   // gaussian mu / exp rate / uniform b / binom p*10
   const [p2, setP2] = useState(1);   // gaussian sigma
-  const lime = "var(--c-fundamentals)";
+  const lime = "var(--fam, var(--c-fundamentals))";
 
   // per-distribution config produces: continuous curve pts OR discrete bars, plus mean/var/label
   let mean = 0, variance = 0, label = "", xr: [number, number] = [-5, 5];

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
 
@@ -23,8 +22,7 @@ export default function HyperparametersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>The hyperparameters</>}
         intro={<>
           Random forests have a reputation for working well out of the box, and it&rsquo;s deserved — the
@@ -83,8 +81,8 @@ export default function HyperparametersPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/feature-importance", label: <>← Feature importance in a forest</> }}
-          next={{ href: "/learn/random-forests/extra-trees", label: <>Next up · Extremely randomized trees →</> }}
+          prev={{ href: "/learn/random-forests/feature-importance", label: "Feature importance in a forest" }}
+          next={{ href: "/learn/random-forests/extra-trees", label: "Extremely randomised trees" }}
         />
       </div>
     </article>

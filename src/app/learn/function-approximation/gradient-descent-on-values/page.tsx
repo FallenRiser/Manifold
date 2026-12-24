@@ -19,8 +19,7 @@ export default function GradientDescentOnValues() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 11 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Gradient descent on values</>}
         intro={<>We have an objective and a measured optimum. Now the algorithm — and it is the one you already
           know from supervised learning, with a twist hiding in it. Following the derivation carefully is what
@@ -241,8 +240,8 @@ largest gap in any group: 0.0370`}</CodeOutput>
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/function-approximation/what-best-fit-means", label: <>← What &ldquo;best fit&rdquo; means now</> }}
-          next={{ href: "/learn/function-approximation/linear-function-approximation", label: <>Next · Linear function approximation →</> }}
+          prev={{ href: "/learn/function-approximation/what-best-fit-means", label: "What 'best fit' means now" }}
+          next={{ href: "/learn/function-approximation/linear-function-approximation", label: "Linear function approximation" }}
         />
       </div>
     </article>

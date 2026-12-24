@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { LessonHeader, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -14,7 +13,6 @@ export const metadata = {
 };
 
 const GOLD = "var(--c-rl)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function TheDiscountFactor() {
   const code = `import numpy as np
@@ -31,8 +29,7 @@ print("infinite +1 stream at gamma=0.9 ->", 1 / (1 - 0.9))   # 10.0`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: GOLD }]}
-        time="about 9 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>The discount factor</>}
         intro={<>We keep saying the agent maximises total reward — but if the task never ends, that total is an
           infinite sum, and &ldquo;maximise infinity&rdquo; is meaningless. The discount factor <M>γ</M> fixes
@@ -121,8 +118,8 @@ infinite +1 stream at gamma=0.9 -> 10.000000000000002`}</CodeOutput>
         </Proof>
 
         <PrevNext
-          prev={{ href: "/learn/markov-decision-processes/anatomy-of-an-mdp", label: <>← Anatomy of an MDP</> }}
-          next={{ href: "/learn/markov-decision-processes/the-return", label: <>Next · The return we maximise →</> }}
+          prev={{ href: "/learn/markov-decision-processes/anatomy-of-an-mdp", label: "Anatomy of an MDP" }}
+          next={{ href: "/learn/markov-decision-processes/the-return", label: "The return we maximise" }}
         />
       </div>
     </article>

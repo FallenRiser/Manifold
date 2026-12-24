@@ -18,8 +18,7 @@ export default function FramesHitboxes() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 15 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Frames, hitboxes and i-frames</>}
         intro={<>The moveset table says <code>heavy</code> is live on four frames. It does not say what live means.
           This page defines it — a hitbox here is a <em>reach</em> and an <em>arc</em>, and the boss&rsquo;s facing
@@ -168,8 +167,8 @@ export default function FramesHitboxes() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/a-moveset-as-a-state-machine", label: <>← A moveset as a state machine</> }}
-          next={{ href: "/learn/building-environments/stamina-and-the-perfect-guard-window", label: <>Stamina and the perfect-guard window →</> }}
+          prev={{ href: "/learn/building-environments/a-moveset-as-a-state-machine", label: "A moveset as a state machine" }}
+          next={{ href: "/learn/building-environments/stamina-and-the-perfect-guard-window", label: "Stamina and the perfect-guard window" }}
         />
       </div>
     </article>

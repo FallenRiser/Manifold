@@ -13,8 +13,7 @@ export default function WhenLassoStrugglesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>When the Lasso struggles</>}
         intro={<>
           Lasso is brilliant, but it has three specific weaknesses — and they show up together precisely in the
@@ -63,7 +62,10 @@ export default function WhenLassoStrugglesPage() {
         <h2>Watch Lasso flip on correlated features</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["The instability", "Elastic-net fix"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/solving-the-lasso", label: <>← Solving the Lasso</> }} next={{ href: "/learn/regularized-regression/elastic-net", label: <>Next up · Elastic-net: blending L1 &amp; L2 →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/solving-the-lasso", label: "Solving the Lasso" }}
+          next={{ href: "/learn/regularized-regression/elastic-net", label: "Elastic-net: blending L1 & L2" }}
+        />
       </div>
     </article>
   );

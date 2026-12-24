@@ -9,7 +9,7 @@ import MultiClassLab from "@/components/labs/MultiClassLab";
 const PINK = "var(--c-classification)";
 
 export const metadata = {
-  title: "Two sides at a time — Manifold",
+  title: "Multi-class: one-vs-one & one-vs-rest — Manifold",
   description:
     "How an SVM, which only ever separates two classes, handles ten: one-vs-rest and one-vs-one, what each costs, the class in the middle that one of them loses, and why a clean vote is not a confident one.",
 };
@@ -134,9 +134,8 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
-        time="about 15 minutes"
-        title={<>Two sides at a time</>}
+        chips={["Classification", "Practitioner"]}
+        title={<>Multi-class: one-vs-one &amp; one-vs-rest</>}
         intro={<>Everything on this track has had two classes, because an SVM is built to separate
           two: one side of the boundary or the other. Digits have ten. There are two standard ways
           to build a ten-way classifier out of two-way ones, and they differ in how many models
@@ -394,14 +393,8 @@ v_c(x) \;=\; \#\{\, c' \ne c \;:\; f_{c\,c'}(x) > 0 \,\}
       </div>
 
       <PrevNext
-        prev={{
-          label: "Choosing C and gamma",
-          href: "/learn/support-vector-machines/choosing-c-and-gamma",
-        }}
-        next={{
-          label: "Probabilities from an SVM",
-          href: "/learn/support-vector-machines/probabilities-from-an-svm",
-        }}
+        prev={{ href: "/learn/support-vector-machines/choosing-c-and-gamma", label: "Choosing C and gamma" }}
+        next={{ href: "/learn/support-vector-machines/probabilities-from-an-svm", label: "Probabilities from an SVM" }}
       />
     </article>
   );

@@ -55,6 +55,7 @@ export const PM_TRACK: TrackChapter[] = [
       { title: "The training loop", href: "/learn/perceptron-to-mlp/the-training-loop" },
       { title: "Capacity you can see", href: "/learn/perceptron-to-mlp/capacity-you-can-see" },
       { title: "What can go wrong", href: "/learn/perceptron-to-mlp/what-can-go-wrong" },
+      { title: "Networks by hand", href: "/learn/perceptron-to-mlp/by-hand" },
     ],
   },
   {

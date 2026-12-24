@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { MS_DONE, MS_TOTAL } from "@/lib/modelSelectionTrack";
 
 export const metadata = {
   title: "Model selection — Manifold",
@@ -43,11 +42,7 @@ export default function ModelSelectionHub() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Model selection", color: ORCHID },
-          { label: MS_DONE >= MS_TOTAL ? `Complete · ${MS_TOTAL} pages` : `${MS_DONE} of ${MS_TOTAL} pages`, color: ORCHID },
-        ]}
-        time="a pillar track"
+        chips={["Model selection", "Practitioner"]}
         title={<>Choosing among models</>}
         intro={<>You have six candidate models, four hyperparameters each, and one dataset. Picking the one with
           the best validation score sounds obviously correct, and it is one of the most reliable ways to fool
@@ -105,8 +100,8 @@ export default function ModelSelectionHub() {
         </p>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/model-selection/what-youre-choosing", label: <>Start · What you&rsquo;re actually choosing →</> }}
+          prev={{ href: "/learn/evaluation", label: "Evaluation and metrics" }}
+          next={{ href: "/learn/model-selection/what-youre-choosing", label: "What you're actually choosing" }}
         />
       </div>
     </article>

@@ -15,8 +15,7 @@ export default function BregmanPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }, { label: "Go deeper", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Clustering", "Theory"]}
         title={<>Bregman divergences</>}
         intro={<>
           One question has hovered over the whole track: why <em>the mean</em>? The deepest answer is that
@@ -77,7 +76,7 @@ export default function BregmanPage() {
         <MathBlock>{String.raw`\boldsymbol{\mu} = \arg\min_{c} \; \mathbb{E}\big[D_\phi(\mathbf{x}, c)\big] = \mathbb{E}[\mathbf{x}]`}</MathBlock>
         <p>
           The mean is optimal not because of Euclidean geometry specifically, but because the divergence is
-          Bregman. This means the <em>entire</em> k-means machinery — assign to nearest center, update to
+          Bregman. This means the <em>entire</em> k-means machinery — assign to nearest centre, update to
           the mean, monotone convergence — works unchanged for <strong>any</strong> Bregman divergence.
           That generalisation is <strong>Bregman clustering</strong>.
         </p>
@@ -85,7 +84,7 @@ export default function BregmanPage() {
         <Callout color="var(--c-clustering)" title={<>Why this is the satisfying ending</>}>
           It answers the &ldquo;why the mean?&rdquo; question at the root, and it converts the choice of distance
             into a modelling decision: pick the divergence that matches your data&rsquo;s noise, and the mean is
-            automatically the right center. Clustering histograms or distributions? Use KL — that&rsquo;s
+            automatically the right centre. Clustering histograms or distributions? Use KL — that&rsquo;s
             Bregman clustering with the entropy <M>{String.raw`\phi`}</M>, and the centroid is still just the
             average. k-Means was a special case of EM; here it&rsquo;s also a special case of Bregman clustering.
             Same algorithm, one rung more general.
@@ -94,7 +93,10 @@ export default function BregmanPage() {
         <h2>Same loop, swappable divergence</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-means/coordinate-descent", label: <>← Convergence as coordinate descent</> }} next={{ href: "/learn/k-means/when-to-use-k-means", label: <>Next up · When to use k-means →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/coordinate-descent", label: "Convergence as coordinate descent" }}
+          next={{ href: "/learn/k-means/when-to-use-k-means", label: "When to use k-means" }}
+        />
       </div>
     </article>
   );

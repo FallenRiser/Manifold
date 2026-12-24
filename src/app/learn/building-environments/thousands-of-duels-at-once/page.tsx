@@ -17,8 +17,7 @@ export default function ThousandsOfDuels() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Practitioner", color: GOLD }]}
-        time="about 13 minutes"
+        chips={["Reinforcement learning", "Practitioner"]}
         title={<>Thousands of duels at once</>}
         intro={<>Every environment eventually gets asked to go faster. World 2 answered by turning its fire into array
           arithmetic and stepping sixty-four fires at a time. This world was asked the same question, measured the same
@@ -163,8 +162,8 @@ export default function ThousandsOfDuels() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/what-the-agent-sees", label: <>← What the agent sees: vectors or pixels</> }}
-          next={{ href: "/learn/building-environments/scripted-players-and-a-difficulty-dial", label: <>Scripted players and a difficulty dial →</> }}
+          prev={{ href: "/learn/building-environments/what-the-agent-sees", label: "What the agent sees: vectors or pixels" }}
+          next={{ href: "/learn/building-environments/scripted-players-and-a-difficulty-dial", label: "Scripted players and a difficulty dial" }}
         />
       </div>
     </article>

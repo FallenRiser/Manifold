@@ -7,18 +7,17 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 export const metadata = {
   title: "Shrinkage: the core idea — Manifold",
   description:
-    "All of regularization is one idea: pull the coefficients toward zero. Smaller coefficients mean a smoother, more stable model — and, surprisingly, a biased estimate can beat the unbiased one.",
+    "All of regularisation is one idea: pull the coefficients toward zero. Smaller coefficients mean a smoother, more stable model — and, surprisingly, a biased estimate can beat the unbiased one.",
 };
 
 export default function ShrinkagePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Core idea"]}
         title={<>Shrinkage: the core idea</>}
         intro={<>
-          Strip regularization down to its essence and it&rsquo;s a single word: <strong>shrinkage</strong>. Pull
+          Strip regularisation down to its essence and it&rsquo;s a single word: <strong>shrinkage</strong>. Pull
         the coefficients toward zero. Everything else — Ridge, Lasso, elastic-net — is a variation on how.
         </>}
       />
@@ -45,7 +44,7 @@ export default function ShrinkagePage() {
           </li>
           <li>
             <strong>Robust to correlated features.</strong> When features are collinear, OLS coefficients can
-            explode into huge canceling values. Shrinkage keeps them bounded and sane.
+            explode into huge cancelling values. Shrinkage keeps them bounded and sane.
           </li>
         </ul>
 
@@ -86,7 +85,10 @@ export default function ShrinkagePage() {
         <RidgeShrinkageLab />
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/overfitting-and-bias-variance", label: <>← Overfitting &amp; the bias–variance tradeoff</> }} next={{ href: "/learn/regularized-regression/penalty-vs-constraint", label: <>Next up · Penalty vs constraint: two views →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/overfitting-and-bias-variance", label: "Overfitting & the bias–variance tradeoff" }}
+          next={{ href: "/learn/regularized-regression/penalty-vs-constraint", label: "Penalty vs constraint: two views" }}
+        />
       </div>
     </article>
   );

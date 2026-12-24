@@ -18,8 +18,7 @@ export default function WindMoistureAndSlope() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
-        time="about 24 minutes"
+        chips={["Reinforcement learning", "Core idea"]}
         title={<>Wind, moisture and slope</>}
         intro={<>Last page&rsquo;s fire burned on a dry, calm, flat map, because we switched three things off to test the
           rule on its own. This page switches them back on, one at a time. Each one is a single multiplier on the chance
@@ -453,8 +452,8 @@ with wind, moisture and slope, nobody flying, the fire burns 157.5 of 256 cells`
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/building-environments/fire-as-a-cellular-automaton", label: <>← Fire as a cellular automaton</> }}
-          next={{ href: "/learn/building-environments/the-helicopter", label: <>Next · The helicopter: logistics as a system →</> }}
+          prev={{ href: "/learn/building-environments/fire-as-a-cellular-automaton", label: "Fire as a cellular automaton" }}
+          next={{ href: "/learn/building-environments/the-helicopter", label: "The helicopter: logistics as a system" }}
         />
       </div>
     </article>

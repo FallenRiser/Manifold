@@ -14,8 +14,7 @@ export default function TuningMixPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }]}
-        time="about 5 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Tuning the mix</>}
         intro={<>
           Elastic-net&rsquo;s flexibility costs you a second hyperparameter. Tuning <M>{String.raw`\lambda`}</M> and{" "}
@@ -27,7 +26,7 @@ export default function TuningMixPage() {
       <div className="lesson">
         <h2>Two knobs, two roles</h2>
         <ul style={ul}>
-          <li><strong><M>{String.raw`\lambda`}</M> (overall strength)</strong> — how much total regularization. Controls the bias–variance position, exactly as in ridge and lasso. Search it on a log scale.</li>
+          <li><strong><M>{String.raw`\lambda`}</M> (overall strength)</strong> — how much total regularisation. Controls the bias–variance position, exactly as in ridge and lasso. Search it on a log scale.</li>
           <li><strong><M>{String.raw`\alpha`}</M> / <code>l1_ratio</code> (the mix)</strong> — how sparse vs. how grouped. Near 1 behaves like Lasso (aggressive selection); near 0 like Ridge (keep everything, share weight). Search it on a small grid in <M>{String.raw`[0, 1]`}</M>.</li>
         </ul>
 
@@ -53,7 +52,7 @@ export default function TuningMixPage() {
 
         <h2>Practical notes</h2>
         <ul style={ul}>
-          <li><strong>Standardize first</strong> — doubly important with two penalties (its own page next).</li>
+          <li><strong>Standardise first</strong> — doubly important with two penalties (its own page next).</li>
           <li><strong>Don&rsquo;t over-tune <M>{String.raw`\alpha`}</M></strong> — performance is usually flat across a range of α, so a coarse grid is plenty; the precise value rarely matters.</li>
           <li><strong>Use a nested split for honest scores</strong> — if you report performance, the final evaluation should be on data untouched by the <M>{String.raw`(\alpha, \lambda)`}</M> search.</li>
         </ul>
@@ -61,7 +60,10 @@ export default function TuningMixPage() {
         <h2>Joint CV in one call</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["Grid by hand", "ElasticNetCV"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/regularized-regression/elastic-net", label: <>← Elastic-net: blending L1 &amp; L2</> }} next={{ href: "/learn/regularized-regression/standardize-first", label: <>Next up · Standardize first →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/regularized-regression/elastic-net", label: "Elastic-net: blending L1 & L2" }}
+          next={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
+        />
       </div>
     </article>
   );

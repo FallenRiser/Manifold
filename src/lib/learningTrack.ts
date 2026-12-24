@@ -67,7 +67,7 @@ export const LEARNING_TRACK: TrackChapter[] = [
     pages: [
       { title: "On-policy vs off-policy", href: "/learn/learning/on-policy-vs-off-policy" },
       { title: "Importance sampling", href: "/learn/learning/importance-sampling" },
-      { title: "Maximization bias", href: "/learn/learning/maximization-bias" },
+      { title: "Maximisation bias", href: "/learn/learning/maximization-bias" },
       { title: "Double Q-learning", href: "/learn/learning/double-q-learning" },
     ],
   },

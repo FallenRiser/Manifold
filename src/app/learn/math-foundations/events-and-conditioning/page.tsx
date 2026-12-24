@@ -25,8 +25,7 @@ export default function EventsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Beginner", color: LIME }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Probability", "Beginner"]}
         title={<>Events and conditional probability</>}
         intro={<>A friend rolls two dice behind a screen and says &ldquo;the first one is a 6&rdquo;. You can&rsquo;t see the
           total, but you&rsquo;ve just learned something about it. This page is about how much.</>}
@@ -249,8 +248,8 @@ export default function EventsPage() {
         <Practice accent={LIME} problems={EVENT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/shares-and-overlaps", label: <>← Shares, subsets and overlaps</> }}
-          next={{ href: "/learn/math-foundations/bayes", label: <>Next up · Bayes&rsquo; rule: from effect to cause →</> }}
+          prev={{ href: "/learn/math-foundations/shares-and-overlaps", label: "Shares, subsets and overlaps" }}
+          next={{ href: "/learn/math-foundations/bayes", label: "Bayes' rule: from effect to cause" }}
         />
       </div>
     </article>

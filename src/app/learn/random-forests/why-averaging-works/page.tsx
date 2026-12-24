@@ -18,8 +18,7 @@ export default function WhyAveragingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Theory"]}
         title={<>Why averaging works</>}
         intro={<>
           Everything in this track — bagging, out-of-bag, the random-subspace trick, the whole reason forests
@@ -84,8 +83,8 @@ export default function WhyAveragingPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/quantile-regression-forests", label: <>← Quantile forests & prediction intervals</> }}
-          next={{ href: "/learn/random-forests/strength-and-correlation", label: <>Next up · Strength & correlation: Breiman&rsquo;s bound →</> }}
+          prev={{ href: "/learn/random-forests/quantile-regression-forests", label: "Quantile forests & prediction intervals" }}
+          next={{ href: "/learn/random-forests/strength-and-correlation", label: "Strength & correlation: Breiman's bound" }}
         />
       </div>
     </article>

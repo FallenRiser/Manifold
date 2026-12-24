@@ -9,7 +9,7 @@ export const metadata = {
     "The single most valuable habit in applied machine learning: for every feature, ask whether its value would actually have been available at the moment the model is asked. Most leakage is a failure to ask.",
 };
 
-const SKY = "var(--c-metrics)";
+const AMBER = "var(--c-data)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CULPRITS: { feature: string; why: string }[] = [
@@ -64,8 +64,7 @@ export default function PredictionTimePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Framing", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
-        time="about 8 minutes"
+        chips={["The data workflow", "Core idea"]}
         title={<>What you know at prediction time</>}
         intro={<>If you take one habit from this pillar, take this one. For every column you are about to use, ask
           whether its value would genuinely have been sitting there at the moment the model gets asked. Most
@@ -91,7 +90,7 @@ export default function PredictionTimePage() {
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {CULPRITS.map((c) => (
             <div key={c.feature} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "9px 13px" }}>
-              <code style={{ fontSize: 12.5, color: SKY, flexShrink: 0 }}>{c.feature}</code>
+              <code style={{ fontSize: 12.5, color: AMBER, flexShrink: 0 }}>{c.feature}</code>
               <span style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{c.why}</span>
             </div>
           ))}
@@ -104,7 +103,7 @@ export default function PredictionTimePage() {
           <Link href="/learn/data-workflow/the-many-faces-of-leakage" style={link}>the leakage chapter</Link>.
         </p>
 
-        <Callout color={SKY} title={<>The smell that should always stop you</>}>
+        <Callout color={AMBER} title={<>The smell that should always stop you</>}>
           <strong>A feature that is far more predictive than any domain expert expects is a leak until proven
           otherwise.</strong> Real signal is usually modest and spread across many columns. A single column that
           carries most of the performance is nearly always the label in a costume, and the ten minutes spent
@@ -146,7 +145,7 @@ export default function PredictionTimePage() {
         </ul>
 
         <Quiz
-          accent={SKY}
+          accent={AMBER}
           title="Checkpoint · chapter so far"
           questions={[
             {
@@ -164,7 +163,7 @@ export default function PredictionTimePage() {
               options: [
                 "Ship it — you have clearly found signal others missed",
                 "Look at feature importances and check the top feature against the time-travel test",
-                "Add regularization, since 0.99 suggests overfitting",
+                "Add regularisation, since 0.99 suggests overfitting",
               ],
               answer: 1,
               explain: <>A large gap between measured and expected performance is evidence about your <em>pipeline</em>, not about your cleverness. Overfitting is not the explanation either — overfitting hurts held-out scores rather than inflating them. The realistic cause is that one feature is carrying the label forward in time, and the fastest way to find it is to rank the features by importance and time-travel-test the top few.</>,
@@ -173,8 +172,8 @@ export default function PredictionTimePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/data-workflow/designing-the-label", label: <>← Designing the label</> }}
-          next={{ href: "/learn/data-workflow/regression-classification-or-ranking", label: <>Next up · Regression, classification or ranking? →</> }}
+          prev={{ href: "/learn/data-workflow/designing-the-label", label: "Designing the label" }}
+          next={{ href: "/learn/data-workflow/regression-classification-or-ranking", label: "Regression, classification or ranking?" }}
         />
       </div>
     </article>

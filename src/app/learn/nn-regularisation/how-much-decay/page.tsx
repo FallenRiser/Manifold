@@ -18,8 +18,7 @@ export default function HowMuchDecayPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Weight decay", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>How much decay</>}
         intro={<>You have one knob and a range to search. The mechanics of tuning weight decay are
           simple — sweep on a log scale, watch validation, keep the best. The judgement is harder:
@@ -253,8 +252,8 @@ export default function HowMuchDecayPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/nn-regularisation/weight-decay-vs-l2", label: <>&#8592; Weight decay is not L2 regularisation</> }}
-          next={{ href: "/learn/nn-regularisation/landscape-effect", label: <>Next up &middot; The effect on the loss landscape &#8594;</> }}
+          prev={{ href: "/learn/nn-regularisation/weight-decay-vs-l2", label: "Weight decay is not L2 regularisation" }}
+          next={{ href: "/learn/nn-regularisation/landscape-effect", label: "The effect on the loss landscape" }}
         />
       </div>
     </article>

@@ -17,8 +17,7 @@ export default function GradientCheckingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Doing it for real", color: CORAL }, { label: "Tier 2 · practice", color: CORAL }]}
-        time="about 7 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>Gradient checking</>}
         intro={<>Finite differences was too slow to train with. As a <em>test</em>, that does not matter at all —
           you run it once, on a tiny network, and it tells you definitively whether the derivative you derived is
@@ -212,8 +211,8 @@ export default function GradientCheckingPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/writing-it-from-scratch", label: <>← Writing it from scratch</> }}
-          next={{ href: "/learn/backpropagation/automatic-differentiation", label: <>Next up · Automatic differentiation →</> }}
+          prev={{ href: "/learn/backpropagation/writing-it-from-scratch", label: "Writing it from scratch" }}
+          next={{ href: "/learn/backpropagation/automatic-differentiation", label: "Automatic differentiation" }}
         />
       </div>
     </article>

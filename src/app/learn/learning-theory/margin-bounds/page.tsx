@@ -5,7 +5,7 @@ import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
 export const metadata = {
   title: "Margin-based bounds — Manifold",
   description:
-    "A generalization bound that trades training mistakes against confidence: count how many points fail to clear a margin, then pay a capacity term that shrinks as that margin grows. It's the first bound where you choose the trade-off after seeing your data.",
+    "A generalisation bound that trades training mistakes against confidence: count how many points fail to clear a margin, then pay a capacity term that shrinks as that margin grows. It's the first bound where you choose the trade-off after seeing your data.",
 };
 
 const ORCHID = "var(--c-theory)";
@@ -15,8 +15,7 @@ export default function MarginBoundsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Margins", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Margin-based bounds</>}
         intro={<>The bound that finally distinguishes a confident classifier from a lucky one — and the first one
           whose trade-off you get to tune after the fact, by choosing the yardstick you measure yourself against.</>}
@@ -141,8 +140,8 @@ export default function MarginBoundsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/margins", label: <>← The margin, and why it buys confidence</> }}
-          next={{ href: "/learn/learning-theory/boosting-and-margins", label: <>Next up · Why boosting doesn&rsquo;t overfit (usually) →</> }}
+          prev={{ href: "/learn/learning-theory/margins", label: "The margin, and why it buys confidence" }}
+          next={{ href: "/learn/learning-theory/boosting-and-margins", label: "Why boosting doesn't overfit (usually)" }}
         />
       </div>
     </article>

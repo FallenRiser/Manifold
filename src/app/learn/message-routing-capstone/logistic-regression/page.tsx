@@ -94,8 +94,7 @@ export default function LogisticRegressionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: POST }, { label: "Act 5 · Model, rung by rung", color: "var(--c-metrics)" }]}
-        time="about 13 minutes"
+        chips={["Capstone", "Act 5 · Model, rung by rung"]}
         title={<>Logistic regression: the second rung</>}
         intro={<>
           Logistic regression reads the same words as the SVM, fits a weight for each, and turns its scores into a
@@ -291,8 +290,8 @@ export default function LogisticRegressionPage() {
         </SigRule>
 
         <PrevNext
-          prev={{ href: `${R}/naive-bayes`, label: <>← Naive Bayes</> }}
-          next={{ href: `${R}/linear-svm`, label: <>Next up · Linear SVM →</> }}
+          prev={{ href: "/learn/message-routing-capstone/naive-bayes", label: "Naive Bayes" }}
+          next={{ href: "/learn/message-routing-capstone/linear-svm", label: "The linear SVM" }}
         />
       </div>
     </article>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { fitSVM, logisticFit, pullOf, sampleOverlap, type Pt } from "./svmSolver";
+import { fitSVM, logisticFit, pullOf, sampleOverlap } from "./svmSolver";
 
 // Which points are still pulling on the boundary, drawn as a halo around each one.
 //

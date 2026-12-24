@@ -15,8 +15,7 @@ export default function CostSensitivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Class weights &amp; cost-sensitive trees</>}
         intro={<>
           A tree trained to minimise impurity treats every row as equally important — which is wrong whenever
@@ -124,8 +123,8 @@ clf.fit(X_train, y_train)`}
         />
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/oblique-and-multivariate-trees", label: <>← Oblique & multivariate trees</> }}
-          next={{ href: "/learn/decision-trees/why-greedy", label: <>Next up · Why greedy? →</> }}
+          prev={{ href: "/learn/decision-trees/oblique-and-multivariate-trees", label: "Oblique & multivariate trees" }}
+          next={{ href: "/learn/decision-trees/why-greedy", label: "Why greedy?" }}
         />
       </div>
     </article>

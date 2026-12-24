@@ -20,7 +20,7 @@ export const metadata = {
     "One pass puts the pivot where it belongs for good, and the rest takes care of itself. Partitioning on paper, why a sorted list can be the worst input, the average count, and finding one item without sorting. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 18px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 const r = String.raw;
@@ -29,8 +29,7 @@ export default function QuicksortPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Searching and sorting", color: SKY }, { label: "Core idea", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Searching and sorting", "Core idea"]}
         title={<>Quicksort</>}
         intro={<>A teacher points at one pupil: everyone shorter, stand to the left, everyone taller, to the right. That pupil is now in exactly the right place in the
           line. Do the same on each side until everyone is.</>}
@@ -57,20 +56,20 @@ export default function QuicksortPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>The list is already sorted, and the pivot is the last item. Is that good or bad news for quicksort?</>}
           options={["The best it can get", "About average", "The worst it can get"]}
           nudge="Locked in. Choose “sorted” in the lab and look at the tree of pivots."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Step to the end of the pass and check both sides of the pivot. Then choose &ldquo;sorted&rdquo; with each pivot rule and compare the trees.</>}
           insight={<>After one pass only the pivot is sure to be home. On the sorted list with the last item as pivot, nobody goes to the right, so each pass finishes
             one item and splits nothing: 8 levels and 28 comparisons, the most possible. With the middle item the same list takes 13, the fewest. But the middle isn&rsquo;t
             magic. On the shuffled list it does worse than the last item.</>}
         >
-          <PartitionLab accent={SKY} />
+          <PartitionLab accent={IRIS} />
         </LabFrame>
 
         <p>
@@ -118,7 +117,7 @@ export default function QuicksortPage() {
           <M>{r`n + n/2 + n/4 + \cdots < 2n`}</M>, and with random pivots it&rsquo;s linear on average. With bad ones it&rsquo;s <M>{r`n^2`}</M>, just like the sort.
         </p>
 
-        <Callout color={SKY} title="Not every partition is this partition">
+        <Callout color={IRIS} title="Not every partition is this partition">
           <p style={{ marginBottom: 0 }}>
             Another common version sends two markers in from both ends and swaps pairs that are on the wrong sides. It makes fewer swaps and copes well with equal items.
             In its original form it only splits the list and doesn&rsquo;t promise that the pivot is home. The two leave different lists after one pass, so before you
@@ -229,7 +228,7 @@ export default function QuicksortPage() {
           trap={<>Assuming the pivot lands in the middle on average, and using that split. The average of the costs isn&rsquo;t the cost of the average split.</>}
         />
 
-        <Proof title="where the average count comes from" color={SKY}>
+        <Proof title="where the average count comes from" color={IRIS}>
           <p>
             Number the items by size, 1 to <M>n</M>, and choose every pivot at random. Take two of them, <M>{r`i < j`}</M>. Are they ever compared? Items are only
             compared when one of them is the pivot, so watch the group <M>{r`i, i+1, \ldots, j`}</M>.
@@ -254,7 +253,7 @@ export default function QuicksortPage() {
 
         <Quiz
           title="Checkpoint · searching and sorting"
-          accent={SKY}
+          accent={IRIS}
           questions={[
             { q: <>You need to look up one name in an unsorted list of a million, once. What&rsquo;s cheapest?</>, options: ["sort it, then binary search", "just scan it", "binary search it as it is"], answer: 1, explain: <>A scan is at most a million looks. Sorting first costs about 20 million comparisons, and it only pays off after many searches. Binary search on an unsorted list gives wrong answers.</> },
             { q: <>A list of 10,000 is sorted except for three neighbours that changed places. Which finishes in the fewest comparisons?</>, options: ["insertion sort", "merge sort", "quicksort with the last item as pivot"], answer: 0, explain: <>Insertion sort needs about 10,000: one per item, plus a few for the strays. Merge sort still splits to the bottom, and quicksort with an end pivot is close to its worst case, about 50 million.</> },
@@ -267,11 +266,11 @@ export default function QuicksortPage() {
           All four look like a long run of partitions. None needs one. Ask what two particular items do to each other, or what one level costs, or what the tree of pivots
           looks like, and the running disappears.
         </p>
-        <Practice accent={SKY} problems={QUICK_PROBLEMS} />
+        <Practice accent={IRIS} problems={QUICK_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/merge-sort", label: <>← Merge sort</> }}
-          next={{ href: "/learn/programming-and-algorithms/graphs-and-paths", label: <>Next up · Graphs and paths →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/merge-sort", label: "Merge sort" }}
+          next={{ href: "/learn/programming-and-algorithms/graphs-and-paths", label: "Graphs and paths" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Splitting at random is useful by itself. <Link href="/learn/random-forests/isolation-forests" style={link}>Isolation forests</Link> keep splitting data at

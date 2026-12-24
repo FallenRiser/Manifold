@@ -18,7 +18,7 @@ export const metadata = {
     "First in, first out, in a fixed ring of slots where nothing ever moves. Front and rear, full against empty, two stacks that make a queue, and deques that open at both ends. With a lab, four worked examples and fourteen problems.",
 };
 
-const SKY = "var(--c-metrics)";
+const IRIS = "var(--c-code)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const r = String.raw;
 
@@ -26,8 +26,7 @@ export default function QueuesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Structures", color: SKY }, { label: "Beginner", color: SKY }]}
-        time="about 45 minutes, and the practice is most of it"
+        chips={["Structures", "Beginner"]}
         title={<>Queues and deques</>}
         intro={<>At a clinic, people take a number and sit down. When the doctor calls the next one, nobody shuffles along a seat. Only the number on the wall
           changes. That&rsquo;s how a fast queue works.</>}
@@ -55,20 +54,20 @@ export default function QueuesPage() {
         </p>
 
         <PredictPrompt
-          accent={SKY}
+          accent={IRIS}
           prompt={<>A ring has 6 slots, 0 to 5, and starts empty at slot 0. You add 5 items, take 3, then add 3 more. Which slot does the last one land in?</>}
           options={["slot 1", "slot 2", "slot 5", "it doesn't fit"]}
           nudge="Locked in. The lab opens after five adds and two takes. Take one more, then add three."
         />
 
         <LabFrame
-          accent={SKY}
+          accent={IRIS}
           tryThis={<>Keep adding until it&rsquo;s full and note the two pointers. Then take everything out and compare. After that, switch to &ldquo;keep one slot
             spare&rdquo; and do it again.</>}
           insight={<>No item ever moves. But a full ring and an empty ring have the same two pointers, so <code>front == rear</code> alone tells you nothing. There are two
             honest ways out: store the number of items as well, or give up one slot so that full looks different.</>}
         >
-          <RingLab accent={SKY} />
+          <RingLab accent={IRIS} />
         </LabFrame>
 
         <p>So eight items were added in all, the last one was number 7 counting from 0, and <M>{r`7 \bmod 6 = 1`}</M>. Everything else is the same kind of
@@ -81,7 +80,7 @@ export default function QueuesPage() {
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeRing} />
         <CodeOutput>{outRing}</CodeOutput>
 
-        <Callout color={SKY} title="Is rear the last item, or the slot after it?">
+        <Callout color={IRIS} title="Is rear the last item, or the slot after it?">
           <p style={{ marginBottom: 0 }}>
             Books disagree. Here <code>rear</code> is the next free slot. If a question says it&rsquo;s the slot of the <em>last item</em>, there&rsquo;s one more item than
             you&rsquo;d get from the formula: <M>{r`(\text{rear} - \text{front} + 1) \bmod m`}</M>. Read that line of the question twice, or write out the slots, which never lies.
@@ -221,7 +220,7 @@ export default function QueuesPage() {
           trap={<>Tipping 6 and 7 across as soon as they arrive. They have to wait until stack two is empty, or 6 would land on top of 3 and jump the queue.</>}
         />
 
-        <Proof title="the moving window really is linear, and really is right" color={SKY}>
+        <Proof title="the moving window really is linear, and really is right" color={IRIS}>
           <p>
             <strong>It&rsquo;s right.</strong> Keep positions in the deque, with these two facts true after every step: positions increase from front to back, and their values
             decrease. Adding a new number removes every smaller or equal value from the back first, so both facts survive. Removing an old position from the front can&rsquo;t break
@@ -243,11 +242,11 @@ export default function QueuesPage() {
           Playing out every step is the slow way in all four. Count by item instead: what does one item cost, how long does it rule, how far has it turned in total, how many choices
           were there? Then multiply or add.
         </p>
-        <Practice accent={SKY} problems={QUEUE_PROBLEMS} />
+        <Practice accent={IRIS} problems={QUEUE_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/programming-and-algorithms/stacks", label: <>← Stacks</> }}
-          next={{ href: "/learn/programming-and-algorithms/linked-lists", label: <>Next up · Linked lists →</> }}
+          prev={{ href: "/learn/programming-and-algorithms/stacks", label: "Stacks" }}
+          next={{ href: "/learn/programming-and-algorithms/linked-lists", label: "Linked lists" }}
         />
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           Networks that learn to play games train from a memory of recent moments, and when it&rsquo;s full the newest replaces the oldest. That&rsquo;s this ring:{" "}

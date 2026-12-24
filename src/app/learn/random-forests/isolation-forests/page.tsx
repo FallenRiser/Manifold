@@ -15,8 +15,7 @@ export default function IsolationForestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 6 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Isolation forests: anomaly detection</>}
         intro={<>
           Random trees can do something that has nothing to do with prediction: find outliers, with no labels
@@ -94,8 +93,8 @@ print("ROC-AUC vs known labels:", round(roc_auc_score(y_true, scores), 3))`}
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/random-forests/proximities", label: <>← Proximities, outliers & missing data</> }}
-          next={{ href: "/learn/random-forests/importance-for-correlated-features", label: <>Next up · Importance for correlated features →</> }}
+          prev={{ href: "/learn/random-forests/proximities", label: "Proximities, outliers & missing data" }}
+          next={{ href: "/learn/random-forests/importance-for-correlated-features", label: "Importance for correlated features" }}
         />
       </div>
     </article>

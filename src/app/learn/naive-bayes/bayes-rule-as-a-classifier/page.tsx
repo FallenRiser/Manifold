@@ -58,8 +58,7 @@ print("accuracy:", round(accuracy_score(yte, nb.predict(Xte)), 3))   # 0.95`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Classification", "Beginner"]}
         title={<>Bayes&rsquo; rule as a classifier</>}
         intro={<>You just met Naive Bayes on the hub. Now for its one big idea. Most classifiers you know
           draw a boundary directly — logistic regression learns which side of a line a point is on. Naive
@@ -166,8 +165,8 @@ print("accuracy:", round(accuracy_score(yte, nb.predict(Xte)), 3))   # 0.95`;
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/naive-bayes", label: <>← What Naive Bayes is</> }}
-          next={{ href: "/learn/naive-bayes/prior-likelihood-posterior", label: <>Next up · Prior, likelihood, posterior →</> }}
+          prev={{ href: "/learn/naive-bayes", label: "What Naive Bayes is" }}
+          next={{ href: "/learn/naive-bayes/prior-likelihood-posterior", label: "Prior, likelihood, posterior" }}
         />
       </div>
     </article>

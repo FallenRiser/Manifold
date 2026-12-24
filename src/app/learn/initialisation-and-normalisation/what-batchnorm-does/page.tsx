@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -16,14 +15,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhatBatchNormDoesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Batch normalisation", color: CORAL }, { label: "Tier 2 · practitioner", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>What BatchNorm actually does</>}
         intro={<>Set the stories aside. BatchNorm is a short, exact sequence of arithmetic applied to
           every feature over a minibatch. This chapter writes out that arithmetic, shows what it flattens
@@ -287,8 +284,8 @@ export default function WhatBatchNormDoesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/initialisation-and-normalisation/covariate-shift", label: <>&#8592; The internal covariate shift story</> }}
-          next={{ href: "/learn/initialisation-and-normalisation/learned-affine", label: <>Next up &middot; The learned affine parameters &#8594;</> }}
+          prev={{ href: "/learn/initialisation-and-normalisation/covariate-shift", label: "The internal covariate shift story" }}
+          next={{ href: "/learn/initialisation-and-normalisation/learned-affine", label: "The learned affine parameters" }}
         />
       </div>
     </article>

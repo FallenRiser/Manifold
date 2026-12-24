@@ -26,8 +26,6 @@ export type WorkedStep = {
   why: React.ReactNode;
 };
 
-const LIME = "var(--c-fundamentals)";
-
 export function Worked({
   n,
   title,
@@ -40,7 +38,7 @@ export function Worked({
   answer,
   check,
   trap,
-  accent = LIME,
+  accent = "var(--fam, var(--c-fundamentals))",
 }: {
   n: number;
   title: string;
@@ -66,7 +64,7 @@ export function Worked({
     <div
       id={`worked-${n}`}
       className="ask"
-      style={{ ["--ask" as string]: accent, background: fieldOf(accent) }}
+      style={{ ["--ask" as string]: accent, ["--ground" as string]: fieldOf(accent), background: fieldOf(accent) }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 9, flexWrap: "wrap", marginBottom: 8 }}>
         <span className="ask-label">

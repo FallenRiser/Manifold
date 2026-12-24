@@ -17,8 +17,7 @@ export default function ChainRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The problem", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>The chain rule, <em>as influence</em></>}
         intro={<>You learned this as a rule for differentiating nested functions and probably as something to
           memorise. There is a reading of it that makes the whole of this track obvious in advance, and it is not a
@@ -166,8 +165,8 @@ export default function ChainRulePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/the-cost-of-a-gradient", label: <>← The cost of a gradient</> }}
-          next={{ href: "/learn/backpropagation/the-computational-graph", label: <>Next up · The computational graph →</> }}
+          prev={{ href: "/learn/backpropagation/the-cost-of-a-gradient", label: "The cost of a gradient" }}
+          next={{ href: "/learn/backpropagation/the-computational-graph", label: "The computational graph" }}
         />
       </div>
     </article>

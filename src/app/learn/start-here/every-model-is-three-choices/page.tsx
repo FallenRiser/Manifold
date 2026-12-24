@@ -12,8 +12,7 @@ export default function ThreeChoicesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Start here", color: ACCENT }, { label: "No prerequisites", color: "var(--c-regression)" }]}
-        time="about 6 minutes"
+        chips={["Start here", "Beginner"]}
         title={<>Every model is three choices</>}
         intro={<>
           Machine learning looks like a zoo of unrelated algorithms — until you see that every
@@ -89,8 +88,8 @@ export default function ThreeChoicesPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/start-here/three-kinds-of-learning", label: <>← The three kinds of learning</> }}
-          next={{ href: "/learn/start-here/how-to-read-this-site", label: <>Next up · How to read this site →</> }}
+          prev={{ href: "/learn/start-here/three-kinds-of-learning", label: "The three kinds of learning" }}
+          next={{ href: "/learn/start-here/how-to-read-this-site", label: "How to read this site" }}
         />
       </div>
     </article>

@@ -12,7 +12,7 @@ export default function RegularizedRegressionLayout({
       sidebar={
         <TrackSidebar
           track={REG_TRACK}
-          title="Regularized regression"
+          title="Regularised regression"
           accent="var(--c-regression)"
           done={REG_DONE}
           total={REG_TOTAL}

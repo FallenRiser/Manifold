@@ -19,8 +19,7 @@ export default function WhyNonLinearityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "One neuron is not enough", color: CORAL }, { label: "Tier 1 · intuition", color: CORAL }]}
-        time="about 8 minutes"
+        chips={["Neural networks", "Core idea"]}
         title={<>Why non-linearity is <em>non-negotiable</em></>}
         intro={<>Everything so far has said that stacking layers is what buys you power. That is not quite true, and
           the gap matters more than almost anything else in this track: stacking layers, by itself, buys nothing at
@@ -199,8 +198,8 @@ logistic regression (5 params)   : test acc 0.8571
         />
 
         <PrevNext
-          prev={{ href: "/learn/perceptron-to-mlp/hidden-units-are-features", label: <>← Hidden units are learned features</> }}
-          next={{ href: "/learn/perceptron-to-mlp/a-layer-is-a-matrix-multiply", label: <>Next up · A layer is a matrix multiply →</> }}
+          prev={{ href: "/learn/perceptron-to-mlp/hidden-units-are-features", label: "Hidden units are learned features" }}
+          next={{ href: "/learn/perceptron-to-mlp/a-layer-is-a-matrix-multiply", label: "A layer is a matrix multiply" }}
         />
       </div>
     </article>

@@ -25,8 +25,7 @@ export default function ExpectationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: LIME }, { label: "Core idea", color: LIME }]}
-        time="about 50 minutes, and the practice is most of it"
+        chips={["Probability", "Core idea"]}
         title={<>Expectation and first-step thinking</>}
         intro={<>Every packet holds a red, blue or green sticker, equally likely. You stop after two reds in a row. Your friend stops
           after a red followed straight away by a blue. Who buys more packets, on average?</>}
@@ -261,8 +260,8 @@ export default function ExpectationPage() {
         <Practice accent={LIME} problems={EXPECT_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/random-variables", label: <>← Random variables and their mass function</> }}
-          next={{ href: "/learn/math-foundations/binomial", label: <>Next up · Uniform, Bernoulli and binomial →</> }}
+          prev={{ href: "/learn/math-foundations/random-variables", label: "Random variables and their mass function" }}
+          next={{ href: "/learn/math-foundations/binomial", label: "Uniform, Bernoulli and binomial" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: first-step thinking is the whole engine of{" "}

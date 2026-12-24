@@ -24,26 +24,16 @@ export const CAP_TRACK: TrackChapter[] = [
     title: "The linear baseline",
     pages: [
       { title: "Preprocessing pipeline", href: "/learn/california-housing-capstone/preprocessing" },
-      { title: "Baseline & regularized models", href: "/learn/california-housing-capstone/linear-models" },
+      { title: "Baseline & regularised models", href: "/learn/california-housing-capstone/linear-models" },
       { title: "Diagnostics: what it misses", href: "/learn/california-housing-capstone/diagnostics" },
     ],
   },
   {
-    title: "Upgrade 1 · Geography",
+    title: "Three upgrades",
     pages: [
-      { title: "Spatial feature engineering", href: "/learn/california-housing-capstone/spatial-features" },
-    ],
-  },
-  {
-    title: "Upgrade 2 · Censored target",
-    pages: [
-      { title: "Tobit & censored regression", href: "/learn/california-housing-capstone/censored-regression" },
-    ],
-  },
-  {
-    title: "Upgrade 3 · The model zoo",
-    pages: [
-      { title: "Beyond linear: the model zoo", href: "/learn/california-housing-capstone/gradient-boosting" },
+      { title: "Upgrade 1: spatial feature engineering", href: "/learn/california-housing-capstone/spatial-features" },
+      { title: "Upgrade 2: Tobit & censored regression", href: "/learn/california-housing-capstone/censored-regression" },
+      { title: "Upgrade 3: beyond linear, the model zoo", href: "/learn/california-housing-capstone/gradient-boosting" },
     ],
   },
   {

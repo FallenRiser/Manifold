@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { LabFrame } from "@/components/LabFrame";
@@ -11,14 +10,12 @@ export const metadata = {
 };
 
 const DIM = "var(--c-dimred)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RayleighPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
-        time="about 7 minutes"
+        chips={["Dimensionality reduction", "Theory"]}
         title={<>The Rayleigh quotient &amp; why eigenvectors</>}
         intro={<>We&rsquo;ve leaned on the claim that the variance-maximising direction is the top eigenvector of{" "}
           <M>{String.raw`\Sigma`}</M>. Here is the proof — two lines of calculus with a Lagrange multiplier — plus a
@@ -82,8 +79,8 @@ export default function RayleighPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/pca/two-objectives", label: <>← Two objectives, one answer</> }}
-          next={{ href: "/learn/pca/computing-the-components", label: <>Next up · Computing the components: power iteration →</> }}
+          prev={{ href: "/learn/pca/two-objectives", label: "Two objectives, one answer" }}
+          next={{ href: "/learn/pca/computing-the-components", label: "Computing the components: power iteration" }}
         />
       </div>
     </article>

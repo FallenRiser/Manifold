@@ -12,8 +12,7 @@ export default function MajorityVotePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }]}
-        time="about 5 minutes"
+        chips={["Classification", "Core idea"]}
         title={<>Classification by majority vote</>}
         intro={<>
           The &ldquo;decide&rdquo; step for classes is the simplest democracy imaginable: each of the <em>k</em>
@@ -67,7 +66,10 @@ export default function MajorityVotePage() {
         <h2>Vote and read probabilities</h2>
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <PrevNext prev={{ href: "/learn/k-nearest-neighbors/the-algorithm-end-to-end", label: <>← The algorithm, end to end</> }} next={{ href: "/learn/k-nearest-neighbors/regression-by-averaging", label: <>Next up · Regression by averaging →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-nearest-neighbors/the-algorithm-end-to-end", label: "The algorithm, end to end" }}
+          next={{ href: "/learn/k-nearest-neighbors/regression-by-averaging", label: "Regression by averaging" }}
+        />
       </div>
     </article>
   );

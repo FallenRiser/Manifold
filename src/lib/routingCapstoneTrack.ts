@@ -46,7 +46,7 @@ export const ROUTING_TRACK: TrackChapter[] = [
     pages: [
       { title: "Naive Bayes", href: `${R}/naive-bayes` },
       { title: "Logistic regression", href: `${R}/logistic-regression` },
-      { title: "Linear SVM", href: `${R}/linear-svm` },
+      { title: "The linear SVM", href: `${R}/linear-svm` },
       { title: "Kernels and trees", href: `${R}/kernels-and-trees` },
       { title: "Better features", href: `${R}/better-features` },
       { title: "Pretrained embeddings", href: `${R}/pretrained-embeddings` },

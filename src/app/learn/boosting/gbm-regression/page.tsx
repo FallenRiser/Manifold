@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M, MathBlock } from "@/components/Math";
+import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -39,8 +39,7 @@ export default function GbmRegressionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
-        time="about 8 minutes"
+        chips={["Trees & ensembles", "Core idea"]}
         title={<>Gradient boosting for regression</>}
         intro={<>
           With squared error, the abstract &ldquo;fit the negative gradient&rdquo; becomes something you can do
@@ -140,8 +139,8 @@ RMSE: 0.494
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/boosting/gradient-boosting", label: <>← Boosting as gradient descent</> }}
-          next={{ href: "/learn/boosting/loss-functions", label: <>Next up · Loss functions &amp; robustness →</> }}
+          prev={{ href: "/learn/boosting/gradient-boosting", label: "Boosting as gradient descent" }}
+          next={{ href: "/learn/boosting/loss-functions", label: "Loss functions & robustness" }}
         />
       </div>
     </article>

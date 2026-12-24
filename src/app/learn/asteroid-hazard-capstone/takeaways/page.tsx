@@ -95,11 +95,10 @@ export default function TakeawaysPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capstone", color: SPACE }, { label: "Act 6 · Interpret & hand off", color: "var(--c-metrics)" }]}
-        time="about 10 minutes"
+        chips={["Capstone", "Act 6 · Interpret & hand off"]}
         title={<>Verdict, playbook &amp; notebook</>}
         intro={<>
-          The last mile: state the verdict without hedging, hand over the transferable artifact this whole capstone was
+          The last mile: state the verdict without hedging, hand over the transferable artefact this whole capstone was
           really about — the Playbook — and make every number reproducible. Then prove to yourself the thinking
           transferred, on data nobody framed for you.
         </>}
@@ -173,7 +172,7 @@ export default function TakeawaysPage() {
         <h2>Defend it: the interview test</h2>
         <p>
           A capstone you can&rsquo;t defend is a tutorial you followed. Answer each of these out loud — the questions a
-          skeptical panel actually asks — then check yourself.
+          sceptical panel actually asks — then check yourself.
         </p>
         {DEFEND.map((d) => (
           <details key={d.q} style={detailsBox}>
@@ -196,8 +195,8 @@ export default function TakeawaysPage() {
         </TransferBox>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/limits", label: <>← Limits: what it can never know</> }}
-          next={{ href: "/learn/asteroid-hazard-capstone/transfer-near", label: <>Next up · Transfer test I · Pulsars →</> }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/limits", label: "Limits: what the model can never know" }}
+          next={{ href: "/learn/asteroid-hazard-capstone/transfer-near", label: "Transfer test I · Pulsars (near)" }}
         />
       </div>
     </article>

@@ -5,7 +5,6 @@ import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { PcaProjectionLab } from "@/components/labs/PcaProjectionLab";
-import { PCA_DONE, PCA_TOTAL } from "@/lib/pcaTrack";
 
 export const metadata = {
   title: "Principal component analysis — Manifold",
@@ -22,11 +21,7 @@ export default function PcaHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[
-          { label: "Dimensionality reduction", color: DIM },
-          { label: PCA_DONE >= PCA_TOTAL ? `Complete · ${PCA_TOTAL} pages` : `In progress · ${PCA_DONE} of ${PCA_TOTAL} pages`, color: "var(--c-neural)" },
-        ]}
-        time="about 8 minutes"
+        chips={["Dimensionality reduction", "Core idea"]}
         title={<>Fewer dimensions, same story</>}
         intro={<>
           A dataset with fifty columns feels like it lives in fifty dimensions. It almost never does. The columns
@@ -111,8 +106,8 @@ export default function PcaHubPage() {
         <h2>The arc of this track</h2>
         <ol style={ol}>
           <li><strong>Seeing in fewer dimensions</strong> — why reduce at all, and the core idea that PCA maximises variance.</li>
-          <li><strong>The machinery</strong> — centering, the covariance matrix, its eigenvectors, projecting onto them, and reconstructing.</li>
-          <li><strong>How many components?</strong> — the scree plot, the rules for choosing <M>k</M>, and why you almost always standardize first.</li>
+          <li><strong>The machinery</strong> — centring, the covariance matrix, its eigenvectors, projecting onto them, and reconstructing.</li>
+          <li><strong>How many components?</strong> — the scree plot, the rules for choosing <M>k</M>, and why you almost always standardise first.</li>
           <li><strong>PCA, the SVD &amp; compression</strong> — the numerically-sound route, the low-rank optimality theorem, and the autoencoder view.</li>
           <li><strong>Theory</strong> — the variance/reconstruction duality, the Rayleigh quotient, and whitening.</li>
           <li><strong>Reading it &amp; its limits</strong> — interpreting loadings, when PCA breaks, and how it compares to LDA, t-SNE and autoencoders.</li>
@@ -128,8 +123,8 @@ export default function PcaHubPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/map", label: <>← The map</> }}
-          next={{ href: "/learn/pca/why-reduce", label: <>Next up · Why reduce dimensions at all? →</> }}
+          prev={{ href: "/map", label: "The map" }}
+          next={{ href: "/learn/pca/why-reduce", label: "Why reduce dimensions at all?" }}
         />
       </div>
     </article>

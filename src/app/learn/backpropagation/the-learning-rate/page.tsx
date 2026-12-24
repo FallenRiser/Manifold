@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -13,14 +12,12 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
-const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LearningRatePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Training dynamics", color: CORAL }, { label: "Tier 2 · mechanics", color: CORAL }]}
-        time="about 9 minutes"
+        chips={["Neural networks", "Practitioner"]}
         title={<>The learning rate</>}
         intro={<>Backpropagation answers &ldquo;which way is downhill&rdquo; exactly. It says nothing whatsoever
           about how far to walk, and that second question turns out to be the one that decides whether your model
@@ -163,8 +160,8 @@ export default function LearningRatePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/backpropagation/backprop-bugs", label: <>← The bugs you will actually hit</> }}
-          next={{ href: "/learn/backpropagation/learning-rate-schedules", label: <>Next up · Batch size &amp; gradient noise →</> }}
+          prev={{ href: "/learn/backpropagation/backprop-bugs", label: "The bugs you will actually hit" }}
+          next={{ href: "/learn/backpropagation/learning-rate-schedules", label: "Learning-rate schedules" }}
         />
       </div>
     </article>

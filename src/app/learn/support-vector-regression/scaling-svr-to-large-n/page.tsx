@@ -14,8 +14,7 @@ export default function ScalingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Tier 2 · in practice", color: "var(--c-regression)" }]}
-        time="about 8 minutes"
+        chips={["Regression", "Practitioner"]}
         title={<>Scaling SVR to large n</>}
         intro={<>
           Kernel SVR is superb up to a few thousand rows and then falls off a cliff. The reason is the same{" "}
@@ -113,7 +112,10 @@ export default function ScalingPage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/support-vector-regression/kernel-ridge-vs-svr", label: <>← Kernel ridge vs SVR</> }} next={{ href: "/learn/support-vector-regression/when-to-use-svr", label: <>Next up · When to use SVR →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/support-vector-regression/kernel-ridge-vs-svr", label: "Kernel ridge vs SVR" }}
+          next={{ href: "/learn/support-vector-regression/when-to-use-svr", label: "When to use SVR" }}
+        />
       </div>
     </article>
   );

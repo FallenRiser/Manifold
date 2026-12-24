@@ -1,0 +1,1458 @@
+[
+ {
+  "title": "Probability and programming",
+  "days": [
+   {
+    "day": 1,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "If you can get a past paper, sit it now, without notes. A low score is fine. It’s the starting line."
+     }
+    ]
+   },
+   {
+    "day": 2,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/counting",
+      "title": "Counting: orders and choices",
+      "problems": 15,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/shares-and-overlaps",
+      "title": "Counting: shares, subsets and overlaps",
+      "problems": 15,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms",
+      "title": "Python names and mutable values",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/operators-and-truth",
+      "title": "Operators and truth",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 3,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/events-and-conditioning",
+      "title": "Events and conditional probability",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/bayes",
+      "title": "Bayes and total probability",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/strings-and-slices",
+      "title": "Strings and slices",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/lists-sets-and-dictionaries",
+      "title": "Lists, sets and dictionaries",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 4,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/describing-a-sample",
+      "title": "Describing a sample",
+      "problems": 13,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/loops-and-comprehensions",
+      "title": "Loops, comprehensions and generators",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 5,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/random-variables",
+      "title": "Random variables and their mass function",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/expectation-and-variance",
+      "title": "Expectation and first-step thinking",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/arguments-and-errors",
+      "title": "Arguments and errors",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/scope-and-closures",
+      "title": "Scope and closures",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 6,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/binomial",
+      "title": "Uniform, Bernoulli and binomial",
+      "problems": 16,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/poisson",
+      "title": "Poisson",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/classes-and-objects",
+      "title": "Classes and objects",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/reading-recursion",
+      "title": "Reading recursion",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 7,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/integrals",
+      "title": "Integrals you need for probability",
+      "problems": 16,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/densities",
+      "title": "Density: probability as area",
+      "problems": 15,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/growth-rates-and-recurrences",
+      "title": "Growth rates and recurrences",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/stacks",
+      "title": "Stacks",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 8,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/the-cdf",
+      "title": "The CDF",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/uniform-and-exponential",
+      "title": "Uniform and exponential",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/queues-and-deques",
+      "title": "Queues and deques",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/linked-lists",
+      "title": "Linked lists",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 9,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/the-standard-normal",
+      "title": "The standard normal",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/joint-distributions",
+      "title": "Two variables at once",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/binary-trees",
+      "title": "Binary trees",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/tree-traversals",
+      "title": "Tree traversals",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 10,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/conditional-expectation",
+      "title": "Conditional expectation and variance",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/independence",
+      "title": "Variance, covariance and correlation",
+      "problems": 18,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/binary-search-trees",
+      "title": "Binary search trees",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/heaps",
+      "title": "Heaps",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 11,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/lln-and-clt",
+      "title": "Sums and the central limit theorem",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/hash-tables",
+      "title": "Hash tables",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 12,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/estimators-and-bias",
+      "title": "Estimators and bias",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/statistical-inference/the-chi-squared-distribution",
+      "title": "Chi-squared",
+      "problems": 13,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/linear-and-binary-search",
+      "title": "Linear and binary search",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/simple-sorts",
+      "title": "Selection, bubble and insertion sort",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 13,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/students-t",
+      "title": "Student's t",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/statistical-inference/what-95-means",
+      "title": "What 95% means",
+      "problems": 13,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/merge-sort",
+      "title": "Merge sort",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/quicksort",
+      "title": "Quicksort",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 14,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/t-intervals",
+      "title": "t-intervals",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/statistical-inference/the-logic-of-a-test",
+      "title": "The logic of a test",
+      "problems": 13,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/graphs-and-paths",
+      "title": "Graphs and paths",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/euler-trails",
+      "title": "Trails that use every edge",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 15,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/z-tests",
+      "title": "z-tests",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/statistical-inference/t-tests",
+      "title": "t-tests",
+      "problems": 13,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/breadth-first-search",
+      "title": "Breadth-first search",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/depth-first-search",
+      "title": "Depth-first search",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 16,
+    "maths": [
+     {
+      "href": "/learn/statistical-inference/chi-squared-tests",
+      "title": "Chi-squared tests",
+      "problems": 13,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/functions-and-growth",
+      "title": "Functions: shape, inverse and growth",
+      "problems": 16,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/bridges-and-strong-pieces",
+      "title": "Bridges and strong pieces",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/topological-order",
+      "title": "Topological order",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   }
+  ]
+ },
+ {
+  "title": "Calculus, linear algebra and databases",
+  "days": [
+   {
+    "day": 17,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/limits",
+      "title": "Limits",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/continuity-and-differentiability",
+      "title": "Continuity and differentiability",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/programming-and-algorithms/shortest-paths-with-weights",
+      "title": "Shortest paths with weights",
+      "problems": 14,
+      "read": []
+     },
+     {
+      "href": "/learn/programming-and-algorithms/all-pairs-shortest-paths",
+      "title": "All pairs at once",
+      "problems": 14,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 18,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/taylor-series",
+      "title": "Series and Taylor expansion",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases",
+      "title": "Entities and relationships",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Mixed set: probability",
+      "href": "/learn/math-foundations/mixed-probability"
+     }
+    ]
+   },
+   {
+    "day": 19,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/maxima-and-minima",
+      "title": "Maxima and minima",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/optimising-on-an-interval",
+      "title": "Optimising over an interval",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/from-diagram-to-tables",
+      "title": "From ER diagram to tables",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/keys-and-null",
+      "title": "Keys, foreign keys and NULL",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 20,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/vectors",
+      "title": "Vector spaces and subspaces",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/basis-and-dimension",
+      "title": "Independence, basis and dimension",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/relational-algebra",
+      "title": "Relational algebra: select, project, join",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/sets-and-division",
+      "title": "Relational algebra: sets and division",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 21,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/matrix-multiplication",
+      "title": "Matrix algebra",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/gaussian-elimination",
+      "title": "Gaussian elimination",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/tuple-calculus",
+      "title": "Tuple calculus",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/sql-one-table",
+      "title": "SQL: one table",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 22,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/rank-and-systems",
+      "title": "When Ax = b has a solution",
+      "problems": 16,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/lu-decomposition",
+      "title": "LU decomposition",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/joins-and-groups",
+      "title": "SQL: joins and groups",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/nested-queries",
+      "title": "SQL: nested and correlated queries",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 23,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/determinants",
+      "title": "Determinants",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/four-subspaces",
+      "title": "Rank, nullity and the four subspaces",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/functional-dependencies",
+      "title": "Functional dependencies",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/finding-keys",
+      "title": "Finding every key",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 24,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/eigenvectors",
+      "title": "Eigenvalues by hand",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/diagonalisation",
+      "title": "Diagonalising a matrix",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/normal-forms",
+      "title": "Normal forms",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/splitting-tables",
+      "title": "Splitting tables safely",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 25,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "A past paper, three hours, timed. Mark it, and list every lost mark."
+     }
+    ]
+   },
+   {
+    "day": 26,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/orthogonal-matrices",
+      "title": "Orthogonal matrices and rotations",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/projections",
+      "title": "Projections and idempotent matrices",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/file-organisation",
+      "title": "How files are stored",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/indexes",
+      "title": "Indexes",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 27,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/spd-matrices",
+      "title": "Quadratic forms",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/math-foundations/partitioned-matrices",
+      "title": "Partitioned matrices",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/b-plus-trees",
+      "title": "B+ trees",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   }
+  ]
+ },
+ {
+  "title": "Machine learning, search and logic",
+  "days": [
+   {
+    "day": 28,
+    "maths": [
+     {
+      "href": "/learn/math-foundations/svd",
+      "title": "Singular values by hand",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/linear-regression/a-line-by-hand",
+      "title": "A line by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/linear-regression/what-best-means",
+        "title": "What 'best' means"
+       },
+       {
+        "href": "/learn/linear-regression/why-squared-error",
+        "title": "Why squared error?"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/types-and-scaling",
+      "title": "Data types and normalising values",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/bins-samples-and-codes",
+      "title": "Discretising, sampling and compressing",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 29,
+    "maths": [
+     {
+      "href": "/learn/regularized-regression/ridge-by-hand",
+      "title": "Several features and ridge, by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/linear-regression/multiple-linear-regression",
+        "title": "Multiple linear regression"
+       },
+       {
+        "href": "/learn/linear-regression/the-normal-equation",
+        "title": "The normal equation"
+       },
+       {
+        "href": "/learn/regularized-regression/ridge-regression",
+        "title": "Ridge regression"
+       }
+      ]
+     },
+     {
+      "href": "/learn/logistic-regression/by-hand",
+      "title": "Logistic regression by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/logistic-regression/the-sigmoid",
+        "title": "The sigmoid"
+       },
+       {
+        "href": "/learn/logistic-regression/the-decision-boundary",
+        "title": "The decision boundary"
+       },
+       {
+        "href": "/learn/logistic-regression/log-loss",
+        "title": "Log loss"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/databases/warehouse-schemas",
+      "title": "Warehouse schemas and measures",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/databases/cubes",
+      "title": "Cubes and concept hierarchies",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 30,
+    "maths": [
+     {
+      "href": "/learn/k-nearest-neighbors/by-hand",
+      "title": "k-nearest neighbours by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/k-nearest-neighbors/classification-by-majority-vote",
+        "title": "Classification by majority vote"
+       },
+       {
+        "href": "/learn/k-nearest-neighbors/the-role-of-k",
+        "title": "The role of k"
+       },
+       {
+        "href": "/learn/k-nearest-neighbors/the-bayes-classifier-and-bayes-error",
+        "title": "The Bayes classifier & Bayes error"
+       }
+      ]
+     },
+     {
+      "href": "/learn/naive-bayes/by-hand",
+      "title": "Naive Bayes by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/naive-bayes/bayes-rule-as-a-classifier",
+        "title": "Bayes' rule as a classifier"
+       },
+       {
+        "href": "/learn/naive-bayes/conditional-independence",
+        "title": "The conditional independence assumption"
+       },
+       {
+        "href": "/learn/naive-bayes/generative-vs-discriminative",
+        "title": "Generative vs discriminative"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning",
+      "title": "States and uninformed search",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/uniform-cost-and-deepening",
+      "title": "Uniform cost and iterative deepening",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 31,
+    "maths": [
+     {
+      "href": "/learn/logistic-regression/linear-discriminants",
+      "title": "Linear discriminants",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/logistic-regression/generative-twin-naive-bayes-lda",
+        "title": "The generative twin: naive Bayes & LDA"
+       }
+      ]
+     },
+     {
+      "href": "/learn/support-vector-machines/by-hand",
+      "title": "Support vector machines by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/support-vector-machines",
+        "title": "Support vector machines"
+       },
+       {
+        "href": "/learn/support-vector-machines/the-maximum-margin-hyperplane",
+        "title": "The maximum-margin hyperplane"
+       },
+       {
+        "href": "/learn/support-vector-machines/soft-margin-slack-and-c",
+        "title": "Soft margin: slack & C"
+       },
+       {
+        "href": "/learn/support-vector-machines/the-kernel-trick",
+        "title": "The kernel trick"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/greedy-and-a-star",
+      "title": "Greedy search and A*",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/heuristics",
+      "title": "Heuristics you can trust",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 32,
+    "maths": [
+     {
+      "href": "/learn/decision-trees/by-hand",
+      "title": "Decision trees by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/decision-trees/what-makes-a-good-split",
+        "title": "What makes a good split?"
+       },
+       {
+        "href": "/learn/decision-trees/impurity-measures",
+        "title": "Gini, entropy & information gain"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/minimax",
+      "title": "Minimax",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Mixed set: programming",
+      "href": "/learn/programming-and-algorithms/mixed-programming"
+     },
+     {
+      "text": "Mixed set: linear algebra with calculus",
+      "href": "/learn/math-foundations/mixed-linear-algebra-and-calculus"
+     }
+    ]
+   },
+   {
+    "day": 33,
+    "maths": [
+     {
+      "href": "/learn/perceptron-to-mlp/by-hand",
+      "title": "Networks by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/perceptron-to-mlp/the-perceptron",
+        "title": "The perceptron"
+       },
+       {
+        "href": "/learn/perceptron-to-mlp/the-xor-problem",
+        "title": "The XOR problem"
+       },
+       {
+        "href": "/learn/backpropagation/the-backward-pass",
+        "title": "The backward pass"
+       },
+       {
+        "href": "/learn/perceptron-to-mlp/a-forward-pass-by-hand",
+        "title": "A forward pass by hand"
+       },
+       {
+        "href": "/learn/architecture-design/parameters-and-cost",
+        "title": "Parameters, and what they cost"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/alpha-beta-pruning",
+      "title": "Alpha-beta pruning",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/propositional-logic",
+      "title": "Propositional logic",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 34,
+    "maths": [
+     {
+      "href": "/learn/model-selection/by-hand",
+      "title": "Bias, variance and cross-validation by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/linear-regression/bias-variance-revisited",
+        "title": "Bias-variance, revisited"
+       },
+       {
+        "href": "/learn/model-selection/how-many-folds",
+        "title": "How many folds?"
+       },
+       {
+        "href": "/learn/model-selection/cross-validation",
+        "title": "Cross-validation"
+       }
+      ]
+     },
+     {
+      "href": "/learn/evaluation/by-hand",
+      "title": "Metrics by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/data-workflow/regression-classification-or-ranking",
+        "title": "Regression, classification or ranking?"
+       },
+       {
+        "href": "/learn/evaluation/the-confusion-matrix",
+        "title": "The confusion matrix"
+       },
+       {
+        "href": "/learn/evaluation/precision-recall-and-f1",
+        "title": "Precision, recall & F1"
+       },
+       {
+        "href": "/learn/evaluation/roc-auc-and-pr-curves",
+        "title": "ROC, AUC & precision–recall curves"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/models-and-entailment",
+      "title": "Models and entailment",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/normal-forms-and-resolution",
+      "title": "Normal forms and resolution",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 35,
+    "maths": [
+     {
+      "href": "/learn/k-means/by-hand",
+      "title": "k-means and k-medoids by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/k-means/the-k-means-idea",
+        "title": "The k-means idea"
+       },
+       {
+        "href": "/learn/k-means/assign-and-update",
+        "title": "Assign & update (Lloyd's algorithm)"
+       },
+       {
+        "href": "/learn/k-means/the-objective-inertia",
+        "title": "The objective: inertia"
+       },
+       {
+        "href": "/learn/k-means/k-medoids",
+        "title": "k-medoids (PAM)"
+       }
+      ]
+     },
+     {
+      "href": "/learn/k-means/hierarchical-clustering",
+      "title": "Hierarchical clustering",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/k-means/vs-dbscan-gmm-hierarchical",
+        "title": "k-means vs DBSCAN, GMM, hierarchical"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/predicate-logic",
+      "title": "From sentences to predicate logic",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/quantifiers",
+      "title": "Quantifiers",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 36,
+    "maths": [
+     {
+      "href": "/learn/pca/by-hand",
+      "title": "Principal components by hand",
+      "problems": 17,
+      "read": [
+       {
+        "href": "/learn/pca/why-reduce",
+        "title": "Why reduce dimensions at all?"
+       },
+       {
+        "href": "/learn/pca/centering-and-covariance",
+        "title": "Centering & the covariance matrix"
+       },
+       {
+        "href": "/learn/pca/eigenvectors",
+        "title": "Eigenvectors: the axes of the cloud"
+       },
+       {
+        "href": "/learn/pca/scree-and-explained-variance",
+        "title": "The scree plot & explained variance"
+       }
+      ]
+     }
+    ],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/bayesian-networks",
+      "title": "Bayesian networks",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/independence-from-a-graph",
+      "title": "Reading independence from a graph",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": []
+   },
+   {
+    "day": 37,
+    "maths": [],
+    "computing": [
+     {
+      "href": "/learn/search-and-reasoning/variable-elimination",
+      "title": "Variable elimination",
+      "problems": 17,
+      "read": []
+     },
+     {
+      "href": "/learn/search-and-reasoning/inference-by-sampling",
+      "title": "Inference by sampling",
+      "problems": 17,
+      "read": []
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Catch up on the maths pages you skipped."
+     }
+    ]
+   },
+   {
+    "day": 38,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Mixed set: databases",
+      "href": "/learn/databases/mixed-databases"
+     },
+     {
+      "text": "Mixed set: machine learning",
+      "href": "/learn/model-selection/mixed-machine-learning"
+     },
+     {
+      "text": "Mixed set: search, logic and uncertainty",
+      "href": "/learn/search-and-reasoning/mixed-search-and-logic"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Papers and repairs",
+  "days": [
+   {
+    "day": 39,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "A past paper, timed. Mark it the same day."
+     }
+    ]
+   },
+   {
+    "day": 40,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair: go back to the page behind every lost mark, and do the problems there that you missed."
+     }
+    ]
+   },
+   {
+    "day": 41,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair: go back to the page behind every lost mark, and do the problems there that you missed."
+     }
+    ]
+   },
+   {
+    "day": 42,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair: go back to the page behind every lost mark, and do the problems there that you missed."
+     }
+    ]
+   },
+   {
+    "day": 43,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Timed paper one",
+      "href": "/learn/revision/paper-one"
+     }
+    ]
+   },
+   {
+    "day": 44,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair."
+     }
+    ]
+   },
+   {
+    "day": 45,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair."
+     }
+    ]
+   },
+   {
+    "day": 46,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Another past paper, timed, at the hour of the day that counts."
+     }
+    ]
+   },
+   {
+    "day": 47,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair. Then one more mixed set: where subjects meet",
+      "href": "/learn/search-and-reasoning/where-subjects-meet"
+     }
+    ]
+   },
+   {
+    "day": 48,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair. Then one more mixed set: where subjects meet",
+      "href": "/learn/search-and-reasoning/where-subjects-meet"
+     }
+    ]
+   },
+   {
+    "day": 49,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Timed paper two",
+      "href": "/learn/revision/paper-two"
+     }
+    ]
+   },
+   {
+    "day": 50,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Repair, but only what’s quick."
+     }
+    ]
+   },
+   {
+    "day": 51,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "Every problem that’s still waiting for you",
+      "href": "/practice"
+     }
+    ]
+   },
+   {
+    "day": 52,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "The seven one-page summaries. Stop early.",
+      "href": "/learn/revision/probability-and-statistics"
+     }
+    ]
+   },
+   {
+    "day": 53,
+    "maths": [],
+    "computing": [],
+    "tasks": [
+     {
+      "text": "The day itself. You’re ready."
+     }
+    ]
+   }
+  ]
+ }
+]

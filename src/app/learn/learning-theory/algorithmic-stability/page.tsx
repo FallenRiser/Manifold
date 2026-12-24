@@ -18,8 +18,7 @@ export default function StabilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
-        time="about 8 minutes"
+        chips={["Learning theory", "Theory"]}
         title={<>Algorithmic stability</>}
         intro={<>Every bound so far has analysed the hypothesis <em>class</em> — and paid for hypotheses your
           optimiser would never return. This chapter throws that framing away and asks a question about the
@@ -31,15 +30,15 @@ export default function StabilityPage() {
         <p>
           Uniform convergence bounds the worst hypothesis in the class, which is a strange thing to do when your
           algorithm returns one specific hypothesis and has strong opinions about which. Gradient descent from a
-          small initialization does not wander into pathological corners of the parameter space; ridge regression
+          small initialisation does not wander into pathological corners of the parameter space; ridge regression
           with a large penalty cannot return a wild function even though the class contains many. All that
           structure is invisible to a VC bound.
         </p>
         <p>
           Stability asks instead: <strong>if I delete one training example and rerun, how much does the output
           change?</strong> The intuition is direct — an algorithm whose predictions swing wildly when one example
-          vanishes was <em>relying</em> on that example, which is memorization. An algorithm that barely notices
-          cannot have memorized anything, and therefore cannot be overfitting.
+          vanishes was <em>relying</em> on that example, which is memorisation. An algorithm that barely notices
+          cannot have memorised anything, and therefore cannot be overfitting.
         </p>
 
         <PredictPrompt
@@ -55,7 +54,7 @@ export default function StabilityPage() {
         <LabFrame
           accent={ORCHID}
           tryThis={<>With 1-NN selected, walk the deletion slider through every point and watch β. Then switch to ridge and do it again — and once you&rsquo;ve seen the difference, drag λ upward.</>}
-          insight={<>1-NN has <strong>zero training error and terrible stability</strong> — deleting a point hands its territory to a neighbour and predictions jump. Ridge has nonzero training error and moves barely at all, and raising λ makes it steadier still. Notice what that means: <strong>the parameter you tune for generalization is literally a stability dial.</strong> Training error and stability are measuring different things, and only one of them predicts the test set.</>}
+          insight={<>1-NN has <strong>zero training error and terrible stability</strong> — deleting a point hands its territory to a neighbour and predictions jump. Ridge has nonzero training error and moves barely at all, and raising λ makes it steadier still. Notice what that means: <strong>the parameter you tune for generalisation is literally a stability dial.</strong> Training error and stability are measuring different things, and only one of them predicts the test set.</>}
         >
           <StabilityLab />
         </LabFrame>
@@ -71,7 +70,7 @@ export default function StabilityPage() {
         <p>
           In words: removing any single training example changes the loss on any point by at most{" "}
           <M>{String.raw`\beta`}</M>. Smaller is more stable. Note this is a property of the{" "}
-          <strong>algorithm</strong> — the whole procedure including its regularization and its optimiser — not of
+          <strong>algorithm</strong> — the whole procedure including its regularisation and its optimiser — not of
           the hypothesis class. Two algorithms searching the identical class can have wildly different stability,
           which is exactly the information uniform convergence discards.
         </p>
@@ -81,9 +80,9 @@ export default function StabilityPage() {
           <li>
             <strong>Ridge regression is stable</strong>, with <M>{String.raw`\beta = O(1/(\lambda n))`}</M>. Note
             what that expression does: stability improves with more data <em>and</em> with a stronger penalty. The
-            regularization parameter you tune by cross-validation is, from this angle, a stability knob — and
+            regularisation parameter you tune by cross-validation is, from this angle, a stability knob — and
             that&rsquo;s a genuine explanation of why{" "}
-            <Link href="/learn/regularized-regression/ridge-regression" style={link}>ridge</Link> generalizes, not
+            <Link href="/learn/regularized-regression/ridge-regression" style={link}>ridge</Link> generalises, not
             merely a description.
           </li>
           <li>
@@ -110,7 +109,7 @@ export default function StabilityPage() {
         <Callout color={ORCHID} title={<>Why this route is worth having</>}>
           Stability bounds analyse <em>the algorithm you actually ran</em>, which is the single biggest weakness of
           everything before this chapter. They apply cleanly to infinite and even unbounded classes, where VC
-          dimension is useless. And they explain a family of practices — regularization, averaging, early
+          dimension is useless. And they explain a family of practices — regularisation, averaging, early
           stopping, bagging — under one mechanism: <strong>every one of them reduces the influence of any
           individual example</strong>. That is a satisfying unification, and it&rsquo;s reachable without a single
           growth function.
@@ -118,12 +117,12 @@ export default function StabilityPage() {
 
         <p>
           The next page proves the claim that makes stability more than an intuition: that a stable algorithm
-          generalizes, with a bound whose proof is shorter than anything in the VC chapter.
+          generalises, with a bound whose proof is shorter than anything in the VC chapter.
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/learning-theory/boosting-and-margins", label: <>← Why boosting doesn&rsquo;t overfit (usually)</> }}
-          next={{ href: "/learn/learning-theory/stability-implies-generalization", label: <>Next up · Stability implies generalization →</> }}
+          prev={{ href: "/learn/learning-theory/boosting-and-margins", label: "Why boosting doesn't overfit (usually)" }}
+          next={{ href: "/learn/learning-theory/stability-implies-generalization", label: "Stability implies generalisation" }}
         />
       </div>
     </article>

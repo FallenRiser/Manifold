@@ -22,8 +22,7 @@ export default function PrePruningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
-        time="about 7 minutes"
+        chips={["Trees & ensembles", "Practitioner"]}
         title={<>Pre-pruning: the stopping knobs</>}
         intro={<>
           The simplest way to keep a tree from memorising is to not let it grow that far. Pre-pruning (also
@@ -107,8 +106,8 @@ print(grid.best_score_)`}
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/decision-trees/how-trees-overfit", label: <>← How a tree overfits</> }}
-          next={{ href: "/learn/decision-trees/cost-complexity-pruning", label: <>Next up · Cost-complexity pruning →</> }}
+          prev={{ href: "/learn/decision-trees/how-trees-overfit", label: "How a tree overfits" }}
+          next={{ href: "/learn/decision-trees/cost-complexity-pruning", label: "Cost-complexity pruning" }}
         />
       </div>
     </article>

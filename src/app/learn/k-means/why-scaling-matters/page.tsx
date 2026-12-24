@@ -9,15 +9,14 @@ import { SCALING } from "@/components/figures/kmeans/data.generated";
 export const metadata = {
   title: "Why scaling matters — Manifold",
   description:
-    "k-Means measures everything with Euclidean distance, so a feature with a bigger numeric range silently dominates. Standardize first, or your clusters reflect units, not structure.",
+    "k-Means measures everything with Euclidean distance, so a feature with a bigger numeric range silently dominates. Standardise first, or your clusters reflect units, not structure.",
 };
 
 export default function ScalingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Clustering", color: "var(--c-clustering)" }]}
-        time="about 6 minutes"
+        chips={["Clustering", "Practitioner"]}
         title={<>Why scaling matters</>}
         intro={<>
           This is the single most common way to get k-means wrong — and it&rsquo;s invisible until you look.
@@ -43,7 +42,7 @@ export default function ScalingPage() {
         <h2>See it flip</h2>
         <p>
           Below, the real groups differ by age at every income level. On raw features k-means slices
-          along income and misses them entirely; standardize and the true groups appear. Same data,
+          along income and misses them entirely; standardise and the true groups appear. Same data,
           same algorithm — only the scaling changed.
         </p>
         <ScalingLab />
@@ -51,7 +50,7 @@ export default function ScalingPage() {
         <h2>The fixes</h2>
         <ul style={ul}>
           <li>
-            <strong>Standardization (z-score).</strong> Subtract each feature&rsquo;s mean, divide by its
+            <strong>Standardisation (z-score).</strong> Subtract each feature&rsquo;s mean, divide by its
             std: <M>{String.raw`x' = (x - \mu)/\sigma`}</M>. Now every feature has unit variance and equal
             say. This is the default for k-means.
           </li>
@@ -60,8 +59,8 @@ export default function ScalingPage() {
             sensitive to outliers (one extreme value compresses everyone else).
           </li>
           <li>
-            <strong>Robust scaling.</strong> Center by the median and scale by the interquartile range —
-            standardization&rsquo;s outlier-resistant cousin (more on the next page).
+            <strong>Robust scaling.</strong> Centre by the median and scale by the interquartile range —
+            standardisation&rsquo;s outlier-resistant cousin (more on the next page).
           </li>
         </ul>
 
@@ -69,7 +68,7 @@ export default function ScalingPage() {
           Fit the scaler on your training data and reuse <em>its</em> means and stds on any new data —
             never re-fit per split, or you leak information and shift the geometry. In scikit-learn,
             wrap the scaler and k-means in a <code>Pipeline</code> so this happens automatically. One
-            caveat: standardizing assumes every feature <em>deserves</em> equal weight. If a feature is
+            caveat: standardising assumes every feature <em>deserves</em> equal weight. If a feature is
             genuinely more important, equal scaling can wash that out — scaling is a default, not a law.
         </Callout>
 
@@ -94,7 +93,10 @@ export default function ScalingPage() {
             units rather than about the data.</>}
         />
 
-        <PrevNext prev={{ href: "/learn/k-means/cluster-stability", label: <>← Cluster stability</> }} next={{ href: "/learn/k-means/outliers-and-robustness", label: <>Next up · Outliers &amp; robustness →</> }} />
+        <PrevNext
+          prev={{ href: "/learn/k-means/cluster-stability", label: "Cluster stability" }}
+          next={{ href: "/learn/k-means/outliers-and-robustness", label: "Outliers & robustness" }}
+        />
       </div>
     </article>
   );
