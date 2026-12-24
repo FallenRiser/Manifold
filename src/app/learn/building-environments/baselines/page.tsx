@@ -27,8 +27,6 @@ export default function Baselines() {
           The wildfire world has no such expert. Nobody knows the best way to fly this helicopter, and the world is far too
           big to compute it. So before any crew learns, we race the rules a fire chief might write on the back of an
           envelope — and read every result as a test of the world, and as a bar the crew will have to clear.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

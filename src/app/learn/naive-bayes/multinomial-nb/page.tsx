@@ -36,7 +36,7 @@ print("vocab / docs  :", X_train.shape[1], "words /", X_train.shape[0], "train d
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Multinomial Naive Bayes</>}
         intro={<>Swap the bell curve for a bag of words and you get the flavour that made Naive Bayes famous.

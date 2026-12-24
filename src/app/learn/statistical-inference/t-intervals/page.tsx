@@ -18,7 +18,7 @@ export const metadata = {
     "The t-interval, x̄ ± t·s/√n, for a handful of scores: fold scores, seeds, repeated runs. On the world, where every truth is known, five-fold intervals cover 95% for a stable model and less for an unstable one, and ten seeds scored on one test set cover a third of the time, because a t-interval sees only what varied between its scores. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -50,15 +50,13 @@ export default function TIntervalsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 40 minutes, and the practice is most of it"
         title={<>Intervals when σ is unknown</>}
         intro={<>The last page&rsquo;s interval leaned on 500 zeros and ones to estimate σ. A cross-validation run gives
           you five fold scores, and a careful experiment five seeds. With so few numbers, σ has to come from the numbers
           themselves and Student&rsquo;s t supplies the multiplier. Then a second question takes over: what did your five
           numbers actually vary over?</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -123,7 +121,7 @@ export default function TIntervalsPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Ten forests that differ only in their seed are all scored on one test set of 500 cases, and a 95%
             t-interval is built from the ten scores. Over many test sets, how often does it contain the forests&rsquo;
             average true accuracy?</>}
@@ -190,7 +188,7 @@ export default function TIntervalsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start with the folds of the logistic regression and draw several hundreds: the tally settles near
             0.95, and the real error is about what <M>{String.raw`s/\sqrt n`}</M> says. Switch to the tree and watch the
             ratio rise. Then switch to seeds on one shared test set: the intervals are short, they rise and fall together
@@ -233,7 +231,7 @@ export default function TIntervalsPage() {
           </table>
         </div>
 
-        <Callout color={AMBER} title="Say what varied">
+        <Callout color={LIME} title="Say what varied">
           <p style={{ marginBottom: 0 }}>
             A result reported as &ldquo;0.866 ± 0.005&rdquo; cannot be read until it says over what. &ldquo;Five seeds on
             one test set of 500&rdquo; tells a reader that the ± is seed noise and that the test set adds its own ±0.03 at
@@ -377,7 +375,7 @@ export default function TIntervalsPage() {
 
         <Practice
           problems={T_INTERVAL_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. <M>s</M> is always the <M>{String.raw`n-1`}</M> standard deviation, and the t
             multipliers come from the table on the Student&rsquo;s t page; each problem quotes the ones it needs. The third
             band has progressive hints: take the first early and the second late.</>}
@@ -434,7 +432,7 @@ export default function TIntervalsPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every interval so far has treated an accuracy as approximately normal and plugged in <M>{String.raw`\hat p`}</M>{" "}
             for its spread. On 50 cases that cost the last page four points of coverage, and near an accuracy of 0 or 1 it

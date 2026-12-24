@@ -8,7 +8,7 @@ export const metadata = {
     "Model selection sounds like picking a model. It's really picking a hypothesis class — and once you see that, hyperparameter tuning, architecture search, feature selection and preprocessing choices all turn out to be the same operation.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -28,7 +28,7 @@ export default function WhatYoureChoosingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>What you&rsquo;re actually choosing</>}
         intro={<>A short reframing that makes the rest of this pillar coherent. The half-dozen activities you think
@@ -64,7 +64,7 @@ export default function WhatYoureChoosingPage() {
           vocabulary. One operation: <em>choosing how big a space to search</em>.
         </p>
 
-        <Callout color={GRAY} title={<>Why the reframing pays for itself</>}>
+        <Callout color={ORCHID} title={<>Why the reframing pays for itself</>}>
           Because it tells you these choices <strong>cannot be made independently</strong>, which is the single most
           common tuning mistake. Deepening your trees and weakening your regularization both enlarge{" "}
           <M>{String.raw`\mathcal H`}</M>; doing both at once moves you twice as far as you intended. Adding 200

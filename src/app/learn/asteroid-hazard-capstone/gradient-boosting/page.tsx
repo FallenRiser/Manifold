@@ -24,8 +24,6 @@ export default function GradientBoostingPage() {
           of this exact climb. So the honest expectation is that boosting tops the forest here. This page is about what to
           do when the reigning champion shows up and <em>doesn&rsquo;t</em>.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

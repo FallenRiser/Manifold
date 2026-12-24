@@ -285,7 +285,7 @@ export function FamilyGlyph({ kind }: { kind: GlyphKind }) {
           ))}
           {NEURAL.cols.map((c, ci) =>
             c.ys.map((y, yi) => (
-              <circle key={`${ci}-${yi}`} cx={c.x} cy={y} r={2.6} fill="var(--paper)" stroke="var(--accent)" strokeWidth={1.3} />
+              <circle key={`${ci}-${yi}`} cx={c.x} cy={y} r={2.6} fill="var(--tile, var(--paper))" stroke="var(--accent)" strokeWidth={1.3} />
             )),
           )}
         </g>

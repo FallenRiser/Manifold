@@ -125,7 +125,7 @@ export default function MulticollinearityPage() {
             body="Ridge regression (L2 regularisation) adds a penalty for large coefficients. It acts like a rubber band, pulling the wild, opposing coefficients back to zero and stabilising the model." />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>The overarching lesson of assumptions</>}>
+        <Callout color="var(--c-neural)" title={<>The overarching lesson of assumptions</>}>
           Every assumption tells you something about how the model works.
             Linearity ensures the shape is right. Independence ensures your sample
             size isn't lying to you. Homoscedasticity and normality ensure your

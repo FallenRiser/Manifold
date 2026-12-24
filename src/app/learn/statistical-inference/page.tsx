@@ -18,7 +18,7 @@ export const metadata = {
     "A model's test score is one draw from a distribution of scores it could have got. This page builds a world of 100,000 future cases where the true accuracy is known, draws thousands of test sets from it, and derives the spread of the score — the standard error — from first principles. Four worked examples, then thirteen problems with complete solutions, in three bands.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function EveryScoreIsASamplePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 35 minutes, and the practice is most of it"
         title={<>Every score is a sample</>}
         intro={<>Your model scores 0.824 on the test set. What you actually want to know is how it will do on the
@@ -40,8 +40,6 @@ export default function EveryScoreIsASamplePage() {
           different handful and you get a different score. This track is about reasoning from the one score you
           have to the number you want, and this page is about the first fact that makes that possible: how far a
           score can wander from the truth just by chance.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -112,7 +110,7 @@ export default function EveryScoreIsASamplePage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>With 500 cases per test set the scores spread out by about 0.016 either side of the truth. Go
             to 2,000 cases, four times the data. What happens to the spread?</>}
           options={["It shrinks to a quarter", "It halves", "It shrinks by a little, maybe 10–20%", "It stays about the same"]}
@@ -120,7 +118,7 @@ export default function EveryScoreIsASamplePage() {
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Draw a few test sets one at a time at 500 cases and watch each score land. Then draw all
             1,000, and switch sizes: 50, then 2,000, then 5,000. Compare the histogram&rsquo;s width with the bracket
             above it.</>}
@@ -216,7 +214,7 @@ export default function EveryScoreIsASamplePage() {
           later in the track does. The cost of plugging in is real but small, and chapter 3 deals with it exactly.
         </p>
 
-        <Callout color={AMBER} title="A standard error only measures the luck of the draw">
+        <Callout color={LIME} title="A standard error only measures the luck of the draw">
           <p>
             Everything above assumes the test set was drawn at random from the cases the model will meet. The
             standard error measures how much a score moves between such draws. It knows nothing about whether you
@@ -395,7 +393,7 @@ export default function EveryScoreIsASamplePage() {
 
         <Practice
           problems={SAMPLING_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Work the first band until it is boring, because the second and third
             assume it is. Every problem has a complete solution, not just an answer, and the third band has
             progressive hints: the first says where to look, the second names the move. Take the first hint early
@@ -471,7 +469,7 @@ export default function EveryScoreIsASamplePage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             The standard error says how far a score typically lands from the truth. Turning that into a statement
             you can act on needs two more things: the <em>shape</em> of the sampling distribution, which the lab

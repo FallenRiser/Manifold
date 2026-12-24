@@ -29,7 +29,7 @@ function Gauge({ label, value, display, fill, note }: {
         <span style={{ fontSize: 12.5, color: "var(--muted)" }}>{label}</span>
         <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 15, fontWeight: 700, color: fill, fontVariantNumeric: "tabular-nums" }}>{display}</span>
       </div>
-      <div style={{ height: 12, background: "var(--bg-offset)", borderRadius: 6, overflow: "hidden" }}>
+      <div style={{ height: 12, background: "var(--surface-2)", borderRadius: 6, overflow: "hidden" }}>
         <div style={{ width: `${value * 100}%`, height: "100%", background: fill, borderRadius: 6, transition: "width 0.35s ease" }} />
       </div>
       <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 3 }}>{note}</div>
@@ -59,7 +59,7 @@ export function NaiveBayesConfidenceLab() {
               padding: "5px 14px", borderRadius: 6, fontSize: 13, fontWeight: 500,
               border: `1px solid ${idx === i ? accent : "var(--border)"}`,
               background: idx === i ? accent : "transparent",
-              color: idx === i ? "#fff" : "var(--muted)",
+              color: idx === i ? "var(--surface)" : "var(--muted)",
               cursor: "pointer", fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -92,7 +92,7 @@ export function NaiveBayesConfidenceLab() {
         />
       </div>
 
-      <div style={{ marginTop: 16, padding: "11px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
+      <div style={{ marginTop: 16, padding: "11px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
         {r.k === 1 ? (
           <>One copy: an honest GaussianNB. It is right <strong>97.5%</strong> of the time and, on average, <strong>99.0%</strong> confident — already a little overconfident.</>
         ) : (

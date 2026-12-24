@@ -10,7 +10,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 // (~0.08-0.09). A shared step size keeps the comparison honest.
 
 const ACCENT = "var(--c-rl)";          // TD
-const MC_COL = "#c0392b";              // MC
+const MC_COL = "var(--bad)";              // MC
 const NAMES = ["A", "B", "C", "D", "E"];
 const TRUE = [1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6];
 

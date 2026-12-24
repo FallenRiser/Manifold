@@ -48,7 +48,7 @@ export default function WatchingPolicyIteration() {
             and the policy is frozen; improve and the numbers go stale — but alternated, each lifts the other until
             the policy stops changing. That fixed point is <M>{String.raw`\pi^*`}</M>: the arrows form a single flow
             to the <span style={{ color: "var(--good)" }}>goal</span> and never point into the{" "}
-            <span style={{ color: "var(--bad, #c0392b)" }}>pit</span>.</>}
+            <span style={{ color: "var(--bad)" }}>pit</span>.</>}
         >
           <PolicyIterationLab />
         </LabFrame>

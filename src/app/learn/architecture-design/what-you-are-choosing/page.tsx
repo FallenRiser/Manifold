@@ -34,7 +34,7 @@ for hidden in [(32, 32), (64,) * 8]:
       <LessonHeader
         chips={[
           { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-rl)" },
         ]}
         time="about 8 minutes"
         title={<>What you are actually choosing</>}

@@ -26,7 +26,7 @@ for name, model in [("Gaussian (wrong)   ", GaussianNB()),
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Choosing the flavour</>}
         intro={<>Three flavours, one idea. Gaussian, Multinomial, and Bernoulli Naive Bayes are the same

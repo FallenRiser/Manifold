@@ -10,14 +10,14 @@ export const metadata = {
     "Gradient descent is the workhorse that trains almost every model: stand on the loss surface, look downhill, take a step, repeat. The step size is the one knob that makes or breaks it.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GradientDescentPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>Gradient descent</>}
         intro={<>Here&rsquo;s where linear algebra and calculus finally do something: <em>learning</em>. Gradient
@@ -47,7 +47,7 @@ export default function GradientDescentPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Watch the path descend the contour bowl. Now push the learning rate up past the point where it
             converges — where does the trajectory go? Then set it tiny and count how many steps it wastes.</>}
           insight={<>A moderate rate walks smoothly to the minimum; too large and the path overshoots and spirals
@@ -68,7 +68,7 @@ export default function GradientDescentPage() {
           three side by side.
         </p>
 
-        <Callout color={AMBER} title={<>Convex vs not, revisited</>}>
+        <Callout color={LIME} title={<>Convex vs not, revisited</>}>
           On a <Link href="/learn/math-foundations/convexity" style={link}>convex</Link> loss, gradient descent with a
           sensible rate is <em>guaranteed</em> to reach the global minimum — one bowl, no traps. On a non-convex loss
           (neural nets) it finds <em>a</em> good minimum, not provably the best, which is why initialisation,

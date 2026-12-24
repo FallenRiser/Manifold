@@ -9,14 +9,14 @@ export const metadata = {
     "Minimize the error you can see. It's the principle behind essentially every model you've ever trained — and it fails catastrophically without a restricted hypothesis class, which is why inductive bias isn't optional.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ErmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Empirical risk minimization</>}
         intro={<>You&rsquo;ve been doing this the whole time. Every fit on this site — every least-squares line,
@@ -63,7 +63,7 @@ export default function ErmPage() {
           is the part that does the learning.
         </p>
 
-        <Callout color={GRAY} title={<>The circle finally closes</>}>
+        <Callout color={ORCHID} title={<>The circle finally closes</>}>
           <Link href="/learn/learning-theory/no-free-lunch" style={link}>No free lunch</Link> said generalization is
           impossible without assumptions. ERM says minimise what you can see. Put them together and you get the
           shape of every working learning algorithm: <strong>minimise empirical risk over a class small enough that
@@ -110,7 +110,7 @@ export default function ErmPage() {
           loss, so driving it down drives the error count down too.
         </p>
 
-        <Proof title="what a surrogate actually guarantees, and what it doesn't" color={GRAY}>
+        <Proof title="what a surrogate actually guarantees, and what it doesn't" color={ORCHID}>
           <p>
             Write the 0/1 loss of a real-valued score <M>{String.raw`f(x)`}</M> against label{" "}
             <M>{String.raw`y \in \{-1, +1\}`}</M> in terms of the <em>margin</em>{" "}
@@ -145,7 +145,7 @@ export default function ErmPage() {
         </Proof>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · The PAC framework"
           questions={[
             {

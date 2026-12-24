@@ -27,8 +27,6 @@ export default function WhatsSafe() {
         intro={<>The triad is a fact of life rather than a bug, so the practical question is what to do when you
           need all three legs anyway. There are three standard answers. One of them does not work at all, one
           works far better than its reputation, and one is safe but so slow it is easy to mistake for broken.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -107,7 +105,7 @@ does a TARGET NETWORK save you?  (alpha = 0.01)
           (TDC, GTD2) do proper stochastic gradient descent on the projected Bellman error, with a second small
           weight vector to estimate the correction term, and they come with off-policy convergence guarantees for
           linear approximation. So they should fix Baird by construction — and they do, with a catch worth
-          measuring (<code>scripts/fa_cases.py ch4</code>):
+          measuring:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

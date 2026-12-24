@@ -15,6 +15,7 @@ export function CaseTracker() {
   return (
     <div style={{
       display: "flex",
+      flexWrap: "wrap",
       alignItems: "center",
       gap: 12,
       padding: "16px 20px",
@@ -57,7 +58,7 @@ export function CaseTracker() {
                 borderRadius: "50%",
                 background: isActive || isPast ? "var(--brand)" : "transparent",
                 border: isActive || isPast ? "1px solid var(--brand)" : "1px solid var(--muted)",
-                color: isActive || isPast ? "white" : "var(--muted)",
+                color: isActive || isPast ? "var(--paper)" : "var(--muted)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

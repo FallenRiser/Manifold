@@ -9,7 +9,7 @@ export const metadata = {
     "Ten checks, none of which take more than a minute, that between them catch most of the failures that would otherwise be discovered after the model ships.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CHECKS: { check: string; catches: string }[] = [
@@ -60,7 +60,7 @@ export default function SanityChecksPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Meeting the data", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Meeting the data", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 7 minutes"
         title={<>Sanity checks that catch disasters</>}
         intro={<>Ten checks. None takes more than a minute. Between them they catch most of the failures that
@@ -72,7 +72,7 @@ export default function SanityChecksPage() {
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {CHECKS.map((c, i) => (
             <div key={c.check} style={{ display: "flex", gap: 11, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
-              <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: GRAY, flexShrink: 0, width: 18 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: SKY, flexShrink: 0, width: 18 }}>{i + 1}</div>
               <div>
                 <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.5 }}>{c.check}</div>
                 <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5, marginTop: 2 }}>Catches: {c.catches}.</div>
@@ -81,7 +81,7 @@ export default function SanityChecksPage() {
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>Check 2 is the one that pays for the list</>}>
+        <Callout color={SKY} title={<>Check 2 is the one that pays for the list</>}>
           A non-unique key almost always means a join fanned out, and a fanned-out join creates{" "}
           <em>near-duplicate rows that land on both sides of a random split</em>. Your test set now contains
           copies of training rows, your score is inflated, and nothing anywhere raised an error. One line of code:{" "}
@@ -129,7 +129,7 @@ export default function SanityChecksPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Chapter checkpoint · meeting the data"
           questions={[
             {

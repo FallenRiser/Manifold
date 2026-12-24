@@ -14,7 +14,7 @@ export default function SVRHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: SVR_DONE >= SVR_TOTAL ? `Complete · ${SVR_TOTAL} pages` : `In progress · ${SVR_DONE} of ${SVR_TOTAL} pages`, color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: SVR_DONE >= SVR_TOTAL ? `Complete · ${SVR_TOTAL} pages` : `In progress · ${SVR_DONE} of ${SVR_TOTAL} pages`, color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Regression with a tube</>}
         intro={<>
@@ -22,8 +22,6 @@ export default function SVRHubPage() {
         <em> tube</em> of tolerance around the fit and declares every error inside it a non-issue. Only the
         points that break out of the tube get a say — and that one idea buys sparsity and robustness.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

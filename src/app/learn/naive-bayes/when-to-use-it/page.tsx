@@ -21,7 +21,7 @@ export default function WhenToUseItPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>When to reach for Naive Bayes</>}
         intro={<>It has an unfair reputation as a toy. In truth Naive Bayes is the correct first model in a
@@ -99,7 +99,7 @@ export default function WhenToUseItPage() {
           </table>
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>In an interview</>}>
+        <Callout color="var(--c-neural)" title={<>In an interview</>}>
           &ldquo;When would you actually use Naive Bayes?&rdquo; → <em>As a fast, strong baseline for
           high-dimensional sparse problems like text, and whenever data is scarce — it has low variance, so
           it wins the small-sample regime before a discriminative model catches up. I would not trust its

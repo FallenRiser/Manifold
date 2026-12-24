@@ -8,7 +8,7 @@ export const metadata = {
     "The whole pillar as one ordered procedure, with the measured cost of skipping each step — from 0.62 of R² for a random split on time-ordered data down to the steps whose cost is zero.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 type Step = { n: number; title: string; body: React.ReactNode; cost?: string };
@@ -87,7 +87,7 @@ export default function PlaybookPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 9 minutes"
         title={<>The workflow playbook</>}
         intro={<>The whole pillar as one ordered procedure — and, where we measured it, the cost of skipping each
@@ -99,7 +99,7 @@ export default function PlaybookPage() {
         <div style={{ display: "grid", gap: 10, margin: "1.4rem 0" }}>
           {STEPS.map((s) => (
             <div key={s.n} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 14px" }}>
-              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: GRAY, flexShrink: 0, width: 22 }}>{s.n}</div>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: SKY, flexShrink: 0, width: 22 }}>{s.n}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 3 }}>{s.title}</div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>{s.body}</div>
@@ -124,7 +124,7 @@ export default function PlaybookPage() {
           model was chosen, and none of them raised an error.</strong> That is the pillar in one paragraph.
         </p>
 
-        <Callout color={GRAY} title={<>The one-sentence version</>}>
+        <Callout color={SKY} title={<>The one-sentence version</>}>
           <strong>Decide what the model is being asked and what it is allowed to know — then let the errors, not
           your instincts, choose what you do next.</strong> The first clause is chapters one to five. The second
           is chapters six and seven. Everything else is detail.
@@ -150,7 +150,7 @@ export default function PlaybookPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Final test · the whole pillar"
           questions={[
             {

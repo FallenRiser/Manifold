@@ -10,13 +10,13 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const GREY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 
 export default function LimitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: GREY }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
         time="about 7 minutes"
         title={<>Bias &amp; the limits of forests</>}
         intro={<>
@@ -55,7 +55,7 @@ export default function LimitsPage() {
           is <em>diversity to find.</em>
         </p>
 
-        <Callout color={GREY} title={<>Forests are consistent — under conditions</>}>
+        <Callout color={SKY} title={<>Forests are consistent — under conditions</>}>
           There&rsquo;s reassuring theory: under suitable assumptions, random forests are{" "}
           <strong>statistically consistent</strong> — their error approaches the best possible (Bayes) error as
           data grows (Biau, Scornet, and others). But the guarantees need care — the classic proofs often assume

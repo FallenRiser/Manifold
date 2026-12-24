@@ -28,8 +28,6 @@ export default function SemiGradientTD() {
           taught you to bootstrap instead. Do that with a function approximator and something subtle happens —
           TD still settles down reliably, but it settles on a <em>different answer</em> from the one you asked
           for. We can compute exactly which one.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

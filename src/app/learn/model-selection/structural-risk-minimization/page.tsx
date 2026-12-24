@@ -8,7 +8,7 @@ export const metadata = {
     "Don't pick one hypothesis class — order a whole nested family by capacity and let a penalized objective choose the level. SRM is the principle that model selection is optimisation over classes, and it names what cross-validation does empirically.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: nested classes, the two curves, and the sum with its minimum.
@@ -39,13 +39,13 @@ function SrmFigure() {
       <svg viewBox={`0 0 ${FW} ${FH}`} style={{ width: "100%", maxWidth: FW, height: "auto", display: "block" }}>
         <rect x={x0} y={y1} width={x1 - x0} height={y0 - y1} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
         <polyline points={mk(emp)} fill="none" stroke="var(--ink)" strokeWidth={1.8} strokeDasharray="4 3" />
-        <polyline points={mk(pen)} fill="none" stroke="var(--c-metrics)" strokeWidth={1.8} strokeDasharray="4 3" />
+        <polyline points={mk(pen)} fill="none" stroke="var(--c-theory)" strokeWidth={1.8} strokeDasharray="4 3" />
         <polyline points={mk(sum)} fill="none" stroke="var(--brand-2)" strokeWidth={2.4} />
         <line x1={px(tBest)} y1={y1} x2={px(tBest)} y2={y0} stroke="var(--brand-2)" strokeWidth={1} strokeDasharray="2 3" opacity={0.6} />
         <circle cx={Number(px(tBest).toFixed(2))} cy={Number(py(sum(tBest)).toFixed(2))} r={4} fill="var(--brand-2)" />
 
         <text x={px(0.62)} y={py(emp(0.62)) + 14} fontSize={9.5} fill="var(--muted)">empirical risk</text>
-        <text x={px(0.66)} y={py(pen(0.66)) - 7} fontSize={9.5} fill="var(--c-metrics)">capacity penalty</text>
+        <text x={px(0.66)} y={py(pen(0.66)) - 7} fontSize={9.5} fill="var(--c-theory)">capacity penalty</text>
         <text x={px(tBest)} y={y1 - 8} fontSize={9.5} fill="var(--brand-2)" textAnchor="middle">the bound&rsquo;s minimum</text>
 
         <text x={x0} y={y0 + 14} fontSize={9.5} fill="var(--faint)">H₁ (small)</text>
@@ -60,7 +60,7 @@ export default function SrmPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>Structural risk minimization</>}
         intro={<>Stop choosing <em>a</em> hypothesis class. Order a whole family of them by capacity, and let a
@@ -96,7 +96,7 @@ export default function SrmPage() {
           the direct ancestor of every &ldquo;fit plus complexity penalty&rdquo; criterion you&rsquo;ve met.
         </p>
 
-        <Callout color={GRAY} title={<>SRM versus cross-validation: the same job, different instrument</>}>
+        <Callout color={ORCHID} title={<>SRM versus cross-validation: the same job, different instrument</>}>
           Both choose the level of a structure. SRM uses a <strong>theoretical</strong> penalty derived from a
           bound; cross-validation <strong>measures</strong> the penalty empirically by holding data out. In
           practice CV wins nearly every time, for the reason the{" "}

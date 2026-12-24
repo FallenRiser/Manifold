@@ -9,7 +9,7 @@ export const metadata = {
     "Fit plus a penalty for parameters, with no held-out data required. AIC and BIC look nearly identical and answer different questions — one predicts, one identifies — and knowing which you're asking decides which to use.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -20,7 +20,7 @@ export default function InformationCriteriaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Information criteria: AIC, BIC &amp; MDL</>}
         intro={<>Structural risk minimization with a penalty you can compute in closed form and no data held out.
@@ -107,7 +107,7 @@ export default function InformationCriteriaPage() {
           derives from the union bound. Three routes, one penalty.
         </p>
 
-        <Callout color={GRAY} title={<>Why you'll still mostly use cross-validation</>}>
+        <Callout color={ORCHID} title={<>Why you'll still mostly use cross-validation</>}>
           Information criteria are fast — one fit, no held-out data — which is genuinely valuable when <M>n</M> is
           small or fits are expensive. But they need a <strong>likelihood</strong>, which rules out most of modern
           ML: random forests, gradient boosting, SVMs and neural networks have no clean one. And they need{" "}
@@ -120,7 +120,7 @@ export default function InformationCriteriaPage() {
         </Callout>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · Controlling capacity"
           questions={[
             {

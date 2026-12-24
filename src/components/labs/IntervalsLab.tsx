@@ -83,7 +83,7 @@ export function IntervalsLab() {
             <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
             
             {/* PI Shading */}
-            {showPI && <path d={piPath} fill="var(--c-fundamentals)" fillOpacity={0.15} stroke="var(--c-fundamentals)" strokeWidth={1} strokeDasharray="3 3" />}
+            {showPI && <path d={piPath} fill="var(--c-neural)" fillOpacity={0.15} stroke="var(--c-neural)" strokeWidth={1} strokeDasharray="3 3" />}
             
             {/* CI Shading */}
             {showCI && <path d={ciPath} fill="var(--brand)" fillOpacity={0.25} stroke="var(--brand)" strokeWidth={1} />}
@@ -121,8 +121,8 @@ export function IntervalsLab() {
             </div>
           </label>
 
-          <label style={{ display: "flex", gap: 8, padding: "10px 12px", background: showPI ? "color-mix(in srgb, var(--c-fundamentals) 10%, var(--surface-2))" : "var(--surface-2)", border: `1px solid ${showPI ? "var(--c-fundamentals)" : "var(--border)"}`, borderRadius: 10, cursor: "pointer", transition: "all 0.15s" }}>
-            <input type="checkbox" checked={showPI} onChange={e => setShowPI(e.target.checked)} style={{ accentColor: "var(--c-fundamentals)", marginTop: 2 }} />
+          <label style={{ display: "flex", gap: 8, padding: "10px 12px", background: showPI ? "color-mix(in srgb, var(--c-neural) 10%, var(--surface-2))" : "var(--surface-2)", border: `1px solid ${showPI ? "var(--c-neural)" : "var(--border)"}`, borderRadius: 10, cursor: "pointer", transition: "all 0.15s" }}>
+            <input type="checkbox" checked={showPI} onChange={e => setShowPI(e.target.checked)} style={{ accentColor: "var(--c-neural)", marginTop: 2 }} />
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 2 }}>Prediction Interval</div>
               <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Uncertainty for a <em>single new point</em>. Stays wide forever (irreducible noise).</div>

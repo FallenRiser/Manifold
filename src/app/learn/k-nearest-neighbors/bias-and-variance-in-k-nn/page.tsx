@@ -96,7 +96,7 @@ export default function BiasVarianceKNNPage() {
             {/* variance ~ 1/k */}
             <polyline points={line(variance)} fill="none" stroke="var(--c-regression)" strokeWidth={2.2} />
             {/* bias^2 */}
-            <polyline points={line(bias2)} fill="none" stroke="var(--c-fundamentals)" strokeWidth={2.2} />
+            <polyline points={line(bias2)} fill="none" stroke="var(--c-neural)" strokeWidth={2.2} />
             {/* total */}
             <polyline points={line(total)} fill="none" stroke="var(--c-classification)" strokeWidth={2.8} />
             {/* best-k marker */}
@@ -104,12 +104,12 @@ export default function BiasVarianceKNNPage() {
             <circle cx={px(bestIdx)} cy={py(total(KS[bestIdx]))} r={4.5} fill="var(--good)" stroke="var(--surface)" strokeWidth={1.4} />
             <text x={px(bestIdx)} y={padT + 9} fontSize={9} fill="var(--good)" textAnchor="middle">best k = {KS[bestIdx]}</text>
             <text x={px(0)} y={py(variance(1)) - 5} fontSize={9} fill="var(--c-regression)">variance ∝ 1/k</text>
-            <text x={px(KS.length - 1)} y={py(bias2(KMAX)) - 5} fontSize={9} fill="var(--c-fundamentals)" textAnchor="end">bias²</text>
+            <text x={px(KS.length - 1)} y={py(bias2(KMAX)) - 5} fontSize={9} fill="var(--c-neural)" textAnchor="end">bias²</text>
             <text x={W / 2} y={H - 6} fontSize={9} fill="var(--faint)" textAnchor="middle">k  (small → large)</text>
           </svg>
           <figcaption style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 8, lineHeight: 1.55 }}>
             The <span style={{ color: "var(--c-regression)" }}>variance</span> curve drops as{" "}
-            <M>{String.raw`\sigma^2/k`}</M>; <span style={{ color: "var(--c-fundamentals)" }}>bias²</span> climbs
+            <M>{String.raw`\sigma^2/k`}</M>; <span style={{ color: "var(--c-neural)" }}>bias²</span> climbs
             as the neighbourhood widens. Their sum (
             <span style={{ color: "var(--c-classification)" }}>total error</span>) is a U with a minimum at an
             interior k — the k worth finding.

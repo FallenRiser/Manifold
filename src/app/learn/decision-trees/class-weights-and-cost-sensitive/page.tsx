@@ -15,7 +15,7 @@ export default function CostSensitivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Class weights &amp; cost-sensitive trees</>}
         intro={<>

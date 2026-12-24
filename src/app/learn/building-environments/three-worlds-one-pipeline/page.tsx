@@ -31,8 +31,6 @@ export default function Throughline() {
           tacking, a wildfire with four coupled clocks, and a duel decided by five frames. They have almost nothing in
           common as simulations. They went through exactly the same five steps, hit the same eight problems, and two of
           those problems cost a week each before anybody wrote them down.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

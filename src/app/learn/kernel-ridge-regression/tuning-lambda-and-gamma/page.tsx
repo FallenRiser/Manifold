@@ -40,20 +40,20 @@ export default function TuningPage() {
 
         <h2>The four corners of the (λ, γ) plane</h2>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "1.4rem 0" }}>
-          <div style={{ ...cell, background: "color-mix(in srgb, var(--bad, #d9534f) 7%, var(--surface))" }}>
-            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--bad, #d9534f)", marginBottom: 3 }}>large γ · small λ — overfit</div>
+          <div style={{ ...cell, background: "color-mix(in srgb, var(--bad) 7%, var(--surface))" }}>
+            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--bad)", marginBottom: 3 }}>large γ · small λ — overfit</div>
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>Narrow spikes on each point, no smoothing. Interpolates the noise; terrible on new data.</div>
           </div>
           <div style={{ ...cell, background: "color-mix(in srgb, var(--good) 7%, var(--surface))" }}>
             <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--good)", marginBottom: 3 }}>moderate γ · moderate λ — the sweet spot</div>
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>Reach matched to how fast the function wiggles, with just enough smoothing. The target of tuning.</div>
           </div>
-          <div style={{ ...cell, background: "color-mix(in srgb, var(--c-fundamentals) 8%, var(--surface))" }}>
-            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--c-fundamentals)", marginBottom: 3 }}>small γ · any λ — underfit</div>
+          <div style={{ ...cell, background: "color-mix(in srgb, var(--c-neural) 8%, var(--surface))" }}>
+            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--c-neural)", marginBottom: 3 }}>small γ · any λ — underfit</div>
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>Each point&rsquo;s influence is so wide the fit is nearly linear — can&rsquo;t capture real curvature.</div>
           </div>
-          <div style={{ ...cell, background: "color-mix(in srgb, var(--c-fundamentals) 8%, var(--surface))" }}>
-            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--c-fundamentals)", marginBottom: 3 }}>any γ · large λ — underfit</div>
+          <div style={{ ...cell, background: "color-mix(in srgb, var(--c-neural) 8%, var(--surface))" }}>
+            <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--c-neural)", marginBottom: 3 }}>any γ · large λ — underfit</div>
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>So much shrinkage the coefficients collapse toward zero; the fit flattens to the mean.</div>
           </div>
         </div>

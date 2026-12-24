@@ -1,6 +1,9 @@
 # Manifold — Project Handoff & Master Plan
 
-> Read this first. It is the single source of truth for what Manifold is, what's built, what's
+> **The rules now live in [`manifold.md`](../manifold.md)** (2026-12-23), which wins wherever the two
+> disagree. This file keeps the history, the build log and the reasoning.
+>
+> It was the single source of truth for what Manifold is, what's built, what's
 > planned, and every locked decision about content voice, UI, and tech. Pair it with
 > [`docs/curriculum-map.md`](./curriculum-map.md) (the full curriculum/IA).
 >
@@ -532,53 +535,42 @@ regularized regression, polynomial regression, KNN (partial), plus the executed 
 capstone. Content engine strong; the three weak points were the palette, the landing page, and the
 absence of active recall.
 
-### 10.1 Colour doctrine — v2 "risograph" (LIVE in `globals.css` since 2026-07-04)
+### 10.1 Colour doctrine — v3 "bottle green and ten inks" (LIVE since 2026-12-22)
 
-Why the old palette failed: every accent was a default Tailwind swatch plus a purple-gradient CTA
-and a blue-black dark mode — the exact fingerprint of AI-scaffolded sites. A first replacement
-(muted archive pigments: delft/madder/verdigris/moss) fixed the AI look but the user found it too
-somber. **The locked direction is v2: colourful, poppy, fun — via risograph inks.** Riso is a
-curated *print medium* with naturally vivid, saturated, warm hues, so the site stays editorial and
-distinctive while being genuinely colourful. This is the identity; do not drift back to either
-Tailwind defaults *or* somber archive tones.
+Replaces v2 "risograph". The user asked for poppier, more refreshing colour in both themes. The audit
+([design-audit.md](design-audit.md)) measured why v2 felt muted: colour covered 0.3% of a lesson's
+first screen, and one value per hue had to be both readable text and a bright fill, so it was
+neither. v3 fixes the *amount* and the *jobs*, not only the hues.
 
 The rules:
-1. **No gradient CTAs, ever.** The primary CTA is **solid riso blue `#0078bf` in BOTH themes**,
-   white text, no lifting (revised 2026-09-15 — the old lifted `#4da8ec` with dark text was the
-   single most generic element on the dark page; the undiluted ink reads as a printed block and
-   white on it still clears AA at 4.73:1 on the dark ground). Solid colour only.
-2. **Ink is still the brand for chrome & type** (`--brand` = ink): logo, links, sidebar highlight,
-   progress, primary data lines in labs. The chroma lives in the family colours and the two
-   accents: `--brand-2` riso fluorescent pink `#ff48b0` (the "signal"/moving-point accent) and
-   `--brand-3` riso gold `#e8a000`. Never purple-as-brand.
-3. **Family palette = real risograph ink hues** (light theme; dark theme = lifted versions):
-   - Regression: riso blue `#0078bf`
-   - Classification: riso pink `#e5399e` (deepened from fluoro for text contrast)
-   - Clustering: riso teal `#00838a`
-   - Trees: riso green `#009155`
-   - Neural: riso orange `#e8541f`
-   - Dimensionality reduction: riso violet `#765ba7`
-   - Reinforcement learning: riso gold `#c28400` (text-safe) · Fundamentals: bright amber `#d97a00`
-   - Semantic: good `#009155` · warn `#d97a00` · bad `#e0442c`
-   References: actual risograph ink charts, Figma brand primaries, mid-century poster inks.
-4. **Dark theme stays warm-neutral paper-at-night, and is SPACED IN L\*, not in hex**
-   (reworked 2026-09-15 — the user liked the light theme and not this one). The first version was
-   `--paper: #121211` with 8-unit hex steps to surface and surface-2, which put the entire page
-   inside L\* 5-14: cards did not lift (1.08:1), hairlines were invisible (1.32:1), and `#eceae4`
-   type glared at 15.6:1. **Perceived lightness compresses toward black, so a dark ramp needs
-   BIGGER steps than the light one, not the same steps inverted.** The ladder is now
-   paper `#1a1916` (L\* 9) · canvas `#201f1b` · panel `#23221f` · surface `#2a2926` (L\* 17,
-   1.21:1 — a real lift) · surface-2 `#353431` · border `#41403d` (1.70:1 on paper) ·
-   border-strong `#54534f`, with ink `#e9e5dc` / muted `#a9a59b` / faint `#837f75`. Two dark-only
-   overrides come with it: `--selection` uses the blue ink (a near-white wash behind near-white
-   text was unreadable) and `--shadow-lift` is a real black shadow (the light one mixes `--ink`,
-   which is near-white here, so it painted a white haze under every hovered card). Riso hues stay
-   lifted — vivid on warm dark is fine; neon-on-blue-black is not. **Bonus the lift bought:** the
-   theme-independent skins (`--space-sky #0b0b16`, `--krat-soot #0e0c0d`, the `--wh-*` concrete)
-   now sit clearly apart from the page instead of blending into it.
-5. **Code themes use the same riso hues** (violet keywords, teal strings, blue properties, pink
-   classes, gold entities) — colourful but never Dracula.
-6. **Sweep rule stands:** no hardcoded accent hexes in labs/pages; everything through tokens.
+1. **The palette is computed, never typed.** `scripts/palette.mjs` holds the hues and writes
+   `src/app/palette.css`; it prints every contrast ratio and `--check` fails on a low one or a stale
+   file. Do not edit `palette.css` by hand.
+2. **Bottle green replaces grey and brown.** It is the ink in the light theme and the ground in the
+   dark one. The dark ladder is still spaced in L\*, not in hex: perceived lightness compresses toward
+   black, so a dark ramp needs bigger steps than a light one.
+3. **Every hue has four jobs.** `--c-*` is text and HTML accents (4.5:1 or better). `--mark-*` is dots,
+   lines and bars (3:1 or better); charts get it automatically, because inside an `<svg>` and in empty
+   elements `--c-*` is remapped to it, while chart text keeps the text step. `--pop-*` is large fills,
+   always with `--on-*` text. `--field-*` is the tint behind `--c-*` text. In a component, keep
+   writing `var(--c-rl)`; the remap does the rest.
+4. **Each track wears one family.** `LessonShell` sets `data-fam` from `src/lib/families.ts`, which
+   provides `--fam`, `--fam-mark`, `--fam-field`, `--fam-pop`, `--fam-on` and the band. Shared parts
+   use those, never a hard-coded family. A new track must be added to `families.ts` (its colour) and
+   `BandShape.tsx` (its drawing).
+5. **Families:** regression blue, classification pink, clustering aqua, trees green, neural orange,
+   dimension reduction violet, RL sun yellow, foundations lime, evaluation and workflow sky, learning
+   theory and model selection orchid. Foundations moved from amber because amber and RL gold were
+   the same colour to the eye. `--c-fundamentals` is **not** a generic highlight: use `--c-neural` or
+   `--c-rl` when you want orange or gold in someone else's chart.
+6. **Yellow and lime have no dark version** (one is brown, the other khaki), so their band stays bright
+   in the dark theme. Every other family's band goes deep.
+7. **Text on a filled accent is `var(--surface)`, never `"#fff"`.** In the dark theme accents are light,
+   and white on them vanishes. Text on the CTA is `--cta-text`.
+8. **Still banned:** gradients, purple as the brand, neon on blue-black, cream surfaces, Tailwind
+   default swatches, hard-coded accent hexes in labs and pages.
+9. **Capstone skins are untouched** and theme-independent; their bands wear the skin.
+10. **If you change a hue, search the prose for its name** ("the orange point", "lime intervals miss").
 
 ### 10.2 Landing-page doctrine
 
@@ -874,8 +866,8 @@ The site's beauty is **editorial, not decorative**. It comes from five sources, 
    almost never "add colour" — it's hierarchy: a better serif headline, a tighter intro, a real
    eyebrow. Colour is seasoning; type is the meal.
 2. **Restraint reads as confidence.** Flat surfaces, hairline borders, generous whitespace,
-   natural card heights, no gradients (the one gradient ban is absolute — §10.1 rule 1). The riso
-   palette is allowed to be vivid *because* everything around it is quiet. One accent per
+   natural card heights, no gradients (the one gradient ban is absolute — §10.1 rule 1). The
+   palette is allowed to be vivid *because* the reading column around it is quiet. One accent per
    context; the family colour is the accent; ink is everything else.
 3. **Precision is an aesthetic.** Aligned baselines, the 16/12/999 radius scale, consistent
    metric-box styling, labels that never collide, SVG labs whose axes are labelled and whose
@@ -884,9 +876,14 @@ The site's beauty is **editorial, not decorative**. It comes from five sources, 
 4. **Every visual earns its ink.** A figure exists to make an argument, not to break up text. If
    a static figure could be a sentence, make it a sentence; if it could be interactive, make it
    interactive. Decoration-only graphics are banned.
-5. **Motion is punctuation, not spectacle.** Scroll-reveals, hover lifts, a drawer slide, an
-   insight fading in after interaction — 200–500ms, eased, always honouring
-   `prefers-reduced-motion`. Nothing loops, nothing bounces, nothing autoplays.
+5. **Things move to where they are going** (revised 2026-12-22, at the user's request for fluid
+   motion). One set of speeds, `--t-1` to `--t-4` (120, 240, 420, 720ms), and two curves, `--glide`
+   and `--spring`, all in `globals.css`. The band's points settle into the track's shape, the sidebar
+   highlight travels, buttons press like keys, the theme opens as a circle, and every chart glides to
+   its new values (`src/lib/glide.ts` does that for all labs at once; add `data-still` to opt out).
+   Three things did not change: nothing loops or autoplays, entrances only *move* and never start
+   invisible, and `prefers-reduced-motion` turns all of it off. Hover, press and entrance states need
+   a class: an inline style cannot have them, so shared parts live in `globals.css`.
 
 The taste test for anything new remains: *"would this appear in a Stripe Press book or an
 Observable notebook?"* — and its sharper variant: *"could a reader tell this apart from a

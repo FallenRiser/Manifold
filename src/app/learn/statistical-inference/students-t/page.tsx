@@ -18,7 +18,7 @@ export const metadata = {
     "Divide by an estimated spread instead of a known one and the standard normal becomes Student's t: heavier tails, a bigger multiplier, and the right answer for a handful of scores. With five test-set scores the usual 1.96 interval covers the truth 88% of the time and the t interval 95%; with the long-tailed losses neither does. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -62,7 +62,7 @@ export default function StudentsTPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 35 minutes, and the practice is most of it"
         title={<>Student&rsquo;s t</>}
         intro={<>Five fold scores, ten seeds, three test sets: the spread you divide by comes from the same handful of
@@ -70,8 +70,6 @@ export default function StudentsTPage() {
           <M>{String.raw`\sigma^2`}</M> by 70% of it, and dividing by a number that noisy makes large ratios far more common
           than the normal allows. For normal data, one distribution accounts for that exactly. It is the reason a 95% interval
           from five scores needs 2.776 where you would reach for 1.96.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -182,7 +180,7 @@ export default function StudentsTPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Five test sets of 100 cases give five scores. The interval{" "}
             <M>{String.raw`\bar x \pm 1.96\,s/\sqrt5`}</M> is meant to contain the true accuracy 95% of the time. How often
             does it?</>}
@@ -211,7 +209,7 @@ export default function StudentsTPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>On test-set scores, ask for the 95% interval and step <M>k</M> from 1 to 99. Watch the t cutoffs close
             in on the dotted ±1.96 lines while the 1.96 interval&rsquo;s coverage climbs. Then switch to the losses, and
             to <M>{String.raw`P(|T| > c)`}</M> to set the simulated tails against the t and normal curves.</>}
@@ -240,7 +238,7 @@ export default function StudentsTPage() {
           job.
         </p>
 
-        <Callout color={AMBER} title="A brewer's small samples">
+        <Callout color={LIME} title="A brewer's small samples">
           <p style={{ marginBottom: 0 }}>
             William Sealy Gosset worked this distribution out at the Guinness brewery in Dublin, where experiments on barley
             and hops came in small numbers and the large-sample rule of the day was too confident for them. Guinness let
@@ -380,7 +378,7 @@ export default function StudentsTPage() {
 
         <Practice
           problems={STUDENT_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. <M>{String.raw`t_{k,\,u}`}</M> is the <M>u</M>-quantile, from the table above or
             a computer, and samples are normal and independent unless a problem says otherwise. The third band has
             progressive hints: take the first early and the second late.</>}
@@ -446,7 +444,7 @@ export default function StudentsTPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             That completes the three distributions every test uses. The next chapter turns them into intervals, starting
             with <Link href="/learn/statistical-inference/what-95-means" style={link}>what &ldquo;95%&rdquo; promises</Link>: a statement about the recipe across repeated samples, not about the one

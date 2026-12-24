@@ -31,7 +31,7 @@ export default function RegressionCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Case: a regression tree, end to end</>}
         intro={<>

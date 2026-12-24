@@ -24,7 +24,7 @@ function ballPath(p: number) {
 
 export function NormBallLab() {
   const [p, setP] = useState(2);
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
   const path = useMemo(() => ballPath(p), [p]);
   const pt: [number, number] = [0.7, 0.55];
   const norm = Math.pow(Math.abs(pt[0]) ** p + Math.abs(pt[1]) ** p, 1 / p);
@@ -37,7 +37,7 @@ export function NormBallLab() {
         <rect x={1} y={1} width={VW - 2} height={VH - 2} rx={10} fill="var(--canvas)" stroke="var(--border-strong)" />
         <line x1={0} y1={CY} x2={VW} y2={CY} stroke="var(--border)" strokeWidth={1} />
         <line x1={CX} y1={0} x2={CX} y2={VH} stroke="var(--border)" strokeWidth={1} />
-        <polygon points={path} fill={`color-mix(in srgb, ${amber} 12%, transparent)`} stroke={amber} strokeWidth={2.2} />
+        <polygon points={path} fill={`color-mix(in srgb, ${lime} 12%, transparent)`} stroke={lime} strokeWidth={2.2} />
         {/* the sample point + its position vector */}
         <line x1={CX} y1={CY} x2={CX + pt[0] * SC} y2={CY - pt[1] * SC} stroke="var(--ink)" strokeWidth={2} />
         <circle cx={CX + pt[0] * SC} cy={CY - pt[1] * SC} r={4.5} fill="var(--ink)" />
@@ -46,11 +46,11 @@ export function NormBallLab() {
       <div style={{ marginTop: 10 }}>
         <label style={{ fontSize: 12.5, color: "var(--muted)", display: "block" }}>
           p = {p.toFixed(1)} &nbsp;({pName})
-          <input type="range" min={1} max={8} step={0.1} value={p} onChange={(e) => setP(Number(e.target.value))} style={{ width: "100%", accentColor: amber, marginTop: 4 }} />
+          <input type="range" min={1} max={8} step={0.1} value={p} onChange={(e) => setP(Number(e.target.value))} style={{ width: "100%", accentColor: lime, marginTop: 4 }} />
         </label>
       </div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
-        <Metric label="‖(0.7, 0.55)‖ₚ" value={norm.toFixed(3)} accent={amber} />
+        <Metric label="‖(0.7, 0.55)‖ₚ" value={norm.toFixed(3)} accent={lime} />
         <Metric label="shape" value={p <= 1.05 ? "diamond" : p >= 6 ? "square" : p < 2 ? "pinched" : "rounded"} />
       </div>
     </div>

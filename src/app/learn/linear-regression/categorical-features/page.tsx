@@ -55,7 +55,7 @@ print(f"Baseline (rural) intercept: \${model.intercept_:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Categorical features</>}
         intro={<>
@@ -152,7 +152,7 @@ print(f"Baseline (rural) intercept: \${model.intercept_:.0f}k")`;
           </li>
         </ul>
 
-        <Callout color="var(--c-fundamentals)" title={<>The dummy variable trap</>}>
+        <Callout color="var(--c-neural)" title={<>The dummy variable trap</>}>
           Always drop one category from the one-hot encoding (or equivalently,
             omit the intercept). If you include all k categories plus an
             intercept, the columns are linearly dependent — XᵀX is singular and

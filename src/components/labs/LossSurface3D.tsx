@@ -46,8 +46,8 @@ export function LossSurface3D() {
             <polyline key={`v${v}`} points={polyline(v, "v")} strokeOpacity={depth(v)} />
           ))}
         </g>
-        <polyline points={descent.join(" ")} fill="none" stroke="var(--c-fundamentals)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={project(0.92, 0)[0]} cy={project(0.92, 0)[1]} r={3} fill="var(--c-fundamentals)" />
+        <polyline points={descent.join(" ")} fill="none" stroke="var(--c-neural)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={project(0.92, 0)[0]} cy={project(0.92, 0)[1]} r={3} fill="var(--c-neural)" />
         <circle cx={project(0, 0)[0]} cy={project(0, 0)[1]} r={4.5} fill="var(--good)" />
         <text x={project(0, 0)[0] + 9} y={project(0, 0)[1] + 4} fontSize={11} fill="var(--muted)">the best line</text>
       </svg>

@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { MultipleRegressionLab } from "@/components/labs/MultipleRegressionLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
   title: "Multiple linear regression — Manifold",
@@ -60,7 +59,7 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Multiple linear regression</>}
         intro={<>
@@ -139,11 +138,8 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
           </DiffCard>
         </div>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             The notation shift
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -162,23 +158,10 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/closed-form-vs-gradient-descent" style={navLink}>
-            ← Closed-form vs gradient descent
-          </Link>
-          <Link href="/learn/linear-regression/feature-scaling" style={navLink}>
-            Next up · Feature scaling →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: <>← Closed-form vs gradient descent</> }}
+          next={{ href: "/learn/linear-regression/feature-scaling", label: <>Next up · Feature scaling →</> }}
+        />
       </div>
     </article>
   );
@@ -188,11 +171,11 @@ function DiffCard({ title, children }: { title: string; children: React.ReactNod
   const isGood = title.startsWith("What stays");
   return (
     <div style={{
-      background: `color-mix(in srgb, ${isGood ? "var(--good)" : "var(--c-fundamentals)"} 5%, var(--surface-2))`,
-      border: `1px solid color-mix(in srgb, ${isGood ? "var(--good)" : "var(--c-fundamentals)"} 16%, var(--border))`,
+      background: `color-mix(in srgb, ${isGood ? "var(--good)" : "var(--c-neural)"} 5%, var(--surface-2))`,
+      border: `1px solid color-mix(in srgb, ${isGood ? "var(--good)" : "var(--c-neural)"} 16%, var(--border))`,
       borderRadius: 14, padding: "12px 16px",
     }}>
-      <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: isGood ? "var(--good)" : "var(--c-fundamentals)", marginBottom: 8 }}>{title}</div>
+      <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: isGood ? "var(--good)" : "var(--c-neural)", marginBottom: 8 }}>{title}</div>
       <ul style={{ margin: 0, paddingLeft: "1.2em", fontSize: 13.5, color: "var(--muted)", lineHeight: 1.75 }}>
         {children}
       </ul>
@@ -202,5 +185,3 @@ function DiffCard({ title, children }: { title: string; children: React.ReactNod
 
 
 const diffGrid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, margin: "1.4rem 0" };
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
-const callout: React.CSSProperties = { background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))", border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))", borderRadius: 12, padding: "13px 15px", margin: "1.8rem 0 0" };

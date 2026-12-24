@@ -58,8 +58,6 @@ export default function BackpropHub() {
         intro={<>The algorithm that made neural networks trainable is a first-year calculus identity applied
           carefully. It is not deep, and it is not clever. What it is, is <em>cheap</em> — and the entire history
           of the field turns on that one word.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

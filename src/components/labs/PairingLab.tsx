@@ -18,7 +18,7 @@ const D = pd as unknown as {
 };
 const POOL = D.lm.length;
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const minus = (s: string) => s.replace(/^-/, "−");
@@ -172,7 +172,7 @@ export default function PairingLab() {
     const lo = mid - half, hi = mid + half;
     return (
       <g key={key}>
-        <line x1={ix(lo)} x2={ix(hi)} y1={y} y2={y} stroke={hit ? AMBER : "var(--ink)"} strokeWidth={isLast ? 3 : 1.8}
+        <line x1={ix(lo)} x2={ix(hi)} y1={y} y2={y} stroke={hit ? LIME : "var(--ink)"} strokeWidth={isLast ? 3 : 1.8}
           opacity={hit ? 0.95 : isLast ? 0.85 : 0.4} strokeLinecap="round" />
         {lo < -H && <path d={`M${ix(-H) + 4},${y - 3} L${ix(-H)},${y} L${ix(-H) + 4},${y + 3}`} fill="none" stroke="var(--ink)" strokeWidth={1} opacity={0.6} />}
         {hi > H && <path d={`M${ix(H) - 4},${y - 3} L${ix(H)},${y} L${ix(H) - 4},${y + 3}`} fill="none" stroke="var(--ink)" strokeWidth={1} opacity={0.6} />}
@@ -201,7 +201,7 @@ export default function PairingLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -253,7 +253,7 @@ export default function PairingLab() {
                 <text x={SL - 5} y={sy(t) + 3.5} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>{t}</text>
               </g>
             ))}
-            <line x1={sx(0)} y1={sy(0)} x2={sx(4)} y2={sy(4)} stroke={AMBER} strokeWidth={1.2} strokeDasharray="5 3" />
+            <line x1={sx(0)} y1={sy(0)} x2={sx(4)} y2={sy(4)} stroke={LIME} strokeWidth={1.2} strokeDasharray="5 3" />
             {latest && Array.from(latest.I, (iIdx, j) => (
               <circle key={j} cx={sx(D.lm[iIdx] / 1000)} cy={sy(D.le[latest.J[j]] / 1000)} r={dot} fill="var(--ink)" opacity={0.38} />
             ))}
@@ -266,7 +266,7 @@ export default function PairingLab() {
 
         <figure style={panel}>
           <figcaption style={cap}>
-            95% intervals for the gap (early minus model) from the last {Math.min(SHOW, total)} test sets; amber leaves 0 out
+            95% intervals for the gap (early minus model) from the last {Math.min(SHOW, total)} test sets; lime leaves 0 out
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`Welch found the gap in ${kW} of ${total} test sets${same ? `, the paired t in ${kP}` : ""}`}>
@@ -276,7 +276,7 @@ export default function PairingLab() {
                   <line key={t} x1={ix(t)} x2={ix(t)} y1={top - 6} y2={top + SHOW * ROW} stroke="var(--border)" strokeWidth={1} />
                 ))}
                 <line x1={ix(0)} x2={ix(0)} y1={top - 6} y2={top + SHOW * ROW} stroke="var(--ink)" strokeWidth={1.2} />
-                <line x1={ix(D.gap)} x2={ix(D.gap)} y1={top - 6} y2={top + SHOW * ROW} stroke={AMBER} strokeWidth={1.2} strokeDasharray="4 3" />
+                <line x1={ix(D.gap)} x2={ix(D.gap)} y1={top - 6} y2={top + SHOW * ROW} stroke={LIME} strokeWidth={1.2} strokeDasharray="4 3" />
               </g>
             ))}
             <text x={IL} y={14} fontSize={11} fill="var(--ink)">as two samples (Welch)</text>

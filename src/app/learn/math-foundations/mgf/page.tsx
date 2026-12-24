@@ -8,14 +8,14 @@ export const metadata = {
     "A moment-generating function packs all of a distribution's moments into one function. It makes sums of independent variables easy and is the technical engine behind the exponential tail bounds of learning theory.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MgfPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Probability", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Moment-generating functions</>}
         intro={<>A more advanced tool, but a load-bearing one: the moment-generating function is a single function that
@@ -64,7 +64,7 @@ export default function MgfPage() {
           MGF of a sum. That&rsquo;s why the concentration chapter needs this page first.
         </p>
 
-        <Callout color={AMBER} title={<>When to reach for it</>}>
+        <Callout color={LIME} title={<>When to reach for it</>}>
           You won&rsquo;t compute MGFs day to day. But when you need to reason about the sum or average of many
           independent quantities — a Monte-Carlo estimate, an empirical error rate, a bagged ensemble&rsquo;s vote —
           the MGF is the tool that turns &ldquo;probably close to the mean&rdquo; into a precise, exponential

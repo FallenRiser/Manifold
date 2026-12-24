@@ -49,8 +49,6 @@ export default function TheCobraEffect() {
           The obvious repair is one line — pay the crew a point for every cell it extinguishes — and this page writes it,
           measures what it buys, and then tries very hard to find the tidy story that explains the damage. Both of the
           tidy stories turn out to be wrong, which is the most useful thing on the page.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

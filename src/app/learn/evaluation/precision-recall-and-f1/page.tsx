@@ -18,7 +18,7 @@ export default function PrecisionRecallF1Page() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Intuition", color: "var(--c-fundamentals)" },
+          { label: "Intuition", color: "var(--c-neural)" },
         ]}
         time="about 9 minutes"
         title={<>Precision, recall &amp; F1</>}

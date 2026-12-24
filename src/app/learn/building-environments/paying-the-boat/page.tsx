@@ -31,8 +31,6 @@ export default function PayingTheBoat() {
           tests the one most people write first, finds a result that looks like a dead end, and then does what you
           should do with every surprising number: investigate it until you know what it means. The answer turned out
           to be more interesting than the question — and it overturned something this track had already claimed.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

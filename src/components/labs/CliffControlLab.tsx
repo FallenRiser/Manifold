@@ -11,8 +11,8 @@ import { useCallback, useState } from "react";
 // greedy returns -13 vs -17; online (last 100) roughly Q -47, SARSA -28.
 
 const ACCENT = "var(--c-rl)";
-const QCOL = "#2d6a9f";        // Q-learning
-const CLIFF = "#c0392b";
+const QCOL = "var(--c-regression)";        // Q-learning
+const CLIFF = "var(--bad)";
 const NROW = 4, NCOL = 12, NS = 48, NA = 4;
 const START = 36, GOAL = 47;
 const CLIFF_CELLS = new Set([37, 38, 39, 40, 41, 42, 43, 44, 45, 46]);

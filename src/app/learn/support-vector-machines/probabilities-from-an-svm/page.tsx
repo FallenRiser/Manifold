@@ -154,14 +154,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 16 minutes"
         title={<>From a score to a probability</>}
         intro={<>An SVM tells you which side of the boundary a point is on and how far past it. It
           does not tell you how likely it is to be right, and a lot of real decisions need exactly
           that. This page turns the score into a probability, measures how well that works, and
           looks at what sklearn does when you ask it to.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

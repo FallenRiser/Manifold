@@ -28,7 +28,7 @@ print("sum of logs       :", round(log_sum, 3))`;
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 7 minutes"
         title={<>Working in log-space</>}

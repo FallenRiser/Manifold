@@ -116,7 +116,7 @@ export function KMeansFailureLab() {
 
       <div style={{ display: "flex", gap: 16, margin: "10px 0 2px" }}>
         <S label="true groups" value={String(new Set(points.map((p) => p.truth)).size)} />
-        {acc !== null && <S label="recovered correctly" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.85 ? "var(--good)" : "var(--bad, #d9534f)"} />}
+        {acc !== null && <S label="recovered correctly" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.85 ? "var(--good)" : "var(--bad)"} />}
       </div>
 
       <div style={caption}>
@@ -138,5 +138,5 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function tab(active: boolean): React.CSSProperties {
-  return { fontSize: 11.5, padding: "5px 10px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 11.5, padding: "5px 10px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

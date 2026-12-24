@@ -28,8 +28,6 @@ export default function TheAgentInventsTacking() {
         intro={<>The world, the view and the reward are all decided. This is stage 5: train the boat that ships, and then
           do the part people skip — look at what it actually does on the water. The question the whole world was built to
           ask is simple. Nothing in the environment mentions tacking. Does the agent find it anyway?</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

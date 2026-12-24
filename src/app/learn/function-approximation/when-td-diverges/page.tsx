@@ -27,8 +27,6 @@ export default function WhenTDDiverges() {
         intro={<>Everything so far has converged. Sometimes to a biased answer, sometimes slowly, but it always
           settled. This chapter is about the case where it does not settle at all — where the weights run off to
           infinity on a problem with no rewards, an exact representation, and a tiny step size.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

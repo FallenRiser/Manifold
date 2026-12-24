@@ -26,8 +26,6 @@ export default function WritingTheDuel() {
           the order it runs, with the three lines that a reader is most likely to write differently priced rather than
           asserted. At the end you assemble the whole of <code>step()</code> yourself and check it against the shipped
           world frame for frame — which is the only way to know that reading it was the same as understanding it.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -174,8 +172,7 @@ export default function WritingTheDuel() {
         <p>
           Zero. Not &ldquo;close&rdquo;, not &ldquo;within tolerance&rdquo; — the same arithmetic in the same order
           produces the same floats. That is the standard worth holding a port to, and it is the same standard the{" "}
-          <Link href="/learn/building-environments/sim-vs-the-real-game" style={link}>TypeScript arena</Link> is held to
-          by <code>scripts/boss_port_check.mjs</code>.
+          <Link href="/learn/building-environments/sim-vs-the-real-game" style={link}>TypeScript arena</Link> is held to.
         </p>
         <DecisionPoint
           accent={GOLD}

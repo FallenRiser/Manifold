@@ -26,8 +26,6 @@ export default function ExpectedSarsa() {
           transition teaches a different lesson depending on a coin flip. Expected SARSA replaces that coin flip
           with its average. One small change, and the update stops flinching.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

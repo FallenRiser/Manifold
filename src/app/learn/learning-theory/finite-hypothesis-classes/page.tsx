@@ -9,7 +9,7 @@ export const metadata = {
     "Cash the union bound out into a usable rule: how much data a finite hypothesis class needs. When a perfect hypothesis exists the rate improves from 1/ε² to 1/ε, and ln|H| turns out to be the number of bits it takes to describe your model.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const box: React.CSSProperties = {
@@ -21,7 +21,7 @@ export default function FiniteClassesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Finite hypothesis classes</>}
         intro={<>Turn the union bound into something you could actually use: a rule for how much data a class needs.
@@ -61,7 +61,7 @@ export default function FiniteClassesPage() {
           luck, and that probability decays exponentially and directly.
         </p>
 
-        <Proof title="the realizable bound, by elimination" color={GRAY}>
+        <Proof title="the realizable bound, by elimination" color={ORCHID}>
           <p>
             Let <M>{String.raw`\mathcal H`}</M> be finite with <M>{String.raw`|\mathcal H| = M`}</M>, and suppose the
             learner returns any <M>{String.raw`\hat h`}</M> that is <em>consistent</em> with the sample — zero
@@ -145,7 +145,7 @@ export default function FiniteClassesPage() {
           <M>{String.raw`1.58d`}</M> examples per unit of accuracy. Structure, not raw count, is what you pay for.
         </p>
 
-        <Callout color={GRAY} title={<>The catch that drives the next chapter</>}>
+        <Callout color={ORCHID} title={<>The catch that drives the next chapter</>}>
           Every model you actually train has an <em>infinite</em> hypothesis class. A linear classifier&rsquo;s
           weights are real numbers; there are uncountably many of them, so <M>{String.raw`M = \infty`}</M>,{" "}
           <M>{String.raw`\ln M = \infty`}</M>, and the bound reads &ldquo;you need infinitely many examples&rdquo; —
@@ -155,7 +155,7 @@ export default function FiniteClassesPage() {
         </Callout>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · Generalization"
           questions={[
             {

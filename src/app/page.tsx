@@ -37,56 +37,26 @@ const RULES = [
   },
 ];
 
-const shelfHead: React.CSSProperties = {
-  fontFamily: "var(--font-display)",
-  fontSize: 13,
-  fontWeight: 500,
-  color: "var(--muted)",
-  margin: "34px 0 10px",
-};
-
 export default function Home() {
   return (
-    <main style={{ maxWidth: 1080, margin: "0 auto", padding: "56px 24px 0" }}>
+    <main>
       {/* ---------- Hero: the product is the demo ---------- */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0,1fr) minmax(0,0.95fr)",
-          gap: 44,
-          alignItems: "center",
-        }}
-        className="hero-grid"
-      >
+      <section className="hero">
+      <div className="hero-grid">
         <div>
-          <h1
-            className="font-serif"
-            style={{ fontSize: "clamp(40px, 6vw, 60px)", lineHeight: 1.06, letterSpacing: "-0.01em", margin: 0, color: "var(--ink)" }}
-          >
-            See how machine learning <span style={{ fontStyle: "italic" }}>actually thinks.</span>
+          <h1>
+            See how machine learning <em>actually thinks.</em>
           </h1>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: "var(--muted)", maxWidth: 440, margin: "18px 0 28px" }}>
+          <p className="hero-sub">
             An interactive textbook for the intuition behind every algorithm — drag, tune,
             and watch each one work from the inside out. No memorising formulas. Just seeing
             why they work.
           </p>
-          <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-            <Link
-              href="/learn/linear-regression"
-              className="font-display"
-              style={{
-                background: "var(--cta)",
-                color: "var(--cta-text)",
-                fontSize: 15,
-                fontWeight: 500,
-                padding: "11px 20px",
-                borderRadius: 12,
-                textDecoration: "none",
-              }}
-            >
+          <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
+            <Link href="/learn/linear-regression" className="key hero-key">
               Start with linear regression
             </Link>
-            <Link href="/map" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--muted)", fontSize: 14, textDecoration: "none" }}>
+            <Link href="/map" className="hero-link">
               Browse the whole map →
             </Link>
           </div>
@@ -113,6 +83,9 @@ export default function Home() {
 
         <HeroFitLab />
       </div>
+      </section>
+
+      <div className="page">
 
       {/* ---------- How Manifold teaches ---------- */}
       <Reveal>
@@ -124,23 +97,15 @@ export default function Home() {
             different tiers. Theory is always opt-in, never a wall.
           </p>
           <div className="depthgrid">
-            {TIERS.map((t, i) => {
-              const fill = [
-                "color-mix(in srgb, var(--ink) 45%, var(--paper))",
-                "color-mix(in srgb, var(--ink) 65%, var(--paper))",
-                "color-mix(in srgb, var(--ink) 84%, var(--paper))",
-                "var(--ink)",
-              ][i];
-              return (
+            {TIERS.map((t) => (
                 <div key={t.n}>
                   <div className="depthstep-row">
-                    <span className="depthbadge" style={{ background: fill, color: "var(--paper)" }}>{t.n}</span>
+                    <span className={`depthbadge depth-${t.n}`}>{t.n}</span>
                     <span className="depthstep-name">{t.name}</span>
                   </div>
                   <div className="depthstep-blurb">{t.blurb}</div>
                 </div>
-              );
-            })}
+            ))}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 26, paddingTop: 18, borderTop: "1px solid var(--border)" }}>
             <span style={{ fontSize: 12.5, color: "var(--muted)", marginRight: 8 }}>Every lesson follows the same arc:</span>
@@ -166,11 +131,11 @@ export default function Home() {
           </p>
           <Shelf groups={FAMILIES} />
 
-          <h3 style={shelfHead}>The craft every algorithm leans on</h3>
-          <Shelf groups={PILLARS} unit="chapters" />
+          <h3 className="shelf-head">The craft every algorithm leans on</h3>
+          <Shelf groups={PILLARS} unit="chapters" quiet />
 
-          <h3 style={shelfHead}>The mathematics underneath, the guarantees above</h3>
-          <Shelf groups={FOUNDATIONS} unit="chapters" />
+          <h3 className="shelf-head">The mathematics underneath, the guarantees above</h3>
+          <Shelf groups={FOUNDATIONS} unit="chapters" quiet />
 
           <p style={{ fontSize: 14, margin: "22px 0 0" }}>
             <Link href="/map" style={{ color: "var(--ink)", textDecoration: "none", fontWeight: 500 }}>
@@ -190,7 +155,7 @@ export default function Home() {
             senior data scientist would — framing, honest evaluation, and a justified model climb — with
             every number computed from the actual data.
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: 20 }}>
             {CAPSTONES.map((cap, i) => (
               <CapstoneCard
                 key={cap.href}
@@ -223,6 +188,7 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+      </div>
     </main>
   );
 }

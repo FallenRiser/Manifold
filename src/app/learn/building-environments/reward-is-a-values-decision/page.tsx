@@ -33,8 +33,6 @@ export default function RewardIsAValuesDecision() {
           of operations. One line is not like the others. <code>reward = −lit − 10.0 × village_lit</code> is not a claim
           about fire. It is a claim about what we want, and no experiment settles it. This page does the three things
           measurement <em>can</em> do for a values decision, and is straight about the one it can&rsquo;t.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

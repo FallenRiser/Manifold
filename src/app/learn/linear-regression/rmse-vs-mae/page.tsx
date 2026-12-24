@@ -106,7 +106,7 @@ export default function RmseVsMaePage() {
             body="All errors cost you linearly. If being off by $100k is exactly ten times as bad as being off by $10k, use MAE. It is also more robust to unavoidable outliers in your dataset." />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>The persistent gap</>}>
+        <Callout color="var(--c-neural)" title={<>The persistent gap</>}>
           Because of the math, RMSE will always be greater than or equal to
             MAE. They are only equal if every single error is exactly the same
             size. The larger the gap between your RMSE and MAE, the more variance

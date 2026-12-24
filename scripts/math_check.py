@@ -13,15 +13,19 @@ trusted until a human looks.
 
     python scripts/math_check.py            # check everything
     python scripts/math_check.py -v         # print each answer as it is checked
+    python scripts/math_check.py heaps bst  # only these pages
 
 Adding a page: write an entry in CASES keyed by the same ids the content module uses, then add the
-module to MODULES.
+module to MODULES. The structures, sorting and graph pages have a file each in scripts/alg_cases/.
 """
+import importlib.util
 import pathlib
 import re
 import sys
 
 import sympy as sp
+
+import math_cases
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -49,6 +53,81 @@ MODULES = {
     "cvcompare": "src/content/inference/cvcompare.tsx",
     "resample": "src/content/inference/resample.tsx",
     "union": "src/content/inference/union.tsx",
+    "verdict": "src/content/inference/verdict.tsx",
+    **math_cases.MODULES,
+    "ops": "src/content/algorithms/operators.tsx",
+    "text": "src/content/algorithms/strings.tsx",
+    "loops": "src/content/algorithms/loops.tsx",
+    "args": "src/content/algorithms/arguments.tsx",
+    "objects": "src/content/algorithms/objects.tsx",
+    "euler": "src/content/algorithms/euler.tsx",
+    "strong": "src/content/algorithms/connectivity.tsx",
+    "floyd": "src/content/algorithms/allPairs.tsx",
+    "pmf": "src/content/math/massFunction.tsx",
+    "expect": "src/content/math/expectation.tsx",
+    "binom": "src/content/math/binomial.tsx",
+    "poiss": "src/content/math/poisson.tsx",
+    "area": "src/content/math/integrals.tsx",
+    "dens": "src/content/math/densities.tsx",
+    "expo": "src/content/math/exponential.tsx",
+    "joint": "src/content/math/joint.tsx",
+    "cond": "src/content/math/conditional.tsx",
+    "covar": "src/content/math/covariance.tsx",
+    "clt": "src/content/math/clt.tsx",
+    "func": "src/content/math/functions.tsx",
+    "limit": "src/content/math/limits.tsx",
+    "smooth": "src/content/math/continuity.tsx",
+    "taylor": "src/content/math/taylor.tsx",
+    "peaks": "src/content/math/maxima.tsx",
+    "interval": "src/content/math/optimising.tsx",
+    "mixprob": "src/content/math/mixedProbability.tsx",
+    "er": "src/content/databases/entities.tsx",
+    "ertables": "src/content/databases/tables.tsx",
+    "keys": "src/content/databases/keys.tsx",
+    "space": "src/content/math/spaces.tsx",
+    "basis": "src/content/math/basis.tsx",
+    "matalg": "src/content/math/matrixAlgebra.tsx",
+    "elim": "src/content/math/elimination.tsx",
+    "solve": "src/content/math/systems.tsx",
+    "lu": "src/content/math/lu.tsx",
+    "algebra": "src/content/databases/algebra.tsx",
+    "division": "src/content/databases/division.tsx",
+    "calculus": "src/content/databases/calculus.tsx",
+    "sqlone": "src/content/databases/sqlOne.tsx",
+    "sqljoin": "src/content/databases/sqlJoin.tsx",
+    "sqlnest": "src/content/databases/sqlNested.tsx",
+    "det": "src/content/math/determinants.tsx",
+    "nullity": "src/content/math/fourSpaces.tsx",
+    "eigen": "src/content/math/eigenvalues.tsx",
+    "diag": "src/content/math/diagonalise.tsx",
+    "ortho": "src/content/math/orthogonal.tsx",
+    "proj": "src/content/math/projections.tsx",
+    "quad": "src/content/math/quadraticForms.tsx",
+    "blocks": "src/content/math/partitioned.tsx",
+    "fds": "src/content/databases/dependencies.tsx",
+    "ckeys": "src/content/databases/candidateKeys.tsx",
+    "nforms": "src/content/databases/normalForms.tsx",
+    "split": "src/content/databases/splitting.tsx",
+    "files": "src/content/databases/files.tsx",
+    "index": "src/content/databases/indexes.tsx",
+    "bplus": "src/content/databases/bplus.tsx",
+    "stacks": "src/content/algorithms/stacks.tsx",
+    "queues": "src/content/algorithms/queues.tsx",
+    "linked": "src/content/algorithms/linked.tsx",
+    "trees": "src/content/algorithms/trees.tsx",
+    "walks": "src/content/algorithms/traversals.tsx",
+    "bst": "src/content/algorithms/bst.tsx",
+    "heaps": "src/content/algorithms/heaps.tsx",
+    "hash": "src/content/algorithms/hashing.tsx",
+    "find": "src/content/algorithms/searching.tsx",
+    "slow": "src/content/algorithms/simpleSorts.tsx",
+    "merge": "src/content/algorithms/mergeSort.tsx",
+    "quick": "src/content/algorithms/quicksort.tsx",
+    "graph": "src/content/algorithms/graphs.tsx",
+    "bfs": "src/content/algorithms/bfs.tsx",
+    "dfs": "src/content/algorithms/dfs.tsx",
+    "topo": "src/content/algorithms/topological.tsx",
+    "paths": "src/content/algorithms/shortestPaths.tsx",
 }
 # Pages carrying <Worked> blocks, whose `verify` props are parsed the same way.
 PAGES = {
@@ -72,6 +151,89 @@ PAGES = {
     "cvcompare": "src/app/learn/statistical-inference/comparing-across-folds/page.tsx",
     "resample": "src/app/learn/statistical-inference/when-there-is-no-formula/page.tsx",
     "union": "src/app/learn/statistical-inference/many-comparisons/page.tsx",
+    "verdict": "src/app/learn/statistical-inference/which-test/page.tsx",
+    "npick": "src/app/learn/math-foundations/counting/page.tsx",
+    "shares": "src/app/learn/math-foundations/shares-and-overlaps/page.tsx",
+    "events": "src/app/learn/math-foundations/events-and-conditioning/page.tsx",
+    "posterior": "src/app/learn/math-foundations/bayes/page.tsx",
+    "alias": "src/app/learn/programming-and-algorithms/page.tsx",
+    "lists": "src/app/learn/programming-and-algorithms/lists-sets-and-dictionaries/page.tsx",
+    "scope": "src/app/learn/programming-and-algorithms/scope-and-closures/page.tsx",
+    "recur": "src/app/learn/programming-and-algorithms/reading-recursion/page.tsx",
+    "growth": "src/app/learn/programming-and-algorithms/growth-rates-and-recurrences/page.tsx",
+    "ops": "src/app/learn/programming-and-algorithms/operators-and-truth/page.tsx",
+    "text": "src/app/learn/programming-and-algorithms/strings-and-slices/page.tsx",
+    "loops": "src/app/learn/programming-and-algorithms/loops-and-comprehensions/page.tsx",
+    "args": "src/app/learn/programming-and-algorithms/arguments-and-errors/page.tsx",
+    "objects": "src/app/learn/programming-and-algorithms/classes-and-objects/page.tsx",
+    "euler": "src/app/learn/programming-and-algorithms/euler-trails/page.tsx",
+    "strong": "src/app/learn/programming-and-algorithms/bridges-and-strong-pieces/page.tsx",
+    "floyd": "src/app/learn/programming-and-algorithms/all-pairs-shortest-paths/page.tsx",
+    "pmf": "src/app/learn/math-foundations/random-variables/page.tsx",
+    "expect": "src/app/learn/math-foundations/expectation-and-variance/page.tsx",
+    "binom": "src/app/learn/math-foundations/binomial/page.tsx",
+    "poiss": "src/app/learn/math-foundations/poisson/page.tsx",
+    "area": "src/app/learn/math-foundations/integrals/page.tsx",
+    "dens": "src/app/learn/math-foundations/densities/page.tsx",
+    "expo": "src/app/learn/math-foundations/uniform-and-exponential/page.tsx",
+    "joint": "src/app/learn/math-foundations/joint-distributions/page.tsx",
+    "cond": "src/app/learn/math-foundations/conditional-expectation/page.tsx",
+    "covar": "src/app/learn/math-foundations/independence/page.tsx",
+    "clt": "src/app/learn/math-foundations/lln-and-clt/page.tsx",
+    "func": "src/app/learn/math-foundations/functions-and-growth/page.tsx",
+    "limit": "src/app/learn/math-foundations/limits/page.tsx",
+    "smooth": "src/app/learn/math-foundations/continuity-and-differentiability/page.tsx",
+    "taylor": "src/app/learn/math-foundations/taylor-series/page.tsx",
+    "peaks": "src/app/learn/math-foundations/maxima-and-minima/page.tsx",
+    "interval": "src/app/learn/math-foundations/optimising-on-an-interval/page.tsx",
+    "mixprob": "src/app/learn/math-foundations/mixed-probability/page.tsx",
+    "er": "src/app/learn/databases/page.tsx",
+    "ertables": "src/app/learn/databases/from-diagram-to-tables/page.tsx",
+    "keys": "src/app/learn/databases/keys-and-null/page.tsx",
+    "space": "src/app/learn/math-foundations/vectors/page.tsx",
+    "basis": "src/app/learn/math-foundations/basis-and-dimension/page.tsx",
+    "matalg": "src/app/learn/math-foundations/matrix-multiplication/page.tsx",
+    "elim": "src/app/learn/math-foundations/gaussian-elimination/page.tsx",
+    "solve": "src/app/learn/math-foundations/rank-and-systems/page.tsx",
+    "lu": "src/app/learn/math-foundations/lu-decomposition/page.tsx",
+    "algebra": "src/app/learn/databases/relational-algebra/page.tsx",
+    "division": "src/app/learn/databases/sets-and-division/page.tsx",
+    "calculus": "src/app/learn/databases/tuple-calculus/page.tsx",
+    "sqlone": "src/app/learn/databases/sql-one-table/page.tsx",
+    "sqljoin": "src/app/learn/databases/joins-and-groups/page.tsx",
+    "sqlnest": "src/app/learn/databases/nested-queries/page.tsx",
+    "det": "src/app/learn/math-foundations/determinants/page.tsx",
+    "nullity": "src/app/learn/math-foundations/four-subspaces/page.tsx",
+    "eigen": "src/app/learn/math-foundations/eigenvectors/page.tsx",
+    "diag": "src/app/learn/math-foundations/diagonalisation/page.tsx",
+    "ortho": "src/app/learn/math-foundations/orthogonal-matrices/page.tsx",
+    "proj": "src/app/learn/math-foundations/projections/page.tsx",
+    "quad": "src/app/learn/math-foundations/spd-matrices/page.tsx",
+    "blocks": "src/app/learn/math-foundations/partitioned-matrices/page.tsx",
+    "fds": "src/app/learn/databases/functional-dependencies/page.tsx",
+    "ckeys": "src/app/learn/databases/finding-keys/page.tsx",
+    "nforms": "src/app/learn/databases/normal-forms/page.tsx",
+    "split": "src/app/learn/databases/splitting-tables/page.tsx",
+    "files": "src/app/learn/databases/file-organisation/page.tsx",
+    "index": "src/app/learn/databases/indexes/page.tsx",
+    "bplus": "src/app/learn/databases/b-plus-trees/page.tsx",
+    "stacks": "src/app/learn/programming-and-algorithms/stacks/page.tsx",
+    "queues": "src/app/learn/programming-and-algorithms/queues-and-deques/page.tsx",
+    "linked": "src/app/learn/programming-and-algorithms/linked-lists/page.tsx",
+    "trees": "src/app/learn/programming-and-algorithms/binary-trees/page.tsx",
+    "walks": "src/app/learn/programming-and-algorithms/tree-traversals/page.tsx",
+    "bst": "src/app/learn/programming-and-algorithms/binary-search-trees/page.tsx",
+    "heaps": "src/app/learn/programming-and-algorithms/heaps/page.tsx",
+    "hash": "src/app/learn/programming-and-algorithms/hash-tables/page.tsx",
+    "find": "src/app/learn/programming-and-algorithms/linear-and-binary-search/page.tsx",
+    "slow": "src/app/learn/programming-and-algorithms/simple-sorts/page.tsx",
+    "merge": "src/app/learn/programming-and-algorithms/merge-sort/page.tsx",
+    "quick": "src/app/learn/programming-and-algorithms/quicksort/page.tsx",
+    "graph": "src/app/learn/programming-and-algorithms/graphs-and-paths/page.tsx",
+    "bfs": "src/app/learn/programming-and-algorithms/breadth-first-search/page.tsx",
+    "dfs": "src/app/learn/programming-and-algorithms/depth-first-search/page.tsx",
+    "topo": "src/app/learn/programming-and-algorithms/topological-order/page.tsx",
+    "paths": "src/app/learn/programming-and-algorithms/shortest-paths-with-weights/page.tsx",
 }
 
 
@@ -2006,13 +2168,106 @@ def union():
     return out
 
 
+def verdict():
+    """statistical-inference, page 20: which test, and the checklist.
+
+    Every statistic is rebuilt from the counts in the statement: Wilson ends as the roots of (p - q)^2 n = z^2 q(1 - q),
+    the paired test from the +1/0/-1 column itself, Pearson's statistic by summing over the table, sizes by integer
+    search, and the two plans of problem 12 from the normal quantile of alpha/m."""
+    import mpmath as mp
+    R = sp.Rational
+    out = {}
+    mp.mp.dps = 30
+    Z = R("1.96")
+
+    def F(v):
+        return sp.Float(sp.N(v, 30) if isinstance(v, sp.Basic) else v, 25)
+
+    def two(z):                                             # two-sided normal p-value
+        return F(mp.erfc(mp.mpf(sp.N(abs(z), 30)) / mp.sqrt(2)))
+
+    def pearson(T):
+        T = sp.Matrix(T)
+        n = sum(T)
+        return sum((T[i, j] - R(sum(T.row(i)) * sum(T.col(j)), n)) ** 2 / R(sum(T.row(i)) * sum(T.col(j)), n)
+                   for i in range(T.rows) for j in range(T.cols))
+
+    def column(n, minus, plus):                             # mean and null variance of the column of -1, 0, +1
+        return R(plus - minus, n), R(plus + minus, n)
+
+    # --- worked examples ---
+    n, b, c = 1200, 30, 54
+    assert 1040 + b + c + 76 == n
+    m, v = column(n, b, c)
+    half = Z * sp.sqrt((v - m ** 2) / n)
+    out["v-w1"] = [F(m ** 2 / (v / n)), m, F(m - half), F(m + half)]
+    d, s, J = R("0.9"), R("1.5"), 25
+    se = s * sp.sqrt(R(1, J) + R(1, 4))                     # 5 folds: test/train = 1/4
+    out["v-w2"] = [d / (s / sp.sqrt(J)), F(se), F(d / se)]
+    deff = 1 + (10 - 1) * R("0.5")
+    out["v-w3"] = [R(3, 400), deff, F(400 / deff), F(3 / (400 / deff))]
+
+    def paired_n(psi, dl):
+        n = 1
+        need = (Z * sp.sqrt(psi) + R("0.8416") * sp.sqrt(psi - dl ** 2)) ** 2 / dl ** 2
+        while n < need:
+            n += 1
+        return n
+    out["v-w4"] = [12 * R("0.012"), paired_n(R("0.08"), R("0.02"))]
+
+    # --- band 1 ---
+    q = sp.Symbol("q")
+    ends = sorted(sp.solve(200 * (R(186, 200) - q) ** 2 - Z ** 2 * q * (1 - q), q), key=lambda e: sp.N(e))
+    out["v-a1"] = [F(e) for e in ends]
+    m, v = column(800, 9, 21)
+    z = m / sp.sqrt(v / 800)
+    out["v-a2"] = [sp.simplify(z ** 2), two(z)]
+    X2 = pearson([[870, 130], [895, 105]])
+    out["v-a3"] = [F(sp.sqrt(X2)), two(sp.sqrt(X2))]        # z as the root of the 2 x 2 table's X2
+    se = R("0.18") / 30
+    out["v-a4"] = [R("0.012") / se, R("0.012") - Z * se, R("0.012") + Z * se]
+    X2 = pearson([[30, 170], [20, 180], [40, 160]])
+    out["v-a5"] = [F(X2), F(sp.exp(-X2 / 2))]
+
+    # --- band 2 ---
+    c = (200 + (1760 - 1720)) // 2
+    m, v = column(2000, 200 - c, c)
+    out["v-b1"] = [F(m / sp.sqrt(v / 2000)), F(sp.sqrt(pearson([[1720, 280], [1760, 240]])))]
+    out["v-b2"] = [F(R("1.2") / (R("1.6") / sp.sqrt(10))), F(R("1.2") / (R("1.6") * sp.sqrt(R(1, 10) + R(1, 9))))]
+    out["v-b3"] = [15 * R("0.004"), F(R("0.05") / 15)]
+    need = []
+    for var in (R("0.92") * R("0.08"), R("0.06")):
+        n = 1
+        while Z * sp.sqrt(var / n) > R("0.01"):
+            n += 1
+        need.append(n)
+    out["v-b4"] = need
+
+    # --- band 3 ---
+    out["v-c1"] = [sp.sqrt(R("5.29")), 4 * R("5.29")]
+    n = 400
+    while (R("1.2") ** 2) * (n - 1) > 400:                  # half-width sqrt(400/n) still under 1.2
+        n -= 1
+    z = R("1.2") / (1 / Z)
+    out["v-c2"] = [z, two(z), n]
+    Phi = lambda t: mp.ncdf(mp.mpf(sp.N(t, 30)))
+    pA, pB = Phi(3 / sp.sqrt(2) - Z), Phi(3 - R("3.023"))
+    m = 1
+    cut = lambda m: -mp.sqrt(2) * mp.erfinv(2 * mp.mpf("0.025") / m - 1)
+    while mp.ncdf(3 - cut(m + 1)) >= pA:
+        m += 1
+    out["v-c3"] = [F(pA), F(pB), m]
+    out["v-c4"] = [F(R("0.006") / sp.sqrt(10)), F(sp.sqrt(R("0.908") * R("0.092") / 500))]
+    return out
+
+
 CASES = {"derivatives": derivatives, "sampling": sampling, "centre": centre, "estimators": estimators,
          "fcdf": fcdf, "znormal": znormal,
          "xchisq": xchisq, "tstudent": tstudent,
          "iconf": iconf, "kfold": kfold,
          "wilson": wilson, "htest": htest, "gauss": gauss, "paired": paired, "multinom": multinom,
          "beta": beta, "nemar": nemar, "cvcompare": cvcompare,
-         "resample": resample, "union": union}
+         "resample": resample, "union": union, "verdict": verdict, **math_cases.CASES}
 
 
 # ---- reading what the pages actually publish -------------------------------------------
@@ -2067,7 +2322,19 @@ def places(s):
 def main(argv):
     loud = "-v" in argv
     bad, n = [], 0
+    only = [v for v in argv if not v.startswith("-")]
+    for f in sorted(ROOT.glob("scripts/alg_cases/*.py")):       # one file per page, each with a compute()
+        if not only or f.stem in only:
+            spec = importlib.util.spec_from_file_location(f"alg_{f.stem}", f)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            CASES[f.stem] = mod.compute
+    unchecked = [k for k in MODULES if k not in CASES and (ROOT / MODULES[k]).exists()]
+    if not only and unchecked:
+        bad.append(f"no checks for: {', '.join(unchecked)}")
     for key, compute in CASES.items():
+        if only and key not in only:
+            continue
         mine = compute()
         theirs = published(key)
 
@@ -2104,7 +2371,7 @@ def main(argv):
                 elif loud:
                     print(f"  ok  {key}/{pid} part {i}: {g}")
 
-    print(f"checked {n} published answer(s) across {len(CASES)} page(s)")
+    print(f"checked {n} published answer(s) across {len(only or CASES)} page(s)")
     if not bad:
         print("clean — every published answer matches an independent computation.")
         return 0

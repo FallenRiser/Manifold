@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { NormalEquationLab } from "@/components/labs/NormalEquationLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { M, MathBlock } from "@/components/Math";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
   title: "The normal equation — Manifold",
@@ -54,7 +53,7 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>The normal equation</>}
         intro={<>
@@ -140,11 +139,8 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
           descent exists: it's never exact, but it scales.
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             When to reach for the normal equation
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -164,35 +160,14 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/when-do-we-stop" style={navLink}>
-            ← When do we stop?
-          </Link>
-          <Link href="/learn/linear-regression/closed-form-vs-gradient-descent" style={navLink}>
-            Next up · Closed-form vs gradient descent →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/when-do-we-stop", label: <>← When do we stop?</> }}
+          next={{ href: "/learn/linear-regression/closed-form-vs-gradient-descent", label: <>Next up · Closed-form vs gradient descent →</> }}
+        />
       </div>
     </article>
   );
 }
 
 
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

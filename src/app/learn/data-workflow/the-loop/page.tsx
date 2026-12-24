@@ -8,7 +8,7 @@ export const metadata = {
     "Tutorials present the machine-learning workflow as seven steps in a row. In practice it is a loop, and knowing which arrow to take back is the skill that separates a stalled project from a finished one.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static, server-rendered figure: the seven stages on a ring, with the three
@@ -59,13 +59,13 @@ function LoopFigure() {
               <path
                 d={`M ${xf} ${cy + 16} L ${xf} ${yb} L ${xt} ${yb} L ${xt} ${cy + 16}`}
                 fill="none"
-                stroke={GRAY}
+                stroke={SKY}
                 strokeWidth={1.4}
                 strokeDasharray="4 3"
                 opacity={0.75}
               />
-              <path d={`M ${xt - 3.5} ${cy + 21} L ${xt} ${cy + 16} L ${xt + 3.5} ${cy + 21}`} fill="none" stroke={GRAY} strokeWidth={1.4} />
-              <text x={(xf + xt) / 2} y={yb - 4} fontSize={9} fill={GRAY} textAnchor="middle">{label}</text>
+              <path d={`M ${xt - 3.5} ${cy + 21} L ${xt} ${cy + 16} L ${xt + 3.5} ${cy + 21}`} fill="none" stroke={SKY} strokeWidth={1.4} />
+              <text x={(xf + xt) / 2} y={yb - 4} fontSize={9} fill={SKY} textAnchor="middle">{label}</text>
             </g>
           );
         })}
@@ -81,7 +81,7 @@ export default function TheLoopPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Before you model", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Before you model", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 6 minutes"
         title={<>The workflow is a loop</>}
         intro={<>Every tutorial draws it as an arrow: load, clean, split, fit, evaluate, done. That picture is not
@@ -110,7 +110,7 @@ export default function TheLoopPage() {
           when a fifth of the target column is missing.
         </p>
 
-        <Callout color={GRAY} title={<>Why the linear picture is worse than merely incomplete</>}>
+        <Callout color={SKY} title={<>Why the linear picture is worse than merely incomplete</>}>
           A linear workflow makes going backwards feel like failure — like admitting the last three days were
           wasted. So people don&rsquo;t. They stay in the last stage they reached, turning the knobs that stage
           offers, because forward motion feels like progress. <strong>The most expensive habit in applied machine
@@ -149,7 +149,7 @@ export default function TheLoopPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Checkpoint"
           questions={[
             {

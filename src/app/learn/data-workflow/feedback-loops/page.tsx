@@ -8,7 +8,7 @@ export const metadata = {
     "A deployed model changes the world it was trained on. Selective labelling, self-fulfilling predictions, and why subgroup performance is a data-workflow question rather than an ethics appendix.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const LOOPS: { name: string; how: string; symptom: string; fix: string }[] = [
@@ -42,7 +42,7 @@ export default function FeedbackLoopsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 9 minutes"
         title={<>Feedback loops</>}
         intro={<>Everything before this page assumed the data-generating process sits still and lets you study it.
@@ -68,7 +68,7 @@ export default function FeedbackLoopsPage() {
         <div style={{ display: "grid", gap: 9, margin: "1.3rem 0" }}>
           {LOOPS.map((l) => (
             <div key={l.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 15px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: GRAY, marginBottom: 3 }}>{l.name}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 3 }}>{l.name}</div>
               <div style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.55 }}>{l.how}</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}><strong>Symptom:</strong> {l.symptom}.</div>
               <div style={{ fontSize: 12.5, color: "var(--good)", lineHeight: 1.55, marginTop: 2 }}><strong>Fix:</strong> {l.fix}.</div>
@@ -76,7 +76,7 @@ export default function FeedbackLoopsPage() {
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The single most useful mitigation</>}>
+        <Callout color={SKY} title={<>The single most useful mitigation</>}>
           <strong>Hold out a small random slice that the model does not act on.</strong> One or two percent is
           usually enough. It costs a little value on those cases and it buys the only unbiased labels you will
           ever have — which are what let you measure your true performance, detect{" "}
@@ -100,7 +100,7 @@ export default function FeedbackLoopsPage() {
         </p>
 
         <DecisionPoint
-          accent={GRAY}
+          accent={SKY}
           question={<>Your fraud model has 99.2% precision on reviewed cases and the team wants to expand it to auto-block. What is the most important thing to establish first?</>}
           options={[
             {

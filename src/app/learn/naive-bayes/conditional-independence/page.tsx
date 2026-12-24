@@ -26,7 +26,7 @@ for d in (5, 10, 20, 30):
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>The conditional independence assumption</>}

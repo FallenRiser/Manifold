@@ -26,8 +26,6 @@ export default function Baselines() {
           reference points — the dumbest possible policy, and the policy a competent engineer would write by hand
           in five minutes. One of them fails in a way that is worth the whole page.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

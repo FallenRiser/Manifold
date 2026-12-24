@@ -34,7 +34,7 @@ export function UnionBoundLab() {
   const [logM, setLogM] = useState(0);        // log10 of the number of hypotheses
   const [n, setN] = useState(1000);
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const M = Math.round(Math.pow(10, logM));
   const e = eps(logM, n);
   const e1 = eps(0, n);                        // the honest single-hypothesis bar

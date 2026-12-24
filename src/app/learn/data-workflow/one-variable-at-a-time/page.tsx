@@ -10,7 +10,7 @@ export const metadata = {
     "What the shape of a single column tells you to do: heavy tails, spikes at zero, ceilings, bimodality and sentinel values each imply a different action before any model is fitted.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const SHAPES: { shape: string; means: string; action: string }[] = [
@@ -50,7 +50,7 @@ export default function OneVariablePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Meeting the data", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Meeting the data", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 7 minutes"
         title={<>One variable at a time</>}
         intro={<>A univariate distribution is not a summary of a column. It is a description of the process that
@@ -71,7 +71,7 @@ export default function OneVariablePage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={SKY}
           tryThis={<>Push the exponential rate up and down, then switch to the Gaussian and try to make it look similar. Watch what happens to the gap between the mean (dashed) and the bulk of the mass.</>}
           insight={<>For the symmetric shapes the mean sits where the data sits. For the exponential it does not — the mean is dragged toward the tail and describes almost nobody. That single fact is why reporting a mean on skewed data misleads, why RMSE on a skewed target is dominated by a handful of rows, and why a log transform is so often the first thing to try.</>}
         >
@@ -90,12 +90,12 @@ export default function OneVariablePage() {
             <div key={s.shape} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
               <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)", marginBottom: 2 }}>{s.shape}</div>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.55 }}>Usually {s.means}.</div>
-              <div style={{ fontSize: 12.5, color: GRAY, lineHeight: 1.55, marginTop: 3 }}>→ {s.action}.</div>
+              <div style={{ fontSize: 12.5, color: SKY, lineHeight: 1.55, marginTop: 3 }}>→ {s.action}.</div>
             </div>
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The sentinel-value trap, because it is the one that silently corrupts everything</>}>
+        <Callout color={SKY} title={<>The sentinel-value trap, because it is the one that silently corrupts everything</>}>
           A column with <M>{String.raw`-1`}</M> or <M>{String.raw`9999`}</M> standing in for &ldquo;unknown&rdquo;
           poisons every downstream number: the mean, the correlation, the scaler, the split of every tree. And it
           is invisible in a summary that reports only mean and standard deviation. It shows up instantly in a

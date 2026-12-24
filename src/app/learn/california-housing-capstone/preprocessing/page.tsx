@@ -19,8 +19,6 @@ export default function PreprocessingPage() {
           Five decisions, each with a reason, assembled into one function applied identically to train and test.
         The reasons matter more than the code.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -17,7 +17,7 @@ export default function ProjectionScoresPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Projection &amp; the new coordinates</>}
         intro={<>You have the axes; now you use them. Reducing a point to its principal components is just a dot

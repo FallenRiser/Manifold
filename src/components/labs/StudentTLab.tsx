@@ -21,7 +21,7 @@ const D = td as unknown as {
   by_k: Record<string, ByK>;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -72,13 +72,13 @@ export default function StudentTLab() {
     const x0 = px(b.a), x1 = px(b.b);
     const on = b.b <= -cut + 1e-9 || b.a >= cut - 1e-9;
     shapes.push(<rect key={`b${b.i}`} x={x0} y={py(b.d)} width={r1(Math.max(0.6, x1 - x0 - 1))} height={r1(BASE - py(b.d))}
-      fill={on ? AMBER : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
+      fill={on ? LIME : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
     if (q === "interval" && inFrame) {
       for (const edge of [-tc, tc]) {
         if (b.a < edge && b.b > edge) {
           const s0 = edge < 0 ? b.a : edge, s1 = edge < 0 ? edge : b.b;
           shapes.push(<rect key={`p${b.i}${edge}`} x={px(s0)} y={py(b.d)} width={r1(Math.max(0.6, px(s1) - px(s0)))}
-            height={r1(BASE - py(b.d))} fill={AMBER} opacity={0.72} />);
+            height={r1(BASE - py(b.d))} fill={LIME} opacity={0.72} />);
         }
       }
     }
@@ -151,7 +151,7 @@ export default function StudentTLab() {
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
@@ -189,7 +189,7 @@ export default function StudentTLab() {
         <label style={sliderRow}>
           <span style={{ minWidth: 14, ...mono, color: "var(--ink)" }}>c</span>
           <input type="range" min={0} max={MID} step={1} value={ic} aria-label="c"
-            onChange={(e) => setIc(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: AMBER }} />
+            onChange={(e) => setIc(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: LIME }} />
           <span style={{ ...mono, color: "var(--ink)", minWidth: "3em", textAlign: "right" }}>{c.toFixed(1)}</span>
         </label>
       )}

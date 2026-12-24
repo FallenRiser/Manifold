@@ -18,7 +18,7 @@ export default function DualProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 16 minutes"
         title={<>The problem, inside out</>}
         intro={<>Page 9 built a Lagrangian and found conditions the answer has to satisfy. Two of
@@ -26,8 +26,6 @@ export default function DualProblemPage() {
           substituted straight back in. Do that and every primal variable cancels, leaving a
           problem written entirely in prices. It has the same answer, a different size, and one
           property that the whole second half of this chapter is built on.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

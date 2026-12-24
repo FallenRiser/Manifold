@@ -21,8 +21,6 @@ export default function FramingPage() {
         model. We answer four questions — and one of the answers will dictate a known limitation of every model
         we build.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

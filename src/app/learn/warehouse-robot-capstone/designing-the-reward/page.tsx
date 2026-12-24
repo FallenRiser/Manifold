@@ -28,8 +28,6 @@ export default function DesigningTheReward() {
           literalism. Here we add a mild, well-intentioned encouragement to the warehouse robot — and watch it stop
           doing its job entirely, at a threshold we can locate to within one point.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

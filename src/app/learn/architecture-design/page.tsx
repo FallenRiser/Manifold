@@ -71,8 +71,6 @@ export default function ArchitectureDesignHub() {
           every course answers last. This track answers it as a <strong>measurement</strong> rather than a
           recipe — because the right answer depends on your data, your budget, and the symptoms your
           current model is showing.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

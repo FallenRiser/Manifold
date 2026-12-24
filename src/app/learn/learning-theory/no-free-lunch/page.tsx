@@ -8,7 +8,7 @@ export const metadata = {
     "Averaged over all possible problems, every learning algorithm is equally good — and equally useless. The no-free-lunch theorem is why generalization requires assumptions, and why 'which model is best?' is never answerable without saying best at what.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: four hypotheses that agree perfectly on every point you've
@@ -76,7 +76,7 @@ export default function NoFreeLunchPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 7 minutes"
         title={<>No free lunch</>}
         intro={<>Before we start proving that learning works, we have to be honest about a result that says it
@@ -115,7 +115,7 @@ export default function NoFreeLunchPage() {
           that ignores the data and always answers &ldquo;yes&rdquo; are, averaged over all problems, tied.
         </p>
 
-        <Proof title="why the average is exactly one half" color={GRAY}>
+        <Proof title="why the average is exactly one half" color={ORCHID}>
           <p>
             The proof is a pairing argument, and it needs no machinery at all. Let the domain be finite, let{" "}
             <M>S</M> be the sample, and consider any point <M>x</M> not in <M>S</M>. Take the set{" "}
@@ -163,7 +163,7 @@ export default function NoFreeLunchPage() {
           metre. The world is structured, and structure is precisely what the average destroys.
         </p>
 
-        <Callout color={GRAY} title={<>The lesson, in one sentence</>}>
+        <Callout color={ORCHID} title={<>The lesson, in one sentence</>}>
           Generalization is impossible without assumptions, so <strong>every working algorithm is a bet about what
           kind of structure the world has</strong> — and the bet is called <em>inductive bias</em>. Linear regression
           bets on additive linear effects. k-NN bets that nearby points share labels. Trees bet on axis-aligned

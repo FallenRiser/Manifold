@@ -18,7 +18,7 @@ export default function WindMoistureAndSlope() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 24 minutes"
         title={<>Wind, moisture and slope</>}
         intro={<>Last page&rsquo;s fire burned on a dry, calm, flat map, because we switched three things off to test the
@@ -26,8 +26,6 @@ export default function WindMoistureAndSlope() {
           you already compute, and the direction question from last page comes back with a sharper edge. Then the test
           runs again with nothing switched off — and the wind turns out to do something none of the totals would have
           told you.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

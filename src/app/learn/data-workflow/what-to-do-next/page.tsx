@@ -8,7 +8,7 @@ export const metadata = {
     "Six things you can spend the next two weeks on, and the evidence that selects between them. The diagnosis-to-action table that turns error analysis into a decision.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const ACTIONS: { evidence: string; action: string; not: string }[] = [
@@ -48,7 +48,7 @@ export default function WhatToDoNextPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 8 minutes"
         title={<>What to do next</>}
         intro={<>You have a model, a score, and a slice table. Six things could plausibly occupy the next two
@@ -65,13 +65,13 @@ export default function WhatToDoNextPage() {
           {ACTIONS.map((a) => (
             <div key={a.evidence} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 15px" }}>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{a.evidence}</div>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: GRAY, margin: "4px 0 3px" }}>→ {a.action}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, margin: "4px 0 3px" }}>→ {a.action}</div>
               <div style={{ fontSize: 12, color: "var(--bad)", lineHeight: 1.5 }}>Do not {a.not}.</div>
             </div>
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The first two rows are one plot</>}>
+        <Callout color={SKY} title={<>The first two rows are one plot</>}>
           Converged-at-a-ceiling versus still-separated-and-climbing is read directly off a learning curve, and
           the two diagnoses point in opposite directions. The{" "}
           <Link href="/learn/model-selection/learning-curves" style={link}>learning curves page</Link> measures
@@ -121,7 +121,7 @@ export default function WhatToDoNextPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Chapter checkpoint · baseline to better"
           questions={[
             {

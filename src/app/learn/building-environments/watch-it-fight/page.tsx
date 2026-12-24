@@ -24,8 +24,6 @@ export default function WatchItFight() {
           rather than waiting them out is a better number. Neither is the same as watching it, so here it is — the
           actual trained network, in the actual arena, with the sixteen Q-values it is choosing between shown live as
           it chooses them.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

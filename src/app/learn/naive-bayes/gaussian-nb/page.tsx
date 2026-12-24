@@ -46,7 +46,7 @@ print("means shape  :", nb.theta_.shape)   # (3 classes, 13 features)`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Gaussian Naive Bayes</>}
         intro={<>The last page showed the boundary can curve. Now meet the flavour that draws it. Naive Bayes

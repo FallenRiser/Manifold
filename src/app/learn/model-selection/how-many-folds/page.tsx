@@ -8,7 +8,7 @@ export const metadata = {
     "k controls a bias–variance trade in the estimate itself. Leave-one-out is nearly unbiased and often high-variance; 5 and 10 are the defaults for reasons you can state precisely rather than by convention.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -19,7 +19,7 @@ export default function HowManyFoldsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>How many folds?</>}
         intro={<>The estimate has its own bias and its own variance, and <M>k</M> trades one against the other. Once
@@ -87,7 +87,7 @@ export default function HowManyFoldsPage() {
           </tbody>
         </table>
 
-        <Callout color={GRAY} title={<>When leave-one-out is free</>}>
+        <Callout color={ORCHID} title={<>When leave-one-out is free</>}>
           For a few models LOOCV has a closed form and costs one fit instead of <M>n</M>. Ridge regression is the
           famous case: the PRESS statistic computes every leave-one-out residual from a single fit via the hat
           matrix, <M>{String.raw`e_i^{\text{LOO}} = e_i/(1 - h_{ii})`}</M>. The{" "}

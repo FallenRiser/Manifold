@@ -49,7 +49,7 @@ export function LeakageLab() {
             <div
               style={{
                 height: 15, borderRadius: 4, fontSize: 8.5, lineHeight: "15px", textAlign: "center",
-                color: f === 2 ? "var(--cta-text)" : "var(--muted)",
+                color: f === 2 ? "var(--surface)" : "var(--muted)",
                 background: f === 2 ? "var(--ink)" : "var(--surface-2)",
               }}
             >

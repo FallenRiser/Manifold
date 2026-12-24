@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { M } from "@/components/Math";
 import { LearningRateLab } from "@/components/labs/LearningRateLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 const codeScratch = `import numpy as np
 
@@ -48,7 +47,7 @@ export default function LearningRatePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Learning rate</>}
         intro={<>
@@ -96,7 +95,7 @@ export default function LearningRatePage() {
         <h2>The Goldilocks zone</h2>
         <div style={zonesGrid}>
           <ZoneCard
-            color="var(--c-fundamentals)"
+            color="var(--c-neural)"
             icon="🐢"
             title="Too small"
             points={[
@@ -166,11 +165,8 @@ export default function LearningRatePage() {
           it makes the surface more bowl-like and a single α works better.
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             Rule of thumb
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -189,23 +185,10 @@ export default function LearningRatePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/the-update-rule" style={navLink}>
-            ← The update rule
-          </Link>
-          <Link href="/learn/linear-regression/descent-on-the-surface" style={navLink}>
-            Next up · Descent on the surface →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/the-update-rule", label: <>← The update rule</> }}
+          next={{ href: "/learn/linear-regression/descent-on-the-surface", label: <>Next up · Descent on the surface →</> }}
+        />
       </div>
     </article>
   );
@@ -258,12 +241,4 @@ const zonesGrid: React.CSSProperties = {
   margin: "1.4rem 0",
 };
 
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

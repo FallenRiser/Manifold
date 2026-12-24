@@ -16,7 +16,7 @@ export default function CostSensitivePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Cost-sensitive decisions</>}
         intro={<>

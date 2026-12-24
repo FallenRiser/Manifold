@@ -495,7 +495,7 @@ export function DuelArenaLabV2() {
       const k = framesToActive(e);
       if (tellTxt.current) {
         tellTxt.current.textContent = k === null ? "—" : `${k}`;
-        tellTxt.current.style.color = k !== null && k <= 4 ? "#ef4444" : "var(--ink)";
+        tellTxt.current.style.color = k !== null && k <= 4 ? "#ef4444" : "#fff";
       }
       if (bossPhase.current) {
         bossPhase.current.textContent = e.bStagger > 0 ? "staggered"
@@ -624,7 +624,7 @@ export function DuelArenaLabV2() {
               <div className="dv-prow">
                 <span style={head}>what it is choosing</span>
                 <span style={mono}>
-                  <span ref={agPick} style={{ color: "var(--fg)" }}>—</span>
+                  <span ref={agPick} style={{ color: "var(--ink)" }}>—</span>
                   <span style={{ color: "var(--faint)" }}> over </span>
                   <span ref={agVs}>—</span>
                   <span style={{ color: "var(--faint)" }}> by </span>
@@ -739,9 +739,9 @@ export function DuelArenaLabV2() {
       <div style={{ marginTop: 8 }}>
         <div ref={strip} className="dv-strip" />
         <div style={{ ...mono, marginTop: 3, color: "var(--faint)" }}>
-          the last three seconds of the boss — <span style={{ color: "#e8b84b" }}>windup</span>,{" "}
-          <span style={{ color: "#fb923c" }}>delay</span> (identical to look at),{" "}
-          <span style={{ color: "#ef4444" }}>the frames that can hurt you</span>, recovery
+          the last three seconds of the boss — <span style={{ color: "var(--c-rl)" }}>windup</span>,{" "}
+          <span style={{ color: "var(--c-neural)" }}>delay</span> (identical to look at),{" "}
+          <span style={{ color: "var(--bad)" }}>the frames that can hurt you</span>, recovery
         </div>
       </div>
 

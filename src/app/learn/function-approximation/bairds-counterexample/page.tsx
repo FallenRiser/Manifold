@@ -28,8 +28,6 @@ export default function BairdsCounterexample() {
         intro={<>The two-state example could be waved away as a contrivance. This one cannot: it is the standard
           counterexample in the field, it is deliberately built out of nothing but benign parts, and it is the
           reason the next page has a name as dramatic as &ldquo;the deadly triad&rdquo;.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -122,8 +120,7 @@ on a problem with no rewards, an exact representation, and a small step size.`}<
           A reasonable first suspicion is that this is a stochastic accident — unlucky draws, a step size too big
           for the variance, something a smaller <M>{String.raw`\alpha`}</M> or an average over seeds would wash
           out. It is not. Replace sampling with the <em>expected</em> update — sweep all seven states each
-          iteration and apply the exact average update, with no randomness anywhere — and it still runs away
-          (<code>scripts/fa_cases.py ch4</code>):
+          iteration and apply the exact average update, with no randomness anywhere — and it still runs away:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

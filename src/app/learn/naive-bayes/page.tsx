@@ -26,8 +26,6 @@ export default function NaiveBayesHub() {
           fastest, most reliable classifiers we have, especially for text. The resolution of that paradox
           is the whole point of this track: <strong>a broken model of the probabilities can still make
           the right decision.</strong></>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -49,7 +49,7 @@ export default function BatchVsSGDPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Batch, stochastic, and mini-batch</>}
         intro={<>
@@ -86,7 +86,7 @@ export default function BatchVsSGDPage() {
             body="Samples a small random subset each step. The gradient is noisy but unbiased — wrong on any given step, right on average. Fast per step, still converges. The workhorse of modern ML."
           />
           <FlavorCard
-            color="var(--c-fundamentals)"
+            color="var(--c-neural)"
             name="SGD"
             badge="1 example"
             body="Uses a single randomly-chosen point per step. Extremely fast to compute, very noisy. Oscillates around the minimum rather than settling into it. Can escape shallow traps."
@@ -109,7 +109,7 @@ export default function BatchVsSGDPage() {
         <p>
           All three start from the same point on the loss surface. Watch how differently they move.
           Batch (blue) traces a smooth arc straight to the minimum. Mini-batch (violet) takes a
-          slightly wiggly route but still converges. SGD (amber) darts around — it finds the
+          slightly wiggly route but still converges. SGD (orange) darts around — it finds the
           neighbourhood of the answer fast but keeps bouncing once it arrives.
         </p>
 
@@ -167,7 +167,7 @@ export default function BatchVsSGDPage() {
           </li>
         </ul>
 
-        <Callout color="var(--c-fundamentals)" title={<>Interview-grade answer</>}>
+        <Callout color="var(--c-neural)" title={<>Interview-grade answer</>}>
           &ldquo;What&rsquo;s the difference between batch GD, SGD, and mini-batch SGD?&rdquo;
             — They all follow the same update rule:{" "}
             <M>{String.raw`\theta \leftarrow \theta - \eta \,\nabla L`}</M>. The only difference is what goes into the gradient:{" "}

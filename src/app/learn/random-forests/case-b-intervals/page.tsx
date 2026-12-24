@@ -34,7 +34,7 @@ export default function IntervalsCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Case: prediction intervals on housing</>}
         intro={<>

@@ -27,7 +27,7 @@ function CoefFig() {
         return (
           <g key={d.f}>
             <text x={padL - 6} y={y + rowH / 2 + 2} fontSize={8} fill="var(--muted)" textAnchor="end">{d.f}</text>
-            <rect x={Math.round(x0 * 100) / 100} y={Math.round((y + 1.5) * 100) / 100} width={Math.round(w * 100) / 100} height={Math.round((rowH - 4) * 100) / 100} fill={pos ? "var(--c-trees)" : "var(--bad, #d9534f)"} fillOpacity={0.75} rx={1.5} />
+            <rect x={Math.round(x0 * 100) / 100} y={Math.round((y + 1.5) * 100) / 100} width={Math.round(w * 100) / 100} height={Math.round((rowH - 4) * 100) / 100} fill={pos ? "var(--c-trees)" : "var(--bad)"} fillOpacity={0.75} rx={1.5} />
             <text x={pos ? bx(d.c) + 3 : bx(d.c) - 3} y={y + rowH / 2 + 2} fontSize={7.5} fill="var(--muted)" textAnchor={pos ? "start" : "end"}>{d.c.toFixed(2)}</text>
           </g>
         );
@@ -49,8 +49,6 @@ export default function DiagnosticsPage() {
           A score is not understanding. Reading the coefficients and dissecting the residuals turns the baseline
         into a to-do list: three specific weaknesses, each of which becomes one of the next three pages.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -78,8 +76,8 @@ residuals split by the 5.0 cap:
   RMSE on capped blocks     :  1.528     <- 2.5x worse
   mean residual at cap      : +1.041     <- under-predicts by ~$104k`}</CodeOutput>
 
-        <div style={callout}>
-          <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color: "var(--c-housing)", marginBottom: 4 }}>
+        <div className="note" style={{ background: "var(--field-housing)" }}>
+          <div className="note-title" style={{ color: "var(--c-housing)" }}>
             The three diagnoses — and the three upgrades they demand
           </div>
           <div style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -129,6 +127,5 @@ residuals split by the 5.0 cap:
 }
 
 const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
-const callout: React.CSSProperties = { background: "color-mix(in srgb, var(--c-housing) 9%, var(--surface))", border: "1px solid color-mix(in srgb, var(--c-housing) 22%, var(--border))", borderRadius: 12, padding: "13px 15px", margin: "1.8rem 0" };
 const figWrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: 14, margin: "1.2rem 0" };
 const cap: React.CSSProperties = { fontSize: 12, color: "var(--muted)", marginTop: 8, lineHeight: 1.5 };

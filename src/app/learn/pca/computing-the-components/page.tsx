@@ -82,7 +82,7 @@ export default function ComputingComponentsPage() {
 
         <LabFrame
           accent={DIM}
-          tryThis={<>Hit <strong>Step ×1</strong> repeatedly (or <strong>Run ×8</strong>). Watch the gold{" "}
+          tryThis={<>Press <strong>One step</strong> a few times (or <strong>Eight steps</strong>). Watch the thick{" "}
             <M>{String.raw`\Sigma v`}</M> arrow always lean toward PC1, so renormalising drags the estimate that way.
             Try <strong>Random start</strong> — does where you begin change where it ends?</>}
           insight={<>From almost any start it snaps onto PC1 in about five steps, and the Rayleigh quotient climbs to{" "}

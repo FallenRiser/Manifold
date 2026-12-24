@@ -31,7 +31,7 @@ export default function LogisticHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: LOG_DONE >= LOG_TOTAL ? `Complete · ${LOG_TOTAL} pages` : `In progress · ${LOG_DONE} of ${LOG_TOTAL} pages`, color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: LOG_DONE >= LOG_TOTAL ? `Complete · ${LOG_TOTAL} pages` : `In progress · ${LOG_DONE} of ${LOG_TOTAL} pages`, color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>From numbers to categories</>}
         intro={<>
@@ -39,8 +39,6 @@ export default function LogisticHubPage() {
           yes-or-no questions — and the most-used tool for them is a small, elegant twist on the
           regression you already know.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

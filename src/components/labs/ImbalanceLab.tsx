@@ -53,7 +53,7 @@ export function ImbalanceLab() {
               borderRadius: 8,
               fontSize: 12,
               fontWeight: pick === i ? 600 : 400,
-              color: pick === i ? "var(--cta-text, var(--surface))" : "var(--muted)",
+              color: pick === i ? "var(--surface)" : "var(--muted)",
               background: pick === i ? ACCENT : "transparent",
             }}
           >

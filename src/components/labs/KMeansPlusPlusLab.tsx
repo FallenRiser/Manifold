@@ -176,9 +176,9 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function btn(active: boolean): React.CSSProperties {
-  return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: active ? "pointer" : "not-allowed", border: "1px solid var(--brand)", background: active ? "var(--brand)" : "color-mix(in srgb, var(--brand) 30%, transparent)", color: "white", opacity: active ? 1 : 0.6 };
+  return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: active ? "pointer" : "not-allowed", border: "1px solid var(--brand)", background: active ? "var(--brand)" : "color-mix(in srgb, var(--brand) 30%, transparent)", color: "var(--surface)", opacity: active ? 1 : 0.6 };
 }
 const btnGhost: React.CSSProperties = { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: "pointer", border: "1px solid var(--border-strong)", background: "transparent", color: "var(--muted)" };
 function tab(active: boolean): React.CSSProperties {
-  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

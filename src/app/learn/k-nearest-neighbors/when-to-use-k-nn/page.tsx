@@ -45,8 +45,8 @@ export default function WhenToUseKnnPage() {
               <li style={liStyle}>New data arrives continuously — adding points needs <strong>no retraining</strong>.</li>
             </ul>
           </div>
-          <div style={{ ...col, background: "color-mix(in srgb, var(--bad, #d9534f) 8%, var(--surface))", border: "1px solid color-mix(in srgb, var(--bad, #d9534f) 26%, var(--border))" }}>
-            <div className="font-display" style={{ fontSize: 13.5, fontWeight: 600, color: "var(--bad, #d9534f)", marginBottom: 8 }}>Avoid k-NN when…</div>
+          <div style={{ ...col, background: "color-mix(in srgb, var(--bad) 8%, var(--surface))", border: "1px solid color-mix(in srgb, var(--bad) 26%, var(--border))" }}>
+            <div className="font-display" style={{ fontSize: 13.5, fontWeight: 600, color: "var(--bad)", marginBottom: 8 }}>Avoid k-NN when…</div>
             <ul style={{ margin: 0, paddingLeft: "1.2em", fontSize: 14, color: "var(--muted)" }}>
               <li style={liStyle}><strong>High dimensions</strong> with no reduction — distances concentrate and &ldquo;nearest&rdquo; loses meaning.</li>
               <li style={liStyle}><strong>Low-latency serving on large <M>{String.raw`n`}</M></strong> — every query scans (or indexes) the whole dataset.</li>

@@ -27,8 +27,6 @@ export default function MountainCarPage() {
         intro={<>The learning curve said 136 steps. A learning curve is a summary of an agent that was still
           changing while it was measured. So take the final weights, stop learning, and look at the policy
           directly — both as a drive and as a map.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -142,8 +140,7 @@ frozen weights, 100 starts from the training distribution: 79/100 reach the goal
 
         <h2>How big is the trap, really?</h2>
         <p>
-          We did not want to build a page on one unlucky run, so we measured it more widely
-          (<code>scripts/fa_cases.py ch3</code>):
+          We did not want to build a page on one unlucky run, so we measured it more widely:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

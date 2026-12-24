@@ -16,7 +16,7 @@ export default function OOBPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Out-of-bag error</>}
         intro={<>

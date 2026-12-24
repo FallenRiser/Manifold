@@ -43,7 +43,7 @@ export default function WhenDoWeStopPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>When do we stop?</>}
         intro={<>
@@ -116,7 +116,7 @@ export default function WhenDoWeStopPage() {
             body="Useful as a hard safety cap. It prevents accidental infinite training, but it should rarely be the only rule."
           />
           <RuleCard
-            color="var(--c-fundamentals)"
+            color="var(--c-neural)"
             title="Tolerance"
             code="if improvement < tol: stop"
             body="Good for convex optimisation. Stop when the gradient or loss change is smaller than the precision you care about."
@@ -138,7 +138,7 @@ export default function WhenDoWeStopPage() {
           together.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Interview-grade answer</>}>
+        <Callout color="var(--c-neural)" title={<>Interview-grade answer</>}>
           "How do you decide when gradient descent has converged?" - Use a hard maximum number
             of iterations as a safety cap, then stop when the gradient norm or loss improvement is
             below a tolerance. In predictive modelling, monitor validation performance too; early

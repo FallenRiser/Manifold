@@ -121,5 +121,5 @@ const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", ma
 const lbl: React.CSSProperties = { display: "block", fontSize: 11.5, color: "var(--muted)", margin: "8px 0 2px" };
 const slider: React.CSSProperties = { width: "100%", accentColor: "var(--c-regression)" };
 function tab(active: boolean): React.CSSProperties {
-  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-regression)" : "var(--border-strong)"}`, background: active ? "var(--c-regression)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-regression)" : "var(--border-strong)"}`, background: active ? "var(--c-regression)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

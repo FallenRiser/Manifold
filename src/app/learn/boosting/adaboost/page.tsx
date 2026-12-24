@@ -38,7 +38,7 @@ export default function AdaBoostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 10 minutes"
         title={<>AdaBoost by hand</>}
         intro={<>

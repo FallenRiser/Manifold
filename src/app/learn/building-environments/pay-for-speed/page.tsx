@@ -30,8 +30,6 @@ export default function PayForSpeed() {
           good boat, so pay it for going fast. It is the classic example of a <em>proxy</em> — a number that goes up
           when things are going well, used in place of the thing you actually want. Here is exactly what an agent does
           with it.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

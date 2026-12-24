@@ -15,7 +15,7 @@ export default function GradientBoostingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 10 minutes"
         title={<>Boosting as gradient descent</>}
         intro={<>

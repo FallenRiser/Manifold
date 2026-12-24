@@ -22,7 +22,7 @@ export default function VsAlternativesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>PCA vs LDA, t-SNE &amp; autoencoders</>}
         intro={<>PCA is the linear, unsupervised, variance-maximising corner of a much bigger family. Every other

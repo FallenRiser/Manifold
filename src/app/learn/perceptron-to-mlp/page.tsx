@@ -57,8 +57,6 @@ export default function PerceptronMlpHub() {
         intro={<>Neural networks have a reputation for being a different kind of thing — biological, mysterious,
           requiring new intuition. They are not. If you understand logistic regression, you already understand one
           neuron completely. Everything else in this track is what happens when you connect them.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -25,8 +25,6 @@ export default function TrainingTheDuellist() {
           unglamorous: the same scorer the scripted players were measured with, a budget quoted in decisions, a network
           with nothing clever in it, and a result that gets placed <em>between two rungs of the ladder</em> rather than
           reported as a number on its own.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

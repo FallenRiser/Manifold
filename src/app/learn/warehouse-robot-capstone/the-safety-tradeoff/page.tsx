@@ -27,8 +27,6 @@ export default function TheSafetyTradeoff() {
           algorithm resolves it, the warehouse refuses to cooperate — and the honest result is more useful than the
           tidy one.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -75,7 +73,7 @@ safe (bypass)|   16.44  0.000    33.6`}</CodeOutput>
         </p>
 
         <CodeBlock fromScratch={codeSweep} />
-        <CodeOutput>{`10 seeds each, 15000 episodes, greedy return (produced by rl_capstone_cases.py)
+        <CodeOutput>{`10 seeds each, 15000 episodes, greedy return
 
 Q-learning   :  -3.3  16.3  21.1  21.2  20.9  21.0  21.0  20.9  21.0  16.4    risky 7/10
 SARSA        :  21.3  16.4  -3.2  20.9  21.0  20.7  16.6  21.1  21.1  16.8    risky 6/10
@@ -190,7 +188,7 @@ print("safe (bypass)| %7.2f  %.3f   %5.1f" % (safe["ret"], safe["spills"], safe[
 
 const codeSweep = `# Ten training seeds per algorithm, 15000 episodes each, then greedy evaluation.
 # This is deliberately NOT run inline (30 x 15000 episodes is minutes in the browser);
-# the exact loop lives in scripts/rl_capstone_cases.py and produced the table below.
+# this exact loop produced the table below.
 for kind in ("q", "sarsa", "exp"):
     rets = []
     for seed in range(10):

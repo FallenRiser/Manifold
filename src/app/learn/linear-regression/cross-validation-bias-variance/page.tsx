@@ -132,7 +132,7 @@ export default function CrossValidationBiasVariancePage() {
           bias goes down, but variance goes up.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The sweet spot</>}>
+        <Callout color="var(--c-neural)" title={<>The sweet spot</>}>
           The goal of machine learning is to find the exact level of
             complexity where the test error reaches its minimum. This is the
             U-shaped curve: as complexity increases, test error falls (as bias

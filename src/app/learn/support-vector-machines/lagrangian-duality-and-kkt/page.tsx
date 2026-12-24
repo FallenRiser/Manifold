@@ -18,7 +18,7 @@ export default function DualityKktPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 16 minutes"
         title={<>What the rules are worth</>}
         intro={<>Constraints are awkward to optimise against and easy to bargain with. This page
@@ -26,8 +26,6 @@ export default function DualityKktPage() {
           turns out to hand you a second version of the problem, a certificate that your answer is
           the best one, and — almost incidentally — the reason an SVM only remembers a handful of
           its training points.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

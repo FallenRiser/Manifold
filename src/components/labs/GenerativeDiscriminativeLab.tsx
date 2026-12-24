@@ -80,7 +80,7 @@ export function GenerativeDiscriminativeLab() {
         </svg>
       </div>
 
-      <div style={{ marginTop: 10, padding: "11px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
+      <div style={{ marginTop: 10, padding: "11px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
         {r ? (
           <>
             <strong style={{ color: "var(--ink)" }}>{r.n} training points:</strong>{" "}

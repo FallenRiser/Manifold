@@ -24,8 +24,6 @@ export default function AHarderFight() {
           has solved has stopped asking anything. So here is the same fight with the doors its answer walked
           through closed: eleven moves instead of five, a parry window you can spend by pressing it, and one
           attack that no button in the game answers.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -184,9 +182,8 @@ export default function AHarderFight() {
             what you just played — and the two have to be the same game or the arena is a lie. Both were fed
             identical boss decisions and compared frame by frame:{" "}
             <strong>22,780 state values identical across two recorded duels</strong>, all eighteen counters
-            matching, the new parry stack, heat and window included among the fields compared. The check that
-            proves it is <code>scripts/boss_port_check_v2.mjs</code>; the recorder is{" "}
-            <code>scripts/boss_v2_cases.py</code>. The mashing duel is in there deliberately — it is the only
+            matching, the new parry stack, heat and window included among the fields compared. The mashing
+            duel is in there deliberately — it is the only
             thing that drives the fatigue counter to its ceiling, and a mechanic the port check never reaches is
             a mechanic the port check does not check.
           </p>

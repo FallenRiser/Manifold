@@ -27,8 +27,6 @@ export default function WhatTheBoatSees() {
           cannot use real numbers — it needs to turn each moment into one cell of a finite table. How you do that
           decides what the agent can learn, how fast, and what it can never tell apart. It is the decision the very
           first version of this boat got wrong.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

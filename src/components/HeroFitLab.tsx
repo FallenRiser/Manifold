@@ -73,18 +73,19 @@ export function HeroFitLab() {
     <div
       style={{
         background: "var(--surface)",
-        border: "1px solid var(--border)",
-        borderRadius: 20,
-        padding: 14,
+        borderRadius: 22,
+        padding: 16,
+        boxShadow: "var(--shadow-lift)",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "0 4px 8px" }}>
-        <span className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)" }}>
+        <span className="font-display" style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>
           Drag the line. You&rsquo;re doing machine learning.
         </span>
         <span
           style={{
-            fontSize: 12,
+            fontSize: 13.5,
+            fontWeight: 600,
             fontFamily: "var(--font-geist-mono, monospace)",
             color: nailed && touched ? "var(--good)" : "var(--muted)",
             transition: "color 0.2s ease",
@@ -114,21 +115,21 @@ export function HeroFitLab() {
             key={`r${i}`}
             x1={xToPx(x)} y1={yToPx(y)}
             x2={xToPx(x)} y2={yToPx(Math.max(0, Math.min(10, m * x + b)))}
-            stroke="var(--brand-3)" strokeWidth={1.4} strokeOpacity={0.55}
+            stroke="var(--c-neural)" strokeWidth={2.4} strokeLinecap="round" strokeOpacity={0.75}
           />
         ))}
 
-        {/* the line — ink, like a figure in a book */}
+        {/* the line */}
         <line
           x1={xToPx(0)} y1={yToPx(yL)} x2={xToPx(10)} y2={yToPx(yR)}
-          stroke={nailed && touched ? "var(--good)" : "var(--brand)"}
-          strokeWidth={2.4} strokeLinecap="round"
+          stroke={nailed && touched ? "var(--good)" : "var(--c-regression)"}
+          strokeWidth={4.5} strokeLinecap="round"
           style={{ transition: "stroke 0.2s ease" }}
         />
 
         {/* points */}
         {DATA.map(([x, y], i) => (
-          <circle key={`p${i}`} cx={xToPx(x)} cy={yToPx(y)} r={4} fill="var(--c-regression)" />
+          <circle key={`p${i}`} cx={xToPx(x)} cy={yToPx(y)} r={5} fill="var(--ink)" stroke="var(--canvas)" strokeWidth={1.5} />
         ))}
 
         {/* drag handles */}
@@ -141,23 +142,23 @@ export function HeroFitLab() {
               onPointerDown={(e) => { e.preventDefault(); setTouched(true); setDrag(id); }}
             />
             <circle
-              cx={xToPx(x)} cy={yToPx(yv)} r={8}
-              fill="var(--surface)" stroke="var(--brand)" strokeWidth={2.4}
+              cx={xToPx(x)} cy={yToPx(yv)} r={9.5}
+              fill="var(--surface)" stroke={nailed && touched ? "var(--good)" : "var(--c-regression)"} strokeWidth={4}
               style={{ cursor: "ns-resize", pointerEvents: "none" }}
             />
           </g>
         ))}
 
         {!touched && (
-          <text x={xToPx(10) - 14} y={yToPx(yR) - 16} fontSize={11.5} fill="var(--muted)" textAnchor="end" fontStyle="italic">
-            grab an end ↘
+          <text x={xToPx(0) + 18} y={yToPx(yL) - 14} fontSize={13} fontWeight={500} fill="var(--ink)">
+            ↙ grab an end
           </text>
         )}
       </svg>
 
       <div
         className="font-serif"
-        style={{ fontSize: 13.5, fontStyle: "italic", color: "var(--faint)", textAlign: "center", marginTop: 8 }}
+        style={{ fontSize: 17, fontStyle: "italic", color: "var(--muted)", textAlign: "center", marginTop: 9 }}
       >
         {nailed && touched
           ? "that's the line of best fit — every lesson feels like this"

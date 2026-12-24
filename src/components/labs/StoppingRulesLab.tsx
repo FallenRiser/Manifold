@@ -173,7 +173,7 @@ export function StoppingRulesLab() {
       <div style={statsGrid}>
         <Stat label="stop step" value={String(current.step)} color="var(--brand)" />
         <Stat label="training MSE" value={current.train.toFixed(3)} color="var(--c-regression)" />
-        <Stat label="gradient norm" value={current.gradNorm.toFixed(3)} color="var(--c-fundamentals)" />
+        <Stat label="gradient norm" value={current.gradNorm.toFixed(3)} color="var(--c-neural)" />
         <Stat label="best validation" value={`step ${bestValidation.step}`} color="var(--good)" />
       </div>
     </div>

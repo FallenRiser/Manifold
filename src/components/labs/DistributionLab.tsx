@@ -16,7 +16,7 @@ export function DistributionLab() {
   const [kind, setKind] = useState<Kind>("gaussian");
   const [p1, setP1] = useState(0);   // gaussian mu / exp rate / uniform b / binom p*10
   const [p2, setP2] = useState(1);   // gaussian sigma
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
 
   // per-distribution config produces: continuous curve pts OR discrete bars, plus mean/var/label
   let mean = 0, variance = 0, label = "", xr: [number, number] = [-5, 5];
@@ -50,31 +50,31 @@ export function DistributionLab() {
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }} className="not-prose">
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
         {(["gaussian", "exponential", "uniform", "binomial"] as Kind[]).map((k) => (
-          <button key={k} onClick={() => { setKind(k); setP1(k === "gaussian" ? 0 : 0); setP2(1); }} style={{ ...btn, borderColor: kind === k ? amber : "var(--border-strong)", color: kind === k ? "var(--ink)" : "var(--muted)" }}>{k}</button>
+          <button key={k} onClick={() => { setKind(k); setP1(k === "gaussian" ? 0 : 0); setP2(1); }} style={{ ...btn, borderColor: kind === k ? lime : "var(--border-strong)", color: kind === k ? "var(--ink)" : "var(--muted)" }}>{k}</button>
         ))}
       </div>
       <svg viewBox={`0 0 ${VW} ${VH}`} style={{ width: "100%", height: "auto", display: "block" }}>
         <rect x={X0} y={Y1} width={X1 - X0} height={Y0 - Y1} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-        {curve.length > 0 && <polyline points={curve.map(([x, y]) => `${f(xToPx(x))},${f(yToPx(y))}`).join(" ")} fill="none" stroke={amber} strokeWidth={2.2} />}
-        {curve.length > 0 && <polygon points={`${f(xToPx(xr[0]))},${Y0} ${curve.map(([x, y]) => `${f(xToPx(x))},${f(yToPx(y))}`).join(" ")} ${f(xToPx(xr[1]))},${Y0}`} fill={`color-mix(in srgb, ${amber} 10%, transparent)`} stroke="none" />}
-        {bars.map(([k, y]) => <rect key={k} x={f(xToPx(k) - 8)} y={f(yToPx(y))} width={16} height={f(Y0 - yToPx(y))} rx={2} fill={amber} fillOpacity={0.8} />)}
+        {curve.length > 0 && <polyline points={curve.map(([x, y]) => `${f(xToPx(x))},${f(yToPx(y))}`).join(" ")} fill="none" stroke={lime} strokeWidth={2.2} />}
+        {curve.length > 0 && <polygon points={`${f(xToPx(xr[0]))},${Y0} ${curve.map(([x, y]) => `${f(xToPx(x))},${f(yToPx(y))}`).join(" ")} ${f(xToPx(xr[1]))},${Y0}`} fill={`color-mix(in srgb, ${lime} 10%, transparent)`} stroke="none" />}
+        {bars.map(([k, y]) => <rect key={k} x={f(xToPx(k) - 8)} y={f(yToPx(y))} width={16} height={f(Y0 - yToPx(y))} rx={2} fill={lime} fillOpacity={0.8} />)}
         {/* mean line */}
         <line x1={f(xToPx(mean))} y1={Y1} x2={f(xToPx(mean))} y2={Y0} stroke="var(--brand-2)" strokeWidth={1.6} strokeDasharray="4 3" />
         <text x={f(xToPx(mean))} y={Y1 + 10} fontSize={9.5} fill="var(--brand-2)" textAnchor="middle">mean</text>
       </svg>
       <div style={{ marginTop: 10 }}>
         <label style={{ fontSize: 12.5, color: "var(--muted)", display: "block" }}>{label}
-          <input type="range" min={-3} max={3} step={0.1} value={p1} onChange={(e) => setP1(Number(e.target.value))} style={{ width: "100%", accentColor: amber, marginTop: 4 }} />
+          <input type="range" min={-3} max={3} step={0.1} value={p1} onChange={(e) => setP1(Number(e.target.value))} style={{ width: "100%", accentColor: lime, marginTop: 4 }} />
         </label>
         {kind === "gaussian" && (
           <label style={{ fontSize: 12.5, color: "var(--muted)", display: "block", marginTop: 6 }}>spread σ
-            <input type="range" min={0.4} max={2.2} step={0.1} value={p2} onChange={(e) => setP2(Number(e.target.value))} style={{ width: "100%", accentColor: amber, marginTop: 4 }} />
+            <input type="range" min={0.4} max={2.2} step={0.1} value={p2} onChange={(e) => setP2(Number(e.target.value))} style={{ width: "100%", accentColor: lime, marginTop: 4 }} />
           </label>
         )}
       </div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
         <Metric label="mean E[X]" value={mean.toFixed(2)} accent="var(--brand-2)" />
-        <Metric label="variance Var(X)" value={variance.toFixed(2)} accent={amber} />
+        <Metric label="variance Var(X)" value={variance.toFixed(2)} accent={lime} />
         <Metric label="std dev" value={Math.sqrt(variance).toFixed(2)} />
       </div>
     </div>

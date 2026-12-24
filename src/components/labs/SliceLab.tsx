@@ -18,7 +18,7 @@ const D = sd as unknown as {
   cells: Record<string, number[]>; rate: Record<string, number>; mean: Record<string, number>; q99: Record<string, number>;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const MAX = 2000;
@@ -237,7 +237,7 @@ export default function SliceLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -284,7 +284,7 @@ export default function SliceLab() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 10, marginBottom: 10 }}>
         <figure style={panel}>
           <figcaption style={cap}>
-            Error rate in each slice of the latest test set, feature {f} from low to high; dashed: its overall rate, amber
+            Error rate in each slice of the latest test set, feature {f} from low to high; dashed: its overall rate, lime
             ticks: the world&rsquo;s
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
@@ -302,7 +302,7 @@ export default function SliceLab() {
               </g>
             ))}
             {world.map((v, j) => (
-              <line key={j} x1={r1(bx(j) - 1)} x2={r1(bx(j) + bw + 1)} y1={ry(v)} y2={ry(v)} stroke={AMBER} strokeWidth={2.4} />
+              <line key={j} x1={r1(bx(j) - 1)} x2={r1(bx(j) + bw + 1)} y1={ry(v)} y2={ry(v)} stroke={LIME} strokeWidth={2.4} />
             ))}
             {cur && <line x1={PL} x2={PR} y1={ry(cur.errs / n)} y2={ry(cur.errs / n)} stroke="var(--ink)" strokeWidth={1.2} strokeDasharray="5 3" />}
             <line x1={PL} x2={PR} y1={BASE} y2={BASE} stroke="var(--ink)" strokeWidth={1} />
@@ -312,7 +312,7 @@ export default function SliceLab() {
             <text x={PL} y={SY0 - 10} fontSize={10.5} fill="var(--ink)">each slice&rsquo;s part of X²</text>
             <line x1={PL} x2={PR} y1={SY1} y2={SY1} stroke="var(--ink)" strokeWidth={1} />
             {cur && cur.parts.map((v, j) => (
-              <rect key={j} x={bx(j)} y={sy(v)} width={bw} height={r1(SY1 - sy(v))} fill={AMBER} opacity={0.85} />
+              <rect key={j} x={bx(j)} y={sy(v)} width={bw} height={r1(SY1 - sy(v))} fill={LIME} opacity={0.85} />
             ))}
             <text x={PR} y={SY0 - 10} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>top {partTop.toFixed(1)}</text>
           </svg>
@@ -320,7 +320,7 @@ export default function SliceLab() {
 
         <figure style={panel}>
           <figcaption style={cap}>
-            X² of all {big(total)} test sets drawn, against the chi-squared on {df} df; amber: beyond the 5% cut-off
+            X² of all {big(total)} test sets drawn, against the chi-squared on {df} df; lime: beyond the 5% cut-off
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`${hits} of ${total} test sets beyond the 5% cut-off of ${cut.toFixed(2)}`}>
@@ -329,15 +329,15 @@ export default function SliceLab() {
             ))}
             {dens.map((d, j) => d > 0 && (
               <rect key={j} x={hx(j * hbw)} y={hy(d)} width={Math.max(0.6, r1(hx((j + 1) * hbw) - hx(j * hbw) - 0.6))} height={r1(HB - hy(d))}
-                fill={(j + 0.5) * hbw >= cut ? AMBER : "var(--ink)"} opacity={(j + 0.5) * hbw >= cut ? 0.85 : 0.3} />
+                fill={(j + 0.5) * hbw >= cut ? LIME : "var(--ink)"} opacity={(j + 0.5) * hbw >= cut ? 0.85 : 0.3} />
             ))}
             <path d={path} fill="none" stroke="var(--ink)" strokeWidth={1.6} />
-            <line x1={hx(cut)} x2={hx(cut)} y1={HT - 8} y2={HB} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 3" />
+            <line x1={hx(cut)} x2={hx(cut)} y1={HT - 8} y2={HB} stroke={LIME} strokeWidth={1.4} strokeDasharray="4 3" />
             <text x={cutRight ? r1(hx(cut) - 4) : r1(hx(cut) + 4)} y={HT - 12} fontSize={10.5} textAnchor={cutRight ? "end" : "start"} fill="var(--ink)">
               5% cut-off {cut.toFixed(2)}
             </text>
             {cur && (
-              <path d={`M${hx(cur.X2)},${HB + 2} L${r1(hx(cur.X2) - 5)},${HB + 10} L${r1(hx(cur.X2) + 5)},${HB + 10} Z`} fill={AMBER} />
+              <path d={`M${hx(cur.X2)},${HB + 2} L${r1(hx(cur.X2) - 5)},${HB + 10} L${r1(hx(cur.X2) + 5)},${HB + 10} Z`} fill={LIME} />
             )}
             <line x1={HL} x2={HR} y1={HB} y2={HB} stroke="var(--ink)" strokeWidth={1} />
             {xticks.map((t, j) => (

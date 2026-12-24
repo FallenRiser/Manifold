@@ -18,7 +18,7 @@ export default function PrimalProblemPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>A problem with a name</>}
         intro={<>Seven pages built an optimisation problem out of pictures: a corridor, a penalty
@@ -26,8 +26,6 @@ export default function PrimalProblemPage() {
           down in a form nobody has to have seen an SVM to work with — and it turns out to belong
           to a class that optimisation had already worked out in detail. Nothing about the
           boundary changes. What changes is everything you can now say about it.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

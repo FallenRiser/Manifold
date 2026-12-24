@@ -1,76 +1,307 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
-import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
+import { CodeBlock } from "@/components/CodeBlock";
+import { CodeOutput } from "@/components/CodeOutput";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Worked } from "@/components/Worked";
+import { Practice } from "@/components/Practice";
+import { MassLab } from "@/components/labs/MassLab";
+import { CALCULUS_SETUP } from "@/lib/runtimeSetup";
+import { MASS_PROBLEMS } from "@/content/math/massFunction";
 
 export const metadata = {
-  title: "Random variables & sample spaces — Manifold",
+  title: "Random variables and their mass function — Manifold",
   description:
-    "Probability starts with a clean vocabulary: a sample space of what could happen, events as subsets, and random variables that turn outcomes into numbers. Everything about uncertainty in ML is built on these three ideas.",
+    "A random variable turns an outcome into a number, and its mass function says how likely each number is. Finding the missing constant, building the staircase and reading it backwards, and what happens to the table when you apply a function. A two-dice lab, four worked examples and a graded problem set.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
+const cell: React.CSSProperties = { padding: "7px 13px", textAlign: "center", fontVariantNumeric: "tabular-nums" };
+const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
+const r = String.raw;
 
 export default function RandomVariablesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 6 minutes"
-        title={<>Random variables &amp; sample spaces</>}
-        intro={<>Machine learning is applied uncertainty: noisy data, probabilistic predictions, confidence in an
-          answer. To reason about any of it you need three precise words — sample space, event, and random variable.
-          Get these straight and the rest of probability has somewhere to stand.</>}
+        chips={[{ label: "Probability", color: LIME }, { label: "Beginner", color: LIME }]}
+        time="about 45 minutes, and the practice is most of it"
+        title={<>Random variables and their mass function</>}
+        intro={<>Roll two dice and keep the larger number. The 36 equally likely pairs have turned into six results, and those
+          aren&rsquo;t equally likely at all. Which one would you bet on?</>}
       />
 
       <div className="lesson">
-        <h2>The three primitives</h2>
-        <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
-          <li><strong>Sample space</strong> <M>{String.raw`\Omega`}</M> — the set of everything that could happen. For a die, <M>{String.raw`\{1,2,3,4,5,6\}`}</M>; for a coin, <M>{String.raw`\{H, T\}`}</M>.</li>
-          <li><strong>Event</strong> — any subset of the sample space you might ask about. &ldquo;The die shows even&rdquo; is the event <M>{String.raw`\{2,4,6\}`}</M>. A probability is assigned to events.</li>
-          <li><strong>Random variable</strong> <M>X</M> — a function that turns each outcome into a number. &ldquo;Number of heads in 3 flips&rdquo; maps outcomes to <M>{String.raw`\{0,1,2,3\}`}</M>.</li>
-        </ul>
+        <h2>A question with a number for an answer</h2>
         <p>
-          The move that makes probability computable is the last one: random variables convert messy outcomes into
-          numbers you can average, add, and plot. A dataset is a pile of random-variable observations; a model&rsquo;s
-          prediction is often a random variable too.
+          A <strong>random variable</strong> takes an outcome and gives you a number. &ldquo;The larger of the two dice&rdquo; is
+          one: put in (2, 5) and you get 5. So are &ldquo;the total&rdquo; and &ldquo;how many sixes&rdquo;. The dice are random.
+          The rule that turns them into a number isn&rsquo;t.
+        </p>
+        <p>
+          Call the larger number <M>X</M>. To find out how likely each value is, collect the outcomes that give it.{" "}
+          <M>{r`X = 1`}</M> needs (1, 1), which is one pair in 36. <M>{r`X = 2`}</M> has three pairs: (1, 2), (2, 1) and (2, 2).
         </p>
 
-        <h2>The rules probabilities obey</h2>
-        <p>
-          A probability <M>{String.raw`P`}</M> assigns each event a number in <M>{String.raw`[0,1]`}</M>, with the
-          whole sample space getting 1, and disjoint events adding:
-        </p>
-        <MathBlock>{String.raw`0 \le P(A) \le 1, \quad P(\Omega) = 1, \quad P(A \cup B) = P(A) + P(B)\ \text{ if } A, B \text{ disjoint}.`}</MathBlock>
-        <p>
-          From these three axioms everything else follows — complements (<M>{String.raw`P(\text{not }A) = 1 - P(A)`}</M>),
-          the inclusion–exclusion rule, and eventually <Link href="/learn/math-foundations/bayes" style={link}>Bayes&rsquo;
-          rule</Link>.
-        </p>
+        <PredictPrompt
+          accent={LIME}
+          prompt={<>Two dice, and you keep the larger number. Which result is the most likely?</>}
+          options={["3", "4", "5", "6"]}
+          nudge="Locked in. The lab opens on “the larger one”. Each bar is as tall as the number of squares with its value."
+        />
 
-        <h2>Discrete vs continuous</h2>
-        <p>
-          A <strong>discrete</strong> random variable takes countable values (a die, a class label) and is described by
-          a <strong>probability mass function</strong> <M>{String.raw`P(X = k)`}</M>. A <strong>continuous</strong>
-          one takes real values (a height, a measurement) and is described by a <strong>probability density
-          function</strong> <M>{String.raw`f(x)`}</M>, where probabilities are <em>areas</em> under the curve —{" "}
-          <M>{String.raw`P(a \le X \le b) = \int_a^b f(x)\,dx`}</M>. A single exact value has probability zero; only
-          ranges carry weight. Both kinds, and their shapes, are the subject of the{" "}
-          <Link href="/learn/math-foundations/distributions" style={link}>next page</Link>.
-        </p>
+        <LabFrame
+          accent={LIME}
+          tryThis={<>Slide the two ends of the range and watch the same event three ways: as squares, as bars, and as a climb on the
+            staircase. Then switch to the total and find a range worth exactly half.</>}
+          insight={<>The larger number is 6 whenever <em>either</em> die shows a 6, and that&rsquo;s 11 squares out of 36. The bars
+            grow by two squares each time. On the staircase, the chance of a range is the height at its right end minus the height
+            just before its left end.</>}
+        >
+          <MassLab />
+        </LabFrame>
 
-        <Callout color={AMBER} title={<>Why ML speaks this language</>}>
-          A classifier that outputs &ldquo;80% cat&rdquo; is reporting <M>{String.raw`P(Y = \text{cat} \mid X)`}</M>.
-          A generative model <em>is</em> a distribution you can sample. Maximum likelihood, cross-entropy loss,
-          Bayesian methods, and calibration all assume you&rsquo;re fluent in random variables. This is the grammar of
-          every probabilistic model.
+        <h2>The mass function is the whole table</h2>
+        <p>
+          The <strong>mass function</strong> of <M>X</M> gives the probability of each value: <M>{r`p(k) = P(X = k)`}</M>. For the
+          larger of two dice:
+        </p>
+        <div style={{ overflowX: "auto", margin: "1.2rem 0" }}>
+          <table style={{ borderCollapse: "collapse", fontSize: 14.5, minWidth: 440 }}>
+            <tbody>
+              <tr style={line}><th style={{ ...cell, textAlign: "left" }}><M>k</M></th>{[1, 2, 3, 4, 5, 6].map((k) => <td key={k} style={cell}>{k}</td>)}</tr>
+              <tr style={line}><th style={{ ...cell, textAlign: "left" }}><M>{r`p(k)`}</M></th>{[1, 3, 5, 7, 9, 11].map((k) => <td key={k} style={cell}>{k}/36</td>)}</tr>
+              <tr><th style={{ ...cell, textAlign: "left" }}><M>{r`P(X \le k)`}</M></th>{[1, 4, 9, 16, 25, 36].map((k) => <td key={k} style={cell}>{k}/36</td>)}</tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          It has two rules to obey: <strong>nothing is negative, and everything adds to 1</strong>. Any table that passes both is a
+          mass function, even if nobody tells you what experiment it came from. The second rule is also how you find a missing
+          number. Say <M>{r`p(k) = ck`}</M> for <M>k</M> from 1 to 5. Then <M>{r`c(1 + 2 + 3 + 4 + 5) = 1`}</M>, so{" "}
+          <M>{r`c = \tfrac1{15}`}</M>.
+        </p>
+        <p>
+          The list may go on for ever. If <M>{r`p(k) = c\,(\tfrac13)^k`}</M> for <M>{r`k = 0, 1, 2, \ldots`}</M>, use the sum that turns
+          up everywhere in probability:
+        </p>
+        <MathBlock>{r`1 + q + q^2 + q^3 + \cdots = \frac{1}{1 - q} \quad (|q| < 1), \qquad\text{so}\quad c \cdot \frac{1}{1 - \frac13} = 1, \;\; c = \tfrac23.`}</MathBlock>
+        <p>For any event about <M>X</M>, add the bars that belong to it. If you&rsquo;re told an event happened, keep only its bars and
+          divide by their total, so that they add to 1 again.</p>
+
+        <Callout color={LIME} title={<>&ldquo;X&rdquo; is not an event, but &ldquo;X = 4&rdquo; is</>}>
+          <p style={{ marginBottom: 0 }}>
+            <M>{r`P(X)`}</M> means nothing, because <M>X</M> is a number waiting to happen. Events are statements that turn out true or
+            false: <M>{r`X = 4`}</M>, <M>{r`X \ge 3`}</M>, &ldquo;<M>X</M> is even&rdquo;. A capital letter is the variable, and a small
+            one is a value it might take. So <M>{r`P(X = x)`}</M> asks: how likely is the value <M>x</M>?
+          </p>
         </Callout>
 
-        <PrevNext
-          prev={{ href: "/learn/math-foundations/subgradients", label: <>← Subgradients &amp; non-smooth objectives</> }}
-          next={{ href: "/learn/math-foundations/distributions", label: <>Next up · Distributions you&rsquo;ll actually meet →</> }}
+        <h2>Add as you go and you get a staircase</h2>
+        <p>
+          The last row of the table is the <strong>cumulative distribution function</strong>, or CDF:{" "}
+          <M>{r`F(x) = P(X \le x)`}</M>. Drawn as a graph it&rsquo;s a staircase. It&rsquo;s flat between the values and jumps by{" "}
+          <M>{r`p(k)`}</M> at each one. You can go back and forth:
+        </p>
+        <MathBlock>{r`P(a < X \le b) = F(b) - F(a), \qquad p(k) = \text{the jump at } k.`}</MathBlock>
+        <p>
+          Watch the ends. <M>{r`F(b) - F(a)`}</M> leaves out <M>a</M> itself. For whole numbers,{" "}
+          <M>{r`P(2 \le X \le 4) = F(4) - F(1)`}</M>. The staircase is also defined between the values:{" "}
+          <M>{r`F(4.7) = F(4)`}</M>. And <em>at</em> a jump it already has the higher value, because <M>{r`\le`}</M> counts that value in. So it&rsquo;s
+          continuous from the right and not from the left.
+        </p>
+        <p>
+          <strong>Sometimes the staircase is the easy one.</strong> The larger die is at most <M>k</M> exactly when <em>both</em> are,
+          so <M>{r`F(k) = (k/6)^2`}</M> with no listing at all. Then subtract neighbours:{" "}
+          <M>{r`p(5) = \tfrac{25}{36} - \tfrac{16}{36} = \tfrac{9}{36}`}</M>. Remember this for any &ldquo;largest of several&rdquo;. For
+          the smallest, use &ldquo;at least&rdquo; in the same way.
+        </p>
+
+        <h2>The peak and the middle</h2>
+        <p>
+          The <strong>mode</strong> is the value with the tallest bar. The <strong>median</strong> is where the staircase first reaches
+          one half. For the larger die, <M>{r`F(4) = \tfrac{16}{36}`}</M> is still short and <M>{r`F(5) = \tfrac{25}{36}`}</M> isn&rsquo;t, so
+          the median is 5 while the mode is 6. If a step lands on exactly one half, every number from there to the next value is a
+          median, and most people quote the halfway point.
+        </p>
+
+        <h2>Apply a function and the table folds</h2>
+        <p>
+          If <M>X</M> is random, so is <M>{r`Y = X^2`}</M>. Work out <M>Y</M> for every value of <M>X</M>, and add the bars that land in
+          the same place. When <M>X</M> is −2, −1, 0, 1 or 2, one fifth each, <M>Y</M> can only be 0, 1 or 4:
+        </p>
+        <MathBlock>{r`P(Y = 0) = \tfrac15, \qquad P(Y = 1) = \tfrac25, \qquad P(Y = 4) = \tfrac25.`}</MathBlock>
+        <p>The probabilities travel with the values. You never square a probability here.</p>
+        <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeMass} />
+        <CodeOutput>{outMass}</CodeOutput>
+        <p>The total of the two dice has its peak in the middle, at 7. The larger one has its peak at the end. It&rsquo;s the same 36
+          pairs with a different question.</p>
+
+        <h2>Four worked examples</h2>
+
+        <Worked
+          n={1}
+          verify="1/18, 5/6, 2/3"
+          title="The missing constant"
+          technique="everything adds to 1; a condition only changes what you divide by"
+          given={<><M>{r`P(X = k) = c\,(k^2 + 1)`}</M> for <M>{r`k = 0, 1, 2, 3`}</M>. Find <M>c</M>, <M>{r`P(X \ge 2)`}</M> and{" "}
+            <M>{r`P(X = 3 \mid X \ge 2)`}</M>.</>}
+          read={<>A formula with a gap in it, then two events.</>}
+          plan={<>Write the four weights without <M>c</M>. Their total gives <M>c</M>, and after that every answer is a ratio of
+            weights.</>}
+          steps={[
+            { math: r`k = 0, 1, 2, 3: \quad 1,\ 2,\ 5,\ 10 \quad\text{total } 18`, why: <>So <M>{r`c = \tfrac1{18}`}</M>.</> },
+            { math: r`P(X \ge 2) = \frac{5 + 10}{18} = \frac56`, why: <>Add the bars for 2 and 3.</> },
+            { math: r`P(X = 3 \mid X \ge 2) = \frac{10}{5 + 10} = \frac23`, why: <>Only two bars are left, so divide by those two.</> },
+          ]}
+          answer={<><M>{r`\frac1{18}`}</M>, <M>{r`\frac56`}</M> and <M>{r`\frac23`}</M>.</>}
+          check={<>The long way for the last one: <M>{r`\frac{10/18}{15/18} = \frac{10}{15}`}</M>. The constant always cancels in a
+            conditional probability, so you could have found it without <M>c</M>.</>}
+          trap={<>Starting at <M>{r`k = 1`}</M>. The value 0 has weight 1 here, and forgetting it gives 17.</>}
         />
+
+        <Worked
+          n={2}
+          verify="0.4, 0.7, 0.5"
+          title="Reading a staircase back"
+          technique="a jump is a probability; check which ends belong to the range"
+          given={<>The CDF of <M>X</M> is 0 below 1, then 0.2 from 1 up to 3, 0.5 from 3 up to 4, 0.9 from 4 up to 7, and 1 from 7 on.
+            Find <M>{r`P(X = 4)`}</M>, <M>{r`P(1 < X \le 4)`}</M> and <M>{r`P(1 \le X < 4)`}</M>.</>}
+          read={<>The last two look alike, and the only difference is which end is included.</>}
+          plan={<>Turn the staircase into a table of jumps first. After that no question about ends can trick you.</>}
+          steps={[
+            { math: r`p(1) = 0.2, \quad p(3) = 0.3, \quad p(4) = 0.4, \quad p(7) = 0.1`, why: <>Each height minus the one before. They add to 1.</> },
+            { math: r`P(1 < X \le 4) = p(3) + p(4) = 0.7`, why: <>1 is out and 4 is in. It&rsquo;s also <M>{r`F(4) - F(1) = 0.9 - 0.2`}</M>.</> },
+            { math: r`P(1 \le X < 4) = p(1) + p(3) = 0.5`, why: <>1 is in and 4 is out.</> },
+          ]}
+          answer={<>0.4, 0.7 and 0.5.</>}
+          check={<>The two ranges differ by swapping <M>{r`p(1) = 0.2`}</M> for <M>{r`p(4) = 0.4`}</M>, so the answers must differ by
+            0.2. They do.</>}
+          trap={<>Reading <M>{r`P(X = 4)`}</M> as 0.9. That&rsquo;s the height of the step, and the probability is how far it
+            jumped.</>}
+        />
+
+        <Worked
+          n={3}
+          verify="0.45, 0.25, 1"
+          title="Squaring a table"
+          technique="send every value through the function, then add the bars that meet"
+          given={<><M>X</M> takes the values −2, −1, 0, 1, 2 with probabilities 0.1, 0.2, 0.3, 0.25, 0.15. Let{" "}
+            <M>{r`Y = X^2`}</M>. Find <M>{r`P(Y = 1)`}</M>, <M>{r`P(Y = 4)`}</M> and the median of <M>Y</M>.</>}
+          read={<>A new variable built from an old one. It needs its own table.</>}
+          plan={<>Squaring folds the table at 0: −1 meets 1, and −2 meets 2.</>}
+          steps={[
+            { math: r`P(Y = 1) = 0.2 + 0.25 = 0.45, \qquad P(Y = 4) = 0.1 + 0.15 = 0.25`, why: <>Two old values land on each new one.</> },
+            { math: r`P(Y = 0) = 0.3, \qquad F_Y(0) = 0.3, \quad F_Y(1) = 0.75`, why: <>Climb the staircase of <M>Y</M> until it passes a half.</> },
+          ]}
+          answer={<>0.45, 0.25, and the median of <M>Y</M> is 1.</>}
+          check={<><M>{r`0.3 + 0.45 + 0.25 = 1`}</M>. Nothing was lost in the fold.</>}
+          trap={<>Squaring the median of <M>X</M>. The median of <M>X</M> is 0, and <M>{r`0^2 = 0`}</M> isn&rsquo;t the median of{" "}
+            <M>Y</M>. A function that folds can move the middle.</>}
+        />
+
+        <Worked
+          n={4}
+          verify="0.127, 10, 8"
+          title="The largest of three draws"
+          technique="for a largest value, find 'at most k' first and subtract neighbours"
+          given={<>A machine shows a random whole number from 1 to 10. You press the button three times and write down the largest
+            number, <M>M</M>. Find <M>{r`P(M = 7)`}</M>, the most likely value of <M>M</M>, and its median.</>}
+          read={<>Counting triples whose largest number is 7 needs cases: one 7, two 7s, three 7s.</>}
+          plan={<>&ldquo;The largest is at most <M>k</M>&rdquo; needs no cases. It means all three are at most <M>k</M>. So build the
+            staircase and take a jump.</>}
+          steps={[
+            { math: r`F(k) = P(M \le k) = \left(\frac{k}{10}\right)^3`, why: <>Three independent presses, each at most <M>k</M>.</> },
+            { math: r`P(M = 7) = \frac{343 - 216}{1000} = 0.127`, why: <><M>{r`F(7) - F(6)`}</M>.</> },
+            { math: r`k^3 - (k-1)^3 \text{ grows with } k, \text{ so the peak is at } 10`, why: <>There, <M>{r`P(M = 10) = \tfrac{1000 - 729}{1000} = 0.271`}</M>.</> },
+            { math: r`7^3 = 343 < 500 \le 512 = 8^3`, why: <>The staircase first reaches one half at 8.</> },
+          ]}
+          answer={<>0.127, then 10, then 8.</>}
+          check={<>By cases: exactly one 7 is <M>{r`3 \times 6^2 = 108`}</M>, exactly two <M>{r`3 \times 6 = 18`}</M>, three is 1. In
+            total 127 out of 1000.</>}
+          trap={<>Answering <M>{r`(7/10)^3 = 0.343`}</M>. That&rsquo;s the chance of 7 <em>or less</em>.</>}
+        />
+
+        <Proof title="why the staircase knows everything" color={LIME}>
+          <p>Three facts, each from the axioms on the <Link href="/learn/math-foundations/events-and-conditioning" style={link}>events
+            page</Link>.</p>
+          <p>
+            <strong>It never goes down.</strong> If <M>{r`a < b`}</M>, then <M>{r`X \le b`}</M> happens in exactly two ways that
+            exclude each other: <M>{r`X \le a`}</M>, or <M>{r`a < X \le b`}</M>. So
+          </p>
+          <MathBlock>{r`F(b) = F(a) + P(a < X \le b) \;\ge\; F(a),`}</MathBlock>
+          <p>which is the range formula and the climbing in one line.</p>
+          <p>
+            <strong>Its jumps are the mass function.</strong> Take a value <M>k</M> of a variable whose values are spread out, and let{" "}
+            <M>a</M> creep up to <M>k</M> from the left. Once <M>a</M> has passed the previous value, the only way to have{" "}
+            <M>{r`a < X \le k`}</M> is <M>{r`X = k`}</M>. So <M>{r`F(k) - F(a) = p(k)`}</M>, and that difference is the jump.
+          </p>
+          <p>
+            <strong>It starts at 0 and ends at 1.</strong> Far enough to the left no values remain. Far enough to the right they&rsquo;ve all
+            been counted, and they add to 1.
+          </p>
+          <p>
+            So the table gives the staircase, by adding, and the staircase gives the table, by subtracting. Neither knows anything that the
+            other doesn&rsquo;t.
+          </p>
+        </Proof>
+
+        <h2>What the third band is testing</h2>
+        <p>
+          Listing every case works on all of these and takes far too long. Look for the form that needs no cases: &ldquo;at most&rdquo; for
+          a largest value, &ldquo;at least&rdquo; for a smallest, a sum where neighbours cancel.
+        </p>
+        <Practice accent={LIME} problems={MASS_PROBLEMS} />
+
+        <PrevNext
+          prev={{ href: "/learn/math-foundations/bayes", label: <>← Bayes&rsquo; rule: from effect to cause</> }}
+          next={{ href: "/learn/math-foundations/expectation-and-variance", label: <>Next up · Expectation and first-step thinking →</> }}
+        />
+        <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
+          Where this leads: a classifier&rsquo;s output is a mass function over the classes, and{" "}
+          <Link href="/learn/logistic-regression/softmax-and-multinomial" style={link}>softmax</Link> is the step that makes it add to 1.
+        </p>
       </div>
     </article>
   );
 }
+
+const codeMass = `from fractions import Fraction
+from collections import Counter
+from itertools import product
+
+pairs = list(product(range(1, 7), repeat=2))
+
+def mass(rule):
+    counts = Counter(rule(a, b) for a, b in pairs)
+    return {k: Fraction(counts[k], 36) for k in sorted(counts)}
+
+for name, rule in [("larger", max), ("total", lambda a, b: a + b)]:
+    p, climb = mass(rule), 0
+    print(name)
+    for k in p:
+        climb += p[k]
+        print(f"  {k:2}  p = {str(p[k]):5}  F = {str(climb):6}", "#" * int(p[k] * 36))`;
+
+const outMass = `larger
+   1  p = 1/36   F = 1/36   #
+   2  p = 1/12   F = 1/9    ###
+   3  p = 5/36   F = 1/4    #####
+   4  p = 7/36   F = 4/9    #######
+   5  p = 1/4    F = 25/36  #########
+   6  p = 11/36  F = 1      ###########
+total
+   2  p = 1/36   F = 1/36   #
+   3  p = 1/18   F = 1/12   ##
+   4  p = 1/12   F = 1/6    ###
+   5  p = 1/9    F = 5/18   ####
+   6  p = 5/36   F = 5/12   #####
+   7  p = 1/6    F = 7/12   ######
+   8  p = 5/36   F = 13/18  #####
+   9  p = 1/9    F = 5/6    ####
+  10  p = 1/12   F = 11/12  ###
+  11  p = 1/18   F = 35/36  ##
+  12  p = 1/36   F = 1      #`;

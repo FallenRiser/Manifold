@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { LessonHeader, Callout } from "@/components/lesson";
+import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
 export const metadata = {
   title: "Why predict at all? — Manifold",
@@ -10,7 +9,7 @@ export default function WhyPredictPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 5 minutes"
         title={<>Why predict at all?</>}
         intro={<>
@@ -99,23 +98,20 @@ export default function WhyPredictPage() {
           up piece by piece over the next few pages.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The pattern that repeats</>}>
+        <Callout color="var(--c-neural)" title={<>The pattern that repeats</>}>
           Every supervised learning model is the same three-part recipe: a <strong>shape</strong>{" "}
             to fit (a line, a tree, a neural network…), a way to measure <strong>wrongness</strong>,
             and a method to <strong>minimise</strong> that wrongness. Linear regression is the
             simplest case of each, which is exactly why it&rsquo;s the right place to start.
         </Callout>
 
-        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 32, paddingTop: 16, borderTop: "1px solid var(--border)" }}>
-          <Link href="/learn/linear-regression/what-a-model-really-is" style={navLink}>
-            Next up · What a model really is →
-          </Link>
-        </div>
+        <PrevNext
+          next={{ href: "/learn/linear-regression/what-a-model-really-is", label: <>Next up · What a model really is →</> }}
+        />
       </div>
     </article>
   );
 }
 
 
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 

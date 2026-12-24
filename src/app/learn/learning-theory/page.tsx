@@ -9,7 +9,7 @@ export const metadata = {
     "Why does a model that fits the data you have say anything about the data you don't? The Tier-3 track behind that question: risk and the generalization gap, no free lunch, PAC learnability, VC dimension and Rademacher complexity, margins, algorithmic stability, and the honest place where the classical bounds stop working.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] = [
@@ -50,9 +50,9 @@ export default function LearningTheoryHub() {
     <article>
       <LessonHeader
         chips={[
-          { label: "Learning theory", color: GRAY },
-          { label: LT_DONE >= LT_TOTAL ? `Complete · ${LT_TOTAL} pages` : `${LT_DONE} of ${LT_TOTAL} pages`, color: GRAY },
-          { label: "Tier 3 · theory", color: GRAY },
+          { label: "Learning theory", color: ORCHID },
+          { label: LT_DONE >= LT_TOTAL ? `Complete · ${LT_TOTAL} pages` : `${LT_DONE} of ${LT_TOTAL} pages`, color: ORCHID },
+          { label: "Tier 3 · theory", color: ORCHID },
         ]}
         time="a foundations track"
         title={<>Why does learning work <em>at all</em>?</>}
@@ -60,8 +60,6 @@ export default function LearningTheoryHub() {
           it to be right. Nothing about fitting the first set logically forces anything about the second — and yet it
           works, reliably, every day. This track is the mathematics of that leap: what has to be true for it to
           work, how much data it takes, and exactly when the promise runs out.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -83,7 +81,7 @@ export default function LearningTheoryHub() {
           algorithm to a single swapped example. Four accounting systems, one debt.
         </p>
 
-        <Callout color={GRAY} title={<>This is Tier 3 — opt-in, never a gate</>}>
+        <Callout color={ORCHID} title={<>This is Tier 3 — opt-in, never a gate</>}>
           You can use every model on Manifold without reading a line of this track, and plenty of excellent
           practitioners do. Read it when you want to know <em>why</em> the habits you&rsquo;ve been taught are the
           right ones — why a held-out set has to be held out, why more parameters aren&rsquo;t automatically worse,
@@ -107,8 +105,8 @@ export default function LearningTheoryHub() {
         <h2>The five chapters</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14, margin: "1.2rem 0" }}>
           {CHAPTERS.map((c) => (
-            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: GRAY, display: "block", textDecoration: "none", padding: "14px 16px" }}>
-              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: GRAY, marginBottom: 4 }}>{c.name}</div>
+            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: ORCHID, display: "block", textDecoration: "none", padding: "14px 16px" }}>
+              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: ORCHID, marginBottom: 4 }}>{c.name}</div>
               <p style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.55, margin: "0 0 8px" }}>{c.blurb}</p>
               <div style={{ fontSize: 11, color: "var(--faint)", lineHeight: 1.5 }}>{c.topics}</div>
             </Link>

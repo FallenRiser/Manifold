@@ -11,14 +11,14 @@ export const metadata = {
     "True risk is the average loss over the whole distribution; empirical risk is the average over your sample. Generalization is the study of the distance between them — and of the moment when choosing a hypothesis using the sample destroys the guarantee.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RiskPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Risk, empirical risk &amp; the gap</>}
         intro={<>Two numbers look almost identical on paper and mean completely different things. Getting the
@@ -56,7 +56,7 @@ export default function RiskPage() {
           justified.
         </p>
 
-        <Callout color={GRAY} title={<>Same formula, different sample, different name</>}>
+        <Callout color={ORCHID} title={<>Same formula, different sample, different name</>}>
           Training error and test error are <em>both</em> empirical risk — the formula is identical. What separates
           them is one thing only: whether the sample was used to choose <M>h</M>. That single distinction, not the
           arithmetic, is why one of them is trustworthy and the other isn&rsquo;t. Hold onto it; the rest of this
@@ -80,7 +80,7 @@ export default function RiskPage() {
         </p>
         <MathBlock>{String.raw`\big|\hat R_S(h) - R(h)\big| \;\le\; \sqrt{\frac{\ln(2/\delta)}{2n}}`}</MathBlock>
 
-        <Proof title="inverting Hoeffding into a confidence bound" color={GRAY}>
+        <Proof title="inverting Hoeffding into a confidence bound" color={ORCHID}>
           <p>
             Start from <M>{String.raw`P(|\hat R_S(h) - R(h)| \ge \varepsilon) \le 2e^{-2n\varepsilon^2}`}</M>. We want
             the right-hand side to be at most <M>{String.raw`\delta`}</M>, so that the bad event has probability at
@@ -112,7 +112,7 @@ export default function RiskPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>A thousand people each hand you a hypothesis, and every single one is a worthless coin flip with a true risk of exactly 0.50. You score all thousand on one sample and report the best-looking result. Where does that reported number land?</>}
           options={[
             "Right around 0.50 — they're all coin flips, so nothing changed",
@@ -132,7 +132,7 @@ export default function RiskPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Start with one fixed hypothesis and draw a few samples. Then switch to &ldquo;best of 1,000&rdquo; and draw again — watch where the marker goes, and whether it stays inside the band.</>}
           insight={<>Nothing was overfit and no hypothesis was any good — all thousand are coin flips with true risk 0.50. <strong>Selection alone</strong> pushed the reported score outside the band. And notice what the <M>n</M> slider does <em>not</em> fix: the violation persists at every sample size, because the selection bias and the band both shrink at exactly the same <M>{String.raw`1/\sqrt n`}</M> rate. More data is not the remedy. The wider band — the one that <em>does</em> hold — is the repair, and the next pages derive it.</>}
         >
@@ -167,7 +167,7 @@ export default function RiskPage() {
           then the union bound gives us the first real one.
         </p>
 
-        <Callout color={GRAY} title={<>Reach for this framing when</>}>
+        <Callout color={ORCHID} title={<>Reach for this framing when</>}>
           Anyone shows you a number and calls it performance. The reflex worth building: <em>which sample was this
           computed on, and was that sample used to choose anything?</em> Model selection, threshold tuning, early
           stopping, feature selection, and &ldquo;we tried a few architectures&rdquo; are all choices — and every one

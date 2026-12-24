@@ -1123,7 +1123,7 @@ def bench(a):
     # The first row above is LOWER than `boss_cases.py speed`, and the difference is not the
     # duel -- it is the bookkeeping a learner needs around it. Take it apart rather than assert it.
     print()
-    label = "why that first row is below what boss_cases.py speed reports"
+    label = "why that first row is below the one-core figure"
     print(label)
     print("-" * len(label))
     buf2 = np.zeros((200_000, VIEW.width), np.float32)

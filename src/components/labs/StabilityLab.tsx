@@ -54,7 +54,7 @@ export function StabilityLab() {
   const [lambda, setLambda] = useState(0);
   const [drop, setDrop] = useState(4);
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const full = GRID.map((_, k) => k);
   const allIdx = Array.from({ length: N }, (_, i) => i);
   const lessIdx = allIdx.filter((i) => i !== drop);

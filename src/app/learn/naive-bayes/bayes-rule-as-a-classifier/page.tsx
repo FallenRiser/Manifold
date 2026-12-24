@@ -58,7 +58,7 @@ print("accuracy:", round(accuracy_score(yte, nb.predict(Xte)), 3))   # 0.95`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Bayes&rsquo; rule as a classifier</>}
         intro={<>You just met Naive Bayes on the hub. Now for its one big idea. Most classifiers you know
@@ -159,7 +159,7 @@ print("accuracy:", round(accuracy_score(yte, nb.predict(Xte)), 3))   # 0.95`;
           something fitted directly — and that difference is the theme of the next two pages.
         </Callout>
 
-        <Callout color="var(--c-fundamentals)" title={<>The one thing to take away</>}>
+        <Callout color="var(--c-neural)" title={<>The one thing to take away</>}>
           To classify, score each class by <strong>prior × likelihood</strong> and pick the largest. The
           normaliser <M>{String.raw`P(x)`}</M> is the same for every class, so it can never change the
           winner — you compute it only when you want a probability, never when you only want a decision.

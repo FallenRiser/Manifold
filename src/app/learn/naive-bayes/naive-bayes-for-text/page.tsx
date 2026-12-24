@@ -39,7 +39,7 @@ print("accuracy:", round(accuracy_score(y_test, mnb.predict(X_test)), 3))`;
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>Naive Bayes for text</>}

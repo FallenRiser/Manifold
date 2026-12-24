@@ -63,8 +63,6 @@ export default function OperatingPointPage() {
           threshold that turns the forest&rsquo;s probability into a yes/no call. Where we put it is not a technical
           default; it&rsquo;s where the cost of a miss and the cost of a false alarm meet.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

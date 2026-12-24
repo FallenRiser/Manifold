@@ -35,8 +35,6 @@ export default function BuildingEnvironmentsHub() {
           reinforcement learning, and in every one of them somebody else had already written the world. You called{" "}
           <code>reset()</code> and <code>step()</code> and trusted what came back. This track is about the other
           side of that call — and it turns out to be where most real RL projects succeed or fail.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

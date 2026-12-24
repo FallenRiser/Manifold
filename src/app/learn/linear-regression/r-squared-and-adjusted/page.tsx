@@ -130,7 +130,7 @@ export default function RSquaredAndAdjustedPage() {
 
         <RSquaredLab />
 
-        <Callout color="var(--c-fundamentals)" title={<>When to use which</>}>
+        <Callout color="var(--c-neural)" title={<>When to use which</>}>
           Use <strong>R²</strong> when explaining how much of the variance a
             single, fixed model captures. Use <strong>Adjusted R²</strong> when
             comparing two models to decide if a new feature is worth keeping.

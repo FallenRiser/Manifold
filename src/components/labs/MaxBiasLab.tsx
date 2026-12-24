@@ -11,7 +11,7 @@ import { useCallback, useState } from "react";
 // Averaged over many runs, this reproduces the classic spike-vs-flat figure.
 
 const ACCENT = "var(--c-rl)";      // double-Q
-const QCOL = "#c0392b";            // Q-learning
+const QCOL = "var(--bad)";            // Q-learning
 const NB = 8;                       // actions available in B
 const EPS = 0.1, ALPHA = 0.1, EPISODES = 300;
 const OPT = (EPS / 2) * 100;        // optimal %-left = ε/2

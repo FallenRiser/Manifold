@@ -135,10 +135,10 @@ export function RegularizationLab() {
 
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-              <span style={{ color: "var(--c-fundamentals)" }}>Bias (Underfitting)</span>
+              <span style={{ color: "var(--c-neural)" }}>Bias (Underfitting)</span>
             </div>
             <div style={{ height: 6, background: "var(--surface-2)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${cur.bias * 100}%`, background: "var(--c-fundamentals)", transition: "width 0.2s ease" }} />
+              <div style={{ height: "100%", width: `${cur.bias * 100}%`, background: "var(--c-neural)", transition: "width 0.2s ease" }} />
             </div>
           </div>
 

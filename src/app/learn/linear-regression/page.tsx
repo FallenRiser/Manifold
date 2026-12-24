@@ -49,7 +49,7 @@ print(f"R²:  {r2_score(y, y_hat):.3f}")`;
     <article>
       {/* page header */}
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>The line of best fit</>}
         intro={<>
@@ -155,7 +155,7 @@ print(f"R²:  {r2_score(y, y_hat):.3f}")`;
           where the next few pages go.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Why this matters later</>}>
+        <Callout color="var(--c-neural)" title={<>Why this matters later</>}>
           Every supervised model is really three choices: a <strong>shape</strong> to fit (here,
             a line), a way to measure <strong>wrongness</strong> (here, MSE), and a method to{" "}
             <strong>minimise</strong> it (coming up next). Once you see that pattern, half of

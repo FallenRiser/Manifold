@@ -8,7 +8,7 @@ export const metadata = {
     "The growth function counts how many labelings a class can produce on n points. Sauer's lemma proves it undergoes a phase transition at the VC dimension: exponential below it, polynomial above — and that single switch is what makes generalization possible.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the phase transition. Below d the growth function is 2^n;
@@ -79,7 +79,7 @@ export default function GrowthFunctionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>The growth function &amp; Sauer&rsquo;s lemma</>}
         intro={<>VC dimension is a single number describing where a class stops being able to do anything it likes.
@@ -126,7 +126,7 @@ export default function GrowthFunctionPage() {
           subject, and it is what makes everything else work.
         </p>
 
-        <Proof title="Sauer's lemma, by induction (the shifting argument)" color={GRAY}>
+        <Proof title="Sauer's lemma, by induction (the shifting argument)" color={ORCHID}>
           <p>
             We prove the sharper form: if <M>{String.raw`\text{VCdim}(\mathcal H) \le d`}</M> then{" "}
             <M>{String.raw`\Pi_{\mathcal H}(n) \le \sum_{i=0}^{d}\binom{n}{i}`}</M>. Induction on{" "}
@@ -205,7 +205,7 @@ export default function GrowthFunctionPage() {
           Sauer&rsquo;s lemma is the hinge it turns on.
         </p>
 
-        <Callout color={GRAY} title={<>The one-sentence version</>}>
+        <Callout color={ORCHID} title={<>The one-sentence version</>}>
           A class with finite VC dimension can only express polynomially many behaviours on <M>n</M> points, and
           polynomially many behaviours can be union-bounded away by exponentially concentrated averages.{" "}
           <strong>Polynomial loses to exponential</strong> — that race, and its outcome, is the mathematical

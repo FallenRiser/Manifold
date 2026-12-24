@@ -29,8 +29,6 @@ export default function TileCoding() {
           fine groups draw sharply but barely share. You could not have both. Let the groups <em>overlap</em> and
           you can — and the result is the feature map that did more for practical reinforcement learning than
           almost anything else before deep networks.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -118,7 +116,7 @@ export default function TileCoding() {
           </table>
         </div>
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: -6 }}>
-          Reproduced by <code>scripts/fa_cases.py ch2</code>. RMSE weighted by the on-policy distribution.
+          RMSE weighted by the on-policy distribution.
         </p>
 
         <p>

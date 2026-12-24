@@ -153,7 +153,7 @@ export function SGDComparisonLab() {
         </span>
         <Leg color="var(--c-regression)" label="Batch GD (all 12)" />
         <Leg color="var(--brand)" label={`Mini-batch (${MINIBATCH})`} />
-        <Leg color="var(--c-fundamentals)" label="SGD (1 point)" />
+        <Leg color="var(--c-neural)" label="SGD (1 point)" />
       </div>
 
       {/* contour */}
@@ -166,9 +166,9 @@ export function SGDComparisonLab() {
         <circle cx={mToPx(MSTAR)} cy={bToPy(BSTAR)} r={6} fill="none" stroke="var(--good)" strokeWidth={1.8} strokeDasharray="3 2" />
         <circle cx={mToPx(MSTAR)} cy={bToPy(BSTAR)} r={1.8} fill="var(--good)" />
 
-        {/* SGD path — amber, thin, noisy */}
-        <polyline points={pts(sgdSt.path)} fill="none" stroke="var(--c-fundamentals)" strokeWidth={1.4} strokeOpacity={0.75} strokeLinejoin="round" />
-        <circle {...scl} r={5.5} fill="var(--c-fundamentals)" stroke="var(--surface)" strokeWidth={1.5} />
+        {/* SGD path — orange, thin, noisy */}
+        <polyline points={pts(sgdSt.path)} fill="none" stroke="var(--c-neural)" strokeWidth={1.4} strokeOpacity={0.75} strokeLinejoin="round" />
+        <circle {...scl} r={5.5} fill="var(--c-neural)" stroke="var(--surface)" strokeWidth={1.5} />
 
         {/* mini-batch path — violet, medium */}
         <polyline points={pts(miniSt.path)} fill="none" stroke="var(--brand)" strokeWidth={1.6} strokeOpacity={0.8} strokeLinejoin="round" />
@@ -187,7 +187,7 @@ export function SGDComparisonLab() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, margin: "12px 0" }}>
         <ModeCard color="var(--c-regression)" label="Batch GD" iter={batchSt.iter} err={loss(batchSt.pos.m, batchSt.pos.b)} />
         <ModeCard color="var(--brand)" label="Mini-batch" iter={miniSt.iter} err={loss(miniSt.pos.m, miniSt.pos.b)} />
-        <ModeCard color="var(--c-fundamentals)" label="SGD" iter={sgdSt.iter} err={loss(sgdSt.pos.m, sgdSt.pos.b)} />
+        <ModeCard color="var(--c-neural)" label="SGD" iter={sgdSt.iter} err={loss(sgdSt.pos.m, sgdSt.pos.b)} />
       </div>
 
       {/* controls */}

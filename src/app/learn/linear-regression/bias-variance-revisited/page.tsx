@@ -111,7 +111,7 @@ export default function BiasVarianceRevisitedPage() {
           <li><strong style={{ color: "var(--ink)" }}>Getting more data.</strong> This is the only "free lunch". Quadrupling your sample size allows you to support a complex model without increasing its variance.</li>
         </ul>
 
-        <Callout color="var(--c-fundamentals)" title={<>The art of modeling</>}>
+        <Callout color="var(--c-neural)" title={<>The art of modeling</>}>
           Modern machine learning practice often follows a simple recipe: start
             by building a model so complex that it achieves near-zero bias
             (massively overfits the training set). Then, apply heavy

@@ -36,14 +36,12 @@ export default function TheTrainingLoop() {
           trains on it is about forty lines. This page writes them out — one gradient step in plain numpy that you can
           run in this browser, the same step in a loop, and then the real commands, including a measured and fairly
           unwelcome answer to the question of whether a GPU helps here at all.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
         <h2>The whole of DQN, in one screen</h2>
         <p>
-          Stripped of bookkeeping, the loop in <code>scripts/boss_train.py</code> is this:
+          Stripped of bookkeeping, the loop in the trainer is this:
         </p>
         <ol style={{ lineHeight: 1.8 }}>
           <li><strong>Look</strong> at the observation and pick a button — the network&rsquo;s best guess, or a random

@@ -10,7 +10,7 @@ export const metadata = {
     "Which models need scaling and which are indifferent, why the choice of scaler is a decision about outliers, and when a log transform is a modelling statement rather than a cosmetic fix.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const NEEDS: { model: string; needs: string; why: string }[] = [
@@ -34,7 +34,7 @@ export default function ScalingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Preparing features", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Preparing features", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 8 minutes"
         title={<>Scaling &amp; transforms</>}
         intro={<>Scaling is taught as hygiene — something you do to every dataset before doing anything else. It
@@ -51,7 +51,7 @@ export default function ScalingPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={SKY}
           tryThis={<>Look at the unscaled distances first and work out which column is producing them. Then scale, and see which neighbours change.</>}
           insight={<>Unscaled, the distances are almost entirely determined by the column with the widest range — the other two features contribute rounding error. After scaling, every feature gets a comparable say and the nearest neighbours change completely. Note what did <em>not</em> happen: no information was added. The features were always there; scaling only stopped one of them from drowning the rest.</>}
         >
@@ -61,15 +61,15 @@ export default function ScalingPage() {
         <h2>Who needs it</h2>
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {NEEDS.map((n) => (
-            <div key={n.model} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
+            <div key={n.model} style={{ display: "flex", flexWrap: "wrap", gap: "2px 12px", alignItems: "baseline", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
               <span style={{ fontSize: 12.5, color: "var(--ink)", flexShrink: 0, width: 168 }}>{n.model}</span>
               <span style={{ fontSize: 11.5, color: n.needs === "Essential" ? "var(--bad)" : "var(--good)", flexShrink: 0, width: 68 }}>{n.needs}</span>
-              <span style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5 }}>{n.why}</span>
+              <span style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.5, flex: "1 1 220px" }}>{n.why}</span>
             </div>
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The regularisation case is the one people forget</>}>
+        <Callout color={SKY} title={<>The regularisation case is the one people forget</>}>
           Ridge and lasso penalise <M>{String.raw`\sum \beta_j^2`}</M> or{" "}
           <M>{String.raw`\sum |\beta_j|`}</M>. If a feature is measured in thousands, its coefficient is
           correspondingly tiny, and the penalty barely touches it; a feature measured in units gets a large
@@ -84,7 +84,7 @@ export default function ScalingPage() {
           {SCALERS.map((s) => (
             <div key={s.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
               <div style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
-                <span className="font-display" style={{ fontSize: 13, fontWeight: 500, color: GRAY }}>{s.name}</span>
+                <span className="font-display" style={{ fontSize: 13, fontWeight: 500, color: SKY }}>{s.name}</span>
                 <span style={{ fontSize: 12 }}><M>{s.formula}</M></span>
               </div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5, marginTop: 3 }}>{s.when}.</div>
@@ -125,7 +125,7 @@ export default function ScalingPage() {
             deliberately.</li>
         </ul>
 
-        <Callout color={GRAY} title={<>If you are shipping a tree-based model</>}>
+        <Callout color={SKY} title={<>If you are shipping a tree-based model</>}>
           Skip most of this. Trees split on order, so any monotone transform — log, square root, rank — produces
           an <em>identical</em> model. Scaling gains you nothing at all. Time spent tuning a scaler for a
           gradient-boosted model is time spent producing no change, and the fact that it is so widely done anyway

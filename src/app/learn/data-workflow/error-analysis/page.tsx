@@ -11,7 +11,7 @@ export const metadata = {
     "The highest-return hour in any stalled project. Slice the errors, find where they concentrate, and act there. Measured: 25% of traffic holding 14 of 15 errors, and two slices that find nothing.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CODE = `# Error analysis as a loop over candidate slices. The output is a table
@@ -51,7 +51,7 @@ export default function ErrorAnalysisPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 10 minutes"
         title={<>Error analysis</>}
         intro={<>If this pillar has one page to justify itself, this is it. An aggregate metric compresses every
@@ -73,7 +73,7 @@ export default function ErrorAnalysisPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={SKY}
           prompt={<>A digit classifier gets 97.2% on 540 test rows — 15 errors. You split the test set into four equal groups by the model's own confidence. What share of those 15 errors do you expect in the least-confident quarter?</>}
           options={[
             "About a quarter — confidence is a rough guide at best",
@@ -83,14 +83,14 @@ export default function ErrorAnalysisPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={SKY}
           tryThis={<>Start on confidence and click the tallest bar. Then switch to &ldquo;total ink&rdquo; — a perfectly plausible hunch about what makes digits hard — and click through those bars too.</>}
           insight={<>Confidence concentrates the errors ferociously: the lowest quartile is <strong>25% of traffic holding 14 of the 15 errors</strong>, roughly 3.7× its share. Total ink finds essentially nothing — every quartile sits near the overall rate. <strong>Two of the three slicings are duds, and that is the normal ratio.</strong> Error analysis is a search, and the discipline is trying many slices cheaply rather than being clever about one.</>}
         >
           <ErrorAnalysisLab />
         </LabFrame>
 
-        <Callout color={GRAY} title={<>Sort by lift, not by error rate</>}>
+        <Callout color={SKY} title={<>Sort by lift, not by error rate</>}>
           A slice with a terrible error rate that covers 0.5% of your traffic is a curiosity. A slice with a
           moderately bad rate covering 30% of traffic is your quarter&rsquo;s work. The quantity that ranks these
           correctly is <strong>share of errors divided by share of traffic</strong> — how much the errors
@@ -137,7 +137,7 @@ export default function ErrorAnalysisPage() {
           substitute for having read the rows.
         </p>
 
-        <Callout color={GRAY} title={<>The confidence slice has an immediate use, before any modelling</>}>
+        <Callout color={SKY} title={<>The confidence slice has an immediate use, before any modelling</>}>
           If the least-confident quarter holds nearly all of your errors, you do not have to fix the model to fix
           the outcome. Route that quarter to a human, or abstain. In the measured example you would send{" "}
           <strong>25% of traffic</strong> for review and remove <strong>14 of 15 errors</strong> from the automated

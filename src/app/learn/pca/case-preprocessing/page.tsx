@@ -41,7 +41,7 @@ export default function CasePreprocessingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Case: PCA as preprocessing</>}
         intro={<>Compression is nice; the reason PCA is everywhere is that it makes <em>downstream models</em> smaller

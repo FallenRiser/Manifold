@@ -144,7 +144,7 @@ export default function ElkanPage() {
             BLAS across every core of the machine. Elkan&rsquo;s bound checks are a branchy loop over
             one point at a time, which vectorises badly and parallelises worse. Removing fifteen
             sixteenths of the operations does not pay if each survivor runs an order of magnitude
-            slower. Measured in <code>scripts/kmeans_cases.py</code> on a 12-thread build; on a
+            slower. Measured on a 12-thread build; on a
             single-threaded one the comparison is much closer.</>}
         />
 

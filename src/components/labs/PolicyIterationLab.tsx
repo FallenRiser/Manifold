@@ -141,7 +141,7 @@ export function PolicyIterationLab() {
             <g key={s}>
               <rect x={c * cell + 1} y={r * cell + 1} width={cell - 2} height={cell - 2} rx={4}
                 fill={goal ? "color-mix(in srgb, var(--good) 30%, var(--canvas))"
-                  : pit ? "color-mix(in srgb, var(--bad, #c0392b) 26%, var(--canvas))"
+                  : pit ? "color-mix(in srgb, var(--bad) 26%, var(--canvas))"
                   : `color-mix(in srgb, ${ACCENT} ${Math.round(6 + t * 60)}%, var(--canvas))`}
                 stroke="var(--border-strong)" strokeWidth={1} />
               <text x={c * cell + cell / 2} y={r * cell + cell / 2 - 3} textAnchor="middle" fontSize={13}
@@ -155,7 +155,7 @@ export function PolicyIterationLab() {
               )}
               {(goal || pit) && (
                 <text x={c * cell + cell / 2} y={r * cell + cell / 2 + 15} textAnchor="middle" fontSize={9}
-                  fill={goal ? "var(--good)" : "var(--bad, #c0392b)"}>{goal ? "goal" : "pit"}</text>
+                  fill={goal ? "var(--good)" : "var(--bad)"}>{goal ? "goal" : "pit"}</text>
               )}
             </g>
           );
@@ -174,7 +174,7 @@ export function PolicyIterationLab() {
         current policy — value seeps through the arrows you have now (watch Δ, the largest change, shrink toward 0).
         <strong> Improve</strong> makes every arrow greedy with respect to the current values. Alternate them and
         the policy climbs to optimal; the arrows lock onto the shortest safe path to the <span style={{ color: "var(--good)" }}>goal</span>{" "}
-        and never point into the <span style={{ color: "var(--bad, #c0392b)" }}>pit</span>. Try a few
+        and never point into the <span style={{ color: "var(--bad)" }}>pit</span>. Try a few
         Evaluate/Improve rounds by hand, then hit <strong>Run to optimal</strong> to finish — it takes remarkably
         few improvement steps.
       </div>

@@ -11,7 +11,7 @@ export const metadata = {
     "Your error splits into the part caused by your class being too poor and the part caused by your data being too small. They have opposite cures, and confusing them is why teams spend months collecting data that cannot possibly help.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -22,7 +22,7 @@ export default function ApproxEstPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Approximation vs estimation, in practice</>}
         intro={<>The most valuable diagnostic in applied machine learning, because the two halves of your error
@@ -48,7 +48,7 @@ export default function ApproxEstPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>A model shows 18% training error and 19% test error. Your team proposes tripling the size of the training set. What will happen?</>}
           options={[
             "Test error will drop substantially — more data always helps",
@@ -111,14 +111,14 @@ export default function ApproxEstPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Find the degree with the lowest test error. Then go two degrees lower and two higher, and note which of the two errors is responsible for the damage in each direction.</>}
           insight={<>Too simple and both errors are high together — approximation, and the training error itself tells you. Too complex and training error keeps falling while test error climbs — estimation, visible only as the <em>gap</em>. <strong>One curve can&rsquo;t diagnose you; the pair can.</strong> That&rsquo;s the entire reason you always look at both.</>}
         >
           <BiasVarianceLab />
         </LabFrame>
 
-        <Callout color={GRAY} title={<>Bias–variance, and why we use different words here</>}>
+        <Callout color={ORCHID} title={<>Bias–variance, and why we use different words here</>}>
           Approximation and estimation are the risk-based counterparts of bias and variance. The bias–variance
           decomposition is exact for squared error and gets awkward for 0/1 loss; approximation–estimation applies
           to any loss and is the version learning theory uses. They are the same intuition with different domains

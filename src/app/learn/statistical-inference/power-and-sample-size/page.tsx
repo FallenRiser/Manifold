@@ -18,7 +18,7 @@ export const metadata = {
     "The chance a test finds a gap that is really there, and the number of cases a gap needs. Measured on a world with known truth: the classes' real 4.84-point gap in error rate, found 32% of the time on 500 cases and needing 1,771 for 80%; the challenger's 1.36-point lead, needing 21,575; the earlier pages' measured rates predicted without drawing a test set; and the significant results of a weak test, which report a gap four times the truth. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function PowerPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 50 minutes, and the practice is most of it"
         title={<>Power and sample size</>}
         intro={<>A test that does not reject has not shown that nothing is there. Your 500 cases missed a real gap between
@@ -40,8 +40,6 @@ export default function PowerPage() {
           chance, the test&rsquo;s power, before any data arrive, and turns it round into the number of cases a gap needs.
           On the world it predicts every rate the last four pages measured by drawing test sets, and it shows what a
           significant result from a weak test is worth: less than it looks.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -94,7 +92,7 @@ export default function PowerPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>How many cases would a test set need to find the classes&rsquo; 4.84-point gap in error rate four times
             in five, with a two-sided test at 0.05?</>}
           options={["About 600", "About 1,800", "About 5,000", "About 20,000"]}
@@ -183,7 +181,7 @@ export default function PowerPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start with the classes&rsquo; gap at 500 cases and draw 1,000 test sets: about a third reject. Move to
             2,000 cases and watch the solid curve slide past the cut-off. Switch to the challenger, whose gap is a little
             over a quarter the size, and find the size that reaches the dashed 80% line; at 1,000 cases, read the gap the
@@ -198,7 +196,7 @@ export default function PowerPage() {
           <PowerLab />
         </LabFrame>
 
-        <Callout color={AMBER} title="Cohen's survey, Lehr's sixteen and the second cost">
+        <Callout color={LIME} title="Cohen's survey, Lehr's sixteen and the second cost">
           <p style={{ marginBottom: 0 }}>
             Neyman and Pearson&rsquo;s papers of 1928 to 1933 gave every test a second error, and the chance of avoiding it
             came to be called the test&rsquo;s power. For decades few people computed it. In 1962 Jacob Cohen went through
@@ -353,7 +351,7 @@ export default function PowerPage() {
 
         <Practice
           problems={POWER_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Use <M>{String.raw`z_{0.025} = 1.96`}</M>, <M>{String.raw`z_{0.2} = 0.8416`}</M>,{" "}
             <M>{String.raw`z_{0.1} = 1.2816`}</M> and <M>{String.raw`z_{0.005} = 2.5758`}</M>; tests are two-sided at 0.05
             unless a problem says otherwise. The third band has progressive hints: take the first early and the second
@@ -430,7 +428,7 @@ export default function PowerPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             The challenger&rsquo;s lead needs 21,575 cases when each model is scored on cases of its own. Score both on the
             same cases and the arithmetic changes: only the cases where exactly one model is right say anything about which

@@ -20,8 +20,6 @@ export default function DataQualityPage() {
           This is the unglamorous, decisive part. None of these issues throws an error — the model would train
         happily and quietly get worse. Catching them is what domain knowledge is <em>for</em>.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

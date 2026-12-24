@@ -24,8 +24,6 @@ export default function ThousandsOfDuels() {
           arithmetic and stepping sixty-four fires at a time. This world was asked the same question, measured the same
           way, and the answer came back <em>don&rsquo;t</em> — which is a more useful page than another speed-up,
           because the reason is a general one and the measurement takes four lines.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -228,7 +226,7 @@ const outSpeed = `throughput on one core (3 repeats, best of; nothing else runni
   patient parry (long duels)     116613 frames/s =  38871 decisions/s at R=3
   a 2,000,000-decision training run is 6,000,000 frames, which is under a MINUTE of
   pure simulation. That run takes an hour. The duel is not the bottleneck --
-  see boss_train.py, where the envs are batched to amortise the GPU round trip, not
+  the trainer batches its envs to amortise the GPU round trip, not
   because the envs are slow.`;
 
 const outBench = `where a training second goes (best of 3, cuda)
@@ -243,8 +241,8 @@ const outBench = `where a training second goes (best of 3, cuda)
   costs about the same whether it carries 1 state or 16. The environment is not the
   bottleneck in this world, so it was never vectorised.
 
-why that first row is below what boss_cases.py speed reports
-------------------------------------------------------------
+why that first row is below the one-core figure
+-----------------------------------------------
   a scripted player, no obs, no buffer   (what speed times)   113788 frames/s
   random buttons instead (they die early, so more resets)    93397 frames/s
   + an obs() every decision                               81258 frames/s

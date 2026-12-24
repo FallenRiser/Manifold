@@ -23,8 +23,6 @@ export default function FirstLookPage() {
           The goal is not analysis — it&rsquo;s orientation: how big is it, what type is each column, what do a few real
           rows look like, and — the question that quietly decides everything later — <em>what is one row?</em>
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

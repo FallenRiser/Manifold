@@ -13,7 +13,7 @@ const X0 = PAD.l, X1 = VW - PAD.r, Y0 = VH - PAD.b, Y1 = PAD.t;
 
 export function EntropyLab() {
   const [w, setW] = useState<number[]>([3, 2, 1, 1]); // unnormalised weights
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
   const total = w.reduce((a, b) => a + b, 0);
   const p = w.map((x) => x / total);
   const H = -p.reduce((a, pi) => a + (pi > 0 ? pi * Math.log2(pi) : 0), 0);
@@ -29,7 +29,7 @@ export function EntropyLab() {
         {p.map((pi, i) => {
           const h = pi * (Y0 - Y1);
           return <g key={i}>
-            <rect x={X0 + i * bw + 8} y={Y0 - h} width={bw - 16} height={h} rx={3} fill={amber} fillOpacity={0.8} />
+            <rect x={X0 + i * bw + 8} y={Y0 - h} width={bw - 16} height={h} rx={3} fill={lime} fillOpacity={0.8} />
             <text x={X0 + i * bw + bw / 2} y={Y0 + 16} fontSize={11} fill="var(--muted)" textAnchor="middle">{labels[i]}</text>
             <text x={X0 + i * bw + bw / 2} y={Y0 - h - 5} fontSize={10} fill="var(--ink)" textAnchor="middle">{(pi * 100).toFixed(0)}%</text>
           </g>;
@@ -38,12 +38,12 @@ export function EntropyLab() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 14px", marginTop: 10 }}>
         {w.map((wi, i) => (
           <label key={i} style={{ fontSize: 12, color: "var(--muted)" }}>outcome {labels[i]}
-            <input type="range" min={0} max={10} step={0.5} value={wi} onChange={(e) => setW((prev) => prev.map((x, j) => (j === i ? Number(e.target.value) : x)))} style={{ width: "100%", accentColor: amber }} />
+            <input type="range" min={0} max={10} step={0.5} value={wi} onChange={(e) => setW((prev) => prev.map((x, j) => (j === i ? Number(e.target.value) : x)))} style={{ width: "100%", accentColor: lime }} />
           </label>
         ))}
       </div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12, alignItems: "center" }}>
-        <Metric label="entropy H" value={`${H.toFixed(3)} bits`} accent={amber} big />
+        <Metric label="entropy H" value={`${H.toFixed(3)} bits`} accent={lime} big />
         <Metric label="of maximum" value={`${((H / maxH) * 100).toFixed(0)}%`} sub="max = 2 bits (uniform)" />
         <div style={{ flex: 1 }} />
         <button onClick={() => setW([2.5, 2.5, 2.5, 2.5])} style={btn}>make uniform</button>

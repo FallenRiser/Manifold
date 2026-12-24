@@ -32,8 +32,6 @@ export default function WhatTheCrewLearned() {
           would fail a job interview at any fire service: it aims at ground that is not burning, misses more often than
           it hits, and puts out less fire than every hand-written rule in this chapter. Then it takes that advantage
           apart twice, to find out which part of it was real.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -101,7 +99,7 @@ export default function WhatTheCrewLearned() {
             from the race, after the trainer gained n-step returns, a dueling head and a replay four times the size.
             The cobra page&rsquo;s comparison is internally fair — both of its arms are from that older trainer — and
             its finding is unaffected, which is why it has not been restated. The trainer stamps a version into every
-            result file now, and <code>wildfire_train.py version</code> prints which copy you are holding, precisely
+            result file now, and can print which copy you are holding, precisely
             because this confusion has already cost this chapter two Colab batches.
           </p>
         </Callout>

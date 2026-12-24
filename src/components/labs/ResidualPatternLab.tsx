@@ -57,5 +57,5 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.5 };
 function btn(active: boolean, color: string): React.CSSProperties {
-  return { fontSize: 11.5, padding: "4px 10px", borderRadius: 999, cursor: "pointer", border: `1px solid ${active ? color : "var(--border-strong)"}`, background: active ? color : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 11.5, padding: "4px 10px", borderRadius: 999, cursor: "pointer", border: `1px solid ${active ? color : "var(--border-strong)"}`, background: active ? color : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

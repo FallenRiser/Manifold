@@ -124,7 +124,7 @@ function badge(letter: string): React.CSSProperties {
     width: 28,
     height: 28,
     background: "var(--brand)",
-    color: "white",
+    color: "var(--surface)",
     borderRadius: 8,
     display: "flex",
     alignItems: "center",
@@ -138,7 +138,7 @@ function badge(letter: string): React.CSSProperties {
 const btnLink: React.CSSProperties = {
   display: "inline-block",
   background: "var(--brand)",
-  color: "white",
+  color: "var(--surface)",
   textDecoration: "none",
   padding: "8px 16px",
   borderRadius: 8,

@@ -29,8 +29,6 @@ export default function ChoosingTheDiscount() {
           warehouse it turns out to decide something no one would expect a discount to decide: <em>which physical
           route the robot drives</em>, and therefore how much risk it accepts.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

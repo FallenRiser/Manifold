@@ -73,7 +73,7 @@ export default function LinearityPage() {
           extrapolates a lie.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Quick check sequence</>}>
+        <Callout color="var(--c-neural)" title={<>Quick check sequence</>}>
           1. Scatter each predictor against y — spot obvious curves.{" "}
             2. Fit the model and plot residuals vs fitted — look for an arch.{" "}
             3. If an arch exists, add a squared term for the offending predictor and recheck.{" "}

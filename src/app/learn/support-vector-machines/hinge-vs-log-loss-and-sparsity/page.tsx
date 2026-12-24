@@ -18,7 +18,7 @@ export default function HingeVsLogLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 14 minutes"
         title={<>Who still gets a vote</>}
         intro={<>Logistic regression and a linear SVM are built the same way: a penalty on the
@@ -26,8 +26,6 @@ export default function HingeVsLogLossPage() {
           looks like a detail. It decides whether a model is defined by a handful of its training
           points or by all of them, and that follows from a single property neither curve
           advertises.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

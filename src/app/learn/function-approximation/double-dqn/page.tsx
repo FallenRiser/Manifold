@@ -27,8 +27,6 @@ export default function DoubleDQN() {
         intro={<>The agent from the last page balances the pole for 360 steps, which looks like success. Ask it
           what it expects to score and it names a number that the task makes physically impossible. The bug is in
           a single symbol of the update, and you have met it before.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -132,8 +130,7 @@ export default function DoubleDQN() {
 
         <h2>What holds up across seeds, and what doesn&rsquo;t</h2>
         <p>
-          Seed 0 is the most dramatic of the five we ran, and this track has a rule about that
-          (<code>scripts/fa_cases.py ch5</code>):
+          Seed 0 is the most dramatic of the five we ran, and this track has a rule about that:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

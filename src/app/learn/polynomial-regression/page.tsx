@@ -14,7 +14,7 @@ export default function PolyHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: POLY_DONE >= POLY_TOTAL ? `Complete · ${POLY_TOTAL} pages` : `In progress · ${POLY_DONE} of ${POLY_TOTAL} pages`, color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: POLY_DONE >= POLY_TOTAL ? `Complete · ${POLY_TOTAL} pages` : `In progress · ${POLY_DONE} of ${POLY_TOTAL} pages`, color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Why straight lines fail</>}
         intro={<>
@@ -22,8 +22,6 @@ export default function PolyHubPage() {
         seasons cycle — force a line through them and it&rsquo;s wrong <em>everywhere</em>. The fix is smaller than it
         looks: keep least squares exactly as it is, and just give it curvier features to work with.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

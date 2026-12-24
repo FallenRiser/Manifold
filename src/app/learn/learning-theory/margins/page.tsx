@@ -11,14 +11,14 @@ export const metadata = {
     "Infinitely many boundaries achieve identical zero training error, so empirical risk cannot choose between them. The margin can — and margin-based capacity turns out to be something you control rather than something your model architecture hands you.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MarginsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Margins", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Margins", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 7 minutes"
         title={<>The margin, and why it buys confidence</>}
         intro={<>Two classifiers agree on every training label. Every bound so far treats them as identical — same
@@ -38,7 +38,7 @@ export default function MarginsPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>Two separating boundaries, both with exactly 0% training error: one grazes the nearest training point, the other sits centred in the gap. Which should generalize better, and why?</>}
           options={[
             "They're identical — same class, same training error, so the theory is right to be indifferent",
@@ -62,7 +62,7 @@ export default function MarginsPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Rotate and shift the boundary through every separating position you can find, watching the training-error readout the whole time. Then hit &ldquo;snap to the widest gap&rdquo;.</>}
           insight={<>Training error reads <strong>0.000</strong> across every separating position — empirical risk genuinely cannot tell these apart. Meanwhile γ swings enormously, and the <M>{String.raw`1/\gamma^2`}</M> readout swings with the square of it. The circled points at the snap position are the <strong>support vectors</strong>: the only points that matter, and the reason an SVM&rsquo;s solution depends on a handful of examples rather than all of them.</>}
         >
@@ -85,7 +85,7 @@ export default function MarginsPage() {
           not on the dimension of the space it lives in.
         </p>
 
-        <Callout color={GRAY} title={<>Why kernel methods aren&rsquo;t a paradox</>}>
+        <Callout color={ORCHID} title={<>Why kernel methods aren&rsquo;t a paradox</>}>
           This resolves something that should have been bothering you since the kernel tracks. An{" "}
           <Link href="/learn/support-vector-regression/the-dual-and-the-kernel-trick" style={link}>RBF kernel</Link>{" "}
           maps your data into an <em>infinite-dimensional</em> feature space, where <M>{String.raw`d+1 = \infty`}</M>{" "}

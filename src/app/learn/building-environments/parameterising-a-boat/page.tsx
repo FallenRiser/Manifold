@@ -21,15 +21,13 @@ export default function ParameterisingABoat() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>Parameterising a boat: the polar diagram</>}
         intro={<>Stage 2 is where a world gets its numbers. For a boat almost everything comes from one relationship —
           how fast it sails at each angle to the wind — and sailors have a name for the chart of it: the{" "}
           <em>polar diagram</em>. On this page you write that function yourself, check it against the environment,
           and then use it to answer the question an agent will spend two thousand races on, in a fraction of a second.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

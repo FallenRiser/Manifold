@@ -26,8 +26,6 @@ export default function DuelBrief() {
           aim. The third world puts something on the other side of the screen that has its own animations, its own
           timing and its own openings — and every one of them is a fact you can learn. As before, it begins with no
           code: the task, why this task, and what we will measure.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -61,7 +59,7 @@ export default function DuelBrief() {
         <DuelArenaLab />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Everything in that arena is the same simulation the rest of this world runs on, ported to TypeScript so it can
-          be played rather than replayed. <code>scripts/boss_port_check.mjs</code> feeds the port and the Python the
+          be played rather than replayed. A check feeds the port and the Python the
           same boss decisions and the same buttons and then compares all nine hundred frames: the largest disagreement
           in any position, angle, health or stamina is 5&times;10<sup>&minus;13</sup>, and all fifteen event counters
           come out identical. Every meter is a field of that simulation read straight off it. The pale bar under the

@@ -6,7 +6,7 @@ import wd from "@/data/inference/wilson.json";
 // Exact coverage of three 95% intervals for a rate p measured on n cases: the plug-in (Wald), Wilson,
 // and Clopper-Pearson. Coverage at p is a sum over every count k = 0..n the test set could show: the
 // binomial chance of k, counted when k's interval holds p. The top panel draws that sum against p (the
-// saw-tooth); the bottom panel shows the sum itself at the chosen p, one bar per count, amber where the
+// saw-tooth); the bottom panel shows the sum itself at the chosen p, one bar per count, lime where the
 // count's interval misses.
 //
 // Data: `python scripts/inference_cases.py accuracy` (the Clopper-Pearson ends, which need beta
@@ -15,7 +15,7 @@ import wd from "@/data/inference/wilson.json";
 
 const D = wd as unknown as { ns: number[]; acc: number; cw: number; z: number; cp: Record<string, [number, number][]> };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -96,7 +96,7 @@ export default function SawtoothLab() {
     if (off && start < 0) start = j;
     if ((!off || j === curve.length - 1) && start >= 0) {
       const end = off ? j : j - 1;
-      floorSegs.push(<line key={`f${start}`} x1={px(GRID[start])} x2={px(GRID[end])} y1={B1} y2={B1} stroke={AMBER} strokeWidth={3} />);
+      floorSegs.push(<line key={`f${start}`} x1={px(GRID[start])} x2={px(GRID[end])} y1={B1} y2={B1} stroke={LIME} strokeWidth={3} />);
       start = -1;
     }
   });
@@ -113,7 +113,7 @@ export default function SawtoothLab() {
     const h = (pk[k] / pmax) * (B2 - T2);
     return (
       <rect key={k} x={r1(L + i * bw + bw * 0.12)} width={r1(Math.max(bw * 0.76, 0.6))} y={r1(B2 - h)} height={r1(h)}
-        fill={ok ? "var(--muted)" : AMBER} opacity={ok ? 0.55 : 1} />
+        fill={ok ? "var(--muted)" : LIME} opacity={ok ? 0.55 : 1} />
     );
   });
   const missChance = 1 - here;
@@ -127,14 +127,14 @@ export default function SawtoothLab() {
     { k: "rates where it covers under 0.93", v: `${(below / curve.length * 100).toFixed(1)}%`, s: `of the ${curve.length} rates` },
   ];
   const notes: string[] = [
-    `Top: the chance that the ${METHODS.find((m) => m.key === method)!.label} interval from ${n} cases contains the true rate, for every rate. Bottom: how likely each count is at p = ${p.toFixed(3)}; amber counts give intervals that miss it, and the grey ones add up to the coverage.`,
+    `Top: the chance that the ${METHODS.find((m) => m.key === method)!.label} interval from ${n} cases contains the true rate, for every rate. Bottom: how likely each count is at p = ${p.toFixed(3)}; lime counts give intervals that miss it, and the grey ones add up to the coverage.`,
   ];
-  if (floor > 0) notes.push(`The curve falls below 0.5 at ${floor} of the rates, drawn along the floor in amber.`);
+  if (floor > 0) notes.push(`The curve falls below 0.5 at ${floor} of the rates, drawn along the floor in lime.`);
   if (edge >= 0.001) notes.push(`At this rate the count is 0 or ${n} with chance ${fmt4(edge)}, and the plug-in interval is then a single point.`);
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
@@ -164,7 +164,7 @@ export default function SawtoothLab() {
         <label style={{ fontSize: 12.5, color: "var(--muted)", display: "flex", alignItems: "center", gap: 8, flex: "1 1 16em" }}>
           true rate p
           <input type="range" min={1} max={999} step={1} value={pi} onChange={(e) => setPi(Number(e.target.value))}
-            aria-label="true rate p" style={{ flex: 1, accentColor: AMBER }} />
+            aria-label="true rate p" style={{ flex: 1, accentColor: LIME }} />
           <span style={{ ...mono, color: "var(--ink)" }}>{p.toFixed(3)}</span>
         </label>
       </div>
@@ -195,10 +195,10 @@ export default function SawtoothLab() {
               {t === 0 ? "0" : t === 1 ? "1" : String(t)}
             </text>
           ))}
-          <line x1={px(p)} x2={px(p)} y1={T1} y2={B1} stroke={AMBER} strokeWidth={1} strokeDasharray="2 3" />
+          <line x1={px(p)} x2={px(p)} y1={T1} y2={B1} stroke={LIME} strokeWidth={1} strokeDasharray="2 3" />
           <path d={path} fill="none" stroke="var(--ink)" strokeWidth={1.1} strokeLinejoin="round" />
           {floorSegs}
-          <circle cx={px(p)} cy={py(here)} r={3.5} fill={AMBER} />
+          <circle cx={px(p)} cy={py(here)} r={3.5} fill={LIME} />
         </svg>
       </figure>
 

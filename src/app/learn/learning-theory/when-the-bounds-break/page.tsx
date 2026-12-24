@@ -9,7 +9,7 @@ export const metadata = {
     "Modern over-parameterized models violate every classical prediction: they memorize random labels, have vacuous bounds, and get better past the interpolation threshold where the U-curve says they should be worst. An honest accounting of what the theory does and doesn't explain.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // REAL measured double-descent curve from scripts/learning_theory_cases.py
@@ -70,7 +70,7 @@ export default function BoundsBreakPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 10 minutes"
         title={<>When the bounds break</>}
         intro={<>Everything in this track was developed before the models that now dominate the field. This last
@@ -139,7 +139,7 @@ export default function BoundsBreakPage() {
           just mispredict the magnitude here; it has the wrong shape.
         </p>
 
-        <Callout color={GRAY} title={<>The explanation, so far as there is one</>}>
+        <Callout color={ORCHID} title={<>The explanation, so far as there is one</>}>
           At <M>{String.raw`p = n`}</M> there is exactly <em>one</em> way to interpolate the data, and the model is
           forced to take it however wild it is — hence the spike. Once <M>{String.raw`p \gg n`}</M> there are
           infinitely many interpolating solutions, and the optimiser does not pick one at random: gradient descent
@@ -178,7 +178,7 @@ export default function BoundsBreakPage() {
           data are doing the work, and nobody has a complete account of either.
         </p>
 
-        <Callout color={GRAY} title={<>What to actually carry out of this track</>}>
+        <Callout color={ORCHID} title={<>What to actually carry out of this track</>}>
           Not numbers — <em>reflexes</em>. Ask which sample a score was computed on and whether it chose anything.
           Know that searching more hypotheses costs you, logarithmically. Recognize that a class that fits anything
           tells you nothing by fitting your data. Read regularization, early stopping, and averaging as one
@@ -188,7 +188,7 @@ export default function BoundsBreakPage() {
         </Callout>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Final test · the whole track"
           questions={[
             {

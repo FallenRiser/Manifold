@@ -44,7 +44,7 @@ function at(u: number) {
   return VALS[lo];
 }
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt = (v: number) => v.toLocaleString("en-US");
@@ -139,7 +139,7 @@ export default function BesselLab() {
   const beyond = last ? last.filter((v) => v > SMAX) : [];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const btn: React.CSSProperties = {
@@ -194,10 +194,10 @@ export default function BesselLab() {
             <g>
               {last.map((v, i) => (
                 <circle key={i} cx={sx(v)} cy={r1(SY + (((i * 37) % 9) - 4) * 2.2)} r={4}
-                  fill={v > SMAX ? "var(--surface)" : AMBER} fillOpacity={v > SMAX ? 1 : 0.75}
-                  stroke={v > SMAX ? AMBER : "var(--surface)"} strokeWidth={v > SMAX ? 1.5 : 0.8} />
+                  fill={v > SMAX ? "var(--surface)" : LIME} fillOpacity={v > SMAX ? 1 : 0.75}
+                  stroke={v > SMAX ? LIME : "var(--surface)"} strokeWidth={v > SMAX ? 1.5 : 0.8} />
               ))}
-              <line x1={sx(lastMean)} x2={sx(lastMean)} y1={SY - 12} y2={SY + 22} stroke={AMBER} strokeWidth={2.5} />
+              <line x1={sx(lastMean)} x2={sx(lastMean)} y1={SY - 12} y2={SY + 22} stroke={LIME} strokeWidth={2.5} />
               <text x={sx(lastMean) > SW - 150 ? sx(lastMean) - 5 : sx(lastMean) + 5} y={SY + 46} fontSize={11}
                 textAnchor={sx(lastMean) > SW - 150 ? "end" : "start"} fill="var(--ink)">
                 sample mean {lastMean.toFixed(3)}
@@ -257,19 +257,19 @@ export default function BesselLab() {
           {idx.length > 1 && (
             <g>
               <path d={path(1)} fill="none" stroke="var(--ink)" strokeOpacity={0.5} strokeWidth={1.6} />
-              <path d={path(sd ? Math.sqrt(up) : up)} fill="none" stroke={AMBER} strokeWidth={2.2} />
+              <path d={path(sd ? Math.sqrt(up) : up)} fill="none" stroke={LIME} strokeWidth={2.2} />
             </g>
           )}
           {idx.length === 1 && (
             <g>
               <circle cx={cx(1)} cy={cy(avgN)} r={3} fill="var(--ink)" fillOpacity={0.5} />
-              <circle cx={cx(1)} cy={cy(avgU)} r={3.5} fill={AMBER} />
+              <circle cx={cx(1)} cy={cy(avgU)} r={3.5} fill={LIME} />
             </g>
           )}
           <line x1={CL} x2={CW - CR} y1={CH - CB} y2={CH - CB} stroke="var(--border-strong)" strokeWidth={1} />
         </svg>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 12px", fontSize: 11.5, color: "var(--muted)", padding: "0 4px" }}>
-          <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: `2.2px solid ${AMBER}`, verticalAlign: "3px", marginRight: 5 }} />divide by n − 1</span>
+          <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: `2.2px solid ${LIME}`, verticalAlign: "3px", marginRight: 5 }} />divide by n − 1</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: "1.6px solid var(--ink)", opacity: 0.5, verticalAlign: "3px", marginRight: 5 }} />divide by n</span>
           <span><span aria-hidden style={{ display: "inline-block", width: 14, borderTop: "1.5px solid var(--ink)", verticalAlign: "3px", marginRight: 5 }} />the world&rsquo;s true {what}</span>
         </div>

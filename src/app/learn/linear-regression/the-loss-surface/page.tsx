@@ -13,7 +13,7 @@ export default function LossSurfacePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 10 minutes"
         title={<>The loss surface</>}
         intro={<>
@@ -92,7 +92,7 @@ export default function LossSurfacePage() {
           slider past about <code>1.0</code> and watch it diverge.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Why this matters everywhere</>}>
+        <Callout color="var(--c-neural)" title={<>Why this matters everywhere</>}>
           This exact loop — compute the gradient, step downhill, repeat — is how neural networks,
             logistic regression, and most of modern ML are trained. The surfaces get vastly more
             complicated (millions of dimensions, bumpy valleys), but the move never changes. Master

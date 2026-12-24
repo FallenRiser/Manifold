@@ -25,8 +25,6 @@ export default function TheTurtle() {
           course; World 2&rsquo;s crew learned to be paid per fire and started letting fires burn. This world offers two
           hacks — <em>turtle</em> and <em>refuse</em> — and the interesting thing is that you can find both of them,
           exactly, before training anything, by scoring hand-written players under each candidate reward.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

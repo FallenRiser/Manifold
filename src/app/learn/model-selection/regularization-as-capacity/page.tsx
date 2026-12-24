@@ -11,14 +11,14 @@ export const metadata = {
     "A penalty on the weights is a continuous dial on the size of your hypothesis class. That's why λ is a model-selection parameter rather than a fitting parameter, and why it must be chosen on held-out data.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RegAsCapacityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Regularization as capacity control</>}
         intro={<>The most useful thing to understand about <M>{String.raw`\lambda`}</M>: it is not part of fitting
@@ -48,7 +48,7 @@ export default function RegAsCapacityPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>Why can't you choose λ by picking the value that minimises the training objective, the way you choose the weights?</>}
           options={[
             "Because the training objective isn't differentiable in λ",
@@ -73,7 +73,7 @@ export default function RegAsCapacityPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Push λ to its smallest value and look at the fitted curve, then walk it up step by step, watching both the curve and the test error.</>}
           insight={<>At tiny λ the degree-9 polynomial contorts through every training point — a big class, found precisely, fitting noise. As λ grows the same degree-9 model becomes progressively smoother, until it is effectively a low-order curve. <strong>The degree never changed; the effective class did.</strong> That is capacity control as a continuous dial, and it&rsquo;s why you can keep a flexible model and still not overfit.</>}
         >
@@ -93,7 +93,7 @@ export default function RegAsCapacityPage() {
           <li><strong>Data augmentation</strong> — restricts to functions invariant to the augmentations, which is capacity control that <em>adds</em> information rather than removing flexibility.</li>
         </ul>
 
-        <Callout color={GRAY} title={<>The practical rule this gives you</>}>
+        <Callout color={ORCHID} title={<>The practical rule this gives you</>}>
           <strong>Anything that changes the size of your class must be chosen on held-out data.</strong> Depth,{" "}
           <M>{String.raw`\lambda`}</M>, number of features, <M>k</M> in k-NN, number of epochs, dropout rate —
           all outer-loop parameters, all scored on data the fit never saw. And because they all move the same

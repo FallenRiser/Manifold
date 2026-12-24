@@ -23,8 +23,6 @@ export default function TrainingGround() {
           trains a whole fleet of boats side by side, in your browser, with the same learner and the same physics. You
           choose the reward, the edge, what the boat sees, how it learns, and the wind it sails in. Then you watch it
           struggle, and test what it learned.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

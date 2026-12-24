@@ -26,8 +26,6 @@ export default function TargetNetworks() {
         intro={<>The second of DQN&rsquo;s two ideas is one line: build your targets from a frozen copy of the
           network instead of the live one. Chapter 4 showed it rescuing the standard counterexample outright. On
           CartPole its effect is much stranger, and much more instructive.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

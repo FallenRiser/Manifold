@@ -22,7 +22,7 @@ export default function TerminatedVsTruncated() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 14 minutes"
         title={<>Terminated vs truncated</>}
         intro={<>Every episode ends, and your environment has to say <em>how</em> it ended. It sounds like
@@ -30,8 +30,6 @@ export default function TerminatedVsTruncated() {
           it &ldquo;right&rdquo; by the textbook made the agent ten times worse. This page shows that happening,
           explains why the textbook and the result are both correct, and leaves you with one question that labels
           any boundary in any world.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

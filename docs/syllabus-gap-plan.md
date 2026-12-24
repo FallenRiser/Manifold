@@ -1,5 +1,8 @@
 # Syllabus gap closure — plan
 
+> **Superseded 2026-12-23 by [exam-plan.md](exam-plan.md)**, which covers all seven sections, including the three
+> this one left out. Kept for its build notes on the SVM and statistical inference tracks.
+
 Audit run 2026-09-19 against the GATE DA syllabus, **sections 1 (Probability & Statistics), 2
 (Linear Algebra), 3 (Calculus & Optimization) and 6 (Machine Learning)**. Sections 4
 (Programming/DSA), 5 (DBMS & Warehousing) and 7 (AI: search, logic, PGMs) are **deliberately out
@@ -739,7 +742,7 @@ the data-workflow pillar).
 
 Target: ~14 pages, accent `--c-fundamentals`, a new strand or a `statistical-inference` track.
 
-**Build status — started 2026-10-11** as the `statistical-inference` track (20 pages, one concept per
+**Build status — COMPLETE 2026-12-22, started 2026-10-11** as the `statistical-inference` track (20 pages, one concept per
 page); authority is `docs/statistical-inference-plan.md`. Conditional PDF and conditional expectation stay
 with the probability-strand rebuild.
 

@@ -8,7 +8,7 @@ export const metadata = {
     "The classical bound: generalization gap grows like the square root of VC dimension over sample size. It is the crowning result of the theory, and evaluated on real model sizes it is honestly, spectacularly vacuous — which is the most interesting thing about it.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -30,7 +30,7 @@ export default function VcBoundPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>The VC generalization bound</>}
         intro={<>Everything so far assembles into one inequality — the classical result of statistical learning
@@ -57,7 +57,7 @@ export default function VcBoundPage() {
           qualitative statement about what governs generalization, it is a genuine intellectual achievement.
         </p>
 
-        <Proof title="where the 8, the 2n, and the 4 come from" color={GRAY}>
+        <Proof title="where the 8, the 2n, and the 4 come from" color={ORCHID}>
           <p>
             The constants look arbitrary; each is a specific technical step, and knowing which is which tells you
             where the looseness lives.
@@ -144,7 +144,7 @@ export default function VcBoundPage() {
           uselessness, on one of the easiest problems anyone studies.
         </p>
 
-        <Callout color={GRAY} title={<>Why we tell you this instead of hiding it</>}>
+        <Callout color={ORCHID} title={<>Why we tell you this instead of hiding it</>}>
           A bound this loose could look like a reason to dismiss the theory. It isn&rsquo;t, and the distinction
           matters: <strong>the VC bound is wrong as a prediction and right as an explanation.</strong> It correctly
           identifies that the gap is driven by capacity divided by data, that it shrinks like{" "}

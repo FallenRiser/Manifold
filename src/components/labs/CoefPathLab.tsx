@@ -156,5 +156,5 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 function tab(active: boolean): React.CSSProperties {
-  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-regression)" : "var(--border-strong)"}`, background: active ? "var(--c-regression)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-regression)" : "var(--border-strong)"}`, background: active ? "var(--c-regression)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

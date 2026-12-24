@@ -66,8 +66,6 @@ export default function Takeaways() {
           work has distilled into a Playbook that has nothing to do with warehouses. Here is the verdict, the
           twenty-three rules you built, and the notebook that reproduces every number.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

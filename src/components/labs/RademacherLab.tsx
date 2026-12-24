@@ -97,7 +97,7 @@ export function RademacherLab() {
   const [s, setS] = useState(1);
   const [seed, setSeed] = useState(3);
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const POS = "var(--ink)";
   const NEG = "var(--brand-2)";
 

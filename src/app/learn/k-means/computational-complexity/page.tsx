@@ -89,7 +89,7 @@ export default function ComplexityPage() {
             20,000 points. But notice the mini-batch bar: at 20,000 points it is the <em>slowest</em> of
             the three, and at 200,000 it is nearly six times faster than Lloyd. An asymptotic cost tells
             you the shape of the curve, not where the crossover is, and the crossover is the number you
-            actually need. Measured in <code>scripts/kmeans_cases.py</code>.</>}
+            actually need.</>}
         />
 
         <h2>Measure it yourself</h2>

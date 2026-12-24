@@ -89,7 +89,7 @@ export default function NormalityOfResidualsPage() {
           are exact.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The Central Limit Theorem rescue</>}>
+        <Callout color="var(--c-neural)" title={<>The Central Limit Theorem rescue</>}>
           Here is the secret: as your sample size grows, the sampling
             distribution of the coefficients approaches normality <em>regardless
             of the distribution of the errors</em>. If you have a few hundred

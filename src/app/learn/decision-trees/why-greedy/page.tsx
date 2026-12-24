@@ -9,13 +9,13 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const GREY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 
 export default function WhyGreedyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: GREY }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
         time="about 7 minutes"
         title={<>Why greedy?</>}
         intro={<>
@@ -73,7 +73,7 @@ export default function WhyGreedyPage() {
             as a whole escapes any single greedy dead end.</li>
         </ul>
 
-        <Callout color={GREY} title={<>Optimal trees are making a comeback</>}>
+        <Callout color={SKY} title={<>Optimal trees are making a comeback</>}>
           For <em>small</em> trees, the intractable has become merely expensive: modern solvers (mixed-integer
           programming — Bertsimas &amp; Dunn&rsquo;s Optimal Classification Trees — and dynamic-programming
           methods like GOSDT) find provably optimal shallow trees in seconds to minutes. They can beat greedy

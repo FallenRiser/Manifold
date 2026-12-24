@@ -18,7 +18,7 @@ export default function CalibrationPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>Calibration: is 0.8 really 80%?</>}

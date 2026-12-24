@@ -8,14 +8,14 @@ export const metadata = {
     "Mutual information measures how much knowing one variable reduces uncertainty about another — a dependence measure that, unlike correlation, catches nonlinear relationships. It powers feature selection and representation learning.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MutualInformationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>Mutual information</>}
         intro={<>How much does knowing one variable tell you about another? <Link href="/learn/math-foundations/independence" style={link}>Correlation</Link>
@@ -59,7 +59,7 @@ export default function MutualInformationPage() {
           <li><strong>Representation learning.</strong> Objectives like InfoNCE (contrastive learning) maximise mutual information between different views of the same data; the &ldquo;information bottleneck&rdquo; frames a whole network as trading off MI terms.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The catch: estimating it is hard</>}>
+        <Callout color={LIME} title={<>The catch: estimating it is hard</>}>
           Mutual information is beautiful in theory but tricky to estimate from finite, high-dimensional samples —
           you&rsquo;d need the joint distribution, which is exactly what&rsquo;s scarce. That&rsquo;s why it&rsquo;s a
           conceptual workhorse and a practical challenge, with a small industry of neural MI estimators. Powerful lens,

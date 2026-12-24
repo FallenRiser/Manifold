@@ -13,7 +13,7 @@ export default function LearningTheoryLayout({
         <TrackSidebar
           track={LT_TRACK}
           title="Learning theory"
-          accent="var(--c-metrics)"
+          accent="var(--c-theory)"
           done={LT_DONE}
           total={LT_TOTAL}
         />

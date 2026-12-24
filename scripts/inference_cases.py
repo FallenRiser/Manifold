@@ -24,6 +24,7 @@ script can never disagree about what the world is) and writes the data the labs 
     python scripts/inference_cases.py folds        # page 17: src/data/inference/folds.json (~10 min, all cores)
     python scripts/inference_cases.py resample     # page 18: src/data/inference/resample.json (~4 min)
     python scripts/inference_cases.py selection    # page 19: src/data/inference/selection.json (~1 min)
+    python scripts/inference_cases.py checklist    # page 20: src/data/inference/finder.json (~2 min; reads the files above)
 
 Every section that writes a file prints what it wrote, so a diff of the output is a diff of the data.
 The cells printed ON the pages are checked separately, by scripts/inference_regen.py.
@@ -1304,12 +1305,262 @@ def selection(W):
     print(f"  done in {time.time() - t0:.0f}s")
 
 
+# ---- 21 · page 20: which test, and the checklist -------------------------------------------------
+# finder.json carries what the lab's seventeen leaves show: the answer each test gives on "your" data (recomputed
+# here, not copied from the pages) and, where a tempting neighbour exists, how often each of the two errs or finds a
+# real gap. Rates the earlier labs already measured are read from their own data files, so there is one source for
+# each; the rest are computed here, exactly where the count is binomial. `project` is the page's second section:
+# twenty candidate forests against a shipped model on 1,000 labelled cases, judged four ways, 4,000 times.
+K_PROJECTS = 4000
+
+
+def _from(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def _swap_f1(cells, rng, B=1000):
+    """F1 of two models from test sets given as counts C[r, y, hA, hB]: the swap test's p-value, and whether the two
+    95% percentile bootstrap intervals, each model on its own, are disjoint."""
+    p, apart = [], []
+    f1 = lambda tp, fp, fn: 2 * tp / (2 * tp + fp + fn)
+    for C in cells:
+        n, P = C.sum(), C[1].sum()
+        tpA, tpB = C[1, 1, :].sum(), C[1, :, 1].sum()
+        fpA, fpB = C[0, 1, :].sum(), C[0, :, 1].sum()
+        lead = f1(tpB, fpB, P - tpB) - f1(tpA, fpA, P - tpA)
+        m1, m0 = C[1, 0, 1] + C[1, 1, 0], C[0, 0, 1] + C[0, 1, 0]
+        a1, a0 = rng.binomial(m1, 0.5, B), rng.binomial(m0, 0.5, B)
+        sA = f1(C[1, 1, 1] + a1, C[0, 1, 1] + a0, P - C[1, 1, 1] - a1)
+        sB = f1(C[1, 1, 1] + m1 - a1, C[0, 1, 1] + m0 - a0, P - C[1, 1, 1] - m1 + a1)
+        p.append((1 + np.sum(np.abs(sB - sA) >= abs(lead) - 1e-12)) / (B + 1))
+        ends = []
+        for tp, fp in ((tpA, fpA), (tpB, fpB)):
+            k = rng.multinomial(n, np.array([tp, fp, P - tp, n - P - fp]) / n, B)
+            ends.append(np.quantile(f1(k[:, 0], k[:, 1], k[:, 2]), [0.025, 0.975]))
+        apart.append(ends[0][1] < ends[1][0] or ends[1][1] < ends[0][0])
+    return np.array(p), np.array(apart)
+
+
+def checklist(W):
+    from scipy.stats import binom, chi2, chi2_contingency, norm, t as tdist
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import f1_score
+    head("21 . page 20: which test, and what the checklist is worth")
+    t0 = time.time()
+    Xw, yw, Xt, yt = W["X_world"], W["y_world"], W["X_train"], W["y_train"]
+    right, right_c, test, N = W["right"], W["right_c"], W["test"], W["N"]
+    n, k, y, r, rc = 500, int(right[test].sum()), yw[test], right[test], right_c[test]
+    z = norm.ppf(0.975)
+    your, rate = {}, {}
+
+    # --- how good is one score ---
+    your["wilson"] = wilson(k, n, z)
+    cw = _from("wilson.json")["cw"]
+    kk = np.arange(101)
+    pm = binom.pmf(kk, 100, cw)
+    ph = kk / 100
+    hw = z * np.sqrt(ph * (1 - ph) / 100)
+    lo, hi = wilson(kk, 100, z)
+    rate["wilson"] = [float(pm[(lo > cw) | (hi < cw)].sum()), float(pm[(ph - hw > cw) | (ph + hw < cw)].sum())]
+    rows = np.arange(N)
+    loss = -np.log(W["model"].predict_proba(Xw)[rows, yw])
+    a = loss[test]
+    h = tdist.ppf(0.975, n - 1) * a.std(ddof=1) / np.sqrt(n)
+    your["tmean"] = [float(a.mean()), float(a.mean() - h), float(a.mean() + h)]
+    d = _from("tinterval.json")
+    S, V, tr = (np.array(v, float) for v in (d["folds"]["lr"]["5"]["S"], d["folds"]["lr"]["5"]["V"], d["folds"]["lr"]["truth"]))
+    m_, se_ = S / 5 / 400, np.sqrt(V / 5 / 4) / 400 / np.sqrt(5)
+    tru = tr / d["rest"]
+    rate["tmean"] = [float(np.mean(np.abs(m_ - tru) > q * se_)) for q in (d["tq"]["5"], z)]
+    from scipy.stats import bootstrap, rankdata
+
+    def auc(yy, pp, axis=-1):
+        rk = rankdata(pp, axis=axis)
+        npos = np.sum(yy, axis=axis)
+        return (np.sum(rk * yy, axis=axis) - npos * (npos + 1) / 2) / (npos * (yy.shape[axis] - npos))
+    pm1 = W["model"].predict_proba(Xw)[test, 1]
+    ci = bootstrap((y, pm1), auc, paired=True, n_resamples=2000, random_state=np.random.default_rng(18)).confidence_interval
+    your["boot"] = [float(auc(y, pm1)), float(ci.low), float(ci.high)]
+    rs = _from("resample.json")["rate"]["30"]
+    rate["boot"] = [round(1 - rs["bca"][2], 4), round(1 - rs["pct"][2][0], 4)]
+
+    # --- against a number fixed in advance ---
+    kk = np.arange(n + 1)
+    p0 = right.mean()
+    pmf = binom.pmf(kk, n, 0.86)
+    your["exact"] = float(2 * binom.cdf(k, n, 0.86))
+    pmf = binom.pmf(kk, n, p0)
+    one = np.minimum(binom.cdf(kk, n, p0), binom.sf(kk - 1, n, p0))
+    rate["exact"] = [float(pmf[2 * one <= 0.05].sum()), float(pmf[one <= 0.05].sum())]
+    T = (a.mean() - 0.45) / (a.std(ddof=1) / np.sqrt(n))
+    your["tone"] = [float(T), float(tdist.cdf(T, n - 1))]
+    g = np.random.default_rng([2020, 1])
+    res = []
+    for m in (2000, 50):
+        L = loss[g.integers(0, N, (20000, m))] if m < 100 else np.concatenate(
+            [loss[g.integers(0, N, (1000, m))] for _ in range(20)])
+        tt = (L.mean(1) - loss.mean()) / (L.std(1, ddof=1) / np.sqrt(m))
+        res.append(float(np.mean(tt <= tdist.ppf(0.05, m - 1))))
+    rate["tone"] = res
+
+    # --- two models ---
+    b, c = int(np.sum(r & ~rc)), int(np.sum(~r & rc))
+    your["mcnemar"] = [b, c, float(mcnemar_p(np.array(b), np.array(c)))]
+    mc = _from("mcnemar.json")["rate"]
+    rate["mcnemar"] = [mc["real|5000|mc"], mc["real|5000|un"]]
+    your["power"] = mc["real|500|mc"]
+    early = LogisticRegression(solver="newton-cholesky", tol=1e-12).fit(Xt[:200], yt[:200])
+    le = -np.log(early.predict_proba(Xw)[rows, yw])
+    dd = (le - loss)[test]
+    T = dd.mean() / (dd.std(ddof=1) / np.sqrt(n))
+    your["tpair"] = [float(dd.mean()), float(T), float(2 * tdist.sf(abs(T), n - 1))]
+    pr = _from("pairing.json")["rate"]
+    rate["tpair"] = [pr["paired|500"], pr["welchSame|500"]]
+    hm, hc = W["model"].predict(Xw).astype(int), W["challenger"].predict(Xw).astype(int)
+    cell = np.array([[[np.sum((yw == i) & (hm == j) & (hc == l)) for l in (0, 1)] for j in (0, 1)] for i in (0, 1)])
+    g = np.random.default_rng([2020, 2])
+    D = g.multinomial(5000, cell.ravel() / N, 2000).reshape(-1, 2, 2, 2)
+    p, apart = _swap_f1(D, g)
+    rate["swap"] = [float(np.mean(p <= 0.05)), float(apart.mean())]
+    yc = np.array([[[np.sum((y == i) & (hm[test] == j) & (hc[test] == l)) for l in (0, 1)] for j in (0, 1)] for i in (0, 1)])
+    p, _ = _swap_f1(yc[None], np.random.default_rng([2020, 3]), 200000)
+    your["swap"] = [float(f1_score(y, hm[test])), float(f1_score(y, hc[test])), float(p[0])]
+    ab = _from("ztests.json")["rate"]
+    rate["ztwo"] = [ab["aa|2000|1"], ab["aa|2000|10"]]
+    e0, n0 = int(np.sum(~r & (y == 0))), int(np.sum(y == 0))
+    e1, n1 = int(np.sum(~r & (y == 1))), int(np.sum(y == 1))
+    q = (e0 + e1) / n
+    zz = (e0 / n0 - e1 / n1) / np.sqrt(q * (1 - q) * (1 / n0 + 1 / n1))
+    your["ztwo"] = [e0, n0, e1, n1, float(zz), float(2 * norm.sf(abs(zz)))]
+    u, v = a[y == 0], a[y == 1]
+    v1, v2 = u.var(ddof=1) / u.size, v.var(ddof=1) / v.size
+    T, df = (u.mean() - v.mean()) / np.sqrt(v1 + v2), (v1 + v2) ** 2 / (v1 ** 2 / (u.size - 1) + v2 ** 2 / (v.size - 1))
+    your["welch"] = [float(u.mean()), float(v.mean()), float(T), float(2 * tdist.sf(abs(T), df))]
+    g = np.random.default_rng([2020, 4])
+    A, B = g.normal(0, 3, (20000, 10)), g.normal(0, 1, (20000, 40))
+    va, vb = A.var(1, ddof=1), B.var(1, ddof=1)
+    diff = A.mean(1) - B.mean(1)
+    df = (va / 10 + vb / 40) ** 2 / ((va / 10) ** 2 / 9 + (vb / 40) ** 2 / 39)
+    sp = np.sqrt((9 * va + 39 * vb) / 48 * (1 / 10 + 1 / 40))
+    rate["welch"] = [float(np.mean(2 * tdist.sf(np.abs(diff / np.sqrt(va / 10 + vb / 40)), df) <= 0.05)),
+                     float(np.mean(2 * tdist.sf(np.abs(diff / sp), 48) <= 0.05))]
+    fr = _from("folds.json")["worlds"]["null"]["rate"]
+    rate["corr"] = [fr["corr"], fr["naive"]]
+    # your rows, ten repetitions of 10-fold CV: page 17's second cell
+    from sklearn.model_selection import RepeatedKFold
+    from sklearn.tree import DecisionTreeClassifier
+    lead = []
+    for tr_, te in RepeatedKFold(n_splits=10, n_repeats=10, random_state=0).split(Xt):
+        A = LogisticRegression(solver="newton-cholesky", tol=1e-12).fit(Xt[tr_], yt[tr_])
+        B = DecisionTreeClassifier(max_depth=5, random_state=0).fit(Xt[tr_], yt[tr_])
+        lead.append(B.score(Xt[te], yt[te]) - A.score(Xt[te], yt[te]))
+    lead = np.array(lead)
+    T = lead.mean() / (lead.std(ddof=1) * np.sqrt(1 / 100 + 1 / 9))
+    your["corr"] = [float(100 * lead.mean()), float(T), float(2 * tdist.sf(abs(T), 99))]
+
+    # --- groups ---
+    fifth = np.searchsorted(np.quantile(Xw[:, 0], [0.2, 0.4, 0.6, 0.8]), Xw[test, 0])
+    tab = np.array([[np.sum((fifth == j) & r), np.sum((fifth == j) & ~r)] for j in range(5)])
+    X2, pv, df, _ = chi2_contingency(tab, correction=False)
+    your["chi"] = [float(X2), int(df), float(pv)]
+    sl = _from("slices.json")["rate"]
+    rate["chi"] = [sl["0|5|500"], sl["0|2|500"]]
+    g = np.random.default_rng([1919, 7])                      # page 19's audit, replayed
+    for f in (0, 7):
+        edges = np.quantile(Xt[:, f], np.linspace(0, 1, 11)[1:-1])
+        sw = np.searchsorted(edges, Xw[:, f])
+        P = np.empty((S_SETS + 1, 10))
+        for r_ in range(S_SETS + 1):
+            idx = g.choice(N, 500, replace=False) if r_ < S_SETS else test
+            rr, ss = right[idx], sw[idx]
+            na = np.bincount(ss, minlength=10)
+            ka = np.bincount(ss, weights=rr, minlength=10)
+            pool = rr.mean()
+            zz = (ka / na - (rr.sum() - ka) / (500 - na)) / np.sqrt(pool * (1 - pool) * (1 / na + 1 / (500 - na)))
+            P[r_] = 2 * norm.sf(np.abs(zz))
+        o = np.sort(P, 1)
+        hk = np.argmin(np.c_[o <= 0.05 / (10 - np.arange(10)), np.zeros(S_SETS + 1, bool)], 1)
+        raw = (P <= 0.05).sum(1)
+        your[f"holm{f}"] = [int(raw[-1]), int(hk[-1])]
+        if f == 7:
+            rate["holm"] = [float(np.mean(hk[:-1] > 0)), float(np.mean(raw[:-1] > 0))]
+
+    # --- twenty candidates, one shipped model, 1,000 labelled cases, four ways to judge -----------------------
+    F = forests(W)
+    R = np.array([f.predict(Xw) == yw for f in F]).astype(np.int32)
+    ship = {"400": RandomForestClassifier(400, random_state=0, n_jobs=-1).fit(Xt, yt),
+            "10": RandomForestClassifier(10, random_state=0).fit(Xt, yt)}
+    tw = R.mean(1)
+    fresh = np.random.default_rng(1).choice(np.setdiff1d(np.arange(N), test), size=500, replace=False)
+    lab = np.r_[test, fresh]
+    mp = np.array([mcnemar_p(np.arange(s + 1), s - np.arange(s + 1)).tolist() + [1.0] * (400 - s) for s in range(401)])
+    pval = lambda lo, hi: mp[lo + hi, lo]                     # exact McNemar, looked up
+    proj = {"cand": [float(tw.mean()), float(tw.min()), float(tw.max())]}
+    print(f"  the twenty: average {tw.mean():.4f}, {tw.min():.4f} to {tw.max():.4f}")
+    for name, model in ship.items():
+        s = (model.predict(Xw) == yw).astype(np.int32)
+        g = np.random.default_rng([2020, 5])
+        out = {q: np.empty((K_PROJECTS, 3)) for q in ("same", "bon", "split", "named")}
+        yours = {}
+        for i in range(K_PROJECTS + 1):
+            idx = g.integers(0, N, 1000) if i < K_PROJECTS else lab
+            rr, ss = R[:, idx], s[idx]
+            hi, lo = rr * (1 - ss), (1 - rr) * ss
+            w = int(rr.sum(1).argmax())
+            w5 = int(rr[:, :500].sum(1).argmax())
+            for q, j, sl_, al in (("same", w, slice(0, 1000), 0.05), ("bon", w, slice(0, 1000), 0.05 / 20),
+                                  ("split", w5, slice(500, 1000), 0.05), ("named", 0, slice(0, 1000), 0.05)):
+                x1, x0 = int(hi[j, sl_].sum()), int(lo[j, sl_].sum())
+                ld = (x1 - x0) / (sl_.stop - sl_.start)
+                pv = float(pval(x0, x1))
+                if i < K_PROJECTS:
+                    out[q][i] = (pv <= al and ld > 0, ld, tw[j] - s.mean())
+                else:
+                    yours[q] = [j, x1, x0, round(pv, 6)]
+        proj[name] = {"ship": float(s.mean()), "yours": yours,
+                      "dis": float(np.mean([np.mean(q_ != s) for q_ in R]))}
+        print(f"  shipped: {name}-tree forest, world {s.mean():.4f}; disagrees with a candidate on {proj[name]['dis']:.4f};"
+              f" candidates truly ahead of it: {int(np.sum(tw > s.mean()))} of 20")
+        for q, v in out.items():
+            won = v[:, 0] > 0
+            proj[name][q] = [round(float(won.mean()), 5), round(float(100 * v[:, 1].mean()), 3), round(float(100 * v[:, 2].mean()), 3),
+                             round(float(100 * v[won, 1].mean()), 3) if won.any() else None]
+            print(f"    {q:<6} claims a win {100 * won.mean():5.1f}%   reported lead {100 * v[:, 1].mean():+.2f}"
+                  f"   true lead {100 * v[:, 2].mean():+.2f}   lead when it claims {proj[name][q][3]}   yours {yours[q]}")
+    rate["pick"] = [proj["400"]["split"][0], proj["400"]["same"][0]]
+    sel = _from("selection.json")
+    rate["bonf"] = [sel["rate"]["500"]["own"]["bon"]["any"], sel["rate"]["500"]["own"]["raw"]["any"]]
+    your["pick"] = [int(np.argmax(sel["your"]["k"])), max(sel["your"]["k"]), sel["your"]["kf"]]
+    # each of the twenty against the model on your test set, corrected for twenty
+    hi, lo = R[:, test] * (1 - r.astype(int)), (1 - R[:, test]) * r.astype(int)
+    ps = np.array([pval(int(x), int(v_)) for x, v_ in zip(lo.sum(1), hi.sum(1))])
+    your["bonf"] = [float(ps.max()), int(np.sum(ps <= 0.05 / 20))]
+    # --- sizes ---
+    psi, dl = (cell[:, 0, 1].sum() + cell[:, 1, 0].sum()) / N, right_c.mean() - right.mean()
+    z8 = norm.ppf(0.8)
+    pq = lambda v: v * (1 - v)
+    pa, pb = right.mean(), right_c.mean()
+    pbar = (pa + pb) / 2
+    rate["power"] = [int(np.ceil((z * np.sqrt(psi) + z8 * np.sqrt(psi - dl ** 2)) ** 2 / dl ** 2)),
+                     int(np.ceil(2 * (z * np.sqrt(2 * pq(pbar)) + z8 * np.sqrt(pq(pa) + pq(pb))) ** 2 / dl ** 2))]
+    rate["width"] = [int(np.ceil(1.96 ** 2 * 0.84 * 0.16 / w_ ** 2)) for w_ in (0.02, 0.01)]
+    clean = lambda o: ({q: clean(v) for q, v in o.items()} if isinstance(o, dict) else
+                       [clean(v) for v in o] if isinstance(o, (list, tuple)) else
+                       round(float(o), 10) if isinstance(o, (float, np.floating)) else o)
+    out = {"your": clean(your), "rate": clean(rate), "project": clean(proj)}
+    for q in rate:
+        print(f"  {q:<8} right / tempting {clean(rate[q])}   yours {clean(your.get(q, your.get(q + '0')))}")
+    write("finder.json", out)
+    print(f"  done in {time.time() - t0:.0f}s")
+
+
 SECTIONS = {"world": world, "sampling": sampling, "describe": describe, "estimators": estimators,
             "cdf": cdf, "normal": normal, "chisq": chisq,
             "studentt": studentt, "coverage": coverage, "tinterval": tinterval,
             "accuracy": accuracy, "logic": logic, "ztests": ztests, "ttests": ttests,
             "chitests": chitests, "power": power, "mcnemar": mcnemar, "folds": folds,
-            "resample": resample, "selection": selection}
+            "resample": resample, "selection": selection, "checklist": checklist}
 
 
 def main(argv):

@@ -22,9 +22,9 @@ function HistFig() {
       <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
       {HIST.map((c, i) => {
         const h = (c / max) * (H - padT - padB), last = i === HIST.length - 1;
-        return <rect key={i} x={Math.round((padL + i * bw + 1) * 100) / 100} y={Math.round((H - padB - h) * 100) / 100} width={Math.round((bw - 2) * 100) / 100} height={Math.round(h * 100) / 100} fill={last ? "var(--bad, #d9534f)" : "var(--c-housing)"} fillOpacity={last ? 0.85 : 0.7} rx={1} />;
+        return <rect key={i} x={Math.round((padL + i * bw + 1) * 100) / 100} y={Math.round((H - padB - h) * 100) / 100} width={Math.round((bw - 2) * 100) / 100} height={Math.round(h * 100) / 100} fill={last ? "var(--bad)" : "var(--c-housing)"} fillOpacity={last ? 0.85 : 0.7} rx={1} />;
       })}
-      <text x={Math.round(padL + (HIST.length - 0.5) * bw)} y={26} fontSize={8} fill="var(--bad, #d9534f)" textAnchor="end">cap →</text>
+      <text x={Math.round(padL + (HIST.length - 0.5) * bw)} y={26} fontSize={8} fill="var(--bad)" textAnchor="end">cap →</text>
       <text x={W / 2} y={H - 4} fontSize={9} fill="var(--faint)" textAnchor="middle">TargetPrice · 0 → 5.0</text>
     </svg>
   );
@@ -55,8 +55,6 @@ export default function EDAPage() {
           Exploration has two jobs: find the signal, and find what&rsquo;s broken. This page is the signal; the next is
         the damage. Three pictures tell us most of what a model can hope to learn.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

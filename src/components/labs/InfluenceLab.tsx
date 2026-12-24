@@ -119,9 +119,9 @@ export function InfluenceLab() {
             <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
             
             {/* Grid lines to show leverage areas (far x = high leverage) */}
-            <rect x={cx(11)} y={0} width={cx(14)-cx(11)} height={H} fill="var(--c-fundamentals)" fillOpacity={0.05} />
-            <rect x={cx(0)} y={0} width={cx(1)-cx(0)} height={H} fill="var(--c-fundamentals)" fillOpacity={0.05} />
-            <text x={cx(12.5)} y={20} fontSize={9} fill="var(--c-fundamentals)" fillOpacity={0.6} textAnchor="middle">High Leverage</text>
+            <rect x={cx(11)} y={0} width={cx(14)-cx(11)} height={H} fill="var(--c-neural)" fillOpacity={0.05} />
+            <rect x={cx(0)} y={0} width={cx(1)-cx(0)} height={H} fill="var(--c-neural)" fillOpacity={0.05} />
+            <text x={cx(12.5)} y={20} fontSize={9} fill="var(--c-neural)" fillOpacity={0.6} textAnchor="middle">High Leverage</text>
             
             {/* Base line (without red point) */}
             <line x1={cx(0)} y1={cy(bBase)} x2={cx(14)} y2={cy(mBase * 14 + bBase)} stroke="var(--border-strong)" strokeWidth={2} strokeDasharray="4 4" strokeLinecap="round" />

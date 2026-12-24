@@ -27,8 +27,6 @@ export default function ReadingALearningCurve() {
         intro={<>Every claim in this track rests on a curve or a table of numbers, and building them turned up
           six distinct ways those numbers mislead you. None of these are hypothetical: each one nearly made it
           onto a page as a false statement, and one of them did.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

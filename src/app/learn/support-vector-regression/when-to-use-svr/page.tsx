@@ -38,8 +38,8 @@ export default function WhenToUseSVRPage() {
               <li style={li}>You have <strong>high-dimensional / sparse features</strong> (e.g. text) — linear SVR is a strong, robust baseline.</li>
             </ul>
           </div>
-          <div style={{ ...col, background: "color-mix(in srgb, var(--bad, #d9534f) 8%, var(--surface))", border: "1px solid color-mix(in srgb, var(--bad, #d9534f) 26%, var(--border))" }}>
-            <div className="font-display" style={{ fontSize: 13.5, fontWeight: 600, color: "var(--bad, #d9534f)", marginBottom: 8 }}>Look elsewhere when…</div>
+          <div style={{ ...col, background: "color-mix(in srgb, var(--bad) 8%, var(--surface))", border: "1px solid color-mix(in srgb, var(--bad) 26%, var(--border))" }}>
+            <div className="font-display" style={{ fontSize: 13.5, fontWeight: 600, color: "var(--bad)", marginBottom: 8 }}>Look elsewhere when…</div>
             <ul style={{ margin: 0, paddingLeft: "1.2em", fontSize: 14, color: "var(--muted)" }}>
               <li style={li}><strong>You need uncertainty</strong> — SVR gives no error bars; use a <em>Gaussian process</em>.</li>
               <li style={li}><strong>n is very large</strong> — the QP scales poorly; use linear models, trees/boosting, or kernel approximations.</li>

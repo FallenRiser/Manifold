@@ -22,8 +22,6 @@ export default function ModelSelectionPage() {
         against the goal, interpretability, robustness, and whether the model is even <em>done improving</em>. Let&rsquo;s
         lay the whole ladder out and choose deliberately.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

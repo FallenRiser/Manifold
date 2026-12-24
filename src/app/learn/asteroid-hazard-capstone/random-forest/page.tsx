@@ -24,8 +24,6 @@ export default function RandomForestPage() {
           noticeably different tree. A random forest keeps the flexibility and attacks the fragility directly, by growing
           hundreds of deliberately different trees and averaging their votes.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

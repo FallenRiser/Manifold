@@ -24,8 +24,6 @@ export default function SimVsReal() {
           skills have the right names — spacing, timing, punishing a recovery. The last page of a world should say
           exactly how far that goes. This one is an inventory of the gaps, ordered by how much they would cost to close,
           and it ends by arguing that the honest route to the real game does not start here at all.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -24,15 +24,13 @@ export default function WhereTheCourseEnds() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>Where the course ends</>}
         intro={<>Your boat has one line that has not been argued yet: the edge of the race area. It is the last piece of
           stage 3, and it is a good place to finish the chapter, because it shows the most important thing about
           building environments in miniature: a rule you add for tidiness can quietly become something the agent
           optimises for.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
   title: "The singular value decomposition — Manifold",
@@ -8,7 +9,7 @@ export const metadata = {
     "The SVD says every matrix — any shape, any rank — is a rotation, then a scaling, then another rotation. It's the most useful factorization in applied math and the engine behind PCA, recommender systems, and least squares.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 function SvdFig() {
@@ -17,7 +18,7 @@ function SvdFig() {
       <text x={cx} y={24} textAnchor="middle" fontSize={11} fill="var(--muted)">{label}</text>
       <line x1={cx - 56} y1={110} x2={cx + 56} y2={110} stroke="var(--border)" strokeWidth={1} />
       <line x1={cx} y1={54} x2={cx} y2={166} stroke="var(--border)" strokeWidth={1} />
-      <ellipse cx={cx} cy={110} rx={rx} ry={ry} transform={`rotate(${rot} ${cx} 110)`} fill={`color-mix(in srgb, ${AMBER} 14%, transparent)`} stroke={AMBER} strokeWidth={1.6} />
+      <ellipse cx={cx} cy={110} rx={rx} ry={ry} transform={`rotate(${rot} ${cx} 110)`} fill={`color-mix(in srgb, ${LIME} 14%, transparent)`} stroke={LIME} strokeWidth={1.6} />
     </g>
   );
   return (
@@ -46,7 +47,7 @@ export default function SvdPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>The singular value decomposition</>}
         intro={<>Eigenvectors only work cleanly for square matrices. The SVD generalises the whole idea to <em>any</em>
@@ -89,16 +90,47 @@ export default function SvdPage() {
           <li><strong>Solving least squares stably.</strong> The <em>pseudo-inverse</em>, built from the SVD, solves <M>{String.raw`A\mathbf x=\mathbf b`}</M> even when <M>A</M> is rank-deficient — where the <Link href="/learn/math-foundations/rank-and-systems" style={link}>normal equations</Link> fail.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The one-line takeaway</>}>
+        <Callout color={LIME} title={<>The one-line takeaway</>}>
           <strong>Every matrix is a rotation, a scaling, and a rotation.</strong> The singular values say how much it
           stretches, ranked; the singular vectors say along which directions. Keep the big ones, drop the small ones,
           and you have compression, denoising, and dimensionality reduction — the whole reason the SVD is the most
           important factorization you&rsquo;ll meet.
         </Callout>
 
+        <Quiz
+          title="Checkpoint · linear algebra"
+          accent={LIME}
+          questions={[
+            {
+              q: <>The columns of a matrix tell you…</>,
+              options: ["its determinant directly", "where the basis vectors land under the transformation", "its rank, always"],
+              answer: 1,
+              explain: <>Reading a matrix as a transformation: column j is the image of the j-th basis vector. Everything else follows by linearity.</>,
+            },
+            {
+              q: <>A determinant of zero means the matrix…</>,
+              options: ["is symmetric", "collapses space to a lower dimension and has no inverse", "has negative eigenvalues"],
+              answer: 1,
+              explain: <>Zero determinant = space flattened onto a line/point = information lost = not invertible (rank-deficient).</>,
+            },
+            {
+              q: <>An eigenvector of <M>A</M> is a direction that <M>A</M>…</>,
+              options: ["rotates by 90°", "leaves pointing the same way, only scaled by its eigenvalue", "sends to zero always"],
+              answer: 1,
+              explain: <><M>{String.raw`A\mathbf v = \lambda\mathbf v`}</M>: same direction, scaled by <M>{String.raw`\lambda`}</M>. Only <M>{String.raw`\lambda=0`}</M> collapses it.</>,
+            },
+            {
+              q: <>Covariance and kernel matrices are always positive semidefinite because…</>,
+              options: ["they're square", "the quadratic form (a variance / a squared norm) can't be negative", "they have determinant 1"],
+              answer: 1,
+              explain: <>Variance in any direction is <M>{String.raw`\ge 0`}</M>, so <M>{String.raw`\mathbf x^\top\Sigma\mathbf x\ge 0`}</M> — the PSD condition, hence non-negative eigenvalues.</>,
+            },
+          ]}
+        />
+
         <PrevNext
-          prev={{ href: "/learn/math-foundations/eigenvectors", label: <>← Eigenvectors &amp; eigenvalues</> }}
-          next={{ href: "/learn/math-foundations/spd-matrices", label: <>Next up · Symmetric positive-definite matrices →</> }}
+          prev={{ href: "/learn/math-foundations/partitioned-matrices", label: <>← Partitioned matrices</> }}
+          next={{ href: "/learn/math-foundations/functions-and-growth", label: <>Next up · Functions: shape, inverse and growth →</> }}
         />
       </div>
     </article>

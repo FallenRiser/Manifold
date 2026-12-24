@@ -15,6 +15,7 @@ import { SVR_TOTAL, SVR_DONE } from "./svrTrack";
 import { LOG_TOTAL, LOG_DONE } from "./logisticRegressionTrack";
 import { KNN_TOTAL, KNN_DONE } from "./knnTrack";
 import { NB_TOTAL, NB_DONE } from "./naiveBayesTrack";
+import { SVM_TOTAL, SVM_DONE } from "./svmTrack";
 
 import { DECISION_TREES_TOTAL, DECISION_TREES_DONE } from "./decisionTreesTrack";
 import { RANDOM_FORESTS_TOTAL, RANDOM_FORESTS_DONE } from "./randomForestsTrack";
@@ -42,6 +43,8 @@ import { MS_TOTAL, MS_DONE } from "./modelSelectionTrack";
 import { MF_TOTAL, MF_DONE } from "./mathFoundationsTrack";
 import { LT_TOTAL, LT_DONE } from "./learningTheoryTrack";
 import { INF_TOTAL, INF_DONE } from "./inferenceTrack";
+import { ALG_TOTAL, ALG_DONE } from "./algorithmsTrack";
+import { DB_TOTAL, DB_DONE } from "./databasesTrack";
 import { START_TOTAL, START_DONE } from "./startHereTrack";
 
 import { CAP_TOTAL, CAP_DONE } from "./housingCapstoneTrack";
@@ -65,6 +68,7 @@ export const TRACK_COUNTS: Record<string, Counts> = {
   "/learn/logistic-regression": c(LOG_DONE, LOG_TOTAL),
   "/learn/k-nearest-neighbors": c(KNN_DONE, KNN_TOTAL),
   "/learn/naive-bayes": c(NB_DONE, NB_TOTAL),
+  "/learn/support-vector-machines": c(SVM_DONE, SVM_TOTAL),
 
   "/learn/decision-trees": c(DECISION_TREES_DONE, DECISION_TREES_TOTAL),
   "/learn/random-forests": c(RANDOM_FORESTS_DONE, RANDOM_FORESTS_TOTAL),
@@ -92,6 +96,8 @@ export const TRACK_COUNTS: Record<string, Counts> = {
   "/learn/math-foundations": c(MF_DONE, MF_TOTAL),
   "/learn/learning-theory": c(LT_DONE, LT_TOTAL),
   "/learn/statistical-inference": c(INF_DONE, INF_TOTAL),
+  "/learn/programming-and-algorithms": c(ALG_DONE, ALG_TOTAL),
+  "/learn/databases": c(DB_DONE, DB_TOTAL),
   "/learn/start-here": c(START_DONE, START_TOTAL),
 };
 

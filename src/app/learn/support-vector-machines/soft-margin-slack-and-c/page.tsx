@@ -18,7 +18,7 @@ export default function SoftMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 14 minutes"
         title={<>Room to be wrong</>}
         intro={<>The last page ended somewhere uncomfortable. One training point, walked slowly
@@ -26,8 +26,6 @@ export default function SoftMarginPage() {
           problem stopped having an answer at all. Not a poor boundary: no boundary. This page
           repairs that, and the repair introduces the one number you will spend the rest of the
           track choosing.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

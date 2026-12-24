@@ -30,8 +30,6 @@ export default function PilotOrCommander() {
           that nothing we already had was thrown away, and then find the knob the change smuggled in — how long the
           commander has to live with each choice. An action space is not something a task hands you. It is something you
           design, and it can be designed badly.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -223,8 +221,7 @@ commander K=1, soak the village      0.45      79.0%   142.7   -145.8   4.54    
         </div>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: "-0.9rem" }}>
           Decisions and cells put out are per episode, over the 200 held-out worlds. The nearest-fire and densest-square
-          rule follows the guard column&rsquo;s shape; the densest-square rule starts slipping a clock earlier. All five
-          are in <code>wildfire_cases.py commander</code>.
+          rule follows the guard column&rsquo;s shape; the densest-square rule starts slipping a clock earlier.
         </p>
 
         <p>

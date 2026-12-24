@@ -28,7 +28,7 @@ export function NeoField({
 }: {
   onDark?: boolean;
 }) {
-  const haz = onDark ? "var(--space-haz)" : "var(--c-fundamentals)";   // amber = hazardous
+  const haz = onDark ? "var(--space-haz)" : "var(--c-neural)";   // orange = hazardous
   const safe = onDark ? "var(--space-safe)" : "var(--c-space)";        // indigo = not
   const axis = onDark ? "var(--space-orbit)" : "var(--border-strong)";
   const faint = onDark ? "var(--space-faint)" : "var(--faint)";

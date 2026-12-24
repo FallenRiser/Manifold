@@ -17,7 +17,7 @@ export default function CaseMedicalScreeningPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-neural)" }]}
         time="about 11 minutes"
         title={<>Case B: medical screening &amp; thresholds</>}
         intro={<>

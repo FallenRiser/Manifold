@@ -31,7 +31,7 @@ export default function FailureModeGalleryPage() {
           <FailureCard title="3. The Omitted Variable Bias (Confounding)" color="var(--brand)"
             body="You find a strong positive coefficient showing that 'Ice cream sales' cause 'Drowning deaths'. You failed to include 'Temperature' in your model. When an unmeasured third variable causes both X and Y, your coefficients will capture the spurious correlation. OLS cannot save you from bad experimental design." />
 
-          <FailureCard title="4. The p-Hacking Trap (Data Dredging)" color="var(--c-fundamentals)"
+          <FailureCard title="4. The p-Hacking Trap (Data Dredging)" color="var(--c-neural)"
             body="You throw 200 random, useless features into a model. You look at the p-values. About 10 of them will be 'statistically significant' (p < 0.05) by pure random chance. You write a paper claiming you've discovered a new phenomenon. This is a statistical crime. Use Bonferroni corrections or regularization." />
 
           <FailureCard title="5. The R² Obsession" color="var(--ink)"

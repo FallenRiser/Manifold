@@ -23,7 +23,7 @@ const D = rd as unknown as {
   rate: Record<Sz, { pct: number[][]; bca: number[] }>;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const SHOW = 20;
@@ -193,7 +193,7 @@ export default function ResampleLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -246,26 +246,26 @@ export default function ResampleLab() {
             ))}
             <path d={step} fill="none" stroke="var(--ink)" strokeWidth={1.4} />
             {shown && <line x1={hx(shown.pt[metric])} x2={hx(shown.pt[metric])} y1={HT - 4} y2={HB} stroke="var(--ink)" strokeWidth={1.6} />}
-            <line x1={hx(T[metric])} x2={hx(T[metric])} y1={HT - 4} y2={HB} stroke={AMBER} strokeWidth={2} strokeDasharray="4 3" />
+            <line x1={hx(T[metric])} x2={hx(T[metric])} y1={HT - 4} y2={HB} stroke={LIME} strokeWidth={2} strokeDasharray="4 3" />
           </g>
           <line x1={HL} x2={HR} y1={HB} y2={HB} stroke="var(--ink)" strokeWidth={1} />
           {shown && (
             <g>
               <line x1={hx(Math.max(lo0, shown.lo[metric]))} x2={hx(Math.min(hi0, shown.hi[metric]))} y1={HB + 9} y2={HB + 9}
-                stroke={shownMiss ? AMBER : "var(--ink)"} strokeWidth={3} />
+                stroke={shownMiss ? LIME : "var(--ink)"} strokeWidth={3} />
               {[shown.lo[metric], shown.hi[metric]].map((v, j) => v >= lo0 && v <= hi0 && (
-                <line key={j} x1={hx(v)} x2={hx(v)} y1={HB + 4} y2={HB + 14} stroke={shownMiss ? AMBER : "var(--ink)"} strokeWidth={1.5} />
+                <line key={j} x1={hx(v)} x2={hx(v)} y1={HB + 4} y2={HB + 14} stroke={shownMiss ? LIME : "var(--ink)"} strokeWidth={1.5} />
               ))}
             </g>
           )}
           {hticks.map((v) => (
             <text key={v} x={hx(v)} y={HB + 28} fontSize={11} fill="var(--faint)" textAnchor="middle" style={mono}>{v.toFixed(3)}</text>
           ))}
-          <line x1={HL} x2={HL + 14} y1={HB + 41} y2={HB + 41} stroke={AMBER} strokeWidth={2} strokeDasharray="4 3" />
+          <line x1={HL} x2={HL + 14} y1={HB + 41} y2={HB + 41} stroke={LIME} strokeWidth={2} strokeDasharray="4 3" />
           <text x={HL + 19} y={HB + 44.5} fontSize={11} fill="var(--muted)">the world&apos;s value</text>
           <line x1={HL + 140} x2={HL + 154} y1={HB + 41} y2={HB + 41} stroke="var(--ink)" strokeWidth={1.6} />
           <text x={HL + 159} y={HB + 44.5} fontSize={11} fill="var(--muted)">this test set&apos;s</text>
-          <line x1={HL + 276} x2={HL + 296} y1={HB + 41} y2={HB + 41} stroke={shownMiss ? AMBER : "var(--ink)"} strokeWidth={3} />
+          <line x1={HL + 276} x2={HL + 296} y1={HB + 41} y2={HB + 41} stroke={shownMiss ? LIME : "var(--ink)"} strokeWidth={3} />
           <text x={HL + 301} y={HB + 44.5} fontSize={11} fill="var(--muted)">95% percentile interval</text>
         </svg>
       </figure>
@@ -273,20 +273,20 @@ export default function ResampleLab() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 10, marginBottom: 10 }}>
         <figure style={panel}>
           <figcaption style={cap}>
-            Intervals for the {NAMES[metric]} from the latest {Math.min(SHOW, total)} test sets, newest on top; amber: misses the world&apos;s value
+            Intervals for the {NAMES[metric]} from the latest {Math.min(SHOW, total)} test sets, newest on top; lime: misses the world&apos;s value
           </figcaption>
           <svg viewBox="0 0 300 276" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`latest intervals; ${big(cov)} of ${big(total)} cover the world's ${NAMES[metric]}`}>
             {hticks.map((v) => <line key={v} x1={sx(v)} x2={sx(v)} y1={ST} y2={SB} stroke="var(--border)" strokeWidth={1} />)}
-            <line x1={sx(T[metric])} x2={sx(T[metric])} y1={ST} y2={SB} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+            <line x1={sx(T[metric])} x2={sx(T[metric])} y1={ST} y2={SB} stroke={LIME} strokeWidth={1.5} strokeDasharray="4 3" />
             {recent.map((b, j) => {
               const m = T[metric] < b.lo[metric] || T[metric] > b.hi[metric];
               const y = r1(ST + 6 + j * rowH);
               return (
                 <g key={j}>
-                  <line x1={sx(b.lo[metric])} x2={sx(b.hi[metric])} y1={y} y2={y} stroke={m ? AMBER : "var(--ink)"}
+                  <line x1={sx(b.lo[metric])} x2={sx(b.hi[metric])} y1={y} y2={y} stroke={m ? LIME : "var(--ink)"}
                     strokeOpacity={m ? 0.95 : j === 0 ? 0.8 : 0.4} strokeWidth={j === 0 ? 2.2 : 1.6} />
-                  <circle cx={sx(b.pt[metric])} cy={y} r={1.6} fill={m ? AMBER : "var(--ink)"} fillOpacity={m ? 1 : 0.7} />
+                  <circle cx={sx(b.pt[metric])} cy={y} r={1.6} fill={m ? LIME : "var(--ink)"} fillOpacity={m ? 1 : 0.7} />
                 </g>
               );
             })}
@@ -296,7 +296,7 @@ export default function ResampleLab() {
               <text key={v} x={sx(v)} y={SB + 13} fontSize={10.5} fill="var(--faint)" textAnchor="middle" style={mono}>{v.toFixed(3)}</text>
             ))}
             <text x={r1((SL + SR) / 2)} y={SB + 27} fontSize={10.5} textAnchor="middle" fill="var(--muted)">{NAMES[metric]}</text>
-            <line x1={SL} x2={SL + 12} y1={SB + 40} y2={SB + 40} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+            <line x1={SL} x2={SL + 12} y1={SB + 40} y2={SB + 40} stroke={LIME} strokeWidth={1.5} strokeDasharray="4 3" />
             <text x={SL + 16} y={SB + 43.5} fontSize={10.5} fill="var(--muted)">the world&apos;s value, {f3(T[metric])}</text>
           </svg>
         </figure>
@@ -308,7 +308,7 @@ export default function ResampleLab() {
           <svg viewBox="0 0 300 276" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={[0, 1, 2].map((k) => `${NAMES[k]}: too high ${total ? pct1(miss[k].below / total) : 0}%, too low ${total ? pct1(miss[k].above / total) : 0}%`).join("; ")}>
             {[0, 0.05, 0.1, 0.15].map((v) => <line key={v} x1={bx(v)} x2={bx(v)} y1={14} y2={214} stroke="var(--border)" strokeWidth={1} />)}
-            <line x1={bx(0.025)} x2={bx(0.025)} y1={14} y2={214} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={bx(0.025)} x2={bx(0.025)} y1={14} y2={214} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
             {[0, 1, 2].map((k) => {
               const y0 = 20 + k * 66;
               return (
@@ -320,7 +320,7 @@ export default function ResampleLab() {
                     const y = y0 + 10 + j * 24;
                     return (
                       <g key={side}>
-                        <rect x={PL} y={y} width={Math.max(0, bx(v) - PL)} height={12} fill={AMBER} fillOpacity={j === 0 ? 0.9 : 0.5} rx={2} />
+                        <rect x={PL} y={y} width={Math.max(0, bx(v) - PL)} height={12} fill={LIME} fillOpacity={j === 0 ? 0.9 : 0.5} rx={2} />
                         <rect x={PL} y={y} width={PR - PL} height={12} fill="none" stroke="var(--border-strong)" strokeWidth={1} rx={2} />
                         <line x1={bx(lr)} x2={bx(lr)} y1={y - 3} y2={y + 15} stroke="var(--ink)" strokeWidth={2} />
                         <text x={PR} y={y - 2} fontSize={10} textAnchor="end" fill="var(--muted)">
@@ -338,7 +338,7 @@ export default function ResampleLab() {
                 textAnchor={j === 0 ? "start" : j === 3 ? "end" : "middle"}>{`${Math.round(v * 100)}%`}</text>
             ))}
             <text x={r1((PL + PR) / 2)} y={241} fontSize={10.5} textAnchor="middle" fill="var(--muted)">share of test sets missed</text>
-            <line x1={PL} x2={PL + 12} y1={254} y2={254} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={PL} x2={PL + 12} y1={254} y2={254} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
             <text x={PL + 16} y={257.5} fontSize={10.5} fill="var(--muted)">2.5%: a fair interval&apos;s share each way</text>
           </svg>
         </figure>

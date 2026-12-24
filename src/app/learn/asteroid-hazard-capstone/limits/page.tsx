@@ -22,8 +22,6 @@ export default function LimitsPage() {
           limits aren&rsquo;t failures to hide — they&rsquo;re the boundary of honest use, and naming them is what
           separates a result you can stake your name on from a number you got lucky with.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

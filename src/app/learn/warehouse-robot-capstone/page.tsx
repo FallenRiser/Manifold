@@ -26,8 +26,6 @@ export default function WarehouseCapstoneIndex() {
           learn in it when you don&rsquo;t. This is the project where you do all of it at once, on one problem,
           end to end — and discover that the algorithm was never the hard part.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

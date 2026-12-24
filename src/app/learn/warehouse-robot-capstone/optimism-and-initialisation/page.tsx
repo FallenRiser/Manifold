@@ -28,8 +28,6 @@ export default function OptimismAndInitialisation() {
           is neither. The value you seed the table with is a hyperparameter — and choosing it optimistically buys
           you exploration for free, without a single random action.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -158,7 +156,7 @@ for label, q0 in (("q0 =  0  (neutral)   ", 0.0), ("q0 = 50  (optimistic)", 50.0
     r = evaluate(lambda s: int(np.argmax(Q[s])), n=2000, seed=999)
     print("%s : return %8.2f   delivered %5.1f%%" % (label, r["ret"], r["delivered"] * 100))`;
 
-const codeSweep = `# 10 seeds x 15000 episodes per q0 — precomputed in scripts/rl_capstone_cases.py.
+const codeSweep = `# 10 seeds x 15000 episodes per q0: minutes in the browser, so precomputed.
 for q0 in (0.0, 25.0, 50.0):
     rets = [evaluate(lambda s: int(np.argmax(train("q", q0=q0, seed=sd)[s])),
                      n=2000, seed=999)["ret"] for sd in range(10)]

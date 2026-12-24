@@ -7,7 +7,7 @@ import ti from "@/data/inference/tinterval.json";
 // cover. Four sources of the n scores: the folds of a fresh training set (logistic regression or a
 // depth-5 tree; the target is that training set's model refitted on all 2,000 cases and scored on the
 // rest of the world), or forests that differ only in their seed (all scored on one shared test set, or
-// each on its own; the target is the forests' average true accuracy). Misses are amber; a running tally
+// each on its own; the target is the forests' average true accuracy). Misses are lime; a running tally
 // and the ratio of the real error to the standard error the scores report show what each source does.
 //
 // Data: `python scripts/inference_cases.py tinterval` (the first 1,000 training sets and test sets that
@@ -22,7 +22,7 @@ const D = ti as unknown as {
   seeds: { truth: number[]; world: number; m: number; "5": SeedN; "10": SeedN };
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -88,10 +88,10 @@ export default function TIntervalLab() {
 
   const marks: React.ReactNode[] = [];
   shown.forEach((v, j) => {
-    const color = v.ok ? "var(--muted)" : AMBER;
+    const color = v.ok ? "var(--muted)" : LIME;
     marks.push(<line key={`l${j}`} x1={cx(j)} x2={cx(j)} y1={py(v.hi)} y2={py(v.lo)} stroke={color} strokeWidth={v.ok ? 1.6 : 2.6} opacity={v.ok ? 0.55 : 1} />);
     if (isFold) marks.push(<line key={`t${j}`} x1={r1(cx(j) - tick)} x2={r1(cx(j) + tick)} y1={py(v.truth)} y2={py(v.truth)} stroke="var(--ink)" strokeWidth={1.6} />);
-    else marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(v.mean)} r={1.5} fill={v.ok ? "var(--ink)" : AMBER} opacity={v.ok ? 0.6 : 1} />);
+    else marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(v.mean)} r={1.5} fill={v.ok ? "var(--ink)" : LIME} opacity={v.ok ? 0.6 : 1} />);
   });
   const target = shown[0].truth;
 
@@ -107,25 +107,25 @@ export default function TIntervalLab() {
   ];
   const notes: string[] = [];
   if (src === "lr" || src === "tree") {
-    notes.push(`Each line is the 95% interval from one fresh training set's ${n} fold scores (${src === "lr" ? "logistic regression" : "a depth-5 tree"}). The tick across it is the truth for that training set: the model refitted on all ${D.nt.toLocaleString("en-US")} cases and scored on the ${D.rest.toLocaleString("en-US")} world cases it never saw. Amber intervals miss it.`);
+    notes.push(`Each line is the 95% interval from one fresh training set's ${n} fold scores (${src === "lr" ? "logistic regression" : "a depth-5 tree"}). The tick across it is the truth for that training set: the model refitted on all ${D.nt.toLocaleString("en-US")} cases and scored on the ${D.rest.toLocaleString("en-US")} world cases it never saw. Lime intervals miss it.`);
   } else if (src === "shared") {
-    notes.push(`Each line is one test set of 500 cases, on which ${n} forests that differ only in their seed were all scored. The line across is the forests' average true accuracy, ${fmt4(target)}. Amber intervals miss it.`);
+    notes.push(`Each line is one test set of 500 cases, on which ${n} forests that differ only in their seed were all scored. The line across is the forests' average true accuracy, ${fmt4(target)}. Lime intervals miss it.`);
   } else {
-    notes.push(`Each line comes from ${n} forests that differ only in their seed, each scored on a test set of its own. The line across is the forests' average true accuracy, ${fmt4(target)}. Amber intervals miss it.`);
+    notes.push(`Each line comes from ${n} forests that differ only in their seed, each scored on a test set of its own. The line across is the forests' average true accuracy, ${fmt4(target)}. Lime intervals miss it.`);
   }
   const off = shown.filter((v) => v.lo < Y0 || v.hi > Y1).length;
   if (off > 0) notes.push(`${off} of these intervals run past the edge of the frame.`);
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
   const tile: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", minWidth: 0 };
   const panel: React.CSSProperties = { margin: "0 0 10px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 8px 6px" };
   const action: React.CSSProperties = {
-    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${AMBER}`,
+    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${LIME}`,
     background: "var(--surface)", color: "var(--ink)", fontWeight: 600,
   };
   const pick = (f: () => void) => () => { f(); setBatch(0); };

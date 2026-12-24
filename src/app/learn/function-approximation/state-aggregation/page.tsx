@@ -27,8 +27,6 @@ export default function TheResolutionDial() {
           others; turn it all the way up and you are back to a table. It looks like more groups should simply be
           better. It is not — and the reason is the most important trade-off in all of machine learning, showing
           up in a place you might not expect it.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

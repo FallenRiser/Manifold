@@ -21,15 +21,13 @@ export default function WritingStep() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 20 minutes"
         title={<>Writing <code>step()</code></>}
         intro={<>This is the page where you build the world. You already have its speed chart from the last page; now
           you write the class around it, one job at a time, running each piece before moving on. At the end you
           assemble your boat and prove — not hope — that it behaves exactly like the environment every other page on
           this track uses.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

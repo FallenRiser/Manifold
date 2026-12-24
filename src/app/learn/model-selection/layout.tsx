@@ -13,7 +13,7 @@ export default function ModelSelectionLayout({
         <TrackSidebar
           track={MS_TRACK}
           title="Model selection"
-          accent="var(--c-metrics)"
+          accent="var(--c-theory)"
           done={MS_DONE}
           total={MS_TOTAL}
         />

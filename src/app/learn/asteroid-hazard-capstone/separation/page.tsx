@@ -24,8 +24,6 @@ export default function SeparationPage() {
           <em>look different</em>? We&rsquo;ll answer it visually and with one honest number per feature — and then watch
           that number flip when we condition on what we already know.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -37,18 +35,18 @@ export default function SeparationPage() {
         <h2>See it first: the whole problem in one plot</h2>
         <p>
           Before any statistic, look. Each dot is one object, placed by its miss distance (across) and its size (up the
-          axis, since smaller <em>H</em> means bigger). Amber is hazardous, indigo is harmless.
+          axis, since smaller <em>H</em> means bigger). Orange is hazardous, indigo is harmless.
         </p>
         <figure style={{ margin: "18px 0 6px" }}>
           <NeoField />
           <figcaption style={cap}>
-            200 sampled objects. The separation is almost entirely <em>vertical</em>: every amber dot sits above the
+            200 sampled objects. The separation is almost entirely <em>vertical</em>: every orange dot sits above the
             size gate. Across the horizontal (miss distance) axis the two colours overlap heavily.
           </figcaption>
         </figure>
         <p>
           The picture makes one thing obvious and one thing subtle. Obvious: <strong>size does the heavy lifting</strong>{" "}
-          — hazardous objects are the big ones, clustered above the gate. Subtle: <em>above</em> the gate, amber and
+          — hazardous objects are the big ones, clustered above the gate. Subtle: <em>above</em> the gate, orange and
           indigo are thoroughly mixed, so something else must be doing the finer separation there. Both observations are
           testable, so let&rsquo;s put a number on each feature.
         </p>

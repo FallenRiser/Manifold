@@ -20,7 +20,7 @@ export default function ProbabilitiesBreakDecisionsSurvivePage() {
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-neural)" },
         ]}
         time="about 9 minutes"
         title={<>Probabilities break, decisions survive</>}

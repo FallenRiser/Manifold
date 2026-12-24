@@ -174,14 +174,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>A distance has units</>}
         intro={<>Every SVM on this track so far was handed features already on one scale, and it
           was never said why. This page is the why. The kernel compares points by distance, a
           distance adds up the features in whatever units they arrived in, and so whoever
           filled in the spreadsheet has been quietly choosing your model.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

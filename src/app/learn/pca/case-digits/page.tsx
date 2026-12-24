@@ -39,7 +39,7 @@ export default function CaseDigitsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "In the wild", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Case: compressing handwritten digits</>}
         intro={<>Time to run the whole pipeline on real data. The <code>load_digits</code> dataset is 1,797 handwritten

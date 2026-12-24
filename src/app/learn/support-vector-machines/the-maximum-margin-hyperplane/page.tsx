@@ -20,15 +20,13 @@ export default function MaxMarginHyperplanePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 12 minutes"
         title={<>The problem, written down</>}
         intro={<>Canonical form left us with a quantity worth maximising and a set of conditions to
           respect. Putting those two things on one line gives the optimisation problem that
           <em> is</em> the support vector machine — and a shape so well behaved that the rest of
           the track is mostly consequences of it.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

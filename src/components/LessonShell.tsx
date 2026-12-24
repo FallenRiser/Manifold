@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { trackOf } from "@/lib/families";
+import { glideCharts } from "@/lib/glide";
 
 // Shared lesson chrome for every track layout. Desktop: sticky sidebar +
 // content grid (styles live in globals.css under .lesson-shell). Mobile
@@ -19,7 +21,13 @@ export function LessonShell({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  const { family, opener } = trackOf(pathname);
+  const page = useRef<HTMLDivElement>(null);
+
   useEffect(() => setOpen(false), [pathname]);
+
+  // every chart on the page moves to its new values instead of jumping (lib/glide.ts)
+  useEffect(() => (page.current ? glideCharts(page.current) : undefined), []);
 
   useEffect(() => {
     if (!open) return;
@@ -35,9 +43,10 @@ export function LessonShell({
   }, [open]);
 
   return (
+    <div className="lesson-stage" data-fam={family} data-opener={opener || undefined}>
     <div className="lesson-shell">
       <aside className="lesson-aside">{sidebar}</aside>
-      <div style={{ maxWidth: 720, minWidth: 0 }}>{children}</div>
+      <div ref={page} className="lesson-page">{children}</div>
 
       <button
         type="button"
@@ -73,6 +82,7 @@ export function LessonShell({
           {sidebar}
         </div>
       </div>
+    </div>
     </div>
   );
 }

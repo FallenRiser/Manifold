@@ -8,14 +8,14 @@ export const metadata = {
     "Valiant's PAC framework turned 'this algorithm learns' into a provable statement by giving up on two impossible demands at once: perfect accuracy, and certainty. Both concessions are forced, and both are named in the acronym.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function PacPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Probably approximately correct</>}
         intro={<>The definition that turned machine learning into a mathematical subject. Its power comes from what
@@ -66,7 +66,7 @@ export default function PacPage() {
           accuracy and any confidence, and enough data exists.&rdquo;
         </p>
 
-        <Callout color={GRAY} title={<>The quantifier that does the most work</>}>
+        <Callout color={ORCHID} title={<>The quantifier that does the most work</>}>
           <strong>For every distribution <M>{String.raw`\mathcal D`}</M></strong>. The algorithm does not get to
           know the distribution, and must succeed on all of them — including adversarial ones designed against it.
           This is what makes PAC a <em>distribution-free</em> framework, and it&rsquo;s why the guarantees feel so
@@ -95,7 +95,7 @@ export default function PacPage() {
           answer to an NP-complete problem.
         </p>
 
-        <Proof title="a full PAC proof, end to end, for boolean conjunctions" color={GRAY}>
+        <Proof title="a full PAC proof, end to end, for boolean conjunctions" color={ORCHID}>
           <p>
             Let&rsquo;s prove something is PAC-learnable rather than just define it. Take{" "}
             <M>{String.raw`\mathcal H`}</M> = conjunctions over <M>d</M> boolean variables (literals may appear

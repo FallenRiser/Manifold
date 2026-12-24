@@ -29,8 +29,6 @@ export default function ExplorationSchedule() {
           spills never learns the doorway was fine. Fix <em>when</em> it explores, and the lottery mostly goes
           away.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -175,7 +173,7 @@ for label, kw in (("fixed  eps = 0.1  ", dict(eps=0.1)),
     print("%s : return %8.2f   delivered %5.1f%%   spills %.3f"
           % (label, r["ret"], r["delivered"] * 100, r["spills"]))`;
 
-const codeSweep = `# 10 seeds x 15000 episodes per schedule — precomputed in scripts/rl_capstone_cases.py.
+const codeSweep = `# 10 seeds x 15000 episodes per schedule: minutes in the browser, so precomputed.
 for label, (eps0, eps1) in [("fixed 0.1", (0.1, None)), ("0.5->0.01", (0.5, 0.01)),
                             ("0.3->0.01", (0.3, 0.01)), ("1.0->0.05", (1.0, 0.05))]:
     rets = [evaluate(lambda s: int(np.argmax(train("q", eps=eps0, eps_end=eps1, seed=sd)[s])),

@@ -20,15 +20,13 @@ export default function TheHelicopter() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 22 minutes"
         title={<>The helicopter: logistics as a system</>}
         intro={<>The fire is finished. The second system in this world is the helicopter, and its rules take about twenty
           lines: fly one cell, fill the bucket over the lake, drop the water anywhere else. What makes it hard is not
           the rules but the distances between things — where the water is, where the fire is, and how many fire ticks
           pass while you fetch one bucket. You will write it, prove it, fly it, and then measure where the time goes.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

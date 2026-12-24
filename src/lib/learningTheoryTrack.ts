@@ -3,7 +3,7 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 // Learning theory — the Tier-3 foundation that answers "why does any of this
 // work?". Built directly on the concentration strand of the Math Foundations
 // track (Hoeffding → union bound → uniform convergence), which was written as
-// the machinery for exactly these pages. Accent = gray --c-metrics (the
+// the machinery for exactly these pages. Accent = --c-theory (the
 // theory/pillar colour, PROJECT.md §10.1).
 //
 // Doctrine for this track: theory is opt-in and never a gate (§1). Each page's

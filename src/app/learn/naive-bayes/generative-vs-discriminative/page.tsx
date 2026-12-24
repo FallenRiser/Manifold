@@ -29,7 +29,7 @@ for c in (0, 1):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Generative vs discriminative</>}
         intro={<>Naive Bayes and logistic regression are often the first two classifiers you meet, and on the

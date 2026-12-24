@@ -16,7 +16,7 @@ export default function SoftmaxPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Softmax &amp; multinomial logistic regression</>}
         intro={<>

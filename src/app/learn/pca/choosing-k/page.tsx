@@ -23,7 +23,7 @@ export default function ChoosingKPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Choosing k in practice</>}
         intro={<>The honest answer to &ldquo;how many components?&rdquo; is &ldquo;it depends what you&rsquo;re

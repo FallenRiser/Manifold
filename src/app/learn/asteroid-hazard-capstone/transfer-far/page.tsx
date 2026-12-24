@@ -8,7 +8,7 @@ export const metadata = {
     "The final graduation: run the Playbook on a dataset from a field you may know nothing about — a Portuguese bank's telemarketing campaign. Cold domain research, categorical features to encode, and a different trap: a target leak hidden in the 'duration' column that only reading the data dictionary will catch.",
 };
 
-const BANK = "var(--bank-accent)";
+const BANK = "var(--good)";
 
 export default function TransferFarPage() {
   return (
@@ -22,8 +22,6 @@ export default function TransferFarPage() {
           domain-research method gets its true test, with no borrowed intuition to lean on. The trap here is{" "}
           <em>different</em> from NEO&rsquo;s, and only the discipline of reading the data dictionary will catch it.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

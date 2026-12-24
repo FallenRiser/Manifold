@@ -106,7 +106,7 @@ export const FAMILIES: Group[] = [
       { title: "Logistic regression", href: "/learn/logistic-regression" },
       { title: "k-Nearest Neighbors", href: "/learn/k-nearest-neighbors" },
       { title: "Naive Bayes", href: "/learn/naive-bayes" },
-      { title: "Support Vector Machines", href: "/learn/support-vector-machines", partial: true },
+      { title: "Support Vector Machines", href: "/learn/support-vector-machines" },
       { title: "Kernel methods" },
       { title: "Perceptron & online classifiers" },
       { title: "Multi-class strategies" },
@@ -204,7 +204,7 @@ export const PILLARS: Group[] = [
   },
   {
     name: "Model selection",
-    color: "var(--c-metrics)",
+    color: "var(--c-theory)",
     blurb: "Capacity, overfitting, and choosing among models.",
     tracks: [
       { title: "Estimation vs approximation error", href: "/learn/model-selection/approximation-vs-estimation" },
@@ -222,8 +222,8 @@ export const FOUNDATIONS: Group[] = [
     blurb: "Tier 0 — the maths under everything, built from scratch and linked when needed.",
     tracks: [
       { title: "Linear algebra", href: "/learn/math-foundations/vectors" },
-      { title: "Calculus & convex optimization", href: "/learn/math-foundations/derivatives" },
-      { title: "Probability", href: "/learn/math-foundations/random-variables" },
+      { title: "Calculus & convex optimization", href: "/learn/math-foundations/functions-and-growth" },
+      { title: "Probability", href: "/learn/math-foundations/counting" },
       { title: "Concentration inequalities", href: "/learn/math-foundations/markov-chebyshev" },
       { title: "Information theory", href: "/learn/math-foundations/entropy" },
     ],
@@ -234,15 +234,38 @@ export const FOUNDATIONS: Group[] = [
     blurb: "Is the number real? Intervals and tests, for the scores your models report.",
     tracks: [
       { title: "Sample and population", href: "/learn/statistical-inference" },
-      { title: "Normal, chi-squared & t" },
-      { title: "Confidence intervals" },
-      { title: "Hypothesis tests" },
-      { title: "Inference for model evaluation" },
+      { title: "Normal, chi-squared & t", href: "/learn/statistical-inference/the-standard-normal" },
+      { title: "Confidence intervals", href: "/learn/statistical-inference/what-95-means" },
+      { title: "Hypothesis tests", href: "/learn/statistical-inference/the-logic-of-a-test" },
+      { title: "Inference for model evaluation", href: "/learn/statistical-inference/two-models-one-test-set" },
+    ],
+  },
+  {
+    name: "Programming & algorithms",
+    color: "var(--c-metrics)",
+    blurb: "Read any code by hand, know what it costs, and know the structures underneath.",
+    tracks: [
+      { title: "Reading Python", href: "/learn/programming-and-algorithms" },
+      { title: "Stacks, queues, trees & hash tables", href: "/learn/programming-and-algorithms/stacks" },
+      { title: "Searching & sorting", href: "/learn/programming-and-algorithms/linear-and-binary-search" },
+      { title: "Graphs", href: "/learn/programming-and-algorithms/graphs-and-paths" },
+    ],
+  },
+  {
+    name: "Databases",
+    color: "var(--c-metrics)",
+    blurb: "Where your data lives before it's a table in memory, and how to ask for it.",
+    tracks: [
+      { title: "Designing the tables", href: "/learn/databases" },
+      { title: "Relational algebra & SQL", href: "/learn/databases/relational-algebra" },
+      { title: "Normal forms", href: "/learn/databases/functional-dependencies" },
+      { title: "Storage & indexes", href: "/learn/databases/file-organisation" },
+      { title: "Data warehouses" },
     ],
   },
   {
     name: "Learning theory",
-    color: "var(--c-metrics)",
+    color: "var(--c-theory)",
     blurb: "Tier 3 — the guarantees behind why learning works.",
     tracks: [
       { title: "Generalization: the central question", href: "/learn/learning-theory" },

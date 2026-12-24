@@ -9,7 +9,7 @@ export const metadata = {
     "Where domain knowledge enters the model. The four families of derived feature that repay the effort, the honest ROI against modern boosting, and the leakage each family invites.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const FAMILIES: { name: string; idea: string; examples: string; risk: string }[] = [
@@ -68,7 +68,7 @@ export default function FeatureEngineeringPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Preparing features", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Preparing features", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 9 minutes"
         title={<>Feature engineering</>}
         intro={<>The one part of the workflow where knowing something about the actual subject beats knowing
@@ -92,7 +92,7 @@ export default function FeatureEngineeringPage() {
           remain out of reach entirely.
         </p>
 
-        <Callout color={GRAY} title={<>The two things no model can engineer for itself</>}>
+        <Callout color={SKY} title={<>The two things no model can engineer for itself</>}>
           <strong>Information that isn&rsquo;t in the table</strong> — a distance-to-coast column computed from
           coordinates plus a coastline shapefile, a holiday calendar, a mapping from postcode to deprivation
           index. And <strong>aggregations across rows</strong> — a model sees one row at a time, so any summary
@@ -105,7 +105,7 @@ export default function FeatureEngineeringPage() {
         <div style={{ display: "grid", gap: 9, margin: "1.3rem 0" }}>
           {FAMILIES.map((f) => (
             <div key={f.name} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 15px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: GRAY, marginBottom: 3 }}>{f.name}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 3 }}>{f.name}</div>
               <div style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.55 }}>{f.idea}.</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}>{f.examples}</div>
               <div style={{ fontSize: 12, color: "var(--warn)", lineHeight: 1.5, marginTop: 3 }}>Watch: {f.risk}.</div>
@@ -157,7 +157,7 @@ export default function FeatureEngineeringPage() {
         </ol>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Chapter checkpoint · preparing features"
           questions={[
             {

@@ -27,14 +27,12 @@ export default function Pipeline() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 12 minutes"
         title={<>Plan, parameterise, code, test, train</>}
         intro={<>Three worlds in this track, one way of building each. This page lays out the five stages, and then
           does something tutorials rarely do: shows the real build log of the sailboat you have been running, including
           the version that learned nothing at all, and the number that sent us back each time.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

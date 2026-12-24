@@ -20,7 +20,7 @@ export default function CoupledClocks() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 22 minutes"
         title={<>Coupled clocks</>}
         intro={<>Nothing in this world runs at one speed. The helicopter acts every step, the fire moves every second
@@ -28,8 +28,6 @@ export default function CoupledClocks() {
           about where they meet: the order inside a single step, the one stream of dice they share, and the ratio between
           the fire&rsquo;s clock and the helicopter&rsquo;s — a single constant that turns out to be a difficulty dial as
           strong as the bucket and the drop.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

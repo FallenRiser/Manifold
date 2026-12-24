@@ -29,7 +29,7 @@ const DEEPEST = [
 
 export function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid var(--border)", marginTop: 0 }}>
+    <footer className="dark" style={{ background: "var(--panel)", color: "var(--ink)" }}>
       <div
         style={{
           maxWidth: 1080,
@@ -120,8 +120,8 @@ export function Footer() {
             maxWidth: 760,
           }}
         >
-          Set in <em>Instrument Serif</em>, <em>Bricolage Grotesque</em> and <em>Geist</em>, on a
-          risograph palette. Every figure is a hand-built SVG; every lab runs real mathematics in
+          Set in <em>Instrument Serif</em>, <em>Bricolage Grotesque</em> and <em>Geist</em>, in
+          bottle green and ten bright inks. Every figure is a hand-built SVG; every lab runs real mathematics in
           your browser — least squares, Lloyd&rsquo;s iterations, gradient descent and all. Every
           number quoted in the prose is reproduced by a script that runs the same code you can read.
         </p>
@@ -131,12 +131,10 @@ export function Footer() {
 }
 
 const colHead: React.CSSProperties = {
-  fontSize: 11,
-  fontWeight: 500,
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  color: "var(--muted)",
-  marginBottom: 11,
+  fontSize: 14.5,
+  fontWeight: 600,
+  color: "var(--ink)",
+  marginBottom: 9,
 };
 
 const colLink: React.CSSProperties = {

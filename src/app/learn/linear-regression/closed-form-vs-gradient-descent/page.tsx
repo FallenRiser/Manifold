@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { ClosedFormVsGDLab } from "@/components/labs/ClosedFormVsGDLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -47,7 +46,7 @@ export default function ClosedFormVsGDPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Closed-form vs gradient descent</>}
         intro={<>
@@ -138,7 +137,7 @@ export default function ClosedFormVsGDPage() {
           <DecisionBranch
             condition="p is large, N is huge, or the model is non-linear"
             action="Use gradient descent (or an adaptive variant)"
-            color="var(--c-fundamentals)"
+            color="var(--c-neural)"
           />
           <DecisionBranch
             condition="You need regularisation (Ridge / Lasso)"
@@ -162,11 +161,8 @@ export default function ClosedFormVsGDPage() {
           the same.
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             Interview-grade answer
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -212,23 +208,10 @@ export default function ClosedFormVsGDPage() {
           ]}
         />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/the-normal-equation" style={navLink}>
-            ← The normal equation
-          </Link>
-          <Link href="/learn/linear-regression/multiple-linear-regression" style={navLink}>
-            Next up · Multiple linear regression →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/the-normal-equation", label: <>← The normal equation</> }}
+          next={{ href: "/learn/linear-regression/multiple-linear-regression", label: <>Next up · Multiple linear regression →</> }}
+        />
       </div>
     </article>
   );
@@ -255,7 +238,7 @@ function TradeoffRow({
           label="Gradient descent"
           val={gd}
           highlight={winner === "gd"}
-          color="var(--c-fundamentals)"
+          color="var(--c-neural)"
         />
       </div>
       <div style={{ marginTop: 6, fontSize: 11.5, color: "var(--faint)" }}>
@@ -294,12 +277,4 @@ function DecisionBranch({ condition, action, color }: { condition: string; actio
 
 const compGrid: React.CSSProperties = { display: "grid", gridTemplateColumns: "1fr", gap: 10, margin: "1.4rem 0" };
 const decisionBox: React.CSSProperties = { background: "var(--canvas)", border: "1px solid var(--border-strong)", borderRadius: 12, padding: "4px 14px", margin: "1.4rem 0" };
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

@@ -50,8 +50,6 @@ export default function LinearModelsPage() {
         triumphant one would be: on this data, regularization <em>ties</em> plain OLS, and understanding why is
         the real lesson.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

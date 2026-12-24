@@ -25,8 +25,6 @@ export default function LinearFunctionApproximation() {
           of features. Linear sounds like a limitation. It is really a choice to put all the cleverness into the
           features and keep the learning simple enough to analyse — and it holds a surprise about what
           &ldquo;good features&rdquo; even means.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -138,7 +136,7 @@ Fourier            6   0.0079            1.4`}</CodeOutput>
         </div>
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: -6 }}>
           Best of a step-size sweep, 10,000 episodes each: polynomial at α = 5×10⁻⁴, Fourier at 5×10⁻⁵,
-          aggregation at 3×10⁻⁴. Reproduced by <code>scripts/fa_cases.py</code>.
+          aggregation at 3×10⁻⁴.
         </p>
 
         <p>

@@ -40,7 +40,7 @@ print("vars   (class,feature):\\n", nb.var_.round(3))`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Prior, likelihood, posterior</>}
         intro={<>The last page showed Bayes&rsquo; rule turning a generative model into a decision. Now let&rsquo;s

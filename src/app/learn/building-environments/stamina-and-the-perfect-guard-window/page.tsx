@@ -25,8 +25,6 @@ export default function StaminaAndParry() {
           what stops it. It is also what makes the shield a decision rather than a setting, and — through one number
           nobody expects to be load-bearing — it is what sets how often the agent is allowed to press a button. That
           number was measured, not chosen, and getting it wrong deletes a mechanic without any error message.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -27,7 +27,7 @@ const COUNTRIES: { name: string; cat: Category; gdp: number; happiness: number }
 const CATEGORIES: Category[] = ["Europe", "Asia", "Americas", "Africa"];
 const CAT_COLORS: Record<Category, string> = {
   Europe: "var(--brand)",
-  Asia: "var(--c-fundamentals)",
+  Asia: "var(--c-neural)",
   Americas: "var(--good)",
   Africa: "var(--bad)",
 };
@@ -224,7 +224,7 @@ export function CategoricalFeaturesLab() {
                 <CoeffRow label="intercept" val={THETA_OHE[0]} />
                 <CoeffRow label="GDP effect" val={THETA_OHE[1]} />
                 <CoeffRow label="Europe bonus" val={THETA_OHE[2]} color="var(--brand)" />
-                <CoeffRow label="Asia bonus" val={THETA_OHE[3]} color="var(--c-fundamentals)" />
+                <CoeffRow label="Asia bonus" val={THETA_OHE[3]} color="var(--c-neural)" />
                 <CoeffRow label="Americas bonus" val={THETA_OHE[4]} color="var(--good)" />
               </>
             ) : (

@@ -58,8 +58,6 @@ export default function ActivationsHub() {
         intro={<>Every course gives you the same table of curves and asks you to remember which is which. That table
           is the least useful thing about the subject. What you actually need is the ability to look at a stuck
           training run and name <em>which property</em> of your activation caused it.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

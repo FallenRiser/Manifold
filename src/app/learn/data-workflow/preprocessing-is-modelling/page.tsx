@@ -8,7 +8,7 @@ export const metadata = {
     "Every transform is an assumption you are adding to the model, whether or not you meant to. A catalogue of what each common preprocessing step actually claims about the world.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CLAIMS: { step: string; claim: string }[] = [
@@ -28,7 +28,7 @@ export default function PreprocessingIsModellingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Preparing features", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Preparing features", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 7 minutes"
         title={<>Preprocessing is modelling</>}
         intro={<>Preprocessing gets filed under plumbing — the tedious part before the interesting part. Every one
@@ -53,13 +53,13 @@ export default function PreprocessingIsModellingPage() {
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {CLAIMS.map((c) => (
             <div key={c.step} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 13px" }}>
-              <span className="font-display" style={{ fontSize: 12.5, fontWeight: 500, color: GRAY, flexShrink: 0, width: 148 }}>{c.step}</span>
+              <span className="font-display" style={{ fontSize: 12.5, fontWeight: 500, color: SKY, flexShrink: 0, width: 148 }}>{c.step}</span>
               <span style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>claims {c.claim}</span>
             </div>
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The one that surprises people</>}>
+        <Callout color={SKY} title={<>The one that surprises people</>}>
           <strong>PCA before fitting</strong> assumes the high-variance directions are the useful ones — and
           nothing guarantees that. The signal you need can sit in a low-variance direction and be discarded by a
           step that never looked at <em>y</em> at all. It is a perfectly good technique with a real assumption
@@ -69,7 +69,7 @@ export default function PreprocessingIsModellingPage() {
         </Callout>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={SKY}
           prompt={<>You bin a continuous <code>age</code> feature into five-year buckets before fitting a gradient-boosted tree. What have you most likely done to performance?</>}
           options={[
             "Improved it — binning reduces noise and prevents overfitting",

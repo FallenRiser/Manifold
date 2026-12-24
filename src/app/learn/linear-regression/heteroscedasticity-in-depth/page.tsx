@@ -127,7 +127,7 @@ export default function HeteroscedasticityInDepthPage() {
           corrections, with HC3 being the modern recommendation.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Why not always use robust SEs?</>}>
+        <Callout color="var(--c-neural)" title={<>Why not always use robust SEs?</>}>
           If robust standard errors protect against heteroscedasticity, why
             does OLS still default to the old ones? Because if the errors{" "}
             <em>are</em> actually homoscedastic, the classic standard errors are

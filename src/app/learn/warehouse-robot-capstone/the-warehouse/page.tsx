@@ -27,8 +27,6 @@ export default function TheWarehouse() {
           exactly what we are training against — the floor, the physics, where an episode starts and stops — and
           then check one number we thought we already knew: what a spill actually costs.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

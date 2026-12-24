@@ -24,8 +24,6 @@ export default function RedundancyPage() {
           others — new names for old facts. Finding them takes one correlation matrix and the discipline to read its
           extremes literally.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

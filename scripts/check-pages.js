@@ -20,6 +20,10 @@
 //       Every heading, paragraph and list style lives under .lesson in
 //       globals.css; without the wrapper the page compiles, renders, and shows
 //       every h2 as plain 16px body text. Three SVM pages shipped like that.
+//   R5  No script file name in anything a reader sees: they cannot open the
+//       file.  source="..." is exempt (it is never rendered), as is the
+//       "$ python scripts/..." first line of a pasted session, which CodeOutput
+//       drops.  One page is exempt: it asks the reader to run the trainer.
 //
 // Exit 0 = clean.  Exit 1 = violations, listed.
 const fs = require("fs");
@@ -87,6 +91,33 @@ for (const file of pages) {
       `R4  ${rel}  has a <LessonHeader> but no className="lesson" wrapper — its headings, ` +
         `paragraphs and lists will render unstyled.`
     );
+  }
+}
+
+// R5 covers components and content modules too, since their text reaches pages.
+const RUNS_THE_TRAINER = "src/app/learn/building-environments/the-training-loop/page.tsx";
+function tsx(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) tsx(p, out);
+    else if (e.name.endsWith(".tsx")) out.push(p);
+  }
+  return out;
+}
+const SCRIPT_FILES = new Set(fs.readdirSync(path.join(ROOT, "scripts"))); // so a pixel called `c1.py` is not one
+const blank = (m) => m.replace(/[^\n]/g, " "); // keeps line numbers right
+for (const file of tsx(path.join(ROOT, "src"))) {
+  const rel = path.relative(ROOT, file).split(path.sep).join("/");
+  if (rel === RUNS_THE_TRAINER) continue;
+  const seen = fs
+    .readFileSync(file, "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, blank)
+    .replace(/(^|[\s;,{}()])\/\/.*$/gm, blank)
+    .replace(/\bsource="[^"]*"/g, blank)
+    .replace(/`\$ (?:python|node) scripts\/.*$/gm, blank);
+  for (const m of seen.matchAll(/scripts\/\w+|\b\w+\.(?:py|mjs|js)\b/g)) {
+    if (!m[0].startsWith("scripts/") && !SCRIPT_FILES.has(m[0])) continue;
+    violations.push(`R5  ${rel}:${seen.slice(0, m.index).split("\n").length}  shows a reader "${m[0]}"`);
   }
 }
 

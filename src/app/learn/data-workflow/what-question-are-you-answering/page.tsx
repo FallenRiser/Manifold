@@ -8,7 +8,7 @@ export const metadata = {
     "Nobody asks for a model. They ask for a decision to come out better. Working backwards from the decision to the prediction is the step that determines whether anything downstream can possibly be useful.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CHAIN: { step: string; q: string; example: string }[] = [
@@ -43,7 +43,7 @@ export default function WhatQuestionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Before you model", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Before you model", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 7 minutes"
         title={<>What question are you answering?</>}
         intro={<>Nobody has ever actually wanted a model. They wanted a decision to come out better, and somebody
@@ -72,7 +72,7 @@ export default function WhatQuestionPage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {CHAIN.map((c, i) => (
             <div key={c.step} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: GRAY, flexShrink: 0, width: 18 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: SKY, flexShrink: 0, width: 18 }}>{i + 1}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)", marginBottom: 2 }}>{c.step}</div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.55 }}>{c.q}</div>
@@ -88,14 +88,14 @@ export default function WhatQuestionPage() {
           neither is recoverable from the data.
         </p>
 
-        <Callout color={GRAY} title={<>The test for whether you have finished this step</>}>
+        <Callout color={SKY} title={<>The test for whether you have finished this step</>}>
           You can state, in one sentence with no ML vocabulary in it, what will happen differently on a Tuesday
           because this model exists. If you cannot, you do not yet have a problem — you have a dataset and a
           hope.
         </Callout>
 
         <DecisionPoint
-          accent={GRAY}
+          accent={SKY}
           question={<>A hospital asks for a model to &ldquo;predict which patients will be readmitted within 30 days.&rdquo; Before touching the data, what is the highest-value question to ask them?</>}
           options={[
             {

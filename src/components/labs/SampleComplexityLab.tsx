@@ -34,7 +34,7 @@ export function SampleComplexityLab() {
   const [log10M, setLog10M] = useState(3);   // |H| = 10^3
   const [delta, setDelta] = useState(0.05);
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const REAL = "var(--ink)";
   const AGN = "var(--brand-2)";
 

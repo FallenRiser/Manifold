@@ -14,7 +14,7 @@ export default function KRRHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: KRR_DONE >= KRR_TOTAL ? `Complete · ${KRR_TOTAL} pages` : `In progress · ${KRR_DONE} of ${KRR_TOTAL} pages`, color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: KRR_DONE >= KRR_TOTAL ? `Complete · ${KRR_TOTAL} pages` : `In progress · ${KRR_DONE} of ${KRR_TOTAL} pages`, color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Bending ridge regression</>}
         intro={<>
@@ -22,8 +22,6 @@ export default function KRRHubPage() {
         features you hand-build). Kernel ridge keeps every good property of ridge and gains the ability to fit
         <em> any</em> smooth curve, through one elegant move: replace dot products with a <strong>kernel</strong>.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

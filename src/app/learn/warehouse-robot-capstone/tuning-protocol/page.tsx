@@ -28,8 +28,6 @@ export default function TuningProtocol() {
           easiest to lie to yourself — a knob that &ldquo;fixed it&rdquo; on the run you happened to watch may have
           done nothing at all. This page is the protocol that keeps tuning honest, and it closes the act.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -151,7 +149,7 @@ export default function TuningProtocol() {
           </table>
         </div>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: "-0.4rem" }}>
-          10 seeds, 15,000 episodes, greedy evaluation on seed 999. From <code>rl_capstone_cases.py</code>.
+          10 seeds, 15,000 episodes, greedy evaluation on seed 999.
         </p>
         <p>
           <strong>21.10 against the oracle&rsquo;s 21.21, on every seed, with zero failures.</strong> This is a real

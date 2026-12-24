@@ -29,8 +29,6 @@ export default function TheStepSize() {
           knob, the learning rate, turns out to be the difference between an agent that converges and one that
           never does.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -152,8 +150,8 @@ export default function TheStepSize() {
   );
 }
 
-const codeSweep = `# Produced by scripts/rl_capstone_cases.py (10 seeds x 15000 episodes is minutes
-# in the browser, so this table is precomputed; the loop is the one below).
+const codeSweep = `# 10 seeds x 15000 episodes is minutes in the browser, so this table is
+# precomputed; the loop is the one below.
 for alpha in (0.02, 0.10, 0.30, 0.60, 1.00):
     rets = []
     for seed in range(10):

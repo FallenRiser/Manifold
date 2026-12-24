@@ -11,14 +11,14 @@ export const metadata = {
     "A convex function has a single valley and no traps — which is why convex losses are the ones we can optimize with confidence. The test is simple: the chord between any two points never dips below the curve.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ConvexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>Convex sets &amp; convex functions</>}
         intro={<>Why can we trust gradient descent on some problems and not others? The dividing line is convexity. A
@@ -40,14 +40,14 @@ export default function ConvexityPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>For the double-well (non-convex) function, will you be able to find two points whose chord dips
             <em> below</em> the curve?</>}
           options={["Yes, easily", "No, chords always stay above", "Only if the points are identical"]}
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>On the convex parabola, drag the two points anywhere — can you ever get the chord to dip below?
             Switch to the non-convex double-well and try again.</>}
           insight={<>On the convex curve the chord is always on or above it, no matter where you drag. On the
@@ -73,7 +73,7 @@ export default function ConvexityPage() {
           tells you how much to trust its training.
         </p>
 
-        <Callout color={AMBER} title={<>The practical upshot</>}>
+        <Callout color={LIME} title={<>The practical upshot</>}>
           When you can <em>formulate</em> a problem convexly — a well-chosen loss, a convex surrogate for a nasty
           objective — you buy certainty: one minimum, reachable by descent, no restarts needed. Half of classical ML
           is the search for convex formulations of problems that look hopeless at first. It&rsquo;s worth a lot.

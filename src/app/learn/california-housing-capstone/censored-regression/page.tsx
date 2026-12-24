@@ -22,8 +22,6 @@ export default function CensoredRegressionPage() {
         OLS treats &ldquo;5.0&rdquo; as the truth, so it under-estimates every relationship. <strong>Fix:</strong> a model whose
         likelihood <em>knows</em> 5.0 is only a lower bound on those blocks&rsquo; real value.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

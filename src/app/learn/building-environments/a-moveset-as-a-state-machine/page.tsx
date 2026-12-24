@@ -26,8 +26,6 @@ export default function MovesetStateMachine() {
           <em>data</em>, not code. Five rows in a table, each a list of segments. That choice is why the world has a
           curriculum, a difficulty dial, a three-dimensional renderer and a TypeScript port — none of which were
           planned, all of which fell out of the table.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -214,8 +212,8 @@ export default function MovesetStateMachine() {
           </li>
           <li>
             <strong>A port that can be checked.</strong> Five rows of numbers are easy to copy into TypeScript exactly;
-            five hundred lines of special-cased animation code are not. That is why{" "}
-            <code>boss_port_check.mjs</code> can report agreement to 5&times;10<sup>&minus;13</sup> instead of
+            five hundred lines of special-cased animation code are not. That is why
+            the comparison can report agreement to 5&times;10<sup>&minus;13</sup> instead of
             &ldquo;looks about right&rdquo;.
           </li>
         </ul>

@@ -28,8 +28,6 @@ export default function QLearning() {
           transition model. Our robot cannot. It can only <em>act and observe</em>. This is the page where it stops
           being told the answer and starts learning it — and, remarkably, reaches the same ceiling.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

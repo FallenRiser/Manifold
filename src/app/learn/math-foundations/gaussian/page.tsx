@@ -8,14 +8,14 @@ export const metadata = {
     "The normal distribution is the default model for noise and measurements — not by accident, but because the central limit theorem funnels sums toward it. Its shape, its rules, and its multivariate form all show up across ML.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GaussianPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Probability", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Probability", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>The Gaussian, up close</>}
         intro={<>No distribution earns more attention than the Gaussian — the bell curve. It&rsquo;s the default model
@@ -67,7 +67,7 @@ export default function GaussianPage() {
           linear discriminant analysis, and Kalman filters are all built on this object.
         </p>
 
-        <Callout color={AMBER} title={<>A caution worth keeping</>}>
+        <Callout color={LIME} title={<>A caution worth keeping</>}>
           The Gaussian is so convenient that it&rsquo;s over-assumed. Real data is often skewed or heavy-tailed —
           financial returns, wealth, waiting times — where extreme events are far more likely than a bell predicts.
           Modelling such data as Gaussian systematically underestimates risk. Reach for it as a default, but check

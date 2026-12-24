@@ -43,8 +43,6 @@ export default function HypothesesPage() {
           looking; now we convert each into one quick numeric check and record the verdict — including the ones that come
           back &ldquo;not quite.&rdquo;
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

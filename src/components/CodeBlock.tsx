@@ -110,254 +110,79 @@ export function CodeBlock({
   }
 
   return (
-    <div
-      style={{
-        background: "color-mix(in srgb, var(--surface) 70%, transparent)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        border: "1px solid color-mix(in srgb, var(--border-strong) 60%, transparent)",
-        borderRadius: 14,
-        overflow: "hidden",
-        margin: "1.8rem 0",
-        fontSize: 13.5,
-        boxShadow: "0 10px 40px -10px rgba(0,0,0,0.1)",
-      }}
-    >
-      {/* ── Header bar ─────────────────────────────────────────────── */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "stretch",
-          borderBottom: "1px solid color-mix(in srgb, var(--border-strong) 60%, transparent)",
-          background: "color-mix(in srgb, var(--canvas) 50%, transparent)",
-          gap: 0,
-        }}
-      >
+    <div className="code">
+      <div className="code-head">
         {hasTwo ? (
-          TABS.map((label, i) => (
-            <button
-              key={label}
-              id={`code-tab-${i}`}
-              onClick={() => setTab(i as 0 | 1)}
-              style={{
-                background: "none",
-                border: "none",
-                borderBottom: tab === i ? "2px solid var(--brand)" : "2px solid transparent",
-                cursor: "pointer",
-                padding: "9px 18px 8px",
-                fontSize: 13,
-                fontWeight: tab === i ? 600 : 400,
-                color: tab === i ? "var(--brand)" : "var(--muted)",
-                fontFamily: "var(--font-sans, sans-serif)",
-                transition: "color 0.15s, border-color 0.15s",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {label}
-            </button>
-          ))
+          <div className="code-tabs" role="tablist" style={{ ["--tab" as string]: tab }}>
+            {TABS.map((label, i) => (
+              <button key={label} id={`code-tab-${i}`} role="tab" aria-selected={tab === i} onClick={() => setTab(i as 0 | 1)}>
+                {label}
+              </button>
+            ))}
+          </div>
         ) : (
-          <span
-            style={{
-              padding: "9px 18px 8px",
-              fontSize: 13,
-              fontWeight: 500,
-              color: "var(--muted)",
-              fontFamily: "var(--font-sans, sans-serif)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Example
-          </span>
+          <span className="code-name">Example</span>
         )}
 
-        {/* Spacer + right-side controls */}
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, padding: "0 14px" }}>
+        <div className="code-actions">
           {dirty && !editing && (
-            <button
-              onClick={() => setDraft(original)}
-              title="Restore the original code"
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                fontSize: 11.5,
-                color: "var(--faint)",
-                fontFamily: "var(--font-sans, sans-serif)",
-                whiteSpace: "nowrap",
-                padding: 0,
-              }}
-            >
+            <button className="code-quiet" onClick={() => setDraft(original)} title="Restore the original code">
               Reset code
             </button>
           )}
-          <button
-            onClick={() => setEditing((e) => !e)}
-            style={{
-              background: editing ? "color-mix(in srgb, var(--brand) 12%, transparent)" : "color-mix(in srgb, var(--surface) 40%, transparent)",
-              border: editing ? "1px solid color-mix(in srgb, var(--brand) 45%, transparent)" : "1px solid color-mix(in srgb, var(--border) 60%, transparent)",
-              borderRadius: 7,
-              cursor: "pointer",
-              padding: "4px 11px",
-              fontSize: 12,
-              fontWeight: 500,
-              color: editing ? "var(--brand)" : "var(--muted)",
-              fontFamily: "var(--font-sans, sans-serif)",
-              transition: "all 0.2s",
-              whiteSpace: "nowrap",
-            }}
-          >
+          <button className="code-quiet" onClick={() => setEditing((e) => !e)} aria-pressed={editing}>
             {editing ? "Done" : "Edit"}
           </button>
-          {canRun && (
-            <button
-              onClick={handleRun}
-              disabled={running}
-              style={{
-                background: running ? "color-mix(in srgb, var(--muted) 50%, transparent)" : "color-mix(in srgb, var(--good) 85%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--good) 20%, transparent)",
-                borderRadius: 7,
-                cursor: running ? "not-allowed" : "pointer",
-                padding: "4px 14px",
-                fontSize: 12,
-                fontWeight: 600,
-                color: "var(--surface)",
-                fontFamily: "var(--font-sans, sans-serif)",
-                transition: "all 0.2s",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {status === "loading" ? "Loading Python…" : status === "running" ? "Running…" : "▶ Run"}
-            </button>
-          )}
-
-          <span
-            style={{
-              fontFamily: "ui-monospace, monospace",
-              fontSize: 11,
-              color: "var(--faint)",
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-            }}
-          >
-            {language}
-          </span>
-          <button
-            id="code-copy-btn"
-            onClick={handleCopy}
-            style={{
-              background: copied ? "color-mix(in srgb, var(--good) 15%, transparent)" : "color-mix(in srgb, var(--surface) 40%, transparent)",
-              border: copied ? "1px solid var(--good)" : "1px solid color-mix(in srgb, var(--border) 60%, transparent)",
-              borderRadius: 7,
-              cursor: "pointer",
-              padding: "4px 11px",
-              fontSize: 12,
-              fontWeight: 500,
-              color: copied ? "var(--good)" : "var(--muted)",
-              fontFamily: "var(--font-sans, sans-serif)",
-              transition: "all 0.2s",
-              whiteSpace: "nowrap",
-            }}
-          >
+          <button id="code-copy-btn" className="code-quiet" onClick={handleCopy}>
             {copied ? "✓ Copied" : "Copy"}
           </button>
+          {canRun ? (
+            <button className="btn btn-main code-run" onClick={handleRun} disabled={running}>
+              {status === "loading" ? "Loading Python…" : status === "running" ? "Running…" : "Run"}
+            </button>
+          ) : (
+            <span className="code-lang">{language}</span>
+          )}
         </div>
       </div>
 
-      {/* ── Code body ───────────────────────────────────────────────── */}
-      <div style={{ position: "relative", display: "flex", overflow: "hidden", minHeight: 100 }}>
-        <div
-          aria-hidden
-          style={{
-            flexShrink: 0,
-            userSelect: "none",
-            textAlign: "right",
-            padding: "16px 10px 16px 16px",
-            fontSize: 13.5,
-            lineHeight: "1.72",
-            color: "var(--faint)",
-            fontFamily: "var(--font-geist-mono, ui-monospace, monospace)",
-            borderRight: "1px solid color-mix(in srgb, var(--border) 60%, transparent)",
-            background: "transparent",
-            zIndex: 1,
-          }}
-        >
+      <div className="code-body">
+        <div aria-hidden className="code-lines">
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i}>{i + 1}</div>
           ))}
         </div>
-
         <div style={{ position: "relative", flex: 1, minWidth: 0, display: "flex" }}>
           {editing ? (
             <textarea
+              className="code-text"
               value={code}
               onChange={(e) => setDraft(e.target.value)}
               autoFocus
               spellCheck={false}
               aria-label="Edit code"
-              style={{
-                margin: 0,
-                padding: "16px 20px 16px 14px",
-                fontSize: 13.5,
-                lineHeight: "1.72",
-                fontFamily: "var(--font-geist-mono, ui-monospace, monospace)",
-                color: "var(--ink)",
-                flex: 1,
-                width: "100%",
-                minHeight: `${lineCount * 1.72 + 2.5}em`,
-                background: "color-mix(in srgb, var(--brand) 3%, transparent)",
-                border: "none",
-                outline: "none",
-                resize: "vertical",
-                tabSize: 2,
-                whiteSpace: "pre",
-              }}
+              style={{ minHeight: `${lineCount * 1.72 + 2.5}em` }}
             />
           ) : (
-            <pre
-              style={{
-                margin: 0,
-                padding: "16px 20px 16px 14px",
-                fontSize: 13.5,
-                lineHeight: "1.72",
-                fontFamily: "var(--font-geist-mono, ui-monospace, monospace)",
-                color: "var(--ink)",
-                flex: 1,
-                overflow: "auto",
-                width: "100%",
-                background: "transparent",
-                tabSize: 2,
-              }}
-            >
+            <pre className="code-text" key={tab}>
               <code className="sh-block" dangerouslySetInnerHTML={{ __html: highlighted }} />
             </pre>
           )}
         </div>
       </div>
 
-      {/* ── Output panel (only after a run) ─────────────────────────── */}
       {(output || status === "error") && (
-        <div
-          style={{
-            background: "color-mix(in srgb, var(--canvas) 70%, transparent)",
-            borderTop: "1px solid color-mix(in srgb, var(--border) 60%, transparent)",
-            padding: "11px 14px",
-            fontFamily: "ui-monospace, monospace",
-            fontSize: 12.5,
-            maxHeight: 260,
-            overflowY: "auto",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--muted)", fontFamily: "var(--font-display, sans-serif)", letterSpacing: "0.02em" }}>
-              <span style={{ width: 7, height: 7, borderRadius: "50%", background: status === "error" ? "var(--bad)" : "var(--good)" }} />
+        <div className="code-out">
+          <div className="code-out-head">
+            <span>
+              <i style={{ background: status === "error" ? "var(--bad)" : "var(--good)" }} />
               output
             </span>
-            <button onClick={() => { setOutput(""); setStatus("idle"); }} style={{ background: "none", border: "none", color: "var(--faint)", cursor: "pointer", fontSize: 10 }}>
+            <button className="code-quiet" onClick={() => { setOutput(""); setStatus("idle"); }}>
               Clear
             </button>
           </div>
-          <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: status === "error" ? "var(--bad)" : "var(--ink)" }}>
+          <pre style={{ color: status === "error" ? "var(--bad)" : "var(--ink)" }}>
             {output || (status === "error" ? "Error running code." : "")}
           </pre>
         </div>

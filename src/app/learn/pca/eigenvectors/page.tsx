@@ -62,7 +62,7 @@ export default function EigenvectorsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Eigenvectors: the axes of the cloud</>}
         intro={<>We want the direction that maximises <M>{String.raw`v^\top\Sigma v`}</M>. The answer isn&rsquo;t

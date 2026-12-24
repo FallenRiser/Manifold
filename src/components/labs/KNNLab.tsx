@@ -119,5 +119,5 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function chip(active: boolean): React.CSSProperties {
-  return { fontSize: 12, width: 26, height: 26, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-classification)" : "var(--border-strong)"}`, background: active ? "var(--c-classification)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 12, width: 26, height: 26, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-classification)" : "var(--border-strong)"}`, background: active ? "var(--c-classification)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

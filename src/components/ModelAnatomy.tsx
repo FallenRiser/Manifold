@@ -20,27 +20,11 @@ export function ModelAnatomy({
     ["Optimiser", optimiser],
   ];
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-        gap: 1,
-        background: `color-mix(in srgb, ${accent} 20%, var(--border))`,
-        border: `1px solid color-mix(in srgb, ${accent} 20%, var(--border))`,
-        borderRadius: 12,
-        overflow: "hidden",
-        margin: "1.5rem 0",
-      }}
-    >
+    <div className="anatomy" style={{ ["--ask" as string]: accent }}>
       {cells.map(([label, value]) => (
-        <div key={label} style={{ background: "var(--surface)", padding: "11px 14px" }}>
-          <div
-            className="font-display"
-            style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: accent, marginBottom: 4 }}
-          >
-            {label}
-          </div>
-          <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.5 }}>{value}</div>
+        <div key={label}>
+          <div className="anatomy-label">{label}</div>
+          <div className="anatomy-value">{value}</div>
         </div>
       ))}
     </div>

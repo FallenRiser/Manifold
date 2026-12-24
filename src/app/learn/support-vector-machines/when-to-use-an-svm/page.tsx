@@ -88,7 +88,7 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 14 minutes"
         title={<>When to use an SVM</>}
         intro={<>Nineteen pages built the SVM from a single idea, a boundary with room to spare, up
@@ -96,7 +96,6 @@ export default function Page() {
           meet in practice, rare classes and data too large for an exact kernel, and then collects
           the track&apos;s measurements into a checklist for deciding when an SVM is the right
           model to reach for.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

@@ -12,13 +12,13 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const GREY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 
 export default function WhyAveragingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: GREY }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
         time="about 8 minutes"
         title={<>Why averaging works</>}
         intro={<>
@@ -74,7 +74,7 @@ export default function WhyAveragingPage() {
           <CorrelatedVarianceLab />
         </LabFrame>
 
-        <Callout color={GREY} title={<>The trade-off, made exact</>}>
+        <Callout color={SKY} title={<>The trade-off, made exact</>}>
           The random-subspace knob <M>{String.raw`m`}</M> lowers <M>{String.raw`\rho`}</M> — good, it lowers the
           floor — but it also raises each tree&rsquo;s own variance <M>{String.raw`\sigma^2`}</M> a little (weaker
           trees). The optimum <M>{String.raw`m`}</M> minimises the product <M>{String.raw`\rho\sigma^2`}</M>, not{" "}

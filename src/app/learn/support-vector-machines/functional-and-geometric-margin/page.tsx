@@ -20,15 +20,13 @@ export default function FunctionalGeometricMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 11 minutes"
         title={<>Two things called the margin</>}
         intro={<>The last page said the SVM picks the boundary with the most room around it. To
           turn that into something a solver can maximise you have to say what &ldquo;room&rdquo;
           means as a number — and the obvious first attempt is not a distance at all. It can be
           made to say almost anything you like without the boundary moving an inch.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

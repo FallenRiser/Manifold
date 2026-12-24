@@ -39,7 +39,7 @@ export default function WhenToUseItPage() {
         <div style={grid2}>
           <CompareCard title="Linear Regression" color="var(--brand)"
             body="Outputs exact coefficients ('If you lower the price by $1, sales increase by 14 units'). Extrapolates gracefully beyond the training data bounds. Requires heavy feature engineering and careful assumption checking." />
-          <CompareCard title="Random Forest / XGBoost" color="var(--c-fundamentals)"
+          <CompareCard title="Random Forest / XGBoost" color="var(--c-neural)"
             body="A black box. Cannot give you an exact coefficient. Terribly at extrapolating (trees predict flat lines outside training data). Handles non-linearities and missing data automatically without you thinking about it." />
         </div>
 

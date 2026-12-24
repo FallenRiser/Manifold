@@ -361,8 +361,8 @@ export default function HousePricesCasePage() {
           ]} />
         </Phase>
 
-        <div style={callout}>
-          <div className="font-display" style={{ fontSize: 15, fontWeight: 600, color: "var(--warn)", marginBottom: 6 }}>
+        <div className="note" style={{ background: "var(--field-warn)" }}>
+          <div className="note-title" style={{ color: "var(--warn)" }}>
             Case B complete — diagnostics drive the work
           </div>
           <p style={{ margin: 0, color: "var(--ink)", fontSize: 14.5, lineHeight: 1.65 }}>
@@ -414,10 +414,9 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
 
 const pp: React.CSSProperties = { margin: "0 0 10px", fontSize: 15, color: "var(--muted)", lineHeight: 1.65 };
 const ul: React.CSSProperties = { margin: "0 0 4px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
-const stepBadge: React.CSSProperties = { display: "inline-block", background: "var(--brand)", color: "white", fontSize: 11, fontWeight: 500, letterSpacing: "0.05em", textTransform: "uppercase", padding: "3px 9px", borderRadius: 6 };
+const stepBadge: React.CSSProperties = { display: "inline-block", background: "var(--brand)", color: "var(--surface)", fontSize: 11, fontWeight: 500, letterSpacing: "0.05em", textTransform: "uppercase", padding: "3px 9px", borderRadius: 6 };
 const resultGrid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, margin: "1.4rem 0 0.4rem" };
 
-const callout: React.CSSProperties = { background: "color-mix(in srgb, var(--warn) 9%, var(--surface))", border: "1px solid color-mix(in srgb, var(--warn) 24%, var(--border))", borderRadius: 12, padding: "16px 18px", margin: "2.2rem 0 0" };
 
 const cmpTable: React.CSSProperties = { border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", margin: "1.2rem 0 0.4rem" };
 const cmpRow: React.CSSProperties = { display: "grid", gridTemplateColumns: "1.1fr 1fr 1fr", borderTop: "1px solid var(--border)" };

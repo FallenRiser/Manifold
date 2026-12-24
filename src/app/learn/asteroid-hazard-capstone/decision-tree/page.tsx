@@ -63,8 +63,6 @@ export default function DecisionTreePage() {
           can bend — it carves the feature space into axis-aligned boxes — so it&rsquo;s the natural next rung. But that
           same flexibility is a loaded gun, and this page is really about learning to see it go off.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

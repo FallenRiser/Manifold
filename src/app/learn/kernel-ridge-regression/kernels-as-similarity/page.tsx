@@ -10,7 +10,7 @@ export const metadata = {
 
 // RBF kernel k = exp(-gamma * r^2) as a function of distance r, for three widths.
 // Analytic and rounded at module scope — no invented data.
-const GAMMAS = [{ g: 3, c: "var(--c-regression)" }, { g: 12, c: "var(--c-classification)" }, { g: 40, c: "var(--c-fundamentals)" }];
+const GAMMAS = [{ g: 3, c: "var(--c-regression)" }, { g: 12, c: "var(--c-classification)" }, { g: 40, c: "var(--c-neural)" }];
 const RS = Array.from({ length: 61 }, (_, i) => i / 60);
 const W = 360, H = 190, padL = 30, padB = 26, padT = 12, padR = 12;
 const px = (r: number) => Math.round((padL + r * (W - padL - padR)) * 100) / 100;
@@ -88,7 +88,7 @@ export default function KernelsAsSimilarityPage() {
             <text x={px(0.02)} y={py(0.98) + 2} fontSize={8.5} fill="var(--faint)">k = 1 (identical)</text>
             <text x={px(0.55)} y={py(Math.exp(-3 * 0.55 * 0.55)) - 5} fontSize={9} fill="var(--c-regression)">γ = 3 (wide)</text>
             <text x={px(0.34)} y={py(Math.exp(-12 * 0.34 * 0.34)) - 5} fontSize={9} fill="var(--c-classification)">γ = 12</text>
-            <text x={px(0.18)} y={py(Math.exp(-40 * 0.18 * 0.18)) - 5} fontSize={9} fill="var(--c-fundamentals)">γ = 40 (narrow)</text>
+            <text x={px(0.18)} y={py(Math.exp(-40 * 0.18 * 0.18)) - 5} fontSize={9} fill="var(--c-neural)">γ = 40 (narrow)</text>
             <text x={W / 2} y={H - 4} fontSize={9} fill="var(--faint)" textAnchor="middle">distance ‖x − z‖ →</text>
           </svg>
           <figcaption style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 8, lineHeight: 1.55 }}>

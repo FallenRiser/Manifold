@@ -27,8 +27,6 @@ export default function GeneralisationNotStorage() {
         intro={<>A table is a filing cabinet: one drawer per state, and opening one tells you nothing about the
           others. The fix is not a bigger cabinet. It is to stop filing and start <em>computing</em> — and the
           moment you do, a single visit starts changing the estimates of states you have never been to.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

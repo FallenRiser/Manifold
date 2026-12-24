@@ -23,8 +23,6 @@ export default function TheThroughline() {
         intro={<>Twenty-three pages ago the only change was that a table would not fit. Everything since —
           generalisation, the dials, the biased destination, the divergence, and the two engineering tricks that
           made deep RL work — followed from that one substitution.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -10,14 +10,14 @@ export const metadata = {
     "Hoeffding covers one hypothesis. To cover all of them at once you pay a union bound — and because the price enters through a logarithm, searching a thousand hypotheses costs far less than you'd fear, but never nothing.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function UnionBoundPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Generalization", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Generalization", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>The union bound argument</>}
         intro={<>The previous page left us stuck: the guarantee we have covers a hypothesis fixed in advance, and the
@@ -59,7 +59,7 @@ export default function UnionBoundPage() {
           wildly correlated with each other.
         </p>
 
-        <Proof title="uniform convergence over a finite class, start to finish" color={GRAY}>
+        <Proof title="uniform convergence over a finite class, start to finish" color={ORCHID}>
           <p>
             Let <M>{String.raw`\mathcal H = \{h_1, \dots, h_M\}`}</M> be finite, with{" "}
             <M>{String.raw`M = |\mathcal H|`}</M>, and let 0/1 loss be our loss. Define the bad event for a single
@@ -109,7 +109,7 @@ export default function UnionBoundPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Hold n fixed and drag M from 1 to a million. Then drop n to a few hundred and drag M again — watch when the curve crosses into the red.</>}
           insight={<>Going from 1 hypothesis to 1,000,000 multiplies the error bar by only about ×2.6 — a logarithm is a very forgiving price. But it never stops growing, and with a small n the bound climbs past 0.5, at which point it &ldquo;guarantees&rdquo; a coin flip. A bound above 0.5 on a binary problem is <strong>vacuous</strong>: technically true, and worth nothing.</>}
         >
@@ -126,7 +126,7 @@ export default function UnionBoundPage() {
           gets touched once.
         </p>
 
-        <Callout color={GRAY} title={<>The trap this formalizes</>}>
+        <Callout color={ORCHID} title={<>The trap this formalizes</>}>
           &ldquo;We tried a few thresholds on the test set and picked the best&rdquo; is a union bound over
           thresholds — usually harmless, since <M>{String.raw`\ln M`}</M> is small. &ldquo;We ran a neural
           architecture search over 50,000 configurations and reported the winner&rsquo;s test score&rdquo; is a union

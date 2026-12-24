@@ -40,7 +40,7 @@ export default function PipelinesLeakagePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Pipelines, scaling &amp; leakage</>}
         intro={<>

@@ -21,7 +21,7 @@ export default function OvrOvoPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>One-vs-rest &amp; one-vs-one</>}
         intro={<>

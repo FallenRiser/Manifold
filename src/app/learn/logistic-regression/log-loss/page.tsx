@@ -16,7 +16,7 @@ export default function LogLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Log loss</>}
         intro={<>

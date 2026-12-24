@@ -13,7 +13,7 @@ export default function TheSigmoidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>The sigmoid</>}
         intro={<>

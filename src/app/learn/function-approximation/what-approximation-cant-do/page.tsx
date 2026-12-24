@@ -26,8 +26,6 @@ export default function WhatApproximationCantDo() {
         intro={<>Dropping the table bought a great deal: continuous states, generalisation, and a network that
           invents its own features. It did not buy everything, and the gaps are precise enough to name — each one
           is a door into another track.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

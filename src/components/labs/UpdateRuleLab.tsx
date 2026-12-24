@@ -134,7 +134,7 @@ export function UpdateRuleLab() {
         <TermPill
           label="α"
           desc="Learning rate — how big a step to take"
-          color="var(--c-fundamentals)"
+          color="var(--c-neural)"
           active={highlight === "alpha"}
           onHover={() => setHighlight("alpha")}
           onLeave={() => setHighlight(null)}
@@ -371,7 +371,7 @@ export function UpdateRuleLab() {
                   >
                     {s.dm.toFixed(3)}
                   </td>
-                  <td style={{ padding: "2px 8px", textAlign: "right", color: "var(--c-fundamentals)" }}>
+                  <td style={{ padding: "2px 8px", textAlign: "right", color: "var(--c-neural)" }}>
                     {(s.alpha * s.dm).toFixed(3)}
                   </td>
                   <td

@@ -21,15 +21,13 @@ export default function TheBrief() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 13 minutes"
         title={<>The brief: reach an upwind mark</>}
         intro={<>This chapter builds the sailboat from nothing, and it starts where every environment should: with no
           code at all. Before a single constant, you need to know what the task is, why this task, and what you are
           going to measure. Every one of those is a decision, and every decision here comes with the reason it was
           made.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

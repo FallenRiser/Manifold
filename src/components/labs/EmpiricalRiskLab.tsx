@@ -51,7 +51,7 @@ export function EmpiricalRiskLab() {
   const [seed, setSeed] = useState(1);
   const [many, setMany] = useState(false);
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
 
   // Hoeffding's two-sided 95% band for ONE hypothesis, and the union-bound band
   // that would be honest if you searched M of them.

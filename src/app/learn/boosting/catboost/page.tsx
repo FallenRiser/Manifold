@@ -14,7 +14,7 @@ export default function CatBoostPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Categorical features: CatBoost &amp; ordered boosting</>}
         intro={<>

@@ -27,8 +27,6 @@ export default function FromLinearToANetwork() {
           someone to pick the groups, tile coding to pick the widths, Fourier to pick the frequencies. This
           chapter hands that job to the approximator — which is the whole content of the phrase{" "}
           <em>deep reinforcement learning</em>.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -126,7 +124,7 @@ what the network drew, every 100th state:
         <h2>The bill arrives immediately</h2>
         <p>
           Before declaring networks the winner, run the obvious next experiment — make it bigger — and watch what
-          happens to the <em>spread</em> across three seeds (<code>scripts/fa_cases.py ch5</code>):
+          happens to the <em>spread</em> across three seeds:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

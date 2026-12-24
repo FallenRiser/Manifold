@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BandShape } from "./BandShape";
+import { fieldOf } from "@/lib/families";
 
 // Shared lesson-page primitives (PROJECT.md §10.5). Every lesson page uses these
 // instead of copy-pasted inline styles, so global design changes are one-file edits.
@@ -9,7 +11,7 @@ export function Chip({ color, children }: { color: string; children: React.React
       style={{
         display: "inline-flex",
         alignItems: "center",
-        background: `color-mix(in srgb, ${color} 13%, var(--surface))`,
+        background: fieldOf(color),
         color,
         fontSize: 12,
         padding: "3px 10px",
@@ -21,40 +23,36 @@ export function Chip({ color, children }: { color: string; children: React.React
   );
 }
 
+// The band every lesson opens on. Colour, height and the drawing all come from the track (data-fam,
+// data-opener and the slug, set by LessonShell), so a page only supplies its words. On a track's
+// opening page the band holds the introduction too; inside the track it is shorter and the
+// introduction becomes the first thing you read under it.
 export function LessonHeader({
   chips,
   time,
   title,
   intro,
-  titleSize = 40,
-  introSize = 17,
 }: {
   chips: { label: React.ReactNode; color: string }[];
-  /** e.g. "about 6 minutes" — rendered as "· about 6 minutes" */
+  /** e.g. "about 6 minutes" */
   time?: string;
   title: React.ReactNode;
   intro: React.ReactNode;
-  titleSize?: number;
-  introSize?: number;
 }) {
   return (
-    <>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 12 }}>
-        {chips.map((c, i) => (
-          <Chip key={i} color={c.color}>{c.label}</Chip>
-        ))}
-        {time && <span style={{ fontSize: 12, color: "var(--faint)" }}>· {time}</span>}
+    <div className="lesson-band">
+      <div className="band-top">
+        <BandShape />
+        <div className="band-chips">
+          {chips.map((c, i) => (
+            <span key={i} className="band-chip">{c.label}</span>
+          ))}
+          {time && <span className="band-time">{time}</span>}
+        </div>
+        <h1 className="band-title">{title}</h1>
       </div>
-      <h1
-        className="font-serif"
-        style={{ fontSize: titleSize, lineHeight: 1.1, letterSpacing: "-0.01em", margin: "0 0 8px", color: "var(--ink)" }}
-      >
-        {title}
-      </h1>
-      <p style={{ fontSize: introSize, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 24px", maxWidth: 620 }}>
-        {intro}
-      </p>
-    </>
+      <p className="band-intro">{intro}</p>
+    </div>
   );
 }
 
@@ -68,19 +66,9 @@ export function Callout({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      style={{
-        background: `color-mix(in srgb, ${color} 9%, var(--surface))`,
-        border: `1px solid color-mix(in srgb, ${color} 22%, var(--border))`,
-        borderRadius: 12,
-        padding: "13px 15px",
-        margin: "1.8rem 0",
-      }}
-    >
-      <div className="font-display" style={{ fontSize: 13, fontWeight: 500, color, marginBottom: 4 }}>
-        {title}
-      </div>
-      <div style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>{children}</div>
+    <div className="note" style={{ background: fieldOf(color) }}>
+      <div className="note-title" style={{ color }}>{title}</div>
+      <div className="note-body">{children}</div>
     </div>
   );
 }
@@ -93,7 +81,7 @@ export function Callout({
 // a server component, and stays keyboard- and search-accessible.
 export function Proof({
   title = "the full derivation",
-  color = "var(--c-metrics)",
+  color = "var(--fam, var(--c-metrics))",
   children,
 }: {
   /** what's inside, e.g. "why boundedness gives an exponential bound" */
@@ -142,29 +130,9 @@ export function PrevNext({
   next?: { href: string; label: React.ReactNode };
 }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-        marginTop: 40,
-        paddingTop: 16,
-        borderTop: "1px solid var(--border)",
-      }}
-    >
-      {prev ? (
-        <Link href={prev.href} style={{ fontSize: 14, color: "var(--brand)", textDecoration: "none" }}>
-          {prev.label}
-        </Link>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <Link href={next.href} style={{ fontSize: 14, fontWeight: 600, color: "var(--brand)", textDecoration: "none", textAlign: "right" }}>
-          {next.label}
-        </Link>
-      )}
-    </div>
+    <nav className="prevnext" aria-label="Previous and next page">
+      {prev ? <Link href={prev.href} className="go-back">{prev.label}</Link> : <span />}
+      {next && <Link href={next.href} className="go-next">{next.label}</Link>}
+    </nav>
   );
 }

@@ -62,7 +62,7 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Feature scaling</>}
         intro={<>
@@ -132,7 +132,7 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
           <RuleCard color="var(--warn)" title="Usually not needed" items={["Decision trees and random forests", "The normal equation (exact result)", "Models using only binary features"]} />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>Practical note</>}>
+        <Callout color="var(--c-neural)" title={<>Practical note</>}>
           Always fit the scaler on <strong>training data only</strong>, then
             apply the same mean/std to validation and test data. Scaling with
             test statistics would leak information about the test set into

@@ -25,7 +25,7 @@ export default function CoefficientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Coefficients, odds ratios &amp; effect size</>}
         intro={<>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import ld from "@/data/inference/logic.json";
 
 // The exact binomial test of a claimed accuracy p0, on a count k out of n. The top panel is the count's
-// distribution if the claim were true, with the observed tail in amber (its total is the p-value) and the
+// distribution if the claim were true, with the observed tail in lime (its total is the p-value) and the
 // counts that would reject the claim marked under the axis. The bottom panel is the p-value of the same
 // count for every claim at once: the claims where it stays above alpha are the ones the test does not
 // reject, which is the matching confidence interval (Clopper-Pearson when two-sided). The last tile is the
@@ -17,7 +17,7 @@ import ld from "@/data/inference/logic.json";
 
 const D = ld as unknown as { truth: number; ns: number[]; k: Record<string, number> };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -133,7 +133,7 @@ export default function PValueLab() {
     const tail = inTail(j);
     return (
       <rect key={j} x={r1(bx(i) + bw * 0.12)} width={r1(Math.max(bw * 0.76, 0.6))} y={r1(B1 - h)} height={r1(h)}
-        fill={tail ? AMBER : "var(--muted)"} opacity={tail ? 1 : 0.5}
+        fill={tail ? LIME : "var(--muted)"} opacity={tail ? 1 : 0.5}
         stroke={j === k ? "var(--ink)" : "none"} strokeWidth={j === k ? 1 : 0} />
     );
   });
@@ -175,7 +175,7 @@ export default function PValueLab() {
   const loC = Math.max(lo, x0), hiC = Math.min(hi, x1);
 
   // ---- readouts ------------------------------------------------------------------------------------
-  const sideNote = side === "two" ? "2 × the amber tail, capped at 1" : side === "below" ? `P(K ≤ ${k})` : `P(K ≥ ${k})`;
+  const sideNote = side === "two" ? "2 × the lime tail, capped at 1" : side === "below" ? `P(K ≤ ${k})` : `P(K ≥ ${k})`;
   const lvl = Math.round((1 - alpha) * 100);
   const ivl = side === "two" ? `${lo.toFixed(4)} – ${hi.toFixed(4)}` : side === "below" ? `up to ${hi.toFixed(4)}` : `from ${lo.toFixed(4)}`;
   type Tile = { k: string; v: string; s: string };
@@ -191,7 +191,7 @@ export default function PValueLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
@@ -233,7 +233,7 @@ export default function PValueLab() {
         <label style={{ ...lab, display: "flex", alignItems: "center", gap: 8, flex: "1 1 16em" }}>
           claim p₀
           <input type="range" min={1} max={999} step={1} value={Math.round(p0 * 1000)} onChange={(e) => setP0(Number(e.target.value) / 1000)}
-            aria-label="claim p0" style={{ flex: 1, accentColor: AMBER }} />
+            aria-label="claim p0" style={{ flex: 1, accentColor: LIME }} />
           <span style={{ ...mono, color: "var(--ink)", minWidth: "4.2em" }}>{fmtClaim(p0)}</span>
         </label>
       </div>
@@ -248,7 +248,7 @@ export default function PValueLab() {
         <label style={{ ...lab, display: "flex", alignItems: "center", gap: 8, flex: "1 1 16em" }}>
           right answers k
           <input type="range" min={0} max={n} step={1} value={k} onChange={(e) => setK(Number(e.target.value))}
-            aria-label="right answers k" style={{ flex: 1, accentColor: AMBER }} />
+            aria-label="right answers k" style={{ flex: 1, accentColor: LIME }} />
           <span style={{ ...mono, color: "var(--ink)", minWidth: "4.2em" }}>{k} / {n}</span>
         </label>
         <button onClick={() => setK(yours)} style={chip(k === yours)} aria-pressed={k === yours}>your test set: {yours}</button>
@@ -269,7 +269,7 @@ export default function PValueLab() {
           <text x={r1(PW - R - bw / 2)} y={B1 + 19} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>{`k = ${k1}`}</text>
         </svg>
         <p style={{ fontSize: 12, color: "var(--muted)", margin: "4px 4px 0", lineHeight: 1.45 }}>
-          Amber: the counts at least as far {ampSide === "below" ? "below" : "above"} what the claim predicts as yours; their
+          Lime: the counts at least as far {ampSide === "below" ? "below" : "above"} what the claim predicts as yours; their
           chances add to {fmtP(ampSide === "below" ? t0.below[k] : t0.above[k])}.{side === "two" ? " The two-sided p-value doubles that." : ""}{" "}
           The dark strip under the axis marks the counts that would reject the claim at α = {alpha.toFixed(2)}.
         </p>
@@ -282,7 +282,7 @@ export default function PValueLab() {
         <svg viewBox={`0 0 ${PW} ${H2}`} role="img" style={{ width: "100%", height: "auto", display: "block" }}
           aria-label={`p-value curve; claims not rejected ${ivl}`}>
           {hiC > loC && (
-            <rect x={qx(loC)} width={r1(qx(hiC) - qx(loC))} y={T2} height={B2 - T2} fill={AMBER} opacity={0.13} />
+            <rect x={qx(loC)} width={r1(qx(hiC) - qx(loC))} y={T2} height={B2 - T2} fill={LIME} opacity={0.13} />
           )}
           {YT.map((t) => (
             <g key={t}>
@@ -290,7 +290,7 @@ export default function PValueLab() {
               <text x={L - 6} y={qy(t) + 3.5} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>{t === 0 ? "0" : t === 1 ? "1" : String(t)}</text>
             </g>
           ))}
-          <line x1={L} x2={PW - R} y1={qy(alpha)} y2={qy(alpha)} stroke={AMBER} strokeWidth={1.2} strokeDasharray="5 3" />
+          <line x1={L} x2={PW - R} y1={qy(alpha)} y2={qy(alpha)} stroke={LIME} strokeWidth={1.2} strokeDasharray="5 3" />
           <text x={PW - R - 4} y={qy(alpha) - 5} fontSize={10.5} textAnchor="end" fill="var(--ink)" style={mono}>{`α = ${alpha.toFixed(2)}`}</text>
           {xt.map((t) => {
             const x = qx(t);
@@ -304,8 +304,8 @@ export default function PValueLab() {
           <line x1={qx(D.truth)} x2={qx(D.truth)} y1={T2} y2={B2} stroke="var(--ink)" strokeWidth={1} strokeDasharray="1 3" />
           <text x={qx(D.truth)} y={T2 - 4} fontSize={10.5} textAnchor="middle" fill="var(--ink)" style={mono}>truth</text>
           <path d={path} fill="none" stroke="var(--ink)" strokeWidth={1.3} strokeLinejoin="round" />
-          <line x1={qx(p0)} x2={qx(p0)} y1={qy(pval)} y2={B2} stroke={AMBER} strokeWidth={1} />
-          <circle cx={qx(p0)} cy={qy(pval)} r={4} fill={AMBER} stroke="var(--surface)" strokeWidth={1} />
+          <line x1={qx(p0)} x2={qx(p0)} y1={qy(pval)} y2={B2} stroke={LIME} strokeWidth={1} />
+          <circle cx={qx(p0)} cy={qy(pval)} r={4} fill={LIME} stroke="var(--surface)" strokeWidth={1} />
         </svg>
         <p style={{ fontSize: 12, color: "var(--muted)", margin: "4px 4px 0", lineHeight: 1.45 }}>
           The shaded claims are the ones where the curve stays above α: the test does not reject them, and together they

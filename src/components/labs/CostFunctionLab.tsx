@@ -52,8 +52,8 @@ export function CostFunctionLab() {
             <rect key={i}
               x={px(p.x)} y={top}
               width={side} height={side}
-              fill="var(--c-fundamentals)" fillOpacity={0.18}
-              stroke="var(--c-fundamentals)" strokeWidth={0.8} strokeOpacity={0.5}
+              fill="var(--c-neural)" fillOpacity={0.18}
+              stroke="var(--c-neural)" strokeWidth={0.8} strokeOpacity={0.5}
             />
           );
         })}
@@ -66,7 +66,7 @@ export function CostFunctionLab() {
         {pts.map((p, i) => (
           <line key={i}
             x1={px(p.x)} y1={py(p.y)} x2={px(p.x)} y2={py(p.pred)}
-            stroke={step >= 1 ? "var(--c-fundamentals)" : p.e > 0 ? "var(--good)" : "var(--bad)"}
+            stroke={step >= 1 ? "var(--c-neural)" : p.e > 0 ? "var(--good)" : "var(--bad)"}
             strokeWidth={1.8} strokeLinecap="round"
           />
         ))}
@@ -103,7 +103,7 @@ export function CostFunctionLab() {
             <div style={infoNote}>always positive — no canceling</div>
           </div>
           <div style={infoBox}>
-            <div style={{ ...infoLabel, color: "var(--c-fundamentals)" }}>{sumE2.toFixed(2)}</div>
+            <div style={{ ...infoLabel, color: "var(--c-neural)" }}>{sumE2.toFixed(2)}</div>
             <div style={infoNote}>Σeᵢ² — sum of squares</div>
           </div>
           <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5, margin: 0, flex: "1 1 180px" }}>
@@ -115,8 +115,8 @@ export function CostFunctionLab() {
 
       {step === 2 && (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-start" }}>
-          <div style={{ ...infoBox, borderColor: "color-mix(in srgb, var(--c-fundamentals) 30%, var(--border))", background: "color-mix(in srgb, var(--c-fundamentals) 8%, var(--surface-2))" }}>
-            <div style={{ ...infoLabel, color: "var(--c-fundamentals)", fontSize: 18 }}>{mse.toFixed(3)}</div>
+          <div style={{ ...infoBox, borderColor: "color-mix(in srgb, var(--c-neural) 30%, var(--border))", background: "color-mix(in srgb, var(--c-neural) 8%, var(--surface-2))" }}>
+            <div style={{ ...infoLabel, color: "var(--c-neural)", fontSize: 18 }}>{mse.toFixed(3)}</div>
             <div style={infoNote}>MSE = Σeᵢ² / N</div>
           </div>
           <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, flex: "1 1 180px" }}>
@@ -138,4 +138,4 @@ const infoLabel: React.CSSProperties = { fontSize: 17, fontWeight: 600, color: "
 const infoNote: React.CSSProperties = { fontSize: 10, color: "var(--muted)", marginTop: 2 };
 
 const btnTab: React.CSSProperties = { background: "transparent", color: "var(--muted)", border: "1px solid var(--border-strong)", fontSize: 12.5, padding: "6px 12px", borderRadius: 9, cursor: "pointer" };
-const btnActive: React.CSSProperties = { ...btnTab, background: "color-mix(in srgb, var(--c-fundamentals) 12%, var(--surface))", color: "var(--c-fundamentals)", borderColor: "color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))", fontWeight: 500 };
+const btnActive: React.CSSProperties = { ...btnTab, background: "color-mix(in srgb, var(--c-neural) 12%, var(--surface))", color: "var(--c-neural)", borderColor: "color-mix(in srgb, var(--c-neural) 28%, var(--border))", fontWeight: 500 };

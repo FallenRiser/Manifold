@@ -30,8 +30,6 @@ export default function LearningHub() {
           dynamic programming. The catch: <strong>you almost never have the rules.</strong> A robot is not handed
           the physics of its motors; a game agent is not told what each move leads to. This track drops that single
           assumption, and everything changes.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

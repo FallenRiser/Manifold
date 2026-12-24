@@ -19,8 +19,6 @@ export default function TakeawaysPage() {
           The last mile: turn the chosen model into test predictions — with one more sanity pass that catches a
         problem a careless analyst ships — and step back for the lessons that outlast this dataset.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

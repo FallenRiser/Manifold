@@ -18,7 +18,7 @@ export default function BoostingHubPage() {
       <LessonHeader
         chips={[
           { label: "Trees & ensembles", color: TREES },
-          { label: BOOSTING_DONE >= BOOSTING_TOTAL ? `Complete · ${BOOSTING_TOTAL} pages` : `In progress · ${BOOSTING_DONE} of ${BOOSTING_TOTAL} pages`, color: "var(--c-fundamentals)" },
+          { label: BOOSTING_DONE >= BOOSTING_TOTAL ? `Complete · ${BOOSTING_TOTAL} pages` : `In progress · ${BOOSTING_DONE} of ${BOOSTING_TOTAL} pages`, color: "var(--c-neural)" },
         ]}
         time="about 7 minutes"
         title={<>Learning from mistakes</>}
@@ -29,8 +29,6 @@ export default function BoostingHubPage() {
           so far and is trained to fix precisely those. Repeat a few hundred times and the residual mistakes
           shrink toward zero. It is the most accurate thing we know how to do with a table of numbers.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -114,7 +112,7 @@ export default function BoostingHubPage() {
           You need <Link href="/learn/decision-trees" style={link}>decision trees</Link> (a boosted model is a
           sum of them) and the <Link href="/learn/random-forests/why-averaging-works" style={link}>bias–variance
           framing</Link> from the forest track — boosting is the mirror image of it. A little{" "}
-          <Link href="/learn/optimization/gradient-descent" style={link}>gradient descent</Link> intuition will
+          <Link href="/learn/math-foundations/gradient-descent" style={link}>gradient descent</Link> intuition will
           make the central idea click instantly.
         </Callout>
 

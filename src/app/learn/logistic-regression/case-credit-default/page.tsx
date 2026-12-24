@@ -18,7 +18,7 @@ export default function CaseCreditDefaultPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Case study", color: "var(--c-neural)" }]}
         time="about 11 minutes"
         title={<>Case A: credit default prediction</>}
         intro={<>

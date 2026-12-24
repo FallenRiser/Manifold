@@ -11,7 +11,7 @@ export default function WhatIsErrorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>What is error?</>}
         intro={<>
@@ -95,7 +95,7 @@ export default function WhatIsErrorPage() {
           why we compute it the way we do — is what&rsquo;s next.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>What to remember</>}>
+        <Callout color="var(--c-neural)" title={<>What to remember</>}>
           The <strong>residual</strong> eᵢ = yᵢ − ŷᵢ is the signed vertical distance from a
             data point to the model&rsquo;s prediction. Positive means under-predicted, negative
             means over-predicted. The sum of all residuals on the best-fit line is exactly zero —

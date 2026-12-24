@@ -23,7 +23,7 @@ const D = fd as unknown as {
   worlds: Record<WorldId, { mu18: number; mu10: number; rate: Record<Test, number>; d: number[][] }>;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const SHOW = 20;
@@ -116,7 +116,7 @@ export default function FoldTestLab() {
   }));
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -150,7 +150,7 @@ export default function FoldTestLab() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 10, marginBottom: 10 }}>
         <figure style={panel}>
           <figcaption style={cap}>
-            95% intervals for the challenger&apos;s lead from the latest {Math.min(SHOW, total)} datasets, newest on top; amber: the test rejects
+            95% intervals for the challenger&apos;s lead from the latest {Math.min(SHOW, total)} datasets, newest on top; lime: the test rejects
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`intervals from the latest datasets; ${TESTS.map((t) => `${NAME[t]} rejected ${hits[t]} of ${total}`).join(", ")}`}>
@@ -168,13 +168,13 @@ export default function FoldTestLab() {
                   <text x={SL + 3} y={top + 10} fontSize={10.5} fill="var(--muted)">{NAME[t]}</text>
                   <g clipPath="url(#ftl-plot)">
                     <line x1={gx(0)} x2={gx(0)} y1={top + 13} y2={top + BAND - 3} stroke="var(--ink)" strokeWidth={1} />
-                    <line x1={gx(truth(t))} x2={gx(truth(t))} y1={top + 13} y2={top + BAND - 3} stroke={AMBER} strokeWidth={1.3} strokeDasharray="3 2" />
+                    <line x1={gx(truth(t))} x2={gx(truth(t))} y1={top + 13} y2={top + BAND - 3} stroke={LIME} strokeWidth={1.3} strokeDasharray="3 2" />
                     {recent.map((r, j) => {
                       const iv = r[t];
                       const y = top + 15 + j * 2;
                       return (
                         <line key={j} x1={gx(iv.m - iv.h)} x2={gx(iv.m + iv.h)} y1={y} y2={y}
-                          stroke={iv.rej ? AMBER : "var(--ink)"} strokeOpacity={iv.rej ? 0.95 : j === 0 ? 0.75 : 0.32}
+                          stroke={iv.rej ? LIME : "var(--ink)"} strokeOpacity={iv.rej ? 0.95 : j === 0 ? 0.75 : 0.32}
                           strokeWidth={j === 0 ? 1.8 : 1.1} />
                       );
                     })}
@@ -188,7 +188,7 @@ export default function FoldTestLab() {
                 textAnchor={j === 0 ? "start" : j === ticks.length - 1 ? "end" : "middle"}>{t > 0 ? `+${t}` : t < 0 ? `−${-t}` : "0"}</text>
             ))}
             <text x={r1((SL + SR) / 2)} y={AX + 27} fontSize={10.5} textAnchor="middle" fill="var(--muted)">the challenger&apos;s lead (points)</text>
-            <line x1={SL} x2={SL + 12} y1={AX + 39} y2={AX + 39} stroke={AMBER} strokeWidth={1.3} strokeDasharray="3 2" />
+            <line x1={SL} x2={SL + 12} y1={AX + 39} y2={AX + 39} stroke={LIME} strokeWidth={1.3} strokeDasharray="3 2" />
             <text x={SL + 16} y={AX + 42.5} fontSize={10.5} fill="var(--muted)">
               {world === "null" ? "the truth: no gap" : "the truth (5 × 2: trained on 1,000 rows)"}
             </text>
@@ -204,7 +204,7 @@ export default function FoldTestLab() {
             {[0, 0.25, 0.5, 0.75, 1].map((v) => (
               <line key={v} x1={bx(v)} x2={bx(v)} y1={22} y2={238} stroke="var(--border)" strokeWidth={1} />
             ))}
-            <line x1={bx(0.05)} x2={bx(0.05)} y1={22} y2={238} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={bx(0.05)} x2={bx(0.05)} y1={22} y2={238} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
             {TESTS.map((t, j) => {
               const y = 30 + j * 54;
               const mine = total ? hits[t] / total : 0;
@@ -212,7 +212,7 @@ export default function FoldTestLab() {
                 <g key={t}>
                   <text x={PL} y={y + 6} fontSize={10.5} fill="var(--muted)">{NAME[t]}</text>
                   <text x={PR} y={y + 6} fontSize={10.5} textAnchor="end" fill="var(--ink)" style={mono}>{total ? `${pct1(mine)}%` : "–"}</text>
-                  <rect x={PL} y={y + 13} width={Math.max(0, bx(mine) - PL)} height={16} fill={AMBER} fillOpacity={0.85} rx={2} />
+                  <rect x={PL} y={y + 13} width={Math.max(0, bx(mine) - PL)} height={16} fill={LIME} fillOpacity={0.85} rx={2} />
                   <rect x={PL} y={y + 13} width={PR - PL} height={16} fill="none" stroke="var(--border-strong)" strokeWidth={1} rx={2} />
                   <line x1={bx(W.rate[t])} x2={bx(W.rate[t])} y1={y + 9} y2={y + 33} stroke="var(--ink)" strokeWidth={2} />
                 </g>
@@ -224,7 +224,7 @@ export default function FoldTestLab() {
                 textAnchor={j === 0 ? "start" : j === 4 ? "end" : "middle"}>{`${Math.round(v * 100)}%`}</text>
             ))}
             <text x={r1((PL + PR) / 2)} y={265} fontSize={10.5} textAnchor="middle" fill="var(--muted)">share rejected</text>
-            <line x1={PL} x2={PL + 12} y1={281} y2={281} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
+            <line x1={PL} x2={PL + 12} y1={281} y2={281} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" />
             <text x={PL + 16} y={284.5} fontSize={10.5} fill="var(--muted)">
               {world === "null" ? "0.05: what a fair test should show here" : "0.05, for reference"}
             </text>

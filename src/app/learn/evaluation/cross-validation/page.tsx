@@ -18,7 +18,7 @@ export default function CrossValidationPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 9 minutes"
         title={<>One split isn&rsquo;t enough: cross-validation</>}

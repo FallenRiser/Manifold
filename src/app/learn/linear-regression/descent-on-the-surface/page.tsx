@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { DescentSurface3D } from "@/components/labs/DescentSurface3D";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
   title: "Descent on the surface — Manifold",
@@ -12,7 +11,7 @@ export default function DescentOnTheSurfacePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Descent on the surface</>}
         intro={<>
@@ -89,11 +88,8 @@ export default function DescentOnTheSurfacePage() {
           valley).
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             Putting it all together
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -106,35 +102,14 @@ export default function DescentOnTheSurfacePage() {
           </p>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/learning-rate" style={navLink}>
-            ← Learning rate
-          </Link>
-          <Link href="/learn/linear-regression/batch-vs-sgd" style={navLink}>
-            Next up · Batch, stochastic, mini-batch →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/learning-rate", label: <>← Learning rate</> }}
+          next={{ href: "/learn/linear-regression/batch-vs-sgd", label: <>Next up · Batch, stochastic, mini-batch →</> }}
+        />
       </div>
     </article>
   );
 }
 
 
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

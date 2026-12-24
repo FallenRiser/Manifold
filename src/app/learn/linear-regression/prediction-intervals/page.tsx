@@ -81,7 +81,7 @@ export default function PredictionIntervalsPage() {
         <div style={grid2}>
           <IntervalCard title="Confidence Interval (CI)" color="var(--brand)"
             body="Bounds the average (the mean). It asks: 'Where is the true regression line?' It only accounts for Epistemic uncertainty." />
-          <IntervalCard title="Prediction Interval (PI)" color="var(--c-fundamentals)"
+          <IntervalCard title="Prediction Interval (PI)" color="var(--c-neural)"
             body="Bounds a specific new observation. It asks: 'Where will this one specific house fall?' It must account for BOTH Epistemic and Aleatoric uncertainty." />
         </div>
 

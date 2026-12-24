@@ -59,7 +59,7 @@ export default function InterpretingLoadingsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Reading components: loadings &amp; biplots</>}
         intro={<>A component is a direction in feature space, which means it&rsquo;s a recipe: so much of feature A, so

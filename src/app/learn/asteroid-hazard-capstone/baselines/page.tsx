@@ -23,8 +23,6 @@ export default function BaselinesPage() {
           <em>bar</em> — the trivial scores any model worth its complexity must clear. Skip this and you have no way to
           know whether a fancy model actually did anything.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

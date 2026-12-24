@@ -539,7 +539,7 @@ def speed():
         print("  %-28s %8.0f frames/s = %6.0f decisions/s at R=3" % (label, best, best / 3))
     print("  a 2,000,000-decision training run is 6,000,000 frames, which is under a MINUTE of")
     print("  pure simulation. That run takes an hour. The duel is not the bottleneck --")
-    print("  see boss_train.py, where the envs are batched to amortise the GPU round trip, not")
+    print("  the trainer batches its envs to amortise the GPU round trip, not")
     print("  because the envs are slow.")
 
 # --------------------------------------------------------------------------- moveset

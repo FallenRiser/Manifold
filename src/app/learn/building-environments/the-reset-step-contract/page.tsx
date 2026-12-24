@@ -21,7 +21,7 @@ export default function ResetStepContract() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 12 minutes"
         title={<>The reset/step contract</>}
         intro={<>An environment can be anything — a boat, a forest fire, a boss fight — but from the agent&rsquo;s side
@@ -29,8 +29,6 @@ export default function ResetStepContract() {
           subtly wrong and every number you measure afterwards is quietly unrepeatable. This page goes through the
           shape one piece at a time, says why each piece is there, and ends with a test you can run on any world
           you ever write.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

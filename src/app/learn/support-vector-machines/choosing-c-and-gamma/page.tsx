@@ -136,14 +136,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 16 minutes"
         title={<>A plateau with cliffs</>}
         intro={<>An rbf SVM has two numbers you choose before it sees any data. The usual advice
           is to search a grid of them. This page looks at the whole grid instead of just its
           winner. It turns out to be mostly a flat plateau with cliffs on two sides, and the
           winner&apos;s score is a number you should not believe.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

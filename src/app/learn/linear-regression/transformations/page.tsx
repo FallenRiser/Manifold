@@ -105,7 +105,7 @@ export default function TransformationsPage() {
           <li>If λ = -1: Inverse transformation (1/y) (good for rates, like converting hours to speed).</li>
         </ul>
 
-        <Callout color="var(--c-fundamentals)" title={<>The catch with transforming y</>}>
+        <Callout color="var(--c-neural)" title={<>The catch with transforming y</>}>
           When you transform the outcome (e.g., predicting log(y)), your model
             is minimising the squared errors of the <em>logarithms</em>, not the
             raw values. When you exponentiate the predictions to get back to the

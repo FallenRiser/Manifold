@@ -32,10 +32,10 @@ function randn(rng: () => number) {
 
 type Strat = { key: string; label: string; color: string };
 const STRATS: Strat[] = [
-  { key: "eps", label: "ε-greedy (ε=0.1)", color: "#c0392b" },
-  { key: "opt", label: "optimistic (Q₀=5)", color: "#2d6a9f" },
+  { key: "eps", label: "ε-greedy (ε=0.1)", color: "var(--bad)" },
+  { key: "opt", label: "optimistic (Q₀=5)", color: "var(--c-regression)" },
   { key: "ucb", label: "UCB (c=2)", color: ACCENT },
-  { key: "soft", label: "softmax (τ=0.2)", color: "#7d5ba6" },
+  { key: "soft", label: "softmax (τ=0.2)", color: "var(--c-dimred)" },
 ];
 
 function runAll(eps: number, tau: number, ucbC: number, optQ: number, seed: number) {
@@ -152,8 +152,8 @@ export function ExplorationBanditLab() {
 
       <div style={caption}>
         Regret is the reward you forfeit by not always pulling the best arm — so a flat curve is the goal. Watch the
-        shapes: <b style={{ color: "#c0392b" }}>ε-greedy</b> keeps a fixed 10% chance of a random pull <em>forever</em>,
-        so its regret rises in a straight line that never levels off. <b style={{ color: "#2d6a9f" }}>Optimistic
+        shapes: <b style={{ color: "var(--bad)" }}>ε-greedy</b> keeps a fixed 10% chance of a random pull <em>forever</em>,
+        so its regret rises in a straight line that never levels off. <b style={{ color: "var(--c-regression)" }}>Optimistic
         initialisation</b> and <b style={{ color: ACCENT }}>UCB</b> front-load their exploration — UCB even aims it at
         the arms it is least sure about — then taper, so their curves bend toward flat.{winner && <> Here the winner is{" "}
         <b style={{ color: winner.color }}>{winner.label}</b>.</>} Nudge ε up and its line steepens; the trade never

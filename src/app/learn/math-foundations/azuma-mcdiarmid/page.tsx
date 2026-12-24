@@ -9,14 +9,14 @@ export const metadata = {
     "The last step of concentration: bounds that survive dependence. Azuma handles martingales, and McDiarmid bounds any function that no single input can change much — the tool that powers modern generalization bounds.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function AzumaPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Azuma &amp; McDiarmid</>}
         intro={<>Hoeffding and Chernoff assume independent terms and look at a plain average. Real quantities in ML are
@@ -65,7 +65,7 @@ export default function AzumaPage() {
           traces back to this page.
         </p>
 
-        <Callout color={AMBER} title={<>The ladder, complete</>}>
+        <Callout color={LIME} title={<>The ladder, complete</>}>
           <strong>Markov</strong> (mean) → <strong>Chebyshev</strong> (+ variance) → <strong>Chernoff/Hoeffding</strong>
           (+ MGF, bounded &amp; independent) → <strong>Azuma/McDiarmid</strong> (+ bounded differences, dependence
           allowed). Each rung adds an assumption and buys a stronger guarantee. Together they answer machine
@@ -75,7 +75,7 @@ export default function AzumaPage() {
 
         <Quiz
           title="Checkpoint · concentration"
-          accent={AMBER}
+          accent={LIME}
           questions={[
             {
               q: <>Compared to Chebyshev, Hoeffding&rsquo;s bound for bounded variables is…</>,

@@ -63,7 +63,7 @@ export function SmoothingLab() {
         smoothing strength α  (Laplace / additive)
       </div>
 
-      <div style={{ marginTop: 14, padding: "11px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
+      <div style={{ marginTop: 14, padding: "11px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13, lineHeight: 1.55 }}>
         {ROWS[sel].alpha < 1e-3 ? (
           <><strong style={{ color: "var(--bad)" }}>α ≈ 0 → accuracy {ROWS[sel].acc.toFixed(3)}.</strong> With almost no smoothing, every
             word unseen with a class in training gets a near-zero likelihood and vetoes that class. On sparse

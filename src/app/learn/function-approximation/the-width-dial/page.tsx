@@ -27,8 +27,6 @@ export default function TheWidthDial() {
         intro={<>Generalisation is not free and it is not automatic — it is a setting. With tile coding that
           setting is the width of a tile, and it decides how much of the valley one update teaches. Turn it too
           far either way and the agent pays, in different currencies.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -130,7 +128,7 @@ export default function TheWidthDial() {
         <h2>One seed is not a result</h2>
         <p>
           Those numbers come from a single training seed, and Mountain Car is noisy. So we ran the same three
-          settings across five seeds at 200 episodes (<code>scripts/fa_cases.py ch3</code>):
+          settings across five seeds at 200 episodes:
         </p>
 
         <div style={{ overflowX: "auto", margin: "1.1rem 0" }}>

@@ -22,7 +22,7 @@ const D = nd as unknown as {
   obs: number;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -143,14 +143,14 @@ export default function NormalLab() {
       ? (isK ? b.zc <= k : b.zc + 1 <= iz)
       : (isK ? b.zc < S.mu - C * S.sd || b.zc > S.mu + C * S.sd : b.zb <= -C || b.za >= C);
     shapes.push(<rect key={b.key} x={x0} y={py(b.d)} width={r1(Math.max(0.6, x1 - x0 - gap))} height={r1(BASE - py(b.d))}
-      fill={on ? AMBER : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
+      fill={on ? LIME : "var(--muted)"} opacity={on ? 0.72 : 0.28} />);
     // the one simulated bin that straddles ±1.96: shade the part outside
     if (!isK && q === "middle") {
       for (const edge of [-C, C]) {
         if (b.za < edge && b.zb > edge) {
           const s0 = edge < 0 ? b.za : edge, s1 = edge < 0 ? edge : b.zb;
           shapes.push(<rect key={`${b.key}p${edge}`} x={px(s0)} y={py(b.d)} width={r1(Math.max(0.6, px(s1) - px(s0)))}
-            height={r1(BASE - py(b.d))} fill={AMBER} opacity={0.72} />);
+            height={r1(BASE - py(b.d))} fill={LIME} opacity={0.72} />);
         }
       }
     }
@@ -253,7 +253,7 @@ export default function NormalLab() {
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
@@ -265,14 +265,14 @@ export default function NormalLab() {
     <label style={sliderRow}>
       <span style={{ minWidth: 14, ...mono, color: "var(--ink)" }}>k</span>
       <input type="range" min={S.k0} max={k1} step={1} value={k} aria-label="k"
-        onChange={(e) => setK(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: AMBER }} />
+        onChange={(e) => setK(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: LIME }} />
       <span style={{ ...mono, color: "var(--ink)", minWidth: "4.2em", textAlign: "right" }}>{k}</span>
     </label>
   ) : (
     <label style={sliderRow}>
       <span style={{ minWidth: 14, ...mono, color: "var(--ink)" }}>z</span>
       <input type="range" min={0} max={NZ} step={1} value={iz} aria-label="z"
-        onChange={(e) => setIz(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: AMBER }} />
+        onChange={(e) => setIz(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: LIME }} />
       <span style={{ ...mono, color: "var(--ink)", minWidth: "4.2em", textAlign: "right" }}>{signed(zL, 1)}</span>
     </label>
   );

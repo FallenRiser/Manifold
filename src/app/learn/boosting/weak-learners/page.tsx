@@ -14,7 +14,7 @@ export default function WeakLearnersPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Weak learners &amp; the boosting question</>}
         intro={<>

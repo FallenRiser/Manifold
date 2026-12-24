@@ -26,8 +26,6 @@ export default function FailureModes() {
           it. A headline return of 21 is an average over a friendly world; the failures that end projects live in
           the world changing, in the tail of the distribution, and in the states you never checked.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

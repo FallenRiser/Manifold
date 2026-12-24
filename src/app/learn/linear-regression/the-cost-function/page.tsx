@@ -51,7 +51,7 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>The cost function</>}
         intro={<>
@@ -85,8 +85,8 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
             <span style={{ fontSize: 15 }}><M>{String.raw`|e_i|`}</M></span>
             <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>Always positive. Off by 2 is twice as bad as off by 1. Has a sharp kink at zero.</p>
           </div>
-          <div style={{ ...optionCard, borderColor: "color-mix(in srgb, var(--c-fundamentals) 28%, var(--border))", background: "color-mix(in srgb, var(--c-fundamentals) 6%, var(--surface-2))" }}>
-            <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: "var(--c-fundamentals)", marginBottom: 4 }}>Square it ← we use this</div>
+          <div style={{ ...optionCard, borderColor: "color-mix(in srgb, var(--c-neural) 28%, var(--border))", background: "color-mix(in srgb, var(--c-neural) 6%, var(--surface-2))" }}>
+            <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: "var(--c-neural)", marginBottom: 4 }}>Square it ← we use this</div>
             <span style={{ fontSize: 15 }}><M>{String.raw`e_i^2`}</M></span>
             <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>Always positive. Off by 2 is <em>four</em> times as bad. Smooth everywhere.</p>
           </div>
@@ -129,7 +129,7 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
           experiments. Always prefer the average.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The formula to know</>}>
+        <Callout color="var(--c-neural)" title={<>The formula to know</>}>
           <M>{String.raw`\mathrm{MSE} = \tfrac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2`}</M> — the average squared
             difference between actual and predicted values. It&rsquo;s always non-negative, is zero only for a perfect
             fit, and grows fast as errors grow large. This is the number we will minimise for the rest of this track.

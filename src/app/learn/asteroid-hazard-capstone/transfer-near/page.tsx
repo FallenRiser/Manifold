@@ -8,7 +8,7 @@ export const metadata = {
     "Your first graduation: run the whole Playbook on HTRU2, a pulsar-detection dataset. Same sky, new features — eight engineered summary statistics, ~9% positive, and a subtle judgement call about whether the leakage trap even applies. Framing questions, no answers, and a reveal-able senior walkthrough.",
 };
 
-const RADIO = "var(--radio-accent)";
+const RADIO = "var(--c-clustering)";
 
 export default function TransferNearPage() {
   return (
@@ -22,8 +22,6 @@ export default function TransferNearPage() {
           detection problem — so the domain research is light and you can focus on wielding the Playbook. New dataset, new
           features, one genuine judgement call. Framing questions below; the answers are yours to earn.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

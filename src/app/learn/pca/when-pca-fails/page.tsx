@@ -50,7 +50,7 @@ export default function WhenPcaFailsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>When PCA fails</>}
         intro={<>PCA is fast, closed-form, and optimal — for the specific job it does. Ask it to do a different job and

@@ -25,8 +25,6 @@ export default function TheSplitPage() {
           exists&rdquo; into a measured number. Get the split wrong and every score that follows is a comfortable lie.
           Get it right and the whole capstone stands on honest ground.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

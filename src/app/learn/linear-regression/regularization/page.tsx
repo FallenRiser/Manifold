@@ -121,7 +121,7 @@ for name, pipe in fits:
         <div style={grid2}>
           <PenaltyCard title="Ridge Regression (L2)" formula="Penalty = ∑ βⱼ²" color="var(--brand)"
             body="Squaring the coefficients means massive coefficients are penalised heavily, but tiny coefficients are barely penalised. It shrinks coefficients smoothly toward zero but never actually reaches zero. Ideal for handling multicollinearity." />
-          <PenaltyCard title="Lasso Regression (L1)" formula="Penalty = ∑ |βⱼ|" color="var(--c-fundamentals)"
+          <PenaltyCard title="Lasso Regression (L1)" formula="Penalty = ∑ |βⱼ|" color="var(--c-neural)"
             body="Taking the absolute value applies a constant penalty regardless of size. This forces many coefficients to become exactly zero. Lasso acts as an automatic feature selector, dropping useless variables entirely." />
         </div>
 
@@ -144,7 +144,7 @@ for name, pipe in fits:
           </li>
         </ul>
 
-        <Callout color="var(--c-fundamentals)" title={<>Crucial: You must scale your features</>}>
+        <Callout color="var(--c-neural)" title={<>Crucial: You must scale your features</>}>
           Because the penalty term sums the raw coefficients, the scale of
             your features matters immensely. If feature A is measured in miles
             (small coefficient) and feature B is measured in inches (massive

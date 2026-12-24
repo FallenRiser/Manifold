@@ -15,7 +15,7 @@ export default function ImbalancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Class imbalance &amp; class weights</>}
         intro={<>

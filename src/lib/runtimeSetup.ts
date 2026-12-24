@@ -29,6 +29,83 @@ export const CALCULUS_SETUP = `import numpy as np
 import math
 `;
 
+// Programming & algorithms: plain Python, nothing imported, so Run starts quickly.
+export const PYTHON_SETUP = `# plain Python
+`;
+
+// Databases track: a real database (SQLite, in memory) and one helper that shows what it answers. Foreign
+// keys are switched on, which SQLite leaves off. A change that breaks a rule prints the refusal and the
+// cell goes on, because seeing what gets refused is the point of the page.
+export const DATABASE_SETUP = `import sqlite3
+_db = sqlite3.connect(":memory:", isolation_level=None)
+_db.execute("PRAGMA foreign_keys = ON")
+def sql(text):
+    for one in text.split(";"):
+        if not one.strip():
+            continue
+        try:
+            cur = _db.execute(one)
+        except sqlite3.IntegrityError as why:
+            print("refused:", why)
+            continue
+        if cur.description:
+            rows = [[c[0] for c in cur.description]] + [["NULL" if v is None else str(v) for v in r] for r in cur]
+            wide = [max(map(len, col)) for col in zip(*rows)]
+            for i, r in enumerate(rows):
+                print("   ".join(v.ljust(w) for v, w in zip(r, wide)).rstrip())
+                if i == 0:
+                    print("   ".join("-" * w for w in wide))
+            print()
+`;
+
+// The kitchen: the three small tables that every page about asking questions uses. The same rows are drawn on the
+// pages by components/kitchen.tsx, and scripts/math_cases.py checks that the two agree.
+export const KITCHEN_SETUP = `${DATABASE_SETUP}
+_db.executescript("""
+CREATE TABLE Cook  (cook INTEGER PRIMARY KEY, name TEXT, town TEXT);
+CREATE TABLE Dish  (dish TEXT PRIMARY KEY, title TEXT, price INTEGER);
+CREATE TABLE Makes (cook INTEGER REFERENCES Cook(cook), dish TEXT REFERENCES Dish(dish), stars INTEGER, PRIMARY KEY (cook, dish));
+INSERT INTO Cook  VALUES (1, 'Ana', 'Pune'), (2, 'Ben', 'Goa'), (3, 'Cem', 'Pune'), (4, 'Dia', 'Delhi');
+INSERT INTO Dish  VALUES ('s', 'soup', 4), ('p', 'pasta', 9), ('c', 'curry', 7), ('t', 'tart', 6);
+INSERT INTO Makes VALUES (1, 's', 5), (1, 'p', 3), (1, 'c', 4), (2, 's', 4), (2, 'c', 2), (3, 'p', 5);
+""")
+`;
+
+// The same rows as plain Python sets of tuples, for the pages on algebra and calculus.
+export const KITCHEN_ROWS_SETUP = `Cook = {(1, "Ana", "Pune"), (2, "Ben", "Goa"), (3, "Cem", "Pune"), (4, "Dia", "Delhi")}
+Dish = {("s", "soup", 4), ("p", "pasta", 9), ("c", "curry", 7), ("t", "tart", 6)}
+Makes = {(1, "s", 5), (1, "p", 3), (1, "c", 4), (2, "s", 4), (2, "c", 2), (3, "p", 5)}
+`;
+
+// Functional dependencies, for the pages after the one that writes `closure`. A set of columns is a string: "ABD".
+export const DEPEND_SETUP = `from itertools import combinations
+
+def parse(text):
+    "'AB -> C, C -> D' becomes [('AB', 'C'), ('C', 'D')]"
+    return [tuple(side.strip() for side in d.split("->")) for d in text.split(",")]
+
+def closure(start, deps):
+    got = set(start)
+    grew = True
+    while grew:
+        grew = False
+        for left, right in deps:
+            if set(left) <= got and not set(right) <= got:
+                got |= set(right)
+                grew = True
+    return "".join(sorted(got))
+
+def subsets(columns):
+    "every set of columns, smallest first"
+    return ["".join(c) for n in range(1, len(columns) + 1) for c in combinations(sorted(columns), n)]
+`;
+
+// Linear algebra strand of Math foundations: numpy, printed short, and exact fractions for elimination.
+export const LINALG_SETUP = `import numpy as np
+from fractions import Fraction as F
+np.set_printoptions(precision=4, suppress=True)
+`;
+
 // Statistical inference track. Sampling needs a population you can see, and real data never shows
 // you one, so this builds one: 100,000 future cases ("the world") and two models trained on 2,000
 // other rows. Because the world is in memory, the true accuracies are known -- 0.84293 for the

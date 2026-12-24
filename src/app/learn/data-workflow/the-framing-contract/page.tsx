@@ -8,7 +8,7 @@ export const metadata = {
     "Eight lines, written before any modelling, that fix the population, unit, label, horizon, split, metric, baseline and target. The cheapest artefact in the workflow and the one that prevents the most expensive mistakes.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CONTRACT: { field: string; ask: string; example: string }[] = [
@@ -26,7 +26,7 @@ export default function FramingContractPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Framing", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Framing", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 6 minutes"
         title={<>The framing contract</>}
         intro={<>Eight lines, written before you fit anything, that pin down every decision this chapter has been
@@ -53,7 +53,7 @@ export default function FramingContractPage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {CONTRACT.map((c, i) => (
             <div key={c.field} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: GRAY, flexShrink: 0, width: 16 }}>{i + 1}</div>
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: SKY, flexShrink: 0, width: 16 }}>{i + 1}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink)" }}>{c.field}</div>
                 <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.55, marginTop: 2 }}>{c.ask}</div>
@@ -63,7 +63,7 @@ export default function FramingContractPage() {
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The line people leave out, and shouldn&rsquo;t</>}>
+        <Callout color={SKY} title={<>The line people leave out, and shouldn&rsquo;t</>}>
           The second half of line 8: <strong>what would make this not worth doing?</strong> Deciding in advance
           that precision@200 below 0.30 means &ldquo;this problem is not learnable from this data, and we
           stop&rdquo; is the only reliable defence against a project that runs for a year because nobody was
@@ -98,7 +98,7 @@ export default function FramingContractPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Chapter checkpoint · framing"
           questions={[
             {

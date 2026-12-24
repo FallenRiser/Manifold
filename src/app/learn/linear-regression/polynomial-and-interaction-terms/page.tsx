@@ -57,7 +57,7 @@ for degree in [1, 2, 3, 7]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Polynomial &amp; interaction terms</>}
         intro={<>
@@ -140,7 +140,7 @@ for degree in [1, 2, 3, 7]:
           that's where domain knowledge and model validation come in.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The key insight</>}>
+        <Callout color="var(--c-neural)" title={<>The key insight</>}>
           "Linear" in linear regression doesn't mean a straight line in
             input space. It means linear in the parameters. By engineering
             features — powers, products, logs — you get the flexibility to fit

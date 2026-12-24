@@ -26,8 +26,6 @@ export default function CodingTheHarderFight() {
           data, how the boss picks, how it closes, the posture economy, the deflect window, and
           the 38 floats the learner is handed — and it ends with the checklist for adding a move
           of your own without breaking anything.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

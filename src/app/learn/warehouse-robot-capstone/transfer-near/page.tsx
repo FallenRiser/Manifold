@@ -26,8 +26,6 @@ export default function TransferNear() {
           test it. The near test keeps the problem&rsquo;s shape and changes its particulars — a different floor —
           and asks whether the method survives the swap. It does, without a new idea.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

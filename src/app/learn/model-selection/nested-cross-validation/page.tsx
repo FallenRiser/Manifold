@@ -10,7 +10,7 @@ export const metadata = {
     "Put the whole tuning procedure inside the loop, so the score is computed on data the tuning never saw. Measured on a real 20-point SVC grid: flat CV reports 0.9807, nested CV says 0.9747 — 0.6 points of pure selection optimism.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the two loops. Outer folds each contain a full inner CV.
@@ -44,7 +44,7 @@ function NestedFigure() {
                       key={s}
                       x={x + s * ((CW - 3) / K_IN)} y={TOP + r * OUT_H + 4}
                       width={(CW - 3) / K_IN - 1.5} height={OUT_H - 9} rx={2}
-                      fill="var(--c-metrics)" fillOpacity={s === (r + c) % K_IN ? 0.5 : 0.14}
+                      fill="var(--c-theory)" fillOpacity={s === (r + c) % K_IN ? 0.5 : 0.14}
                     />
                   ))}
                 </g>
@@ -79,7 +79,7 @@ export default function NestedCvPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Nested cross-validation</>}
         intro={<>The clean answer to the selection trap: score the <em>procedure</em>, not the winner. Then we
@@ -131,7 +131,7 @@ export default function NestedCvPage() {
           that than inflate it. On a 20-point grid with 569 examples, flat CV is not a catastrophe.
         </p>
 
-        <Callout color={GRAY} title={<>When the modest number stops being modest</>}>
+        <Callout color={ORCHID} title={<>When the modest number stops being modest</>}>
           Optimism grows as <M>{String.raw`\sqrt{\ln k / n}`}</M>, so the two things that turn +0.006 into
           something that matters are a <strong>much bigger search</strong> and <strong>much less data</strong>. A
           20-point grid on 569 examples is benign; a 50,000-point random search on 300 examples is not, and neither
@@ -160,7 +160,7 @@ export default function NestedCvPage() {
         </ul>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · Validation"
           questions={[
             {

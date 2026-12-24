@@ -26,8 +26,6 @@ export default function GradientDescentOnValues() {
           know from supervised learning, with a twist hiding in it. Following the derivation carefully is what
           reveals that the most useful method in this whole track is <em>not actually doing gradient
           descent</em>.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -70,8 +70,8 @@ export function SigmoidLab() {
         {/* decision boundary */}
         {xBoundary !== null && xBoundary > XMIN && xBoundary < XMAX && (
           <g>
-            <line x1={xToPx(xBoundary)} y1={PAD.t} x2={xToPx(xBoundary)} y2={VH - PAD.b} stroke="var(--c-fundamentals)" strokeDasharray="5 5" strokeWidth={1.5} />
-            <text x={xToPx(xBoundary)} y={PAD.t + 12} fontSize={10} fill="var(--c-fundamentals)" textAnchor="middle">p = 0.5 here</text>
+            <line x1={xToPx(xBoundary)} y1={PAD.t} x2={xToPx(xBoundary)} y2={VH - PAD.b} stroke="var(--c-neural)" strokeDasharray="5 5" strokeWidth={1.5} />
+            <text x={xToPx(xBoundary)} y={PAD.t + 12} fontSize={10} fill="var(--c-neural)" textAnchor="middle">p = 0.5 here</text>
           </g>
         )}
 
@@ -151,7 +151,7 @@ const sliderLabel: React.CSSProperties = {
 
 const btn: React.CSSProperties = {
   background: "var(--c-classification)",
-  color: "var(--cta-text, var(--surface))",
+  color: "var(--surface)",
   border: "none",
   borderRadius: 8,
   padding: "7px 13px",

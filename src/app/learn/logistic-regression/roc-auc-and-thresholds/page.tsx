@@ -16,7 +16,7 @@ export default function RocPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>ROC, AUC &amp; choosing a threshold</>}
         intro={<>

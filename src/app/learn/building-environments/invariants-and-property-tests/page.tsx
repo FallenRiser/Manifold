@@ -20,7 +20,7 @@ export default function InvariantsAndPropertyTests() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 24 minutes"
         title={<>Invariants and property tests</>}
         intro={<>Every test in this chapter so far compared two versions of a system: your fire against the
@@ -28,8 +28,6 @@ export default function InvariantsAndPropertyTests() {
           checks the worlds you run. This page asks a different question — what must be true after <em>every</em> step, in
           every world, whatever the agent does? — and checks it with no second version at all. Along the way, one of our
           invariants fails on the real environment, and the bug turns out to be in the invariant.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

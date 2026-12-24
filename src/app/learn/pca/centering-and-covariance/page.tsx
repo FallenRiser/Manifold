@@ -17,7 +17,7 @@ export default function CenteringCovariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Centering &amp; the covariance matrix</>}
         intro={<>PCA has one input it truly cares about: the covariance matrix. It captures how much each feature

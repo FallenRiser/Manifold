@@ -18,7 +18,7 @@ export default function ConfusionMatrixPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Intuition", color: "var(--c-fundamentals)" },
+          { label: "Intuition", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>The confusion matrix</>}

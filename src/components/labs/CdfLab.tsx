@@ -16,7 +16,7 @@ const D = cd as unknown as {
   loss: { dx: number; F: number[]; du: number; Q: number[]; mean: number; acc: number };
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -86,7 +86,7 @@ export default function CdfLab() {
       const on = k > lo && k <= hi;
       const x0 = px(k - 0.4), x1 = px(k + 0.4);
       top.push(<rect key={k} x={x0} y={tyPx(PK(k))} width={r1(x1 - x0)} height={r1(TBASE - tyPx(PK(k)))}
-        fill={on ? AMBER : "var(--muted)"} opacity={on ? 0.8 : 0.3} />);
+        fill={on ? LIME : "var(--muted)"} opacity={on ? 0.8 : 0.3} />);
     }
   } else {
     DENS.forEach((d, i) => {
@@ -95,7 +95,7 @@ export default function CdfLab() {
         fill="var(--muted)" opacity={0.3} />);
       const s0 = Math.max(a, lo), s1 = Math.min(b, hi);
       if (s1 > s0) top.push(<rect key={`s${i}`} x={px(s0)} y={tyPx(d)} width={Math.max(0.5, r1(px(s1) - px(s0) - (s1 === b ? 0.5 : 0)))}
-        height={r1(TBASE - tyPx(d))} fill={AMBER} opacity={0.8} />);
+        height={r1(TBASE - tyPx(d))} fill={LIME} opacity={0.8} />);
     });
   }
 
@@ -135,7 +135,7 @@ export default function CdfLab() {
 
   // markers on the CDF
   const marks: React.ReactNode[] = [];
-  const guide = { stroke: AMBER, strokeWidth: 1.4, strokeDasharray: "4 3" } as const;
+  const guide = { stroke: LIME, strokeWidth: 1.4, strokeDasharray: "4 3" } as const;
   const xEnd = PW - R;
   if (q === "le" || q === "quantile") {
     const x = hi, p = F(x);
@@ -219,7 +219,7 @@ export default function CdfLab() {
 
   // ---- controls -----------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const tile: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", minWidth: 0 };
@@ -230,7 +230,7 @@ export default function CdfLab() {
     <label style={sliderRow}>
       <span style={{ minWidth: 14, ...mono, color: "var(--ink)" }}>{label}</span>
       <input type="range" min={min} max={max} step={step} value={value} aria-label={label}
-        onChange={(e) => set(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: AMBER }} />
+        onChange={(e) => set(Number(e.target.value))} style={{ flex: 1, minWidth: 0, accentColor: LIME }} />
       <span style={{ ...mono, color: "var(--ink)", minWidth: "3.6em", textAlign: "right" }}>{shown}</span>
     </label>
   );

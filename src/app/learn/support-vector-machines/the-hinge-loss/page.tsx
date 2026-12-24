@@ -18,7 +18,7 @@ export default function HingeLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>The price list</>}
         intro={<>The soft-margin problem arrived with <M>{String.raw`n`}</M> extra variables and{" "}
@@ -27,8 +27,6 @@ export default function HingeLossPage() {
           forced, and once they are substituted away what remains is an ordinary loss function
           with a penalty term — the same shape as ridge regression, and trainable by the same
           methods.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

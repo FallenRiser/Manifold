@@ -3,7 +3,7 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 // Model selection — the practitioner's counterpart to the Learning theory
 // track. Learning theory says WHY a held-out score can be trusted; this pillar
 // is about actually choosing among models without fooling yourself. Accent =
-// gray --c-metrics (the pillar/theory colour, PROJECT.md §10.1).
+// --c-theory (the pillar/theory colour, PROJECT.md §10.1).
 //
 // The spine is the selection trap: every comparison you make spends some of
 // your evaluation budget, and almost every bad practice in applied ML is a

@@ -227,14 +227,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 17 minutes"
         title={<>Two at a time</>}
         intro={<>Thirteen pages of this track have ended with &ldquo;and then you solve
           it&rdquo;. This one does not hand that to a library. The solver inside every SVM you
           have fitted is a formula for two variables applied a few thousand times, and the only
           hard part in it is deciding which two.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

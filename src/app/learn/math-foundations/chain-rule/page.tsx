@@ -8,14 +8,14 @@ export const metadata = {
     "The chain rule differentiates a composition by multiplying the pieces' rates of change. Applied backward through a network, it becomes backpropagation — how every deep model computes its gradients.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ChainRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>The chain rule</>}
         intro={<>Models are built by stacking functions: a loss of a prediction of a layer of a layer of the inputs.
@@ -51,7 +51,7 @@ export default function ChainRulePage() {
           product decays to zero; many large ones and it blows up.)
         </p>
 
-        <Callout color={AMBER} title={<>A worked micro-example</>}>
+        <Callout color={LIME} title={<>A worked micro-example</>}>
           Take the squared error of a linear model: <M>{String.raw`L = (y - wx)^2`}</M>. Set{" "}
           <M>{String.raw`u = y - wx`}</M> so <M>{String.raw`L = u^2`}</M>. Then{" "}
           <M>{String.raw`\frac{dL}{dw} = \frac{dL}{du}\cdot\frac{du}{dw} = 2u\cdot(-x) = -2x\,(y - wx)`}</M>. That

@@ -9,14 +9,14 @@ export const metadata = {
     "Gradient descent needs a slope, but the L1 penalty and the hinge loss have a sharp corner with no single slope. Subgradients extend calculus to those kinks — and the corner is exactly what makes lasso sparse.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function SubgradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Subgradients &amp; non-smooth objectives</>}
         intro={<>Gradient descent assumes a well-defined slope everywhere. But two of the most useful objects in ML —
@@ -58,7 +58,7 @@ export default function SubgradientsPage() {
           selection.
         </p>
 
-        <Callout color={AMBER} title={<>Where non-smooth objectives show up</>}>
+        <Callout color={LIME} title={<>Where non-smooth objectives show up</>}>
           The <strong>L1 penalty</strong> (lasso, sparse models), the <strong>hinge loss</strong>{" "}
           <M>{String.raw`\max(0, 1 - y\hat y)`}</M> (SVMs), and <strong>ReLU</strong>{" "}
           <M>{String.raw`\max(0, x)`}</M> (neural nets) all have kinks. Modern autodiff quietly hands you a
@@ -68,7 +68,7 @@ export default function SubgradientsPage() {
 
         <Quiz
           title="Checkpoint · calculus & optimization"
-          accent={AMBER}
+          accent={LIME}
           questions={[
             {
               q: <>The gradient <M>{String.raw`\nabla f`}</M> points in the direction of…</>,
@@ -103,7 +103,7 @@ export default function SubgradientsPage() {
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/duality", label: <>← Duality, in one page</> }}
-          next={{ href: "/learn/math-foundations/random-variables", label: <>Next up · Random variables &amp; sample spaces →</> }}
+          next={{ href: "/learn/math-foundations/counting", label: <>Next up · Counting: orders and choices →</> }}
         />
       </div>
     </article>

@@ -94,7 +94,7 @@ for name, model in [("GaussianNB", nb), ("LogReg   ", lr)]:
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 8 minutes"
         title={<>Calibration: probabilities you cannot trust</>}
         intro={<>Naive Bayes is a fine <em>classifier</em>. It is a terrible <em>forecaster</em>. When it
@@ -207,7 +207,7 @@ for name, model in [("GaussianNB", nb), ("LogReg   ", lr)]:
           walks through, and it works on any miscalibrated model, Naive Bayes included.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Interview-grade answer</>}>
+        <Callout color="var(--c-neural)" title={<>Interview-grade answer</>}>
           &ldquo;Why is Naive Bayes poorly calibrated?&rdquo; → <em>Because it assumes features are
           conditionally independent. When they are correlated it double-counts the shared evidence, which
           inflates the log-odds and pushes predicted probabilities toward 0 and 1. The argmax still lands on

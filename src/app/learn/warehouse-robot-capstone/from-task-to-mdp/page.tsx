@@ -28,8 +28,6 @@ export default function FromTaskToMdp() {
           that into a mathematical object with five named parts is the first real work of any RL project — and the
           part where most of the eventual outcome is decided.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

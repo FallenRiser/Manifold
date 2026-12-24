@@ -9,14 +9,14 @@ export const metadata = {
     "Squared error and KL divergence look unrelated until you see they're both Bregman divergences — the gap between a convex function and its tangent line. This single family unifies half the loss functions in ML.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function BregmanPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Bregman divergences</>}
         intro={<>A closing idea that ties the whole track together. Squared error (from{" "}
@@ -56,7 +56,7 @@ export default function BregmanPage() {
           predicting the mean minimizes MSE and predicting the average distribution minimizes cross-entropy.
         </p>
 
-        <Callout color={AMBER} title={<>The unifying picture</>}>
+        <Callout color={LIME} title={<>The unifying picture</>}>
           Convexity (calculus) provides the generator; the divergence it induces measures &ldquo;how wrong&rdquo;
           (probability &amp; information); and the minimizer is an average (statistics). Bregman divergences sit at the
           confluence of every strand in this track — a fitting place to end, because it shows the pieces were never
@@ -65,7 +65,7 @@ export default function BregmanPage() {
 
         <Quiz
           title="Can you answer these? · whole track"
-          accent={AMBER}
+          accent={LIME}
           questions={[
             {
               q: <>Across the linear-algebra strand, the deepest single idea was that a matrix is best understood as…</>,

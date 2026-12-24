@@ -28,8 +28,6 @@ export default function SemiGradientSarsa() {
         intro={<>Everything so far has <em>predicted</em>: given a fixed policy, how good is each state? Now we
           want the agent to choose its own actions and get better at the task. That needs action values, and it
           needs a problem where no table could ever help — so here is one.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

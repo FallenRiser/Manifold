@@ -70,7 +70,7 @@ export default function ConsistencyPage() {
             </div>
           </div>
           <div style={condBox}>
-            <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: "var(--c-fundamentals)", marginBottom: 4 }}>
+            <div className="font-display" style={{ fontSize: 13, fontWeight: 600, color: "var(--c-neural)", marginBottom: 4 }}>
               <M>{String.raw`k/n \to 0`}</M> &nbsp;⟹&nbsp; bias → 0
             </div>
             <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.55 }}>

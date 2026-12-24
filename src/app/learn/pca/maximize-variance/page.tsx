@@ -41,7 +41,7 @@ export default function MaximizeVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>The direction of most spread</>}
         intro={<>You felt it in the projection lab: some directions keep the data spread out, others crush it into a

@@ -32,7 +32,7 @@ print("x^2 coefficients :", coef.round(3), " -> nonzero, so the boundary curves"
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>The decision boundary</>}

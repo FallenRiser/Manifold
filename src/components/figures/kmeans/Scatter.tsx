@@ -10,8 +10,8 @@
 
 // Ordered so that the near-twins are as far apart as possible, and so the
 // first four -- the k a clustering figure almost always uses -- are teal, pink,
-// gold and blue, which nobody can confuse. --bad (#e0442c) and --c-neural
-// (#e8541f) are the same colour to the eye, as are --c-rl and --c-fundamentals;
+// gold and blue, which nobody can confuse. --bad and --c-neural
+// are close to the eye, as are --good and --c-fundamentals;
 // putting either pair at adjacent indices makes a 5-cluster panel unreadable.
 const PALETTE = [
   "var(--c-clustering)",   // teal
@@ -20,8 +20,8 @@ const PALETTE = [
   "var(--c-regression)",   // blue
   "var(--good)",           // green
   "var(--c-neural)",       // orange
-  "var(--c-metrics)",      // grey
-  "var(--c-fundamentals)", // amber
+  "var(--c-metrics)",      // sky
+  "var(--c-fundamentals)", // lime
   "var(--bad)",            // red
   "var(--brand)",          // ink
 ];

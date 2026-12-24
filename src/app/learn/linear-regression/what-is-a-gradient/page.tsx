@@ -52,7 +52,7 @@ export default function WhatIsAGradientPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>What is a gradient?</>}
         intro={<>
@@ -109,7 +109,7 @@ export default function WhatIsAGradientPage() {
           derivatives in that arrow; the idea doesn&rsquo;t change at all.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The one-line definition</>}>
+        <Callout color="var(--c-neural)" title={<>The one-line definition</>}>
           The <strong>gradient</strong> is the vector of partial derivatives — one slope per
             parameter. It points uphill, its length is the steepness, and gradient descent simply
             walks the other way. Everything else in training is detail on top of this.

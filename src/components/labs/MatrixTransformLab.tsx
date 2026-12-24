@@ -22,7 +22,7 @@ const PRESETS: [string, [number, number, number, number]][] = [
 export function MatrixTransformLab() {
   const [m, setM] = useState<[number, number, number, number]>([1, 0.6, 0.2, 1]);
   const [a, b, c, d] = m;
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
   const det = a * d - b * c;
   const ap = (x: number, y: number): [number, number] => toPx(a * x + b * y, c * x + d * y);
   const f = (n: number) => n.toFixed(1);
@@ -43,13 +43,13 @@ export function MatrixTransformLab() {
           {/* faint original square */}
           <polygon points={[[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => toPx(x, y).map(f).join(",")).join(" ")} fill="none" stroke="var(--border-strong)" strokeWidth={1} strokeDasharray="4 4" />
           {/* transformed square */}
-          <polygon points={square.map((p) => p.map(f).join(",")).join(" ")} fill={`color-mix(in srgb, ${amber} ${det < 0 ? 6 : 14}%, transparent)`} stroke={amber} strokeWidth={2} />
-          <polygon points={notch.map((p) => p.map(f).join(",")).join(" ")} fill={`color-mix(in srgb, ${amber} 40%, transparent)`} stroke="none" />
+          <polygon points={square.map((p) => p.map(f).join(",")).join(" ")} fill={`color-mix(in srgb, ${lime} ${det < 0 ? 6 : 14}%, transparent)`} stroke={lime} strokeWidth={2} />
+          <polygon points={notch.map((p) => p.map(f).join(",")).join(" ")} fill={`color-mix(in srgb, ${lime} 40%, transparent)`} stroke="none" />
           {/* transformed basis vectors */}
           <line x1={CX} y1={CY} x2={f(ap(1, 0)[0])} y2={f(ap(1, 0)[1])} stroke="var(--ink)" strokeWidth={2.6} markerEnd="url(#mt-i)" />
-          <line x1={CX} y1={CY} x2={f(ap(0, 1)[0])} y2={f(ap(0, 1)[1])} stroke={amber} strokeWidth={2.6} markerEnd="url(#mt-j)" />
+          <line x1={CX} y1={CY} x2={f(ap(0, 1)[0])} y2={f(ap(0, 1)[1])} stroke={lime} strokeWidth={2.6} markerEnd="url(#mt-j)" />
           <text x={f(ap(1, 0)[0] + 6)} y={f(ap(1, 0)[1])} fontSize={11} fill="var(--ink)" fontWeight={600}>î</text>
-          <text x={f(ap(0, 1)[0] + 6)} y={f(ap(0, 1)[1])} fontSize={11} fill={amber} fontWeight={600}>ĵ</text>
+          <text x={f(ap(0, 1)[0] + 6)} y={f(ap(0, 1)[1])} fontSize={11} fill={lime} fontWeight={600}>ĵ</text>
         </svg>
 
         <div style={{ flex: 1, minWidth: 150 }}>
@@ -57,12 +57,12 @@ export function MatrixTransformLab() {
             {(["a", "b", "c", "d"] as const).map((lab, i) => (
               <label key={lab} style={{ fontSize: 11.5, color: "var(--muted)" }}>
                 {lab} = {m[i].toFixed(1)}
-                <input type="range" min={-2} max={2} step={0.1} value={m[i]} onChange={(e) => { const v = Number(e.target.value); setM((prev) => prev.map((x, j) => (j === i ? v : x)) as typeof prev); }} style={{ width: "100%", accentColor: amber }} />
+                <input type="range" min={-2} max={2} step={0.1} value={m[i]} onChange={(e) => { const v = Number(e.target.value); setM((prev) => prev.map((x, j) => (j === i ? v : x)) as typeof prev); }} style={{ width: "100%", accentColor: lime }} />
               </label>
             ))}
           </div>
           <div style={{ marginTop: 10 }}>
-            <Metric label="determinant (area ×)" value={det.toFixed(2)} accent={Math.abs(det) < 0.05 ? "var(--bad)" : det < 0 ? "var(--warn)" : amber} />
+            <Metric label="determinant (area ×)" value={det.toFixed(2)} accent={Math.abs(det) < 0.05 ? "var(--bad)" : det < 0 ? "var(--warn)" : lime} />
             <div style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 6 }}>
               {Math.abs(det) < 0.05 ? "≈0 → crushed onto a line (singular)" : det < 0 ? "negative → space is mirrored" : "positive → orientation preserved"}
             </div>

@@ -8,14 +8,14 @@ export const metadata = {
     "A generalization bound that trades training mistakes against confidence: count how many points fail to clear a margin, then pay a capacity term that shrinks as that margin grows. It's the first bound where you choose the trade-off after seeing your data.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MarginBoundsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Margins", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Margins", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Margin-based bounds</>}
         intro={<>The bound that finally distinguishes a confident classifier from a lucky one — and the first one
@@ -65,7 +65,7 @@ export default function MarginBoundsPage() {
           different guarantees.</strong> That is exactly the blind spot the previous page identified, closed.
         </p>
 
-        <Proof title="why 1/ρ appears, via the Lipschitz contraction of the ramp" color={GRAY}>
+        <Proof title="why 1/ρ appears, via the Lipschitz contraction of the ramp" color={ORCHID}>
           <p>
             The <M>{String.raw`1/\rho`}</M> is not cosmetic, and tracing it is worth doing because it shows why the
             proof needs a <em>surrogate</em> at all.
@@ -133,7 +133,7 @@ export default function MarginBoundsPage() {
           </li>
         </ul>
 
-        <Callout color={GRAY} title={<>Still not a number you'd report</>}>
+        <Callout color={ORCHID} title={<>Still not a number you'd report</>}>
           Margin bounds are meaningfully tighter than VC bounds and remain, for most deployed models, too loose to
           quote. Their value is the same as before — they identify the right <em>quantity</em>. The reason margins
           earned their reputation is not the constant in the bound; it&rsquo;s that they predicted a real, visible,

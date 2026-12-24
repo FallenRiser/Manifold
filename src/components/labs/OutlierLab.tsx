@@ -96,8 +96,8 @@ export function OutlierLab() {
         ))}
 
         {/* draggable outlier */}
-        <circle cx={xToPx(DRAG_X)} cy={yToPx(dragY)} r={9} fill="var(--surface)" stroke="var(--c-fundamentals)" strokeWidth={2.5} pointerEvents="none" />
-        <circle cx={xToPx(DRAG_X)} cy={yToPx(dragY)} r={3} fill="var(--c-fundamentals)" pointerEvents="none" />
+        <circle cx={xToPx(DRAG_X)} cy={yToPx(dragY)} r={9} fill="var(--surface)" stroke="var(--c-neural)" strokeWidth={2.5} pointerEvents="none" />
+        <circle cx={xToPx(DRAG_X)} cy={yToPx(dragY)} r={3} fill="var(--c-neural)" pointerEvents="none" />
         {/* oversized invisible hit area so the point is draggable by touch */}
         <circle cx={xToPx(DRAG_X)} cy={yToPx(dragY)} r={22} fill="transparent" style={{ cursor: "ns-resize" }}
           tabIndex={0} role="slider" aria-label="Outlier point" aria-valuenow={Math.round(dragY * 10) / 10}

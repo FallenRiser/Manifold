@@ -18,7 +18,7 @@ export const metadata = {
     "When nothing fixes the spread, estimate it and use Student's t: the one-sample, pooled, Welch and paired t-tests. Measured on a world with known truth: a one-sided 'below target' verdict on lopsided losses reached 13% of the time instead of 5%, a pooled test that rejects a quarter of true claims when sizes and spreads both differ, and pairing, which finds a real gap between two models 93% of the time on 500 shared cases where separate test sets find it 10% of the time. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function TTestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 50 minutes, and the practice is most of it"
         title={<>t-tests</>}
         intro={<>A z-test needs a claim that fixes the spread. For a mean loss, a latency or a handful of scores, nothing
@@ -40,8 +40,6 @@ export default function TTestsPage() {
           builds the one-sample, two-sample and paired t-tests, measures how far they can be trusted on the world&rsquo;s
           lopsided losses, and shows that scoring two models on the same cases turns a test that almost never sees a
           real gap into one that almost always does.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -139,7 +137,7 @@ export default function TTestsPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>On your 500 cases, Welch&rsquo;s test on the two columns of losses gives p = 0.58. What does a paired
             test of the same 500 cases give?</>}
           options={[
@@ -180,7 +178,7 @@ export default function TTestsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start at 500 cases with both models on the same cases. The dots hug the dashed line of equal losses:
             a case that is hard for one model is hard for the other. Draw 100 test sets and compare the two stacks of
             intervals. Then give each model its own cases, and try 50 and 2,000 cases.</>}
@@ -193,7 +191,7 @@ export default function TTestsPage() {
           <PairingLab />
         </LabFrame>
 
-        <Callout color={AMBER} title="The first t-test was paired">
+        <Callout color={LIME} title="The first t-test was paired">
           <p style={{ marginBottom: 0 }}>
             Student&rsquo;s 1908 paper illustrated the new distribution with Cushny and Peebles&rsquo; measurements of the
             extra sleep two drugs gave the same ten patients. He worked with the ten differences, one per patient, so the
@@ -341,7 +339,7 @@ export default function TTestsPage() {
 
         <Practice
           problems={TTEST_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. <M>s</M> is the <M>n - 1</M> standard deviation, quantiles of t are given
             where a problem needs one, and p-values quoted in the solutions come from software. The third band has
             progressive hints: take the first early and the second late.</>}
@@ -432,7 +430,7 @@ export default function TTestsPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every test so far has compared means.{" "}
             <Link href="/learn/statistical-inference/chi-squared-tests" style={link}>The next page</Link> tests counts

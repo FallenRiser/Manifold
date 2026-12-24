@@ -120,14 +120,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>Which model, on which data</>}
         intro={<>Most tabular classification problems end up as a choice between three models: a
           kernel SVM, logistic regression and a random forest. This page runs all three on six
           datasets, then takes apart the results with three experiments, one for each thing that
           decided who won.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

@@ -9,7 +9,7 @@ export const metadata = {
     "The single most valuable habit in applied machine learning: for every feature, ask whether its value would actually have been available at the moment the model is asked. Most leakage is a failure to ask.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CULPRITS: { feature: string; why: string }[] = [
@@ -64,7 +64,7 @@ export default function PredictionTimePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Framing", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Framing", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 8 minutes"
         title={<>What you know at prediction time</>}
         intro={<>If you take one habit from this pillar, take this one. For every column you are about to use, ask
@@ -91,7 +91,7 @@ export default function PredictionTimePage() {
         <div style={{ display: "grid", gap: 7, margin: "1.3rem 0" }}>
           {CULPRITS.map((c) => (
             <div key={c.feature} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "9px 13px" }}>
-              <code style={{ fontSize: 12.5, color: GRAY, flexShrink: 0 }}>{c.feature}</code>
+              <code style={{ fontSize: 12.5, color: SKY, flexShrink: 0 }}>{c.feature}</code>
               <span style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{c.why}</span>
             </div>
           ))}
@@ -104,7 +104,7 @@ export default function PredictionTimePage() {
           <Link href="/learn/data-workflow/the-many-faces-of-leakage" style={link}>the leakage chapter</Link>.
         </p>
 
-        <Callout color={GRAY} title={<>The smell that should always stop you</>}>
+        <Callout color={SKY} title={<>The smell that should always stop you</>}>
           <strong>A feature that is far more predictive than any domain expert expects is a leak until proven
           otherwise.</strong> Real signal is usually modest and spread across many columns. A single column that
           carries most of the performance is nearly always the label in a costume, and the ten minutes spent
@@ -146,7 +146,7 @@ export default function PredictionTimePage() {
         </ul>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Checkpoint · chapter so far"
           questions={[
             {

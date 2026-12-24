@@ -48,7 +48,7 @@ export default function GrowingTheTreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Growing the whole tree</>}
         intro={<>

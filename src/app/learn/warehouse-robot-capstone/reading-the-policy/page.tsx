@@ -44,8 +44,6 @@ export default function ReadingThePolicy() {
           <em>what it decided to do</em> — and those are different questions with different failure modes. Here we
           stop reading the scoreboard and start reading the map.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -203,7 +201,7 @@ print("SAFE (spill-averse) -- same task, a different mind:")
 show(PIsafe, 0)`;
 
 const codeAgree = `# How closely does a well-trained agent's PLAN match the oracle's, state by state?
-# (Precomputed in rl_capstone_cases.py: tuned config, seed 0, 15000 episodes.)
+# (Precomputed: tuned config, seed 0, 15000 episodes.)
 Q = train("q", eps=1.0, eps_end=0.05, seed=0)     # the tuned Act-4 agent
 pol = Q.argmax(1)
 V, PI = dp_solve()

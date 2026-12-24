@@ -65,8 +65,6 @@ export default function InitNormHub() {
           three pointed here — to the <strong>weights you start from</strong> and the{" "}
           <strong>normalisation that keeps that start from mattering so much</strong>. This track pays
           the debt.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

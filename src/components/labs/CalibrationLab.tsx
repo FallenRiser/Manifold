@@ -48,7 +48,7 @@ export function CalibrationLab() {
             <button key={k} onClick={() => setWhich(k)}
               style={{ border: "none", cursor: "pointer", padding: "6px 12px", fontSize: 12,
                 fontWeight: which === k ? 600 : 400,
-                color: which === k ? "var(--cta-text, var(--surface))" : "var(--muted)",
+                color: which === k ? "var(--surface)" : "var(--muted)",
                 background: which === k ? ACCENT : "transparent" }}>
               {MODELS[k].label}
             </button>

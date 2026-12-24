@@ -23,7 +23,7 @@ export function ConvexityLab() {
   const [xb, setXb] = useState(1.6);
   const [drag, setDrag] = useState<null | "a" | "b">(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
   const { f, name, ymax } = FNS[kind];
   const yToPx = (y: number) => Y0 - (y / ymax) * (Y0 - Y1);
 
@@ -66,11 +66,11 @@ export function ConvexityLab() {
         <rect x={X0} y={Y1} width={X1 - X0} height={Y0 - Y1} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
         <polyline points={curve} fill="none" stroke="var(--ink)" strokeWidth={2} />
         {/* chord */}
-        <line x1={f2(xToPx(xa))} y1={f2(yToPx(f(xa)))} x2={f2(xToPx(xb))} y2={f2(yToPx(f(xb)))} stroke={below ? "var(--bad)" : amber} strokeWidth={2.4} strokeDasharray={below ? "5 4" : undefined} />
+        <line x1={f2(xToPx(xa))} y1={f2(yToPx(f(xa)))} x2={f2(xToPx(xb))} y2={f2(yToPx(f(xb)))} stroke={below ? "var(--bad)" : lime} strokeWidth={2.4} strokeDasharray={below ? "5 4" : undefined} />
         {(["a", "b"] as const).map((id) => {
           const x = id === "a" ? xa : xb;
           return <g key={id}>
-            <circle cx={f2(xToPx(x))} cy={f2(yToPx(f(x)))} r={6.5} fill="var(--surface)" stroke={amber} strokeWidth={2.4} pointerEvents="none" />
+            <circle cx={f2(xToPx(x))} cy={f2(yToPx(f(x)))} r={6.5} fill="var(--surface)" stroke={lime} strokeWidth={2.4} pointerEvents="none" />
             <circle cx={f2(xToPx(x))} cy={f2(yToPx(f(x)))} r={20} fill="transparent" style={{ cursor: "ew-resize" }} onPointerDown={(e) => { e.preventDefault(); setDrag(id); }} />
           </g>;
         })}
@@ -80,8 +80,8 @@ export function ConvexityLab() {
           {below ? "✗ chord dips below the curve → not convex here" : "✓ chord stays on/above the curve"}
         </div>
         <div style={{ flex: 1 }} />
-        <button onClick={() => setKind("convex")} style={{ ...btn, borderColor: kind === "convex" ? amber : "var(--border-strong)" }}>convex</button>
-        <button onClick={() => setKind("nonconvex")} style={{ ...btn, borderColor: kind === "nonconvex" ? amber : "var(--border-strong)" }}>non-convex</button>
+        <button onClick={() => setKind("convex")} style={{ ...btn, borderColor: kind === "convex" ? lime : "var(--border-strong)" }}>convex</button>
+        <button onClick={() => setKind("nonconvex")} style={{ ...btn, borderColor: kind === "nonconvex" ? lime : "var(--border-strong)" }}>non-convex</button>
       </div>
     </div>
   );

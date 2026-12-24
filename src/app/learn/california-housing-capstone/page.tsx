@@ -20,8 +20,6 @@ export default function CapstoneHubPage() {
         from the diagnostics. Every metric, coefficient, and plot on these pages is computed from the actual
         16,512-block dataset.
         </>}
-        titleSize={46}
-        introSize={17.5}
       />
 
       <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "0 0 8px" }}>

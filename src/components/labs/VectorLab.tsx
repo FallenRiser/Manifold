@@ -14,7 +14,7 @@ export function VectorLab() {
   const [b, setB] = useState<[number, number]>([1, 2.4]);
   const [drag, setDrag] = useState<null | "a" | "b">(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
 
   useEffect(() => {
     if (!drag) return;
@@ -35,16 +35,16 @@ export function VectorLab() {
   const len = (v: [number, number]) => Math.hypot(v[0], v[1]);
   const arrow = (from: [number, number], to: [number, number], color: string, w: number, dash?: boolean) => {
     const [x1, y1] = toPx(...from), [x2, y2] = toPx(...to);
-    return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={w} strokeDasharray={dash ? "5 4" : undefined} strokeLinecap="round" markerEnd={`url(#vah-${color === amber ? "a" : "x"})`} />;
+    return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={w} strokeDasharray={dash ? "5 4" : undefined} strokeLinecap="round" markerEnd={`url(#vah-${color === lime ? "a" : "x"})`} />;
   };
 
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }} className="not-prose">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
         <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>Drag the vector tips</span>
-        <span style={{ fontSize: 11.5, color: "var(--faint)" }}>grab ● a or ● b</span>
+        <span style={{ fontSize: 13, color: "var(--muted)" }}>or use the arrow keys</span>
       </div>
-      <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} style={{ width: "100%", height: "auto", display: "block", touchAction: "none" }}>
+      <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} style={{ width: "100%", maxWidth: 470, height: "auto", display: "block", margin: "0 auto", touchAction: "none" }}>
         <defs>
           <marker id="vah-a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="var(--c-fundamentals)" /></marker>
           <marker id="vah-x" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="var(--ink)" /></marker>
@@ -72,15 +72,26 @@ export function VectorLab() {
           const v = id === "a" ? a : b;
           const [px, py] = toPx(...v);
           return <g key={id}>
-            <circle cx={px} cy={py} r={7} fill="var(--surface)" stroke={id === "a" ? "var(--ink)" : amber} strokeWidth={2.4} pointerEvents="none" />
-            <circle cx={px} cy={py} r={22} fill="transparent" style={{ cursor: "grab" }} onPointerDown={(e) => { e.preventDefault(); setDrag(id); }} />
+            <circle cx={px} cy={py} r={7} fill="var(--surface)" stroke={id === "a" ? "var(--ink)" : lime} strokeWidth={2.4} pointerEvents="none" />
+            <circle cx={px} cy={py} r={22} fill="transparent" style={{ cursor: "grab" }} tabIndex={0} role="slider" aria-label={`tip of ${id}, move with the arrow keys`} aria-valuenow={v[0]} aria-valuetext={`(${v[0]}, ${v[1]})`}
+              onPointerDown={(e) => { e.preventDefault(); setDrag(id); }}
+              onKeyDown={(e) => {
+                const step = ({ ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] } as Record<string, [number, number]>)[e.key];
+                if (!step) return;
+                e.preventDefault();
+                const c = (n: number) => Math.max(-5, Math.min(5, n));
+                (id === "a" ? setA : setB)([c(v[0] + step[0]), c(v[1] + step[1])]);
+              }} />
           </g>;
         })}
-        <text x={toPx(...sum)[0] + 8} y={toPx(...sum)[1]} fontSize={12} fill="var(--brand-2)" fontWeight={600}>a+b</text>
+        {([[a, "a", "var(--ink)"], [b, "b", lime], [sum, "a + b", "var(--brand-2)"]] as const).map(([v, name, ink]) => {
+          const [px, py] = toPx(...v), left = v[0] > 3.6 || (v[0] < 0 && v[0] > -4);
+          return <text key={name} x={px + (left ? -12 : 12)} y={Math.max(18, Math.min(VH - 8, py + (v[1] < 0 ? 20 : -9)))} fontSize={16} fontWeight={700} textAnchor={left ? "end" : "start"} fill={ink} style={{ paintOrder: "stroke", stroke: "var(--canvas)", strokeWidth: 4 }} pointerEvents="none">{name}</text>;
+        })}
       </svg>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
         <Metric label="a" value={`(${a[0]}, ${a[1]})`} accent="var(--ink)" mono />
-        <Metric label="b" value={`(${b[0]}, ${b[1]})`} accent={amber} mono />
+        <Metric label="b" value={`(${b[0]}, ${b[1]})`} accent={lime} mono />
         <Metric label="a + b" value={`(${sum[0]}, ${sum[1]})`} accent="var(--brand-2)" mono />
         <Metric label="|a|" value={len(a).toFixed(2)} />
         <Metric label="|b|" value={len(b).toFixed(2)} />
@@ -92,7 +103,7 @@ export function VectorLab() {
 function Metric({ label, value, accent, mono }: { label: string; value: string; accent?: string; mono?: boolean }) {
   return (
     <div style={{ background: "var(--surface-2)", borderRadius: 10, padding: "6px 10px", minWidth: 64 }}>
-      <div style={{ fontSize: 10.5, color: "var(--muted)" }}>{label}</div>
+      <div style={{ fontSize: 13, color: "var(--muted)" }}>{label}</div>
       <div style={{ fontSize: 15, fontWeight: 500, color: accent ?? "var(--ink)", fontFamily: mono ? "var(--font-geist-mono, monospace)" : undefined }}>{value}</div>
     </div>
   );

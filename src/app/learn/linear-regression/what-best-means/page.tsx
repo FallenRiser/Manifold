@@ -10,7 +10,7 @@ export default function WhatBestMeansPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 5 minutes"
         title={<>What &ldquo;best&rdquo; means</>}
         intro={<>
@@ -113,7 +113,7 @@ export default function WhatBestMeansPage() {
           in machine learning. We&rsquo;ll meet it properly in Ch8 (Evaluation).
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The synthesis</>}>
+        <Callout color="var(--c-neural)" title={<>The synthesis</>}>
           Training a linear regression model means finding (m*, b*) = argmin MSE(m, b). Because
             the squared-error loss surface is a convex bowl, there&rsquo;s exactly one answer, and
             any optimiser that moves downhill will find it. The rest of this track is about

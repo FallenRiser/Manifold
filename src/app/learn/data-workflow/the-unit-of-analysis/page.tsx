@@ -10,7 +10,7 @@ export const metadata = {
     "The unit of analysis is the quietest decision in the whole workflow and it determines your split, your metric, and whether your offline score means anything. Measured: R² 0.569 collapses to 0.044 when the split respects it.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const UNITS: { unit: string; row: string; then: string }[] = [
@@ -35,7 +35,7 @@ export default function UnitOfAnalysisPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Before you model", color: GRAY }, { label: "Tier 1 · intuition", color: GRAY }]}
+        chips={[{ label: "Before you model", color: SKY }, { label: "Tier 1 · intuition", color: SKY }]}
         time="about 8 minutes"
         title={<>What is one row?</>}
         intro={<>It sounds like a formatting question. It is the decision that fixes your population, your label,
@@ -52,7 +52,7 @@ export default function UnitOfAnalysisPage() {
         <div style={{ display: "grid", gap: 8, margin: "1.3rem 0" }}>
           {UNITS.map((u) => (
             <div key={u.unit} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: GRAY, marginBottom: 2 }}>{u.unit}</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: SKY, marginBottom: 2 }}>{u.unit}</div>
               <div style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.55 }}>{u.row}</div>
               <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55, marginTop: 3 }}>{u.then}</div>
             </div>
@@ -78,7 +78,7 @@ export default function UnitOfAnalysisPage() {
         </p>
 
         <GuessSlider
-          accent={GRAY}
+          accent={SKY}
           prompt={<>Now split by <em>patient</em> instead, so every test patient is one the model has never seen — which is what deployment actually means. What does the R² become?</>}
           min={-0.1}
           max={0.6}
@@ -98,7 +98,7 @@ export default function UnitOfAnalysisPage() {
           what it should, on a test set that was never a test.
         </p>
 
-        <Callout color={GRAY} title={<>The rule, stated once</>}>
+        <Callout color={SKY} title={<>The rule, stated once</>}>
           <strong>Whatever your unit of analysis is, that is what must not span the split.</strong> If a row is a
           visit but the entity is a patient, you need <code>GroupKFold</code> (or a grouped train/test split) with
           the patient id as the group. The same applies to any repeated entity: users, devices, households, images
@@ -135,7 +135,7 @@ export default function UnitOfAnalysisPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={SKY}
           title="Checkpoint"
           questions={[
             {

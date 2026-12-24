@@ -8,7 +8,7 @@ export const metadata = {
     "Choose by the shape of the data and the constraints of the deployment, not by what is fashionable. A decision table for the first serious model, and why it should be boring.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const TABLE: { shape: string; reach: string; href?: string; why: string }[] = [
@@ -52,7 +52,7 @@ export default function FirstModelPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "From baseline to better", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "From baseline to better", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 7 minutes"
         title={<>The first real model</>}
         intro={<>The choice is far less consequential than it feels, and the ways of getting it wrong are
@@ -66,15 +66,15 @@ export default function FirstModelPage() {
           {TABLE.map((t) => (
             <div key={t.shape} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 14px" }}>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{t.shape}</div>
-              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: GRAY, margin: "3px 0 2px" }}>
-                {t.href ? <Link href={t.href} style={{ color: GRAY, textDecoration: "none" }}>{t.reach} →</Link> : t.reach}
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: SKY, margin: "3px 0 2px" }}>
+                {t.href ? <Link href={t.href} style={{ color: SKY, textDecoration: "none" }}>{t.reach} →</Link> : t.reach}
               </div>
               <div style={{ fontSize: 12.5, color: "var(--faint)", lineHeight: 1.5 }}>{t.why}</div>
             </div>
           ))}
         </div>
 
-        <Callout color={GRAY} title={<>The two rows that are constraints rather than preferences</>}>
+        <Callout color={SKY} title={<>The two rows that are constraints rather than preferences</>}>
           Interpretability requirements and latency budgets do not rank model families — they{" "}
           <strong>delete</strong> them. A 40-millisecond serving budget or a regulatory requirement to explain
           every adverse decision eliminates most of the table before performance is discussed. Find these out in
@@ -99,7 +99,7 @@ export default function FirstModelPage() {
         </p>
 
         <DecisionPoint
-          accent={GRAY}
+          accent={SKY}
           question={<>You have 800 rows, 40 mixed-type columns, and a binary target at 12% positive. Your dummy baseline is 0.88 accuracy. What do you fit first?</>}
           options={[
             {

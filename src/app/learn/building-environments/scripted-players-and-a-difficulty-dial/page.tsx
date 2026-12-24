@@ -25,8 +25,6 @@ export default function ScriptedPlayers() {
           hand-written players, each one an argument. Together they say the world is solvable, say what the obvious
           strategies are worth, and provide the control column for every ablation on every page that follows. Then we
           turn the difficulty up, and find that difficulty is not one direction.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

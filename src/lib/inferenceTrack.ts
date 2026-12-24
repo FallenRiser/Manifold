@@ -50,7 +50,7 @@ export const INF_TRACK: TrackChapter[] = [
       { title: "Comparing across folds", href: "/learn/statistical-inference/comparing-across-folds" },
       { title: "When there is no formula", href: "/learn/statistical-inference/when-there-is-no-formula" },
       { title: "Many comparisons", href: "/learn/statistical-inference/many-comparisons" },
-      { title: "Which test, and the checklist" },
+      { title: "Which test, and the checklist", href: "/learn/statistical-inference/which-test" },
     ],
   },
 ];

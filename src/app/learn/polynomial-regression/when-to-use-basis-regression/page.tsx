@@ -13,7 +13,7 @@ export default function WhenToUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: ACCENT }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>When to use it — vs kernels, trees</>}
         intro={<>

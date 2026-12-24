@@ -32,8 +32,6 @@ export default function PlanningHub() {
           step of the classical theory: given a full model of the world, <strong>compute the optimal policy</strong>.
           It is called planning, and it is where the Bellman equations stop being descriptions and become
           algorithms.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -63,8 +61,7 @@ export default function PlanningHub() {
             cell is worth under optimal play; every arrow is the move that achieves it. The value rises
             smoothly toward the goal in the bottom-right and dips away from the pit in the top-right, and
             the arrows are simply &ldquo;walk uphill&rdquo;. Getting from an empty grid to this picture is
-            what policy iteration and value iteration each do — measured by{" "}
-            <code>scripts/planning_cases.py</code>.</>}
+            what policy iteration and value iteration each do.</>}
         />
 
         <Callout color={GOLD} title={<>Two algorithms, one idea</>}>

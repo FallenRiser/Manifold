@@ -1,6 +1,6 @@
 # Statistical inference — track plan
 
-**Status:** STARTED 2026-10-11. Pages 1–19 of 20 built. Authority for this track; supersedes any
+**Status:** COMPLETE 2026-12-22, 20 of 20 pages (started 2026-10-11). Authority for this track; supersedes any
 contradicting note elsewhere.
 
 **Route:** `/learn/statistical-inference` · **Accent:** `--c-fundamentals` (amber; it sits in the
@@ -112,7 +112,7 @@ from-scratch + library code, and content-specific callout titles. Pages never na
 18. **When there is no formula** (`/when-there-is-no-formula`) — bootstrap intervals (F1, AUC) and permutation tests.
 19. **Many comparisons** (`/many-comparisons`) — best of 20 equal configs; family-wise error; Bonferroni and Holm; the
     winner's curse and the untouched test set.
-20. **Which test, and the checklist** — a decision guide, `DecisionPoint`, the track quiz.
+20. **Which test, and the checklist** (`/which-test`) — a decision guide, `DecisionPoint`, the track quiz.
 
 ## 5. Band-3 technique catalogue (inference strand)
 
@@ -482,3 +482,23 @@ the same sample adds no information.
   24 lab states match a vectorised Python port (tiles, note, miss bars); axis titles overlapped the seed labels and a
   placeholder overlapped a row label → moved; 29 displays fit at 1024 and 1280; width sweep clean apart from the site menu.
   Next page 20 *Which test, and the checklist*: a decision guide, `DecisionPoint`, the track quiz.
+- **2026-12-22** — page 20 *Which test, and the checklist* (`/which-test`) with *TestFinderLab* (a clickable map of six opening
+  questions to seventeen endings; each ending shows the test, its formula, the Python call, its answer on the track's data and
+  two bars: how often the right tool and its tempting neighbour err, or find a real gap; data `inference_cases.py checklist` →
+  `finder.json`, ~16 s, which recomputes the answers and reads the rates from the earlier labs' JSON where they exist).
+  Right / tempting: Wilson 4 / plug-in 74% (rate 0.3%, 100 cases); t 5 / 1.96 13% (five folds); BCa 5 / percentile 11% (AUC,
+  30 cases); two-sided 4 / side picked after looking 8.5%; McNemar 85 / unpaired 46% (power at 5,000); paired t 92 / Welch 0%;
+  swap test for F1 94 / non-overlapping intervals 11% (5,000 cases, new); one look 5 / ten 20%; Welch 5 / pooled 26%;
+  corrected 1 / naive 44%; Holm 5 / raw 39%; 4,252 / 21,575 cases.
+  **New measurement, a whole project on 1,000 labelled cases** (page 19's twenty forests against a shipped forest, exact
+  McNemar, 4,000 projects, default_rng([2020, 5])): choose and test on the same cases / the same with 0.05/20 / choose on 500,
+  test on 500 / seed 0 named in advance. Shipped as good (400 trees, 0.9089): wins claimed **11.7 / 0.7 / 0.9 / 1.9%**.
+  Shipped worse (10 trees, 0.8901): **91.9 / 57.9 / 35.0 / 74.6%**, reported lead 2.42 / 2.42 / 1.85 / 1.92 against a true
+  1.85–1.91. So a correction protects the verdict but not the number, and splitting costs more power than correcting here
+  (all twenty are better, so any lucky one will do; problem 12 finds splitting wins past 11 candidates when only one is better).
+  Three `DecisionPoint`s, a 12-line checklist with each line's measured price, a ten-question quiz. Worked and practice are
+  MIXED: no statement names its method. Problem ids `v-*`, math_check key `verdict`; 866 answers in all. Browser: all three
+  cell runs match in Pyodide (14–22 s); 17 endings clean of text overlap at 375 and 1280; 29 displays fit at 1024 and 1280;
+  width sweep clean apart from the site menu. siteMap's five chapter links now all live.
+
+**The track is complete: 20 of 20 pages.**

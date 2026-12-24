@@ -67,8 +67,6 @@ export default function ModelComparisonPage() {
           which one do we ship, and did each added layer of complexity actually <em>pay</em> for itself in the metric we
           committed to?
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

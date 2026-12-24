@@ -11,7 +11,7 @@ export const metadata = {
     "The VC dimension is the largest number of points a hypothesis class can label in every possible way. Its definition hides a quantifier that almost everyone gets backwards — and a one-parameter class with infinite capacity proves that parameters are not capacity.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -31,7 +31,7 @@ export default function VcDimensionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 9 minutes"
         title={<>Shattering &amp; VC dimension</>}
         intro={<>The most famous number in learning theory, and the one most often quoted slightly wrong. Its
@@ -55,7 +55,7 @@ export default function VcDimensionPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>Straight lines in the plane can shatter 3 points arranged in a triangle. Do they shatter <em>every</em> set of 3 points?</>}
           options={[
             "Yes — 3 points is 3 points, the arrangement can't matter",
@@ -64,7 +64,7 @@ export default function VcDimensionPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Work through all 8 labelings of the triangle using the strip at the bottom. Then switch to the collinear preset and find the labelings that no line can produce. Finally try the square.</>}
           insight={<>The triangle is shattered (8/8) but three <em>collinear</em> points are not (6/8) — the same number of points, defeated by their arrangement. This is why VC dimension asks whether <strong>some</strong> set of size <M>d</M> is shattered, never whether every one is. And the square caps it: 14/16, because the two diagonal labelings are the XOR pattern no line can produce.</>}
         >
@@ -93,7 +93,7 @@ export default function VcDimensionPage() {
           <li><strong>Upper bound</strong> (<M>{String.raw`< d+1`}</M>): show that <em>no</em> set of <M>{String.raw`d+1`}</M> points can be shattered — a statement about every arrangement, which is the harder half.</li>
         </ul>
 
-        <Proof title="proving VCdim = 3 for linear classifiers in the plane" color={GRAY}>
+        <Proof title="proving VCdim = 3 for linear classifiers in the plane" color={ORCHID}>
           <p>
             <strong>Lower bound: some 3 points are shattered.</strong> Take any triangle — three points in general
             position, exactly the lab&rsquo;s first preset. For each of the 8 labelings we must exhibit a separating
@@ -167,7 +167,7 @@ export default function VcDimensionPage() {
           beautifully anyway.
         </p>
 
-        <Callout color={GRAY} title={<>What VC dimension is actually for</>}>
+        <Callout color={ORCHID} title={<>What VC dimension is actually for</>}>
           Not for computing a number to report — for most models you use, it is unknown or uselessly loose. Its
           value is <em>structural</em>: it tells you that capacity is a real, measurable property distinct from
           parameter count; it makes &ldquo;this class is more expressive&rdquo; precise; and, via the growth

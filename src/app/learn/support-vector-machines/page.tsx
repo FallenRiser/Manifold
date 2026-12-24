@@ -28,7 +28,7 @@ export default function SVMHubPage() {
             label: SVM_DONE >= SVM_TOTAL
               ? `Complete · ${SVM_TOTAL} pages`
               : `In progress · ${SVM_DONE} of ${SVM_TOTAL} pages`,
-            color: "var(--c-fundamentals)",
+            color: "var(--c-neural)",
           },
         ]}
         time="about 9 minutes"
@@ -37,8 +37,6 @@ export default function SVMHubPage() {
           by infinitely many. Every one of them gets the training data perfectly right, so training
           accuracy cannot choose between them. The support vector machine picks the line with the most
           empty space on either side — and that single tie-breaking rule is the whole idea.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -31,7 +31,7 @@ print("intercept :", round(nb.intercept_[0], 2))`;
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Theory", color: "var(--c-fundamentals)" },
+          { label: "Theory", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>The hidden linear classifier</>}

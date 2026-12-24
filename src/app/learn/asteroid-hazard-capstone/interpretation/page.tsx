@@ -32,8 +32,6 @@ export default function InterpretationPage() {
           the logic it learned matches the physics we know — and we resolve the one loose thread from the forest page:
           which kinematic feature it <em>really</em> relies on.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -24,7 +24,7 @@ export default function PcaHubPage() {
       <LessonHeader
         chips={[
           { label: "Dimensionality reduction", color: DIM },
-          { label: PCA_DONE >= PCA_TOTAL ? `Complete · ${PCA_TOTAL} pages` : `In progress · ${PCA_DONE} of ${PCA_TOTAL} pages`, color: "var(--c-fundamentals)" },
+          { label: PCA_DONE >= PCA_TOTAL ? `Complete · ${PCA_TOTAL} pages` : `In progress · ${PCA_DONE} of ${PCA_TOTAL} pages`, color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>Fewer dimensions, same story</>}
@@ -36,8 +36,6 @@ export default function PcaHubPage() {
           top few and you can <em>see</em> your data, compress it, denoise it, or feed it to a model that would
           have drowned in the original columns.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

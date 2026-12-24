@@ -97,7 +97,7 @@ export default function ResidualVsFittedPage() {
             body="The ideal state. No patterns, constant vertical spread, roughly symmetric around zero." />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>The Scale-Location variant</>}>
+        <Callout color="var(--c-neural)" title={<>The Scale-Location variant</>}>
           Sometimes it's hard to see if the spread is changing just by
             eyeballing a cloud of points. The <strong>Scale-Location plot</strong>
             {" "}plots the square root of the absolute standardized residuals

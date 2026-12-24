@@ -11,7 +11,7 @@ export const metadata = {
     "Every point takes a turn being held out, so every point trains and every point validates. It buys a lower-variance estimate and more training data at the cost of k fits — and it does nothing at all about selection bias.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the k-fold rotation. Fixed coords, module scope.
@@ -55,7 +55,7 @@ export default function CrossValidationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Cross-validation</>}
         intro={<>Let every point take a turn being held out. You get a lower-variance estimate and you stop
@@ -81,7 +81,7 @@ export default function CrossValidationPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>You use 5-fold CV to pick the best of 200 hyperparameter configurations, then report the winner's CV score as your model's performance. Is that number unbiased?</>}
           options={[
             "Yes — cross-validation is designed to give unbiased estimates",
@@ -91,7 +91,7 @@ export default function CrossValidationPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Drag the degree and watch the validation curve. Find the minimum, then look at how flat the curve is on either side of it.</>}
           insight={<>The validation curve has a minimum, and it is usually <em>flatter</em> around that minimum than people expect. When several degrees score within noise of each other, picking the exact argmin is picking noise — which is precisely the argument for the <Link href="/learn/model-selection/one-standard-error-rule" style={link}>one-standard-error rule</Link> later in this chapter.</>}
         >
@@ -116,7 +116,7 @@ export default function CrossValidationPage() {
           how big your grid was.
         </p>
 
-        <Callout color={GRAY} title={<>What CV does not fix</>}>
+        <Callout color={ORCHID} title={<>What CV does not fix</>}>
           Cross-validation reduces the <em>variance</em> of each score. It does nothing whatsoever about{" "}
           <strong>selection bias</strong>. If you compare 200 configurations by CV and report the winner&rsquo;s CV
           score, you have made the same mistake as before with better error bars — you are still reporting a

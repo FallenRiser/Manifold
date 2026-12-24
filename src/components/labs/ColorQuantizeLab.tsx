@@ -135,5 +135,5 @@ const fig: React.CSSProperties = { margin: 0, textAlign: "center" };
 const canvas: React.CSSProperties = { width: 150, height: 150, borderRadius: 8, border: "1px solid var(--border-strong)", imageRendering: "pixelated", display: "block" };
 const cap: React.CSSProperties = { fontSize: 11, color: "var(--muted)", marginTop: 5 };
 function chip(active: boolean): React.CSSProperties {
-  return { fontSize: 12, width: 28, height: 26, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "white" : "var(--muted)" };
+  return { fontSize: 12, width: 28, height: 26, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

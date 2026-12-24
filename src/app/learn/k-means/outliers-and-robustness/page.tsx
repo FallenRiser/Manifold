@@ -55,8 +55,8 @@ export default function OutliersPage() {
           <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
             <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
             {BLOB.map((p, i) => <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={3.5} fill="var(--c-clustering)" fillOpacity={0.7} />)}
-            <circle cx={sx(OUTLIER.x)} cy={sy(OUTLIER.y)} r={4.5} fill="var(--bad, #d9534f)" />
-            <text x={sx(OUTLIER.x)} y={sy(OUTLIER.y) - 8} fontSize={9} fill="var(--bad, #d9534f)" textAnchor="middle">outlier</text>
+            <circle cx={sx(OUTLIER.x)} cy={sy(OUTLIER.y)} r={4.5} fill="var(--bad)" />
+            <text x={sx(OUTLIER.x)} y={sy(OUTLIER.y) - 8} fontSize={9} fill="var(--bad)" textAnchor="middle">outlier</text>
             {/* centroid without outlier */}
             <path d={`M ${sx(cNoOut.x) - 5} ${sy(cNoOut.y)} L ${sx(cNoOut.x) + 5} ${sy(cNoOut.y)} M ${sx(cNoOut.x)} ${sy(cNoOut.y) - 5} L ${sx(cNoOut.x)} ${sy(cNoOut.y) + 5}`} stroke="var(--good)" strokeWidth={2.4} strokeLinecap="round" />
             {/* centroid with outlier — pulled right */}

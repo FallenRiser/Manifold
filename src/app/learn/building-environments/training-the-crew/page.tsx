@@ -33,8 +33,6 @@ export default function TrainingTheCrew() {
           village cells. What is left is the part that usually gets written first: pick a learner and train it. This
           page picks two, races them against each other on the same two hundred worlds, and finds that the
           interesting number is not the winner&rsquo;s.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

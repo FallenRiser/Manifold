@@ -705,9 +705,9 @@ export function DuelArenaLab({ showNet = false }: { showNet?: boolean } = {}) {
       <div style={{ marginTop: 8 }}>
         <div ref={strip} className="dal-strip" />
         <div style={{ ...mono, marginTop: 3, color: "var(--faint)" }}>
-          the last three seconds of the boss — <span style={{ color: "#e8b84b" }}>windup</span>,{" "}
-          <span style={{ color: "#fb923c" }}>delay</span> (identical to look at, which is why the arena draws it the same),{" "}
-          <span style={{ color: "#ef4444" }}>the frames that can hurt you</span>, recovery
+          the last three seconds of the boss — <span style={{ color: "var(--c-rl)" }}>windup</span>,{" "}
+          <span style={{ color: "var(--c-neural)" }}>delay</span> (identical to look at, which is why the arena draws it the same),{" "}
+          <span style={{ color: "var(--bad)" }}>the frames that can hurt you</span>, recovery
         </div>
       </div>
 

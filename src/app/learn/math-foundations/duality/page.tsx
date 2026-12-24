@@ -8,14 +8,14 @@ export const metadata = {
     "Every optimization problem has a shadow twin — its dual — that lower-bounds it, and often is easier to solve. Duality is why SVMs kernelize and why the constraint and penalty forms of regularization coincide.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DualityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Duality, in one page</>}
         intro={<>Every constrained optimization problem casts a shadow — a second problem, the <em>dual</em>, built
@@ -50,7 +50,7 @@ export default function DualityPage() {
           <li><strong>Constraint ⇄ penalty.</strong> Ridge&rsquo;s &ldquo;minimize error subject to <M>{String.raw`\lVert\mathbf w\rVert\le t`}</M>&rdquo; and &ldquo;minimize error <M>{String.raw`+\lambda\lVert\mathbf w\rVert^2`}</M>&rdquo; are a primal/dual pair — same solution path, indexed by <M>t</M> or <M>{String.raw`\lambda`}</M>.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The one idea to keep</>}>
+        <Callout color={LIME} title={<>The one idea to keep</>}>
           Duality says a hard problem often has an easier twin that touches it exactly (under convexity). Solve
           whichever side is simpler, and read the other off the multipliers. It&rsquo;s an advanced tool — you can use
           SVMs and ridge without it — but it&rsquo;s <em>why</em> those methods take the shape they do.

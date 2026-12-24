@@ -16,22 +16,20 @@ export const metadata = {
     "The derivative is the slope of a function at a point, and it is the only signal a learning algorithm ever follows. This page builds it from the difference quotient, watches the limit converge numerically, shows what the sign and a zero actually mean (and what a zero does not mean), and takes it to the one place it is going: setting a derivative to zero to find a best fit. Four worked examples in full, then thirteen problems with complete solutions, in three bands.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DerivativesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 35 minutes, and the practice is most of it"
         title={<>Derivatives: the rate of change</>}
         intro={<>Training a model means improving it a little at a time, and to know <em>which way</em> is better you
           need the slope of the error — how it changes when you nudge one parameter. That slope is the derivative. It
           is the compass every learning algorithm on this site steers by, it is the reason &ldquo;set the derivative to
           zero&rdquo; finds a line of best fit, and it is worth being able to compute rather than merely recognise.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -79,7 +77,7 @@ export default function DerivativesPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Drag the ball along the curve and read the slope of the tangent. Where is the slope zero? Where is
             it steepest? Then use &ldquo;step downhill&rdquo; to walk toward the bottom.</>}
           insight={<>The tangent&rsquo;s slope <em>is</em> the derivative — steep where the curve turns hard, zero at
@@ -104,7 +102,7 @@ export default function DerivativesPage() {
           A point where <M>{String.raw`f'(x) = 0`}</M> is called a <strong>stationary point</strong>, and stationary
           is all it promises.
         </p>
-        <Callout color={AMBER} title="Zero slope is a shortlist, not an answer">
+        <Callout color={LIME} title="Zero slope is a shortlist, not an answer">
           <p>
             &ldquo;Set the derivative to zero and solve&rdquo; is the single most-used move in this subject, and what
             it actually produces is a <em>shortlist of candidates</em>. Every interior minimum of a differentiable
@@ -380,7 +378,7 @@ export default function DerivativesPage() {
 
         <Practice
           problems={DERIVATIVE_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Work the first band until it is boring, because the second and third
             assume it is. Every problem has a complete solution — not an answer key — and the third band has
             progressive hints: the first names the region to look in, the second names the technique. Take the first
@@ -464,7 +462,7 @@ export default function DerivativesPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p>
             Every model on this site with a differentiable loss is trained the same way: compute the derivative of the
             loss with respect to each parameter, and step each parameter against its slope. Worked example 3 is that
@@ -481,8 +479,8 @@ export default function DerivativesPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/spd-matrices", label: <>← Symmetric positive-definite matrices</> }}
-          next={{ href: "/learn/math-foundations/gradients", label: <>Next up · Gradients &amp; partial derivatives →</> }}
+          prev={{ href: "/learn/math-foundations/limits", label: <>← Limits</> }}
+          next={{ href: "/learn/math-foundations/continuity-and-differentiability", label: <>Next up · Continuity and differentiability →</> }}
         />
       </div>
     </article>

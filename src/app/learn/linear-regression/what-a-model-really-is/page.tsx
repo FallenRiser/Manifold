@@ -47,7 +47,7 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>What a model really is</>}
         intro={<>
@@ -128,7 +128,7 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
           is building that picture up from scratch.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The one thing to take away</>}>
+        <Callout color="var(--c-neural)" title={<>The one thing to take away</>}>
           A model is a function with parameters. Training is the process of finding the parameter
             values that make the function&rsquo;s output match the data as closely as possible.
             The &ldquo;learning&rdquo; in machine learning is just finding those numbers.

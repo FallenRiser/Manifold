@@ -64,8 +64,8 @@ export default function DistanceMetricsPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, margin: "1.4rem 0" }}>
           <Ball
             label="L₁ (Manhattan): diamond"
-            color="var(--c-fundamentals)"
-            shape={<polygon points={`${CX},${CY - R} ${CX + R},${CY} ${CX},${CY + R} ${CX - R},${CY}`} fill="color-mix(in srgb, var(--c-fundamentals) 16%, transparent)" stroke="var(--c-fundamentals)" strokeWidth={2} />}
+            color="var(--c-neural)"
+            shape={<polygon points={`${CX},${CY - R} ${CX + R},${CY} ${CX},${CY + R} ${CX - R},${CY}`} fill="color-mix(in srgb, var(--c-neural) 16%, transparent)" stroke="var(--c-neural)" strokeWidth={2} />}
           />
           <Ball
             label="L₂ (Euclidean): circle"

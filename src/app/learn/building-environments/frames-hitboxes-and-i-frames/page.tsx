@@ -26,8 +26,6 @@ export default function FramesHitboxes() {
           freezes the instant those frames begin — and then does the same for your side of it, where an eighteen-frame
           roll hands you ten frames during which nothing can touch you. Two windows, overlapping or not. That overlap is
           the fight.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

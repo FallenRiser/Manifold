@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fieldOf } from "@/lib/families";
 
 // Shared lab wrapper (PROJECT.md §10.3): a "Try this:" prompt above the lab and
 // an insight caption that appears only AFTER the reader has interacted — labs
@@ -22,43 +23,17 @@ export function LabFrame({
   const [interacted, setInteracted] = useState(false);
 
   return (
-    <div style={{ margin: "1.4rem 0" }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 8 }}>
-        <span
-          className="font-display"
-          style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.09em", textTransform: "uppercase", color: accent, flexShrink: 0 }}
-        >
-          Try this
-        </span>
-        <span style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.5 }}>{tryThis}</span>
+    <div className="lab" style={{ ["--ask" as string]: accent, ["--ask-field" as string]: fieldOf(accent) }}>
+      <div className="lab-try">
+        <span className="ask-label">Try this</span>
+        <span>{tryThis}</span>
       </div>
-
-      <div onPointerDownCapture={() => setInteracted(true)}>{children}</div>
-
-      <div
-        aria-hidden={!interacted}
-        style={{
-          maxHeight: interacted ? 200 : 0,
-          opacity: interacted ? 1 : 0,
-          overflow: "hidden",
-          transition: "max-height 0.5s ease, opacity 0.6s ease 0.15s",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            gap: 9,
-            alignItems: "flex-start",
-            marginTop: 10,
-            padding: "10px 13px",
-            background: `color-mix(in srgb, ${accent} 6%, var(--surface))`,
-            border: `1px solid color-mix(in srgb, ${accent} 22%, var(--border))`,
-            borderRadius: 10,
-          }}
-        >
-          <span style={{ color: accent, fontSize: 13, lineHeight: 1.55, flexShrink: 0 }}>◆</span>
-          <span style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>{insight}</span>
-        </div>
+      <div className="lab-body" onPointerDownCapture={() => setInteracted(true)} onKeyDownCapture={() => setInteracted(true)}>
+        {children}
+      </div>
+      {/* a grid row that opens from 0fr, so the text can be any length */}
+      <div className={`lab-insight${interacted ? " on" : ""}`} aria-hidden={!interacted}>
+        <div><p>{insight}</p></div>
       </div>
     </div>
   );

@@ -26,8 +26,6 @@ export default function DqnAssembled() {
         intro={<>Everything this track has built now fits in one loop: semi-gradient Q-learning from chapter 3, a
           network in place of features, a replay buffer, and a frozen copy for the targets. Nothing in it is new
           at this point — which is the best possible position from which to read it.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

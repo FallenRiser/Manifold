@@ -36,7 +36,7 @@ for n in (30, 150, 1000):                       # grow the training set
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 9 minutes"
         title={<>Naive Bayes vs logistic regression</>}
@@ -130,7 +130,7 @@ for n in (30, 150, 1000):                       # grow the training set
           approach its ceiling, while a discriminative model needs about <M>{String.raw`d`}</M>.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The practical takeaway</>}>
+        <Callout color="var(--c-neural)" title={<>The practical takeaway</>}>
           <strong>Naive Bayes is the better small-data classifier.</strong> With a few dozen to a few hundred
           labelled examples, the model that assumes more and estimates less usually beats the one that assumes
           less and estimates more — precisely because there is not enough data to estimate more reliably.

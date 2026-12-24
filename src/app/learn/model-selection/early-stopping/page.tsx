@@ -8,14 +8,14 @@ export const metadata = {
     "Stopping training early is capacity control, not impatience: the set of functions reachable in t steps grows with t, so the step budget is a hypothesis-class dial with a theorem behind it.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function EarlyStoppingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Capacity", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Capacity", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>Early stopping</>}
         intro={<>The cheapest regularizer there is, and the one most often described as merely pragmatic. It is
@@ -59,7 +59,7 @@ export default function EarlyStoppingPage() {
           capacity-counting arguments of classical theory give nothing at all.
         </p>
 
-        <Callout color={GRAY} title={<>Which makes the stopping rule a selection problem</>}>
+        <Callout color={ORCHID} title={<>Which makes the stopping rule a selection problem</>}>
           If <M>t</M> is a capacity parameter, then by the rule from the previous page it must be chosen on
           held-out data — which is exactly what a validation-loss patience criterion is. &ldquo;Stop when
           validation loss hasn&rsquo;t improved for 10 epochs&rdquo; is not a heuristic bolted onto training; it is

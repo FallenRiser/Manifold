@@ -11,14 +11,14 @@ export const metadata = {
     "How much data does a hypothesis class actually need? The answer is logarithmic in the size of the class, logarithmic in the confidence, and quadratic in the accuracy you demand — and that last exponent is where all the money goes.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function SampleComplexityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Sample complexity</>}
         intro={<>The question every project actually starts with, asked precisely: how many examples do I need? The
@@ -58,7 +58,7 @@ export default function SampleComplexityPage() {
         </ul>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>You need to cut your target error from 4% to 2%, in the ordinary (agnostic) setting. Roughly what happens to the amount of data you need?</>}
           options={[
             "It doubles",
@@ -75,7 +75,7 @@ export default function SampleComplexityPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Park ε at 0.05 and note both numbers. Now drag ε down to 0.01 and watch how differently the two curves respond — then try dragging |H| across its whole range and see how little happens.</>}
           insight={<>The <M>{String.raw`|\mathcal H|`}</M> slider spans eight orders of magnitude and barely moves the curves; the <M>{String.raw`\varepsilon`}</M> slider spans one and moves them enormously. <strong>Precision is the expensive axis, and model size is not.</strong> That is the formal reason &ldquo;get more data&rdquo; is sound advice for a hard target and &ldquo;use a smaller model&rdquo; usually isn&rsquo;t.</>}
         >
@@ -104,7 +104,7 @@ export default function SampleComplexityPage() {
           <M>{String.raw`1/\sqrt n`}</M> that governs every error bar you have ever computed.
         </p>
 
-        <Callout color={GRAY} title={<>What this actually licenses you to say</>}>
+        <Callout color={ORCHID} title={<>What this actually licenses you to say</>}>
           When a stakeholder asks &ldquo;can we get from 94% to 97%?&rdquo;, this is the arithmetic behind the
           honest answer. Halving the error rate typically means quadrupling the data — so if it took a year to
           collect what you have, the naive path to that target is four years. That reframes the conversation

@@ -16,7 +16,7 @@ export default function ThresholdsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: ACCENT }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 10 minutes"
         title={<>Thresholds &amp; the confusion matrix</>}
         intro={<>

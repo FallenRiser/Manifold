@@ -50,7 +50,7 @@ export default function LandscapeEffectPage() {
 
         <PenaltySum
           caption={<>The added bowl, in one dimension. The dashed grey curve is the data loss, the
-            dotted amber one is <M>{String.raw`\lambda w^2`}</M>, and the solid curve is what gradient
+            dotted gold one is <M>{String.raw`\lambda w^2`}</M>, and the solid curve is what gradient
             descent actually sees. Two things to read off it: the sum is <em>narrower</em> than the
             data loss — that is the curvature going up, the same fact the Hessian section states as
             every eigenvalue lifted by <M>{String.raw`2\lambda`}</M> — and its minimum has moved

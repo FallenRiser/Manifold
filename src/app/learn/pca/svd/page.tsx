@@ -15,7 +15,7 @@ export default function SvdPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>PCA through the SVD</>}
         intro={<>The eigen-decomposition of the covariance matrix is the right way to <em>understand</em> PCA and the

@@ -18,7 +18,7 @@ export default function SupportVectorsExactlyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 17 minutes"
         title={<>Three kinds of point</>}
         intro={<>Page 7 showed that most of a training set can be deleted without moving the
@@ -26,8 +26,6 @@ export default function SupportVectorsExactlyPage() {
           whether it pulls. The dual has a finer instrument — a price — and the price sorts a
           training set into three groups, not two. Everything left in this chapter runs on
           telling the last two apart.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

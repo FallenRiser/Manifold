@@ -26,8 +26,6 @@ export default function Sarsa() {
           The code barely moves. What the agent is learning changes completely — from &ldquo;how good is optimal
           play?&rdquo; to &ldquo;how good is what I actually do, exploration and all?&rdquo;
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

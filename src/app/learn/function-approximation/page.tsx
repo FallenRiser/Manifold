@@ -35,8 +35,6 @@ export default function FunctionApproximationHub() {
           all three kept something else: <strong>a table</strong> — one cell per state, filled in by experience.
           This track throws <em>that</em> away, and in doing so turns reinforcement learning into something that can
           leave the gridworld.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

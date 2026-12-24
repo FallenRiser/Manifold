@@ -99,7 +99,7 @@ export function ClosedFormVsGDLab() {
           Two roads to the same line
         </span>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-          <Legend color="var(--c-fundamentals)" label="Gradient descent" />
+          <Legend color="var(--c-neural)" label="Gradient descent" />
           <Legend color="var(--brand)" label="Normal equation" />
         </div>
       </div>
@@ -134,7 +134,7 @@ export function ClosedFormVsGDLab() {
           <line
             x1={px(0.5)} y1={py(gdM_orig * 0.5 + gdB_orig)}
             x2={px(10.5)} y2={py(gdM_orig * 10.5 + gdB_orig)}
-            stroke="var(--c-fundamentals)" strokeWidth={2} strokeLinecap="round"
+            stroke="var(--c-neural)" strokeWidth={2} strokeLinecap="round"
             strokeOpacity={0.85} strokeDasharray={gdConverged ? undefined : "4 3"}
           />
         )}
@@ -157,7 +157,7 @@ export function ClosedFormVsGDLab() {
         />
         <ToggleBtn
           active={revealed.includes("gd")}
-          color="var(--c-fundamentals)"
+          color="var(--c-neural)"
           label="Show gradient descent line"
           onClick={() => reveal("gd")}
         />
@@ -165,7 +165,7 @@ export function ClosedFormVsGDLab() {
 
       {/* GD controls */}
       <div style={{ background: "var(--canvas)", borderRadius: 12, padding: "12px 14px", marginBottom: 14 }}>
-        <div className="font-display" style={{ fontSize: 12, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 10 }}>
+        <div className="font-display" style={{ fontSize: 12, fontWeight: 500, color: "var(--c-neural)", marginBottom: 10 }}>
           Gradient descent
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
@@ -195,7 +195,7 @@ export function ClosedFormVsGDLab() {
           ]}
         />
         <CompCard
-          color="var(--c-fundamentals)"
+          color="var(--c-neural)"
           title="Gradient descent"
           rows={[
             { label: "Steps needed", val: `${gdState.steps} (α=${lr.toFixed(2)})` },

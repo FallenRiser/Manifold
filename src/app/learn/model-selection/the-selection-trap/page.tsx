@@ -9,7 +9,7 @@ export const metadata = {
     "The winner's validation score is not an estimate of the winner's performance. Measured: 200 models that are all literally coin flips produce a best-of score of 0.5975 against a true 0.500 — ten points of pure illusion manufactured by choosing.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // REAL measured values from scripts/model_selection_cases.py section 1
@@ -63,7 +63,7 @@ export default function SelectionTrapPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The selection problem", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "The selection problem", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>The selection trap</>}
         intro={<>One sentence to carry out of this whole pillar: <strong>the winner&rsquo;s validation score is not
@@ -92,7 +92,7 @@ export default function SelectionTrapPage() {
           candidate got the luckiest draw.
         </p>
 
-        <Callout color={GRAY} title={<>Why the curve bends</>}>
+        <Callout color={ORCHID} title={<>Why the curve bends</>}>
           Notice it rises steeply at first and then flattens — the jump from 1 to 10 costs more than the jump from
           50 to 200. That&rsquo;s the same logarithm the{" "}
           <Link href="/learn/learning-theory/the-union-bound-argument" style={link}>union bound</Link> predicts:
@@ -144,7 +144,7 @@ export default function SelectionTrapPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · The selection problem"
           questions={[
             {

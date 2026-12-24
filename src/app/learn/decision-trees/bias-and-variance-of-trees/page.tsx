@@ -10,13 +10,13 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const GREY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 
 export default function BiasVariancePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: GREY }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
         time="about 7 minutes"
         title={<>The bias–variance profile</>}
         intro={<>

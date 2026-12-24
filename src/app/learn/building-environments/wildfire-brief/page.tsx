@@ -27,8 +27,6 @@ export default function WildfireBrief() {
           at different speeds — a fire that spreads, a wind that shifts, a helicopter that has to go back for water, and
           a village that cannot be rebuilt. As before, it starts with no code at all: the task, why this task, and what
           we will measure.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

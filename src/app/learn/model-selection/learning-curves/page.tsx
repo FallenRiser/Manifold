@@ -11,14 +11,14 @@ export const metadata = {
     "Plot training and validation score against training-set size and the shape tells you whether more data will help. Measured on real digits runs: a converged pair at a ceiling means collect features, not rows.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LearningCurvesPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Reading learning curves</>}
         intro={<>The single most useful plot in applied machine learning, because it answers the most expensive
@@ -40,7 +40,7 @@ export default function LearningCurvesPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>Your training and validation curves have converged and sit almost on top of each other, at 93% accuracy. You have budget to triple your training data. What will that buy?</>}
           options={[
             "A meaningful improvement — more data reliably helps",
@@ -50,7 +50,7 @@ export default function LearningCurvesPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Step the depth-2 tree along its curve and watch what validation accuracy does between n = 790 and n = 1,437. Then switch to the RBF model and do the same.</>}
           insight={<>The capped tree&rsquo;s curves slam together — a gap of <strong>0.0011</strong> — and its validation accuracy goes 0.3166 → 0.3183 across the last <em>647</em> examples. It is done learning at 32%, and ten times more data would change nothing. The RBF model still has a gap of <strong>0.0118</strong> and gained 1.8 points over that same stretch: still climbing, so more data is still buying something. <strong>A closed gap says stop collecting rows; a low ceiling says change the model.</strong></>}
         >
@@ -89,7 +89,7 @@ export default function LearningCurvesPage() {
           </li>
         </ul>
 
-        <Callout color={GRAY} title={<>The conversation this is really for</>}>
+        <Callout color={ORCHID} title={<>The conversation this is really for</>}>
           &ldquo;Can we get from 93% to 97%?&rdquo; is usually answered with a guess. A learning curve answers it
           with evidence, and often with a &ldquo;no, and here&rsquo;s why more data won&rsquo;t do it&rdquo; that
           saves months. Pair it with the sample-complexity arithmetic — halving error typically{" "}

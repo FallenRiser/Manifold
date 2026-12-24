@@ -16,7 +16,7 @@ import md from "@/data/inference/mcnemar.json";
 
 const D = md as unknown as { N: number; cells: number[]; ns: number[]; reps: number; rate: Record<string, number> };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const MAX = 2000;
@@ -291,7 +291,7 @@ export default function McNemarLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -346,19 +346,19 @@ export default function McNemarLab() {
               </g>
             ))}
             <g clipPath="url(#mcn-plot)">
-              <path d={upper.join(" ")} fill={AMBER} opacity={0.13} />
-              <path d={lower.join(" ")} fill={AMBER} opacity={0.13} />
-              <path d={edge(upper)} fill="none" stroke={AMBER} strokeWidth={1.2} />
-              <path d={edge(lower)} fill="none" stroke={AMBER} strokeWidth={1.2} />
+              <path d={upper.join(" ")} fill={LIME} opacity={0.13} />
+              <path d={lower.join(" ")} fill={LIME} opacity={0.13} />
+              <path d={edge(upper)} fill="none" stroke={LIME} strokeWidth={1.2} />
+              <path d={edge(lower)} fill="none" stroke={LIME} strokeWidth={1.2} />
               <line x1={gx(lo)} x2={gx(hi)} y1={gy(lo)} y2={gy(hi)} stroke="var(--ink)" strokeWidth={1} strokeDasharray="4 3" opacity={0.6} />
               {[...cellsSeen.values()].map((e) => (
                 <circle key={`${e.b},${e.c}`} cx={gx(e.b)} cy={gy(e.c)} r={r1(Math.min(rMax, 1.7 * Math.sqrt(e.k)))}
-                  fill={e.mc ? AMBER : "var(--ink)"} fillOpacity={e.mc ? 0.9 : 0.35}
+                  fill={e.mc ? LIME : "var(--ink)"} fillOpacity={e.mc ? 0.9 : 0.35}
                   stroke={e.un ? "var(--ink)" : "none"} strokeWidth={1.2} />
               ))}
               {cur && cur.b >= lo && cur.b <= hi && cur.c >= lo && cur.c <= hi && (
                 <circle cx={gx(cur.b)} cy={gy(cur.c)} r={r1(Math.min(rMax, 1.7 * Math.sqrt(cellsSeen.get(`${cur.b},${cur.c}`)?.k ?? 1)) + 3)}
-                  fill="none" stroke={AMBER} strokeWidth={1.4} />
+                  fill="none" stroke={LIME} strokeWidth={1.4} />
               )}
             </g>
             <line x1={SL} x2={SR} y1={SB} y2={SB} stroke="var(--ink)" strokeWidth={1} />
@@ -373,7 +373,7 @@ export default function McNemarLab() {
             <text x={r1((SL + SR) / 2)} y={SB + 29} fontSize={10.5} textAnchor="middle" fill="var(--muted)">only the model right (b)</text>
             <text x={YT} y={r1((ST + SB) / 2)} fontSize={10.5} textAnchor="middle" fill="var(--muted)"
               transform={`rotate(-90 ${YT} ${r1((ST + SB) / 2)})`}>only the challenger right (c)</text>
-            <circle cx={SL + 5} cy={SB + 44} r={3.2} fill={AMBER} fillOpacity={0.9} />
+            <circle cx={SL + 5} cy={SB + 44} r={3.2} fill={LIME} fillOpacity={0.9} />
             <text x={SL + 14} y={SB + 48} fontSize={10.5} fill="var(--muted)">McNemar rejects · grey: it does not</text>
             <circle cx={SL + 5} cy={SB + 59} r={3.2} fill="none" stroke="var(--ink)" strokeWidth={1.2} />
             <text x={SL + 14} y={SB + 63} fontSize={10.5} fill="var(--muted)">ringed: the unpaired test rejects too</text>
@@ -386,7 +386,7 @@ export default function McNemarLab() {
 
         <figure style={panel}>
           <figcaption style={cap}>
-            Power against cases: formulas (lines), 20,000 test sets at each size (open marks), your draws (amber)
+            Power against cases: formulas (lines), 20,000 test sets at each size (open marks), your draws (lime)
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`power curves for the three tests; McNemar needs ${big(n80("mc"))} cases for 80% power`}>
@@ -396,8 +396,8 @@ export default function McNemarLab() {
                 <text x={PL - 5} y={py(t) + 3.5} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>{t === 1 ? "1" : t.toFixed(1)}</text>
               </g>
             ))}
-            <line x1={PL} x2={PR} y1={py(0.05)} y2={py(0.05)} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
-            <text x={PL - 5} y={py(0.05) + 3.5} fontSize={10.5} textAnchor="end" fill={AMBER} style={mono}>.05</text>
+            <line x1={PL} x2={PR} y1={py(0.05)} y2={py(0.05)} stroke={LIME} strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
+            <text x={PL - 5} y={py(0.05) + 3.5} fontSize={10.5} textAnchor="end" fill={LIME} style={mono}>.05</text>
             <line x1={lx(n)} x2={lx(n)} y1={PT} y2={PB} stroke="var(--ink)" strokeWidth={1} opacity={0.18} />
             {(["ab", "un", "mc"] as Test[]).map((t) => (
               <path key={t} d={curve(t)} fill="none" stroke="var(--ink)" strokeWidth={t === "mc" ? 1.8 : 1.4} strokeDasharray={DASH[t]} />
@@ -406,7 +406,7 @@ export default function McNemarLab() {
               <path key={`${t}${nn}`} d={MARK[t](lx(nn), py(D.rate[`${world}|${nn}|${t}`]), 3)} fill="var(--surface)" stroke="var(--ink)" strokeWidth={1.1} />
             )))}
             {total > 0 && (["ab", "un", "mc"] as Test[]).map((t) => (
-              <path key={`me${t}`} d={MARK[t](lx(n), py(mine[t] / total), 3.6)} fill={AMBER} stroke="var(--surface)" strokeWidth={0.8} />
+              <path key={`me${t}`} d={MARK[t](lx(n), py(mine[t] / total), 3.6)} fill={LIME} stroke="var(--surface)" strokeWidth={0.8} />
             ))}
             <line x1={PL} x2={PR} y1={PB} y2={PB} stroke="var(--ink)" strokeWidth={1} />
             {D.ns.map((nn) => (
@@ -418,7 +418,7 @@ export default function McNemarLab() {
             <text x={PR} y={PB + 16} fontSize={10.5} textAnchor="end" fill="var(--faint)" style={mono}>50,000</text>
             <text x={r1((PL + PR) / 2)} y={PB + 31} fontSize={10.5} textAnchor="middle" fill="var(--muted)">cases (log scale)</text>
             <text x={PL} y={PT - 8} fontSize={10.5} fill="var(--muted)">share rejected</text>
-            <text x={PR} y={PT - 8} fontSize={10.5} textAnchor="end" fill="var(--muted)">dashed amber: 0.05</text>
+            <text x={PR} y={PT - 8} fontSize={10.5} textAnchor="end" fill="var(--muted)">dashed lime: 0.05</text>
             {(["mc", "un", "ab"] as Test[]).map((t, j) => {
               const y = PB + 50 + j * 16;
               return (

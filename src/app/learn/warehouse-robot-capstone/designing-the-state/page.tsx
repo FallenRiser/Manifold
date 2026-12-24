@@ -28,8 +28,6 @@ export default function DesigningTheState() {
           the answer to one question about what the robot is allowed to know. Get it wrong and a flawless
           implementation of a proven algorithm will deliver, with total confidence, absolutely nothing.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

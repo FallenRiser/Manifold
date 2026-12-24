@@ -11,13 +11,34 @@ export function ThemeToggle() {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  function toggle() {
+  // The new theme opens as a circle from the button. Where the browser cannot do that, or the
+  // reader asked for less motion, it simply changes.
+  function toggle(e: React.MouseEvent<HTMLButtonElement>) {
     const next = !dark;
+    const root = document.documentElement;
+    const apply = () => {
+      root.classList.toggle("dark", next);
+      try {
+        localStorage.setItem("theme", next ? "dark" : "light");
+      } catch {}
+    };
     setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+
+    const b = e.currentTarget.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.classList.add("theme-changing"); // colour transitions would otherwise lag behind the circle
+    const change = document.startViewTransition(apply);
+    change.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+          { duration: 620, easing: "cubic-bezier(0.5, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {});
+    change.finished.finally(() => root.classList.remove("theme-changing"));
   }
 
   return (

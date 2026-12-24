@@ -14,7 +14,7 @@ export default function EvaluationChecklistPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 6 minutes"
         title={<>The evaluation checklist</>}

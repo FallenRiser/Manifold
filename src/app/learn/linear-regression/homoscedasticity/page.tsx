@@ -114,11 +114,11 @@ export default function HomoscedasticityPage() {
         <div style={fixGrid}>
           <FixItem title="Robust standard errors" body="(HC3 estimator) Keep OLS for β but use a sandwich estimator for SE. Quick fix, no model change needed. Default in many applied fields." color="var(--good)" />
           <FixItem title="Weighted least squares" body="Assign each observation weight 1/Var(εᵢ). Downweights high-variance observations. Requires knowing (or estimating) the variance function." color="var(--brand)" />
-          <FixItem title="Log-transform the outcome" body="If y > 0 and variance is proportional to the mean (common in economic data), log(y) often stabilises variance." color="var(--c-fundamentals)" />
+          <FixItem title="Log-transform the outcome" body="If y > 0 and variance is proportional to the mean (common in economic data), log(y) often stabilises variance." color="var(--c-neural)" />
           <FixItem title="Box-Cox transformation" body="Generalises the log transform. Finds the power λ that best symmetrises the residuals. Useful when log isn't quite right." color="var(--c-regression)" />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>First fix: always try log(y)</>}>
+        <Callout color="var(--c-neural)" title={<>First fix: always try log(y)</>}>
           If your outcome is a price, income, count, or any strictly positive
             value with a right-skewed distribution — try log(y) first. It often
             simultaneously fixes heteroscedasticity, non-normality of residuals,

@@ -60,7 +60,7 @@ export default function From1to_kPage() {
             {TRAIN.map((p, i) => (
               <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={4} fill={CLASSES[p.c]} stroke="var(--canvas)" strokeWidth={1} />
             ))}
-            <text x={sx(40)} y={sy(50) - 8} fontSize={9} fill="var(--bad, #d9534f)" textAnchor="middle">noisy point</text>
+            <text x={sx(40)} y={sy(50) - 8} fontSize={9} fill="var(--bad)" textAnchor="middle">noisy point</text>
           </svg>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8 }}>
             1-NN regions. The boundary is ragged, and that single mislabelled blue point deep in pink

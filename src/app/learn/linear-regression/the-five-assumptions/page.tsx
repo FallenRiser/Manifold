@@ -42,7 +42,7 @@ export default function TheFiveAssumptionsPage() {
           <AssumCard n={3} title="Homoscedasticity" color="var(--good)"
             body="The variance of the errors is constant across all fitted values — no fanning out."
             href="/learn/linear-regression/homoscedasticity" />
-          <AssumCard n={4} title="Normality" color="var(--c-fundamentals)"
+          <AssumCard n={4} title="Normality" color="var(--c-neural)"
             body="The residuals follow a roughly normal distribution (matters most for inference)."
             href="/learn/linear-regression/normality-of-residuals" />
           <AssumCard n={5} title="No multicollinearity" color="var(--bad)"
@@ -86,7 +86,7 @@ export default function TheFiveAssumptionsPage() {
           <PriorityRow n={3} title="Independence" color="var(--brand)"
             impact="Standard errors are under-estimated — p-values are too small."
             fix="Add lag features, use mixed-effects models, or cluster standard errors." />
-          <PriorityRow n={4} title="Normality" color="var(--c-fundamentals)"
+          <PriorityRow n={4} title="Normality" color="var(--c-neural)"
             impact="Only matters for inference in small samples. Central limit theorem helps for large N."
             fix="Log-transform skewed outcomes; check for outliers." />
           <PriorityRow n={5} title="No multicollinearity" color="var(--bad)"
@@ -94,7 +94,7 @@ export default function TheFiveAssumptionsPage() {
             fix="Drop one correlated predictor, use PCA, or apply Ridge regularisation." />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>A practical perspective</>}>
+        <Callout color="var(--c-neural)" title={<>A practical perspective</>}>
           In practice, assumptions are rarely perfectly satisfied. The goal
             isn't perfection — it's assessing whether violations are severe
             enough to materially affect your conclusions. A mild non-normality
@@ -122,7 +122,7 @@ function AssumCard({ n, title, color, body, href }: { n: number; title: string; 
           <span style={{
             width: 24, height: 24, borderRadius: 7, background: color,
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 12, fontWeight: 700, color: "#fff", flexShrink: 0,
+            fontSize: 12, fontWeight: 700, color: "var(--surface)", flexShrink: 0,
           }}>{n}</span>
           <span className="font-display" style={{ fontSize: 14, fontWeight: 600, color }}>{title}</span>
         </div>
@@ -138,7 +138,7 @@ function PriorityRow({ n, title, color, impact, fix }: { n: number; title: strin
       <span style={{
         width: 26, height: 26, borderRadius: 8, background: color, flexShrink: 0,
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 13, fontWeight: 700, color: "#fff",
+        fontSize: 13, fontWeight: 700, color: "var(--surface)",
       }}>{n}</span>
       <div>
         <div className="font-display" style={{ fontSize: 13.5, fontWeight: 600, color, marginBottom: 3 }}>{title}</div>

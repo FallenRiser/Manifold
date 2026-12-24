@@ -38,7 +38,7 @@ print(f"depth-2, width-32:  train={tr}  test={te}  gap={round(tr - te, 4)}")
       <LessonHeader
         chips={[
           { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-rl)" },
         ]}
         time="about 8 minutes"
         title={<>The capacity intuition</>}
@@ -195,8 +195,7 @@ print(f"depth-2, width-32:  train={tr}  test={te}  gap={round(tr - te, 4)}")
         </Proof>
 
         <p style={{ fontSize: 13, color: "var(--muted)" }}>
-          Every number in the curve above is from <code>scripts/architecture_cases.py</code>{" "}
-          section 3, five seeds per point.
+          Every number in the curve above was measured, with five seeds per point.
         </p>
 
         <h2>Capacity is not a single number</h2>

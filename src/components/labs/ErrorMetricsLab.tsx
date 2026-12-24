@@ -100,11 +100,11 @@ export function ErrorMetricsLab() {
           
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--c-fundamentals)" }}>MAE</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--c-neural)" }}>MAE</span>
               <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, color: "var(--ink)" }}>{mae.toFixed(2)}</span>
             </div>
             <div style={{ height: 10, background: "var(--surface-2)", borderRadius: 5, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${Math.min(100, maeWidth)}%`, background: "var(--c-fundamentals)", transition: "width 0.1s linear" }} />
+              <div style={{ height: "100%", width: `${Math.min(100, maeWidth)}%`, background: "var(--c-neural)", transition: "width 0.1s linear" }} />
             </div>
             <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 6, lineHeight: 1.4 }}>
               Mean Absolute Error grows linearly.

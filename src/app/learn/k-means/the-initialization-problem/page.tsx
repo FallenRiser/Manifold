@@ -67,7 +67,7 @@ export default function InitProblemPage() {
         <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: 14, margin: "1.2rem 0" }}>
           <div style={{ display: "flex", gap: 14 }}>
             <Panel title="Good seed → one centroid per blob" centroids={GOOD} tone="var(--good)" />
-            <Panel title="Bad seed → two centroids trapped, one blob orphaned" centroids={BAD} tone="var(--bad, #d9534f)" />
+            <Panel title="Bad seed → two centroids trapped, one blob orphaned" centroids={BAD} tone="var(--bad)" />
           </div>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8 }}>
             Three obvious blobs. On the left the centroids found them. On the right two centroids got

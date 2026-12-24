@@ -8,7 +8,7 @@ export const metadata = {
     "Given raw data, what do you actually do? The framing, cleaning, feature and diagnosis decisions that decide a project's outcome long before any model is fitted — with the cost of each wrong default measured on real runs.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] = [
@@ -61,15 +61,13 @@ export default function DataWorkflowHub() {
     <article>
       <LessonHeader
         chips={[
-          { label: "The data workflow", color: GRAY },
-          { label: DW_DONE >= DW_TOTAL ? `Complete · ${DW_TOTAL} pages` : `${DW_DONE} of ${DW_TOTAL} pages`, color: GRAY },
+          { label: "The data workflow", color: SKY },
+          { label: DW_DONE >= DW_TOTAL ? `Complete · ${DW_TOTAL} pages` : `${DW_DONE} of ${DW_TOTAL} pages`, color: SKY },
         ]}
         time="a pillar track"
         title={<>What you actually do with data</>}
         intro={<>Every course teaches you to fit a model. Almost none teach you the two weeks on either side of it —
           which is where the outcome of a real project is actually decided. This pillar is those two weeks.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -88,7 +86,7 @@ export default function DataWorkflowHub() {
           skill is knowing what you actually asked.
         </p>
 
-        <Callout color={GRAY} title={<>What that costs, in numbers we measured</>}>
+        <Callout color={SKY} title={<>What that costs, in numbers we measured</>}>
           Fit a feature selector on all your data before cross-validating, on a dataset containing{" "}
           <em>no signal whatsoever</em>, and 5-fold CV reports <strong>0.878</strong> accuracy where the truth is
           0.500. Split a dataset of repeated patient visits at random rather than by patient, and{" "}
@@ -113,8 +111,8 @@ export default function DataWorkflowHub() {
         <h2>The seven chapters</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(258px, 1fr))", gap: 14, margin: "1.2rem 0" }}>
           {CHAPTERS.map((c) => (
-            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: GRAY, display: "block", textDecoration: "none", padding: "14px 16px" }}>
-              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: GRAY, marginBottom: 4 }}>{c.name}</div>
+            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: SKY, display: "block", textDecoration: "none", padding: "14px 16px" }}>
+              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: SKY, marginBottom: 4 }}>{c.name}</div>
               <p style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.55, margin: "0 0 8px" }}>{c.blurb}</p>
               <div style={{ fontSize: 11, color: "var(--faint)", lineHeight: 1.5 }}>{c.topics}</div>
             </Link>

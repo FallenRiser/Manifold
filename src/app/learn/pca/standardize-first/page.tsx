@@ -19,7 +19,7 @@ export default function StandardizeFirstPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Standardize before you PCA</>}
         intro={<>This is the mistake that silently ruins more PCA runs than any other. Because PCA chases variance and

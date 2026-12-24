@@ -48,7 +48,7 @@ export function LearningCurveLab() {
   const [i, setI] = useState(SIZES.length - 1);
   const c = CURVES.find((x) => x.key === key)!;
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const gap = c.train[i] - c.val[i];
   // The verdict is about the MODEL, so it always reads the right-hand end of
   // the curve rather than wherever the slider sits. Two conditions, because

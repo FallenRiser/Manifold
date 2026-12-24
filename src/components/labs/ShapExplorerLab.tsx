@@ -62,7 +62,7 @@ export function ShapExplorerLab() {
                 padding: "6px 11px",
                 fontSize: 11.5,
                 fontWeight: which === c.key ? 600 : 400,
-                color: which === c.key ? "var(--cta-text, var(--surface))" : "var(--muted)",
+                color: which === c.key ? "var(--surface)" : "var(--muted)",
                 background: which === c.key ? "var(--c-regression)" : "transparent",
                 whiteSpace: "nowrap",
               }}
@@ -122,8 +122,8 @@ export function ShapExplorerLab() {
         })}
 
         {/* running-total marker */}
-        <line x1={sx(running)} y1={PAD_T - 4} x2={sx(running)} y2={H - PAD_B + 8} stroke="var(--c-fundamentals)" strokeWidth={1.8} style={{ transition: "all 0.35s ease" }} />
-        <text x={sx(running)} y={H - PAD_B + 22} fontSize={11} fontWeight={600} fill="var(--c-fundamentals)" textAnchor="middle" style={{ transition: "all 0.35s ease" }}>
+        <line x1={sx(running)} y1={PAD_T - 4} x2={sx(running)} y2={H - PAD_B + 8} stroke="var(--c-neural)" strokeWidth={1.8} style={{ transition: "all 0.35s ease" }} />
+        <text x={sx(running)} y={H - PAD_B + 22} fontSize={11} fontWeight={600} fill="var(--c-neural)" textAnchor="middle" style={{ transition: "all 0.35s ease" }}>
           {running.toFixed(2)}
         </text>
         {done && (
@@ -177,7 +177,7 @@ const frame: React.CSSProperties = {
 
 const btn: React.CSSProperties = {
   background: "var(--c-regression)",
-  color: "var(--cta-text, var(--surface))",
+  color: "var(--surface)",
   border: "none",
   borderRadius: 8,
   padding: "8px 14px",

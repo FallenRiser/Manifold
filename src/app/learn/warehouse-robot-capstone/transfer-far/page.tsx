@@ -29,8 +29,6 @@ export default function TransferFar() {
           against uncertain demand. If the Playbook is a way of thinking rather than a set of grid tricks, it should
           carry over intact. It does.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -24,8 +24,6 @@ export default function LogisticPage() {
           should be the simplest one that could work, chosen not because we expect it to win but because we can{" "}
           <em>read</em> it, and a model we can read is how we sanity-check everything above it.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

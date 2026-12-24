@@ -27,8 +27,6 @@ export default function AlgorithmComparison() {
           page proving one run means nothing. The verdict is not the one the individual pages set you up for, and
           that is the point.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -101,7 +99,7 @@ export default function AlgorithmComparison() {
           </table>
         </div>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: "-0.4rem" }}>
-          10 training seeds each, 15,000 episodes, from <code>rl_capstone_cases.py</code>. &ldquo;Typical best&rdquo;
+          10 training seeds each, 15,000 episodes. &ldquo;Typical best&rdquo;
           is the score in the risky basin; &ldquo;spills&rdquo; is the median across seeds.
         </p>
 

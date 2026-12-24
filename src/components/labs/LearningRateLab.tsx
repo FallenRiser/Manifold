@@ -23,7 +23,7 @@ function grad(m: number, b: number): [number, number] {
 
 const START = { m: 0.2, b: 2.0 };
 const CONFIGS = [
-  { label: "Too small", alpha: 0.02, color: "var(--c-fundamentals)" },
+  { label: "Too small", alpha: 0.02, color: "var(--c-neural)" },
   { label: "Just right", alpha: 0.18, color: "var(--good)" },
   { label: "Too large", alpha: 0.95, color: "var(--bad)" },
 ];
@@ -233,7 +233,7 @@ export function LearningRateLab() {
         <input
           type="range" min={1} max={maxSteps} value={frame}
           onChange={(e) => { setPlaying(false); setFrame(parseInt(e.target.value)); }}
-          style={{ flex: 1 }}
+          style={{ flex: 1, minWidth: 0 }}
         />
         <span style={{ fontSize: 12, color: "var(--faint)", minWidth: 52, textAlign: "right" }}>
           step {frame - 1}/{maxSteps - 1}

@@ -8,7 +8,7 @@ export const metadata = {
     "Don't take the argmin of a noisy curve. Take the simplest model within one standard error of it. Measured on a real ridge path: a penalty 22× stronger, and test error that came out slightly better rather than worse.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // REAL values from scripts/model_selection_cases.py section 3
@@ -20,7 +20,7 @@ export default function OneSeRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>The one-standard-error rule</>}
         intro={<>A small discipline that follows directly from taking your own error bars seriously — and that
@@ -83,7 +83,7 @@ export default function OneSeRulePage() {
           same noise it was chosen for, and the honest test set didn&rsquo;t agree.
         </p>
 
-        <Callout color={GRAY} title={<>Don't over-read this particular result</>}>
+        <Callout color={ORCHID} title={<>Don't over-read this particular result</>}>
           We are showing you one run, and we should be precise about what it does and doesn&rsquo;t establish. The
           one-SE rule does <strong>not</strong> promise better test error — its claim is <em>comparable</em>{" "}
           performance from a simpler, more stable model, and on some datasets it will cost you a little. Here it

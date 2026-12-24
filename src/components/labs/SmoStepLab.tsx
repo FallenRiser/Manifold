@@ -271,7 +271,7 @@ export default function SmoStepLab() {
         cursor: "pointer",
         border: `1px solid ${on ? "var(--c-classification)" : "var(--border-strong)"}`,
         background: on ? "var(--c-classification)" : "transparent",
-        color: on ? "#fff" : "var(--ink)",
+        color: on ? "var(--surface)" : "var(--ink)",
       }}
     >
       {label}

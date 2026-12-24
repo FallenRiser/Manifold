@@ -29,8 +29,6 @@ export default function TheOracle() {
           best score any policy could ever achieve. No learning agent has that privilege, and we will not let ours
           use it. But we get to, and the ceiling is what makes every number in Act 3 interpretable.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

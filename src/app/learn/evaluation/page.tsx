@@ -19,7 +19,7 @@ export default function EvaluationHubPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: `In progress · ${EVAL_DONE} of ${EVAL_TOTAL} pages`, color: "var(--c-fundamentals)" },
+          { label: `In progress · ${EVAL_DONE} of ${EVAL_TOTAL} pages`, color: "var(--c-neural)" },
         ]}
         time="about 7 minutes"
         title={<>Accuracy is a trap</>}
@@ -29,8 +29,6 @@ export default function EvaluationHubPage() {
           which number to <em>trust</em>, and this pillar is where every track&rsquo;s &ldquo;how good
           is it?&rdquo; gets answered honestly.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

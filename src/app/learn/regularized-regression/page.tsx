@@ -23,8 +23,6 @@ export default function RegHubPage() {
         deliberate act of stopping it from trying too hard — and it&rsquo;s one of the highest-leverage ideas
         in all of machine learning.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

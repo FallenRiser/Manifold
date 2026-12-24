@@ -25,8 +25,6 @@ export default function Curriculum() {
         intro={<>Because the moveset is a table, <code>Duel(moves=[3])</code> is a boss that only ever slams. That one
           keyword argument turns &ldquo;which attack should an agent learn first?&rdquo; from a discussion into a
           measurement — and the measurement says the ordering everybody would have picked is backwards.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

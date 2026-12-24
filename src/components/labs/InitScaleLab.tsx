@@ -68,7 +68,7 @@ export function InitScaleLab() {
               padding: "5px 13px", borderRadius: 6, fontSize: 12.5, fontWeight: 500,
               border: `1px solid ${scale === s ? accent : "var(--border)"}`,
               background: scale === s ? accent : "transparent",
-              color: scale === s ? "#fff" : "var(--muted)",
+              color: scale === s ? "var(--surface)" : "var(--muted)",
               cursor: "pointer",
             }}
           >
@@ -132,7 +132,7 @@ export function InitScaleLab() {
         })}
       </div>
 
-      <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13, lineHeight: 1.5 }}>
+      <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13, lineHeight: 1.5 }}>
         <strong style={{ color: accent }}>Initial weight {meta.scaleTxt}</strong>
         <span style={{ color: "var(--muted)", marginLeft: 10 }}>
           layer 1 std {fmt(vals[0])} → layer 8 std {fmt(vals[7])} ·{" "}

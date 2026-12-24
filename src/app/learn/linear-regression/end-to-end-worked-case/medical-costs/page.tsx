@@ -269,8 +269,8 @@ export default function MedicalCostsCasePage() {
           ]} />
         </Phase>
 
-        <div style={callout}>
-          <div className="font-display" style={{ fontSize: 16, fontWeight: 600, color: "var(--good)", marginBottom: 6 }}>
+        <div className="note" style={{ background: "var(--field-good)" }}>
+          <div className="note-title" style={{ color: "var(--good)" }}>
             Track complete 🎉
           </div>
           <p style={{ margin: 0, color: "var(--ink)", fontSize: 14.5, lineHeight: 1.65 }}>
@@ -306,7 +306,7 @@ export default function MedicalCostsCasePage() {
           ]}
         />
 
-        <PrevNext prev={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: <>← Case B</> }} next={{ href: "/learn", label: <>Return to tracks →</> }} />
+        <PrevNext prev={{ href: "/learn/linear-regression/end-to-end-worked-case/house-prices", label: <>← Case B</> }} next={{ href: "/map", label: <>Back to the map →</> }} />
       </div>
     </article>
   );
@@ -356,10 +356,9 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
 
 
 const pp: React.CSSProperties = { margin: "0 0 10px", fontSize: 15, color: "var(--muted)", lineHeight: 1.65 };
-const stepBadge: React.CSSProperties = { display: "inline-block", background: "var(--brand)", color: "white", fontSize: 11, fontWeight: 500, letterSpacing: "0.05em", textTransform: "uppercase", padding: "3px 9px", borderRadius: 6 };
+const stepBadge: React.CSSProperties = { display: "inline-block", background: "var(--brand)", color: "var(--surface)", fontSize: 11, fontWeight: 500, letterSpacing: "0.05em", textTransform: "uppercase", padding: "3px 9px", borderRadius: 6 };
 const resultGrid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, margin: "1.4rem 0 0.4rem" };
 
-const callout: React.CSSProperties = { background: "color-mix(in srgb, var(--good) 9%, var(--surface))", border: "1px solid color-mix(in srgb, var(--good) 24%, var(--border))", borderRadius: 12, padding: "16px 18px", margin: "2.2rem 0 0" };
 
 const cmpTable: React.CSSProperties = { border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", margin: "1.2rem 0 0.4rem" };
 const cmpRow: React.CSSProperties = { display: "grid", gridTemplateColumns: "1.2fr 1fr 1.3fr 1fr", borderTop: "1px solid var(--border)" };

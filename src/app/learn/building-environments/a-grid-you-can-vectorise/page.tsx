@@ -20,15 +20,13 @@ export default function AGridYouCanVectorise() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 20 minutes"
         title={<>A grid you can vectorise</>}
         intro={<>The fire you wrote is right, and it is a Python loop over every cell. An agent needs hundreds of thousands
           of steps, and the environment runs on the CPU, one step at a time, while the agent waits. This page makes the
           fire fast without changing a single cell of it: first one grid at a time, then many worlds at once. The two turn
           out to be very different kinds of speed-up.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

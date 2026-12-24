@@ -18,7 +18,7 @@ export const metadata = {
     "Subtract the mean, divide by the standard deviation, and almost every statistic in inference reads off one curve, the standard normal CDF Φ. Worked on the world's test-set score, where Φ with a half step lands within 0.0005 of the exact answer, and on a test set's mean loss, whose long tail keeps its two tails lopsided even at 2,000 cases. Symmetry, critical values, the central limit theorem applied, and what a z-score does not do. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -44,7 +44,7 @@ export default function TheStandardNormalPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 35 minutes, and the practice is most of it"
         title={<>The standard normal and z-scores</>}
         intro={<>The last page answered how unusual your test set&rsquo;s 412 is, but with a CDF built for one setting:
@@ -52,8 +52,6 @@ export default function TheStandardNormalPage() {
           staircase. This page replaces all of them with one curve. Subtract the mean, divide by the standard
           deviation, and almost every statistic in this track reads off the same CDF, the standard normal&rsquo;s{" "}
           <M>{String.raw`\Phi`}</M>.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -149,7 +147,7 @@ export default function TheStandardNormalPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>On test sets of 500 cases, the normal says 2.5% of mean losses land more than 1.96 standard errors
             above the world&rsquo;s mean loss, and 2.5% more than 1.96 below. What do 20,000 simulated test sets
             show?</>}
@@ -158,7 +156,7 @@ export default function TheStandardNormalPage() {
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start at the score on 500 cases: slide <M>k</M> and compare <M>{String.raw`\Phi(z)`}</M> and{" "}
             <M>{String.raw`\Phi`}</M> at <M>{String.raw`k + \tfrac12`}</M> with the exact value. Drop to 5 cases. Then
             switch to the mean loss, ask for the middle 95%, and step the size up from 5 to 2,000.</>}
@@ -197,7 +195,7 @@ export default function TheStandardNormalPage() {
           chapters on intervals come back to this when they need the upper and lower tail separately.
         </p>
 
-        <Callout color={AMBER} title="Standardising changes the units, not the shape">
+        <Callout color={LIME} title="Standardising changes the units, not the shape">
           <p>
             A z-score is a ruler, not a transformation into normality. scikit-learn&rsquo;s{" "}
             <Link href="/learn/data-workflow/scaling-and-transforms" style={link}>StandardScaler</Link> computes
@@ -379,7 +377,7 @@ export default function TheStandardNormalPage() {
 
         <Practice
           problems={NORMAL_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Standardise with <M>{String.raw`z = (x - \mu)/\sigma`}</M>, read{" "}
             <M>{String.raw`\Phi`}</M> from the table or a calculator, and use{" "}
             <M>{String.raw`\Phi(-z) = 1 - \Phi(z)`}</M> freely. The third band has progressive hints: take the first
@@ -450,7 +448,7 @@ export default function TheStandardNormalPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Square a standard normal and you no longer have a normal: <M>{String.raw`Z^2`}</M> is never negative and has
             a long right tail. Add up <M>k</M> independent ones and you get the chi-squared distribution with <M>k</M>{" "}

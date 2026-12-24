@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MathBlock } from "@/components/Math";
+import { fieldOf } from "@/lib/families";
 
 // A worked example, in the shape docs/math-pedagogy-plan.md §4.1 fixes.
 //
@@ -25,7 +26,7 @@ export type WorkedStep = {
   why: React.ReactNode;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 
 export function Worked({
   n,
@@ -39,7 +40,7 @@ export function Worked({
   answer,
   check,
   trap,
-  accent = AMBER,
+  accent = LIME,
 }: {
   n: number;
   title: string;
@@ -64,19 +65,11 @@ export function Worked({
   return (
     <div
       id={`worked-${n}`}
-      style={{
-        background: `color-mix(in srgb, ${accent} 5%, var(--surface))`,
-        border: `1px solid color-mix(in srgb, ${accent} 26%, var(--border))`,
-        borderRadius: 14,
-        padding: "14px 16px 16px",
-        margin: "1.6rem 0",
-      }}
+      className="ask"
+      style={{ ["--ask" as string]: accent, background: fieldOf(accent) }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 9, flexWrap: "wrap", marginBottom: 8 }}>
-        <span
-          className="font-display"
-          style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.09em", textTransform: "uppercase", color: accent }}
-        >
+        <span className="ask-label">
           Worked example {n}
         </span>
         <span style={{ fontSize: 14.5, color: "var(--ink)", fontWeight: 500 }}>{title}</span>
@@ -85,13 +78,13 @@ export function Worked({
       <div style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink)" }}>{given}</div>
 
       {!open && (
-        <button onClick={() => setOpen(true)} style={{ ...btn, borderColor: accent, color: accent, marginTop: 12 }}>
+        <button onClick={() => setOpen(true)} className="btn btn-fam" style={{ marginTop: 14 }}>
           Try it first, then show the solution
         </button>
       )}
 
       {open && (
-        <div style={{ marginTop: 14 }}>
+        <div className="unfold" style={{ marginTop: 14 }}>
           {read && <Part label="What it is asking" accent={accent}>{read}</Part>}
 
           <Part label="The plan" accent={accent}>{plan}</Part>
@@ -121,7 +114,7 @@ export function Worked({
             </p>
           )}
 
-          <button onClick={() => setOpen(false)} style={{ ...btn, marginTop: 12 }}>
+          <button onClick={() => setOpen(false)} className="btn" style={{ marginTop: 12 }}>
             Hide the solution
           </button>
         </div>
@@ -135,7 +128,7 @@ function Part({ label, accent, children }: { label: string; accent: string; chil
     <div style={{ marginBottom: 14 }}>
       <div
         className="font-display"
-        style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: accent, marginBottom: 5 }}
+        style={{ fontSize: 13, fontWeight: 600, color: accent, marginBottom: 5 }}
       >
         {label}
       </div>
@@ -143,15 +136,3 @@ function Part({ label, accent, children }: { label: string; accent: string; chil
     </div>
   );
 }
-
-// --paper, never --bg: an undefined custom property is dropped silently and the colour falls back
-// to whatever is inherited, which on a dark chip means invisible text (PROJECT.md §14.0).
-const btn: React.CSSProperties = {
-  fontSize: 12.5,
-  padding: "5px 12px",
-  borderRadius: 999,
-  border: "1px solid var(--border)",
-  background: "transparent",
-  color: "var(--muted)",
-  cursor: "pointer",
-};

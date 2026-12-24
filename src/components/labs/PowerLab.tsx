@@ -19,7 +19,7 @@ const D = pd as unknown as {
   rate: Record<string, number>; ex: Record<string, number | null>; ws: Record<string, number | null>;
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const MAX = 2000;
@@ -301,7 +301,7 @@ export default function PowerLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -351,7 +351,7 @@ export default function PowerLab() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 10, marginBottom: 10 }}>
         <figure style={panel}>
           <figcaption style={cap}>
-            z of all {big(total)} test sets drawn; amber: rejected at {alpha.toFixed(2)}
+            z of all {big(total)} test sets drawn; lime: rejected at {alpha.toFixed(2)}
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`${hits} of ${total} test sets rejected; the formula says ${pct1(formula)}%`}>
@@ -360,18 +360,18 @@ export default function PowerLab() {
             ))}
             {bars.map((b, j) => (
               <g key={j}>
-                {b.yr < b.yk && <rect x={b.x} y={b.yr} width={b.w} height={r1(b.yk - b.yr)} fill={AMBER} opacity={0.85} />}
+                {b.yr < b.yk && <rect x={b.x} y={b.yr} width={b.w} height={r1(b.yk - b.yr)} fill={LIME} opacity={0.85} />}
                 {b.yk < HB && <rect x={b.x} y={b.yk} width={b.w} height={r1(HB - b.yk)} fill="var(--ink)" opacity={0.3} />}
               </g>
             ))}
             <path d={nullPath} fill="none" stroke="var(--ink)" strokeWidth={1.3} strokeDasharray="4 3" opacity={0.75} />
             <path d={altPath} fill="none" stroke="var(--ink)" strokeWidth={1.7} />
             {[-c, c].map((v) => (
-              <line key={v} x1={zx(v)} x2={zx(v)} y1={HT - 6} y2={HB} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 3" />
+              <line key={v} x1={zx(v)} x2={zx(v)} y1={HT - 6} y2={HB} stroke={LIME} strokeWidth={1.4} strokeDasharray="4 3" />
             ))}
             <text x={cutLabelX} y={HT - 12} fontSize={10.5} textAnchor="middle" fill="var(--ink)">cut-offs ±{c.toFixed(2)}</text>
             {cur && (
-              <path d={`M${zx(cur.z)},${HB + 2} L${r1(zx(cur.z) - 5)},${HB + 10} L${r1(zx(cur.z) + 5)},${HB + 10} Z`} fill={AMBER} />
+              <path d={`M${zx(cur.z)},${HB + 2} L${r1(zx(cur.z) - 5)},${HB + 10} L${r1(zx(cur.z) + 5)},${HB + 10} Z`} fill={LIME} />
             )}
             <line x1={HL} x2={HR} y1={HB} y2={HB} stroke="var(--ink)" strokeWidth={1} />
             {zticks.map((t, j) => (
@@ -384,7 +384,7 @@ export default function PowerLab() {
             <text x={HL + 24} y={HB + 45} fontSize={10.5} fill="var(--muted)">the curve if there were no gap</text>
             <line x1={HL} x2={HL + 18} y1={HB + 57} y2={HB + 57} stroke="var(--ink)" strokeWidth={1.7} />
             <text x={HL + 24} y={HB + 61} fontSize={10.5} fill="var(--muted)">the curve the world&rsquo;s gap gives</text>
-            <path d={`M${HL + 9},${HB + 67} L${HL + 4},${HB + 75} L${HL + 14},${HB + 75} Z`} fill={AMBER} />
+            <path d={`M${HL + 9},${HB + 67} L${HL + 4},${HB + 75} L${HL + 14},${HB + 75} Z`} fill={LIME} />
             <text x={HL + 24} y={HB + 75} fontSize={10.5} fill="var(--muted)">
               the latest test set{off > 0 ? ` · ${off} off the axis` : ""}
             </text>
@@ -393,7 +393,7 @@ export default function PowerLab() {
 
         <figure style={panel}>
           <figcaption style={cap}>
-            Power against cases: the formula (line), 20,000 test sets at each size (circles), your draws (amber)
+            Power against cases: the formula (line), 20,000 test sets at each size (circles), your draws (lime)
           </figcaption>
           <svg viewBox="0 0 300 300" role="img" style={{ width: "100%", height: "auto", display: "block" }}
             aria-label={`power curve; 80% power needs ${big(Math.ceil(n80))} cases`}>
@@ -404,11 +404,11 @@ export default function PowerLab() {
               </g>
             ))}
             <line x1={PL} x2={PR} y1={py(alpha)} y2={py(alpha)} stroke="var(--ink)" strokeWidth={1} strokeDasharray="1.5 2.5" opacity={0.7} />
-            <text x={PL - 5} y={py(alpha) + 3.5} fontSize={10.5} textAnchor="end" fill={AMBER}>α</text>
-            <line x1={PL} x2={PR} y1={py(0.8)} y2={py(0.8)} stroke={AMBER} strokeWidth={1.3} strokeDasharray="4 3" />
+            <text x={PL - 5} y={py(alpha) + 3.5} fontSize={10.5} textAnchor="end" fill={LIME}>α</text>
+            <line x1={PL} x2={PR} y1={py(0.8)} y2={py(0.8)} stroke={LIME} strokeWidth={1.3} strokeDasharray="4 3" />
             {showN80 && (
               <>
-                <line x1={lx(n80)} x2={lx(n80)} y1={py(0.8)} y2={PB} stroke={AMBER} strokeWidth={1.3} strokeDasharray="4 3" />
+                <line x1={lx(n80)} x2={lx(n80)} y1={py(0.8)} y2={PB} stroke={LIME} strokeWidth={1.3} strokeDasharray="4 3" />
                 <text x={n80X} y={PB - 6} fontSize={10.5} textAnchor="middle" fill="var(--ink)" style={mono}>n = {big(Math.ceil(n80))}</text>
               </>
             )}
@@ -417,7 +417,7 @@ export default function PowerLab() {
             {D.ns.map((nn) => (
               <circle key={nn} cx={lx(nn)} cy={py(lr80[`${comp}|${nn}|${alpha}`])} r={3.2} fill="var(--surface)" stroke="var(--ink)" strokeWidth={1.2} />
             ))}
-            {total > 0 && <circle cx={lx(n)} cy={py(hits / total)} r={4.2} fill={AMBER} />}
+            {total > 0 && <circle cx={lx(n)} cy={py(hits / total)} r={4.2} fill={LIME} />}
             <line x1={PL} x2={PR} y1={PB} y2={PB} stroke="var(--ink)" strokeWidth={1} />
             {D.ns.map((nn) => (
               <line key={nn} x1={lx(nn)} x2={lx(nn)} y1={PB} y2={PB + 4} stroke="var(--ink)" strokeWidth={1} />

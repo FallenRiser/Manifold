@@ -9,7 +9,7 @@ export const metadata = {
     "AdaBoost keeps improving test error long after training error hits zero, which every classical theory forbids. The margin explanation resolves it — and then Breiman's counterexample shows the explanation is incomplete, which is the more honest and more interesting story.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: the shape everyone found impossible. Training error hits zero
@@ -66,7 +66,7 @@ export default function BoostingMarginsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Margins", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Margins", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Why boosting doesn&rsquo;t overfit (usually)</>}
         intro={<>An experimental result that contradicted everything the theory predicted, a beautiful explanation
@@ -116,7 +116,7 @@ export default function BoostingMarginsPage() {
           through <M>T</M> itself. More rounds, more confidence, no capacity penalty. The paradox dissolves.
         </p>
 
-        <Proof title="the boosting margin bound, and what it does not contain" color={GRAY}>
+        <Proof title="the boosting margin bound, and what it does not contain" color={ORCHID}>
           <p>
             For a convex combination of base classifiers from a class{" "}
             <M>{String.raw`\mathcal G`}</M> of VC dimension <M>d</M>, with probability{" "}
@@ -172,7 +172,7 @@ export default function BoostingMarginsPage() {
           <Link href="/learn/boosting/early-stopping" style={link}>early stopping</Link>.
         </p>
 
-        <Callout color={GRAY} title={<>What to take from an unfinished story</>}>
+        <Callout color={ORCHID} title={<>What to take from an unfinished story</>}>
           This is the most honest page in the track, and its lesson is methodological. A theory that explains an
           anomaly is not thereby proven — margins explained boosting&rsquo;s behaviour and then failed the
           experiment built specifically to test them. What survived is the <em>quantity</em>: margins are clearly
@@ -182,7 +182,7 @@ export default function BoostingMarginsPage() {
         </Callout>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · Margins"
           questions={[
             {

@@ -36,7 +36,7 @@ print("real network parameters:", real, " | formula:", count_params((32, 32)))`;
       <LessonHeader
         chips={[
           { label: "Neural networks", color: CORAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-rl)" },
         ]}
         time="about 8 minutes"
         title={<>Parameters, and what they cost</>}

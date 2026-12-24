@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { GradientDescentLab } from "@/components/labs/GradientDescentLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 export const metadata = {
   title: "Roll downhill — Manifold",
@@ -66,7 +65,7 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Roll downhill</>}
         intro={<>
@@ -140,11 +139,8 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
           loop you'll ever read.
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             The one sentence
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -164,23 +160,10 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/what-best-means" style={navLink}>
-            ← What best means
-          </Link>
-          <Link href="/learn/linear-regression/what-is-a-gradient" style={navLink}>
-            Next up · What is a gradient? →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/what-best-means", label: <>← What best means</> }}
+          next={{ href: "/learn/linear-regression/what-is-a-gradient", label: <>Next up · What is a gradient? →</> }}
+        />
       </div>
     </article>
   );
@@ -188,16 +171,4 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
 
 
 
-const navLink: React.CSSProperties = {
-  fontSize: 14,
-  color: "var(--brand)",
-  textDecoration: "none",
-};
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

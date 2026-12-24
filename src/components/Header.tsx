@@ -50,6 +50,9 @@ export function Header() {
           <Link href="/map#capstones" style={navLink}>
             Capstones
           </Link>
+          <Link href="/practice" style={navLink}>
+            Practice
+          </Link>
           <SearchPalette />
           <ThemeToggle />
         </nav>

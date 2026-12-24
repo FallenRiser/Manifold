@@ -26,8 +26,6 @@ export default function WhatGeneralisationCosts() {
         intro={<>We dropped the table so that experience in one state could move the estimates of others. Every
           page since has leaned on that. This page is the bill: the same sharing that lets you learn about states
           you never visited also lets you <em>unlearn</em> them.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

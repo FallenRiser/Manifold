@@ -11,14 +11,14 @@ export const metadata = {
     "Covariate shift and concept drift are different failures, and the two obvious monitors are each blind to one of them. Measured: a monitor that screams while accuracy is fine, and a collapse it never sees.",
 };
 
-const GRAY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DriftPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Beyond the notebook", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Beyond the notebook", color: SKY }, { label: "Tier 2 · practitioner", color: SKY }]}
         time="about 9 minutes"
         title={<>Drift &amp; monitoring</>}
         intro={<>A model is a claim that the future resembles the past. Monitoring is how you find out when that
@@ -41,7 +41,7 @@ export default function DriftPage() {
         </ul>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={SKY}
           prompt={<>Your input-distribution monitor fires hard — one feature's mean has moved a full training standard deviation. What has most likely happened to accuracy?</>}
           options={[
             "It has fallen sharply — that's what the alarm is for",
@@ -51,14 +51,14 @@ export default function DriftPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={SKY}
           tryThis={<>Run the covariate-shift scenario to month 4 and read both lines. Then switch to concept drift and do the same, watching the orange line rather than the blue one.</>}
           insight={<>Under covariate shift the monitor climbs from <strong>0.02 to 0.98</strong> — well past any sane alert threshold — while accuracy sits flat at <strong>0.81</strong>. A pure false alarm. Under concept drift accuracy collapses <strong>0.825 → 0.262</strong> and the monitor never leaves <strong>0.02–0.04</strong>. It cannot see this at all. The two monitors answer different questions and neither substitutes for the other.</>}
         >
           <DriftLab />
         </LabFrame>
 
-        <Callout color={GRAY} title={<>Why the false alarm happens, and why it is not a bug</>}>
+        <Callout color={SKY} title={<>Why the false alarm happens, and why it is not a bug</>}>
           In the covariate-shift run the inputs move along a direction <em>orthogonal to the decision rule</em>.
           The points genuinely relocate — the monitor is reporting something true — but they relocate parallel to
           the boundary, so nothing about their classification changes. A well-specified model is robust to
@@ -97,7 +97,7 @@ export default function DriftPage() {
             belongs in the serving path, not just in training.</li>
         </ol>
 
-        <Callout color={GRAY} title={<>The delayed-label problem, and the standard answer</>}>
+        <Callout color={SKY} title={<>The delayed-label problem, and the standard answer</>}>
           If churn is defined over 60 days, you cannot measure this month&rsquo;s performance for two months. Two
           things help. <strong>Hold out a small random control</strong> that the model does not act on, so you
           always have unbiased labels — expensive, and the only clean measurement available. And{" "}

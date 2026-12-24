@@ -18,7 +18,7 @@ export const metadata = {
     "What happens to the 5% when many tests are run and the best result is reported: the family-wise error rate, the Bonferroni and Holm corrections, the winner's curse and the untouched test set. On a world with known truth, twenty random forests that differ only in their seed are all within 0.4 points of each other, yet the best on a 500-case test set scores 0.918 against a true 0.908; twenty intervals on one shared test set miss together 18% of the time, on separate test sets 65%. A slice audit on a pure-noise feature flags two slices at 0.05 and none after correction. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function ManyComparisonsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 45 minutes, and the practice is most of it"
         title={<>Many comparisons</>}
         intro={<>Every test on these pages has been one test, run once, and its 5% was a promise about that one test. Real
@@ -40,8 +40,6 @@ export default function ManyComparisonsPage() {
           5% does not survive that, and neither does the score of whatever came out on top. This page measures both
           on the running world and shows the two standard repairs: correct the tests, and score the winner again on
           cases that played no part in choosing it.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -93,7 +91,7 @@ export default function ManyComparisonsPage() {
         </div>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Give each of the twenty forests its own 95% interval from one shared 500-case test set. Over many such
             test sets, how often does at least one of the twenty intervals miss its forest&rsquo;s true accuracy?</>}
           options={["About 64%, the formula", "About 5%", "About 18%", "About 95%"]}
@@ -116,9 +114,9 @@ export default function ManyComparisonsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>The lab opens on your own 500 test cases: twenty dots with their intervals, each forest&rsquo;s true
-            accuracy as an amber tick, the winner drawn larger, and on the right the winner scored on 500 untouched
+            accuracy as a lime tick, the winner drawn larger, and on the right the winner scored on 500 untouched
             cases. Draw 100 test sets and read the miss rates. Then switch to a test set each, so the twenty scores are
             independent, and watch the winner&rsquo;s optimism grow and its own interval start to miss. Finally switch
             the intervals to Bonferroni: the draws stay the same and only the intervals widen.</>}
@@ -177,7 +175,7 @@ export default function ManyComparisonsPage() {
           is why the number of comparisons should be decided before the data are seen, and kept small.
         </p>
 
-        <Callout color={AMBER} title="Bonferroni, Dunn, Holm, and an oil auction">
+        <Callout color={LIME} title="Bonferroni, Dunn, Holm, and an oil auction">
           <p style={{ marginBottom: 0 }}>
             Carlo Emilio Bonferroni published the inequalities behind the correction in 1936, in a paper on the
             probability of classes; Olive Jean Dunn turned them into the procedure for multiple comparisons among means
@@ -332,7 +330,7 @@ export default function ManyComparisonsPage() {
 
         <Practice
           problems={UNION_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. The family level is <M>{String.raw`\alpha = 0.05`}</M> unless a problem says
             otherwise; Bonferroni rejects <M>{String.raw`p \le \alpha/m`}</M>; Holm compares the <M>i</M>-th smallest
             p-value with <M>{String.raw`\alpha/(m - i + 1)`}</M> and stops at the first failure. The expected maximum of{" "}
@@ -406,7 +404,7 @@ export default function ManyComparisonsPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             This chapter has collected a test for every situation: one test set or folds, accuracy or a score with no
             formula, one comparison or many. The last page puts them together as a decision guide, which question you
@@ -427,6 +425,7 @@ export default function ManyComparisonsPage() {
 
         <PrevNext
           prev={{ href: "/learn/statistical-inference/when-there-is-no-formula", label: <>← When there is no formula</> }}
+          next={{ href: "/learn/statistical-inference/which-test", label: <>Which test, and the checklist →</> }}
         />
       </div>
     </article>

@@ -53,7 +53,7 @@ print("BernoulliNB on 1-bit-per-feature wine:", round(acc, 3))   # 0.944`;
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Bernoulli Naive Bayes</>}
         intro={<>The third flavour throws away the counts and keeps only a yes-or-no: does the feature appear at

@@ -1,116 +1,415 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
-import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { LabFrame } from "@/components/LabFrame";
-import { Quiz } from "@/components/Quiz";
-import { CovarianceEllipseLab } from "@/components/labs/CovarianceEllipseLab";
+import { CodeBlock } from "@/components/CodeBlock";
+import { CodeOutput } from "@/components/CodeOutput";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Worked } from "@/components/Worked";
+import { Practice } from "@/components/Practice";
+import { QuadraticFormLab } from "@/components/labs/QuadraticFormLab";
+import { LINALG_SETUP } from "@/lib/runtimeSetup";
+import { QUADRATIC_PROBLEMS } from "@/content/math/quadraticForms";
 
 export const metadata = {
-  title: "Symmetric positive-definite matrices — Manifold",
+  title: "Quadratic forms — Manifold",
   description:
-    "Covariance matrices, kernel matrices, and Hessians of convex losses are all symmetric positive-(semi)definite. This special class has all-real, non-negative eigenvalues and defines the bowl-shaped quadratics optimization loves.",
+    "A quadratic form is a landscape: a bowl, a trough, a dome or a saddle. Write one as a symmetric matrix, tell positive definite from semidefinite and indefinite by eigenvalues, minors or completing the square, and find its highest and lowest point on a circle. A lab, four worked examples and a graded problem set.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
+const cell: React.CSSProperties = { textAlign: "left", padding: "7px 16px 7px 0", verticalAlign: "top" };
+const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
+const r = String.raw;
 
-export default function SpdPage() {
+export default function QuadraticFormsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
-        time="about 7 minutes"
-        title={<>Symmetric positive-definite matrices</>}
-        intro={<>One special family of matrices keeps reappearing across machine learning: covariance matrices, kernel
-          (Gram) matrices, and the Hessians of convex losses. They&rsquo;re all <em>symmetric positive
-          semidefinite</em>, and that structure is exactly what makes PCA clean and convex optimization work.</>}
+        chips={[{ label: "Linear algebra", color: LIME }, { label: "Core idea", color: LIME }]}
+        time="about 60 minutes, and the practice is most of it"
+        title={<>Quadratic forms</>}
+        intro={<>On a mountain pass you stand at the lowest point of the ridge and the highest point of the road, both at once. How can a formula tell you that it&rsquo;s a pass?</>}
       />
 
       <div className="lesson">
-        <h2>Symmetric first</h2>
+        <h2>Every term has degree two</h2>
+        <p>Take a formula made only of squares and products of the unknowns. No <M>x</M> by itself, and no constant:</p>
+        <MathBlock>{r`q(x, y) = 5x^2 + 4xy + 2y^2.`}</MathBlock>
         <p>
-          A matrix is <strong>symmetric</strong> if <M>{String.raw`A = A^\top`}</M> — it equals its own transpose. The{" "}
-          <strong>spectral theorem</strong> hands symmetric matrices two gifts: all their eigenvalues are <em>real</em>,
-          and their eigenvectors are mutually <em>orthogonal</em>. That&rsquo;s precisely why{" "}
-          <Link href="/learn/pca/eigenvectors" style={link}>PCA&rsquo;s components</Link> come out perpendicular with
-          real variances — the covariance matrix is symmetric by construction.
+          That&rsquo;s a <strong>quadratic form</strong>. Read it as a landscape: <M>q</M> is the height above the point <M>{r`(x, y)`}</M>. At the origin the height is 0. Go to any point,
+          and then twice as far in the same direction: you&rsquo;re four times as high, because both factors of every term have doubled. So each way out from the origin leads up, or down, or stays level, and it
+          never changes its mind. If it isn&rsquo;t level everywhere, you get one of these five landscapes:
         </p>
-
-        <h2>Positive definite: the bowl condition</h2>
-        <p>
-          A symmetric matrix is <strong>positive definite (SPD)</strong> if the quadratic form{" "}
-          <M>{String.raw`\mathbf x^\top A\,\mathbf x > 0`}</M> for every nonzero <M>{String.raw`\mathbf x`}</M>
-          (and <strong>positive semidefinite (PSD)</strong> if <M>{String.raw`\ge 0`}</M>). Equivalently — and more
-          usefully — <strong>all its eigenvalues are positive</strong> (non-negative for PSD):
-        </p>
-        <MathBlock>{String.raw`A \text{ is SPD} \iff A = A^\top \text{ and } \lambda_i > 0 \text{ for all } i.`}</MathBlock>
-        <p>
-          Geometrically, <M>{String.raw`\mathbf x^\top A\,\mathbf x`}</M> is a bowl that opens upward in every
-          direction — no saddle, no downhill escape. The <Link href="/learn/pca/centering-and-covariance" style={link}>covariance
-          ellipse</Link> is the level set of exactly such a form; drag its knobs and watch the two eigenvalues (the
-          axis variances) stay non-negative no matter what:
-        </p>
-
-        <LabFrame
-          accent={AMBER}
-          tryThis={<>Push the correlation to the extremes. Can you make either eigenvalue <M>{String.raw`\lambda`}</M>
-            go negative? What happens to the ellipse as one approaches zero?</>}
-          insight={<>You can drive an eigenvalue to zero (the ellipse collapses to a line — positive <em>semi</em>definite,
-            singular) but never negative. A covariance matrix is always PSD: variance in any direction can&rsquo;t be
-            negative. That&rsquo;s the SPD condition, made visible.</>}
-        >
-          <CovarianceEllipseLab />
-        </LabFrame>
-
-        <h2>Why ML cares</h2>
-        <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
-          <li><strong>Covariance matrices</strong> are PSD — variance is never negative — which is what lets PCA eigen-decompose them safely.</li>
-          <li><strong>Kernel (Gram) matrices</strong> must be PSD to be valid; it&rsquo;s the defining condition of a kernel behind <Link href="/learn/kernel-ridge-regression" style={link}>kernel methods</Link> and SVMs.</li>
-          <li><strong>A convex loss has a PSD Hessian.</strong> Positive-definite curvature everywhere means one global minimum and no saddles — exactly the <Link href="/learn/math-foundations/convexity" style={link}>convexity</Link> that makes gradient descent reliable.</li>
+        <Landscapes />
+        <ul>
+          <li><strong>Positive definite:</strong> <M>{r`q(\mathbf x) > 0`}</M> for every <M>{r`\mathbf x \ne \mathbf 0`}</M>. That&rsquo;s the bowl.</li>
+          <li>
+            <strong>Positive semidefinite:</strong> <M>{r`q(\mathbf x) \ge 0`}</M> everywhere, and points away from the origin may have height 0 too, like the dark line in the trough. Every bowl counts as well.
+          </li>
+          <li><strong>Negative definite</strong> and <strong>negative semidefinite:</strong> the same upside down, a dome and a ridge.</li>
+          <li><strong>Indefinite:</strong> above 0 in some places and below 0 in others. That&rsquo;s the saddle, and the mountain pass.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The link across the whole strand</>}>
-          SPD matrices are where linear algebra meets optimization: the same &ldquo;bowl opening upward&rdquo; that
-          makes <M>{String.raw`\mathbf x^\top A\mathbf x`}</M> positive is the shape of a convex loss surface. That
-          bridge — matrices describing curvature — is why the next strand, calculus and optimization, follows this one.
+        <h2>The matrix behind it is symmetric</h2>
+        <p>
+          Every quadratic form is <M>{r`\mathbf x^\top A\mathbf x`}</M> for some matrix <M>A</M>. The squares go on the diagonal. The mixed term is made in two places, as <M>{r`a_{12}xy`}</M> and as{" "}
+          <M>{r`a_{21}yx`}</M>, so give each of them <strong>half</strong>:
+        </p>
+        <MathBlock>{r`5x^2 + 4xy + 2y^2 = \begin{pmatrix}x&y\end{pmatrix}\begin{pmatrix}5&2\\2&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.`}</MathBlock>
+        <p>
+          With three unknowns, <M>{r`-6xz`}</M> puts −3 in row 1, column 3 and another −3 in row 3, column 1. Splitting 4 into 4 and 0 would give the same form. But only the equal split is symmetric,
+          and a symmetric matrix has real eigenvalues and perpendicular eigenvectors to work with. So replace any other matrix <M>B</M> by its symmetric part{" "}
+          <M>{r`\tfrac12(B + B^\top)`}</M>. The skew-symmetric rest contributes 0 to the form.
+        </p>
+
+        <PredictPrompt
+          accent={LIME}
+          prompt={<>In <M>{r`x^2 + 4xy + y^2`}</M> every number is positive. Which landscape is it?</>}
+          options={["A bowl", "A trough", "A saddle", "It depends on the point"]}
+          nudge="Locked in. In the lab, set a = 1, b = 2 and c = 1."
+        />
+
+        <LabFrame
+          accent={LIME}
+          tryThis={<>You&rsquo;re looking at the landscape from above, and each curve joins points of equal height. After your guess, set <M>{r`a = 4`}</M> and <M>{r`c = 1`}</M> and raise <M>b</M> from
+            0. At which <M>b</M> does the bowl break, and into what? Then look for a bowl with a negative <M>a</M>.</>}
+          insight={<>At <M>{r`b = 2`}</M> the smaller eigenvalue reaches 0 and the ellipses open up into parallel lines. One step further and it&rsquo;s a saddle, though <M>a</M> and <M>c</M> are the
+            same as before. A bowl with a negative <M>a</M> doesn&rsquo;t exist: <M>a</M> is the height at the point <M>{r`(1, 0)`}</M>.</>}
+        >
+          <QuadraticFormLab />
+        </LabFrame>
+
+        <h2>The eigenvalues name the landscape</h2>
+        <p>
+          A symmetric matrix has <Link href="/learn/math-foundations/diagonalisation" style={link}>perpendicular eigenvectors</Link>. Use them as the new axes, and let <M>{r`y_1`}</M> and{" "}
+          <M>{r`y_2`}</M> be the coordinates along them. The mixed term is gone:
+        </p>
+        <MathBlock>{r`\mathbf x^\top A\mathbf x = \lambda_1y_1^2 + \lambda_2y_2^2.`}</MathBlock>
+        <p>Now the signs of the eigenvalues tell you everything about the shape:</p>
+        <div style={{ overflowX: "auto", overflowY: "hidden", margin: "1.2rem 0" }}>
+          <table style={{ borderCollapse: "collapse", fontSize: 15, minWidth: 470 }}>
+            <thead><tr style={{ borderBottom: "2px solid var(--border-strong)" }}><th style={cell}>eigenvalues</th><th style={cell}>name</th><th style={cell}>landscape</th><th style={cell}>points at height 1</th></tr></thead>
+            <tbody>
+              <tr style={line}><td style={cell}>both positive</td><td style={cell}>positive definite</td><td style={cell}>bowl</td><td style={cell}>an ellipse</td></tr>
+              <tr style={line}><td style={cell}>one positive, one 0</td><td style={cell}>positive semidefinite</td><td style={cell}>trough</td><td style={cell}>two parallel lines</td></tr>
+              <tr style={line}><td style={cell}>one of each sign</td><td style={cell}>indefinite</td><td style={cell}>saddle</td><td style={cell}>a hyperbola</td></tr>
+              <tr style={line}><td style={cell}>one negative, one 0</td><td style={cell}>negative semidefinite</td><td style={cell}>ridge</td><td style={cell}>none</td></tr>
+              <tr><td style={cell}>both negative</td><td style={cell}>negative definite</td><td style={cell}>dome</td><td style={cell}>none</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The dome and the ridge have such curves at height −1. A saddle has height 0 along two lines that cross at the origin. In more dimensions the names work the same way: all positive, none negative,
+          some of each.
+        </p>
+        <p>
+          <strong>How big is the ellipse?</strong> In the example the eigenvalues are 6 and 1, so height 1 means <M>{r`6y_1^2 + y_2^2 = 1`}</M>. The half-axes are{" "}
+          <M>{r`\tfrac1{\sqrt6}`}</M> and 1, in general <M>{r`\tfrac1{\sqrt{\lambda}}`}</M>, and at height <M>h</M> they&rsquo;re <M>{r`\sqrt{h/\lambda}`}</M>. The <em>large</em> eigenvalue belongs to the <em>short</em> axis, because that way is steeper.
+        </p>
+        <p>
+          <strong>How high does it get on the unit circle?</strong> There <M>{r`y_1^2 + y_2^2 = 1`}</M>, so the height is an average of <M>{r`\lambda_1`}</M> and <M>{r`\lambda_2`}</M>. The largest value is
+          the largest eigenvalue, reached at its eigenvector, and the same goes for the smallest. At distance <M>r</M> from the origin everything is <M>{r`r^2`}</M> times as high. So for every{" "}
+          <M>{r`\mathbf x \ne \mathbf 0`}</M>:
+        </p>
+        <MathBlock>{r`\lambda_{\min} \;\le\; \frac{\mathbf x^\top A\mathbf x}{\mathbf x^\top\mathbf x} \;\le\; \lambda_{\max}.`}</MathBlock>
+
+        <h2>For the name, signs are enough</h2>
+        <p>The eigenvalues of a 3 by 3 matrix can be ugly numbers. Their signs are easier to get, in three ways.</p>
+        <p>
+          <strong>1. Look at the diagonal.</strong> <M>{r`a_{ii}`}</M> is the height at the end of the <M>i</M>-th unit vector. In a positive definite matrix all of them are positive. Also{" "}
+          <M>{r`a_{ij}^2 < a_{ii}a_{jj}`}</M> for every pair, because the form stays a bowl if you set all the other unknowns to 0. From 3 by 3 on, these two can only rule a
+          matrix out. With 4 on the diagonal and −3 everywhere else it passes both, and at <M>{r`(1, 1, 1)`}</M> the height is <M>{r`12 - 18 = -6`}</M>.
+        </p>
+        <p>
+          <strong>2. Leading minors.</strong> Take the determinants <M>{r`d_1, d_2, d_3, \dots`}</M> of the upper left corners.
+        </p>
+        <ul>
+          <li>Positive definite: all of them are positive.</li>
+          <li>
+            Negative definite: the signs go <M>{r`-, +, -, +`}</M> and so on. That&rsquo;s the first rule for <M>{r`-A`}</M>, because turning all signs round multiplies a <M>k</M> by <M>k</M> determinant
+            by <M>{r`(-1)^k`}</M>.
+          </li>
+        </ul>
+        <p>
+          Both are exact: a symmetric matrix that passes has the name, and one that fails doesn&rsquo;t. For 2 by 2 you see everything at a glance. If <M>{r`\det A > 0`}</M>, it&rsquo;s a bowl or a dome, and the sign of the upper left entry says which. If{" "}
+          <M>{r`\det A < 0`}</M>, it&rsquo;s a saddle. If <M>{r`\det A = 0`}</M>, some direction is flat, so it&rsquo;s a trough or a ridge (or <M>{r`A = 0`}</M>).
+        </p>
+        <p>
+          <strong>3. Complete the square.</strong> Collect everything that contains <M>x</M> in one square, then go on with the rest:
+        </p>
+        <MathBlock>{r`5x^2 + 4xy + 2y^2 = 5\left(x + \tfrac25y\right)^2 + \tfrac65y^2.`}</MathBlock>
+        <p>
+          The numbers in front, 5 and <M>{r`\tfrac65`}</M>, are the pivots of elimination. They aren&rsquo;t the eigenvalues, but there are <strong>as many plus signs as positive eigenvalues, and as many
+          minus signs as negative ones</strong>. The brackets must be independent for that. Here they are, since each square starts with a new unknown. If there&rsquo;s no square to begin with, make one: <M>{r`xy = \tfrac14(x + y)^2 - \tfrac14(x - y)^2`}</M>.
+        </p>
+        <p>
+          <strong>Semidefinite needs more care.</strong> <M>{r`d_k \ge 0`}</M> isn&rsquo;t enough: <M>{r`\begin{pmatrix}0&0\\0&-1\end{pmatrix}`}</M> has <M>{r`d_1 = d_2 = 0`}</M>, and its form is{" "}
+          <M>{r`-y^2`}</M>. Here you need <em>all principal minors</em>: choose any rows, keep the same columns, take the determinant. The matrix is positive semidefinite exactly when none of them is
+          negative. In the example, row 2 by itself gives −1. For negative semidefinite, test <M>{r`-A`}</M>.
+        </p>
+
+        <Callout color={LIME} title={<>Positive entries, a positive determinant, positive definite</>}>
+          <p>These are three different things.</p>
+          <ul style={{ marginBottom: 0 }}>
+            <li><M>{r`\begin{pmatrix}1&2\\2&1\end{pmatrix}`}</M> has only positive entries, and at <M>{r`(1, -1)`}</M> its form is −2.</li>
+            <li><M>{r`\begin{pmatrix}-1&0\\0&-1\end{pmatrix}`}</M> has determinant 1, and it&rsquo;s a dome.</li>
+            <li><M>{r`\begin{pmatrix}2&-1\\-1&2\end{pmatrix}`}</M> has negative entries, and it&rsquo;s positive definite.</li>
+            <li><M>{r`\begin{pmatrix}1&4\\0&1\end{pmatrix}`}</M> has the eigenvalues 1 and 1, but it isn&rsquo;t symmetric. Its form is the one from the first line. So take the symmetric part before you test
+              anything.</li>
+          </ul>
         </Callout>
 
-        <Quiz
-          title="Checkpoint · linear algebra"
-          accent={AMBER}
-          questions={[
-            {
-              q: <>The columns of a matrix tell you…</>,
-              options: ["its determinant directly", "where the basis vectors land under the transformation", "its rank, always"],
-              answer: 1,
-              explain: <>Reading a matrix as a transformation: column j is the image of the j-th basis vector. Everything else follows by linearity.</>,
-            },
-            {
-              q: <>A determinant of zero means the matrix…</>,
-              options: ["is symmetric", "collapses space to a lower dimension and has no inverse", "has negative eigenvalues"],
-              answer: 1,
-              explain: <>Zero determinant = space flattened onto a line/point = information lost = not invertible (rank-deficient).</>,
-            },
-            {
-              q: <>An eigenvector of <M>A</M> is a direction that <M>A</M>…</>,
-              options: ["rotates by 90°", "leaves pointing the same way, only scaled by its eigenvalue", "sends to zero always"],
-              answer: 1,
-              explain: <><M>{String.raw`A\mathbf v = \lambda\mathbf v`}</M>: same direction, scaled by <M>{String.raw`\lambda`}</M>. Only <M>{String.raw`\lambda=0`}</M> collapses it.</>,
-            },
-            {
-              q: <>Covariance and kernel matrices are always positive semidefinite because…</>,
-              options: ["they're square", "the quadratic form (a variance / a squared norm) can't be negative", "they have determinant 1"],
-              answer: 1,
-              explain: <>Variance in any direction is <M>{String.raw`\ge 0`}</M>, so <M>{String.raw`\mathbf x^\top\Sigma\mathbf x\ge 0`}</M> — the PSD condition, hence non-negative eigenvalues.</>,
-            },
+        <h2>Squared lengths make bowls</h2>
+        <p>For any matrix <M>A</M>, of any shape, the matrix <M>{r`A^\top A`}</M> has the form</p>
+        <MathBlock>{r`\mathbf x^\top A^\top A\,\mathbf x = (A\mathbf x)^\top(A\mathbf x) = |A\mathbf x|^2 \ge 0.`}</MathBlock>
+        <p>
+          So <M>{r`A^\top A`}</M> is always positive semidefinite. The height is 0 only where <M>{r`A\mathbf x = \mathbf 0`}</M>, so it&rsquo;s positive definite exactly when the columns of <M>A</M> are
+          independent. And a positive definite matrix stays one if you
+        </p>
+        <ul>
+          <li><strong>add</strong> another one, or a semidefinite one, since the heights add up</li>
+          <li><strong>invert</strong> it: the eigenvalues <M>{r`\tfrac1\lambda`}</M> have the same signs</li>
+          <li>
+            <strong>wrap</strong> it as <M>{r`B^\top AB`}</M>, if the columns of <M>B</M> are independent. The height is <M>{r`(B\mathbf x)^\top A(B\mathbf x)`}</M>. For any other <M>B</M> it&rsquo;s still
+            semidefinite.
+          </li>
+        </ul>
+        <p>Differences don&rsquo;t work, and neither do products: <M>{r`AB`}</M> usually isn&rsquo;t even symmetric.</p>
+
+        <h2>Machine learning is full of them</h2>
+        <ul>
+          <li>
+            <strong>Covariance matrices</strong> are positive semidefinite. <M>{r`\mathbf x^\top\Sigma\,\mathbf x`}</M> is the variance of a mixture of the features, with the weights{" "}
+            <M>{r`\mathbf x`}</M>, and a variance is never negative. The <Link href="/learn/pca/centering-and-covariance" style={link}>ellipse round a cloud of points</Link> comes from such a form.
+          </li>
+          <li>
+            <strong>Kernel matrices</strong> hold the dot products of all pairs of data points, often after new features were added. So they&rsquo;re of the type <M>{r`A^\top A`}</M>. That&rsquo;s why{" "}
+            <Link href="/learn/kernel-ridge-regression" style={link}>kernel methods</Link> only accept functions that give positive semidefinite matrices.
+          </li>
+          <li>
+            <strong>Minimum, maximum or neither?</strong> Suppose both <Link href="/learn/math-foundations/gradients" style={link}>partial derivatives</Link> of <M>{r`f(x, y)`}</M> are 0 at a point. Around
+            it, <M>f</M> looks like a constant plus half the form of its second derivatives (<M>{r`f_{xy}`}</M> means first in <M>x</M>, then in <M>y</M>):
+          </li>
+        </ul>
+        <MathBlock>{r`H = \begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}.`}</MathBlock>
+        <p>
+          A bowl means a local minimum, a dome a local maximum, and a saddle neither. If <M>H</M> is semidefinite and not definite, you don&rsquo;t know yet: <M>{r`x^2 + y^4`}</M> and{" "}
+          <M>{r`x^2 - y^4`}</M> have the same <M>H</M> at the origin, and only the first has a minimum there. A loss whose <M>H</M> is positive semidefinite <em>everywhere</em> is{" "}
+          <Link href="/learn/math-foundations/convexity" style={link}>convex</Link>, so every valley is the deepest one.
+        </p>
+
+        <CodeBlock setup={LINALG_SETUP} fromScratch={codeQuad} />
+        <CodeOutput>{outQuad}</CodeOutput>
+        <p>Pivots and eigenvalues are different numbers with the same signs. And 1800 directions tried one by one find nothing outside the eigenvalues.</p>
+
+        <h2>Four worked examples</h2>
+
+        <Worked
+          n={1}
+          verify="2, 2, 7"
+          title="From the formula to the name"
+          technique="halve the mixed term, then trace and determinant"
+          given={<><M>{r`q(x, y) = 6x^2 + 4xy + 3y^2`}</M>. Which number stands off the diagonal of its symmetric matrix? What are the eigenvalues, smaller one first?</>}
+          read={<>Matrix first. Its eigenvalues give the landscape.</>}
+          plan={<>For 2 by 2, the trace is the sum of the eigenvalues and the determinant is their product.</>}
+          steps={[
+            { math: r`A = \begin{pmatrix}6&2\\2&3\end{pmatrix}`, why: <>The 4 is shared by two places.</> },
+            { math: r`\lambda_1 + \lambda_2 = 9, \qquad \lambda_1\lambda_2 = 18 - 4 = 14`, why: <>Trace and determinant.</> },
+            { math: r`\lambda = 2 \text{ and } 7`, why: <>Both positive, so it&rsquo;s a bowl: positive definite.</> },
           ]}
+          answer={<>2, and the eigenvalues 2 and 7.</>}
+          check={<>Complete the square: <M>{r`6(x + \tfrac13y)^2 + \tfrac73y^2`}</M>. Two plus signs.</>}
+          trap={<>Writing 4 in both places. That&rsquo;s the matrix of <M>{r`6x^2 + 8xy + 3y^2`}</M>.</>}
         />
 
-        <PrevNext
-          prev={{ href: "/learn/math-foundations/svd", label: <>← The singular value decomposition</> }}
-          next={{ href: "/learn/math-foundations/derivatives", label: <>Next up · Derivatives: the rate of change →</> }}
+        <Worked
+          n={2}
+          verify="7/25, 1"
+          title="Which correlations are possible?"
+          technique="a parameter: minors instead of eigenvalues"
+          given={<>Three measurements each have variance 1. The first and the second have covariance <M>{r`\tfrac45`}</M>, and so have the second and the third. Which covariances <M>c</M> between the
+            first and the third are possible? Give the smallest and the largest.</>}
+          read={<>The covariance matrix <M>{r`\begin{pmatrix}1&\frac45&c\\\frac45&1&\frac45\\c&\frac45&1\end{pmatrix}`}</M> must be positive semidefinite.</>}
+          plan={<>The eigenvalues would be the roots of a cubic with a letter in it. Principal minors are only determinants. It has to be all of them, because 0 is allowed here.</>}
+          steps={[
+            { math: r`1, \qquad 1 - \tfrac{16}{25} = \tfrac9{25}, \qquad 1 - c^2 \ge 0`, why: <>One row, then two rows at a time. So <M>c</M> is between −1 and 1.</> },
+            { math: r`\det = 1 + 2 \cdot \tfrac{16}{25}c - c^2 - 2 \cdot \tfrac{16}{25}`, why: <>All three rows.</> },
+            { math: r`25c^2 - 32c + 7 = (25c - 7)(c - 1) \le 0`, why: <>The determinant must not be negative. Multiply by −25, and the sign turns round.</> },
+          ]}
+          answer={<>From <M>{r`\tfrac7{25}`}</M> to 1.</>}
+          check={<><M>{r`c = 1`}</M> means that the first and the third are the same measurement, and that fits. At the other end, think of unit vectors: each has <M>{r`\tfrac45`}</M> in the direction of the
+            second and <M>{r`\tfrac35`}</M> across, on opposite sides. That gives <M>{r`\tfrac{16}{25} - \tfrac9{25}`}</M>.</>}
+          trap={<>Believing that any numbers between −1 and 1 will do. Two strong correlations force a third.</>}
         />
+
+        <Worked
+          n={3}
+          verify="9, 54, 2"
+          title="Highest and lowest point on a circle"
+          technique="eigenvalues times the squared radius"
+          given={<>Find the smallest and the largest value of <M>{r`2x^2 + 4xy + 5y^2`}</M> on the circle <M>{r`x^2 + y^2 = 9`}</M>. On which line <M>{r`y = mx`}</M> is the largest one reached? Give the{" "}
+            <M>m</M>.</>}
+          read={<>A form on a circle round the origin, with radius 3.</>}
+          plan={<>Eigenvalues give the unit circle. Radius 3 makes everything 9 times as high.</>}
+          steps={[
+            { math: r`A = \begin{pmatrix}2&2\\2&5\end{pmatrix}, \qquad \lambda_1 + \lambda_2 = 7, \quad \lambda_1\lambda_2 = 6`, why: <>So the eigenvalues are 1 and 6.</> },
+            { math: r`9 \cdot 1 = 9, \qquad 9 \cdot 6 = 54`, why: <><M>{r`r^2 = 9`}</M>.</> },
+            { math: r`(A - 6I)\mathbf x = \mathbf 0: \quad -4x + 2y = 0, \quad y = 2x`, why: <>The largest value sits on the eigenvector of the largest eigenvalue.</> },
+          ]}
+          answer={<>9 and 54, and <M>{r`m = 2`}</M>.</>}
+          check={<>At <M>{r`(1, 2)`}</M> the form is <M>{r`2 + 8 + 20 = 30`}</M>, and <M>{r`|\mathbf x|^2 = 5`}</M>. The ratio is 6.</>}
+          trap={<>Multiplying by 3 instead of 9. The form has degree two.</>}
+        />
+
+        <Worked
+          n={4}
+          verify="1, 2"
+          title="No squares at all"
+          technique="make squares, then count signs"
+          given={<>How many positive and how many negative eigenvalues does the matrix of <M>{r`xy + yz + zx`}</M> have?</>}
+          read={<>Only signs are asked for, not the eigenvalues themselves.</>}
+          plan={<>There&rsquo;s no square to complete. The product <M>{r`xy`}</M> turns into squares with <M>{r`x = u + v`}</M> and <M>{r`y = u - v`}</M>.</>}
+          steps={[
+            { math: r`xy = u^2 - v^2, \qquad yz + zx = (x + y)z = 2uz`, why: <>Put the new unknowns in.</> },
+            { math: r`u^2 + 2uz - v^2 = (u + z)^2 - z^2 - v^2`, why: <>Now there&rsquo;s a <M>{r`u^2`}</M>, and you can complete the square.</> },
+            { math: r`+, \;-, \;-`, why: <>The three brackets <M>{r`u + z`}</M>, <M>z</M> and <M>v</M> are independent, so the signs count.</> },
+          ]}
+          answer={<>1 positive and 2 negative.</>}
+          check={<>The matrix has <M>{r`\tfrac12`}</M> everywhere off the diagonal. Each row adds up to 1, so 1 is an eigenvalue. Add <M>{r`\tfrac12I`}</M>, and every entry is <M>{r`\tfrac12`}</M>. That has rank 1, so{" "}
+            <M>{r`-\tfrac12`}</M> is an eigenvalue twice.</>}
+          trap={<>Writing <M>{r`\tfrac12\left((x + y + z)^2 - x^2 - y^2 - z^2\right)`}</M> and counting three minus signs. It&rsquo;s correct, but four squares in three unknowns depend on each other, and
+            then counting means nothing.</>}
+        />
+
+        <Proof title="why the range ends at the eigenvalues, and why minors and signs can be trusted" color={LIME}>
+          <p>
+            <strong>The range.</strong> Write <M>{r`A = Q\Lambda Q^\top`}</M> with orthonormal eigenvectors in <M>Q</M>, and put <M>{r`\mathbf y = Q^\top\mathbf x`}</M>. Then
+          </p>
+          <MathBlock>{r`\mathbf x^\top A\mathbf x = \mathbf y^\top\Lambda\mathbf y = \sum_i \lambda_iy_i^2, \qquad \sum_i y_i^2 = |\mathbf y|^2 = |\mathbf x|^2.`}</MathBlock>
+          <p>
+            Replace every <M>{r`\lambda_i`}</M> by the largest one. The sum can only grow, and it becomes <M>{r`\lambda_{\max}|\mathbf x|^2`}</M>. At an eigenvector of <M>{r`\lambda_{\max}`}</M> the two are
+            equal. The same works for the smallest one. So all heights are positive exactly when <M>{r`\lambda_{\min} > 0`}</M>.
+          </p>
+          <p>
+            <strong>Leading minors.</strong> Let <M>A</M> be positive definite. Set the last unknowns to 0, and what&rsquo;s left is the form of an upper left corner. So every corner is positive definite,
+            its eigenvalues are positive, and so is their product, the minor.
+          </p>
+          <p>
+            Now the other direction. Let all the minors be positive. Then <Link href="/learn/math-foundations/lu-decomposition" style={link}>elimination needs no swaps</Link>, and the pivots{" "}
+            <M>{r`p_k = d_k/d_{k-1}`}</M> (with <M>{r`d_0 = 1`}</M>) are positive. Since <M>A</M> is
+            symmetric, <M>{r`A = LDL^\top`}</M> with the pivots in <M>D</M>:
+          </p>
+          <MathBlock>{r`\mathbf x^\top A\mathbf x = (L^\top\mathbf x)^\top D\,(L^\top\mathbf x) = \sum_k p_k\,(L^\top\mathbf x)_k^2.`}</MathBlock>
+          <p>
+            That&rsquo;s the form with completed squares. It&rsquo;s 0 only for <M>{r`L^\top\mathbf x = \mathbf 0`}</M>. <M>L</M> has an inverse, so that means <M>{r`\mathbf x = \mathbf 0`}</M>.
+          </p>
+          <p>
+            <strong>Counting signs.</strong> Write the form with <M>n</M> independent squares, some of them perhaps with a 0 in front. Suppose one way has <M>p</M> plus signs, and another has only{" "}
+            <M>{r`p' < p`}</M>. Set all the other squares of the first way to 0: that leaves a subspace of dimension <M>p</M> where the form is positive (except at <M>{r`\mathbf 0`}</M>). Set the <M>{r`p'`}</M> plus squares of the second way to 0: that
+            leaves dimension <M>{r`n - p'`}</M>, where the form is never positive. Together they have more than <M>n</M> dimensions, so they share a vector other than <M>{r`\mathbf 0`}</M>. There the form would
+            have to be positive and not positive. So the number of plus signs is always the same, and with <M>{r`-A`}</M> you get it for the minus signs. One of the ways is
+            the sum with the eigenvalues in front.
+          </p>
+        </Proof>
+
+        <h2>What the third band is testing</h2>
+        <p>Looking for squares before you build the matrix. A sum, a product or a pattern of entries often is a form in disguise, and one well-chosen direction can settle the rest.</p>
+        <Practice accent={LIME} problems={QUADRATIC_PROBLEMS} />
+
+        <PrevNext
+          prev={{ href: "/learn/math-foundations/projections", label: <>← Projections and idempotent matrices</> }}
+          next={{ href: "/learn/math-foundations/partitioned-matrices", label: <>Next up · Partitioned matrices →</> }}
+        />
+        <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
+          Where this leads: principal component analysis looks for the direction in which the data varies most. That&rsquo;s{" "}
+          <Link href="/learn/pca/rayleigh-and-eigen" style={link}>the highest point of a quadratic form on the unit circle</Link>.
+        </p>
       </div>
     </article>
   );
 }
+
+/** The five landscapes as a net over a disk, seen at an angle: above 0, below 0, and the flat line at 0 where there is one. */
+function Landscapes() {
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  const shapes: { l: [number, number]; name: string; say: string }[] = [
+    { l: [1, 1], name: "bowl", say: "positive definite" },
+    { l: [1, 0], name: "trough", say: "positive semidefinite" },
+    { l: [1, -1], name: "saddle", say: "indefinite" },
+    { l: [-1, 0], name: "ridge", say: "negative semidefinite" },
+    { l: [-1, -1], name: "dome", say: "negative definite" },
+  ];
+  const strokes = [["var(--mark-neural)", 1.3], ["var(--ink)", 2.4], ["var(--mark-regression)", 1.3]] as const;
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(118px, 1fr))", gap: "14px 10px", margin: "1.3rem 0" }}>
+      {shapes.map(({ l, name, say }) => {
+        const z = (x: number, y: number) => l[0] * x * x + l[1] * y * y, mid = (Math.max(0, ...l) + Math.min(0, ...l)) / 2;
+        const at = (x: number, y: number) => `${r1(80 + 61.4 * x - 33.6 * y)} ${r1(72 + 14.1 * x + 25.8 * y - 40 * (z(x, y) - mid))}`;
+        const paths = ["", "", ""];
+        const add = (a: number, b: number, c: number, d: number) => { const h = z((a + c) / 2, (b + d) / 2); paths[h > 1e-9 ? 2 : h < -1e-9 ? 0 : 1] += `M${at(a, b)}L${at(c, d)}`; };
+        for (let i = 0; i < 48; i++) add(Math.cos((i * Math.PI) / 24), Math.sin((i * Math.PI) / 24), Math.cos(((i + 1) * Math.PI) / 24), Math.sin(((i + 1) * Math.PI) / 24));
+        for (const g of [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75]) for (let i = 0; i < 12; i++) {
+          const e = Math.sqrt(1 - g * g), s = -e + (e * i) / 6, t = s + e / 6;
+          add(g, s, g, t);
+          add(s, g, t, g);
+        }
+        return (
+          <figure key={name} style={{ margin: 0, textAlign: "center" }}>
+            <svg viewBox="0 0 160 144" role="img" aria-label={`a ${name}`} style={{ width: "100%", maxWidth: 190, height: "auto", display: "block", margin: "0 auto" }}>
+              {paths.map((d, i) => <path key={i} d={d} fill="none" stroke={strokes[i][0]} strokeWidth={strokes[i][1]} strokeLinecap="round" />)}
+            </svg>
+            <figcaption style={{ fontSize: 14, lineHeight: 1.4, color: "var(--muted)" }}><b style={{ color: "var(--ink)" }}>{name}</b><br />{say}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+const codeQuad = `def pivots(rows):
+    "the numbers in front of the completed squares, as exact fractions. Works as long as no pivot on the way is 0"
+    A = [[F(v) for v in row] for row in rows]
+    for p in range(len(A)):
+        for i in range(p + 1, len(A)):
+            m = A[i][p] / A[p][p]
+            A[i] = [a - m * b for a, b in zip(A[i], A[p])]
+    return [A[i][i] for i in range(len(A))]
+
+def name(values):
+    low, high = min(values), max(values)
+    if low > 0:   return "positive definite"
+    if high < 0:  return "negative definite"
+    if low == 0:  return "positive semidefinite"
+    if high == 0: return "negative semidefinite"
+    return "indefinite"
+
+turn = np.radians(np.arange(0, 180, 0.1))
+circle = np.array([np.cos(turn), np.sin(turn)])             # 1800 points of the unit circle
+short = lambda values: [round(float(v), 2) + 0 for v in values]
+
+for rows in ([[5, 2], [2, 2]], [[1, 2], [2, 1]], [[1, 2], [2, 4]], [[-3, 1], [1, -3]]):
+    A = np.array(rows)
+    height = (circle * (A @ circle)).sum(axis=0)            # x^T A x for each of them
+    print(rows, name(pivots(rows)))
+    print("   pivots     ", *pivots(rows))
+    print("   eigenvalues", *short(np.linalg.eigvalsh(A)))
+    print("   heights    ", *short([height.min(), height.max()]))`;
+
+const outQuad = `[[5, 2], [2, 2]] positive definite
+   pivots      5 6/5
+   eigenvalues 1.0 6.0
+   heights     1.0 6.0
+[[1, 2], [2, 1]] indefinite
+   pivots      1 -3
+   eigenvalues -1.0 3.0
+   heights     -1.0 3.0
+[[1, 2], [2, 4]] positive semidefinite
+   pivots      1 0
+   eigenvalues 0.0 5.0
+   heights     0.0 5.0
+[[-3, 1], [1, -3]] negative definite
+   pivots      -3 -8/3
+   eigenvalues -4.0 -2.0
+   heights     -4.0 -2.0`;

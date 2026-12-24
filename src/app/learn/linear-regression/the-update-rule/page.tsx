@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { UpdateRuleLab } from "@/components/labs/UpdateRuleLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
-import { LessonHeader } from "@/components/lesson";
+import { LessonHeader, PrevNext } from "@/components/lesson";
 
 const codeScratch = `import numpy as np
 
@@ -41,7 +40,7 @@ export default function UpdateRulePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>The update rule</>}
         intro={<>
@@ -73,7 +72,7 @@ export default function UpdateRulePage() {
           θ{" "}
           <span style={{ color: "var(--brand-2)" }}>:=</span> θ{" "}
           <span style={{ color: "var(--muted)" }}>−</span>{" "}
-          <span style={{ color: "var(--c-fundamentals)" }}>α</span>{" "}
+          <span style={{ color: "var(--c-neural)" }}>α</span>{" "}
           <span style={{ color: "var(--bad)" }}>∇L(θ)</span>
         </div>
 
@@ -99,7 +98,7 @@ export default function UpdateRulePage() {
           />
           <GlossaryCard
             symbol="α"
-            color="var(--c-fundamentals)"
+            color="var(--c-neural)"
             name="Learning rate"
             body="A small positive number you choose — typically 0.001 to 0.5. It controls how far we slide in the gradient direction each step."
           />
@@ -151,14 +150,14 @@ export default function UpdateRulePage() {
             m{" "}:={" "}
             <span style={{ color: "var(--ink)" }}>m</span>{" "}
             <span style={{ color: "var(--muted)" }}>−</span>{" "}
-            <span style={{ color: "var(--c-fundamentals)" }}>α</span>{" "}
+            <span style={{ color: "var(--c-neural)" }}>α</span>{" "}
             <span style={{ color: "var(--bad)" }}>· ∂L/∂m</span>
           </div>
           <div>
             b{" "}:={" "}
             <span style={{ color: "var(--ink)" }}>b</span>{" "}
             <span style={{ color: "var(--muted)" }}>−</span>{" "}
-            <span style={{ color: "var(--c-fundamentals)" }}>α</span>{" "}
+            <span style={{ color: "var(--c-neural)" }}>α</span>{" "}
             <span style={{ color: "var(--bad)" }}>· ∂L/∂b</span>
           </div>
         </div>
@@ -169,11 +168,8 @@ export default function UpdateRulePage() {
           correct implementation works.
         </p>
 
-        <div style={callout}>
-          <div
-            className="font-display"
-            style={{ fontSize: 13, fontWeight: 500, color: "var(--c-fundamentals)", marginBottom: 4 }}
-          >
+        <div className="note" style={{ background: "var(--field-neural)" }}>
+          <div className="note-title" style={{ color: "var(--c-neural)" }}>
             Interview-grade answer
           </div>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
@@ -192,23 +188,10 @@ export default function UpdateRulePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 32,
-            paddingTop: 16,
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          <Link href="/learn/linear-regression/what-is-a-gradient" style={navLink}>
-            ← What is a gradient?
-          </Link>
-          <Link href="/learn/linear-regression/learning-rate" style={navLink}>
-            Next up · Learning rate →
-          </Link>
-        </div>
+        <PrevNext
+          prev={{ href: "/learn/linear-regression/what-is-a-gradient", label: <>← What is a gradient?</> }}
+          next={{ href: "/learn/linear-regression/learning-rate", label: <>Next up · Learning rate →</> }}
+        />
       </div>
     </article>
   );
@@ -268,12 +251,4 @@ const glossaryGrid: React.CSSProperties = {
   margin: "1.4rem 0",
 };
 
-const navLink: React.CSSProperties = { fontSize: 14, color: "var(--brand)", textDecoration: "none" };
 
-const callout: React.CSSProperties = {
-  background: "color-mix(in srgb, var(--c-fundamentals) 9%, var(--surface))",
-  border: "1px solid color-mix(in srgb, var(--c-fundamentals) 22%, var(--border))",
-  borderRadius: 12,
-  padding: "13px 15px",
-  margin: "1.8rem 0 0",
-};

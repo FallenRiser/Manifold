@@ -27,8 +27,6 @@ export default function CensoredBoostingPage() {
         done: a LightGBM that carries the Tobit likelihood inside its objective — cap-awareness married to ensemble
         power — plus the per-prediction SHAP explanations that answer a stakeholder&rsquo;s &ldquo;why?&rdquo; for real.
         </>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

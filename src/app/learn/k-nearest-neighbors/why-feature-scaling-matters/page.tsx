@@ -59,7 +59,7 @@ export default function FeatureScalingPage() {
                 <td style={td}><strong>A</strong> (age 32, $41k) — a true peer</td>
                 <td style={{ ...td, ...mono }}>2</td>
                 <td style={{ ...td, ...mono }}>1,000</td>
-                <td style={{ ...td, ...mono, color: "var(--bad, #d9534f)" }}>≈ 1000.0</td>
+                <td style={{ ...td, ...mono, color: "var(--bad)" }}>≈ 1000.0</td>
                 <td style={{ ...td, ...mono, color: "var(--good)" }}>≈ 0.17</td>
               </tr>
               <tr>
@@ -67,7 +67,7 @@ export default function FeatureScalingPage() {
                 <td style={{ ...td, ...mono }}>30</td>
                 <td style={{ ...td, ...mono }}>200</td>
                 <td style={{ ...td, ...mono, color: "var(--good)" }}>≈ 202.2</td>
-                <td style={{ ...td, ...mono, color: "var(--bad, #d9534f)" }}>≈ 2.50</td>
+                <td style={{ ...td, ...mono, color: "var(--bad)" }}>≈ 2.50</td>
               </tr>
             </tbody>
           </table>

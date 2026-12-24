@@ -25,8 +25,6 @@ export default function MetricsPage() {
           is the metric — and choosing it is a decision about <em>cost</em>, not a default. Pick wrong and every later
           result is measured with a broken ruler.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

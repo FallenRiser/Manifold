@@ -107,7 +107,7 @@ export default function ConfidenceIntervalsPage() {
           chance), or it isn't (0% chance). You just don't know which.
         </p>
         
-        <Callout color="var(--c-fundamentals)" title={<>The correct interpretation</>}>
+        <Callout color="var(--c-neural)" title={<>The correct interpretation</>}>
           "If we were to repeat this exact experiment 100 times, collecting
             100 different random samples and computing 100 different confidence
             intervals, exactly 95 of those intervals would contain the true

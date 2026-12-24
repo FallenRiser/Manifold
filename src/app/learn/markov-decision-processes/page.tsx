@@ -29,8 +29,6 @@ export default function MdpHub() {
           There is a world, a set of actions, and a trickle of reward, and the agent has to discover for itself
           which actions are worth taking — often long before the reward that justifies them ever arrives. This
           track builds the object that makes that learnable: <strong>the Markov decision process.</strong></>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

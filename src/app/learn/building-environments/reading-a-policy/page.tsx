@@ -27,8 +27,6 @@ export default function ReadingAPolicy() {
           interesting thing you can know about a policy. This page is the method for finding out,
           applied to a net that turned out to be ignoring the mechanic the whole world was built
           around.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

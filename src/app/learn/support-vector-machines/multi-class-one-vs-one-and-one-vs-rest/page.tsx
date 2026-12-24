@@ -134,14 +134,13 @@ export default function Page() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 15 minutes"
         title={<>Two sides at a time</>}
         intro={<>Everything on this track has had two classes, because an SVM is built to separate
           two: one side of the boundary or the other. Digits have ten. There are two standard ways
           to build a ten-way classifier out of two-way ones, and they differ in how many models
           they fit, what each model is asked, and which class they quietly fail.</>}
-        titleSize={42}
       />
 
       <div className="lesson">

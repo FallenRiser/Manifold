@@ -27,8 +27,6 @@ export default function Limits() {
           because the warehouse was small enough for a table and simple enough to be Markov. Both of those are
           load-bearing assumptions, and both break the moment the problem gets real.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

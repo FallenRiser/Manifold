@@ -8,14 +8,14 @@ export const metadata = {
     "The two simplest concentration inequalities bound how often a random variable strays far from its mean, using only the mean (Markov) or the mean and variance (Chebyshev). They're the foundation the sharper bounds build on.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function MarkovChebyshevPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Markov &amp; Chebyshev</>}
         intro={<>The <Link href="/learn/math-foundations/lln-and-clt" style={link}>law of large numbers</Link> says an
@@ -65,7 +65,7 @@ export default function MarkovChebyshevPage() {
           <Link href="/learn/math-foundations/mgf" style={link}>MGF</Link> instead of just the variance.
         </p>
 
-        <Callout color={AMBER} title={<>Where concentration matters in ML</>}>
+        <Callout color={LIME} title={<>Where concentration matters in ML</>}>
           These bounds are the backbone of <strong>generalization theory</strong>: they let you say &ldquo;the
           model&rsquo;s error on unseen data is close to its error on the training set, with high probability.&rdquo;
           They also justify Monte-Carlo estimates, bandit algorithms&rsquo; confidence bounds, and why a validation
@@ -73,7 +73,7 @@ export default function MarkovChebyshevPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/lln-and-clt", label: <>← The law of large numbers &amp; the CLT</> }}
+          prev={{ href: "/learn/math-foundations/mixed-probability", label: <>← Mixed set: probability &amp; statistics</> }}
           next={{ href: "/learn/math-foundations/hoeffding", label: <>Next up · Hoeffding&rsquo;s inequality →</> }}
         />
       </div>

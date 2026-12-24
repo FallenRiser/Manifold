@@ -55,8 +55,8 @@ export default function UnequalPage() {
             {/* small tight cluster on the right (true group B) */}
             {TIGHT.map((p, i) => <circle key={"b" + i} cx={sx(p.x)} cy={sy(p.y)} r={3} fill="var(--good)" fillOpacity={0.8} />)}
             {/* k-means boundary sits near the midpoint, biting into the diffuse cluster */}
-            <line x1={sx(58)} y1={sy(0)} x2={sx(58)} y2={sy(100)} stroke="var(--bad, #d9534f)" strokeWidth={1.6} strokeDasharray="4 3" />
-            <text x={sx(58)} y={14} fontSize={9} fill="var(--bad, #d9534f)" textAnchor="middle">k-means cut</text>
+            <line x1={sx(58)} y1={sy(0)} x2={sx(58)} y2={sy(100)} stroke="var(--bad)" strokeWidth={1.6} strokeDasharray="4 3" />
+            <text x={sx(58)} y={14} fontSize={9} fill="var(--bad)" textAnchor="middle">k-means cut</text>
           </svg>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8 }}>
             A big diffuse cluster (blue) and a small tight one (green). k-means puts its boundary near the

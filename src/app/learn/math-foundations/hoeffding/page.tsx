@@ -8,14 +8,14 @@ export const metadata = {
     "Hoeffding's inequality gives an exponentially small bound on how far an average of bounded variables can stray from its mean. It's the single most-used tool in generalization theory — the reason a validation score is trustworthy.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function HoeffdingPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Hoeffding&rsquo;s inequality</>}
         intro={<>Chebyshev&rsquo;s bound decays only like <M>{String.raw`1/n`}</M>. If your variables are{" "}
@@ -60,7 +60,7 @@ export default function HoeffdingPage() {
           needed for a target confidence, the basis of A/B-test and evaluation-set sizing.
         </p>
 
-        <Callout color={AMBER} title={<>The one caveat, and the fix</>}>
+        <Callout color={LIME} title={<>The one caveat, and the fix</>}>
           Hoeffding assumes the <M>{String.raw`X_i`}</M> are independent and you fixed the hypothesis <em>before</em>
           looking at the data. Evaluate <em>many</em> models on the same test set and you&rsquo;re effectively taking
           the max over many averages — the bound must be widened by a <strong>union

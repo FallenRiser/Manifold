@@ -18,7 +18,7 @@ export const metadata = {
     "One recipe, three tests: one proportion, one mean when the claim fixes the spread, and two proportions, the A/B test. Measured on a world with known truth: where the normal approximation fails a count, a library default that uses the wrong standard error, a calibration test that catches an over-confident model one time in two on 500 cases, an A/B test that sees a real 1.36-point gap 14% of the time on 1,000 cases per arm, and peeking, which turns 5% false alarms into 37%. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function ZTestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 45 minutes, and the practice is most of it"
         title={<>z-tests</>}
         intro={<>The exact test of the last page adds up a binomial term by term. On many cases the binomial is close to a
@@ -40,8 +40,6 @@ export default function ZTestsPage() {
           error the claim implies, and read the tail off <M>{String.raw`\Phi`}</M>. This page builds the three z-tests,
           for one proportion, one mean and two proportions, and runs an A/B test of the model against the challenger,
           whose 1.36-point lead is real and surprisingly hard to see.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -147,7 +145,7 @@ export default function ZTestsPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>The challenger really is 1.36 points better. With 1,000 fresh cases in each arm, how often does a
             two-sided z-test at 0.05 detect it?</>}
           options={["About 95% of the time", "About half the time", "About one time in seven", "About 5% of the time, no better than an A/A test"]}
@@ -189,9 +187,9 @@ export default function ZTestsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start with A/A at 2,000 cases per arm and 10 looks, and run 100 experiments. Each line is one
-            experiment&rsquo;s z as its cases come in, and an amber dot marks a false alarm that stopped it. Compare the
+            experiment&rsquo;s z as its cases come in, and a lime dot marks a false alarm that stopped it. Compare the
             rejection tile with the one beside it, which judges the same experiments once, at the end. Then switch to 100
             looks, and to A/B at 20,000 cases per arm.</>}
           insight={<>Over 20,000 A/A experiments at 2,000 cases per arm, one look rejects 5.1%, ten looks 19.6% and a
@@ -203,7 +201,7 @@ export default function ZTestsPage() {
           <ABTestLab />
         </LabFrame>
 
-        <Callout color={AMBER} title="An old warning about peeking">
+        <Callout color={LIME} title="An old warning about peeking">
           <p style={{ marginBottom: 0 }}>
             In 1969 Armitage, McPherson and Rowe showed that repeated significance tests on accumulating data raise the
             false-positive rate with every look, and that with unlimited looks a true null hypothesis is eventually
@@ -337,7 +335,7 @@ export default function ZTestsPage() {
 
         <Practice
           problems={ZTEST_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Two-sided p-values are <M>{String.raw`2\Phi(-|z|)`}</M>, 1.96 is the
             two-sided 5% point, and the two-proportion test pools unless a problem says otherwise. The third band has
             progressive hints: take the first early and the second late.</>}
@@ -400,7 +398,7 @@ export default function ZTestsPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every claim on this page fixed the spread. When it does not, as for a mean loss, a set of fold scores or a
             latency, the spread has to be estimated from the same data, and the statistic follows Student&rsquo;s t.{" "}

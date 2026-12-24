@@ -77,7 +77,7 @@ export function ShatteringLab() {
   const n = preset.pts.length;
   const [labels, setLabels] = useState<number[]>(() => PRESETS[0].pts.map(() => 1));
 
-  const accent = "var(--c-metrics)";
+  const accent = "var(--c-theory)";
   const POS = "var(--ink)";
   const NEG = "var(--brand-2)";
 

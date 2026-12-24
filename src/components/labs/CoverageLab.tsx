@@ -16,7 +16,7 @@ const D = cv as unknown as { ns: number[]; levels: number[]; truth: number; keep
 // NormalDist().inv_cdf(1 - (1 - level)/2), as the cell computes them
 const Z: Record<string, number> = { "0.8": 1.2815515655446004, "0.9": 1.6448536269514722, "0.95": 1.959963984540054, "0.99": 2.5758293035489004 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const fmt4 = (v: number) => v.toFixed(4);
@@ -70,10 +70,10 @@ export default function CoverageLab() {
   shown.forEach((i, j) => {
     const { ph, lo, hi } = interval(i);
     const ok = hit(i);
-    const color = ok ? "var(--muted)" : AMBER;
+    const color = ok ? "var(--muted)" : LIME;
     marks.push(<line key={`l${j}`} x1={cx(j)} x2={cx(j)} y1={py(hi)} y2={py(lo)} stroke={color} strokeWidth={ok ? 1.6 : 2.6} opacity={ok ? 0.55 : 1} />);
-    if (mode === "truth") marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(ph)} r={1.5} fill={ok ? "var(--ink)" : AMBER} opacity={ok ? 0.6 : 1} />);
-    else marks.push(<circle key={`n${j}`} cx={cx(j)} cy={py(ks[(i + 1) % D.keep] / n)} r={2} fill={ok ? "var(--ink)" : AMBER} />);
+    if (mode === "truth") marks.push(<circle key={`c${j}`} cx={cx(j)} cy={py(ph)} r={1.5} fill={ok ? "var(--ink)" : LIME} opacity={ok ? 0.6 : 1} />);
+    else marks.push(<circle key={`n${j}`} cx={cx(j)} cy={py(ks[(i + 1) % D.keep] / n)} r={2} fill={ok ? "var(--ink)" : LIME} />);
   });
 
   // ---- readouts -----------------------------------------------------------------------------------
@@ -92,20 +92,20 @@ export default function CoverageLab() {
   ];
   const notes: string[] = [];
   notes.push(mode === "truth"
-    ? `Each line is one test set's ${pctLevel} interval and the dot its score. The horizontal line is the true accuracy, ${p.toFixed(5)}; amber intervals miss it.`
-    : `Each line is one test set's ${pctLevel} interval; the dot is the NEXT test set's score. Amber dots land outside. The faint line is the true accuracy.`);
+    ? `Each line is one test set's ${pctLevel} interval and the dot its score. The horizontal line is the true accuracy, ${p.toFixed(5)}; lime intervals miss it.`
+    : `Each line is one test set's ${pctLevel} interval; the dot is the NEXT test set's score. Lime dots land outside. The faint line is the true accuracy.`);
   if (past1 > 0) notes.push(`${past1} of these intervals reach above 1.0, which no accuracy can.`);
 
   // ---- controls -----------------------------------------------------------------------------------
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 6 };
   const tile: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", minWidth: 0 };
   const panel: React.CSSProperties = { margin: "0 0 10px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 8px 6px" };
   const action: React.CSSProperties = {
-    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${AMBER}`,
+    fontSize: 12.5, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${LIME}`,
     background: "var(--surface)", color: "var(--ink)", fontWeight: 600,
   };
 

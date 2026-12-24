@@ -108,8 +108,8 @@ export function ScalingLab() {
       </svg>
 
       <div style={{ display: "flex", gap: 16, margin: "10px 0 2px" }}>
-        <S label="splits along" value={scaled ? "age (correct)" : "income (wrong)"} color={scaled ? "var(--good)" : "var(--bad, #d9534f)"} />
-        <S label="recovers true groups" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.9 ? "var(--good)" : "var(--bad, #d9534f)"} />
+        <S label="splits along" value={scaled ? "age (correct)" : "income (wrong)"} color={scaled ? "var(--good)" : "var(--bad)"} />
+        <S label="recovers true groups" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.9 ? "var(--good)" : "var(--bad)"} />
       </div>
 
       <div style={caption}>
@@ -130,5 +130,5 @@ const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px s
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
 const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function toggle(on: boolean): React.CSSProperties {
-  return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: "pointer", border: `1px solid ${on ? "var(--c-clustering)" : "var(--border-strong)"}`, background: on ? "var(--c-clustering)" : "transparent", color: on ? "white" : "var(--muted)" };
+  return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: "pointer", border: `1px solid ${on ? "var(--c-clustering)" : "var(--border-strong)"}`, background: on ? "var(--c-clustering)" : "transparent", color: on ? "var(--surface)" : "var(--muted)" };
 }

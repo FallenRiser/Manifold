@@ -27,8 +27,6 @@ export default function SanityAgents() {
           <em>right</em> — whether the task is too easy, impossible, or subtly broken. You can find most of that out
           before any agent learns anything, with helms simple enough that you can predict exactly what they should
           do. This page races four of them and reads the results as tests.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

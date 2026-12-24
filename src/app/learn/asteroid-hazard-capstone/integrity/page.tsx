@@ -24,8 +24,6 @@ export default function IntegrityPage() {
           class balance, and repeated entities — catch the failures that never throw an error and quietly wreck a
           project. One of them is about to hand us the defining risk of the whole capstone.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

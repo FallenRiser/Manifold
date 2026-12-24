@@ -8,14 +8,14 @@ export const metadata = {
     "When a function has many inputs, the gradient bundles one slope per input into a vector that points in the direction of steepest ascent. Negate it and you have the direction every model trains by.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function GradientsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>Gradients &amp; partial derivatives</>}
         intro={<>Real models have thousands or millions of parameters, so their loss is a function of many variables.
@@ -61,7 +61,7 @@ export default function GradientsPage() {
           <Link href="/learn/pca/whitening" style={link}>whitening</Link> and feature scaling fix.
         </p>
 
-        <Callout color={AMBER} title={<>The Hessian, in one line</>}>
+        <Callout color={LIME} title={<>The Hessian, in one line</>}>
           Differentiate the gradient again and you get the <strong>Hessian</strong>, the matrix of second
           derivatives — the local <em>curvature</em>. When the Hessian is <Link href="/learn/math-foundations/spd-matrices" style={link}>positive
           semidefinite</Link> everywhere, the function is <Link href="/learn/math-foundations/convexity" style={link}>convex</Link>:
@@ -69,7 +69,7 @@ export default function GradientsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/derivatives", label: <>← Derivatives: the rate of change</> }}
+          prev={{ href: "/learn/math-foundations/integrals", label: <>← Integrals you need for probability</> }}
           next={{ href: "/learn/math-foundations/chain-rule", label: <>Next up · The chain rule →</> }}
         />
       </div>

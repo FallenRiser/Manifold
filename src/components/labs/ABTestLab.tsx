@@ -15,7 +15,7 @@ import zd from "@/data/inference/ztests.json";
 
 const D = zd as unknown as { pA: number; pB: number; ns: number[]; looks: number[]; reps: number; rate: Record<string, number> };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const CHECKS = 100;
@@ -119,7 +119,7 @@ export default function ABTestLab() {
     return (
       <g key={i}>
         <path d={d} fill="none" stroke="var(--ink)" strokeWidth={latest ? 1.6 : 0.8} opacity={latest ? 0.95 : 0.22} strokeLinejoin="round" />
-        {s >= 0 && <circle cx={cx(s)} cy={zy(e.z[s])} r={latest ? 4 : 2.6} fill={AMBER} />}
+        {s >= 0 && <circle cx={cx(s)} cy={zy(e.z[s])} r={latest ? 4 : 2.6} fill={LIME} />}
       </g>
     );
   });
@@ -143,7 +143,7 @@ export default function ABTestLab() {
   ];
 
   const chip = (on: boolean): React.CSSProperties => ({
-    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? AMBER : "var(--border)"}`,
+    fontSize: 12, padding: "4px 9px", borderRadius: 999, cursor: "pointer", border: `1px solid ${on ? LIME : "var(--border)"}`,
     background: on ? "var(--surface)" : "transparent", color: on ? "var(--ink)" : "var(--muted)", fontWeight: on ? 600 : 400,
   });
   const action: React.CSSProperties = { ...chip(false), color: "var(--ink)", border: "1px solid var(--border-strong)" };
@@ -191,11 +191,11 @@ export default function ABTestLab() {
 
       <figure style={panel}>
         <figcaption style={{ fontSize: 12, color: "var(--ink)", marginBottom: 2 }}>
-          z as the cases come in, for the last {Math.min(SHOW, total)} experiments; amber marks where the rule rejected
+          z as the cases come in, for the last {Math.min(SHOW, total)} experiments; lime marks where the rule rejected
         </figcaption>
         <svg viewBox={`0 0 ${PW} ${B + 22}`} role="img" style={{ width: "100%", height: "auto", display: "block" }}
           aria-label={`z paths; rejected ${rejected} of ${total} ${lookLabel}`}>
-          <rect x={L} width={PW - L - R} y={zy(CUT)} height={r1(zy(-CUT) - zy(CUT))} fill={AMBER} opacity={0.07} />
+          <rect x={L} width={PW - L - R} y={zy(CUT)} height={r1(zy(-CUT) - zy(CUT))} fill={LIME} opacity={0.07} />
           {[-4, -2, 0, 2, 4].map((t) => (
             <g key={t}>
               <line x1={L} x2={PW - R} y1={zy(t)} y2={zy(t)} stroke="var(--border)" strokeWidth={1} />
@@ -204,7 +204,7 @@ export default function ABTestLab() {
           ))}
           {[CUT, -CUT].map((t) => (
             <g key={t}>
-              <line x1={L} x2={PW - R} y1={zy(t)} y2={zy(t)} stroke={AMBER} strokeWidth={1.2} strokeDasharray="5 3" />
+              <line x1={L} x2={PW - R} y1={zy(t)} y2={zy(t)} stroke={LIME} strokeWidth={1.2} strokeDasharray="5 3" />
               <text x={PW - R + 4} y={zy(t) + 3.5} fontSize={10.5} textAnchor="start" fill="var(--ink)" style={mono}>{t > 0 ? "+1.96" : "−1.96"}</text>
             </g>
           ))}

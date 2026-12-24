@@ -103,8 +103,6 @@ export default function TakeawaysPage() {
           really about — the Playbook — and make every number reproducible. Then prove to yourself the thinking
           transferred, on data nobody framed for you.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

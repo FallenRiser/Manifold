@@ -64,7 +64,7 @@ export function SplitLeakLab() {
   }, [grouped]);
 
   const train = "var(--c-space)";
-  const test = "var(--c-fundamentals)";
+  const test = "var(--c-neural)";
 
   return (
     <div style={{ border: "1px solid var(--border)", borderRadius: 14, background: "var(--surface)", padding: "16px 16px 18px" }}>

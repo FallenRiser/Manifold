@@ -66,7 +66,7 @@ for Model in (GaussianNB, BernoulliNB):
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: TEAL }, { label: "Practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>The Naive Bayes playbook</>}
         intro={<>Everything in this track, compressed into five rules you can carry into any project — plus

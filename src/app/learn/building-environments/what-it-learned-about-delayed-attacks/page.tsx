@@ -24,8 +24,6 @@ export default function DelayedAttacks() {
           finished-looking windup are the hard part of this world. Paying it properly means deciding, in advance, what
           evidence would count — which turns out to be a single column of numbers, and which turned up something nobody
           had noticed about the parry.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

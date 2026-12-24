@@ -17,7 +17,7 @@ export default function ScreePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>The scree plot &amp; explained variance</>}
         intro={<>PCA hands you as many components as you have features. The eigenvalues tell you which ones matter.

@@ -30,8 +30,6 @@ export default function CrewThatLearnedNothing() {
           without fighting anything. So we handed the helicopter&rsquo;s six buttons to two learners that work elsewhere in
           this course and gave them a million steps each. This page is the failure, and the diagnosis. The diagnosis is
           about the environment, not the algorithm — which is why it belongs in a track about building environments.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -57,7 +57,7 @@ export default function TitanicCasePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "In the wild · real run", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Case: predicting who survived</>}
         intro={<>

@@ -8,14 +8,14 @@ export const metadata = {
     "The theorem that makes stability more than an intuition: a β-stable algorithm has expected generalization gap at most β, proved by a symmetry argument that fits in a paragraph. It also explains early stopping, bagging, and why ridge works.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function StabilityGeneralizationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 7 minutes"
         title={<>Stability implies generalization</>}
         intro={<>One theorem, one short proof, and a satisfying amount of practice explained. This is the cleanest
@@ -34,7 +34,7 @@ export default function StabilityGeneralizationPage() {
           the class could be infinite and the statement is unchanged. Stability alone controls the gap.
         </p>
 
-        <Proof title="the renaming trick, in full" color={GRAY}>
+        <Proof title="the renaming trick, in full" color={ORCHID}>
           <p>
             The proof turns on a symmetry so simple it feels like a sleight of hand, so it&rsquo;s worth doing
             slowly.
@@ -127,7 +127,7 @@ export default function StabilityGeneralizationPage() {
           </li>
         </ul>
 
-        <Callout color={GRAY} title={<>The limitation, stated plainly</>}>
+        <Callout color={ORCHID} title={<>The limitation, stated plainly</>}>
           Uniform stability is a demanding condition — it must hold for <em>every</em> sample and{" "}
           <em>every</em> deletion, worst case. Deep networks trained to convergence are <strong>not</strong>{" "}
           uniformly stable in this sense, so this framework does not rescue them either. Weaker notions

@@ -94,7 +94,7 @@ export default function DetectingNonNormalityPage() {
           in large samples, non-normality doesn't matter anyway!
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>The golden rule of normality testing</>}>
+        <Callout color="var(--c-neural)" title={<>The golden rule of normality testing</>}>
           When N is small (where normality matters), Shapiro-Wilk is weak and
             might fail to detect issues. When N is large (where normality doesn't
             matter), it is too sensitive and will trigger false alarms. Always

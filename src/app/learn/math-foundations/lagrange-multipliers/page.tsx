@@ -8,14 +8,14 @@ export const metadata = {
     "Most real objectives come with constraints — a budget, a unit-length requirement, a margin. Lagrange multipliers turn a constrained problem into an unconstrained one, and they're the trick behind PCA, SVMs, and ridge regression.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function LagrangePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Calculus & optimization", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Calculus & optimization", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>Constrained optimization &amp; Lagrange multipliers</>}
         intro={<>&ldquo;Minimize this, <em>subject to</em> that&rdquo; is the shape of a huge fraction of ML problems.
@@ -67,7 +67,7 @@ export default function LagrangePage() {
           generalisation leads straight into <Link href="/learn/math-foundations/duality" style={link}>duality</Link>.
         </p>
 
-        <Callout color={AMBER} title={<>The pattern to remember</>}>
+        <Callout color={LIME} title={<>The pattern to remember</>}>
           A constraint is satisfied at an optimum when you can&rsquo;t improve the objective without violating it — and
           that&rsquo;s exactly when the gradients line up. Lagrange multipliers turn that geometric fact into algebra
           you can solve, converting &ldquo;optimize with strings attached&rdquo; into ordinary calculus.

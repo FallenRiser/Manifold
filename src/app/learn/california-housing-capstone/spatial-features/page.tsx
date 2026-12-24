@@ -21,8 +21,6 @@ export default function SpatialFeaturesPage() {
         let a linear model only tilt a flat plane across the state. <strong>Fix:</strong> keep the linear model, but
         feed it features that already encode the geography that matters.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

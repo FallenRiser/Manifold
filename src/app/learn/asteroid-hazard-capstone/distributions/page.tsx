@@ -48,8 +48,6 @@ export default function DistributionsPage() {
           <em>shape</em> of each one. Shape decides whether a variable needs a transform — and this is exactly where a
           popular reflex quietly does damage.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

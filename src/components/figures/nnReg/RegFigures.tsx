@@ -111,7 +111,7 @@ export function PenaltySum({ lambda = 0.35, caption }: { lambda?: number; captio
         <line x1={X0} y1={Y1} x2={X1} y2={Y1} stroke="var(--border-strong)" strokeWidth={1} />
         <line x1={px(0)} y1={Y0} x2={px(0)} y2={Y1} stroke="var(--border-strong)" strokeWidth={0.7} strokeDasharray="2 3" />
         <path d={path(data)} fill="none" stroke="var(--muted)" strokeWidth={1.7} strokeDasharray="4 3" />
-        <path d={path(pen)} fill="none" stroke="var(--warn)" strokeWidth={1.7} strokeDasharray="2 3" />
+        <path d={path(pen)} fill="none" stroke="var(--c-rl)" strokeWidth={1.7} strokeDasharray="2 3" />
         <path d={path(sum)} fill="none" stroke="var(--c-neural)" strokeWidth={2.3} />
         {[
           { w: wStar, v: data(wStar), c: "var(--muted)", t: "data-only optimum" },
@@ -129,7 +129,7 @@ export function PenaltySum({ lambda = 0.35, caption }: { lambda?: number; captio
       <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 2 }}>
         {[
           ["data loss", "var(--muted)", "dashed"],
-          ["penalty λw²", "var(--warn)", "dashed"],
+          ["penalty λw²", "var(--c-rl)", "dashed"],
           ["their sum", "var(--c-neural)", "solid"],
         ].map(([l, c, d]) => (
           <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, color: "var(--muted)" }}>

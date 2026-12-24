@@ -10,14 +10,14 @@ export const metadata = {
     "A norm measures the size of a vector, and the choice of norm quietly shapes half of machine learning — L2 for least squares and ridge, L1 for lasso's sparsity, L∞ for worst-case bounds.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function NormsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>Norms &amp; distance</>}
         intro={<>How &ldquo;big&rdquo; is a vector, and how far apart are two of them? The answer isn&rsquo;t unique —
@@ -47,7 +47,7 @@ export default function NormsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Slide <M>p</M> from 1 to 8. Watch the ball morph from diamond → circle → square, and watch the
             norm of the fixed point (0.7, 0.55) change even though the point never moves.</>}
           insight={<>Same point, different &ldquo;size&rdquo; depending on the norm — because each norm rewards
@@ -64,7 +64,7 @@ export default function NormsPage() {
           <li><strong>L∞</strong> and worst-case norms appear in robustness and in the <Link href="/learn/math-foundations/hoeffding" style={link}>concentration bounds</Link> later in this track.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>Distance is just the norm of a difference</>}>
+        <Callout color={LIME} title={<>Distance is just the norm of a difference</>}>
           The distance between two vectors is the norm of their difference,{" "}
           <M>{String.raw`d(\mathbf a,\mathbf b)=\lVert \mathbf a-\mathbf b\rVert`}</M>. Every distance-based method —{" "}
           <Link href="/learn/k-nearest-neighbors" style={link}>k-NN</Link>, <Link href="/learn/k-means" style={link}>k-means</Link>,
@@ -72,7 +72,7 @@ export default function NormsPage() {
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/vectors", label: <>← Vectors &amp; vector spaces</> }}
+          prev={{ href: "/learn/math-foundations/basis-and-dimension", label: <>← Basis and dimension</> }}
           next={{ href: "/learn/math-foundations/dot-product", label: <>Next up · The dot product &amp; projection →</> }}
         />
       </div>

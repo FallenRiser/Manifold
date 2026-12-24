@@ -20,7 +20,7 @@ export default function DecisionTreesHubPage() {
       <LessonHeader
         chips={[
           { label: "Trees & ensembles", color: TREES },
-          { label: DECISION_TREES_DONE >= DECISION_TREES_TOTAL ? `Complete · ${DECISION_TREES_TOTAL} pages` : `In progress · ${DECISION_TREES_DONE} of ${DECISION_TREES_TOTAL} pages`, color: "var(--c-fundamentals)" },
+          { label: DECISION_TREES_DONE >= DECISION_TREES_TOTAL ? `Complete · ${DECISION_TREES_TOTAL} pages` : `In progress · ${DECISION_TREES_DONE} of ${DECISION_TREES_TOTAL} pages`, color: "var(--c-neural)" },
         ]}
         time="about 6 minutes"
         title={<>Splitting the space</>}
@@ -30,8 +30,6 @@ export default function DecisionTreesHubPage() {
           game with data: ask the most useful question, split the group in two, then ask again on each
           half. That&rsquo;s the whole idea, and it&rsquo;s the seed of the models that win on tabular data.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

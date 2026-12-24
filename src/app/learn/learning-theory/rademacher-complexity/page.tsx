@@ -12,14 +12,14 @@ export const metadata = {
     "Measure capacity by asking how well a class can fit pure noise. Unlike VC dimension it is distribution-dependent, estimable from your own data, and it gives tighter bounds — and it turns 'can this model memorize random labels?' into the definition itself.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function RademacherPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 9 minutes"
         title={<>Rademacher complexity</>}
         intro={<>A different way to ask how powerful a class is — not by counting what it could label in the worst
@@ -43,7 +43,7 @@ export default function RademacherPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>You measure how well a class correlates with random labels, on a scale from 0 (chance) to 1 (perfect). What reading would you expect from a class rich enough to shatter your points?</>}
           options={[
             "About 0.5 — it's noise, so roughly half the labels should match",
@@ -70,7 +70,7 @@ export default function RademacherPage() {
         </p>
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>Leave capacity at 1 and flip the coins a few times — note how the number barely moves. Then walk the capacity slider up one notch at a time and watch where the reading goes.</>}
           insight={<>A single threshold still matches about ten of the fourteen coin flips — noise is easy to half-fit, which is why the scale bottoms out well above zero — and the complexity reads <strong>0.454</strong>. Push capacity to 13 and it reads <strong>1.000</strong> on every draw, matching all 14: the class shatters the points, so &ldquo;it fit the training data&rdquo; carries exactly zero information. This is a <em>capacity</em> measurement, not a performance one.</>}
         >
@@ -95,7 +95,7 @@ export default function RademacherPage() {
           performance could have been noise-chasing, and a concentration term for the luck of the draw.
         </p>
 
-        <Proof title="the symmetrization argument, and where the factor of 2 comes from" color={GRAY}>
+        <Proof title="the symmetrization argument, and where the factor of 2 comes from" color={ORCHID}>
           <p>
             The heart of the proof explains why Rademacher complexity appears <em>at all</em> — it is not
             postulated, it falls out. We bound the expected supremum of the gap:
@@ -158,7 +158,7 @@ export default function RademacherPage() {
           </li>
         </ul>
 
-        <Callout color={GRAY} title={<>The experiment that reframed the field</>}>
+        <Callout color={ORCHID} title={<>The experiment that reframed the field</>}>
           In 2017 Zhang and co-authors ran exactly the lab&rsquo;s experiment on deep networks: replace ImageNet
           and CIFAR-10 labels with random ones and train. The networks reached{" "}
           <strong>zero training error</strong> — perfect memorization of pure noise — while the very same
@@ -171,7 +171,7 @@ export default function RademacherPage() {
         </Callout>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Chapter checkpoint · Measuring capacity"
           questions={[
             {

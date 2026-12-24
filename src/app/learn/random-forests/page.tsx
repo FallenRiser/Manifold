@@ -20,7 +20,7 @@ export default function RandomForestsHubPage() {
       <LessonHeader
         chips={[
           { label: "Trees & ensembles", color: TREES },
-          { label: RANDOM_FORESTS_DONE >= RANDOM_FORESTS_TOTAL ? `Complete · ${RANDOM_FORESTS_TOTAL} pages` : `In progress · ${RANDOM_FORESTS_DONE} of ${RANDOM_FORESTS_TOTAL} pages`, color: "var(--c-fundamentals)" },
+          { label: RANDOM_FORESTS_DONE >= RANDOM_FORESTS_TOTAL ? `Complete · ${RANDOM_FORESTS_TOTAL} pages` : `In progress · ${RANDOM_FORESTS_DONE} of ${RANDOM_FORESTS_TOTAL} pages`, color: "var(--c-neural)" },
         ]}
         time="about 6 minutes"
         title={<>Averaging trees</>}
@@ -30,8 +30,6 @@ export default function RandomForestsHubPage() {
           cure for high variance that needs no new model at all: <strong>average many of them.</strong> Do it
           well and you get a random forest — often the best model on the table.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

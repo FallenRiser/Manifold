@@ -14,7 +14,7 @@ export default function KNNHubPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: KNN_DONE >= KNN_TOTAL ? `Complete · ${KNN_TOTAL} pages` : `In progress · ${KNN_DONE} of ${KNN_TOTAL} pages`, color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: "var(--c-classification)" }, { label: KNN_DONE >= KNN_TOTAL ? `Complete · ${KNN_TOTAL} pages` : `In progress · ${KNN_DONE} of ${KNN_TOTAL} pages`, color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>What is k-NN?</>}
         intro={<>
@@ -22,8 +22,6 @@ export default function KNNHubPage() {
         entry to classification: to decide what something is, look at the things most similar to it and
         let them vote. That&rsquo;s the whole idea.
         </>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -8,14 +8,14 @@ export const metadata = {
     "Cross-entropy measures the cost of using the wrong distribution to encode the right one; KL divergence is the extra cost over the ideal. Minimizing cross-entropy is exactly what training a classifier does.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function KlPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>Cross-entropy &amp; KL divergence</>}
         intro={<>If entropy is the cost of encoding a distribution with the <em>best</em> code, cross-entropy is the
@@ -67,9 +67,9 @@ export default function KlPage() {
           minimizing cross-entropy is maximizing the probability the model assigns to the data.
         </p>
 
-        <Callout color={AMBER} title={<>KL is everywhere once you see it</>}>
+        <Callout color={LIME} title={<>KL is everywhere once you see it</>}>
           Variational inference and VAEs minimize a KL between an approximate and a true posterior. Diffusion models,
-          the <Link href="/learn/logistic-regression/the-generative-twin" style={link}>maximum-entropy view</Link> of
+          the <Link href="/learn/logistic-regression/generative-twin-naive-bayes-lda" style={link}>maximum-entropy view</Link> of
           logistic regression, model distillation, and t-SNE (which minimizes a KL between neighbour distributions)
           all run on it. &ldquo;Make this distribution look like that one&rdquo; is a KL objective, and it&rsquo;s one
           of the most common shapes an ML loss can take.

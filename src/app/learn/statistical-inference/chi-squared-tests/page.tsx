@@ -18,7 +18,7 @@ export const metadata = {
     "Pearson's statistic for counts: goodness of fit, independence in a table, expected counts and degrees of freedom. Measured on a world with known truth: a randomly drawn test set that fails a goodness-of-fit test at p = 0.008, a real 4.8-point gap in error rate between the classes that 500 cases cannot see, a slicing that finds a pattern 98% of the time where halving it finds it 20%, and test sets gathered in groups, whose errors clump so much that the usual 95% interval for the accuracy covers 60% of the time. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function ChiSquaredTestsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 50 minutes, and the practice is most of it"
         title={<>Chi-squared tests</>}
         intro={<>The tests so far compared means. Many questions about a model are about counts instead: does a test set
@@ -41,8 +41,6 @@ export default function ChiSquaredTestsPage() {
           them with one formula. This page builds it, counts its degrees of freedom, and runs it on the world, where it
           flags your randomly drawn test set as unusual, misses a real gap between the classes, and, sliced the wrong
           way, cannot see a pattern that is plain in the data.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -86,7 +84,7 @@ export default function ChiSquaredTestsPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Your test set really was drawn at random from the world. How often would a random test set of 500 cases
             spread over the ten tenths at least as unevenly as yours?</>}
           options={[
@@ -196,7 +194,7 @@ export default function ChiSquaredTestsPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Start with feature 0 in five slices: its error rate climbs from 6% to 26% and falls again, and almost
             every test set of 500 rejects independence. Switch to two slices without drawing again, so the same test sets
             are cut in half. Then try feature 3, whose error rate only climbs, feature 2, which dips first, and feature 7,
@@ -212,7 +210,7 @@ export default function ChiSquaredTestsPage() {
           <SliceLab />
         </LabFrame>
 
-        <Callout color={AMBER} title="Pearson's test and Fisher's degrees of freedom">
+        <Callout color={LIME} title="Pearson's test and Fisher's degrees of freedom">
           <p style={{ marginBottom: 0 }}>
             Karl Pearson published the statistic in 1900, to judge whether observed frequencies could have come from a
             proposed distribution. For tables he counted the degrees of freedom as the number of cells less one, even
@@ -373,7 +371,7 @@ export default function ChiSquaredTestsPage() {
 
         <Practice
           problems={CHI_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. Quantiles of chi-squared are given where a problem needs one, and p-values
             quoted in the solutions come from software. The third band has progressive hints: take the first early and the
             second late.</>}
@@ -450,7 +448,7 @@ export default function ChiSquaredTestsPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Your test set missed the classes&rsquo; real gap of 4.8 points, and the slice audit missed two real patterns. A
             test that does not reject has not shown that nothing is there; it may simply have had too few cases.{" "}

@@ -9,13 +9,13 @@ export const metadata = {
 };
 
 const TREES = "var(--c-trees)";
-const GREY = "var(--c-metrics)";
+const SKY = "var(--c-metrics)";
 
 export default function StrengthCorrelationPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: GREY }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 3 · theory", color: SKY }]}
         time="about 8 minutes"
         title={<>Strength &amp; correlation: Breiman&rsquo;s bound</>}
         intro={<>

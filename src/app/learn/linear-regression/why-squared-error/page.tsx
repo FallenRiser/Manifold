@@ -13,7 +13,7 @@ export default function WhySquaredErrorPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Regression", color: "var(--c-regression)" }, { label: "Beginner", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Why squared error?</>}
         intro={<>
@@ -103,7 +103,7 @@ export default function WhySquaredErrorPage() {
           everything, or any sensor data prone to occasional wild readings.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>In an interview</>}>
+        <Callout color="var(--c-neural)" title={<>In an interview</>}>
           &ldquo;Why MSE over MAE?&rdquo; → <em>MSE is differentiable everywhere and convex, so it
             has a closed-form solution and plays nicely with gradient descent; it also penalises
             large errors more heavily. The catch is sensitivity to outliers — when that matters, MAE

@@ -102,7 +102,7 @@ export default function WeightedLeastSquaresPage() {
         <div style={grid2}>
           <SourceCard title="1. Grouped data" color="var(--brand)"
             body="If your rows represent averages of groups (e.g., average income per county), the variance is inversely proportional to the county population. Weight by the population size (N)." />
-          <SourceCard title="2. Two-step feasible WLS" color="var(--c-fundamentals)"
+          <SourceCard title="2. Two-step feasible WLS" color="var(--c-neural)"
             body="Run normal OLS. Take the absolute residuals and regress them against x to predict the variance function. Use those predicted variances to generate weights, then run WLS." />
         </div>
 

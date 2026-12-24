@@ -15,7 +15,7 @@ export function DotProductLab() {
   const [b, setB] = useState<[number, number]>([1.3, 2.2]);
   const [drag, setDrag] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
-  const amber = "var(--c-fundamentals)";
+  const lime = "var(--c-fundamentals)";
 
   useEffect(() => {
     if (!drag) return;
@@ -61,10 +61,10 @@ export function DotProductLab() {
         <line x1={CX} y1={CY} x2={fx} y2={fy} stroke="var(--brand-2)" strokeWidth={5} strokeOpacity={0.4} />
         {/* a and b */}
         <line x1={CX} y1={CY} x2={ax} y2={ay} stroke="var(--ink)" strokeWidth={2.6} markerEnd="url(#dp-a)" />
-        <line x1={CX} y1={CY} x2={bx} y2={by} stroke={amber} strokeWidth={2.6} markerEnd="url(#dp-b)" />
+        <line x1={CX} y1={CY} x2={bx} y2={by} stroke={lime} strokeWidth={2.6} markerEnd="url(#dp-b)" />
         <text x={ax + 6} y={ay + 4} fontSize={12} fill="var(--ink)" fontWeight={600}>a</text>
-        <text x={bx + 6} y={by} fontSize={12} fill={amber} fontWeight={600}>b</text>
-        <circle cx={bx} cy={by} r={7} fill="var(--surface)" stroke={amber} strokeWidth={2.4} pointerEvents="none" />
+        <text x={bx + 6} y={by} fontSize={12} fill={lime} fontWeight={600}>b</text>
+        <circle cx={bx} cy={by} r={7} fill="var(--surface)" stroke={lime} strokeWidth={2.4} pointerEvents="none" />
         <circle cx={bx} cy={by} r={22} fill="transparent" style={{ cursor: "grab" }} onPointerDown={(e) => { e.preventDefault(); setDrag(true); }} />
       </svg>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>

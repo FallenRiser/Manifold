@@ -11,14 +11,14 @@ export const metadata = {
     "The dot product turns two vectors into one number measuring how aligned they are. It's the single most-used operation in ML — every linear prediction, every projection, every similarity score is a dot product.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function DotProductPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Linear algebra", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Linear algebra", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 7 minutes"
         title={<>The dot product &amp; projection</>}
         intro={<>If one operation deserves to be called the heartbeat of machine learning, it&rsquo;s the dot product.
@@ -40,14 +40,14 @@ export default function DotProductPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>You drag <M>{String.raw`\mathbf b`}</M> until it&rsquo;s exactly perpendicular to{" "}
             <M>{String.raw`\mathbf a`}</M>. What will <M>{String.raw`\mathbf a\cdot\mathbf b`}</M> read?</>}
           options={["A large number", "Zero", "A negative number"]}
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Swing <M>{String.raw`\mathbf b`}</M> around. Find where the dot product is zero, most positive, and
             most negative. Watch the thick &ldquo;shadow&rdquo; — <M>{String.raw`\mathbf b`}</M>&rsquo;s projection
             onto <M>{String.raw`\mathbf a`}</M> — grow and shrink with it.</>}
@@ -69,10 +69,12 @@ export default function DotProductPage() {
           Projection is the geometric core of <Link href="/learn/pca/projection-and-scores" style={link}>PCA&rsquo;s
           scores</Link> (project data onto a component) and of <Link href="/learn/linear-regression" style={link}>least
           squares</Link> (project the target onto the space your features can reach). Orthogonality — a zero dot
-          product — is what makes principal components independent and what the normal equations quietly enforce.
+          product — is what keeps principal components uncorrelated, and what the normal equations quietly enforce.
+          Shadows on planes and whole subspaces have <Link href="/learn/math-foundations/projections" style={link}>a page of
+          their own</Link>.
         </p>
 
-        <Callout color={AMBER} title={<>Every linear prediction is a dot product</>}>
+        <Callout color={LIME} title={<>Every linear prediction is a dot product</>}>
           A linear model computes <M>{String.raw`\hat y = \mathbf{w}\cdot\mathbf{x} + b`}</M> — the dot product of a
           weight vector with a feature vector. Cosine similarity for text and recommendations is a normalized dot
           product. A single neuron computes a dot product then bends it. Learn to read{" "}

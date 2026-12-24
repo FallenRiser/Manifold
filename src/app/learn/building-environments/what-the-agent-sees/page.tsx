@@ -25,8 +25,6 @@ export default function WhatTheAgentSees() {
           twenty-seven numbers. This page is the decision record for those numbers — and it contains the most
           uncomfortable finding in this world, which is that four of them hand the agent exactly the fact the picture is
           designed to withhold.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

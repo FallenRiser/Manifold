@@ -55,7 +55,7 @@ export default function WhyReducePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 1 · intuition", color: "var(--c-neural)" }]}
         time="about 6 minutes"
         title={<>Why reduce dimensions at all?</>}
         intro={<>Before the how, the why. Adding columns feels like adding information, and sometimes it is. But past a

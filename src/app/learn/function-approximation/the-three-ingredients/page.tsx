@@ -26,8 +26,6 @@ export default function TheThreeIngredients() {
         intro={<>Baird&rsquo;s counterexample fails as a whole, so the way to understand it is to take it apart.
           Remove one ingredient, leave the other two, and see what survives. The answer is the same every
           time — and that symmetry is what earns the combination its name.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

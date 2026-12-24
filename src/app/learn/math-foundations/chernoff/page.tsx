@@ -8,14 +8,14 @@ export const metadata = {
     "The Chernoff method is the general recipe behind every exponential tail bound: apply Markov to the exponential-transformed variable and optimize. For sums of independent indicators it gives razor-sharp guarantees.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function ChernoffPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Concentration inequalities", color: AMBER }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
+        chips={[{ label: "Concentration inequalities", color: LIME }, { label: "Tier 3 · theory", color: "var(--c-metrics)" }]}
         time="about 6 minutes"
         title={<>Chernoff bounds</>}
         intro={<>Hoeffding was one instance of a general recipe. That recipe — the Chernoff method — is worth isolating,
@@ -62,7 +62,7 @@ export default function ChernoffPage() {
           <li><strong>Hashing &amp; load balancing.</strong> &ldquo;No bucket overflows&rdquo; guarantees are Chernoff bounds on sums of indicators.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The mental model</>}>
+        <Callout color={LIME} title={<>The mental model</>}>
           Markov uses the mean; Chebyshev adds the variance; Chernoff uses the <em>whole</em> MGF — every moment at
           once — and pays for it with an exponential reward. More assumptions (boundedness, independence) buy sharper
           bounds. That ladder — mean → variance → MGF — is the entire theory of concentration in one sentence.

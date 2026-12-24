@@ -11,14 +11,14 @@ export const metadata = {
     "A completely different route to a guarantee: forget how big the hypothesis class is and ask whether your algorithm's output changes when one training example is removed. It bounds the algorithm you actually run, not the worst one your class permits.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function StabilityPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Stability", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Stability", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Algorithmic stability</>}
         intro={<>Every bound so far has analysed the hypothesis <em>class</em> — and paid for hypotheses your
@@ -43,7 +43,7 @@ export default function StabilityPage() {
         </p>
 
         <PredictPrompt
-          accent={GRAY}
+          accent={ORCHID}
           prompt={<>1-nearest neighbour has zero training error on any dataset with no repeated inputs. What happens to its predictions when you delete one training point?</>}
           options={[
             "Almost nothing — one point out of many barely matters",
@@ -53,7 +53,7 @@ export default function StabilityPage() {
         />
 
         <LabFrame
-          accent={GRAY}
+          accent={ORCHID}
           tryThis={<>With 1-NN selected, walk the deletion slider through every point and watch β. Then switch to ridge and do it again — and once you&rsquo;ve seen the difference, drag λ upward.</>}
           insight={<>1-NN has <strong>zero training error and terrible stability</strong> — deleting a point hands its territory to a neighbour and predictions jump. Ridge has nonzero training error and moves barely at all, and raising λ makes it steadier still. Notice what that means: <strong>the parameter you tune for generalization is literally a stability dial.</strong> Training error and stability are measuring different things, and only one of them predicts the test set.</>}
         >
@@ -107,7 +107,7 @@ export default function StabilityPage() {
           </li>
         </ul>
 
-        <Callout color={GRAY} title={<>Why this route is worth having</>}>
+        <Callout color={ORCHID} title={<>Why this route is worth having</>}>
           Stability bounds analyse <em>the algorithm you actually ran</em>, which is the single biggest weakness of
           everything before this chapter. They apply cleanly to infinite and even unbounded classes, where VC
           dimension is useless. And they explain a family of practices — regularization, averaging, early

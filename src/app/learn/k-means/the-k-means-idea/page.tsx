@@ -45,8 +45,8 @@ export default function TheKMeansIdeaPage() {
           caption={<>The entire promise of the method, left to right. Nothing in the left panel is
             labelled and nothing about it is known; the right panel is the same 150 points with each one
             assigned to the nearest of four centroids (the ringed crosses). The clustering recovers the
-            blobs the data was generated from with an adjusted Rand index of {BLOBS.ari} — measured in{" "}
-            <code>scripts/kmeans_cases.py</code>, on exactly the points the Run button above uses.</>}
+            blobs the data was generated from with an adjusted Rand index of {BLOBS.ari}, measured on
+            exactly the points the Run button above uses.</>}
         />
 
         <h2>The objective: inertia</h2>

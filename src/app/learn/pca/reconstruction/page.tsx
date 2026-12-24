@@ -19,7 +19,7 @@ export default function ReconstructionPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Dimensionality reduction", color: DIM }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 7 minutes"
         title={<>Reconstruction &amp; what you drop</>}
         intro={<>Dropping components isn&rsquo;t free — but it&rsquo;s cheap, and you can measure the cost exactly.

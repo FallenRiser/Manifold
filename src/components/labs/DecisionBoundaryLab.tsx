@@ -199,7 +199,7 @@ const sliderLabel: React.CSSProperties = {
 
 const btn: React.CSSProperties = {
   background: "var(--c-classification)",
-  color: "var(--cta-text, var(--surface))",
+  color: "var(--surface)",
   border: "none",
   borderRadius: 8,
   padding: "7px 13px",

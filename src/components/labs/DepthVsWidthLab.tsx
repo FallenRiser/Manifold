@@ -90,7 +90,7 @@ export function DepthVsWidthLab() {
               padding: "4px 12px", borderRadius: 6, fontSize: 12, fontWeight: 500,
               border: `1px solid ${metric === m ? accent : "var(--border)"}`,
               background: metric === m ? accent : "transparent",
-              color: metric === m ? "#fff" : "var(--muted)",
+              color: metric === m ? "var(--surface)" : "var(--muted)",
               cursor: "pointer",
             }}
           >
@@ -124,7 +124,7 @@ export function DepthVsWidthLab() {
                         ...td,
                         color: metric === "gap" ? (v > 0.02 ? "var(--bad)" : "var(--ink)") : cellColor(cell.test),
                         fontWeight: isBest ? 700 : 400,
-                        background: isSel ? "var(--bg-offset)" : "transparent",
+                        background: isSel ? "var(--surface-2)" : "transparent",
                         outline: isSel ? `2px solid ${accent}` : "none",
                         borderRadius: isSel ? 4 : 0,
                       }}
@@ -140,7 +140,7 @@ export function DepthVsWidthLab() {
       </div>
 
       {sel && (
-        <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13 }}>
+        <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13 }}>
           <strong style={{ color: accent }}>{sel.depth} layers × {sel.width} wide</strong>
           <span style={{ color: "var(--muted)", marginLeft: 12 }}>
             {sel.params.toLocaleString()} parameters · train {sel.train.toFixed(3)} · test {sel.test.toFixed(3)} · gap {(sel.train - sel.test).toFixed(3)}

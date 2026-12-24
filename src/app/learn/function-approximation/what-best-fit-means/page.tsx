@@ -26,8 +26,6 @@ export default function WhatBestFitMeans() {
           same time. With ten weights and a thousand states, some estimates <em>must</em> be wrong — so
           &ldquo;best&rdquo; has to specify which ones you are willing to be wrong about. That specification turns
           out to be a genuine part of the algorithm.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -67,7 +67,7 @@ const DEG_COLORS: Record<Degree, string> = {
   1: "var(--muted)",
   2: "var(--brand)",
   3: "var(--good)",
-  5: "var(--c-fundamentals)",
+  5: "var(--c-neural)",
   7: "var(--bad)",
 };
 

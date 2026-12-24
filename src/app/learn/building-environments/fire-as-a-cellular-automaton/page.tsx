@@ -20,15 +20,13 @@ export default function FireAsACellularAutomaton() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Reinforcement learning", color: GOLD }, { label: "Core idea", color: "var(--c-neural)" }]}
         time="about 22 minutes"
         title={<>Fire as a cellular automaton</>}
         intro={<>The fire is the heart of this world, and it is built from one small rule: a cell looks at its eight
           neighbours and rolls a die. You will write that rule, run it, and then prove it is the same fire the
           environment uses — cell for cell, tick for tick. Along the way, three lines that look like housekeeping turn
           out to be decisions, and each gets measured.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">

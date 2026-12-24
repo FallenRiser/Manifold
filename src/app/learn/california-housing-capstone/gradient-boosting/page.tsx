@@ -25,8 +25,6 @@ export default function ModelZooPage() {
         learners <em>find</em> it. This is the open-ended part of any real project — try the zoo, measure honestly,
         keep what wins. The payoff is the project&rsquo;s biggest jump: R² from <strong>0.65 to 0.858</strong>.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

@@ -8,7 +8,7 @@ export const metadata = {
     "Every bound so far contains ln|H|, and every real model has infinitely many hypotheses. The fix is to stop counting hypotheses and start counting the distinct behaviours they can produce on your actual sample.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: uncountably many thresholds, finitely many behaviours. The
@@ -31,7 +31,7 @@ function BehavioursFigure() {
         {/* the six gaps: before p1, between each pair, after p5 */}
         {[[30, PTS[0]], [PTS[0], PTS[1]], [PTS[1], PTS[2]], [PTS[2], PTS[3]], [PTS[3], PTS[4]], [PTS[4], 356]].map(([a, b], i) => (
           <rect key={i} x={a} y={AX - 26} width={b - a} height={52} rx={4}
-            fill="var(--c-metrics)" fillOpacity={i % 2 === 0 ? 0.13 : 0.06} />
+            fill="var(--c-theory)" fillOpacity={i % 2 === 0 ? 0.13 : 0.06} />
         ))}
         <line x1={30} y1={AX} x2={356} y2={AX} stroke="var(--border-strong)" strokeWidth={1} />
         {PTS.map((x, i) => (
@@ -55,7 +55,7 @@ export default function WhenCountingFailsPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Measuring capacity", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "Measuring capacity", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 6 minutes"
         title={<>When counting hypotheses fails</>}
         intro={<>Every bound so far has an <M>{String.raw`\ln|\mathcal H|`}</M> in it, and every model you have
@@ -106,7 +106,7 @@ export default function WhenCountingFailsPage() {
           points your intuition already quoted.
         </p>
 
-        <Callout color={GRAY} title={<>The shift, stated once</>}>
+        <Callout color={ORCHID} title={<>The shift, stated once</>}>
           <strong>Capacity is not how many hypotheses a class contains. It is how many distinct patterns the class
           can paint on a finite sample.</strong> A class with infinitely many members can have tiny capacity
           (thresholds); this is the single idea that makes learning theory apply to real models. Everything in the

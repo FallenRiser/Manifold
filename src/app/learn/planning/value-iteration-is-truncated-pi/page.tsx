@@ -93,8 +93,8 @@ print("value iteration and 1-sweep policy iteration agree:", np.allclose(Va, Vb)
           improvement,&rdquo; <M>k=1</M> is value iteration and <M>{String.raw`k=\infty`}</M> is policy iteration:
         </p>
         <SweepSpectrum
-          caption={<>One dial, not two algorithms. The measured cost of each setting on this grid, from{" "}
-            <code>scripts/planning_cases.py</code>: at k = 1 the run takes {MPI_DIAL[0].rounds} rounds and{" "}
+          caption={<>One dial, not two algorithms. The measured cost of each setting on this
+            grid: at k = 1 the run takes {MPI_DIAL[0].rounds} rounds and{" "}
             {MPI_DIAL[0].sweeps} sweeps; at k = {MPI_DIAL[3].k} it takes {MPI_DIAL[3].rounds} rounds but{" "}
             {MPI_DIAL[3].sweeps} sweeps; at k = {MPI_DIAL[6].k} it is down to {MPI_DIAL[6].rounds} rounds
             and up to {MPI_DIAL[6].sweeps} sweeps. Turning the dial right buys fewer, better-informed

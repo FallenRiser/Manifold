@@ -9,7 +9,7 @@ export const metadata = {
     "Every comparison you make spends a little of your ability to trust the result. This pillar is about choosing among models, tuning capacity, and validating honestly — the practitioner's counterpart to learning theory, with real measurements of exactly how much selection costs you.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] = [
@@ -44,8 +44,8 @@ export default function ModelSelectionHub() {
     <article>
       <LessonHeader
         chips={[
-          { label: "Model selection", color: GRAY },
-          { label: MS_DONE >= MS_TOTAL ? `Complete · ${MS_TOTAL} pages` : `${MS_DONE} of ${MS_TOTAL} pages`, color: GRAY },
+          { label: "Model selection", color: ORCHID },
+          { label: MS_DONE >= MS_TOTAL ? `Complete · ${MS_TOTAL} pages` : `${MS_DONE} of ${MS_TOTAL} pages`, color: ORCHID },
         ]}
         time="a pillar track"
         title={<>Choosing among models</>}
@@ -53,8 +53,6 @@ export default function ModelSelectionHub() {
           the best validation score sounds obviously correct, and it is one of the most reliable ways to fool
           yourself in applied machine learning. This pillar is how to choose well — and how to know what your
           choice cost.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -76,7 +74,7 @@ export default function ModelSelectionHub() {
           honestly.
         </p>
 
-        <Callout color={GRAY} title={<>How this relates to the learning theory track</>}>
+        <Callout color={ORCHID} title={<>How this relates to the learning theory track</>}>
           <Link href="/learn/learning-theory" style={link}>Learning theory</Link> proves <em>why</em> a held-out
           score can be trusted and exactly what searching many hypotheses costs — its{" "}
           <Link href="/learn/learning-theory/the-union-bound-argument" style={link}>union bound page</Link> is the
@@ -88,8 +86,8 @@ export default function ModelSelectionHub() {
         <h2>The four chapters</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14, margin: "1.2rem 0" }}>
           {CHAPTERS.map((c) => (
-            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: GRAY, display: "block", textDecoration: "none", padding: "14px 16px" }}>
-              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: GRAY, marginBottom: 4 }}>{c.name}</div>
+            <Link key={c.name} href={c.href} className="gcard" style={{ ["--accent" as string]: ORCHID, display: "block", textDecoration: "none", padding: "14px 16px" }}>
+              <div className="font-display" style={{ fontSize: 15.5, fontWeight: 500, color: ORCHID, marginBottom: 4 }}>{c.name}</div>
               <p style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.55, margin: "0 0 8px" }}>{c.blurb}</p>
               <div style={{ fontSize: 11, color: "var(--faint)", lineHeight: 1.5 }}>{c.topics}</div>
             </Link>

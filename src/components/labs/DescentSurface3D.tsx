@@ -173,7 +173,7 @@ export function DescentSurface3D() {
           <polyline
             points={pathPts}
             fill="none"
-            stroke="var(--c-fundamentals)"
+            stroke="var(--c-neural)"
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -184,7 +184,7 @@ export function DescentSurface3D() {
         {st.path.map(([m, b], i) => {
           const [x, y] = project(m, b, loss(m, b));
           return (
-            <circle key={i} cx={x} cy={y} r={2} fill="var(--c-fundamentals)" fillOpacity={0.55} />
+            <circle key={i} cx={x} cy={y} r={2} fill="var(--c-neural)" fillOpacity={0.55} />
           );
         })}
 

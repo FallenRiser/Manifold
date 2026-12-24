@@ -61,7 +61,7 @@ export function LogLossLab() {
         <polyline points={path(logLossAt)} fill="none" stroke="var(--c-classification)" strokeWidth={2.5} />
 
         {/* marker at current p */}
-        <line x1={xToPx(p)} y1={PAD.t} x2={xToPx(p)} y2={VH - PAD.b} stroke="var(--c-fundamentals)" strokeDasharray="3 5" />
+        <line x1={xToPx(p)} y1={PAD.t} x2={xToPx(p)} y2={VH - PAD.b} stroke="var(--c-neural)" strokeDasharray="3 5" />
         <circle cx={xToPx(p)} cy={yToPx(ll)} r={6} fill="var(--c-classification)" stroke="var(--surface)" strokeWidth={2} />
         <circle cx={xToPx(p)} cy={yToPx(mse)} r={6} fill="var(--c-regression)" stroke="var(--surface)" strokeWidth={2} />
         {ll > LOSS_MAX && (
@@ -86,7 +86,7 @@ export function LogLossLab() {
                 padding: "7px 13px",
                 fontSize: 12.5,
                 fontWeight: yTrue === v ? 600 : 400,
-                color: yTrue === v ? "var(--cta-text, var(--surface))" : "var(--muted)",
+                color: yTrue === v ? "var(--surface)" : "var(--muted)",
                 background: yTrue === v ? "var(--c-classification)" : "transparent",
               }}
             >

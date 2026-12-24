@@ -17,7 +17,7 @@ export default function WiderMarginPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Core", color: "var(--c-neural)" }]}
         time="about 13 minutes"
         title={<>When the margin earns its keep</>}
         intro={<>The first page of this track put the margin argument to a vote and it won
@@ -25,8 +25,6 @@ export default function WiderMarginPage() {
           percentage point. That is a real answer to a specific question. It is also a much
           smaller number than the amount of machinery this track is about to spend, so it is worth
           finding out what it depends on.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

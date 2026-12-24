@@ -62,8 +62,6 @@ export default function RegularisationHub() {
           weight decay, dropout, early stopping, data augmentation. But a regulariser you cannot see
           working is a superstition, so every tool here is measured on a network that genuinely
           overfits: <strong>train 1.000, test 0.756, a gap of 0.244</strong> waiting to be closed.</>}
-        titleSize={44}
-        introSize={17.5}
       />
 
       <div className="lesson">

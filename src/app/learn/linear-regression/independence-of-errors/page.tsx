@@ -34,7 +34,7 @@ export default function IndependenceOfErrorsPage() {
         <div style={scenarioGrid}>
           <ScenarioCard icon="📈" title="Time series" color="var(--brand)"
             body="Yesterday's error predicts today's — stock prices, temperature, sales. The Durbin-Watson test detects this." />
-          <ScenarioCard icon="🏫" title="Hierarchical data" color="var(--c-fundamentals)"
+          <ScenarioCard icon="🏫" title="Hierarchical data" color="var(--c-neural)"
             body="Students in the same class share a teacher effect. Employees in the same company share culture. Errors within groups correlate." />
           <ScenarioCard icon="🗺️" title="Spatial data" color="var(--good)"
             body="Nearby locations share common influences. House prices on the same street are correlated beyond what the model captures." />
@@ -75,11 +75,11 @@ export default function IndependenceOfErrorsPage() {
         <div style={fixGrid}>
           <FixCard title="Clustered standard errors" body="Compute standard errors that account for within-group correlation. Widely used in panel data and econometrics. Easy to implement in most software." color="var(--brand)" />
           <FixCard title="Mixed-effects models" body="Explicitly model the group structure with random effects. Estimates a variance component for the group-level errors." color="var(--good)" />
-          <FixCard title="Add lag features" body="For time series, add lagged values of y (e.g., y at t-1) as features. This absorbs the autocorrelation into the model." color="var(--c-fundamentals)" />
+          <FixCard title="Add lag features" body="For time series, add lagged values of y (e.g., y at t-1) as features. This absorbs the autocorrelation into the model." color="var(--c-neural)" />
           <FixCard title="ARIMA / state-space models" body="For pure time-series problems, use models designed for autocorrelated data rather than patching OLS." color="var(--c-regression)" />
         </div>
 
-        <Callout color="var(--c-fundamentals)" title={<>Cross-sectional vs time-series data</>}>
+        <Callout color="var(--c-neural)" title={<>Cross-sectional vs time-series data</>}>
           For a random sample of independent individuals, independence is
             usually safe to assume. The assumption bites hardest in time-series
             data, panel data (many individuals measured repeatedly), and spatial

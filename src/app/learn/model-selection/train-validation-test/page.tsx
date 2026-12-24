@@ -8,7 +8,7 @@ export const metadata = {
     "Three splits with three different jobs, and the rule that makes the third one worth having: the test set answers exactly one question, exactly once, after every decision is final.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static figure: three splits, three jobs, and how many times each may be
@@ -17,7 +17,7 @@ const FW = 380, FH = 152;
 const BAR = { x: 24, y: 34, w: 332, h: 34 };
 const PARTS = [
   { frac: 0.6, label: "train", job: "fit the model", uses: "every epoch", fill: "var(--ink)", op: 0.85 },
-  { frac: 0.2, label: "validation", job: "choose the model", uses: "every comparison", fill: "var(--c-metrics)", op: 0.75 },
+  { frac: 0.2, label: "validation", job: "choose the model", uses: "every comparison", fill: "var(--c-theory)", op: 0.75 },
   { frac: 0.2, label: "test", job: "report the number", uses: "once, at the end", fill: "var(--brand-2)", op: 0.85 },
 ];
 
@@ -58,7 +58,7 @@ export default function TrainValTestPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Validation", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "Validation", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 6 minutes"
         title={<>Train, validation, test</>}
         intro={<>Three splits that everyone can name and many people misuse. What separates them isn&rsquo;t size or
@@ -86,7 +86,7 @@ export default function TrainValTestPage() {
           set, with all the optimism that implies. There is no procedure for un-seeing it.
         </p>
 
-        <Callout color={GRAY} title={<>The honest reason this is hard</>}>
+        <Callout color={ORCHID} title={<>The honest reason this is hard</>}>
           Nobody violates this rule by deciding to cheat. They see a disappointing test number, notice a plausible
           bug, fix it, and re-evaluate — which is <em>good engineering</em> and <em>invalid statistics</em> at the
           same time. The defence is procedural rather than moral: keep the test set in a separate file, write the

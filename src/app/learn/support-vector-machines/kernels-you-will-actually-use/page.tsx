@@ -184,15 +184,13 @@ export default function KernelsYouWillActuallyUsePage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 19 minutes"
         title={<>Choosing what similar means</>}
         intro={<>Page 12 established that you may put any positive semi-definite function in the
           table. That is a licence, not advice. In practice three kernels cover almost everything,
           and picking between them is not a search for the best one — it is a statement about how
           your data is shaped, which is a thing you sometimes know.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

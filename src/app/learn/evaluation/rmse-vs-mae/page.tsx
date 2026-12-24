@@ -18,7 +18,7 @@ export default function RmseVsMaePage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 7 minutes"
         title={<>RMSE vs MAE: which error?</>}

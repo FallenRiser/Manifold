@@ -27,8 +27,6 @@ export default function ExperienceReplay() {
         intro={<>An agent&rsquo;s experience arrives as a stream: this state, then the one next to it, then the one
           next to that. Every supervised-learning instinct you have assumes the opposite. Fixing that mismatch
           turns out to be the single largest effect in this chapter.</>}
-        titleSize={40}
-        introSize={17.5}
       />
 
       <div className="lesson">
@@ -89,7 +87,7 @@ no replay: the last 32 steps, in order last 25 episodes    27.2 steps   best  15
         </Callout>
 
         <p>
-          The claim, then (<code>scripts/fa_cases.py ch5</code>), which after chapter 3 is a check we run before
+          The claim, then, which after chapter 3 is a check we run before
           believing anything:
         </p>
 

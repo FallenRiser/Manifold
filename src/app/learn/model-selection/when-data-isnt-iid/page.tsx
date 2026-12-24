@@ -8,7 +8,7 @@ export const metadata = {
     "Every guarantee in model selection assumes independent draws from one distribution. Real data has repeated entities, time order, and group structure — and a random split quietly turns each of those into leakage worth several points.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13.5, margin: "1.2rem 0" };
@@ -19,7 +19,7 @@ export default function NotIidPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 8 minutes"
         title={<>When your data isn&rsquo;t i.i.d.</>}
         intro={<>Every bound and every procedure in this pillar rests on one assumption: your data are independent
@@ -79,7 +79,7 @@ export default function NotIidPage() {
           has the interactive version.
         </p>
 
-        <Callout color={GRAY} title={<>The detail that makes this dangerous</>}>
+        <Callout color={ORCHID} title={<>The detail that makes this dangerous</>}>
           Leakage rewards <em>flexible</em> models most. In that same experiment the forest gained 8.8 points from
           the leak, gradient boosting 4.8, and the logistic model essentially nothing — a flexible model can
           memorise entity identities, a rigid one cannot. So a leaky split doesn&rsquo;t merely inflate your

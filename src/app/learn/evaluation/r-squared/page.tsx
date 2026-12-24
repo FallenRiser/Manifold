@@ -18,7 +18,7 @@ export default function RSquaredPage() {
       <LessonHeader
         chips={[
           { label: "Evaluation & metrics", color: ACCENT },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>R² &amp; adjusted R²</>}

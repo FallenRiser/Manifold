@@ -8,7 +8,7 @@ export const metadata = {
     "Drop the assumption that a perfect hypothesis exists and the goal changes from 'be right' to 'be nearly as good as the best in your class'. The error then splits cleanly into approximation and estimation — the theoretical twin of bias and variance.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 // Static decomposition figure: the three risk levels stacked on one axis, with
@@ -18,7 +18,7 @@ const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none
 const F = { w: 380, h: 168, x0: 30, x1: 350, y: 66 };
 const LEVELS = [
   { at: 0.10, label: "R*", sub: "Bayes — irreducible", color: "var(--ink)" },
-  { at: 0.28, label: "R(h*)", sub: "best in H", color: "var(--c-metrics)" },
+  { at: 0.28, label: "R(h*)", sub: "best in H", color: "var(--c-theory)" },
   { at: 0.52, label: "R(ĥ)", sub: "what you got", color: "var(--brand-2)" },
 ];
 const fx = (t: number) => F.x0 + t * (F.x1 - F.x0);
@@ -37,8 +37,8 @@ function DecompositionFigure() {
         <text x={F.x1} y={F.y + 30} fontSize={9.5} fill="var(--faint)" textAnchor="end">risk →</text>
 
         {/* approximation gap */}
-        <line x1={fx(0.10)} y1={F.y - 26} x2={fx(0.28)} y2={F.y - 26} stroke="var(--c-metrics)" strokeWidth={1.5} />
-        <text x={fx(0.19)} y={F.y - 31} fontSize={9.5} fill="var(--c-metrics)" textAnchor="middle">approximation</text>
+        <line x1={fx(0.10)} y1={F.y - 26} x2={fx(0.28)} y2={F.y - 26} stroke="var(--c-theory)" strokeWidth={1.5} />
+        <text x={fx(0.19)} y={F.y - 31} fontSize={9.5} fill="var(--c-theory)" textAnchor="middle">approximation</text>
         <text x={fx(0.19)} y={F.y - 42} fontSize={9} fill="var(--faint)" textAnchor="middle">is H rich enough?</text>
 
         {/* estimation gap */}
@@ -66,7 +66,7 @@ export default function AgnosticPacPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "The PAC framework", color: GRAY }, { label: "Tier 3 · theory", color: GRAY }]}
+        chips={[{ label: "The PAC framework", color: ORCHID }, { label: "Tier 3 · theory", color: ORCHID }]}
         time="about 8 minutes"
         title={<>Agnostic PAC &amp; the Bayes floor</>}
         intro={<>Real data is noisy and real hypothesis classes are wrong. Drop the pretence that a perfect
@@ -148,7 +148,7 @@ export default function AgnosticPacPage() {
           track&rsquo;s treatment</Link> is the same idea you can watch move under a slider.
         </p>
 
-        <Proof title="why ERM's excess risk is at most twice the uniform gap" color={GRAY}>
+        <Proof title="why ERM's excess risk is at most twice the uniform gap" color={ORCHID}>
           <p>
             Here is the result that makes uniform convergence pay off, and it costs four lines. Let{" "}
             <M>{String.raw`\hat h`}</M> be the empirical risk minimizer — the hypothesis with the lowest{" "}
@@ -181,7 +181,7 @@ export default function AgnosticPacPage() {
           </p>
         </Proof>
 
-        <Callout color={GRAY} title={<>The diagnostic this hands you</>}>
+        <Callout color={ORCHID} title={<>The diagnostic this hands you</>}>
           High training error <em>and</em> high test error means approximation error dominates — your class is too
           poor, and more data is the wrong lever. Low training error with high test error means estimation error
           dominates — your class is rich enough but you can&rsquo;t pin down the right member, so more data,

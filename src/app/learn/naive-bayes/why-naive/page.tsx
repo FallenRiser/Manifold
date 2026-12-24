@@ -17,7 +17,7 @@ export default function WhyNaivePage() {
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Core idea", color: "var(--c-fundamentals)" },
+          { label: "Core idea", color: "var(--c-neural)" },
         ]}
         time="about 7 minutes"
         title={<>Why it is called naive</>}
@@ -93,7 +93,7 @@ export default function WhyNaivePage() {
           rarer than the ones that merely distort the confidence.
         </p>
 
-        <Callout color="var(--c-fundamentals)" title={<>Interview-grade answer</>}>
+        <Callout color="var(--c-neural)" title={<>Interview-grade answer</>}>
           &ldquo;How can Naive Bayes work when its core assumption is false?&rdquo; → <em>Because classification
           under zero-one loss only needs the argmax, and the argmax depends on the <strong>order</strong> of the
           class scores, not their values. Violating independence corrupts the magnitudes far more than the

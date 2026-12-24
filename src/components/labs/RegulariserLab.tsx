@@ -57,7 +57,7 @@ export function RegulariserLab() {
                   {r.test.toFixed(3)}
                 </span>
               </div>
-              <div style={{ position: "relative", height: 16, background: "var(--bg-offset)", borderRadius: 4 }}>
+              <div style={{ position: "relative", height: 16, background: "var(--surface-2)", borderRadius: 4 }}>
                 {/* baseline marker */}
                 <div aria-hidden style={{ position: "absolute", left: `${baseW}%`, top: -2, bottom: -2, width: 1, background: "var(--border-strong)" }} />
                 <div
@@ -79,7 +79,7 @@ export function RegulariserLab() {
         <span>│ baseline (0.753)</span>
       </div>
 
-      <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--bg-offset)", borderRadius: 8, fontSize: 13, lineHeight: 1.5, minHeight: 44 }}>
+      <div style={{ marginTop: 14, padding: "10px 14px", background: "var(--surface-2)", borderRadius: 8, fontSize: 13, lineHeight: 1.5, minHeight: 44 }}>
         {sel ? (
           <>
             <strong style={{ color: accent }}>{sel.name}</strong>

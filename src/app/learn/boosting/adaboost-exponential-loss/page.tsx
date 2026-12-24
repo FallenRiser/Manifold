@@ -14,7 +14,7 @@ export default function ExpLossPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Trees & ensembles", color: TREES }, { label: "Tier 2 · practitioner", color: "var(--c-neural)" }]}
         time="about 9 minutes"
         title={<>Why AdaBoost works: exponential loss</>}
         intro={<>

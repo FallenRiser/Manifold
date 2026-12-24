@@ -9,7 +9,7 @@ export const metadata = {
     "Everything in this pillar as one ordered procedure, with the measured cost of skipping each step — from 8.8 points for a leaky split down to 0.6 for flat cross-validation.",
 };
 
-const GRAY = "var(--c-metrics)";
+const ORCHID = "var(--c-theory)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 type Step = { n: number; title: string; body: React.ReactNode; cost?: string };
@@ -69,7 +69,7 @@ export default function ChecklistPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "In practice", color: GRAY }, { label: "Tier 2 · practitioner", color: GRAY }]}
+        chips={[{ label: "In practice", color: ORCHID }, { label: "Tier 2 · practitioner", color: ORCHID }]}
         time="about 7 minutes"
         title={<>The model-selection checklist</>}
         intro={<>The whole pillar as one ordered procedure — and, where we measured it, the cost of skipping each
@@ -81,7 +81,7 @@ export default function ChecklistPage() {
         <div style={{ display: "grid", gap: 10, margin: "1.4rem 0" }}>
           {STEPS.map((s) => (
             <div key={s.n} style={{ display: "flex", gap: 12, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 14px" }}>
-              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: GRAY, flexShrink: 0, width: 20 }}>{s.n}</div>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 500, color: ORCHID, flexShrink: 0, width: 20 }}>{s.n}</div>
               <div>
                 <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 3 }}>{s.title}</div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>{s.body}</div>
@@ -106,7 +106,7 @@ export default function ChecklistPage() {
           they are second-order compared with getting the split right.
         </p>
 
-        <Callout color={GRAY} title={<>The one-sentence version</>}>
+        <Callout color={ORCHID} title={<>The one-sentence version</>}>
           <strong>Build the split to simulate deployment, keep something back that chose nothing, and report the
           number that came from it.</strong> Everything else on this list is refinement.
         </Callout>
@@ -126,7 +126,7 @@ export default function ChecklistPage() {
         </p>
 
         <Quiz
-          accent={GRAY}
+          accent={ORCHID}
           title="Final test · the whole pillar"
           questions={[
             {

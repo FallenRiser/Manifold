@@ -10,14 +10,14 @@ export const metadata = {
     "Entropy measures the average surprise in a distribution — how uncertain it is, in bits. It's the quantity decision trees split on and the foundation for cross-entropy loss and KL divergence.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function EntropyPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Information theory", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Information theory", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 6 minutes"
         title={<>Entropy: measuring surprise</>}
         intro={<>How much information does an outcome carry? A guaranteed event tells you nothing; a coin flip tells you
@@ -40,7 +40,7 @@ export default function EntropyPage() {
         </p>
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>Drag the four probabilities. Make one outcome nearly certain — what happens to <M>H</M>? Then
             hit &ldquo;make uniform.&rdquo; Where is entropy largest, and what value does it hit?</>}
           insight={<>Entropy peaks at exactly 2 bits when all four are equal (maximum uncertainty) and collapses toward
@@ -65,7 +65,7 @@ export default function EntropyPage() {
           <li><strong>The Gaussian</strong> is the maximum-entropy distribution for a fixed mean and variance — the least-assuming choice, which is part of why it&rsquo;s the default noise model.</li>
         </ul>
 
-        <Callout color={AMBER} title={<>The one-line intuition</>}>
+        <Callout color={LIME} title={<>The one-line intuition</>}>
           Entropy = expected surprise = uncertainty = the bits you&rsquo;d need to encode it. High when outcomes are
           spread evenly, low when one dominates. Every information-theoretic quantity in ML — KL divergence, mutual
           information, cross-entropy — is built from this single idea.

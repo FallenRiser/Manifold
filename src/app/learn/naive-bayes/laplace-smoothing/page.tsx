@@ -37,7 +37,7 @@ for a in (1e-10, 0.1, 1.0, 5.0):                 # sweep the smoothing strength
       <LessonHeader
         chips={[
           { label: "Classification", color: TEAL },
-          { label: "Practitioner", color: "var(--c-fundamentals)" },
+          { label: "Practitioner", color: "var(--c-neural)" },
         ]}
         time="about 8 minutes"
         title={<>Laplace smoothing &amp; the zero-frequency problem</>}

@@ -18,7 +18,7 @@ export const metadata = {
     "One function holds every probability about a random variable: F(x) = P(X ≤ x). Read forwards it turns a value into a probability, which is what every p-value is; read backwards it turns a probability into a value, which is what every quantile and critical value is. Worked on a test-set score, whose CDF is a staircase, and on a per-case loss, whose CDF is a curve that reads the model's accuracy at ln 2. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function TheCdfPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 35 minutes, and the practice is most of it"
         title={<>The CDF and its inverse</>}
         intro={<>The first page asked how unusual it is for a test set to score 412 when the truth is 421.5 on average,
@@ -40,8 +40,6 @@ export default function TheCdfPage() {
           single function that holds every probability you could ask about a random variable. Read forwards, it turns a
           value into a probability, and every p-value in the chapters ahead is such a reading. Read backwards, it turns
           a probability into a value, and every critical value is that.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -110,7 +108,7 @@ export default function TheCdfPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Half the world&rsquo;s cases cost the model less than 0.18, and the average cost is 0.40. Below what
             loss do 99% of cases fall?</>}
           options={["About 0.8", "About 1.5", "About 3.3", "About 8"]}
@@ -118,7 +116,7 @@ export default function TheCdfPage() {
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>With the score, slide <M>x</M> from 412 down to 408 and 407 and read the jump each time. Ask which{" "}
             <M>x</M> has <M>{String.raw`F(x) = 0.05`}</M>. Then switch to one case&rsquo;s loss: find{" "}
             <M>{String.raw`Q(0.99)`}</M>, and slide <M>x</M> across 0.69.</>}
@@ -206,7 +204,7 @@ export default function TheCdfPage() {
           luck alone (problem 10).
         </p>
 
-        <Callout color={AMBER} title="An ROC curve is two CDFs">
+        <Callout color={LIME} title="An ROC curve is two CDFs">
           <p>
             A classifier that outputs scores becomes a decision with a threshold <M>t</M>, and both of its error rates
             are CDF readings. The false-positive rate is the share of negatives scoring above <M>t</M>,{" "}
@@ -377,7 +375,7 @@ export default function TheCdfPage() {
 
         <Practice
           problems={CDF_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. <M>{String.raw`F(x) = P(X \le x)`}</M>, and <M>{String.raw`Q(u)`}</M> is the
             smallest <M>x</M> with <M>{String.raw`F(x) \ge u`}</M>. The third band has progressive hints: take the first
             early and the second late.</>}
@@ -443,7 +441,7 @@ export default function TheCdfPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             Every probability in the rest of the track is a CDF reading and every cutoff a quantile; what changes is
             which CDF. The <Link href="/learn/statistical-inference/the-standard-normal" style={link}>next page</Link> is about the one that does most of the work: the standard normal, its CDF{" "}

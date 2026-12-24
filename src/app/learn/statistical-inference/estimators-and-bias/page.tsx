@@ -18,7 +18,7 @@ export const metadata = {
     "An estimator is a recipe applied to a random sample, so it can be judged over every sample it might get. Dividing by n averages (n − 1)/n of the true variance, measured here on a world of 100,000 cases and proved in three lines; dividing by n − 1 fixes it. Yet unbiased is not the same as accurate, the square root undoes the fix, and training error is the same bias at a larger scale. Four worked examples, then thirteen problems with complete solutions.",
 };
 
-const AMBER = "var(--c-fundamentals)";
+const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 const statement: React.CSSProperties = {
   background: "color-mix(in srgb, var(--c-fundamentals) 7%, var(--surface))",
@@ -32,7 +32,7 @@ export default function EstimatorsAndBiasPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Statistical inference", color: AMBER }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Statistical inference", color: LIME }, { label: "Tier 0 · foundations", color: "var(--c-fundamentals)" }]}
         time="about 40 minutes, and the practice is most of it"
         title={<>Estimators, bias and the <span style={{ whiteSpace: "nowrap" }}>n − 1</span></>}
         intro={<>On the last page numpy and pandas returned two different variances for the same 500 losses, 0.42414
@@ -40,8 +40,6 @@ export default function EstimatorsAndBiasPage() {
           meet from the 500 it happened to be tested on, and a recipe can be judged, not on one sample, where luck
           decides, but on all the samples it could have been given. Judged that way, numpy&rsquo;s recipe comes up
           short by an amount you can predict exactly, for a reason that takes three lines.</>}
-        titleSize={40}
-        introSize={17}
       />
 
       <div className="lesson">
@@ -137,7 +135,7 @@ export default function EstimatorsAndBiasPage() {
         </p>
 
         <PredictPrompt
-          accent={AMBER}
+          accent={LIME}
           prompt={<>Draw thousands of samples of 5 losses from the world and compute each one&rsquo;s variance the
             unbiased way, dividing by <M>{String.raw`n-1`}</M>. In what share of the samples does the estimate come
             out below the true variance?</>}
@@ -146,7 +144,7 @@ export default function EstimatorsAndBiasPage() {
         />
 
         <LabFrame
-          accent={AMBER}
+          accent={LIME}
           tryThis={<>At 5, draw 10,000 samples. Then try 2 and 30. Then switch to standard deviation and draw again
             at 5, and watch where both lines settle.</>}
           insight={<>Dividing by <M>n</M> settles near the dashed line, <M>{String.raw`(n-1)/n`}</M> of the truth, at
@@ -215,7 +213,7 @@ export default function EstimatorsAndBiasPage() {
           <M>{String.raw`\sqrt{4/5} = 0.894`}</M>.
         </p>
 
-        <Callout color={AMBER} title="Who divides by what">
+        <Callout color={LIME} title="Who divides by what">
           <ul style={{ margin: 0, lineHeight: 1.7 }}>
             <li>
               numpy&rsquo;s <code>var</code> and <code>std</code> divide by <M>n</M> unless you pass{" "}
@@ -447,7 +445,7 @@ export default function EstimatorsAndBiasPage() {
 
         <Practice
           problems={ESTIMATOR_PROBLEMS}
-          accent={AMBER}
+          accent={LIME}
           intro={<>Thirteen, in three bands. <M>{String.raw`s^2`}</M> divides by <M>{String.raw`n-1`}</M> and{" "}
             <M>{String.raw`\hat\sigma^2`}</M> by <M>n</M>. The third band has progressive hints: take the first early
             and the second late.</>}
@@ -522,7 +520,7 @@ export default function EstimatorsAndBiasPage() {
           </p>
         </Proof>
 
-        <Callout color={AMBER} title="Where this goes next">
+        <Callout color={LIME} title="Where this goes next">
           <p style={{ marginBottom: 0 }}>
             You now have the two estimates every interval is built from: <M>{String.raw`\bar x`}</M> for the centre and{" "}
             <M>s</M> for the spread, with <M>{String.raw`s^2`}</M> unbiased and <M>s</M> itself a little low. The{" "}

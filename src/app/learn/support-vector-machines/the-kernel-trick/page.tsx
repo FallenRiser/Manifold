@@ -193,15 +193,13 @@ export default function TheKernelTrickPage() {
   return (
     <article>
       <LessonHeader
-        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-fundamentals)" }]}
+        chips={[{ label: "Classification", color: PINK }, { label: "Deep", color: "var(--c-neural)" }]}
         time="about 18 minutes"
         title={<>A space you never build</>}
         intro={<>Page 10 ended on an observation that looked like a curiosity: the dual never asks
           where a point is, only how it relates to other points. Nothing in the objective, the
           constraints or the prediction rule touches a coordinate. This page takes that
           literally and changes one line.</>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">

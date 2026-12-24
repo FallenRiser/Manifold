@@ -28,8 +28,6 @@ export default function WhatSuccessMeans() {
           worth more points than most algorithm changes — so we make them now, in writing, before we have a
           favourite.
         </>}
-        titleSize={42}
-        introSize={17.5}
       />
 
       <div className="lesson">
