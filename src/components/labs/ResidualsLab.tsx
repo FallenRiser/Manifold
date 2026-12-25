@@ -55,12 +55,11 @@ export function ResidualsLab() {
           <circle key={i} cx={px(r.x)} cy={py(r.y)} r={4.5} fill="var(--ink)" fillOpacity={0.78} />
         ))}
 
-        {/* residual labels — offset to avoid overlap */}
+        {/* residual labels: above a point that sits above the line, below one that sits below, so neighbours never collide */}
         {showRes && residuals.map((r, i) => {
-          const mid = (py(r.y) + py(r.pred)) / 2;
-          const label = (r.e > 0 ? "+" : "") + r.e.toFixed(2);
+          const label = (r.e > 0 ? "+" : "") + r.e.toFixed(2).replace("-", "−");
           return (
-            <text key={i} x={px(r.x) + 7} y={mid} fontSize={8.5}
+            <text key={i} x={Math.max(px(r.x), X0 + 16)} y={py(r.y) + (r.e < 0 ? 13 : -12)} fontSize={8.5} textAnchor="middle"
               fill={r.e > 0.02 ? "var(--good)" : r.e < -0.02 ? "var(--bad)" : "var(--muted)"}
               dominantBaseline="middle">{label}</text>
           );

@@ -24,6 +24,9 @@
 //       file.  source="..." is exempt (it is never rendered), as is the
 //       "$ python scripts/..." first line of a pasted session, which CodeOutput
 //       drops.  One page is exempt: it asks the reader to run the trainer.
+//   R6  Every formula must render. KaTeX runs with throwOnError off, so a typo
+//       ("t^\*", or a row break missing a backslash) ships as red source text.
+//       Nine formulas on five pages did.
 //
 // Exit 0 = clean.  Exit 1 = violations, listed.
 const fs = require("fs");
@@ -121,7 +124,26 @@ for (const file of tsx(path.join(ROOT, "src"))) {
   }
 }
 
-console.log(`checked ${pages.length} pages`);
+// R6  every formula written out in the source renders. One built from a variable is skipped.
+const katex = require("katex");
+const FORMULA = /(?:<(?:M|MathBlock)(?: key="\w+")?>\{|\b(?:math|formula): )((?:String\.raw|r)?`[^`]*`|"(?:[^"\\]|\\.)*")/g;
+const tried = new Map(); // the same few symbols come back thousands of times
+let formulas = 0;
+for (const file of tsx(path.join(ROOT, "src"))) {
+  const src = fs.readFileSync(file, "utf8");
+  for (const m of src.matchAll(FORMULA)) {
+    if (m[1].includes("${")) continue;
+    const tex = (0, eval)(m[1].replace(/^r`/, "String.raw`")); // our own source: a string literal, read the way the page reads it
+    formulas++;
+    if (!tried.has(tex)) {
+      try { katex.renderToString(tex, { throwOnError: true, strict: false, displayMode: m[0].startsWith("<MathBlock") }); tried.set(tex, ""); }
+      catch (e) { tried.set(tex, e.message.split("\n")[0]); }
+    }
+    if (tried.get(tex)) violations.push(`R6  ${path.relative(ROOT, file).split(path.sep).join("/")}:${src.slice(0, m.index).split("\n").length}  formula does not render: ${tried.get(tex)}`);
+  }
+}
+
+console.log(`checked ${pages.length} pages and ${formulas} formulas`);
 if (violations.length === 0) {
   console.log("clean — no house-rule violations.");
   process.exit(0);

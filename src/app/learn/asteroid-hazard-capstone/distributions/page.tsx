@@ -1,40 +1,20 @@
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { NeoShapeLab } from "@/components/labs/NeoShapeLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
   title: "Distributions & transforms — Manifold",
   description:
-    "The shape of each variable decides whether it needs a transform — and the reflex to log every 'astronomical' quantity is wrong here. Absolute magnitude is already a log scale, miss distance is already symmetric, and only relative velocity earns a log. Check skew before you transform.",
+    "Everyone's reflex with astronomical numbers is to take the log. Try four transforms on three real columns and read the skew: not one of them wants a log.",
 };
 
 const SPACE = "var(--c-space)";
-
-// Normalised histogram bar heights from scripts/neo_cases.py (rounded); a static,
-// server-rendered mini-histogram — no interactivity, so no client component needed.
-const H_BINS = [0, 0, 0, 0, 0.004, 0.013, 0.049, 0.109, 0.278, 0.511, 0.76, 0.833, 0.782, 0.976, 1, 0.881, 0.596, 0.295, 0.111, 0.034, 0.01, 0.001];
-const VEL_RAW = [0.114, 0.596, 1, 0.901, 0.844, 0.685, 0.496, 0.307, 0.195, 0.107, 0.064, 0.036, 0.019, 0.009, 0.005, 0.001, 0.001, 0, 0, 0, 0, 0];
-const VEL_LOG = [0, 0, 0, 0, 0, 0, 0.001, 0.002, 0.003, 0.006, 0.017, 0.035, 0.089, 0.216, 0.448, 0.729, 0.879, 1, 0.69, 0.243, 0.039, 0.001];
-const MISS_BINS = [1, 0.77, 0.66, 0.59, 0.57, 0.57, 0.58, 0.57, 0.6, 0.62, 0.64, 0.65, 0.65, 0.67, 0.67, 0.67, 0.64, 0.67, 0.68, 0.67, 0.68, 0.68];
-
-function Histo({ bins, label, note, accent }: { bins: number[]; label: string; note: string; accent: string }) {
-  const w = 200, h = 76, n = bins.length, bw = w / n;
-  return (
-    <figure style={{ margin: 0 }}>
-      <svg viewBox={`0 0 ${w} ${h + 4}`} width="100%" height="auto" role="img" aria-label={`${label}: ${note}`}>
-        {bins.map((v, i) => (
-          <rect key={i} x={i * bw + 0.6} y={h - v * h} width={bw - 1.2} height={Math.max(v * h, 0.6)} rx={0.8} fill={accent} opacity={0.82} />
-        ))}
-        <line x1={0} y1={h + 0.5} x2={w} y2={h + 0.5} stroke="var(--border-strong)" strokeWidth={1} />
-      </svg>
-      <figcaption style={{ marginTop: 6 }}>
-        <div style={{ fontSize: 12.5, color: "var(--ink)", fontWeight: 500 }}>{label}</div>
-        <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>{note}</div>
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function DistributionsPage() {
   return (
@@ -42,84 +22,58 @@ export default function DistributionsPage() {
       <LessonHeader
         chips={["Capstone", "Act 3 · Explore & analyse"]}
         title={<>Distributions &amp; transforms</>}
-        intro={<>
-          With the data trusted and trimmed to three real features, the first exploratory move is to look at the{" "}
-          <em>shape</em> of each one. Shape decides whether a variable needs a transform — and this is exactly where a
-          popular reflex quietly does damage.
-        </>}
+        intro={<>Three real features are left. These are astronomical numbers, so the reflex is to take the log of everything. Check whether they want it.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          What shape is each variable — and does that shape actually <em>demand</em> a transform, or am I about to apply
-          one out of habit?
-        </AnalystQuestion>
+        <AnalystQuestion>What shape is each column, and does it need changing, or am I about to do it out of habit?</AnalystQuestion>
 
-        <h2>Why shape matters, and the reflex to distrust</h2>
+        <h2>What a long tail does</h2>
         <p>
-          Heavy skew and long tails can hurt: a few extreme values dominate a distance metric, tilt a least-squares fit,
-          and squash every plot into an unreadable corner. So &ldquo;log-transform the skewed, heavy-tailed
-          quantities&rdquo; becomes a reflex — and for revenue, populations, or file sizes it&rsquo;s usually right. The
-          reflex here would be: <em>&ldquo;these are astronomical quantities spanning orders of magnitude — log them
-          all.&rdquo;</em> Resist it. The correct move is to <strong>measure the skew and understand what each variable
-          already is</strong>, then transform only what earns it.
+          <strong>Skew</strong> measures how lopsided a column is. Zero is balanced, plus means a long tail to the right,
+          minus means a long tail to the left. A long tail bothers any model that adds things up: a handful of extreme rows
+          pull on the fit harder than thousands of ordinary ones. Changing the scale can even it out. It can also make
+          things worse.
         </p>
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>How many of the three (size, speed, distance) end up most balanced with a log?</>}
+          options={["All three", "Two", "One", "None"]}
+          nudge="Locked in. Find the best treatment for each column below."
+        />
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>For each column, find the treatment that gets the seesaw level, and keep it. Try the log on miss distance and watch what it does.</>}
+          insight={<>Speed is lopsided, and a square root levels it. A log goes too far and tips it the other way. Size and distance are fine as they are. “Take the log” would have been wrong three times out of three.</>}
+        >
+          <NeoShapeLab />
+        </LabFrame>
+        <CodeBlock fromScratch={codeSkew} setup={NEO_SETUP} />
+        <CodeOutput>{outSkew}</CodeOutput>
 
-        <CodeBlock fromScratch={code} />
-        <CodeOutput>{`skew (raw):
-  absolute_magnitude  -0.14     <- already near-symmetric
-  relative_velocity    0.91     <- right-skewed
-  miss_distance       -0.04     <- already near-symmetric
-
-skew after log:
-  relative_velocity   ~symmetric (bell)    <- log HELPS
-  miss_distance       -1.96 (worse!)       <- log HURTS`}</CodeOutput>
-
-        <div style={grid}>
-          <Histo bins={H_BINS} accent={SPACE} label="absolute_magnitude (H)" note="Already a bell. Leave it — H is a magnitude, i.e. already a log scale." />
-          <Histo bins={VEL_RAW} accent="var(--muted)" label="relative_velocity (raw)" note="Right-skewed, long tail. A transform is worth trying." />
-          <Histo bins={VEL_LOG} accent="var(--good)" label="relative_velocity (log₁₀)" note="Log turns it into a clean bell — this is the one that earns it." />
-          <Histo bins={MISS_BINS} accent={SPACE} label="miss_distance" note="Already flat/symmetric. Logging it would CREATE skew, not remove it." />
-        </div>
-
-        <h2>Reading the three shapes honestly</h2>
+        <h2>Why each one is the way it is</h2>
         <ul style={ul}>
-          <li>
-            <strong><code>absolute_magnitude</code> is already a bell.</strong> Skew −0.14. This surprises people until
-            they remember what magnitude <em>is</em>: an astronomical magnitude is defined on a logarithmic brightness
-            scale. It&rsquo;s already the log of the physical quantity. Logging it again would be logging a log —
-            meaningless. Leave it alone.
-          </li>
-          <li>
-            <strong><code>relative_velocity</code> is genuinely right-skewed</strong> (skew 0.91) with a long fast tail.
-            A log turns it into a clean, near-symmetric bell. This is the one feature where the reflex is
-            correct — and we&rsquo;d apply the transform inside the pipeline, fit on training data only.
-          </li>
-          <li>
-            <strong><code>miss_distance</code> is already flat/symmetric</strong> (skew −0.04) — close approaches are
-            spread fairly evenly out to the ~7.5 million km horizon of the dataset. Applying a log here would take a
-            symmetric variable and <em>introduce</em> a −1.96 left skew. The reflex would have actively made it worse.
-          </li>
+          <li><strong>Size is already a log.</strong> Astronomers define magnitude on a logarithmic scale of brightness. Taking its log again would be the log of a log.</li>
+          <li><strong>Speed has a tail.</strong> A typical rock passes at about 44,000 km/h, and three of them went over 200,000.</li>
+          <li><strong>Distance is nearly flat.</strong> Rocks pass at every distance, right up to 75 million km, where the file stops. That edge is half of the distance from Earth to the Sun, and somebody chose it. It’s a property of the file, not of space.</li>
         </ul>
 
-        <Callout color={SPACE} title={<>One of three earns a transform — the reflex would have harmed two</>}>
-          Had we &ldquo;logged all the astronomical quantities,&rdquo; we&rsquo;d have logged a variable that&rsquo;s
-          already a log (H, meaningless) and a variable that&rsquo;s already symmetric (miss distance, actively worse),
-          to fix the one that needed it (velocity). This is the whole point of <em>looking</em> before transforming:
-          shape is an empirical question with a per-variable answer, not a policy you apply to a whole table.
+        <Callout color={SPACE} title={<>Does it matter here?</>}>
+          Less than you’d think. A tree only asks “is it more than this?”, and a square root doesn’t change the order of
+          anything, so trees don’t notice. Logistic regression does notice, because it adds the columns up. We’ll leave the
+          three as they are and say so, which is a decision too.
         </Callout>
 
+        <Backlinks label="Go deeper" items={[{ href: "/learn/data-workflow/one-variable-at-a-time", label: "One variable at a time" }]} />
+
         <TransferBox>
-          Before transforming anything, print the skew of every numeric column and ask what each variable{" "}
-          <em>physically is</em>. Is it already on a log scale (decibels, pH, magnitudes, Richter)? Is it a bounded
-          proportion (logit, not log)? Is it a count (consider a √ or a count model)? Match the transform to the
-          variable&rsquo;s nature and its measured skew — never to a blanket habit.
+          Before you change a column, ask what it <em>is</em>. Decibels, pH and earthquake magnitudes are logs already.
+          Money and city sizes usually do want one. Then measure the skew before and after. It takes one line.
         </TransferBox>
 
         <PlaybookRule n={7}>
-          <strong>Measure skew before you transform.</strong> Match the transform to what each variable already is —
-          logging a log-scale or an already-symmetric feature adds distortion. Look per-variable; never transform a whole
-          table by reflex.
+          <strong>Measure the shape before you change it.</strong> Column by column, before and after. A habit isn’t a
+          reason.
         </PlaybookRule>
 
         <PrevNext
@@ -131,14 +85,15 @@ skew after log:
   );
 }
 
-const code =`import numpy as np
+const codeSkew = `ways = {"as it is": lambda v: v, "square root": np.sqrt, "log": np.log10}
 
-feats = ["absolute_magnitude", "relative_velocity", "miss_distance"]
-print(df[feats].skew())                       # raw skew
+print(f"{'skew':20}", *[f"{w:>12}" for w in ways])
+for col in ["absolute_magnitude", "relative_velocity", "miss_distance"]:
+    print(f"{col:20}", *[f"{change(df[col]).skew():12.2f}" for change in ways.values()])`;
 
-# does a log actually help each one?
-for c in feats:
-    print(c, "log-skew:", np.log(df[c] - df[c].min() + 1).skew())`;
+const outSkew = `skew                     as it is  square root          log
+absolute_magnitude          -0.14        -0.29        -0.45
+relative_velocity            0.91         0.20        -0.69
+miss_distance               -0.04        -0.61        -1.90`;
 
-const grid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20, margin: "22px 0 6px", padding: "18px 18px 6px", background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 14 };
-const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
+const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.75 };

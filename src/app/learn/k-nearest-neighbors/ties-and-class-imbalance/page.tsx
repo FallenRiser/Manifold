@@ -71,8 +71,9 @@ export default function TiesImbalancePage() {
               </g>
             ))}
             <rect x={Q.x - 5} y={Q.y - 5} width={10} height={10} transform={`rotate(45 ${Q.x} ${Q.y})`} fill="var(--ink)" />
-            <text x={Q.x + 10} y={Q.y - 8} fontSize={9} fill="var(--muted)">query (truly minority)</text>
-            <text x={NBRS[0].x + 6} y={NBRS[0].y - 6} fontSize={8.5} fill={MIN}>nearest ✓</text>
+            <line x1={Q.x} y1={Q.y - 9} x2={Q.x} y2={Q.y - 29} stroke="var(--muted)" strokeWidth={0.8} />
+            <text x={Q.x} y={Q.y - 33} fontSize={9} fill="var(--muted)" textAnchor="middle">query (truly minority)</text>
+            <text x={NBRS[0].x + 11} y={NBRS[0].y + 8} fontSize={8.5} fill={MIN} stroke="var(--canvas)" strokeWidth={3} paintOrder="stroke">nearest ✓</text>
             <text x={16} y={198} fontSize={9} fill={MAJ}>● majority (5 votes)</text>
             <text x={150} y={198} fontSize={9} fill={MIN}>● minority (2 votes)</text>
           </svg>

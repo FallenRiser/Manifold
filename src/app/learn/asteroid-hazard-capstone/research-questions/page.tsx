@@ -1,11 +1,13 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { PredictPrompt } from "@/components/PredictPrompt";
+import { LabFrame } from "@/components/LabFrame";
+import { Quiz } from "@/components/Quiz";
+import { NeoPredictionSheet } from "@/components/labs/NeoPredictionSheet";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
 
 export const metadata = {
   title: "Research questions & hypotheses — Manifold",
   description:
-    "Turn curiosity into falsifiable, written predictions before touching a model: H1 size gates hazard, H2 kinematics separate the big ones, H3 duplicate objects will leak. Committing to a prediction beats post-hoc storytelling.",
+    "Write down what you expect, with numbers, before you look. Three hypotheses about hazardous asteroids and a prediction sheet that is kept for you until the end of the exploration.",
 };
 
 const SPACE = "var(--c-space)";
@@ -16,69 +18,55 @@ export default function ResearchQuestionsPage() {
       <LessonHeader
         chips={["Capstone", "Act 1 · Frame the field"]}
         title={<>Research questions &amp; hypotheses</>}
-        intro={<>
-          The field research handed us strong hunches. The discipline now is to write them down as{" "}
-          <em>falsifiable predictions</em> — before we look — so that the exploration that follows tests our thinking
-          instead of flattering it.
-        </>}
+        intro={<>Once you’ve seen a chart, it always looks like what you expected. So write down what you expect now, with numbers, while you can still be wrong.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          What will you actually test — and what do you predict, <em>in writing</em>, before you look?
-        </AnalystQuestion>
+        <AnalystQuestion>What will you test, and what do you think will happen, <em>in writing</em>, before you look?</AnalystQuestion>
 
-        <h2>Why commit to a prediction first</h2>
-        <p>
-          After you&rsquo;ve seen a plot, everything looks obvious — hindsight quietly rewrites what you &ldquo;expected
-          all along.&rdquo; Writing hypotheses <em>first</em> converts exploratory plotting from story-telling into
-          genuine hypothesis testing. When a result surprises you, that gap — between what you predicted and what
-          happened — is the most valuable thing on the page. You can only feel it if you committed first.
-        </p>
-
-        <h2>Our three hypotheses</h2>
-        <p>Straight from the field guide, each with a prediction we can be wrong about:</p>
+        <h2>Three hunches from the field guide</h2>
         <ol style={ol}>
-          <li>
-            <strong>H1 · Size gates hazard.</strong> Because size is literally half the PHA definition, we predict{" "}
-            <code>absolute_magnitude</code> alone will be a <em>near-necessary</em> condition — almost every hazardous
-            object will be big — and a simple size threshold will already be a strong, if incomplete, predictor.
-          </li>
-          <li>
-            <strong>H2 · Kinematics separate the big ones.</strong> Among large objects, we predict{" "}
-            <code>miss_distance</code> and <code>relative_velocity</code> will do the real separating work — standing in
-            for the orbital-distance half of the definition our data is missing.
-          </li>
-          <li>
-            <strong>H3 · Structure will leak.</strong> Each row is one close approach, and objects make many approaches.
-            We predict the same object appears in many rows — so a naive random train/test split will let a model
-            memorise objects and report a score that&rsquo;s too good to be true.
-          </li>
+          <li><strong>H1. Size decides it.</strong> Size is half of NASA’s rule, so nearly every hazardous asteroid should be big, and size alone should get you a long way.</li>
+          <li><strong>H2. Speed and distance sort out the big ones.</strong> The orbit half of the rule is missing. Maybe how fast and how near a rock passed can stand in for it.</li>
+          <li><strong>H3. Asteroids will leak.</strong> A row is one flyby, and asteroids come back. The same rock could end up in both training and test, and make a model look better than it is.</li>
         </ol>
 
-        <PredictPrompt
+        <h2>Put numbers on them</h2>
+        <p>
+          “Size matters” can’t be wrong, so it teaches you nothing. “90% of hazardous flybys are by big rocks” can. Make
+          your four predictions now. This page keeps them for you, and they’ll be waiting at the end of act 3.
+        </p>
+        <LabFrame
           accent={SPACE}
-          prompt={<>Once size is accounted for, which will matter <em>more</em> for separating hazardous from harmless big objects?</>}
-          options={["Relative velocity", "Miss distance", "About equal", "Neither — size is the whole story"]}
-          nudge="Locked in. We'll settle it with real numbers in Act 3 — and again when the models disagree with the simple rule."
-        />
+          tryThis={<>Set all four from what the field guide told you. Don’t look anything up. A wild miss is worth more to you than a lucky hit.</>}
+          insight={<>Notice which one you were least sure about. That’s the one to watch in the next two acts.</>}
+        >
+          <NeoPredictionSheet />
+        </LabFrame>
 
-        <Callout color={SPACE} title={<>Good hypotheses are falsifiable</>}>
-          Notice each prediction could be <em>wrong</em>, and we&rsquo;d know it: H1 fails if hazardous objects are
-          spread across all sizes; H2 fails if kinematics add nothing beyond size; H3 fails if every row is a distinct
-          object. &ldquo;The data will be interesting&rdquo; is not a hypothesis — it can never be refuted, so it
-          teaches nothing.
+        <Callout color={SPACE} title={<>How each one could fail</>}>
+          H1 fails if hazardous asteroids come in every size. H2 fails if speed and distance are no better than a coin
+          flip among the big ones. H3 fails if every row is a different asteroid. If you can’t say how a hypothesis would
+          fail, it isn’t one yet.
         </Callout>
 
+        <Quiz
+          title="Act 1 checkpoint"
+          accent={SPACE}
+          questions={[
+            { q: <>A colleague predicts loan defaults. One column is <code>days_overdue</code>, and a loan counts as defaulted after 90 days overdue. What have they got?</>, options: ["An excellent feature", "The label’s definition, sitting in the columns", "A column to standardise"], answer: 1, explain: <>The label is made from that column. The model will look perfect and will have learnt a definition. Ask what you’d know on the day the loan is granted.</> },
+            { q: <>Which of these is a hypothesis?</>, options: ["“There will be interesting patterns in speed”", "“Speed may or may not matter”", "“Among big asteroids, speed alone will separate the classes better than a coin flip”"], answer: 2, explain: <>Only the last one can turn out false. It also tells you exactly what to measure.</> },
+            { q: <>Asteroid A has H = 17 and asteroid B has H = 22. Which is bigger, and by how much?</>, options: ["B, slightly", "A, about ten times as wide", "A, about five times as wide"], answer: 1, explain: <>The scale runs backwards, and five steps of H make a factor of ten in width.</> },
+          ]}
+        />
+
         <TransferBox>
-          On your own data, write two or three falsifiable hypotheses before the first chart. Keep them where you can
-          see them. Score yourself later — the predictions you got <em>wrong</em> are where you actually learned the
-          domain.
+          Before the first chart of your next project, write two or three predictions with numbers in them and leave them
+          where you can’t edit them. Afterwards, look at the ones you got wrong. That’s where you learnt the field.
         </TransferBox>
 
         <PlaybookRule n={3}>
-          Write <strong>falsifiable hypotheses before you model.</strong> A prediction you commit to beats post-hoc
-          storytelling — and its failures are where the learning is.
+          <strong>Write predictions that could be wrong, before you look.</strong> With a number, and with a way to fail.
         </PlaybookRule>
 
         <PrevNext
@@ -90,4 +78,4 @@ export default function ResearchQuestionsPage() {
   );
 }
 
-const ol: React.CSSProperties = { margin: "0 0 14px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.9 };
+const ol: React.CSSProperties = { margin: "0 0 14px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.75 };

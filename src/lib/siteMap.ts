@@ -46,10 +46,10 @@ export const CAPSTONES: Capstone[] = [
     kind: "Classification",
     pages: NEO_TOTAL,
     blurb:
-      "90,836 near-Earth approaches, 9.73% of them hazardous, taught for transfer: choose a metric and a split that can't lie, then earn every rung of the model climb.",
-    metric: "PR-AUC",
-    from: "0.29",
-    to: "0.48",
+      "90,836 asteroid flybys and NASA's hazard flag, taught for transfer: a test that can't flatter you, a climb that stops, and the question that gets it moving again.",
+    metric: "false alarms, same catch",
+    from: "1,620",
+    to: "846",
   },
   {
     title: "Warehouse robot",

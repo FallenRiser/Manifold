@@ -129,13 +129,13 @@ export function MdpSandboxLab() {
                   fill={fill(s)} stroke="var(--border)" strokeWidth={1} />
                 {grid[s] === GOAL && <text x={cx(s)} y={cy(s) + 5} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--ink)">G</text>}
                 {grid[s] === PIT && <text x={cx(s)} y={cy(s) + 5} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--ink)">P</text>}
-                {grid[s] === START && <text x={cx(s)} y={cy(s) + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--ink)">S</text>}
+                {grid[s] === START && <text x={cx(s) - cw / 2 + 6} y={cy(s) - cw / 2 + 14} fontSize={11} fontWeight={700} fill="var(--ink)">S</text>}
                 {!wall && !term && (
                   <>
                     <text x={cx(s)} y={cy(s) - 3} textAnchor="middle" fontSize={17}
-                      fill="color-mix(in srgb, var(--ink) 62%, transparent)">{ARROWS[pol[s]]}</text>
-                    <text x={cx(s)} y={cy(s) + 16} textAnchor="middle" fontSize={9}
-                      fill="var(--faint)" fontFamily="ui-monospace, monospace">{V[s].toFixed(2)}</text>
+                      fill="var(--ink)">{ARROWS[pol[s]]}</text>
+                    <text x={cx(s)} y={cy(s) + 16} textAnchor="middle" fontSize={10}
+                      fill="var(--ink)" fontFamily="ui-monospace, monospace">{V[s].toFixed(2)}</text>
                   </>
                 )}
               </g>

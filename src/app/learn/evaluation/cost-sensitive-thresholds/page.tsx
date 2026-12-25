@@ -41,10 +41,10 @@ export default function CostSensitivePage() {
           Solve for <M>p</M> and the whole decision collapses to a single cutoff:
         </p>
         <p style={{ textAlign: "center" }}>
-          <M>{String.raw`t^\* = \frac{C_{fp}}{C_{fp} + C_{fn}}`}</M>
+          <M>{String.raw`t^* = \frac{C_{fp}}{C_{fp} + C_{fn}}`}</M>
         </p>
         <p>
-          That&rsquo;s the entire idea. If a miss is 9× as costly as a false alarm, <M>{String.raw`t^\* = 1/(1+9) = 0.1`}</M>:
+          That&rsquo;s the entire idea. If a miss is 9× as costly as a false alarm, <M>{String.raw`t^* = 1/(1+9) = 0.1`}</M>:
           flag anyone with more than a 10% chance. Notice the threshold moves <em>opposite</em> to the cost of a
           miss — the more a miss hurts, the lower the bar for flagging. And notice the formula never mentions
           precision, recall, or F1: it goes straight from costs to a cutoff.
@@ -58,15 +58,15 @@ export default function CostSensitivePage() {
             "Up — be more careful before flagging",
             "It stays at 0.5",
           ]}
-          nudge={<>Drag the cost ratio and watch <M>{String.raw`t^\*`}</M> and the number of missed defaults.</>}
+          nudge={<>Drag the cost ratio and watch <M>{String.raw`t^*`}</M> and the number of missed defaults.</>}
         />
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Set the ratio to 1× (equal costs) and note the threshold. Then push it to 10× and watch <M>{String.raw`t^\*`}</M> drop and the missed-defaults count collapse — you&rsquo;re buying recall with a lower bar, priced in cost.</>}
+          tryThis={<>Set the ratio to 1× (equal costs) and note the threshold. Then push it to 10× and watch <M>{String.raw`t^*`}</M> drop and the missed-defaults count collapse — you&rsquo;re buying recall with a lower bar, priced in cost.</>}
           insight={<>At 1× the optimum is the familiar 0.50. At 10× it falls to 0.09, cutting misses from 23 to 3 — at the
             cost of more false alarms, exactly as the trade demands. This only works because the probabilities are
-            calibrated: <M>{String.raw`t^\*`}</M> is a statement about real probabilities, so a miscalibrated model would
+            calibrated: <M>{String.raw`t^*`}</M> is a statement about real probabilities, so a miscalibrated model would
             put the cutoff in the wrong place. That&rsquo;s why calibration came first.</>}
         >
           <CostLab />

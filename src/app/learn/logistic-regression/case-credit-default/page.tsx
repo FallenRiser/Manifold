@@ -91,7 +91,7 @@ export default function CaseCreditDefaultPage() {
           Now the money. Suppose a missed default costs the lender roughly <M>{String.raw`10\times`}</M> what a
           false alarm does (a bad loan wipes out the margin on many good ones; a wrongly-declined applicant is a
           lost bit of expected profit). The cost-sensitive page gave the exact rule — set the threshold at{" "}
-          <M>{String.raw`t^\* = C_{fp}/(C_{fp}+C_{fn})`}</M> — which for a 10× ratio is about <strong>0.09</strong>,
+          <M>{String.raw`t^* = C_{fp}/(C_{fp}+C_{fn})`}</M> — which for a 10× ratio is about <strong>0.09</strong>,
           not the default 0.5. Flag anyone above a 9% chance of default.
         </p>
 

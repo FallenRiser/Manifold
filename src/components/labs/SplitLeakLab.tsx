@@ -25,11 +25,11 @@ function mulberry32(a: number) {
 
 // PR-AUC, real (scripts/neo_cases.py). random = leaky split, grouped = honest split.
 const MODELS = [
-  { name: "Size rule (−H)", random: 0.277, grouped: 0.289, flexible: false },
+  { name: "Size rule", random: 0.277, grouped: 0.289, flexible: false },
   { name: "Logistic", random: 0.293, grouped: 0.309, flexible: false },
-  { name: "Decision tree (d=6)", random: 0.433, grouped: 0.430, flexible: false },
+  { name: "Decision tree", random: 0.433, grouped: 0.430, flexible: false },
   { name: "Random forest", random: 0.566, grouped: 0.478, flexible: true },
-  { name: "Hist grad boosting", random: 0.520, grouped: 0.472, flexible: true },
+  { name: "Boosting", random: 0.520, grouped: 0.472, flexible: true },
 ];
 const PREV = 0.1; // chance PR-AUC = class prevalence
 const AXIS_MAX = 0.62;
@@ -70,7 +70,7 @@ export function SplitLeakLab() {
     <div style={{ border: "1px solid var(--border)", borderRadius: 14, background: "var(--surface)", padding: "16px 16px 18px" }}>
       {/* toggle */}
       <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
-        {([["random", "Random split"], ["grouped", "Grouped-by-object split"]] as const).map(([k, label]) => {
+        {([["random", "Random split"], ["grouped", "Split by asteroid"]] as const).map(([k, label]) => {
           const active = (k === "grouped") === grouped;
           return (
             <button
@@ -96,7 +96,7 @@ export function SplitLeakLab() {
 
       {/* membership schematic */}
       <div style={{ fontSize: 12, color: "var(--faint)", marginBottom: 8 }}>
-        Each box is one object; its cells are that object&rsquo;s close-approach rows, coloured by which set they fall in.
+        Each box is an asteroid, and each square is one of its flybys, coloured by where the split put it.
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(58px, 1fr))", gap: 8, marginBottom: 6 }}>
         {cells.map((o) => (
@@ -117,14 +117,14 @@ export function SplitLeakLab() {
       </div>
       <div style={{ fontSize: 13, marginBottom: 18, color: leaks ? "var(--bad)" : "var(--good)", fontWeight: 500 }}>
         {leaks
-          ? `⚠ ${leaks} of 20 objects straddle the split — the same asteroid is in BOTH train and test.`
-          : "✓ 0 objects straddle the split — every asteroid is wholly train OR test. Honest."}
+          ? `${leaks} of these 20 asteroids sit on both sides.`
+          : "No asteroid sits on both sides."}
       </div>
 
       {/* PR-AUC bars */}
       <div style={{ fontSize: 12.5, color: "var(--faint)", marginBottom: 10 }}>
         Resulting <strong style={{ color: "var(--muted)" }}>PR-AUC</strong> per model
-        {" "}(the vertical tick marks the honest, grouped-split value):
+        {" "}(the dark line marks its score on asteroids it has never met):
       </div>
       <div style={{ display: "grid", gap: 9 }}>
         {MODELS.map((m) => {
@@ -151,7 +151,7 @@ export function SplitLeakLab() {
         })}
       </div>
       <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 8, textAlign: "right" }}>
-        chance = {PREV.toFixed(2)} (class prevalence) · axis 0–{AXIS_MAX}
+        the thin line on the left is guessing, {PREV.toFixed(2)}
       </div>
     </div>
   );

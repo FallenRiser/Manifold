@@ -1,11 +1,17 @@
+import { CodeBlock } from "@/components/CodeBlock";
+import { CodeOutput } from "@/components/CodeOutput";
+import { DecisionPoint } from "@/components/DecisionPoint";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-import { M } from "@/components/Math";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { NeoKnownLab } from "@/components/labs/NeoKnownLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_ROCK_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
   title: "Limits: what the model can never know — Manifold",
   description:
-    "The honest close: naming what this model structurally cannot do. Its label is defined partly by MOID — the minimum orbit intersection distance — which our data does not contain, so the forest can only proxy it with a single flyby's miss distance. That missing half is why PR-AUC plateaus at ~0.48, and no model on these features will fix it.",
+    "The model is weakest on the asteroids that need it most: the ones found last night, with a single flyby on record. Measure that, name the other limits, and decide what to do about the column that would make the model unnecessary.",
 };
 
 const SPACE = "var(--c-space)";
@@ -16,85 +22,72 @@ export default function LimitsPage() {
       <LessonHeader
         chips={["Capstone", "Act 6 · Interpret & hand off"]}
         title={<>Limits: what the model can never know</>}
-        intro={<>
-          A trustworthy write-up spends as much care on what a model <em>can&rsquo;t</em> do as on what it can. These
-          limits aren&rsquo;t failures to hide — they&rsquo;re the boundary of honest use, and naming them is what
-          separates a result you can stake your name on from a number you got lucky with.
-        </>}
+        intro={<>The average score is good. Now ask who it’s good <em>for</em>. Somewhere there’s a group it serves badly, and you should find it before your users do.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          What can this model <em>structurally</em> never know — and where would it fail if someone deployed it
-          naively?
-        </AnalystQuestion>
+        <AnalystQuestion>What can this model never know, and who gets hurt if somebody uses it without asking?</AnalystQuestion>
 
-        <h2>The move: trace the limits back to the data, not the algorithm</h2>
+        <h2>The night an asteroid is found</h2>
         <p>
-          The deepest limits of a model usually live in the <em>data</em>, not the choice of algorithm — so the way to
-          find them is to return to the target&rsquo;s definition and ask which parts of it the features can and cannot
-          express. We did that reading in the field guide; now we cash it out as the ceiling on what any model here can
-          achieve.
+          The model’s best clue is the closest pass on record. A rock that was discovered last night has a record of one. That’s
+          also the rock people most want to hear about.
+        </p>
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>How many flybys on record does it take before the model is about as good as it gets?</>}
+          options={["One will do", "About five", "Twenty or more"]}
+          nudge="Locked in. Give every asteroid one flyby and build up from there."
+        />
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Slide up one flyby at a time. Where do you get the most for one more?</>}
+          insight={<>With one flyby, the model is back at 0.48, about where the climb stopped in act 5. So that number did mean something. It’s what a single visit can tell you. The second flyby is worth 0.09, and after five there isn’t much more to get.</>}
+        >
+          <NeoKnownLab />
+        </LabFrame>
+
+        <h2>Score the groups, not only the average</h2>
+        <CodeBlock fromScratch={codeGroups} setup={NEO_ROCK_SETUP} />
+        <CodeOutput>{outGroups}</CodeOutput>
+        <p>
+          More than four in ten of the test asteroids have a single flyby, and on those the model is at its weakest. It’s still
+          far better than going by size. But if you publish one number for everybody, you hide this from the very people who’d
+          act on it. Put the table in the report.
         </p>
 
-        <Callout color={SPACE} title={<>The missing half of the label — MOID</>}>
-          NASA&rsquo;s hazard flag requires <em>both</em> a size condition (<M>{String.raw`H \le 22`}</M>) <strong>and</strong>{" "}
-          an orbit-closeness condition (MOID <M>{String.raw`\le 0.05`}</M> AU) — the minimum distance the two orbits ever
-          come, over all time. Our data contains the size half directly, but <strong>MOID is absent</strong>. The forest
-          substitutes <code>miss_distance</code> — the distance of <em>one</em> flyby — which is a noisy proxy: an object
-          can pass far on the approach we recorded yet have an orbit that comes dangerously close on another. No model
-          built on these columns can recover the true MOID, so <strong>no model here can perfectly reproduce the
-          label</strong>. That is a data limit, not a modelling one — a bigger network or more trees cannot fix it.
-        </Callout>
+        <h2>The column that would make us unnecessary</h2>
+        <DecisionPoint
+          accent={SPACE}
+          question={<>You show this to an astronomer. “Nice,” they say. “You know the MOID is published for every asteroid with a known orbit, don’t you?” What do you do?</>}
+          options={[
+            { label: "Add the MOID as a feature and enjoy a score near 1", verdict: "close", response: <>You’d get the score. But size and MOID together <em>are</em> the definition, so the model would only learn to copy a rule that fits on one line. Use the rule.</> },
+            { label: "Fetch it, use NASA’s rule, and retire the model where the MOID is known", verdict: "best", response: <>Two numbers and an “and” beat any model you could train. That’s not a defeat. You found out what the missing piece was, and you can say precisely when the model is still worth having: when there’s no reliable orbit yet, and only a few passes to go on.</> },
+            { label: "Leave it out. The project was about these columns", verdict: "miss", response: <>In a competition, maybe. In a job, the question was which asteroids to look at, and you’ve just been told a better way to answer it.</> },
+          ]}
+        />
 
-        <h2>Why the score plateaued exactly where it did</h2>
-        <p>
-          This single fact explains the shape of the whole modelling act. Among big objects (<M>{String.raw`H \le 22`}</M>),
-          only 30% are hazardous — the other 70% are big <em>and</em> orbit far enough to be safe, a distinction that{" "}
-          <em>lives in the MOID we don&rsquo;t have</em>. So the forest and boosting converging at PR-AUC ≈ 0.48
-          isn&rsquo;t two models running out of talent; it&rsquo;s two models hitting the <strong>information ceiling of
-          the features</strong>. The honest ceiling of this dataset is roughly where we landed, and the way to break it
-          is more <em>data</em> (obtain MOID, orbital elements), not more <em>model</em>.
-        </p>
-
-        <h2>The other honest caveats</h2>
+        <h2>The rest of the list</h2>
         <ul style={ul}>
-          <li>
-            <strong>Scope, not the universe.</strong> The dead columns told us this file is <em>Earth-approaching</em>{" "}
-            objects, none on the automated impact-monitor. The model knows nothing outside that slice — it can&rsquo;t
-            speak to objects it never saw.
-          </li>
-          <li>
-            <strong>A snapshot in time.</strong> Each row is one recorded approach. Orbits evolve and new objects are
-            discovered constantly; a model trained on today&rsquo;s catalogue will drift and needs periodic retraining.
-          </li>
-          <li>
-            <strong>The label is a human definition, and it can change.</strong> &ldquo;Potentially hazardous&rdquo; is a
-            NASA threshold, not a law of nature. If the thresholds are revised, the target shifts under the model.
-          </li>
-          <li>
-            <strong>Correlation, not causation.</strong> The model ranks risk; it does not model impact physics. It is a
-            triage tool to prioritise human attention, not an oracle that decides an object&rsquo;s fate.
-          </li>
+          <li><strong>There are no dates.</strong> We can’t tell which flyby came first, so we can’t replay history and check what the model would have said in time. The lab above picks flybys at random instead.</li>
+          <li><strong>The file has an edge.</strong> It stops at 75 million km, and somebody chose that. The model knows nothing about rocks that stay farther out.</li>
+          <li><strong>The label is a rule made by people.</strong> If NASA moves 140 metres to 100, every flag changes overnight and the model is out of date by morning.</li>
+          <li><strong>It isn’t about danger.</strong> The rock over Chelyabinsk was far too small to be flagged. “Not hazardous” means it doesn’t fit the definition. It doesn’t mean safe.</li>
         </ul>
 
-        <p>
-          None of this diminishes the result — it <em>frames</em> it. We have an honest, interpretable triage model that
-          reaches the ceiling its data allows, and we can say precisely what would raise that ceiling. That sentence is
-          worth more to a decision-maker than a bigger number with no boundary on it.
-        </p>
+        <Callout color={SPACE} title={<>A limit you can name is useful</>}>
+          “It’s 67% good” helps nobody. “Trust it from about three flybys on, and don’t use it when the orbit is known” is
+          something people can work with.
+        </Callout>
 
         <TransferBox>
-          For any model, write down what it structurally cannot know before you ship it: which part of the label the
-          features can&rsquo;t express, what population it never saw, how it will drift, and whether the target
-          definition could change. Trace each limit to its cause in the <em>data</em>. A model sold without its limits is
-          a liability; a model delivered <em>with</em> them is a tool someone can use responsibly.
+          Split your test set by something your model depends on, and score every part: new customers against old ones, short
+          texts against long ones, rare cases against common ones. The average is made of these.
         </TransferBox>
 
-        <PlaybookRule n={20}>
-          <strong>Name the limits, and trace them to the data.</strong> State what the model can&rsquo;t know (missing
-          label components, unseen populations, drift, mutable definitions) — a plateau usually means an information
-          ceiling in the features, which more data fixes and more model does not.
+        <PlaybookRule n={21}>
+          <strong>Say who it fails, and when you shouldn’t use it.</strong> Score the groups, name what the data can’t know, and
+          ask whether something simpler would do.
         </PlaybookRule>
 
         <PrevNext
@@ -106,4 +99,23 @@ export default function LimitsPage() {
   );
 }
 
-const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
+const codeGroups = `cols = ["H", "closest", "speed"]
+model = HistGradientBoostingClassifier(random_state=0).fit(rocks_train[cols], rocks_train["hazardous"])
+rocks_test = rocks_test.assign(score=model.predict_proba(rocks_test[cols])[:, 1])
+
+print("flybys   asteroids   hazardous   model   by size")
+for low, high in [(1, 1), (2, 2), (3, 4), (5, 9), (10, 99)]:
+    group = rocks_test[rocks_test["flybys"].between(low, high)]
+    name = f"{low}" if low == high else f"{low} to {high}" if high < 99 else "10 up"
+    print(f"{name:7} {len(group):10,} {group['hazardous'].mean():11.1%}"
+          f" {average_precision_score(group['hazardous'], group['score']):7.3f}"
+          f" {average_precision_score(group['hazardous'], -group['H']):9.3f}")`;
+
+const outGroups = `flybys   asteroids   hazardous   model   by size
+1            2,878        4.0%   0.549     0.144
+2            1,236       11.1%   0.687     0.232
+3 to 4       1,117       13.6%   0.713     0.323
+5 to 9       1,191        9.9%   0.698     0.323
+10 up          434       10.8%   0.793     0.401`;
+
+const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.75 };

@@ -23,7 +23,7 @@ export function PredictPrompt({
   return (
     <div className="ask ask-predict" style={{ ["--ask" as string]: accent, background: fieldOf(accent) }}>
       <div className="ask-label">Predict first</div>
-      <div className="ask-q">{prompt}</div>
+      <div className="ask-q"><span>{prompt}</span></div>
       <div className="picks">
         {options.map((opt, i) => (
           <button

@@ -1,125 +1,99 @@
+import { CodeBlock } from "@/components/CodeBlock";
+import { CodeOutput } from "@/components/CodeOutput";
+import { DecisionPoint } from "@/components/DecisionPoint";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { NeoBoardLab } from "@/components/labs/NeoBoardLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_ROCK_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
-  title: "Model comparison — did complexity earn its keep? — Manifold",
+  title: "Model comparison: did complexity earn its keep? — Manifold",
   description:
-    "One honest scoreboard, one metric, one split. PR-AUC climbs 0.289 (size rule) → 0.309 (logistic) → 0.435 (tuned tree) → 0.478 (random forest) ≈ 0.472 (boosting). The forest wins, complexity paid off up to bagging and then stopped — and ROC-AUC, clustered at ~0.88–0.91, would have hidden every one of these distinctions.",
+    "Eight ways to rank asteroids, each on the same twenty deals. Let any two play each other, find out what mattered more, the model or the row, and choose the one to ship.",
 };
 
 const SPACE = "var(--c-space)";
-
-// Grouped-split scoreboard (scripts/neo_cases.py). PR-AUC is the committed metric.
-const ROWS = [
-  { name: "Majority (chance)", pr: 0.1, kind: "floor" as const },
-  { name: "Size rule (−H)", pr: 0.289, kind: "baseline" as const },
-  { name: "Logistic", pr: 0.309, kind: "model" as const },
-  { name: "Tuned tree (d=8)", pr: 0.435, kind: "model" as const },
-  { name: "Random forest", pr: 0.478, kind: "winner" as const },
-  { name: "Hist boosting", pr: 0.472, kind: "model" as const },
-];
-const BASE = 0.289;
-const AXIS = 0.55;
-
-function Scoreboard() {
-  const pct = (v: number) => `${(v / AXIS) * 100}%`;
-  const color = (k: string) => (k === "winner" ? SPACE : k === "baseline" ? "var(--ink)" : k === "floor" ? "var(--faint)" : "var(--muted)");
-  return (
-    <div style={{ margin: "20px 0 6px", padding: "16px 18px", background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 14 }}>
-      <div style={{ display: "grid", gap: 10 }}>
-        {ROWS.map((r) => {
-          const margin = r.pr - BASE;
-          return (
-            <div key={r.name} style={{ display: "grid", gridTemplateColumns: "128px 1fr 96px", gap: 10, alignItems: "center" }}>
-              <span style={{ fontSize: 12.5, color: r.kind === "winner" ? SPACE : "var(--ink)", fontWeight: r.kind === "winner" ? 600 : 400, textAlign: "right" }}>{r.name}</span>
-              <div style={{ position: "relative", height: 20, background: "var(--surface)", borderRadius: 5, border: "1px solid var(--border)" }}>
-                <div style={{ position: "absolute", left: pct(BASE), top: -3, bottom: -3, width: 2, background: "var(--ink)", opacity: 0.5 }} />
-                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: pct(r.pr), background: color(r.kind), borderRadius: 5, opacity: r.kind === "floor" ? 0.5 : 1 }} />
-              </div>
-              <span style={{ fontSize: 12.5, fontVariantNumeric: "tabular-nums", color: "var(--muted)" }}>
-                {r.pr.toFixed(3)}
-                {r.kind !== "floor" && r.kind !== "baseline" && (
-                  <span style={{ color: margin > 0 ? "var(--good)" : "var(--bad)", marginLeft: 5 }}>
-                    {margin >= 0 ? "+" : ""}{margin.toFixed(3)}
-                  </span>
-                )}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 10, textAlign: "right" }}>
-        PR-AUC on the grouped split · vertical line = size-rule baseline (0.289) · +/− = margin over it
-      </div>
-    </div>
-  );
-}
 
 export default function ModelComparisonPage() {
   return (
     <article>
       <LessonHeader
         chips={["Capstone", "Act 5 · Model, rung by rung"]}
-        title={<>Model comparison — did complexity earn its keep?</>}
-        intro={<>
-          Five models climbed on one locked harness. Now we lay them side by side and ask the only question that matters:
-          which one do we ship, and did each added layer of complexity actually <em>pay</em> for itself in the metric we
-          committed to?
-        </>}
+        title={<>Model comparison: did complexity earn its keep?</>}
+        intro={<>One row per asteroid, one measure, twenty deals. Every model gets its last match, and then you have to choose one.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          Which model wins on the metric I chose — and did every step up in complexity buy enough lift to justify its
-          cost?
-        </AnalystQuestion>
+        <AnalystQuestion>Which model wins on the measure I chose, and did every step up pay for itself?</AnalystQuestion>
 
-        <h2>The scoreboard</h2>
+        <h2>The last round</h2>
         <p>
-          One metric (PR-AUC), one split (grouped), every model measured the same way. Read it as margins over the size
-          rule — because beating &ldquo;is it big?&rdquo; is the whole job.
+          Everything is scored per asteroid now. That includes the old forest, the one that sees a single flyby. To get one
+          score for a rock, you can average its scores over the rock’s flybys, or take the highest one.
         </p>
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>A plain decision tree that sees the whole record, against a forest of 300 trees that averages one-flyby scores. Who wins?</>}
+          options={["The forest. It’s the far stronger model", "The tree. It has the better rows", "They trade wins"]}
+          nudge="Locked in. Click those two and let them play."
+        />
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Click any two rows to set up a match. Settle your prediction first. Then find the match with the smallest margin, and the one with the largest.</>}
+          insight={<>The simple tree beats the old forest in 20 of 20. Going from one tree to boosting is worth 0.049. Showing a forest the whole record instead of one flyby at a time is worth 0.175. The row mattered more than the model.</>}
+        >
+          <NeoBoardLab />
+        </LabFrame>
 
-        <Scoreboard />
-
-        <h2>Reading the climb, rung by rung</h2>
+        <h2>Reading the climb</h2>
         <ul style={ul}>
-          <li><strong>Logistic (+0.020).</strong> Barely beat the one-liner — a linear boundary can&rsquo;t use the leftover signal. Cheap, interpretable, but not the answer.</li>
-          <li><strong>Tuned tree (+0.146).</strong> The big jump. Bending non-linearly is what unlocked the kinematic signal among big objects. Complexity clearly earned its keep here.</li>
-          <li><strong>Random forest (+0.189).</strong> The winner. Averaging tamed the tree&rsquo;s variance for another solid gain — and it needed essentially no tuning.</li>
-          <li><strong>Hist boosting (+0.183).</strong> Tied the forest. A stronger class with nothing extra to exploit; it does not justify its added tuning burden here.</li>
+          <li><strong>Flag the biggest, 0.221.</strong> The bar. It’s lower than it was, because a rock with 40 visits no longer counts 40 times.</li>
+          <li><strong>Logistic regression, 0.376.</strong> One straight line. It gains more than before, but NASA’s rule has a corner, and a line can’t turn.</li>
+          <li><strong>Decision tree, 0.637.</strong> Corners are what trees do. This is the big step.</li>
+          <li><strong>Random forest, 0.672, and boosting, 0.686.</strong> Boosting is ahead in 20 of 20. This time that’s a result, even though the margin is small.</li>
         </ul>
 
-        <Callout color={SPACE} title={<>The verdict: random forest — and where complexity stopped paying</>}>
-          Complexity paid handsomely from the size rule up to the forest (+0.189 in total), then flat-lined: boosting
-          bought nothing over bagging. So we ship the <strong>random forest at PR-AUC 0.478</strong> — the best honest
-          score, cheap to train, and no worse than the more elaborate model. The general shape — big gains, then a plateau
-          — is the normal signature of a modelling climb, and the plateau is the signal to stop.
-        </Callout>
+        <DecisionPoint
+          accent={SPACE}
+          question={<>The winner runs every night on a small computer at an observatory. The forest’s file is 56 MB, boosting’s is 0.2 MB, and the tree fits on a big sheet of paper. Which one do you ship?</>}
+          options={[
+            { label: "Boosting", verdict: "best", response: <>It wins every deal, and it’s the lightest of the strong ones. It’s rare that the best score is also the easy choice, so enjoy it. What you give up is that nobody can read it, and act 6 has to make up for that.</> },
+            { label: "The decision tree", verdict: "close", response: <>You can defend this if an astronomer has to sign off on every flag by hand. You pay about 0.05 for a model that people can follow with a finger. Say that price out loud when you choose it.</> },
+            { label: "The random forest", verdict: "miss", response: <>It’s behind boosting in all twenty deals, and its file is about 270 times larger. There’s nothing left that speaks for it here.</> },
+          ]}
+        />
 
-        <h2>The quiet vindication of the metric choice</h2>
+        <h2>Now beat us</h2>
         <p>
-          One more thing the scoreboard hides unless you go looking: on <strong>ROC-AUC</strong>, every real model here
-          scores between about <strong>0.877 and 0.906</strong> — a spread of three-hundredths that would have made them
-          look interchangeable. On PR-AUC the same models spread from 0.309 to 0.478, a gap five times larger.{" "}
-          <em>The metric we chose back in Act 4 is the reason this comparison has any resolution at all.</em> Had we
-          graded on ROC-AUC, we&rsquo;d have declared a near-tie and possibly shipped the wrong model.
+          This is our model: three facts per asteroid, no tuning. There’s more in the record. How far does a typical flyby
+          pass? What’s the slowest one? How many are there at all? Edit the cell, add a column, and see.
+        </p>
+        <CodeBlock fromScratch={codeBeat} setup={NEO_ROCK_SETUP} />
+        <CodeOutput>{outBeat}</CodeOutput>
+        <p>
+          If you get a better number, be suspicious of it for a minute. You’re looking at the test set now, so every idea you
+          keep <em>because it scored well here</em> uses it up a little. Try your ideas on other deals first.
         </p>
 
+        <Callout color={SPACE} title={<>What the metric hid, and what it showed</>}>
+          Back on single flybys, everything from logistic regression to boosting had a ROC-AUC between 0.877 and 0.906. On that
+          scale they all look alike, and you might have shipped the first one. On PR-AUC, they ran from 0.309 to 0.478.
+        </Callout>
+
         <TransferBox>
-          Compare every candidate on <em>one</em> honest harness and the <em>one</em> metric you committed to, and read
-          results as margin over a sensible baseline. Expect a climb that plateaus — and when it does, prefer the
-          simplest model on the plateau (cheapest to run, easiest to explain and monitor). The most complex model that
-          merely ties a simpler one is a liability, not an achievement.
+          Put your candidates in one table: the score, how often it wins, the size, the time, and who can explain it. Most
+          arguments about models end there.
         </TransferBox>
 
-        <PlaybookRule n={17}>
-          Pick the model by <strong>margin over baseline weighed against cost</strong>, on one honest harness and your
-          chosen metric. Complexity must <em>earn</em> its keep; on a plateau, ship the simplest model that reaches it.
+        <PlaybookRule n={18}>
+          <strong>Complexity has to earn its keep.</strong> Weigh the margin against the cost of running and explaining it.
+          And remember that better rows beat better models.
         </PlaybookRule>
 
         <PrevNext
-          prev={{ href: "/learn/asteroid-hazard-capstone/gradient-boosting", label: "Gradient boosting" }}
+          prev={{ href: "/learn/asteroid-hazard-capstone/the-plateau", label: "The plateau: the data, or us?" }}
           next={{ href: "/learn/asteroid-hazard-capstone/operating-point", label: "Choosing the operating point" }}
         />
       </div>
@@ -127,4 +101,17 @@ export default function ModelComparisonPage() {
   );
 }
 
-const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.85 };
+const codeBeat = `flights = df.groupby("id")
+rocks["typical"] = flights["miss_distance"].median()        # add your own columns here
+rocks["slowest"] = flights["relative_velocity"].min()
+
+cols = ["H", "closest", "speed"]                            # ... and put their names in this list
+
+model = HistGradientBoostingClassifier(random_state=0)
+model.fit(rocks.loc[~held_out, cols], rocks.loc[~held_out, "hazardous"])
+scores = model.predict_proba(rocks.loc[held_out, cols])[:, 1]
+print(cols, "PR-AUC", round(average_precision_score(rocks.loc[held_out, "hazardous"], scores), 3))`;
+
+const outBeat = `['H', 'closest', 'speed'] PR-AUC 0.675`;
+
+const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.75 };

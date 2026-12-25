@@ -34,8 +34,8 @@ export function WorldsLab() {
           const ok = open.includes(on), t = truth(parse(q), on);
           return (
             <div key={on.join() || "none"} role="img" aria-label={`world with ${on.join(", ") || "nothing"} true: ${ok ? `still possible, the sentence is ${t ? "true" : "false"} there` : "ruled out"}`}
-              style={{ borderRadius: 12, padding: "8px 6px", textAlign: "center", border: `1.6px ${ok ? "solid" : "dashed"} ${ok ? ORCHID : "var(--border)"}`, background: ok ? `color-mix(in srgb, ${ORCHID} 14%, var(--surface))` : "transparent", opacity: ok ? 1 : 0.55 }}>
-              <div style={{ fontSize: 15, letterSpacing: 2, fontWeight: 650 }}>{["P", "Q", "R"].map((l) => <span key={l} style={{ color: on.includes(l) ? "var(--ink)" : "var(--muted)", textDecoration: on.includes(l) ? undefined : "line-through", fontWeight: on.includes(l) ? 700 : 400 }}>{l}</span>)}</div>
+              style={{ borderRadius: 12, padding: "8px 6px", textAlign: "center", border: `1.6px ${ok ? "solid" : "dashed"} ${ok ? ORCHID : "var(--border)"}`, background: ok ? `color-mix(in srgb, ${ORCHID} 14%, var(--surface))` : "transparent" }}>
+              <div style={{ fontSize: 15, letterSpacing: 2, fontWeight: 650 }}>{["P", "Q", "R"].map((l) => <span key={l} style={{ color: ok && on.includes(l) ? "var(--ink)" : "var(--muted)", textDecoration: on.includes(l) ? undefined : "line-through", fontWeight: on.includes(l) ? 700 : 400 }}>{l}</span>)}</div>
               <div style={{ fontSize: 13, marginTop: 2, color: ok ? (t ? "var(--c-neural)" : "var(--muted)") : "var(--muted)", fontWeight: 600 }}>{!ok ? "ruled out" : t ? "yes" : "no"}</div>
             </div>
           );

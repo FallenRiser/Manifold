@@ -4,7 +4,8 @@ import type { TrackChapter } from "@/lib/linearRegressionTrack";
 // the way a data scientist actually works an unfamiliar dataset — and taught for
 // TRANSFER (every page teaches the general move, then applies it to NEO, then asks
 // the reader to lift it to their own data). See docs/neo-capstone-plan.md.
-// Every number/plot is computed from public/capstone/neo_v2.csv via scripts/neo_cases.py.
+// Every number comes from public/capstone/neo_v2.csv: the code cells and the notebook through
+// scripts/neo_regen.py, the labs through scripts/neo_labs.py, the split experiment through scripts/neo_cases.py.
 export const NEO_TRACK: TrackChapter[] = [
   {
     title: "The project & the field",
@@ -46,6 +47,7 @@ export const NEO_TRACK: TrackChapter[] = [
       { title: "Decision tree", href: "/learn/asteroid-hazard-capstone/decision-tree" },
       { title: "Random forest", href: "/learn/asteroid-hazard-capstone/random-forest" },
       { title: "Gradient boosting", href: "/learn/asteroid-hazard-capstone/gradient-boosting" },
+      { title: "The plateau: the data, or us?", href: "/learn/asteroid-hazard-capstone/the-plateau" },
       { title: "Model comparison", href: "/learn/asteroid-hazard-capstone/model-comparison" },
       { title: "Choosing the operating point", href: "/learn/asteroid-hazard-capstone/operating-point" },
     ],

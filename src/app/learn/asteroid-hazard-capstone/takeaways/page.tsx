@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Quiz } from "@/components/Quiz";
 import { SkyPanel } from "@/components/figures/SkyPanel";
 import { AnalystQuestion, TransferBox } from "@/components/capstone/pedagogy";
 import { asset } from "@/lib/asset";
@@ -6,89 +7,55 @@ import { asset } from "@/lib/asset";
 export const metadata = {
   title: "Verdict, playbook & notebook — Manifold",
   description:
-    "The verdict: a random forest at PR-AUC 0.478 on the honest grouped split — a genuine +0.19 over the size-rule baseline, at the information ceiling three features allow. Plus the full 20-rule Data-Science Playbook to reuse on any dataset, a reproducible notebook, and an interview-style defence.",
+    "Half the false alarms for the same catch, and a model that worked out NASA's two limits by itself. Recall the Playbook on six problems from other fields, keep all twenty-one rules, download the notebook, and defend the project in an interview.",
 };
 
 const SPACE = "var(--c-space)";
 
 const PLAYBOOK: { phase: string; rules: string[] }[] = [
-  {
-    phase: "Frame the field",
-    rules: [
-      "Research the domain — find the data dictionary, the target's official definition, and units, before forming opinions.",
-      "Read the target's definition literally — a feature that helped define the label is a gimme or leakage; measure lift beyond it.",
-      "Write falsifiable hypotheses before you model — a committed prediction beats post-hoc storytelling.",
-    ],
-  },
-  {
-    phase: "First contact & integrity",
-    rules: [
-      "Meet the data in five minutes (shape, dtypes, head, missingness), then answer “what is one row?”",
-      "Audit integrity — dead columns, class balance, and whether an entity repeats across rows.",
-      "Hunt redundancy — correlate everything; ±1 or a constant ratio means one feature in disguise.",
-    ],
-  },
-  {
-    phase: "Explore to hypotheses",
-    rules: [
-      "Measure skew before transforming; match the transform to what each variable already is.",
-      "Measure each feature's separation, then re-measure conditioned on the dominant feature.",
-      "Turn every plot into a falsifiable number and record a verdict; prize the revisions.",
-    ],
-  },
-  {
-    phase: "Lock the harness",
-    rules: [
-      "Choose the metric from the cost of each error — rare positives favour PR-AUC.",
-      "Lock the split by group structure before modelling; measure the leakage gap.",
-      "Baseline first — judge every model by its margin over the simplest sensible rule, not chance.",
-    ],
-  },
-  {
-    phase: "Model, rung by rung",
-    rules: [
-      "Start with an interpretable model and read its parameters before its score.",
-      "Diagnose overfitting by the train–test gap across a capacity knob; tune to the peak.",
-      "Bag a high-variance model to cut variance, then re-confirm the lift on the honest harness.",
-      "Treat a stronger model class as a hypothesis; keep it only if it beats simpler by more than noise.",
-      "Pick the model by margin over baseline weighed against cost; on a plateau, ship the simplest.",
-      "A threshold is a cost decision, not a default — sweep it, set it from real costs, expose it as a knob.",
-    ],
-  },
-  {
-    phase: "Interpret & hand off",
-    rules: [
-      "Interpret with an unbiased method (permutation/SHAP) and triangulate across methods and the domain.",
-      "Name the limits and trace them to the data; a plateau is usually an information ceiling more data fixes.",
-    ],
-  },
+  { phase: "Frame the field", rules: [
+    "Research before you open the file: who made it, what the columns mean, how the label is decided.",
+    "Read the label’s definition word by word. A column that helped make it is a gimme.",
+    "Write predictions that could be wrong, with numbers, before you look.",
+  ] },
+  { phase: "First contact", rules: [
+    "Look at shape, types, holes and a few rows. Then ask what one row is.",
+    "Audit: columns that never change, how rare the target is, who fills more than one row.",
+    "Look for columns that are the same column, on the right scale. Keep the source.",
+  ] },
+  { phase: "Explore", rules: [
+    "Measure the shape of a column before you change it, and after.",
+    "Score every feature twice: on everything, and with the dominant feature held still.",
+    "Turn every plot into a number that could sink you, and write a verdict.",
+  ] },
+  { phase: "Lock the harness", rules: [
+    "Choose the measure from the cost of the mistakes, before there’s a model.",
+    "Split by the thing, not by the row.",
+    "Set the bar: the simplest sensible rule, not guessing.",
+  ] },
+  { phase: "Climb", rules: [
+    "Start with a model you can read, and read it before you score it.",
+    "Turn the dial while watching seen and unseen data. Open the test set once.",
+    "Average nervous models, and confirm the gain on the honest split.",
+    "Never crown a winner on one split. Play the same deals and count the wins.",
+    "When the climb stops, suspect yourself first. What did you throw away to make a row?",
+    "Complexity has to earn its keep. Better rows beat better models.",
+    "A cut-off is a decision about cost. Choose it on held-back training data.",
+  ] },
+  { phase: "Interpret and hand over", rules: [
+    "Question the model, not only its score. Shuffle a column, slide an input, compare with what’s known.",
+    "Say who it fails, and when you shouldn’t use it.",
+  ] },
 ];
 
 const DEFEND: { q: string; a: React.ReactNode }[] = [
-  {
-    q: "Your best PR-AUC is 0.478 — is that actually good?",
-    a: <>Judged against the right bar, yes. Chance (prevalence) is 0.097 and the sensible size-rule baseline is 0.289; 0.478 is <strong>+0.19 over the baseline</strong> — a near-doubling of the honest signal. And the forest and boosting converging there says it&rsquo;s the ceiling these three features allow, not a model that gave up. &ldquo;Good&rdquo; is always relative to a baseline and a ceiling, not an absolute number.</>,
-  },
-  {
-    q: "Why a grouped split? What would a random split have told you?",
-    a: <>Because one object appears in up to 43 rows, a random split leaks the same asteroid into train and test. The <em>same</em> forest scores 0.566 under a random split and 0.478 under the honest grouped one — that 0.088 is pure memorisation. I report 0.478 and discard 0.566; a random split would have had me ship a model 0.088 worse than advertised.</>,
-  },
-  {
-    q: "Why PR-AUC instead of accuracy or ROC-AUC?",
-    a: <>The problem is 9.73% positive with an asymmetric cost (a missed hazard dwarfs a false alarm). Accuracy rewards a do-nothing model at 90.3%; ROC-AUC is anaesthetised by the easy negatives and clusters every real model between 0.88 and 0.91. PR-AUC keeps its eyes on the rare class and spreads the models five times wider — it&rsquo;s the only metric here with the resolution to choose.</>,
-  },
-  {
-    q: "The forest's built-in importance said velocity mattered most. Did you believe it?",
-    a: <>No — impurity importance is biased toward high-cardinality features, and velocity has many more distinct values. Permutation importance (unbiased) says miss distance matters far more than velocity, which agrees with both the logistic coefficients and the conditional-AUC analysis. Three methods that fail differently converge; the lone dissenter had a known bias.</>,
-  },
-  {
-    q: "Why isn't gradient boosting better than the forest?",
-    a: <>They tie (0.472 vs 0.478, inside noise). With only three features and most signal being the blunt size gate, there&rsquo;s little residual structure for boosting&rsquo;s sequential correction to exploit. A tie between a stronger and a simpler model is evidence you&rsquo;re at the data&rsquo;s ceiling — the signal to stop tuning, not to search harder.</>,
-  },
-  {
-    q: "What can this model never do?",
-    a: <>Reproduce the label perfectly. The PHA flag needs MOID (minimum orbit intersection distance), which our data lacks — the forest proxies it with a single flyby&rsquo;s miss distance. That missing half of the definition is exactly why the score plateaus near 0.48. The fix is more <em>data</em> (orbital elements), not more model.</>,
-  },
+  { q: "Your PR-AUC is 0.675. Is that good?", a: <>Per asteroid, guessing gets 0.083 and “flag the biggest” gets 0.231. In practice, it catches 90% of the hazards with 846 false alarms, and the size rule needs 1,620 for the same catch. I’d show you that number first.</> },
+  { q: "An earlier version of this got 0.478. What changed?", a: <>Not the model. The label is a fact about an asteroid, and we were showing the model one flyby at a time. Adding the closest pass on the asteroid’s record took the same boosting on the same split from 0.472 to 0.709. Then we made the asteroid the row and scored everything again, which gives 0.675 on the new scale.</> },
+  { q: "Isn’t that a leak? You used other rows.", a: <>They’re other flybys of the same rock, with no labels, and the split keeps a rock’s flybys together. The real condition is that they’re on record when you have to decide. For a rock found last night they aren’t, and there the score falls to 0.549. That’s in the report.</> },
+  { q: "Why did you split by asteroid?", a: <>Because 87% of the rows belong to a rock with other rows. With a random split, the forest scores 0.566. On rocks it has never met, it scores 0.478. The difference is memory.</> },
+  { q: "Why boosting? Didn’t the forest beat it?", a: <>On one split. Over twenty deals of single flybys, boosting won 16. With one row per asteroid it won all 20, by 0.014 on average, and its file is about 270 times smaller.</> },
+  { q: "How do you know that it learnt something real?", a: <>We asked it about rocks of every size at every distance. It changes its mind at about 140 metres and at about 7.5 million km. Those are NASA’s two limits, and it was never told either of them.</> },
+  { q: "When shouldn’t I use it?", a: <>When the orbit is known. Then you can look up the MOID, and NASA’s own rule beats any model. It’s for the time before that, and it gets better with every flyby on record.</> },
 ];
 
 export default function TakeawaysPage() {
@@ -97,52 +64,52 @@ export default function TakeawaysPage() {
       <LessonHeader
         chips={["Capstone", "Act 6 · Interpret & hand off"]}
         title={<>Verdict, playbook &amp; notebook</>}
-        intro={<>
-          The last mile: state the verdict without hedging, hand over the transferable artefact this whole capstone was
-          really about — the Playbook — and make every number reproducible. Then prove to yourself the thinking
-          transferred, on data nobody framed for you.
-        </>}
+        intro={<>Say what you found in two sentences. Then find out how much of the method has stayed with you, before you look at the list.</>}
       />
 
       <div className="lesson">
         <SkyPanel motif seed={5}>
-          <div style={{ fontSize: 11.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--space-faint)", fontWeight: 600, marginBottom: 8 }}>
-            The verdict
+          <div style={{ fontSize: 14, color: "var(--space-faint)", fontWeight: 600, marginBottom: 8 }}>The verdict</div>
+          <div style={{ fontSize: 20, lineHeight: 1.5, color: "var(--space-ink)", maxWidth: "40ch" }}>
+            To catch nine hazards in ten, “flag the biggest” raises 1,620 false alarms. Ours raises{" "}
+            <strong style={{ color: "var(--space-haz)" }}>846</strong>.
           </div>
-          <div style={{ fontSize: 19, lineHeight: 1.5, color: "var(--space-ink)", maxWidth: "42ch" }}>
-            A <strong>random forest</strong> at <strong>PR-AUC 0.478</strong> on the honest grouped split — a genuine{" "}
-            <strong>+0.19</strong> over the size-rule baseline, and at the information ceiling three features allow.
-          </div>
-          <div style={{ fontSize: 14, lineHeight: 1.6, color: "var(--space-ink-soft)", marginTop: 12, maxWidth: "52ch" }}>
-            A dumb &ldquo;is it big?&rdquo; rule looked brilliant on ROC-AUC (0.87) and collapsed on the honest metric
-            (0.28). The real work was choosing a metric and a split that couldn&rsquo;t lie, then wringing the bounded,
-            genuine lift out of miss distance once size had done the obvious. That is the whole capstone.
+          <div style={{ fontSize: 15, lineHeight: 1.65, color: "var(--space-ink-soft)", marginTop: 12, maxWidth: "54ch" }}>
+            The model came last and mattered least. What made the difference was a measure and a split that couldn’t flatter
+            us, and one question asked a second time: what is a row?
           </div>
         </SkyPanel>
 
-        <AnalystQuestion>
-          What did I learn here that I can <em>reuse</em> on the next dataset — and can I hand someone a reproducible,
-          defensible result?
-        </AnalystQuestion>
+        <AnalystQuestion>What did I learn here that will still be true on the next dataset?</AnalystQuestion>
 
-        <h2>The Data-Science Playbook</h2>
-        <p>
-          This is the real deliverable — not the 0.478, but the twenty transferable moves that produced it. Each was
-          banked one page at a time; here they are as one checklist you can paste into your next project, in any field.
-        </p>
+        <h2>From memory first</h2>
+        <p>Six situations, and not an asteroid in sight. Which rule would have helped?</p>
+        <Quiz
+          title="The Playbook, somewhere else"
+          accent={SPACE}
+          questions={[
+            { q: <>A model spots pneumonia on chest X-rays with 97% accuracy. At a second hospital it gets 71%. Many patients had several X-rays, and the images were shuffled before the split.</>, options: ["Split by patient, not by image", "Use more trees", "Take the log of the pixels"], answer: 0, explain: <>The same lungs were in training and test. The model had learnt to recognise people. (The scanner is worth checking too.)</> },
+            { q: <>A model predicts which customers will cancel. Its best feature by far is <code>cancellation_reason</code>.</>, options: ["Give that feature more weight", "Ask how, and when, that column gets filled in", "Shuffle it to see how much it helps"], answer: 1, explain: <>It’s filled in after they cancel. Read how the label is made, and ask what you’d know on the day you have to decide.</> },
+            { q: <>Five models for predicting broken machines all stop at 0.61. Every row is one hour of one machine.</>, options: ["0.61 is the ceiling", "Try a neural network", "Give each row something about the machine’s last week"], answer: 2, explain: <>The plateau again. The row is an hour, and the fault builds up over days. Find out what you threw away before you blame the data.</> },
+            { q: <>Model A beats model B by 0.004 on the test set. The team wants to rebuild everything around A.</>, options: ["Do it. Better is better", "Play twenty more splits first, and count the wins", "Average the two scores"], answer: 1, explain: <>One split is an anecdote. If A wins 11 of 20, you’ve saved yourself a rebuild.</> },
+            { q: <>A fraud team can check 50 payments a day. The model runs with the default cut-off and flags 900.</>, options: ["Move the cut-off up until it flags about 50", "Train a model that finds less fraud", "Hire more people, since 0.5 is correct"], answer: 0, explain: <>The cut-off is a policy, and here the budget sets it. The ranking stays the same.</> },
+            { q: <>99.8% of the parts from a factory are fine. A supplier offers a detector with 99.8% accuracy.</>, options: ["Buy it", "Ask how many of the faulty parts it finds", "Ask for its ROC-AUC"], answer: 1, explain: <>Calling every part fine also gets 99.8%. Ask about the thing you’re after.</> },
+          ]}
+        />
+
+        <h2>The Playbook</h2>
+        <p>All twenty-one, to keep. Copy them into your next project and tick them off.</p>
         <div style={{ display: "grid", gap: 14, margin: "18px 0 6px" }}>
           {PLAYBOOK.map((group, gi) => {
             const start = PLAYBOOK.slice(0, gi).reduce((n, g) => n + g.rules.length, 0);
             return (
-              <div key={group.phase} style={{ border: "1px solid var(--border)", borderRadius: 12, background: "var(--surface)", overflow: "hidden" }}>
-                <div style={{ fontSize: 11.5, letterSpacing: "0.07em", textTransform: "uppercase", color: SPACE, fontWeight: 600, padding: "9px 14px", background: "color-mix(in srgb, var(--c-space) 6%, var(--surface))", borderBottom: "1px solid var(--border)" }}>
-                  {group.phase}
-                </div>
+              <div key={group.phase} style={{ border: "1px solid var(--border)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
+                <div className="font-display" style={{ fontSize: 14, color: SPACE, fontWeight: 650, padding: "9px 14px", background: "var(--field-space)" }}>{group.phase}</div>
                 <ol style={{ margin: 0, padding: "8px 0" }}>
                   {group.rules.map((r, i) => (
-                    <li key={i} style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "6px 14px", listStyle: "none" }}>
-                      <span className="font-display" style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, color: SPACE, width: 20 }}>{start + i + 1}</span>
-                      <span style={{ fontSize: 14, color: "var(--ink)", lineHeight: 1.55 }}>{r}</span>
+                    <li key={r} style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "6px 14px", listStyle: "none" }}>
+                      <span className="font-display" style={{ flexShrink: 0, fontSize: 13, fontWeight: 700, color: SPACE, width: 20 }}>{start + i + 1}</span>
+                      <span style={{ fontSize: 14.5, color: "var(--ink)", lineHeight: 1.55 }}>{r}</span>
                     </li>
                   ))}
                 </ol>
@@ -151,47 +118,36 @@ export default function TakeawaysPage() {
           })}
         </div>
 
-        <h2 id="reproduce-it-yourself">Reproduce every number</h2>
-        <p>
-          Don&rsquo;t take our word for a single figure. The bundled dataset and the full analysis — every stage from
-          integrity to the operating point, as one runnable notebook — are yours. Run it top to bottom; it reproduces
-          each published number deterministically.
-        </p>
+        <h2 id="reproduce-it-yourself">Take it home</h2>
+        <p>The notebook holds every cell from these pages, in order, with what each one printed. It needs the data file beside it.</p>
         <div style={{ display: "grid", gap: 8, margin: "0 0 1.4rem" }}>
           {[
-            { href: "/capstone/neo-hazard-capstone.ipynb", name: "neo-hazard-capstone.ipynb", desc: "the full pipeline as a Jupyter notebook — integrity, the leakage experiment, the models, interpretation, and the operating point" },
-            { href: "/capstone/neo_v2.csv", name: "neo_v2.csv", desc: "90,836 near-Earth-object approaches (the raw dataset, landmines included)" },
+            { href: "/capstone/neo-hazard-capstone.ipynb", name: "neo-hazard-capstone.ipynb", desc: "the whole project as a Jupyter notebook" },
+            { href: "/capstone/neo_v2.csv", name: "neo_v2.csv", desc: "90,836 flybys, traps included" },
           ].map((f) => (
-            <a key={f.name} href={asset(f.href)} download style={{ display: "block", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 14px", textDecoration: "none" }}>
-              <span className="font-display" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--brand)" }}>↓ {f.name}</span>
-              <span style={{ display: "block", fontSize: 12.5, color: "var(--muted)", marginTop: 2, lineHeight: 1.5 }}>{f.desc}</span>
+            <a key={f.name} href={asset(f.href)} download style={{ display: "block", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "10px 14px", textDecoration: "none" }}>
+              <span className="font-display" style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>↓ {f.name}</span>
+              <span style={{ display: "block", fontSize: 13.5, color: "var(--muted)", marginTop: 2, lineHeight: 1.5 }}>{f.desc}</span>
             </a>
           ))}
         </div>
 
-        <h2>Defend it: the interview test</h2>
-        <p>
-          A capstone you can&rsquo;t defend is a tutorial you followed. Answer each of these out loud — the questions a
-          sceptical panel actually asks — then check yourself.
-        </p>
+        <h2>Defend it</h2>
+        <p>Seven questions a sceptical panel would ask. Answer each one out loud, then open it.</p>
         {DEFEND.map((d) => (
           <details key={d.q} style={detailsBox}>
             <summary style={summaryRow}>{d.q}</summary>
-            <div style={{ fontSize: 13.5, lineHeight: 1.65, color: "var(--muted)", padding: "8px 2px 4px" }}>{d.a}</div>
+            <div style={{ fontSize: 14.5, lineHeight: 1.65, color: "var(--muted)", padding: "8px 2px 4px" }}>{d.a}</div>
           </details>
         ))}
 
-        <Callout color={SPACE} title={<>Now prove the thinking transferred</>}>
-          The 0.478 stays here; the Playbook comes with you. The final two pages are your graduation — the same twenty
-          moves on two datasets nobody framed for you: one near (pulsars — new features, familiar sky) and one far (bank
-          marketing — a cold field with a different trap). Framing questions, no answers. If you can run the Playbook
-          there, you didn&rsquo;t read a capstone — you acquired one.
+        <Callout color={SPACE} title={<>Two more to go, and nobody will hold your hand</>}>
+          The next two pages are your graduation. One dataset is near: another catalogue of things in the sky. The other is far:
+          a bank, its customers and a telephone. The rules are the same and the traps are different.
         </Callout>
 
         <TransferBox>
-          Before opening the transfer tests, screenshot or copy the Playbook above. Try to run it from memory on the next
-          two datasets, peeking only when stuck. The rules you reach for <em>without</em> looking are the ones that truly
-          transferred.
+          Before you go on, write down the rules you remember without scrolling up. Those are the ones you already own.
         </TransferBox>
 
         <PrevNext
@@ -203,5 +159,5 @@ export default function TakeawaysPage() {
   );
 }
 
-const detailsBox: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 14px", margin: "0 0 8px" };
-const summaryRow: React.CSSProperties = { fontSize: 14, fontWeight: 500, color: "var(--ink)", cursor: "pointer" };
+const detailsBox: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, padding: "11px 15px", margin: "0 0 8px" };
+const summaryRow: React.CSSProperties = { fontSize: 15, fontWeight: 550, color: "var(--ink)", cursor: "pointer" };

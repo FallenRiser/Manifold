@@ -100,7 +100,7 @@ export function CallTreeLab({ accent = "var(--c-code)" }: { accent?: string }) {
             const on = entered.has(v.id), done = left.has(v.id), live = on && !done;
             const r = Math.min(R, GX / 2 - 1.5);
             return (
-              <g key={v.id} opacity={on ? 1 : 0.28}>
+              <g key={v.id} opacity={on ? 1 : 0.6}>
                 <circle cx={X(v)} cy={Y(v)} r={live ? r + 2 : r} fill={on ? INKS[v.n % INKS.length] : "var(--surface-2)"} stroke={live ? "var(--ink)" : "none"} strokeWidth={2.5} />
                 <text x={X(v)} y={Y(v) + 4.5} textAnchor="middle" fontSize={r < 12 ? 10 : 13} fontWeight={700} fill={on ? "var(--surface)" : "var(--muted)"}>{v.n}</text>
                 {done && r >= 12 && <text x={X(v)} y={Y(v) + r + 13} textAnchor="middle" fontSize={11.5} fill="var(--muted)">= {v.value}</text>}

@@ -427,18 +427,21 @@ The site's credibility is one broken number away from gone.
 9. **Pasted output needs a guard** that re-runs it. A new track starts with none, so build one.
 10. **Prove a guard works by breaking it on purpose.**
 11. **An impossible number is a bug.** So is one that doesn't change when it should.
+12. **"That's all the data has" is a claim, so test it.** The asteroid capstone called 0.48 the ceiling of its data for four months. It was the ceiling of one row. One line of `groupby` gave 0.71. Ask what a row is before you write that nothing more is possible.
+13. **Two models a hair apart need twenty splits, not one.** The same capstone had crowned the forest on a split that was one of the four, out of twenty, that boosting lost.
 
 **Checks**
 
 | Command | What it does |
 |---|---|
 | `npx tsc --noEmit` | Types |
-| `node scripts/check-pages.js` | Page rules: outputs sourced, sources exist, answers verified, wrapper present, no script names showing |
+| `node scripts/check-pages.js` | Page rules: outputs sourced, sources exist, answers verified, wrapper present, no script names showing, every formula renders |
 | `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, and the shape its dots take |
 | `node scripts/palette.mjs --check` | Colour contrast, and that the palette file is current |
 | `python scripts/math_check.py` | Recomputes every maths answer |
 | `python scripts/sheet_facts.py` | Tries out the rules on the one-page summaries |
-| `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`) |
+| `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`, `neo_regen`) |
+| `python scripts/neo_labs.py --check` | Every number behind the asteroid capstone's labs, about 3 minutes |
 | `python scripts/verify_capstone.py` | Housing capstone, about 8 minutes |
 | `node scripts/design_audit.mjs` | Counts what every page has and lacks |
 
@@ -727,15 +730,15 @@ These are true today. New work must not add to them. Counts are from December 20
 
 | Rule | Gap |
 |---|---|
-| Code runs | 133 pages have code that can't be run. SVM has none |
-| Readers are asked something | 247 pages ask nothing |
-| Something to look at | 298 pages have nothing |
+| Code runs | 118 pages have code that can't be run. SVM has none |
+| Readers are asked something | 227 pages ask nothing |
+| Something to look at | 283 pages have nothing |
 | Labs are framed | 73 pages have a lab without "Try this", 46 of them in linear and regularised regression |
-| Never three pages in a row with nothing to do | 9 stretches. The longest is 12 pages of the asteroid capstone |
+| Never three pages in a row with nothing to do | 5 stretches outside Revision. The longest is 4 pages of PCA |
 | Lab text is readable | 47 labels are smaller than 9 pixels |
 | Play before the equation | Many pages lead with maths |
-| Links between tracks | 598 of 967 pages link to no other track |
-| Short introductions | 668 of 967 pages open with more than 35 words |
+| Links between tracks | 566 of 968 pages link to no other track |
+| Short introductions | 645 of 968 pages open with more than 35 words |
 | Few dashes | The early tracks have 30 to 90 for every 1,000 words, the newest almost none |
 | Maths page standard | 22 of 60 math foundations pages are still the old kind |
 | Warm voice | SVM, routing, inference and environment pages are stiffer |

@@ -1,5 +1,7 @@
 # NEO Hazard Capstone — Plan (v2, for refinement)
 
+> **Out of date since 25 December 2026.** This is the plan the first version was built from. Its thesis (a ceiling of about 0.48) turned out to be wrong: see part 4 of [audit-2026-12-25.md](audit-2026-12-25.md). The pages and `src/lib/neoCapstoneTrack.ts` say what the capstone is now.
+
 > Status: **PLANNING — nothing built yet.** Blueprint to mark up before writing pages.
 > Dataset: `neo_v2.csv` (NASA Nearest-Earth-Objects, Kaggle). Classification capstone — the
 > counterpart to the regression `california-housing-capstone`. Mirrors its conventions

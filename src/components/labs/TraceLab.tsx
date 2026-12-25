@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { highlight } from "sugar-high";
+import { colourCode } from "@/lib/colourCode";
 import raw from "@/data/algorithms/traces.json";
 
 // Step through a recorded Python run (scripts/trace_cases.py). Left: the code, with the line about to
@@ -69,7 +69,7 @@ export function TraceLab({ cases, accent = "var(--c-code)" }: { cases: string[];
               return (
                 <div key={i} style={{ display: "flex", gap: 10, padding: "1px 14px 1px 10px", font: "13.5px/1.7 ui-monospace, monospace", whiteSpace: "pre", background: on ? `color-mix(in srgb, ${accent} 24%, transparent)` : "transparent" }}>
                   <span style={{ width: 16, textAlign: "right", color: on ? "var(--ink)" : "var(--faint)", flexShrink: 0 }}>{on ? "▸" : i + 1}</span>
-                  <code className="sh-block" dangerouslySetInnerHTML={{ __html: highlight(l || " ") }} />
+                  <code className="sh-block" dangerouslySetInnerHTML={{ __html: colourCode(l || " ") }} />
                 </div>
               );
             })}

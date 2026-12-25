@@ -1,3 +1,4 @@
+import { DecisionPoint } from "@/components/DecisionPoint";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { BankPanel } from "@/components/figures/BankPanel";
 import { AnalystQuestion, TransferBox } from "@/components/capstone/pedagogy";
@@ -5,7 +6,7 @@ import { AnalystQuestion, TransferBox } from "@/components/capstone/pedagogy";
 export const metadata = {
   title: "Transfer test II · Bank marketing (far) — Manifold",
   description:
-    "The final graduation: run the Playbook on a dataset from a field you may know nothing about — a Portuguese bank's telemarketing campaign. Cold domain research, categorical features to encode, and a different trap: a target leak hidden in the 'duration' column that only reading the data dictionary will catch.",
+    "The last graduation: 41,188 phone calls from a Portuguese bank. One column already knows the answer, the calls have an order, and most features aren't numbers. Find the traps before the model does.",
 };
 
 const BANK = "var(--good)";
@@ -15,114 +16,80 @@ export default function TransferFarPage() {
     <article>
       <LessonHeader
         chips={["Capstone", "Act 6 · Transfer test"]}
-        title={<>Transfer test II · Bank marketing <span style={{ color: "var(--faint)", fontWeight: 400 }}>(far)</span></>}
-        intro={<>
-          The real exam. This dataset is from a field with no connection to the sky — retail-bank telemarketing — so the
-          domain-research method gets its true test, with no borrowed intuition to lean on. The trap here is{" "}
-          <em>different</em> from NEO&rsquo;s, and only the discipline of reading the data dictionary will catch it.
-        </>}
+        title={<>Transfer test II · Bank marketing (far)</>}
+        intro={<>No sky this time. A bank rings its customers to sell them a savings product, and wants to know whom to ring first. You’ve never worked in a bank. Good.</>}
       />
 
       <div className="lesson">
         <BankPanel>
-          <div style={{ fontSize: 11.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--bank-accent)", fontWeight: 700, marginBottom: 8 }}>
-            The dataset · Bank Marketing
+          <div style={{ fontSize: 14, color: "var(--bank-accent)", fontWeight: 700, marginBottom: 8 }}>The dataset: Bank Marketing</div>
+          <div style={{ fontSize: 16.5, lineHeight: 1.6, color: "var(--bank-ink)", maxWidth: "54ch" }}>
+            41,188 calls by a Portuguese bank, in order of date, from May 2008 to November 2010. The label: did the customer{" "}
+            <strong>say yes</strong>? About 11% did. Twenty columns, among them <em>age</em>, <em>job</em>,{" "}
+            <em>education</em>, <em>month</em>, <em>duration</em> (the length of the call in seconds),{" "}
+            <em>campaign</em> (how often they were rung this time), the result of the last campaign, and five figures about
+            the economy.
           </div>
-          <div style={{ fontSize: 16.5, lineHeight: 1.55, color: "var(--bank-ink)", maxWidth: "54ch" }}>
-            41,188 phone contacts from a Portuguese bank&rsquo;s marketing campaigns; the target is whether the client{" "}
-            <strong>subscribed a term deposit</strong> (&ldquo;yes&rdquo; ≈ 11%). Twenty features — a mix of client
-            attributes (job, marital status, education, age), campaign details, and economic indicators — so several are{" "}
-            <strong>categorical</strong> and need encoding.
-          </div>
-          <div style={{ fontSize: 13, color: "var(--bank-faint)", marginTop: 12 }}>
-            Source: UCI Machine Learning Repository — &ldquo;Bank Marketing&rdquo; (Moro et al.).
-          </div>
+          <div style={{ fontSize: 13.5, color: "var(--bank-faint)", marginTop: 12 }}>From the UCI Machine Learning Repository, by Sérgio Moro and colleagues.</div>
         </BankPanel>
 
-        <AnalystQuestion>
-          Can I run the Playbook when the <em>entire field</em> is unfamiliar <em>and</em> the trap is one I&rsquo;ve
-          never seen — armed only with the method, not the answers?
-        </AnalystQuestion>
+        <AnalystQuestion>Can I do this in a field I know nothing about, with a trap I’ve never seen?</AnalystQuestion>
 
-        <h2>Your turn: research a field you don&rsquo;t know</h2>
-        <p>
-          This is where Playbook rule 1 earns its place. You can&rsquo;t coast on physics intuition here — you must{" "}
-          <em>do the research</em>. Before modelling, answer in writing:
-        </p>
-        <ol style={ol}>
-          <li><strong>The decision.</strong> The model ranks who to call. What does the bank do with a score — and what does a false positive (a wasted call) vs a false negative (a missed subscriber) actually cost?</li>
-          <li><strong>The data dictionary — read every column&rsquo;s definition.</strong> One column is not what it seems. Which feature would you <em>not have</em> at the moment you decide whom to call?</li>
-          <li><strong>Categoricals.</strong> Job, education, month, outcome-of-previous-campaign — how will you turn these into numbers without inventing a false ordering?</li>
-          <li><strong>What is one row, and is there order?</strong> Is there a repeated-entity or a <em>time</em> structure that should shape the split?</li>
-          <li><strong>Metric &amp; baseline.</strong> ~11% positive — which curve, which floor, and what&rsquo;s the simplest rule to beat?</li>
-        </ol>
-
-        <Callout color={BANK} title={<>Predict first: where is the leak?</>}>
-          On NEO the danger was a leaky <em>split</em>. Here it&rsquo;s a leaky <em>feature</em>. Commit now: read the
-          columns and name the one you suspect encodes the outcome it&rsquo;s supposed to predict. Then check your guess
-          against the dictionary. Finding a feature that couldn&rsquo;t exist at prediction time is the same skill as
-          NEO&rsquo;s &ldquo;read the target&rsquo;s definition literally&rdquo; — wearing very different clothes.
-        </Callout>
-
-        <h2>The senior&rsquo;s walkthrough</h2>
-        <p>Reason it through yourself, then open each to check your thinking.</p>
-
-        <details style={box}>
-          <summary style={sum}>The trap: what&rsquo;s wrong with <code>duration</code>?</summary>
-          <div style={ans}>
-            <code>duration</code> is the length of the call in seconds — and the data dictionary itself warns about it. A
-            call&rsquo;s duration is only known <em>after</em> the call ends, and if duration is 0 the client
-            necessarily said no. So it is almost a proxy for the outcome, and it isn&rsquo;t available at the moment you
-            decide whom to call. Include it and you&rsquo;ll get a spectacular, <em>useless</em> model — it &ldquo;knows&rdquo;
-            the answer. The honest move is to <strong>drop <code>duration</code></strong> for any realistic predictor.
-            This is target leakage (NEO&rsquo;s rule 2), found not in the split but in a single column — and only reading
-            the dictionary reveals it.
-          </div>
-        </details>
-        <details style={box}>
-          <summary style={sum}>How to handle the categorical features?</summary>
-          <div style={ans}>
-            Most (<code>job</code>, <code>marital</code>, <code>education</code>, <code>contact</code>, <code>month</code>)
-            are nominal — no natural order — so <strong>one-hot encode</strong> them rather than assigning arbitrary
-            integers, which would invent a false ranking. Tree-based models tolerate integer codes better than linear
-            ones, but one-hot is the safe default across the whole model climb. Watch for high-cardinality columns where
-            target/frequency encoding may be cleaner. This is a genuinely new skill NEO never needed — all three of its
-            features were numeric.
-          </div>
-        </details>
-        <details style={box}>
-          <summary style={sum}>What about the split — grouped, or something else?</summary>
-          <div style={ans}>
-            There&rsquo;s no client id to group on, so a straightforward grouped split isn&rsquo;t available. But the
-            campaigns run <em>over time</em> and include economic indicators that drift, so the sharper concern is{" "}
-            <em>temporal</em> leakage — training on later contacts to predict earlier ones. A time-aware or at least
-            carefully stratified split is the honest choice. Same principle as NEO (don&rsquo;t let the future leak into
-            the past), different structure (time, not repeated objects).
-          </div>
-        </details>
-        <details style={box}>
-          <summary style={sum}>What should the result look like?</summary>
-          <div style={ans}>
-            With <code>duration</code> dropped, expect a <em>modest</em> honest model — economic context and campaign
-            history carry real but limited signal, and PR-AUC will sit well below what the leaky version falsely
-            promised. That gap between the leaky and honest scores is the whole lesson, and it&rsquo;s the same shape as
-            NEO&rsquo;s random-vs-grouped gap: the flattering number was never real. Report PR-AUC over the baseline, pick
-            an operating point from the bank&rsquo;s call-capacity costs, and state the limits.
-          </div>
-        </details>
+        <h2>Five decisions before you fit anything</h2>
+        <DecisionPoint
+          accent={BANK}
+          question={<><strong>The trap.</strong> One of the columns will give you a wonderful score and a useless model. Which one?</>}
+          options={[
+            { label: "age", verdict: "miss", response: <>The bank knows a customer’s age before it dials. There’s nothing wrong with it.</> },
+            { label: "duration", verdict: "best", response: <>You only know how long a call lasted when it’s <em>over</em>, and by then you also know the answer. People who say yes stay on the line to sort it out. The data’s own notes say to throw this column away if you want a realistic model. It takes two minutes to read them.</> },
+            { label: "the result of the last campaign", verdict: "close", response: <>It’s a strong column, so it’s right to be suspicious. But that campaign was over long before this call. You’d have the number on the day.</> },
+          ]}
+        />
+        <DecisionPoint
+          accent={BANK}
+          question={<><strong>The split.</strong> There’s no customer number, and the calls are in order of date. How do you hold some back?</>}
+          options={[
+            { label: "At random, keeping the share of yes equal", verdict: "miss", response: <>Then you train on calls from 2010 and test on calls from 2008. A financial crisis hit while these calls were being made, so the two aren’t the same world. In real life you never get to look ahead.</> },
+            { label: "Train on the earlier calls, test on the later ones", verdict: "best", response: <>That’s how the model will be used: learn from the past, ring people tomorrow. The score will be lower than with a random split. The difference is what the future was worth.</> },
+            { label: "By customer, as with the asteroids", verdict: "close", response: <>You’d like to, but the file doesn’t say who’s who. Time is the structure you can see, so use that one, and note the other.</> },
+          ]}
+        />
+        <DecisionPoint
+          accent={BANK}
+          question={<><strong>New ground.</strong> <code>job</code> has values such as “admin.”, “student” and “retired”. A model wants numbers. What do you give it?</>}
+          options={[
+            { label: "admin. = 1, student = 2, retired = 3, and so on", verdict: "miss", response: <>Now you’ve told a linear model that retired is three times admin. It will believe you.</> },
+            { label: "A yes-or-no column for each job", verdict: "best", response: <>It’s called one-hot encoding. No order is invented, and every job gets its own weight. The asteroids never needed this, because all of their features were numbers already.</> },
+            { label: "Leave the column out", verdict: "close", response: <>It would work, and it may cost you something. Students and pensioners could well answer differently from everybody else. Check before you drop it.</> },
+          ]}
+        />
+        <DecisionPoint
+          accent={BANK}
+          question={<><strong>The cost.</strong> The call centre can make 2,000 calls next week. Which number matters most?</>}
+          options={[
+            { label: "Accuracy at a cut-off of 0.5", verdict: "miss", response: <>With 11% saying yes, “nobody will” is right 89% of the time and sells nothing.</> },
+            { label: "How many of the top 2,000 say yes", verdict: "best", response: <>That’s precision, at the point where the money runs out. The budget sets the cut-off, and the model only has to get the order right.</> },
+            { label: "PR-AUC", verdict: "close", response: <>It’s good for choosing between models. But the manager will ask about the 2,000 calls, so have both.</> },
+          ]}
+        />
+        <DecisionPoint
+          accent={BANK}
+          question={<><strong>The result.</strong> You left out <code>duration</code>, split by time, and your score has collapsed next to what others post online. What do you tell the bank?</>}
+          options={[
+            { label: "That you need more time to tune it", verdict: "miss", response: <>The gap isn’t a tuning problem. The other scores were made with a number that nobody has before the call.</> },
+            { label: "Your score, the simple rule beside it, and why the others can’t be used", verdict: "best", response: <>“If we ring the people who said yes last time first, we get this many. With the model, we get this many more. The higher scores you’ve seen need to know how long the call will last.” That’s an honest result, and a manager can act on it.</> },
+            { label: "Both scores, and let them choose", verdict: "miss", response: <>They’ll choose the big one, and find out what it’s worth in the first week.</> },
+          ]}
+        />
 
         <Callout color={BANK} title={<>If you got here, you can do this anywhere</>}>
-          Two datasets, two different traps — a leaky split and a leaky feature — and one method that caught both. That
-          is the entire thesis of this capstone: the asteroids were never the point. The Playbook is a way of{" "}
-          <em>thinking</em> about an unfamiliar dataset — research the field, read the label literally, lock an honest
-          harness, climb models by justification, interpret without fooling yourself, and name your limits — and it
-          travels from the sky to a call centre without changing.
+          The asteroids had a leak in the split and a wrong row. The pulsars had a question the file couldn’t answer. The bank had
+          a column from the future. Nobody can teach you all the traps. What you can keep is the habit of asking.
         </Callout>
 
         <TransferBox>
-          Run it. Fetch the dataset, drop <code>duration</code>, encode the categoricals, lock a time-aware harness, and
-          climb. Then find a <em>third</em> dataset from your own world — no theme, no guidance — and do it again. The
-          capstone ends here; the practice doesn&rsquo;t.
+          Run it, then find a third dataset on your own, from your work or your hobby. Write what one row is on the first line.
+          Everything else follows from there.
         </TransferBox>
 
         <PrevNext
@@ -133,8 +100,3 @@ export default function TransferFarPage() {
     </article>
   );
 }
-
-const ol: React.CSSProperties = { margin: "0 0 14px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.9 };
-const box: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "10px 14px", margin: "0 0 8px" };
-const sum: React.CSSProperties = { fontSize: 14, fontWeight: 500, color: "var(--ink)", cursor: "pointer" };
-const ans: React.CSSProperties = { fontSize: 13.5, lineHeight: 1.65, color: "var(--muted)", padding: "8px 2px 4px" };

@@ -225,6 +225,87 @@
  },
  {
   "dir": "labs",
+  "name": "AllPairsLab",
+  "lines": 81,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/all-pairs-shortest-paths"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": true,
+  "radius": [
+   7
+  ],
+  "font": [
+   16,
+   12.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "AllSomeLab",
+  "lines": 61,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/predicate-logic"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 22,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   13,
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "AnimatedRolloutLab",
   "lines": 221,
   "client": true,
@@ -540,46 +621,42 @@
  },
  {
   "dir": "labs",
-  "name": "BayesLab",
-  "lines": 71,
+  "name": "BayesMosaicLab",
+  "lines": 81,
   "client": true,
   "usedBy": [
    "math-foundations/bayes"
   ],
   "firstTrack": "math-foundations",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 2,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
   "timer": false,
-  "cssAnim": true,
+  "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 0,
+  "aria": 3,
   "keyboard": false,
-  "svg": false,
+  "svg": true,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 15,
+  "tokens": 11,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
+  "own": false,
   "radius": [
-   16,
-   8,
-   10
+   3
   ],
   "font": [
-   14,
-   12,
-   11,
-   10.5,
-   12.5
+   13,
+   13.5,
+   14.5
   ]
  },
  {
@@ -671,6 +748,250 @@
    15,
    14,
    12,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BinningLab",
+  "lines": 60,
+  "client": true,
+  "usedBy": [
+   "databases/bins-samples-and-codes"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BinomialLab",
+  "lines": 70,
+  "client": true,
+  "usedBy": [
+   "math-foundations/binomial"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   15,
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BlameLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "perceptron-to-mlp/by-hand"
+  ],
+  "firstTrack": "perceptron-to-mlp",
+  "sliders": 1,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BlockCutLab",
+  "lines": 96,
+  "client": true,
+  "usedBy": [
+   "math-foundations/partitioned-matrices"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 9,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 19,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   9,
+   11,
+   8
+  ],
+  "font": [
+   15,
+   14.5,
+   18
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BlockedWaysLab",
+  "lines": 46,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/independence-from-a-graph"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5,
+   15.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "BlockReadsLab",
+  "lines": 119,
+  "client": true,
+  "usedBy": [
+   "databases/file-organisation"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 7,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 24,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   5,
+   10,
+   11
+  ],
+  "font": [
+   14.5,
    12.5
   ]
  },
@@ -802,6 +1123,44 @@
    10,
    12.5,
    16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "CallTreeLab",
+  "lines": 115,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/reading-recursion"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 18,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   14.5,
+   11.5
   ]
  },
  {
@@ -1168,6 +1527,126 @@
  },
  {
   "dir": "labs",
+  "name": "ChoosingLab",
+  "lines": 94,
+  "client": true,
+  "usedBy": [
+   "math-foundations/counting"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   13
+  ],
+  "font": [
+   17,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "CircleToEllipseLab",
+  "lines": 86,
+  "client": true,
+  "usedBy": [
+   "math-foundations/svd"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 19,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   11
+  ],
+  "font": [
+   14.5,
+   16,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "ClauseStepsLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "databases/joins-and-groups"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "CliffControlLab",
   "lines": 234,
   "client": true,
@@ -1261,8 +1740,50 @@
  },
  {
   "dir": "labs",
+  "name": "ClosureLab",
+  "lines": 99,
+  "client": true,
+  "usedBy": [
+   "databases/functional-dependencies"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 24,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   18,
+   13,
+   16,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "CLTLab",
-  "lines": 86,
+  "lines": 89,
   "client": true,
   "usedBy": [
    "math-foundations/lln-and-clt"
@@ -1277,31 +1798,29 @@
   "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 0,
+  "aria": 5,
   "keyboard": false,
   "svg": true,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 12,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
+  "own": false,
   "radius": [
-   16,
-   10,
-   8
+   3,
+   2,
+   11
   ],
   "font": [
-   14,
-   11.5,
-   10,
-   12.5,
-   10.5,
-   15
+   15,
+   13.5,
+   14.5,
+   14
   ]
  },
  {
@@ -1756,10 +2275,9 @@
   "lines": 114,
   "client": true,
   "usedBy": [
-   "math-foundations/spd-matrices",
    "pca/centering-and-covariance"
   ],
-  "firstTrack": "math-foundations",
+  "firstTrack": "pca",
   "sliders": 1,
   "buttons": 0,
   "drag": false,
@@ -1885,6 +2403,127 @@
    14,
    12,
    12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "CuboidLatticeLab",
+  "lines": 57,
+  "client": true,
+  "usedBy": [
+   "databases/cubes"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 6,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   15.5,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "CutLab",
+  "lines": 74,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/bridges-and-strong-pieces"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   14.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "CutoffLab",
+  "lines": 70,
+  "client": true,
+  "usedBy": [
+   "evaluation/by-hand"
+  ],
+  "firstTrack": "evaluation",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 7,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 20,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10,
+   11
+  ],
+  "font": [
+   19,
+   13.5,
+   14,
+   15.4,
+   13,
+   14.5
   ]
  },
  {
@@ -2020,6 +2659,123 @@
  },
  {
   "dir": "labs",
+  "name": "DeepeningLab",
+  "lines": 47,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/uniform-cost-and-deepening"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 4,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "DensityLab",
+  "lines": 73,
+  "client": true,
+  "usedBy": [
+   "math-foundations/densities"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 2,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "DepthLab",
+  "lines": 101,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/depth-first-search"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   15.5,
+   13,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "DepthVsWidthLab",
   "lines": 155,
   "client": true,
@@ -2107,6 +2863,121 @@
  },
  {
   "dir": "labs",
+  "name": "DetAreaLab",
+  "lines": 88,
+  "client": true,
+  "usedBy": [
+   "math-foundations/determinants"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11,
+   9
+  ],
+  "font": [
+   21,
+   14.5,
+   16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "DiagramToTablesLab",
+  "lines": 70,
+  "client": true,
+  "usedBy": [
+   "databases/from-diagram-to-tables"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   14.5,
+   17
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "DijkstraLab",
+  "lines": 103,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/shortest-paths-with-weights"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 14,
+  "hit": false,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "DiscountLab",
   "lines": 101,
   "client": true,
@@ -2175,7 +3046,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 18,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -2192,6 +3063,47 @@
    12.5,
    10.5,
    15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "DivisionLab",
+  "lines": 58,
+  "client": true,
+  "usedBy": [
+   "databases/sets-and-division"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 20,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10
+  ],
+  "font": [
+   14.5,
+   12,
+   15,
+   14
   ]
  },
  {
@@ -2375,6 +3287,47 @@
  },
  {
   "dir": "labs",
+  "name": "EigenHuntLab",
+  "lines": 97,
+  "client": true,
+  "usedBy": [
+   "math-foundations/eigenvectors"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 21,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   11
+  ],
+  "font": [
+   16,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "ElasticNetMixLab",
   "lines": 126,
   "client": true,
@@ -2504,6 +3457,46 @@
    9.5,
    10,
    10.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "EndlessAreaLab",
+  "lines": 66,
+  "client": true,
+  "usedBy": [
+   "math-foundations/integrals"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 18,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15,
+   14.5
   ]
  },
  {
@@ -2683,6 +3676,90 @@
  },
  {
   "dir": "labs",
+  "name": "EvalOrderLab",
+  "lines": 114,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/operators-and-truth"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [
+   9
+  ],
+  "font": [
+   13,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "EventsLab",
+  "lines": 84,
+  "client": true,
+  "usedBy": [
+   "math-foundations/events-and-conditioning"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   11,
+   3,
+   10
+  ],
+  "font": [
+   12.5,
+   14.5,
+   14,
+   12,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "ExplorationBanditLab",
   "lines": 173,
   "client": true,
@@ -2777,6 +3854,46 @@
  },
  {
   "dir": "labs",
+  "name": "FisherShadowLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "logistic-regression/linear-discriminants"
+  ],
+  "firstTrack": "logistic-regression",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "FoldTestLab",
   "lines": 252,
   "client": true,
@@ -2858,6 +3975,87 @@
    12.5,
    12,
    13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "FourSpacesLab",
+  "lines": 123,
+  "client": true,
+  "usedBy": [
+   "math-foundations/four-subspaces"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   3,
+   9,
+   11
+  ],
+  "font": [
+   14.5,
+   15.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "FrontierLab",
+  "lines": 55,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/(index)"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   8,
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -3174,6 +4372,48 @@
  },
  {
   "dir": "labs",
+  "name": "GraphMatrixLab",
+  "lines": 106,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/graphs-and-paths"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7
+  ],
+  "font": [
+   14,
+   15,
+   14.5,
+   13.5,
+   12
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "GridworldMDPLab",
   "lines": 144,
   "client": true,
@@ -3219,6 +4459,124 @@
  },
  {
   "dir": "labs",
+  "name": "GrowthRaceLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "math-foundations/functions-and-growth"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11,
+   6
+  ],
+  "font": [
+   15,
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "HalvingLab",
+  "lines": 73,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/linear-and-binary-search"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   16,
+   14.5,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "HeapLab",
+  "lines": 79,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/heaps"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   14.5,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "HeteroImpactLab",
   "lines": 60,
   "client": true,
@@ -3257,6 +4615,45 @@
    14,
    12,
    12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "HeuristicLab",
+  "lines": 52,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/heuristics"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -3525,6 +4922,49 @@
  },
  {
   "dir": "labs",
+  "name": "IndexLookupLab",
+  "lines": 117,
+  "client": true,
+  "usedBy": [
+   "databases/indexes"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 7,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 22,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   5,
+   10,
+   11
+  ],
+  "font": [
+   12.5,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "InfluenceLab",
   "lines": 187,
   "client": true,
@@ -3655,6 +5095,87 @@
  },
  {
   "dir": "labs",
+  "name": "InnerQueryLab",
+  "lines": 79,
+  "client": true,
+  "usedBy": [
+   "databases/nested-queries"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10,
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "IntervalEndsLab",
+  "lines": 62,
+  "client": true,
+  "usedBy": [
+   "math-foundations/optimising-on-an-interval"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 2,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11,
+   6
+  ],
+  "font": [
+   15,
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "IntervalsLab",
   "lines": 143,
   "client": true,
@@ -3694,6 +5215,166 @@
    13,
    11,
    11.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "JoinKindsLab",
+  "lines": 46,
+  "client": true,
+  "usedBy": [
+   "databases/relational-algebra"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 5,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   17,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "JoinPiecesLab",
+  "lines": 53,
+  "client": true,
+  "usedBy": [
+   "math-foundations/continuity-and-differentiability"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "JointLab",
+  "lines": 78,
+  "client": true,
+  "usedBy": [
+   "math-foundations/joint-distributions"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 23,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   6,
+   3,
+   11
+  ],
+  "font": [
+   14,
+   13,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "KeepOrDropLab",
+  "lines": 71,
+  "client": true,
+  "usedBy": [
+   "math-foundations/basis-and-dimension"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   10
+  ],
+  "font": [
+   15,
+   14.5
   ]
  },
  {
@@ -3906,6 +5587,49 @@
    12,
    12.5,
    11.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "KeyHuntLab",
+  "lines": 93,
+  "client": true,
+  "usedBy": [
+   "databases/finding-keys"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   12,
+   11
+  ],
+  "font": [
+   14,
+   13.5,
+   17,
+   13,
+   14.5
   ]
  },
  {
@@ -4443,6 +6167,86 @@
  },
  {
   "dir": "labs",
+  "name": "LayersLab",
+  "lines": 78,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/breadth-first-search"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   8
+  ],
+  "font": [
+   14.5,
+   13.5,
+   13,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LeafSplitLab",
+  "lines": 121,
+  "client": true,
+  "usedBy": [
+   "databases/b-plus-trees"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "LeakageLab",
   "lines": 152,
   "client": true,
@@ -4629,6 +6433,46 @@
  },
  {
   "dir": "labs",
+  "name": "LeaveOutLab",
+  "lines": 52,
+  "client": true,
+  "usedBy": [
+   "model-selection/by-hand"
+  ],
+  "firstTrack": "model-selection",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 14,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   16,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "LeftOutLab",
   "lines": 185,
   "client": true,
@@ -4720,6 +6564,45 @@
  },
  {
   "dir": "labs",
+  "name": "LimitZoomLab",
+  "lines": 55,
+  "client": true,
+  "usedBy": [
+   "math-foundations/limits"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "LinearCollapseLab",
   "lines": 144,
   "client": true,
@@ -4763,6 +6646,46 @@
    12.5,
    10.5,
    15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LineBalanceLab",
+  "lines": 54,
+  "client": true,
+  "usedBy": [
+   "linear-regression/a-line-by-hand"
+  ],
+  "firstTrack": "linear-regression",
+  "sliders": 2,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
   ]
  },
  {
@@ -4813,6 +6736,126 @@
  },
  {
   "dir": "labs",
+  "name": "LinesMeetLab",
+  "lines": 75,
+  "client": true,
+  "usedBy": [
+   "math-foundations/rank-and-systems"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   2,
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LinkageLab",
+  "lines": 52,
+  "client": true,
+  "usedBy": [
+   "k-means/hierarchical-clustering"
+  ],
+  "firstTrack": "k-means",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LinkRulesLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "databases/(index)"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 6,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10
+  ],
+  "font": [
+   16,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "LogLossLab",
   "lines": 120,
   "client": true,
@@ -4854,6 +6897,46 @@
    10.5,
    12.5,
    16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LogOddsRulerLab",
+  "lines": 50,
+  "client": true,
+  "usedBy": [
+   "logistic-regression/by-hand"
+  ],
+  "firstTrack": "logistic-regression",
+  "sliders": 2,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   15.5,
+   14,
+   14.5
   ]
  },
  {
@@ -4904,6 +6987,45 @@
  },
  {
   "dir": "labs",
+  "name": "LookupLab",
+  "lines": 97,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/classes-and-objects"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   12
+  ],
+  "font": [
+   13.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "LossSurface3D",
   "lines": 57,
   "client": false,
@@ -4940,6 +7062,89 @@
    14,
    12.5,
    11
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "LuStepsLab",
+  "lines": 79,
+  "client": true,
+  "usedBy": [
+   "math-foundations/lu-decomposition"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   8,
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "ManyMorningsLab",
+  "lines": 81,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/inference-by-sampling"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11,
+   6
+  ],
+  "font": [
+   14,
+   13,
+   14.5
   ]
  },
  {
@@ -4988,7 +7193,7 @@
  {
   "dir": "labs",
   "name": "MarginVsTruthLab",
-  "lines": 159,
+  "lines": 157,
   "client": true,
   "usedBy": [
    "support-vector-machines/does-a-wider-margin-help"
@@ -5025,6 +7230,90 @@
    19,
    11.5,
    12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "MassLab",
+  "lines": 105,
+  "client": true,
+  "usedBy": [
+   "math-foundations/random-variables"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 23,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   11
+  ],
+  "font": [
+   12.5,
+   12,
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "MatrixPowersLab",
+  "lines": 94,
+  "client": true,
+  "usedBy": [
+   "math-foundations/diagonalisation"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   11,
+   2
+  ],
+  "font": [
+   16,
+   14,
+   14.5
   ]
  },
  {
@@ -5199,12 +7488,51 @@
   "font": [
    11.5,
    15,
-   13,
+   11,
    17,
-   9,
+   10,
    12,
    14,
    12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "MeasureMergeLab",
+  "lines": 54,
+  "client": true,
+  "usedBy": [
+   "databases/warehouse-schemas"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -5250,6 +7578,44 @@
    10,
    11.5,
    18
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "MergeLab",
+  "lines": 80,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/merge-sort"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 6,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13,
+   16,
+   14.5
   ]
  },
  {
@@ -5696,6 +8062,49 @@
  },
  {
   "dir": "labs",
+  "name": "NaiveScoreLab",
+  "lines": 62,
+  "client": true,
+  "usedBy": [
+   "naive-bayes/by-hand"
+  ],
+  "firstTrack": "naive-bayes",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 19,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   8,
+   6,
+   11
+  ],
+  "font": [
+   14,
+   15,
+   12.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "NearestPostsLab",
   "lines": 135,
   "client": true,
@@ -5738,6 +8147,897 @@
    13.5,
    11.5,
    15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeighbourShapesLab",
+  "lines": 53,
+  "client": true,
+  "usedBy": [
+   "k-nearest-neighbors/by-hand"
+  ],
+  "firstTrack": "k-nearest-neighbors",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoAuditLab",
+  "lines": 60,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/integrity"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   12,
+   9
+  ],
+  "font": [
+   13.5,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoBoardLab",
+  "lines": 38,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/model-comparison"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [
+   12
+  ],
+  "font": [
+   14,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoCrowdLab",
+  "lines": 32,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/random-forest"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7
+  ],
+  "font": [
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoCutoffLab",
+  "lines": 56,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/operating-point"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 14,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   5
+  ],
+  "font": [
+   13.5,
+   13,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoDepthLab",
+  "lines": 45,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/decision-tree"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 14,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   12,
+   12.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoGatesLab",
+  "lines": 59,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/neo-field-guide"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 1,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13,
+   12.5,
+   14,
+   15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoKnownLab",
+  "lines": 35,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/limits"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   12,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoLookupLab",
+  "lines": 60,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/researching-the-field"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   6,
+   13
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoMapLab",
+  "lines": 44,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/interpretation"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoNarrowLab",
+  "lines": 43,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/separation"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   12,
+   12.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoPairsLab",
+  "lines": 51,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/redundancy"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10
+  ],
+  "font": [
+   12.5,
+   13,
+   12
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoPebblesLab",
+  "lines": 39,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/metrics"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [
+   7
+  ],
+  "font": [
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoPredictionSheet",
+  "lines": 68,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/research-questions",
+   "asteroid-hazard-capstone/hypotheses"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   3,
+   8
+  ],
+  "font": [
+   14.5,
+   13,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoRecordLab",
+  "lines": 55,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/the-plateau"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 1,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   14.5,
+   12,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoRematchLab",
+  "lines": 42,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/gradient-boosting"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [],
+  "font": [
+   14,
+   12,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoRowLab",
+  "lines": 54,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/first-look"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": true,
+  "radius": [
+   12
+  ],
+  "font": [
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoRuleLab",
+  "lines": 59,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/baselines"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoShapeLab",
+  "lines": 53,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/distributions"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   15,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoShuffleLab",
+  "lines": 39,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/interpretation"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   13
+  ],
+  "font": [
+   14.5,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoTriageLab",
+  "lines": 55,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/(index)"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 1,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   14
+  ],
+  "font": [
+   12.5,
+   14,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoVerdictLab",
+  "lines": 44,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/hypotheses"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   14
+  ],
+  "font": [
+   15.5,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "NeoWeightsLab",
+  "lines": 68,
+  "client": true,
+  "usedBy": [
+   "asteroid-hazard-capstone/logistic"
+  ],
+  "firstTrack": "asteroid-hazard-capstone",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   12.5
   ]
  },
  {
@@ -5968,6 +9268,49 @@
  },
  {
   "dir": "labs",
+  "name": "NormalLadderLab",
+  "lines": 94,
+  "client": true,
+  "usedBy": [
+   "databases/normal-forms"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10,
+   11,
+   8
+  ],
+  "font": [
+   14,
+   15,
+   14.5,
+   12.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "NormBallLab",
   "lines": 68,
   "client": true,
@@ -6190,6 +9533,84 @@
  },
  {
   "dir": "labs",
+  "name": "OnDeleteLab",
+  "lines": 87,
+  "client": true,
+  "usedBy": [
+   "databases/keys-and-null"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 6,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "OpponentLab",
+  "lines": 51,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/minimax"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "OutlierLab",
   "lines": 126,
   "client": true,
@@ -6315,6 +9736,43 @@
    12.5,
    11.5,
    13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "PartitionLab",
+  "lines": 88,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/quicksort"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   14.5
   ]
  },
  {
@@ -6546,6 +10004,46 @@
  },
  {
   "dir": "labs",
+  "name": "PipelineLab",
+  "lines": 87,
+  "client": true,
+  "usedBy": [
+   "building-environments/plan-parameterise-code-test-train",
+   "programming-and-algorithms/loops-and-comprehensions"
+  ],
+  "firstTrack": "building-environments",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7
+  ],
+  "font": [
+   13.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "PlattLab",
   "lines": 204,
   "client": true,
@@ -6583,6 +10081,46 @@
    10.5,
    9.5,
    9
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "PointerLab",
+  "lines": 139,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/linked-lists"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 6,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   16,
+   14.5,
+   15.5,
+   12.5
   ]
  },
  {
@@ -6728,7 +10266,7 @@
  {
   "dir": "labs",
   "name": "PowerIterationLab",
-  "lines": 118,
+  "lines": 62,
   "client": true,
   "usedBy": [
    "math-foundations/eigenvectors",
@@ -6744,31 +10282,24 @@
   "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 0,
+  "aria": 1,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 23,
+  "tokens": 9,
   "hit": false,
   "sourceNote": false,
   "presets": false,
-  "reset": true,
+  "reset": false,
   "play": false,
-  "own": true,
+  "own": false,
   "radius": [
-   16,
-   10
+   11
   ],
   "font": [
-   14,
-   10.5,
-   11,
-   11.5,
-   16,
-   10,
-   13
+   14.5
   ]
  },
  {
@@ -6813,6 +10344,88 @@
    10.5,
    11.5,
    16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "ProbeLab",
+  "lines": 83,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/hash-tables"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   5
+  ],
+  "font": [
+   13.5,
+   14.5,
+   13
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "ProductViewsLab",
+  "lines": 65,
+  "client": true,
+  "usedBy": [
+   "math-foundations/matrix-multiplication"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   8,
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
   ]
  },
  {
@@ -6943,6 +10556,86 @@
    14,
    12,
    12.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "QuadraticFormLab",
+  "lines": 111,
+  "client": true,
+  "usedBy": [
+   "math-foundations/spd-matrices"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 21,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   11
+  ],
+  "font": [
+   14.5,
+   17,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "QuantifierLab",
+  "lines": 56,
+  "client": true,
+  "usedBy": [
+   "databases/tuple-calculus"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -7159,7 +10852,7 @@
  {
   "dir": "labs",
   "name": "RegularizationLab",
-  "lines": 159,
+  "lines": 158,
   "client": true,
   "usedBy": [
    "linear-regression/regularization"
@@ -7196,6 +10889,46 @@
    14,
    12,
    11
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "RemainingWaitLab",
+  "lines": 64,
+  "client": true,
+  "usedBy": [
+   "math-foundations/uniform-and-exponential"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 18,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5,
+   13.5
   ]
  },
  {
@@ -7246,6 +10979,46 @@
  },
  {
   "dir": "labs",
+  "name": "RescaleLab",
+  "lines": 65,
+  "client": true,
+  "usedBy": [
+   "databases/types-and-scaling"
+  ],
+  "firstTrack": "databases",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 19,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "ResidualPatternLab",
   "lines": 62,
   "client": true,
@@ -7289,7 +11062,7 @@
  {
   "dir": "labs",
   "name": "ResidualsLab",
-  "lines": 96,
+  "lines": 95,
   "client": true,
   "usedBy": [
    "linear-regression/what-is-error"
@@ -7376,6 +11149,88 @@
    12.5,
    12,
    13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "ResolveLab",
+  "lines": 66,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/normal-forms-and-resolution"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   13,
+   12.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "RidgeCloudLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "regularized-regression/ridge-by-hand"
+  ],
+  "firstTrack": "regularized-regression",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 22,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   2,
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
   ]
  },
  {
@@ -7471,6 +11326,43 @@
  },
  {
   "dir": "labs",
+  "name": "RingLab",
+  "lines": 77,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/queues-and-deques"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "RocLab",
   "lines": 107,
   "client": true,
@@ -7514,6 +11406,47 @@
    12,
    12.5,
    16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "RowOpsLab",
+  "lines": 93,
+  "client": true,
+  "usedBy": [
+   "math-foundations/gaussian-elimination"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10,
+   11
+  ],
+  "font": [
+   14,
+   17,
+   14.5
   ]
  },
  {
@@ -7874,6 +11807,85 @@
  },
  {
   "dir": "labs",
+  "name": "SearchDialLab",
+  "lines": 74,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/greedy-and-a-star"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 13,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   17,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SearchTreeLab",
+  "lines": 81,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/binary-search-trees"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   5
+  ],
+  "font": [
+   13.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "SelectionLab",
   "lines": 372,
   "client": true,
@@ -8056,6 +12068,45 @@
  },
  {
   "dir": "labs",
+  "name": "ShadowLab",
+  "lines": 89,
+  "client": true,
+  "usedBy": [
+   "math-foundations/projections"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "ShapExplorerLab",
   "lines": 198,
   "client": true,
@@ -8196,6 +12247,48 @@
  },
  {
   "dir": "labs",
+  "name": "SignedAreasLab",
+  "lines": 69,
+  "client": true,
+  "usedBy": [
+   "math-foundations/independence"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 20,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   6,
+   11
+  ],
+  "font": [
+   14,
+   14.5,
+   13.5,
+   15
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "SilhouetteLab",
   "lines": 145,
   "client": true,
@@ -8289,6 +12382,44 @@
  },
  {
   "dir": "labs",
+  "name": "SkipLab",
+  "lines": 62,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/alpha-beta-pruning"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 4,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "SliceLab",
   "lines": 372,
   "client": true,
@@ -8329,6 +12460,89 @@
    10.5,
    11.5,
    16
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SlopeSignLab",
+  "lines": 67,
+  "client": true,
+  "usedBy": [
+   "math-foundations/maxima-and-minima"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SlotsLab",
+  "lines": 69,
+  "client": true,
+  "usedBy": [
+   "math-foundations/poisson"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   7,
+   3,
+   6,
+   11
+  ],
+  "font": [
+   13.5,
+   14.5,
+   14
   ]
  },
  {
@@ -8492,6 +12706,46 @@
    11.5,
    12.5,
    12
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SortPassLab",
+  "lines": 109,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/simple-sorts"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   5
+  ],
+  "font": [
+   13,
+   14.5,
+   13.5
   ]
  },
  {
@@ -8757,6 +13011,44 @@
  },
  {
   "dir": "labs",
+  "name": "SplitRejoinLab",
+  "lines": 93,
+  "client": true,
+  "usedBy": [
+   "databases/splitting-tables"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "StabilityLab",
   "lines": 148,
   "client": true,
@@ -8801,6 +13093,45 @@
  },
  {
   "dir": "labs",
+  "name": "StackYardLab",
+  "lines": 87,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/stacks"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13.5,
+   15.5,
+   17,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "StandardizeLab",
   "lines": 110,
   "client": true,
@@ -8840,6 +13171,48 @@
    11,
    10.5,
    15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "StarsBarsLab",
+  "lines": 102,
+  "client": true,
+  "usedBy": [
+   "math-foundations/shares-and-overlaps"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 2,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [
+   3,
+   9,
+   5
+  ],
+  "font": [
+   14,
+   17,
+   13.5
   ]
  },
  {
@@ -8934,6 +13307,45 @@
  },
  {
   "dir": "labs",
+  "name": "StringSliceLab",
+  "lines": 65,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/strings-and-slices"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 12,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   18,
+   15,
+   14.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "StudentTLab",
   "lines": 237,
   "client": true,
@@ -8975,6 +13387,85 @@
    10.5,
    11.5,
    17
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SubspaceLab",
+  "lines": 78,
+  "client": true,
+  "usedBy": [
+   "math-foundations/vectors"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 23,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   15.5,
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "SumOutLab",
+  "lines": 51,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/variable-elimination"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -9108,6 +13599,47 @@
  },
  {
   "dir": "labs",
+  "name": "TaylorLab",
+  "lines": 75,
+  "client": true,
+  "usedBy": [
+   "math-foundations/taylor-series"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 2,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11,
+   2
+  ],
+  "font": [
+   14.5,
+   13.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "TDvsMCLab",
   "lines": 190,
   "client": true,
@@ -9149,6 +13681,45 @@
    12,
    12.5,
    14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TellMeLab",
+  "lines": 44,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/bayesian-networks"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 3,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -9341,6 +13912,128 @@
  },
  {
   "dir": "labs",
+  "name": "TopoLab",
+  "lines": 78,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/topological-order"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 7,
+  "hit": false,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   13,
+   14.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TraceLab",
+  "lines": 168,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/(index)",
+   "programming-and-algorithms/arguments-and-errors",
+   "programming-and-algorithms/lists-sets-and-dictionaries",
+   "programming-and-algorithms/reading-recursion",
+   "programming-and-algorithms/scope-and-closures"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 23,
+  "hit": false,
+  "sourceNote": true,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": true,
+  "radius": [
+   12,
+   10
+  ],
+  "font": [
+   13,
+   14,
+   15.5,
+   12.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TrailLab",
+  "lines": 62,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/euler-trails"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 3,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 6,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "TransformationLab",
   "lines": 75,
   "client": true,
@@ -9381,6 +14074,322 @@
    14,
    12.5,
    12
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TreeCutLab",
+  "lines": 64,
+  "client": true,
+  "usedBy": [
+   "decision-trees/by-hand"
+  ],
+  "firstTrack": "decision-trees",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 18,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   15.5,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TreeShapeLab",
+  "lines": 84,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/binary-trees"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": true,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": true,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   15,
+   14,
+   14.5,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TreeWalkLab",
+  "lines": 95,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/tree-traversals"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 5,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   8
+  ],
+  "font": [
+   15,
+   14,
+   13.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TurnAxisLab",
+  "lines": 57,
+  "client": true,
+  "usedBy": [
+   "pca/by-hand"
+  ],
+  "firstTrack": "pca",
+  "sliders": 1,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 15,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   8,
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TurnOrFlipLab",
+  "lines": 116,
+  "client": true,
+  "usedBy": [
+   "math-foundations/orthogonal-matrices"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 14,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TwoColumnsLab",
+  "lines": 40,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/propositional-logic"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 5,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TwoGroupsLab",
+  "lines": 63,
+  "client": true,
+  "usedBy": [
+   "math-foundations/conditional-expectation"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 1,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 20,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   9,
+   3
+  ],
+  "font": [
+   14.5,
+   14
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "TwoStepsLab",
+  "lines": 61,
+  "client": true,
+  "usedBy": [
+   "k-means/by-hand"
+  ],
+  "firstTrack": "k-means",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 11,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14,
+   14.5
   ]
  },
  {
@@ -9512,6 +14521,45 @@
   "font": [
    11,
    11.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "UnknownLab",
+  "lines": 61,
+  "client": true,
+  "usedBy": [
+   "databases/sql-one-table"
+  ],
+  "firstTrack": "databases",
+  "sliders": 0,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 9,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   13.5,
+   14.5
   ]
  },
  {
@@ -9655,7 +14703,7 @@
  {
   "dir": "labs",
   "name": "VectorLab",
-  "lines": 100,
+  "lines": 111,
   "client": true,
   "usedBy": [
    "math-foundations/vectors"
@@ -9670,13 +14718,13 @@
   "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 0,
-  "keyboard": false,
+  "aria": 4,
+  "keyboard": true,
   "svg": true,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 27,
+  "tokens": 29,
   "hit": true,
   "sourceNote": false,
   "presets": false,
@@ -9689,10 +14737,51 @@
   ],
   "font": [
    14,
-   11.5,
-   12,
-   10.5,
+   13,
+   16,
    15
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "WaitingLab",
+  "lines": 81,
+  "client": true,
+  "usedBy": [
+   "math-foundations/expectation-and-variance"
+  ],
+  "firstTrack": "math-foundations",
+  "sliders": 0,
+  "buttons": 4,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": true,
+  "smil": false,
+  "reduced": false,
+  "aria": 3,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": true,
+  "own": false,
+  "radius": [
+   16,
+   14,
+   9
+  ],
+  "font": [
+   14.5,
+   15,
+   13.5
   ]
  },
  {
@@ -9881,6 +14970,86 @@
  },
  {
   "dir": "labs",
+  "name": "WhoLikesWhomLab",
+  "lines": 66,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/quantifiers"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 4,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   10,
+   11
+  ],
+  "font": [
+   14,
+   12.5,
+   19,
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "WidestStreetLab",
+  "lines": 69,
+  "client": true,
+  "usedBy": [
+   "support-vector-machines/by-hand"
+  ],
+  "firstTrack": "support-vector-machines",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 10,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   11
+  ],
+  "font": [
+   14.5
+  ]
+ },
+ {
+  "dir": "labs",
   "name": "WLSLab",
   "lines": 84,
   "client": true,
@@ -9921,6 +15090,89 @@
    14,
    12.5,
    12
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "WorkLab",
+  "lines": 76,
+  "client": true,
+  "usedBy": [
+   "programming-and-algorithms/growth-rates-and-recurrences"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 1,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": true,
+  "reset": true,
+  "play": false,
+  "own": false,
+  "radius": [
+   6
+  ],
+  "font": [
+   13.5,
+   17,
+   14,
+   12
+  ]
+ },
+ {
+  "dir": "labs",
+  "name": "WorldsLab",
+  "lines": 52,
+  "client": true,
+  "usedBy": [
+   "search-and-reasoning/models-and-entailment"
+  ],
+  "firstTrack": "search-and-reasoning",
+  "sliders": 0,
+  "buttons": 2,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 5,
+  "keyboard": false,
+  "svg": false,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 16,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   12,
+   11
+  ],
+  "font": [
+   14,
+   15,
+   13,
+   14.5
   ]
  },
  {
@@ -10346,7 +15598,8 @@
   "lines": 88,
   "client": true,
   "usedBy": [
-   "building-environments/plan-parameterise-code-test-train"
+   "building-environments/plan-parameterise-code-test-train",
+   "programming-and-algorithms/loops-and-comprehensions"
   ],
   "firstTrack": "building-environments",
   "sliders": 0,
@@ -11726,7 +16979,7 @@
  {
   "dir": "figures",
   "name": "FamilyGlyph",
-  "lines": 410,
+  "lines": 485,
   "client": false,
   "usedBy": [],
   "firstTrack": null,
@@ -11745,8 +16998,8 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 37,
-  "hit": false,
+  "tokens": 50,
+  "hit": true,
   "sourceNote": false,
   "presets": false,
   "reset": false,
@@ -11814,7 +17067,7 @@
   "canvas": false,
   "three": false,
   "hex": 3,
-  "tokens": 14,
+  "tokens": 15,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -11919,6 +17172,44 @@
    8.5,
    11.5,
    12.5
+  ]
+ },
+ {
+  "dir": "figures",
+  "name": "MergeLevels",
+  "lines": 48,
+  "client": false,
+  "usedBy": [
+   "programming-and-algorithms/merge-sort"
+  ],
+  "firstTrack": "programming-and-algorithms",
+  "sliders": 0,
+  "buttons": 0,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 2,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 8,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [],
+  "font": [
+   16,
+   14.5,
+   14
   ]
  },
  {
@@ -13371,6 +18662,47 @@
    13,
    12.5,
    13.5
+  ]
+ },
+ {
+  "dir": "capstone",
+  "name": "neo",
+  "lines": 136,
+  "client": true,
+  "usedBy": [],
+  "firstTrack": null,
+  "sliders": 1,
+  "buttons": 1,
+  "drag": false,
+  "hover": false,
+  "raf": false,
+  "timer": false,
+  "cssAnim": false,
+  "smil": false,
+  "reduced": false,
+  "aria": 7,
+  "keyboard": false,
+  "svg": true,
+  "canvas": false,
+  "three": false,
+  "hex": 0,
+  "tokens": 17,
+  "hit": false,
+  "sourceNote": false,
+  "presets": false,
+  "reset": false,
+  "play": false,
+  "own": false,
+  "radius": [
+   12
+  ],
+  "font": [
+   14,
+   13,
+   25,
+   12.5,
+   14.5,
+   12
   ]
  },
  {

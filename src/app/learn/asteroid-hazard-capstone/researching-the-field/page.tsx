@@ -1,10 +1,12 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
+import { NeoLookupLab } from "@/components/labs/NeoLookupLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
 
 export const metadata = {
   title: "Researching an unfamiliar field — Manifold",
   description:
-    "The transferable first move on any dataset from a field you don't know: a five-step domain-research routine — provenance, the data dictionary, the target's official definition, plausibility, and the honest list of unknowns — before a single plot.",
+    "Ten minutes before you open a file from a field you don't know: which lookups are worth the time? A five-step routine that works on any dataset, starting with who made it and ending with a list of what you still don't know.",
 };
 
 const SPACE = "var(--c-space)";
@@ -15,83 +17,58 @@ export default function ResearchingTheFieldPage() {
       <LessonHeader
         chips={["Capstone", "Act 1 · Frame the field"]}
         title={<>Researching an unfamiliar field</>}
-        intro={<>
-          You&rsquo;ve been handed a table of asteroid data. You are not an astronomer. That is completely normal —
-          most real projects start in a field you don&rsquo;t know. The skill isn&rsquo;t knowing the field; it&rsquo;s
-          having a <em>routine</em> for getting oriented fast without fooling yourself.
-        </>}
+        intro={<>Someone hands you a table about asteroids, and you’re not an astronomer. That’s normal. Most projects start in a field you don’t know, and there’s a routine for it.</>}
       />
 
       <div className="lesson">
         <AnalystQuestion>
-          You&rsquo;ve been handed data from a field you know nothing about. Before a single plot — how do you get
-          oriented, and how do you avoid confidently fooling yourself?
+          You’ve been handed data from a field you know nothing about. What do you look up before you open it?
         </AnalystQuestion>
 
-        <h2>You don&rsquo;t need to become an expert</h2>
+        <h2>You have ten minutes</h2>
         <p>
-          You need a <strong>working model</strong>: enough to read every column, know exactly how the target is
-          defined, and trust your own sanity checks. That&rsquo;s it. Chasing a domain PhD is procrastination; the
-          fast, reliable path is a fixed routine you run on <em>every</em> new dataset.
+          There’s a meeting soon, and you haven’t opened the file. Four traps are waiting in it. A good lookup takes a
+          trap away before you ever step on it, and a pleasant one just takes time.
         </p>
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Spend your ten minutes, then open the file and see which traps are left. Can you get rid of three?</>}
+          insight={<>The four minutes on how the label is decided are the best value on the list. Everything else in this project follows from that definition. You can’t clear all four traps in ten minutes, and that’s real life too. The one you left will turn up in the next act or two, and you’ll know it when you see it.</>}
+        >
+          <NeoLookupLab />
+        </LabFrame>
 
-        <h2>The five-step domain-research routine</h2>
-        <p>This is the part to memorise — it transfers to any dataset, in any field:</p>
+        <h2>The routine, for any field</h2>
+        <p>You don’t need to become an expert. You need a working model of the field, and these five steps build one:</p>
         <ol style={ol}>
-          <li>
-            <strong>Provenance — who made this, when, and why?</strong> A dataset is an argument someone assembled for
-            a purpose. Knowing the collector&rsquo;s goal reveals their blind spots and biases. Search the source, the
-            collection method, and the date it was cut.
-          </li>
-          <li>
-            <strong>The data dictionary — the official meaning and units of every column.</strong> Never guess from a
-            column name. Is a distance in kilometres or astronomical units? A speed in km/h or km/s? A wrong unit
-            assumption silently corrupts everything downstream.
-          </li>
-          <li>
-            <strong>The target&rsquo;s official definition — how is the label actually assigned?</strong> This is the
-            most important step and the most skipped. If a feature is <em>used to define</em> the label, then using it
-            to predict the label is leakage — you&rsquo;re just re-deriving the definition and calling it a model.
-          </li>
-          <li>
-            <strong>Plausibility — look up typical real-world ranges.</strong> Do your numbers agree with reality? If a
-            &ldquo;human age&rdquo; column has values of 300, or a probability is 1.4, the problem is your data, not the
-            world.
-          </li>
-          <li>
-            <strong>Write down the unknowns.</strong> An explicit list of assumptions and gaps. Naming what you
-            don&rsquo;t know is a professional skill, not an admission of weakness — it&rsquo;s what stops an unknown
-            from becoming a silent bug.
-          </li>
+          <li><strong>Who made this, and why?</strong> A dataset is collected for a purpose. Knowing the purpose tells you what the collector didn’t care about.</li>
+          <li><strong>What does each column mean, in which units?</strong> Never guess from a name. A wrong unit doesn’t raise an error. It just makes everything after it wrong.</li>
+          <li><strong>How is the label decided?</strong> The most important step, and the one most people skip. If a column was used to <em>make</em> the label, predicting the label from it isn’t clever. You’re reading the answer back.</li>
+          <li><strong>What would normal look like?</strong> Look up typical values. If a column of ages has a 300 in it, the problem is the data, not the world.</li>
+          <li><strong>What don’t you know?</strong> Write it down. An unknown on a list is a question. An unknown in your head becomes a bug.</li>
         </ol>
 
-        <Callout color={SPACE} title={<>How a senior thinks, before touching the file</>}>
-          They don&rsquo;t open the CSV first. They open a search engine and ask{" "}
-          <em>&ldquo;what makes an asteroid &lsquo;potentially hazardous&rsquo; — NASA definition&rdquo;</em>. Because
-          the target&rsquo;s definition (step 3) governs which features are real predictive work and which are just the
-          definition in disguise. Ten minutes here saves ten hours of confused modelling later.
+        <Callout color={SPACE} title={<>What a senior does first</>}>
+          They don’t open the CSV. They search for “what makes an asteroid potentially hazardous”. Step 3 decides which
+          columns are honest work and which are the answer in disguise, and it takes four minutes.
         </Callout>
 
-        <h2>Doing it on our data</h2>
+        <h2>Doing it here</h2>
         <p>
-          Running the routine on this dataset: the source is <strong>NASA</strong>&rsquo;s Center for Near-Earth Object
-          Studies (published to Kaggle as <code>neo_v2.csv</code>). Each row is a recorded <em>close approach</em> of a
-          near-Earth object. The target, <code>hazardous</code>, is NASA&rsquo;s official{" "}
-          <strong>&ldquo;potentially hazardous&rdquo;</strong> designation — which, crucially, has a precise published
-          definition we&rsquo;ll pin down on the next page. We&rsquo;ll confirm every column&rsquo;s units there too,
-          and we&rsquo;ll immediately find that one part of the target&rsquo;s definition is sitting right in our
-          feature list — and another part is missing entirely. That single fact will shape the whole project.
+          The file comes from NASA’s Center for Near-Earth Object Studies, by way of Kaggle. Each row is one recorded
+          pass of an asteroid near Earth. The label, <code>hazardous</code>, is NASA’s official “potentially hazardous”
+          flag, and it has a published definition. The next page reads that definition word by word, and half of it turns
+          out to be sitting in the columns.
         </p>
 
         <TransferBox>
-          Whatever your next dataset is — customer churn, tumour scans, loan defaults — run these five steps{" "}
-          <em>before</em> any chart. The one that saves careers is step 3: <strong>how is the label defined?</strong>{" "}
-          Half of all &ldquo;too good to be true&rdquo; models are just a feature that encodes the answer.
+          Take the next dataset you’re handed, whatever it’s about, and answer step 3 first: <strong>how was this label
+          decided, and by whom?</strong> Many models that are too good to be true are a column that already knew.
         </TransferBox>
 
         <PlaybookRule n={1}>
-          Before forming opinions, research the domain: <strong>provenance → data dictionary → the target&rsquo;s
-          official definition → plausibility of ranges → a written list of unknowns.</strong>
+          <strong>Research before you open the file.</strong> Who made it, what each column means, how the label is
+          decided, what normal looks like, and what you don’t know.
         </PlaybookRule>
 
         <PrevNext
@@ -103,4 +80,4 @@ export default function ResearchingTheFieldPage() {
   );
 }
 
-const ol: React.CSSProperties = { margin: "0 0 14px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.9 };
+const ol: React.CSSProperties = { margin: "0 0 14px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.75 };

@@ -55,7 +55,7 @@ export default function CaseMedicalScreeningPage() {
           insight={<>Lowering the threshold trades precision for recall — and for screening that&rsquo;s exactly right: every
             extra false positive is one more confirmatory test, while every avoided false negative might be a life. The
             &ldquo;best&rdquo; cutoff here is deliberately far from 0.5, chosen by the asymmetry of the costs, precisely the
-            <M>{String.raw`\;t^\* = C_{fp}/(C_{fp}+C_{fn})`}</M> logic with a very large <M>{String.raw`C_{fn}`}</M>.</>}
+            <M>{String.raw`\;t^* = C_{fp}/(C_{fp}+C_{fn})`}</M> logic with a very large <M>{String.raw`C_{fn}`}</M>.</>}
         >
           <ThresholdLab />
         </LabFrame>

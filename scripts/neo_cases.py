@@ -8,10 +8,10 @@ Honest-numbers doctrine (PROJECT.md §11): every figure the capstone pages print
 comes from this script. Run: `python scripts/neo_cases.py`. Deterministic (RS=0),
 sklearn 1.8 / numpy / pandas. No internet needed.
 
-The capstone's spine (see docs/neo-capstone-plan.md): a naive "is it big?" rule
-looks brilliant on ROC-AUC but collapses on PR-AUC; the real work is honest
-metrics + a GROUPED-by-id split (the same object recurs across rows) plus the
-bounded, genuine lift a model wrings from velocity + miss-distance.
+This script covers the FLYBY-level half (acts 1 to 5, up to the plateau). Everything after
+that is per asteroid and lives in neo_labs.py; the pages' own cells are run by neo_regen.py.
+December 2026: the 0.48 this file ends on was long published as "the ceiling of the data". It is
+the ceiling of a single flyby. One more column, the asteroid's closest pass on record, gives 0.71.
 """
 
 from pathlib import Path
@@ -159,7 +159,7 @@ for d in (1, 2, 3, 4, 6, 8, 12, 20, None):
 h1("8 · Random-forest impurity importances (grouped split)")
 for f, imp in zip(FEATURES, rf_grp.feature_importances_):
     print(f"  {f:20} {imp:.3f}")
-print("  (caveat: impurity importance is biased toward high-cardinality features)")
+print("  (caveat: fully grown trees hand out credit for memorising; a random column gets 0.10. See neo_labs.py, learned())")
 
 # ---------------------------------------------------------------- Section 9
 h1("9 · Permutation importance (unbiased; drop in PR-AUC on grouped test)")

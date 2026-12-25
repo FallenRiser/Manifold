@@ -89,7 +89,7 @@ export function ShapExplorerLab() {
           const x1 = sx(cums[i + 1]);
           const pos = v >= 0;
           return (
-            <g key={label} opacity={revealed ? 1 : 0.28}>
+            <g key={label} opacity={revealed ? 1 : 0.75}>
               <text x={PAD_L - 8} y={y + ROW_H / 2 + 3.5} fontSize={10.5} fill={revealed ? "var(--muted)" : "var(--faint)"} textAnchor="end">
                 {label}
               </text>

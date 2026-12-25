@@ -43,7 +43,7 @@ export function ModelSliderLab() {
         {/* ghost: best fit line */}
         <line x1={px(0.5)} y1={py(OLS_M * 0.5 + OLS_B)} x2={px(12.5)} y2={py(OLS_M * 12.5 + OLS_B)}
           stroke="var(--good)" strokeWidth={1.3} strokeOpacity={0.4} strokeDasharray="4 3" />
-        <text x={X1 - 5} y={py(OLS_M * 12.5 + OLS_B) - 5} fontSize={9.5} fill="var(--good)" fillOpacity={0.55} textAnchor="end">best fit</text>
+        <text x={X1 - 5} y={py(OLS_M * 12.5 + OLS_B) - 5} fontSize={9.5} fill="var(--good)" textAnchor="end">best fit</text>
 
         {/* user line */}
         <line x1={px(0.5)} y1={py(m * 0.5 + b)} x2={px(12.5)} y2={py(m * 12.5 + b)}

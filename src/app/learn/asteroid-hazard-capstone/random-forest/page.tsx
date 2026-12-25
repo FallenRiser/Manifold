@@ -1,13 +1,18 @@
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { NeoCrowdLab } from "@/components/labs/NeoCrowdLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_MODEL_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
-  title: "Random forest — averaging away the variance — Manifold",
+  title: "Random forest: ask three hundred trees — Manifold",
   description:
-    "A single tree is high-variance; a forest averages hundreds of decorrelated trees to cut that variance without adding bias. On the honest grouped split it lifts PR-AUC to 0.478 — the best model so far, and a real +0.043 over the tuned tree. The random-split 0.566 was leakage, and we don't count it.",
+    "Take trees that memorise, each scoring 0.21 on its own, and average three hundred of them. Watch the map settle and the score more than double. Then ask the forest what it used, and don't quite believe the answer.",
 };
 
 const SPACE = "var(--c-space)";
@@ -17,86 +22,74 @@ export default function RandomForestPage() {
     <article>
       <LessonHeader
         chips={["Capstone", "Act 5 · Model, rung by rung"]}
-        title={<>Random forest — averaging away the variance</>}
-        intro={<>
-          The single tree bent to reach 0.435, but a single tree is fragile — resample the data and you get a
-          noticeably different tree. A random forest keeps the flexibility and attacks the fragility directly, by growing
-          hundreds of deliberately different trees and averaging their votes.
-        </>}
+        title={<>Random forest: ask three hundred trees</>}
+        intro={<>The last page said that a tree with no depth limit is useless. Now take three hundred of exactly those, and let them vote.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          Does averaging many flexible models add <em>real, honest</em> lift — or just a bigger, more confident version
-          of the same overfitting?
-        </AnalystQuestion>
+        <AnalystQuestion>Does averaging many flexible models give a real gain, or the same mistakes with more confidence?</AnalystQuestion>
 
         <ModelAnatomy
           accent={SPACE}
-          form={<>average the votes of many trees, each grown deep on a bootstrap sample</>}
-          loss={<>each tree greedy on Gini; the forest reduces <em>variance</em> by averaging</>}
-          optimiser={<>embarrassingly parallel — grow trees independently</>}
+          form={<>the average vote of many fully grown trees</>}
+          loss={<>each tree cuts for the purest boxes. The average is what tames them</>}
+          optimiser={<>every tree gets its own random sample of rows and picks from random features at each cut</>}
         />
 
-        <h2>The move: reduce variance without adding bias</h2>
+        <h2>Wrong in different directions</h2>
         <p>
-          The tree&rsquo;s problem was variance: high capacity fit to one particular training sample. Averaging is the
-          classic cure — the mean of many noisy-but-unbiased estimates is far less noisy. A forest makes its trees
-          <em>differ</em> on purpose (each sees a bootstrap resample, and each split considers only a random subset of
-          features) so their errors are less correlated, and averaging cancels more of them. Crucially, each tree stays
-          low-bias (grown deep), so averaging cuts variance <em>without</em> trading away the signal the single tree
-          found.
+          A fully grown tree is right about the broad pattern and wrong about the details, because it has memorised its own
+          rows. If you show each tree a different random sample, they memorise <em>different</em> details. Average them, and
+          the details cancel while the pattern stays.
         </p>
-        <CodeBlock fromScratch={code} />
-        <CodeOutput>{`random forest (300 trees, balanced) — grouped split
-  ROC-AUC : 0.905
-  PR-AUC  : 0.478        <- best so far
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>One fully grown tree scores about 0.21, worse than the size rule. What do three hundred of them score together?</>}
+          options={["About 0.21. Averaging nonsense gives nonsense", "About 0.35, still behind the depth-8 tree", "About 0.48, the best so far"]}
+          nudge="Locked in. Add the trees."
+        />
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Add trees and watch the splinters. When does the map stop changing? Does the score stop at the same place?</>}
+          insight={<>Ten trees do most of the work, thirty are nearly there, and from a hundred to three hundred you gain 0.002. A forest doesn’t overfit when you add trees. It just runs out of disagreement to average away.</>}
+        >
+          <NeoCrowdLab />
+        </LabFrame>
 
-for comparison, on the HONEST grouped harness:
-  size rule      0.289
-  logistic       0.309
-  tuned tree     0.435
-  random forest  0.478   (+0.043 over the tree)`}</CodeOutput>
+        <h2>Run a small one</h2>
+        <p>
+          Three hundred trees would keep your browser busy for minutes, so this cell grows thirty. The rest of the act uses
+          the full forest, which gets <strong>0.478</strong>.
+        </p>
+        <CodeBlock fromScratch={codeForest} setup={NEO_MODEL_SETUP} />
+        <CodeOutput>{outForest}</CodeOutput>
 
-        <Callout color={SPACE} title={<>Real lift — and the number we refuse to quote</>}>
-          0.478 is the best yet: <strong>+0.043</strong> over the tuned tree and <strong>+0.189</strong> over the size
-          rule — averaging bought a genuine improvement. But recall Act 4: the <em>same</em> forest scored{" "}
-          <strong>0.566</strong> under a random split. That 0.088 was pure object-memorisation leaking across the split,
-          and we do not count it. The discipline of the locked harness is what lets us report 0.478 as real and discard
-          0.566 as a mirage — the number a less careful analyst would have proudly shipped.
+        <Callout color={SPACE} title={<>Remember which number is real</>}>
+          On the leaky split, this forest got 0.566. If you’d kept that split, this is the page where you’d have opened the
+          champagne.
         </Callout>
 
-        <h2>A first look at what it used — with a warning</h2>
+        <h2>What did it use? Careful</h2>
         <p>
-          A forest can report which features it leaned on. It&rsquo;s a useful sanity check, but the default
-          (impurity-based) version comes with a bias we must name.
+          The last three lines come from the forest itself: how much each feature helped to clean up its boxes. Size leads,
+          which is good. But then it puts <strong>speed above distance</strong>. That’s the opposite of what you found in act
+          3, and the opposite of what logistic regression said.
         </p>
-        <CodeBlock fromScratch={code2} />
-        <CodeOutput>{`impurity importances
-  absolute_magnitude   0.642     <- size dominates, as expected
-  relative_velocity    0.195
-  miss_distance        0.163`}</CodeOutput>
         <p>
-          Size dominating (0.642) is reassuring — it matches everything we know. But notice the forest ranks{" "}
-          <code>relative_velocity</code> (0.195) <em>above</em> <code>miss_distance</code> (0.163), the opposite of the
-          conditional-AUC finding in Act 3. That&rsquo;s not necessarily the model disagreeing with reality; it&rsquo;s a
-          known <strong>bias of impurity importance toward high-cardinality features</strong> — velocity takes many more
-          distinct values than miss distance, giving it more chances to be chosen for a split. We flag the discrepancy
-          now and resolve it properly with a less biased method (permutation importance) when we interpret the final
-          model in Act 6. For now: trust the forest&rsquo;s <em>score</em>, hold its <em>importances</em> loosely.
+          Two witnesses against one. Is the forest seeing something the others can’t, or is it the way it counts? Don’t
+          decide yet. There’s a neat experiment for this in act 6.
         </p>
 
+        <Backlinks label="Go deeper" items={[{ href: "/learn/random-forests", label: "Bagging & random forests" }, { href: "/learn/random-forests/feature-importance", label: "Feature importance in a forest" }]} />
+
         <TransferBox>
-          When a single flexible model is high-variance, bagging it into an ensemble is a reliable, low-risk lift — and
-          it needs almost no tuning. But always re-confirm the gain on the honest harness (a forest is exactly the model
-          type that leakage flatters most), and treat built-in feature importances with suspicion, especially with
-          mixed-cardinality features. A convenient explanation is not automatically a correct one.
+          If one flexible model is nervous, average many of them before you try anything clever. Then check the gain on the
+          honest split, because this is just the kind of model that profits from a leak.
         </TransferBox>
 
         <PlaybookRule n={15}>
-          Bag a high-variance model into an <strong>ensemble to cut variance</strong>, then <strong>re-confirm the lift
-          on the honest harness</strong> — the flexible models are the ones leakage flatters, so an ensemble&rsquo;s gain
-          must be checked, not assumed.
+          <strong>Average nervous models.</strong> Confirm the gain on the honest split, and treat a model’s own story about
+          itself as one witness, not as proof.
         </PlaybookRule>
 
         <PrevNext
@@ -108,14 +101,19 @@ for comparison, on the HONEST grouped harness:
   );
 }
 
-const code = `from sklearn.ensemble import RandomForestClassifier
+const codeForest = `from sklearn.ensemble import RandomForestClassifier
 
-rf = RandomForestClassifier(n_estimators=300, class_weight="balanced",
-                            n_jobs=-1, random_state=0).fit(Xtr, ytr)
+forest = RandomForestClassifier(n_estimators=30, class_weight="balanced", random_state=0)
+forest.fit(X_train, y_train)
+scores = forest.predict_proba(X_test)[:, 1]
+print("30 trees, PR-AUC:", round(average_precision_score(y_test, scores), 3))
 
-p = rf.predict_proba(Xte)[:, 1]
-print("ROC-AUC:", roc_auc_score(yte, p))
-print("PR-AUC :", average_precision_score(yte, p))`;
+print("what it says it used:")
+for name, share in zip(features, forest.feature_importances_):
+    print(f"  {name:19} {share:.2f}")`;
 
-const code2 = `for f, imp in zip(features, rf.feature_importances_):
-    print(f, round(imp, 3))`;
+const outForest = `30 trees, PR-AUC: 0.463
+what it says it used:
+  absolute_magnitude  0.65
+  relative_velocity   0.19
+  miss_distance       0.16`;

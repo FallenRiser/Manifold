@@ -1,12 +1,17 @@
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { NeoRowLab } from "@/components/labs/NeoRowLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
   title: "Load & look: what is one row? — Manifold",
   description:
-    "The first-five-minutes routine on any new table: shape, dtypes, a few real rows, missingness — and the one question that reframes the whole project: what does a single row actually represent? For NEO, a row is one close approach, not one asteroid.",
+    "The first five minutes with a new table: its shape, its types, a few real rows, the holes. Then the question that decides everything later: what is one row? Sort thirteen real rows and find out.",
 };
 
 const SPACE = "var(--c-space)";
@@ -17,103 +22,63 @@ export default function FirstLookPage() {
       <LessonHeader
         chips={["Capstone", "Act 2 · First contact"]}
         title={<>Load &amp; look: what is one row?</>}
-        intro={<>
-          Before any cleaning, plotting, or modelling, spend five disciplined minutes just <em>meeting</em> the data.
-          The goal is not analysis — it&rsquo;s orientation: how big is it, what type is each column, what do a few real
-          rows look like, and — the question that quietly decides everything later — <em>what is one row?</em>
-        </>}
+        intro={<>Five minutes to meet the data. Four quick looks that everyone does, and one question that most people skip and then pay for.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          I&rsquo;ve just loaded a table I&rsquo;ve never seen. What are the first things I look at — and what does a
-          single row actually represent?
-        </AnalystQuestion>
+        <AnalystQuestion>I’ve just loaded a table I’ve never seen. What do I look at first, and what does one row stand for?</AnalystQuestion>
 
-        <h2>The first-five-minutes routine</h2>
+        <h2>Four quick looks</h2>
         <p>
-          Every practitioner has a reflex sequence for a fresh table, and it&rsquo;s always the same four moves. None of
-          them is clever; skipping them is how people waste a week modelling a misunderstanding.
+          <strong>Shape</strong>: how much is there? <strong>Types</strong>: is each column what it says it is?{" "}
+          <strong>Holes</strong>: what’s missing? <strong>A few real rows</strong>: numbers you can point at. Press Run.
+          The whole file comes along, and you can change the code.
         </p>
-        <ol style={ol}>
-          <li><strong>Shape.</strong> How many rows and columns? Big enough to hold out a real test set, small enough to fit in memory?</li>
-          <li><strong>Dtypes.</strong> What is each column — number, category, date, free text? Wrong types are the commonest silent bug.</li>
-          <li><strong>Head.</strong> Look at a handful of <em>actual</em> rows. Summary stats hide what eyeballing five rows reveals in a second.</li>
-          <li><strong>Missingness.</strong> Where are the holes? Their <em>pattern</em> often tells you how the data was collected.</li>
-        </ol>
-
-        <CodeBlock fromScratch={code} />
-        <CodeOutput>{`shape: (90836, 10)
-
-columns & dtypes
-  id                    int64
-  name                 object
-  est_diameter_min    float64
-  est_diameter_max    float64
-  relative_velocity   float64
-  miss_distance       float64
-  orbiting_body        object
-  sentry_object          bool
-  absolute_magnitude  float64
-  hazardous              bool
-
-missing values per column: 0   (none, anywhere)
-
-first rows
-   id        absolute_magnitude  relative_velocity  miss_distance  hazardous
-   2162117   16.73               13569.25           5.483e+07      False
-   2277475   20.00               73588.73           6.143e+07      True`}</CodeOutput>
-
+        <CodeBlock fromScratch={codeLook} setup={NEO_SETUP} />
+        <CodeOutput>{outLook}</CodeOutput>
         <p>
-          Clean on the surface: ~91k rows, ten columns, no missing values, sensible types. A relief — and a small
-          warning. &ldquo;No missing values&rdquo; on real-world data is unusual enough that it should make you ask{" "}
-          <em>who cleaned this, and what did they drop?</em> rather than simply trust it. We&rsquo;ll come back to that
-          instinct in the integrity audit.
+          It’s tidy. Not one hole in 90,836 rows, which is unusual enough to be a small warning. Real data has gaps, so
+          somebody cleaned this before you got it. What did they throw away? Put it on the list of things you don’t know.
         </p>
 
-        <h2>The question that reframes everything: what is one row?</h2>
+        <h2>The fifth look: what is one row?</h2>
         <p>
-          This is the single most important question of the first five minutes, and the one beginners skip. A table of
-          numbers <em>looks</em> like &ldquo;one row = one thing,&rdquo; but you have to <strong>verify</strong> what the
-          thing is. Here, is a row one <em>asteroid</em>, or one <em>event</em>? The <code>id</code> column decides it —
-          so we ask whether ids repeat, and if they do, what changes between an object&rsquo;s rows.
+          A table of asteroids <em>looks</em> as if one row is one asteroid. Don’t assume it. Here are thirteen real rows
+          to check it on.
         </p>
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Guess how many asteroids you’re looking at, then sort by id. After that, test the four columns: which ones stay the same inside an asteroid?</>}
+          insight={<>Size and the hazard flag belong to the rock. Speed and distance belong to the flyby. The label sits at one level and half of your features at another. Hold on to that, because it comes back twice, and once it’s going to hurt.</>}
+        >
+          <NeoRowLab />
+        </LabFrame>
 
-        <CodeBlock fromScratch={code2} />
-        <CodeOutput>{`rows                    : 90,836
-unique ids              : 27,423        <- far fewer than rows: ids repeat
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>Now the whole file: 90,836 rows. How many different asteroids?</>}
+          options={["About 90,000", "About 60,000", "About 27,000", "About 5,000"]}
+          nudge="Locked in. The next cell counts them, and tests the columns on every asteroid."
+        />
+        <CodeBlock fromScratch={codeRow} setup={NEO_SETUP} />
+        <CodeOutput>{outRow}</CodeOutput>
 
-within a single id, how many distinct values?
-  hazardous  varies in  : 0 ids         <- label is fixed per object
-  absolute_magnitude    : 0 ids         <- size is fixed per object
-  relative_velocity     : 15,902 ids    <- speed CHANGES between rows!`}</CodeOutput>
-
-        <Callout color={SPACE} title={<>A row is one close approach, not one asteroid</>}>
-          The counts settle it. There are only <strong>27,423 objects</strong> behind <strong>90,836 rows</strong>, and
-          within a single object the label and the size never change — but the <em>velocity</em> changes across{" "}
-          15,902 objects. So a row is <strong>one flyby</strong>: the same asteroid recurs, carrying its fixed size and
-          label, but a different approach geometry each time. That single sentence reshapes the project: the target is a
-          property of the <em>object</em>, while some features are properties of the <em>event</em>. Any honest test set
-          must therefore split by object, not by row — a trap we&rsquo;ll spring deliberately two pages from now.
+        <Callout color={SPACE} title={<>One row is one flyby</>}>
+          27,423 asteroids stand behind 90,836 rows. The flag and the size never change inside an asteroid, in the whole
+          file. The speed and the distance change almost every time. So the thing we want to predict is a fact about a{" "}
+          <em>rock</em>, and we’ve been given a list of <em>events</em>.
         </Callout>
 
-        <p>
-          Notice what just happened: four boring commands and one pointed question turned &ldquo;a clean table&rdquo;
-          into a precise mental model of the data-generating process. That model — not the numbers — is what makes every
-          later decision defensible.
-        </p>
+        <Backlinks label="Go deeper" items={[{ href: "/learn/data-workflow/the-unit-of-analysis", label: "What is one row?" }]} />
 
         <TransferBox>
-          On any new dataset, before you touch a model, answer <em>&ldquo;what is one row?&rdquo;</em> out loud. Is it
-          one customer or one transaction? One patient or one visit? One sensor or one reading? If the unit of a row is
-          not the unit of your prediction — or if the same entity spans many rows — you have a grouping problem to
-          handle before you split, every single time.
+          Say it out loud on your next dataset: is one row a customer or a purchase? A patient or a visit? A machine or a
+          reading? If the row isn’t the thing you’re predicting about, everything after this needs more care.
         </TransferBox>
 
         <PlaybookRule n={4}>
-          Meet the data in five minutes — <strong>shape, dtypes, head, missingness</strong> — then answer{" "}
-          <strong>&ldquo;what is one row?&rdquo;</strong> Verify whether one entity spans many rows; it decides how you
-          must split later.
+          <strong>Look at shape, types, holes and a few rows, then ask what one row is.</strong> Check it. Does the thing
+          you’re predicting about fill more than one row?
         </PlaybookRule>
 
         <PrevNext
@@ -125,20 +90,48 @@ within a single id, how many distinct values?
   );
 }
 
-const code = `import pandas as pd
-
-df = pd.read_csv("neo_v2.csv")
+const codeLook = `df = pd.read_csv("neo_v2.csv")
 
 print("shape:", df.shape)
-print(df.dtypes)                     # what is each column?
-print(df.isna().sum().sum(), "missing cells")
-print(df.head())                     # look at real rows`;
+print("missing cells:", df.isna().sum().sum())
+print()
+print(df.dtypes)
+print()
+print(df[["id", "absolute_magnitude", "relative_velocity", "hazardous"]].head(3))`;
 
-const code2 = `# what is one row? ask whether ids repeat, and what varies within an id
-print("rows:", len(df), " unique ids:", df["id"].nunique())
+const outLook = `shape: (90836, 10)
+missing cells: 0
 
-for col in ["hazardous", "absolute_magnitude", "relative_velocity"]:
-    varies = (df.groupby("id")[col].nunique() > 1).sum()
-    print(f"{col:20} varies within {varies} ids")`;
+id                      int64
+name                   object
+est_diameter_min      float64
+est_diameter_max      float64
+relative_velocity     float64
+miss_distance         float64
+orbiting_body          object
+sentry_object            bool
+absolute_magnitude    float64
+hazardous                bool
+dtype: object
 
-const ol: React.CSSProperties = { margin: "0 0 16px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.9 };
+        id  absolute_magnitude  relative_velocity  hazardous
+0  2162635               16.73       13569.249224      False
+1  2277475               20.00       73588.726663       True
+2  2512244               17.83      114258.692129      False`;
+
+const codeRow = `print("rows     :", len(df))
+print("asteroids:", df["id"].nunique())
+print()
+
+by_rock = df.groupby("id")
+for col in ["hazardous", "absolute_magnitude", "relative_velocity", "miss_distance"]:
+    changes = (by_rock[col].nunique() > 1).sum()
+    print(f"{col:19} changes inside {changes:6,} asteroids")`;
+
+const outRow = `rows     : 90836
+asteroids: 27423
+
+hazardous           changes inside      0 asteroids
+absolute_magnitude  changes inside      0 asteroids
+relative_velocity   changes inside 15,902 asteroids
+miss_distance       changes inside 15,902 asteroids`;

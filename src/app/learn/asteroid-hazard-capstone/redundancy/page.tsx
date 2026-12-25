@@ -1,13 +1,19 @@
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { M } from "@/components/Math";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Quiz } from "@/components/Quiz";
+import { NeoPairsLab } from "@/components/labs/NeoPairsLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
   title: "Redundancy: one feature in disguise — Manifold",
   description:
-    "Correlate everything, then read the extremes: a correlation of exactly ±1 or a perfectly constant ratio means two columns carry the same information. On NEO, the two diameter columns and absolute magnitude are one feature wearing three hats — corr −1.000, ratio exactly sqrt(5).",
+    "Three of the size columns are the same column. A plain correlation of −0.56 hides it completely; on a log scale it is exactly −1. Hunt through the pairs and find out why.",
 };
 
 const SPACE = "var(--c-space)";
@@ -18,92 +24,81 @@ export default function RedundancyPage() {
       <LessonHeader
         chips={["Capstone", "Act 2 · First contact"]}
         title={<>Redundancy: one feature in disguise</>}
-        intro={<>
-          Ten columns does not mean ten pieces of information. Some columns are copies, rescalings, or exact formulas of
-          others — new names for old facts. Finding them takes one correlation matrix and the discipline to read its
-          extremes literally.
-        </>}
+        intro={<>Five number columns are left. That doesn’t mean five pieces of information. Some columns are another column wearing a hat.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          Are any of my features secretly the <em>same</em> feature — a copy, a rescaling, or a deterministic formula of
-          another?
-        </AnalystQuestion>
+        <AnalystQuestion>Are any of my columns secretly the <em>same</em> column: a copy, a rescaling, or a formula of another?</AnalystQuestion>
 
-        <h2>The move: correlate everything, then read the extremes</h2>
+        <h2>Correlate everything with everything</h2>
         <p>
-          A correlation matrix is usually pitched as a way to find features that relate to the <em>target</em>. Its
-          quieter, more important use is finding features that relate perfectly to <em>each other</em>. The rule to
-          internalise: a Pearson correlation of <strong>exactly ±1</strong>, or a <strong>perfectly constant
-          ratio</strong> between two columns, is not a strong relationship — it&rsquo;s a signature that one column is a
-          deterministic function of the other. It carries no information the other lacks.
+          People use a correlation table to find columns that go with the <em>target</em>. Its quieter use is finding
+          columns that go with <em>each other</em>. A correlation of exactly 1 or −1 isn’t a strong relationship. It’s one
+          column, twice.
         </p>
-        <CodeBlock fromScratch={code1} />
-        <CodeOutput>{`correlation with absolute_magnitude
-  est_diameter_min     -0.560
-  est_diameter_max     -0.560
-  relative_velocity    -0.354
-  miss_distance        -0.264
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>The width of a rock is worked out from its brightness H. So how strongly will the two correlate?</>}
+          options={["Perfectly, −1.00", "Strongly, around −0.9", "Only so-so, around −0.6"]}
+          nudge="Locked in. Find that pair in the grid, on both scales."
+        />
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>There are ten pairs. Hunt for pairs at exactly 1 or −1 on the plain scale. Then switch to the log scale and hunt again.</>}
+          insight={<>One perfect pair turns into three. H and the two widths are one fact in three outfits. The plain scale shows −0.56 for a pair that’s locked together, because correlation only sees straight lines and this relationship is a curve.</>}
+        >
+          <NeoPairsLab />
+        </LabFrame>
 
-corr(log est_diameter_min, absolute_magnitude): -1.000000`}</CodeOutput>
+        <h2>Why −0.56 was hiding a −1</h2>
         <p>
-          Here is the subtlety that catches people. The <em>raw</em> correlation of the diameter columns with{" "}
-          <code>absolute_magnitude</code> is only <strong>−0.56</strong> — you&rsquo;d shrug and call it &ldquo;moderately
-          related.&rdquo; But Pearson correlation measures <em>linear</em> association, and this relationship is
-          exponential: <M>{String.raw`D \propto 10^{-0.2H}`}</M>. Take the log first, matching the functional form, and
-          the correlation snaps to <strong>−1.000000</strong> — exact to six decimals. That is not &ldquo;highly
-          correlated.&rdquo; That is an identity. The lesson within the lesson: a weak linear correlation does not rule
-          out a perfect relationship — you have to correlate on the <em>right scale</em>.
+          Width falls by a constant <em>factor</em> for every step of H: <M>{String.raw`D \propto 10^{-0.2H}`}</M>. That’s
+          a steep curve, and correlation measures how well a straight line fits. Take the log of the width and the curve
+          becomes a line.
         </p>
+        <CodeBlock fromScratch={codePairs} setup={NEO_SETUP} />
+        <CodeOutput>{outPairs}</CodeOutput>
 
-        <h2>Confirm it: the constant ratio</h2>
+        <h2>Where the two widths come from</h2>
         <p>
-          A second, even blunter check clinches it. If <code>est_diameter_max</code> is just <code>est_diameter_min</code>{" "}
-          rescaled, their ratio will be the same number in every single row.
+          The largest width is always 2.236 times the smallest one. Why that number? Brightness doesn’t give you size on
+          its own. A small shiny rock and a big dull one look equally bright. So NASA works the width out twice, once as if
+          the rock reflects 25% of the light and once as if it reflects 5%.
         </p>
-        <CodeBlock fromScratch={code2} />
-        <CodeOutput>{`est_diameter_max / est_diameter_min
-  mean : 2.236068
-  std  : 5.1e-09        <- constant to machine precision
-  sqrt(5) = 2.2360680`}</CodeOutput>
+        <CodeBlock fromScratch={codeWidth} setup={NEO_SETUP} />
+        <CodeOutput>{outWidth}</CodeOutput>
         <p>
-          The ratio is <M>{String.raw`\sqrt{5}`}</M> in every row, to nine decimals. The &ldquo;min&rdquo; and
-          &ldquo;max&rdquo; diameters aren&rsquo;t two measurements bracketing an uncertainty — they&rsquo;re one number
-          multiplied by a fixed constant. Together with the log-correlation, the verdict is airtight:{" "}
-          <code>est_diameter_min</code>, <code>est_diameter_max</code>, and <code>absolute_magnitude</code> are{" "}
-          <strong>three views of a single quantity: size</strong>.
+          Both columns come back to the last digit, out of H alone, and <M>{String.raw`\sqrt{0.25/0.05} = \sqrt5 = 2.236`}</M>.
+          The range between them is an honest one: it says how little we know about the rock’s colour. But for a model there’s
+          one fact here, and it’s H.
         </p>
-
-        <Callout color={SPACE} title={<>Three columns, one feature — keep the source</>}>
-          We keep <strong>one</strong> of them and drop the other two. Which one? <code>absolute_magnitude</code> — the
-          <em>raw measured quantity</em>, from which the diameters were derived. Keeping the source rather than a
-          derived copy is the habit: it avoids baking in someone else&rsquo;s albedo assumption, and it&rsquo;s the
-          value least likely to change if the dataset is regenerated. Redundant features aren&rsquo;t harmless padding —
-          they can double-count evidence in a linear model and give a false sense of &ldquo;many features,&rdquo; when
-          the real feature count just dropped from a nominal ten to a working <strong>three</strong>:{" "}
-          <code>absolute_magnitude</code>, <code>relative_velocity</code>, <code>miss_distance</code>.
+        <Callout color={SPACE} title={<>Keep the source, drop the copies</>}>
+          We keep <code>absolute_magnitude</code>, because it’s the one that was measured. The copies don’t only take up
+          room. Three copies of size would make a linear model spread one weight over three columns, and none of the three
+          would mean anything. We’re down to <strong>three features</strong>: size, speed and distance.
         </Callout>
 
-        <p>
-          It&rsquo;s worth pausing on how much the audit has already changed the picture. We started with ten columns.
-          Two were dead constants, two were identifiers, three were the same size feature in disguise, and one is the
-          target. What remains to actually <em>predict</em> with is three genuine numbers — the size proxy and two
-          approach kinematics. Knowing that <em>before</em> modelling is what keeps us from mistaking column count for
-          information.
-        </p>
+        <Quiz
+          title="Act 2 checkpoint"
+          accent={SPACE}
+          questions={[
+            { q: <>Two columns correlate at 0.55. Could they still be exactly the same information?</>, options: ["No. That would show as 1", "Yes, if one is a curved function of the other", "Only if one of them has missing values"], answer: 1, explain: <>Correlation measures straight lines. A steep curve can hide a perfect relationship. Plot the pair, or try a log.</> },
+            { q: <>A hospital file has one row per blood test, and you want to predict which <em>patients</em> will be readmitted. What do you do before splitting?</>, options: ["Shuffle the rows well", "Find out which patients have several rows, and keep each patient on one side", "Drop every patient with several rows"], answer: 1, explain: <>It’s the asteroids again. The row is a test and the prediction is about a patient. A random split would put the same person on both sides.</> },
+            { q: <>A column called <code>is_high_risk</code> is False in every one of your million rows. Keep it?</>, options: ["Yes, the name says it matters", "Drop it as a feature, and note what it says about who’s in the file", "Yes, trees will sort it out"], answer: 1, explain: <>It can’t separate any two rows. But it does tell you that your file holds no high-risk cases, and that limits what you may claim.</> },
+          ]}
+        />
+
+        <Backlinks label="Go deeper" items={[{ href: "/learn/linear-regression/multicollinearity", label: "Multicollinearity" }]} />
 
         <TransferBox>
-          On your own data, compute the full correlation matrix early and hunt the extremes, not just the target column.
-          A pair at ±1, a constant ratio, or one column that&rsquo;s another times a unit conversion (miles↔km,
-          °C↔°F) means you have fewer real features than columns. Drop the derived copy, keep the source — and always
-          ask <em>why</em> two columns are identical; the answer is often a clue to how the data was built.
+          Compute all the pairs early, and look for the extremes. Miles and kilometres, a price with and without tax, a
+          date of birth and an age. And when you find a twin, ask why it’s there. The answer usually tells you how the data
+          was made.
         </TransferBox>
 
         <PlaybookRule n={6}>
-          Hunt redundancy before modelling: correlate <em>everything</em> and read the extremes. A correlation of ±1 or
-          a constant ratio means <strong>one feature in disguise</strong> — keep the source column, drop the derived
-          copies.
+          <strong>Look for columns that are the same column.</strong> A correlation of exactly 1 or −1 on the right scale,
+          or a ratio that never changes. Keep the source.
         </PlaybookRule>
 
         <PrevNext
@@ -115,17 +110,26 @@ corr(log est_diameter_min, absolute_magnitude): -1.000000`}</CodeOutput>
   );
 }
 
-const code1 = `import numpy as np
+const codePairs = `H = df["absolute_magnitude"]
+width = df["est_diameter_min"]
 
-# relate features to the target AND to each other
-num = ["absolute_magnitude", "est_diameter_min", "est_diameter_max",
-       "relative_velocity", "miss_distance"]
-print(df[num].corr()["absolute_magnitude"])
+print("H and width          :", round(np.corrcoef(H, width)[0, 1], 3))
+print("H and the log of width:", round(np.corrcoef(H, np.log10(width))[0, 1], 6))
 
-# the tell: on a log scale, is it an exact identity?
-c = np.corrcoef(np.log(df["est_diameter_min"]), df["absolute_magnitude"])[0, 1]
-print("log-corr:", round(c, 6))`;
+ratio = df["est_diameter_max"] / df["est_diameter_min"]
+print("largest / smallest width, over all rows:", round(ratio.min(), 6), "to", round(ratio.max(), 6))`;
 
-const code2 = `ratio = df["est_diameter_max"] / df["est_diameter_min"]
-print("mean:", ratio.mean(), " std:", ratio.std())
-print("sqrt(5):", 5 ** 0.5)`;
+const outPairs = `H and width          : -0.56
+H and the log of width: -1.0
+largest / smallest width, over all rows: 2.236068 to 2.236068`;
+
+const codeWidth = `first = df.iloc[0]
+print("in the file :", round(first["est_diameter_min"], 6), round(first["est_diameter_max"], 6))
+
+for shine in (0.25, 0.05):                       # share of sunlight the rock reflects
+    km = 1329 / shine ** 0.5 * 10 ** (-first["absolute_magnitude"] / 5)
+    print(f"if {shine:.0%} shiny:", round(km, 6))`;
+
+const outWidth = `in the file : 1.198271 2.679415
+if 25% shiny: 1.198271
+if 5% shiny: 2.679415`;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { highlight } from "sugar-high";
+import { colourCode } from "@/lib/colourCode";
 
 declare global {
   interface Window {
@@ -52,7 +52,7 @@ export function CodeBlock({
   const original = hasTwo && tab === 1 ? (withLibrary as string) : fromScratch;
   const code = drafts[tab] ?? original;
   const dirty = drafts[tab] != null && drafts[tab] !== original;
-  const highlighted = highlight(code);
+  const highlighted = colourCode(code);
   const lineCount = Math.max(1, code.split("\n").length);
   const running = status === "loading" || status === "running";
 

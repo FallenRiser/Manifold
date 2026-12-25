@@ -95,7 +95,7 @@ export function HousingGeoMap({ height = 300, wide = false }: { height?: number;
       ))}
       {/* city anchors */}
       {([["SF", 37.77, -122.42], ["LA", 34.05, -118.24], ["SD", 32.72, -117.16]] as [string, number, number][]).map(([n, la, lo]) => (
-        <text key={n} x={px(lo) - anchor} y={py(la) + 3} fontSize={anchor} fill="var(--ink)" fontWeight={600}>{n}</text>
+        <text key={n} x={px(lo) - anchor} y={py(la) + 3} fontSize={anchor} fill="var(--ink)" fontWeight={600} stroke="var(--canvas)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">{n}</text>
       ))}
 
       {wide ? (

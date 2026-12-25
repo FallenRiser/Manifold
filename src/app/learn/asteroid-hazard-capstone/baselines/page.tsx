@@ -1,12 +1,18 @@
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
+import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Quiz } from "@/components/Quiz";
+import { NeoRuleLab } from "@/components/labs/NeoRuleLab";
 import { AnalystQuestion, TransferBox, PlaybookRule } from "@/components/capstone/pedagogy";
+import { NEO_MODEL_SETUP } from "@/lib/neoSetup";
 
 export const metadata = {
   title: "Baselines: the number to beat — Manifold",
   description:
-    "Before the first real model, establish the trivial scores every model must beat: the majority classifier (PR-AUC = prevalence, 0.10) and the one-feature size rule (PR-AUC 0.289 on the honest grouped split). The size rule, not chance, is the real bar — any model that can't clear it has learned nothing beyond 'is it big?'.",
+    "Before any model, write rules by hand and score them on 22,660 real flybys. Flagging the biggest is the bar every model has to clear. NASA's own two numbers are right 98% of the time and find almost nothing.",
 };
 
 const SPACE = "var(--c-space)";
@@ -17,68 +23,66 @@ export default function BaselinesPage() {
       <LessonHeader
         chips={["Capstone", "Act 4 · Lock the harness"]}
         title={<>Baselines: the number to beat</>}
-        intro={<>
-          The harness is locked: PR-AUC on a grouped split. The last thing to fix before the first real model is the{" "}
-          <em>bar</em> — the trivial scores any model worth its complexity must clear. Skip this and you have no way to
-          know whether a fancy model actually did anything.
-        </>}
+        intro={<>One thing left before the first model: how well can you do <em>without</em> one? If you skip this, you’ll never know what the model added.</>}
       />
 
       <div className="lesson">
-        <AnalystQuestion>
-          What&rsquo;s the score a model gets for doing almost nothing — and what&rsquo;s the score it gets from the one
-          obvious feature alone?
-        </AnalystQuestion>
+        <AnalystQuestion>What’s the score for doing nothing, and what’s the score for the first idea anyone would have?</AnalystQuestion>
 
-        <h2>Two baselines, two different jobs</h2>
+        <h2>A floor and a bar</h2>
         <p>
-          A baseline is not one number; it&rsquo;s a floor and a bar. The <strong>floor</strong> tells you what
-          &ldquo;no skill&rdquo; scores. The <strong>bar</strong> tells you what &ldquo;the obvious idea&rdquo; scores —
-          and it&rsquo;s usually the harder, more honest thing to beat.
+          The <strong>floor</strong> is guessing. It tells you what no skill looks like. The <strong>bar</strong> is the
+          simplest sensible rule, and that’s the one that hurts. Here it’s “flag the biggest”. A model that can’t beat one
+          line of common sense is just an expensive line of common sense.
         </p>
-        <ul style={ul}>
-          <li>
-            <strong>The floor — majority / chance.</strong> A model that always predicts the majority class. Its PR-AUC
-            is just the positive prevalence. If a model can&rsquo;t beat this, it has negative skill.
-          </li>
-          <li>
-            <strong>The bar — the simplest sensible rule.</strong> Here that&rsquo;s the one-feature size rule (rank by{" "}
-            −H). It encodes the domain fact that big objects are the hazardous ones — the &ldquo;gimme&rdquo; half
-            of the label. This is the number a real model must beat to justify its existence.
-          </li>
-        </ul>
-        <CodeBlock fromScratch={code} />
-        <CodeOutput>{`baselines on the grouped split (PR-AUC)
-  majority (chance)      0.100      <- the floor
-  size rule (-H)         0.289      <- the bar to beat
 
-  (ROC-AUC, for reference: majority 0.500, size rule 0.869)`}</CodeOutput>
+        <h2>Write a better rule by hand</h2>
+        <p>
+          You know the field now, so use it. The curve below is “flag the biggest”, at every possible size. Your rule is the
+          orange dot. If the dot is above the curve, you’ve beaten the bar.
+        </p>
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Get your dot above the curve. Then go back to NASA’s definition and set its two numbers: 140 metres and 7.5 million km. What do you get?</>}
+          insight={<>NASA’s two numbers flag 131 flybys, and 129 of them are hazardous. It’s almost never wrong. But there are 2,266 hazards in the test, so it finds about one in eighteen. When a rock passes that near, you know. Most hazardous rocks just weren’t near on the day we saw them.</>}
+        >
+          <NeoRuleLab />
+        </LabFrame>
+
+        <PredictPrompt
+          accent={SPACE}
+          prompt={<>Guessing scores 0.10 on the test. What does “flag the biggest” get in PR-AUC?</>}
+          options={["About 0.15", "About 0.30", "About 0.60", "About 0.85"]}
+          nudge="Locked in. Run the cell."
+        />
+        <CodeBlock fromScratch={codeBase} setup={NEO_MODEL_SETUP} />
+        <CodeOutput>{outBase}</CodeOutput>
 
         <Callout color={SPACE} title={<>The bar is 0.289, not 0.10</>}>
-          It would be easy to feel good about a model scoring 0.30 PR-AUC — it&rsquo;s 3× chance! But chance is the wrong
-          comparison. The honest bar is the size rule at <strong>0.289</strong>, because a single-line rule already
-          captures the obvious signal for free. A model that lands at 0.30 has essentially <em>tied a one-liner</em> and
-          justified none of its complexity. The real question for every model in the next act is not &ldquo;did it beat
-          chance?&rdquo; but &ldquo;did it beat the size rule — and by enough to be worth its cost?&rdquo;
+          A model with 0.30 is three times better than guessing, and no better than one line. So from now on we’ll judge every
+          model by how far it gets past <strong>0.289</strong>.
         </Callout>
 
-        <p>
-          This reframes the whole modelling act. From the exploration we already know where the lift <em>must</em> come
-          from: not from size (the rule has that), but from what miss distance and velocity add <em>among the big
-          objects</em>. The baseline turns that insight into a scoreboard. Any model&rsquo;s worth is precisely its
-          margin over 0.289.
-        </p>
+        <Quiz
+          title="Act 4 checkpoint"
+          accent={SPACE}
+          questions={[
+            { q: <>You add a million easy negatives to a test set. What happens to ROC-AUC and PR-AUC of a model that ranks them all at the bottom?</>, options: ["Both rise", "ROC-AUC rises, PR-AUC stays", "PR-AUC rises, ROC-AUC stays"], answer: 1, explain: <>ROC-AUC gives credit for every easy negative ranked low. PR-AUC only looks at what’s flagged, and they never are.</> },
+            { q: <>With a random split your forest gets 0.92 and logistic regression 0.71. With a grouped split they get 0.73 and 0.71. What’s the best reading?</>, options: ["The grouped split is too hard", "The forest had memorised things that were in both sets", "Logistic regression needs tuning"], answer: 1, explain: <>Only the model with room to remember lost its lead. That’s what a leak looks like.</> },
+            { q: <>Your churn model scores 0.41. What do you ask first?</>, options: ["Whether deep learning would do better", "What “everyone who hasn’t logged in for 30 days” would score", "How many trees it has"], answer: 1, explain: <>Without the simplest sensible rule beside it, 0.41 doesn’t mean anything.</> },
+          ]}
+        />
+
+        <Backlinks label="Go deeper" items={[{ href: "/learn/data-workflow/start-with-a-baseline", label: "Start with a baseline" }]} />
 
         <TransferBox>
-          Always set two baselines before modelling: a trivial floor (majority, or the mean for regression) and the
-          simplest domain-sensible rule (one strong feature, a threshold, last-value-carried-forward for time series).
-          Report every model as its <em>margin over the sensible baseline</em>, not its raw score. A model that only ties
-          the one-liner is a more expensive one-liner.
+          Always bring two baselines: one that does nothing, and the first idea a sensible person would have. Last week’s
+          value for a forecast, the average for a price, one strong column for a class. Then report what you added.
         </TransferBox>
 
         <PlaybookRule n={12}>
-          <strong>Baseline before you model.</strong> Set a trivial floor and the simplest sensible rule, then judge
-          every model by its <em>margin over the sensible baseline</em> — not by its raw score, and not against chance.
+          <strong>Set the bar before you jump.</strong> Judge a model by its margin over the simplest sensible rule, not
+          over guessing.
         </PlaybookRule>
 
         <PrevNext
@@ -90,12 +94,14 @@ export default function BaselinesPage() {
   );
 }
 
-const code = `from sklearn.metrics import average_precision_score, roc_auc_score
+const codeBase = `size, speed, distance = X_test.T                   # the held-back asteroids
 
-# evaluate on the GROUPED test set locked in on the previous page
-print("majority PR-AUC:", yte.mean())                        # = prevalence
-score = -Xte[:, 0]                                            # size rule: -H
-print("size rule PR-AUC:", average_precision_score(yte, score))
-print("size rule ROC-AUC:", roc_auc_score(yte, score))`;
+print("guessing         :", round(y_test.mean(), 3))
+print("flag the biggest :", round(average_precision_score(y_test, -size), 3))
 
-const ul: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
+nasa = (size <= 22) & (distance <= 0.05 * 149_597_871)      # 0.05 AU in km
+print("NASA's two limits:", nasa.sum(), "flags,", y_test[nasa].sum(), "right,", y_test.sum(), "hazards in all")`;
+
+const outBase = `guessing         : 0.1
+flag the biggest : 0.289
+NASA's two limits: 131 flags, 129 right, 2266 hazards in all`;

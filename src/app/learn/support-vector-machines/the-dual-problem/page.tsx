@@ -41,7 +41,7 @@ export default function DualProblemPage() {
         </p>
 
         <MathBlock>{String.raw`\begin{gathered}
-\max_{\alpha}\ \ \sum_{i} \alpha_i - \tfrac12 \sum_{i,j} \alpha_i\alpha_j\, y_i y_j \langle x_i, x_j\rangle \[6pt]
+\max_{\alpha}\ \ \sum_{i} \alpha_i - \tfrac12 \sum_{i,j} \alpha_i\alpha_j\, y_i y_j \langle x_i, x_j\rangle \\[6pt]
 \text{subject to}\ \ \sum_i \alpha_i y_i = 0, \quad 0 \le \alpha_i \le C
 \end{gathered}`}</MathBlock>
 

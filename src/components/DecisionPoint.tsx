@@ -37,7 +37,7 @@ export function DecisionPoint({
   return (
     <div className="ask" style={{ ["--ask" as string]: accent, background: fieldOf(accent) }}>
       <div className="ask-label">Your call</div>
-      <div className="ask-q">{question}</div>
+      <div className="ask-q"><span>{question}</span></div>
 
       <div className="ask-options">
         {options.map((o, i) => {

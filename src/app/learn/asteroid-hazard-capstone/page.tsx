@@ -1,102 +1,97 @@
-import { Callout, PrevNext } from "@/components/lesson";
+import { PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { NeoField } from "@/components/figures/NeoField";
 import { SkyPanel } from "@/components/figures/SkyPanel";
+import { NeoTriageLab } from "@/components/labs/NeoTriageLab";
 
 export const metadata = {
   title: "Capstone: Asteroid hazard — Manifold",
   description:
-    "A complete, executed, end-to-end classification project on 90,836 NASA near-Earth objects — worked the way a data scientist works an unfamiliar dataset, and taught for transfer: every step teaches the general move, applies it to the asteroids, then asks you to lift it to your own data. Leads with the honest truth: a naive size rule scores a flattering ROC-AUC 0.87 but a truthful PR-AUC of just 0.29.",
+    "A complete classification project on 90,836 real asteroid flybys, worked the way a data scientist works a field they've never seen. A rule that only asks how big a rock is scores 0.87 and is nearly useless. Find out why, build something better, then do it again on two datasets of your own.",
 };
 
 const SPACE = "var(--c-space)";
-const skyChip: React.CSSProperties = { fontSize: 11.5, letterSpacing: "0.09em", textTransform: "uppercase", borderRadius: 999, padding: "3px 10px" };
+const skyChip: React.CSSProperties = { fontSize: 13, borderRadius: 999, padding: "3px 11px" };
 
 export default function NeoCapstoneHubPage() {
   return (
     <article>
-      {/* ---------- immersive sky hero (a "special section"; body stays editorial) ---------- */}
       <SkyPanel motif>
         <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
-          <span style={{ ...skyChip, color: "var(--space-ink)", border: "1px solid color-mix(in srgb, var(--space-safe) 55%, transparent)" }}>Capstone</span>
-          <span style={{ ...skyChip, color: "var(--space-faint)", border: "1px solid var(--space-border)" }}>End-to-end · classification</span>
+          <span style={{ ...skyChip, color: "var(--space-ink)", border: "1px solid var(--space-safe)" }}>Capstone</span>
+          <span style={{ ...skyChip, color: "var(--space-faint)", border: "1px solid var(--space-border)" }}>End to end, classification</span>
         </div>
-        <h1 className="font-display" style={{ fontSize: 48, lineHeight: 1.04, margin: "0 0 14px", maxWidth: 640, color: "var(--space-ink)" }}>
+        <h1 className="font-display" style={{ fontSize: "clamp(36px, 6vw, 50px)", lineHeight: 1.04, margin: "0 0 14px", maxWidth: 640, color: "var(--space-ink)" }}>
           Is this asteroid worth <em>worrying</em> about?
         </h1>
-        <p style={{ fontSize: 17.5, lineHeight: 1.6, maxWidth: 620, margin: 0, color: "var(--space-ink-soft)" }}>
-          NASA tracks tens of thousands of rocks that pass near Earth. Almost none are dangerous — so the real job
-          is <strong style={{ color: "var(--space-ink)" }}>triage</strong>: which few deserve a human&rsquo;s attention?
-          We take one real dataset all the way, the way a data scientist works a field they&rsquo;ve never seen — and
-          we do it for <strong style={{ color: "var(--space-ink)" }}>transfer</strong>: the general move first, then
-          the asteroids, then your turn.
+        <p style={{ fontSize: 17.5, lineHeight: 1.6, maxWidth: 600, margin: 0, color: "var(--space-ink-soft)" }}>
+          NASA tracks tens of thousands of rocks that pass near Earth, and almost none of them matter. The job is
+          triage: which few deserve a person’s time?
         </p>
         <div style={{ marginTop: 20, borderTop: "1px solid var(--space-border)", paddingTop: 14 }}>
           <NeoField onDark />
-          <div style={{ fontSize: 12.5, color: "var(--space-faint)", marginTop: 6, lineHeight: 1.5 }}>
-            The whole problem in one picture: 200 real objects by miss distance and size, coloured by NASA&rsquo;s{" "}
-            <span style={{ color: "var(--space-haz)" }}>hazardous</span> flag. Every hazardous rock sits above the
-            dashed size gate — being big is nearly a <em>requirement</em> — yet the upper band is crowded with harmless
-            big ones. <strong style={{ color: "var(--space-ink)" }}>That crowded band is the entire job.</strong>
+          <div style={{ fontSize: 13.5, color: "var(--space-faint)", marginTop: 6, lineHeight: 1.55 }}>
+            200 real asteroids. The{" "}<span style={{ color: "var(--space-haz)" }}>orange ones</span> carry NASA’s
+            hazardous flag, and every one of them is above the dashed line, so they’re all big. But that top band is
+            full of harmless big rocks too. <strong style={{ color: "var(--space-ink)" }}>That crowd is the whole job.</strong>
           </div>
         </div>
       </SkyPanel>
 
-      {/* ---------- editorial body ---------- */}
       <div className="lesson" style={{ marginTop: 18 }}>
+        <h2>Do the job by hand first</h2>
+        <p>
+          Before any code, sit at the desk. You get twelve asteroids, and what the data file knows about each one: how
+          big it is, how fast it went and how near it came. Three are hazardous. You have time to look into three.
+        </p>
+        <LabFrame
+          accent={SPACE}
+          tryThis={<>Play a few deals of round 1 and find a trick that works. Then take the same trick to round 2.</>}
+          insight={<>In round 1, flagging the three biggest finds 1.7 of the 3 on average, more than twice what blind luck finds. In round 2 the same trick finds 0.67, and blind luck finds 0.75. Once every rock is big, size tells you nothing. This capstone is about round 2.</>}
+        >
+          <NeoTriageLab />
+        </LabFrame>
+
+        <h2>The uncomfortable number</h2>
+        <p>
+          Your round 1 trick is a real model: rank asteroids by size and flag the biggest. On the measure most people
+          reach for, it scores <strong>0.87 out of 1</strong>. Most would call that a success and ship it. You’ve just
+          seen what it’s worth among the rocks that matter.
+        </p>
+        <p>
+          So this project isn’t about a clever algorithm. It’s about building a test that can’t flatter you, and then
+          earning every improvement on it. Twice along the way, a number will look settled and turn out to be our own
+          mistake. Both times the clue is on an earlier page, so keep your eyes open.
+        </p>
+
         <ModelAnatomy
           accent={SPACE}
-          form={<>A classifier over 3 honest features (size, speed, miss distance) that outputs a hazard probability — plus the discipline around it.</>}
-          loss={<>Log-loss to train; but judged on <strong>PR-AUC &amp; recall</strong>, because the classes are 10-to-1 imbalanced and a miss is far costlier than a false alarm.</>}
-          optimiser={<>Not just &ldquo;fit a model&rdquo; — choose the metric and the split <em>first</em>, baseline, then climb models only when a diagnostic demands it.</>}
+          form={<>A classifier that turns three facts about an asteroid (how big, how fast, how near) into a hazard score</>}
+          loss={<>Log-loss while it trains. We judge it on precision and recall, because only one row in ten is hazardous</>}
+          optimiser={<>Boosted trees in the end, but only after simpler models have shown what they can’t do</>}
         />
 
-        <h2>The honest thesis (we lead with it)</h2>
-        <p>
-          Most tutorials on this dataset report 90%-plus accuracy and stop. That is the trap. With a 10% positive
-          rate, a model that never flags anything is already 90% accurate. The number that <em>can&rsquo;t</em> lie
-          here is <strong>PR-AUC</strong>, and it tells a sharper story:
-        </p>
-        <Callout color={SPACE} title={<>Where we end up (the spoiler)</>}>
-          A one-line rule — &ldquo;bigger objects are hazardous&rdquo; — scores a dazzling <strong>ROC-AUC 0.87</strong>,
-          and a <strong>PR-AUC of just 0.29</strong>. The real data science roughly <strong>doubles PR-AUC to ~0.48</strong>
-          by combining size with speed and miss distance — and only a <strong>grouped-by-object split</strong> reveals
-          that honest number (a naive split inflates the forest to 0.57 by letting the same asteroid appear in train{" "}
-          <em>and</em> test). The skill isn&rsquo;t the model. It&rsquo;s building an evaluation that can&rsquo;t
-          flatter you, and knowing how much lift is really there. Every number here falls out of the real data.
-        </Callout>
-
-        <h2>How this capstone teaches (the contract)</h2>
-        <p>
-          This isn&rsquo;t a recipe to copy. The goal is that you could open a dataset in a field you know nothing
-          about and know <em>how to think</em>. So every page runs the same four beats:
-        </p>
+        <h2>What every page asks of you</h2>
         <ol style={ol}>
-          <li><strong>🧭 The question a data scientist asks</strong> — phrased generally, before asteroids are even mentioned (&ldquo;does any column carry no information?&rdquo;).</li>
-          <li><strong>How you&rsquo;d find out</strong> — the reusable method, and <em>why</em> it works.</li>
-          <li><strong>Do it here</strong> — you predict the outcome first, then see the real result on the asteroid data.</li>
-          <li><strong>Your turn</strong> — how would you catch this on your own data, or if it were images or medical records?</li>
+          <li><strong>The question</strong>, before asteroids come into it: “could the same thing be in both training and test?”</li>
+          <li><strong>A guess.</strong> You commit to an answer first. That’s the part that makes it stick.</li>
+          <li><strong>The real result</strong>, in a lab or in code you can run and change right here. The data comes with it.</li>
+          <li><strong>One rule for your Playbook.</strong> By the end you’ll have twenty-one that work on any dataset.</li>
         </ol>
         <p>
-          You&rsquo;ll accumulate a reusable <strong>Data-Science Playbook</strong> — one rule per page — and download
-          it at the end. Then you&rsquo;ll <em>prove</em> the thinking transferred on two fresh datasets with no
-          answers given: <strong>pulsar detection</strong> (a related field) and <strong>bank marketing</strong> (a
-          completely different one, with a different trap to catch).
+          Then you graduate on two datasets nobody has framed for you: one about dead stars, and one about a bank.
         </p>
 
-        <h2>The arc</h2>
+        <h2>The route</h2>
         <ol style={ol}>
-          <li><strong>Frame &amp; learn the field</strong> — turn a vague goal into a decision + a metric, and learn a method for researching <em>any</em> unfamiliar domain.</li>
-          <li><strong>First contact &amp; integrity</strong> — meet the data, then find its landmines: dead columns, a duplicate-object trap, three features that are secretly one.</li>
-          <li><strong>Explore &amp; analyse</strong> — turn plots into testable hypotheses.</li>
-          <li><strong>Lock the harness first</strong> — choose the metric by the cost of error, and a split that can&rsquo;t leak; set the baseline to beat.</li>
-          <li><strong>Model, rung by rung</strong> — logistic → tree → forest → boosting, each earning its complexity on the honest harness.</li>
-          <li><strong>Interpret, conclude, hand off</strong> — does the model agree with reality, what can it never know, and can <em>you</em> now do this alone?</li>
+          <li><strong>Frame the field.</strong> Learn enough about asteroids to not fool yourself, and write down what you expect.</li>
+          <li><strong>First contact.</strong> Meet the data and find what’s wrong with it.</li>
+          <li><strong>Explore.</strong> Turn pictures into numbers that could prove you wrong.</li>
+          <li><strong>Lock the harness.</strong> Fix the measure and the split before there’s a model to fall in love with.</li>
+          <li><strong>Climb.</strong> Five models, each one earning its place, until the climb stops and you have to ask why.</li>
+          <li><strong>Interpret and hand over.</strong> What did it learn, what can it never know, and could you defend it?</li>
         </ol>
-
-        <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
-          Fully reproducible: the dataset ships with the site. Follow top-to-bottom, or jump from the sidebar.
-        </p>
 
         <PrevNext
           prev={{ href: "/learn/boosting", label: "Boosting" }}
@@ -107,4 +102,4 @@ export default function NeoCapstoneHubPage() {
   );
 }
 
-const ol: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.85 };
+const ol: React.CSSProperties = { margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15.5, color: "var(--muted)", lineHeight: 1.8 };

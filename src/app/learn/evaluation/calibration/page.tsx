@@ -47,7 +47,7 @@ export default function CalibrationPage() {
         </p>
         <ul>
           <li><strong>Expected value</strong> — &ldquo;bid <M>{String.raw`p \times \$100`}</M> on this click.&rdquo; If <M>p</M> is inflated, you overbid on every impression.</li>
-          <li><strong>Cost-based thresholds</strong> — the next page&rsquo;s <M>{String.raw`t^\*`}</M> formula assumes the probability means what it says.</li>
+          <li><strong>Cost-based thresholds</strong> — the next page&rsquo;s <M>{String.raw`t^*`}</M> formula assumes the probability means what it says.</li>
           <li><strong>Risk communication</strong> — &ldquo;a 30% chance of recurrence&rdquo; told to a patient must be a real 30%.</li>
           <li><strong>Combining models</strong> — averaging or stacking scores only makes sense if they&rsquo;re on the same honest scale.</li>
         </ul>
