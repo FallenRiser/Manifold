@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -93,10 +94,16 @@ start heading   109.8 deg -> after 200 s:  51.4 m from the mark, heading -10.2, 
 
 over 200 starts: 0 rounded the mark`}</CodeOutput>
 
-        <RaceReplay id="brief" races={BRIEF_RACES} title="The three races above, drawn: point at the mark and go" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Play it and watch the status column. When does each boat stop, and which way is it facing when it does?</>}
+          insight={<>All three stop within 30° of the wind, where a sail makes no drive at all. Aiming straight at the mark is what got them there. The closer they pointed to where they wanted to go, the less they moved.</>}
+        >
+          <RaceReplay id="brief" races={BRIEF_RACES} title="The three races above, drawn: point at the mark and go" />
+        </LabFrame>
 
         <p>
-          <strong>None.</strong> Play the replay and watch the status column, because it shows exactly how it fails. Each boat
+          <strong>None.</strong> The status column shows exactly how it fails. Each boat
           turns toward the mark, and on the way it crosses some angles where the sail does work, so it moves a few
           metres — that is why it ends 51 to 59 metres away rather than 60. Then it arrives at a heading within 30° of
           the wind, and the sail stops producing any drive at all. Speed bleeds away to zero. The helm keeps making

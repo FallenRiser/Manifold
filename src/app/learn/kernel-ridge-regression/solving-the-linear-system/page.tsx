@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { LoocvLab } from "@/components/labs/LoocvLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Solving the linear system — Manifold",
@@ -101,12 +102,15 @@ export default function SolvingLinearSystemPage() {
         <CodeBlock fromScratch={code} />
 
         <p>
-          See it directly. The lower curve below is the exact leave-one-out error across a grid of{" "}
-          <M>{String.raw`\lambda`}</M>, computed from the hat-matrix diagonal with no refitting. Drag{" "}
-          <M>{String.raw`\lambda`}</M> and watch the fit and the curve move together; the marked minimum is what the
-          shortcut picks:
+          See it directly. The lower curve below is the exact leave-one-out error across a grid of{" "} <M>{String.raw`\lambda`}</M>, computed from the hat-matrix diagonal with no refitting. The ring marks its lowest point.
         </p>
-        <LoocvLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Drag λ to both ends and watch the fit above. Then change γ. Does the best λ move much?</>}
+          insight={<>Far to the left the curve chases the dots, far to the right it goes flat, and the leave-one-out error sees both mistakes. The best λ barely moves with γ: 0.032, 0.024 and 0.056. Each point on that curve cost one solve. Refitting without each dot in turn would have cost sixteen.</>}
+        >
+          <LoocvLab />
+        </LabFrame>
 
         <Quiz
           accent="var(--c-regression)"

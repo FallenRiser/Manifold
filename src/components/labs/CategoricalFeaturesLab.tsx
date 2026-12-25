@@ -81,7 +81,11 @@ function solve(X: number[][]): number[] {
 
 const X_GDP = buildX(false);
 const X_OHE = buildX(true);
+// region squeezed into one column, numbered in the order the legend lists them
+const CODE: Record<Category, number> = { Europe: 0, Asia: 1, Americas: 2, Africa: 3 };
+const X_CODE = COUNTRIES.map(c => [1, c.gdp, CODE[c.cat]]);
 const THETA_GDP = solve(X_GDP);       // [b, m_gdp]
+const THETA_CODE = solve(X_CODE); // [b, m_gdp, m_code]
 const THETA_OHE = solve(X_OHE);       // [b, m_gdp, m_eu, m_as, m_am]
 
 function predict(theta: number[], x: number[]) {
@@ -93,11 +97,12 @@ function mse(X: number[][], theta: number[]) {
 }
 
 export function CategoricalFeaturesLab() {
-  const [showOHE, setShowOHE] = useState(false);
+  const [mode, setMode] = useState<"gdp" | "code" | "ohe">("gdp");
+  const showOHE = mode === "ohe", showCode = mode === "code";
   const [hovered, setHovered] = useState<number | null>(null);
 
-  const theta = showOHE ? THETA_OHE : THETA_GDP;
-  const X = showOHE ? X_OHE : X_GDP;
+  const theta = showOHE ? THETA_OHE : showCode ? THETA_CODE : THETA_GDP;
+  const X = showOHE ? X_OHE : showCode ? X_CODE : X_GDP;
   const curMSE = mse(X, theta);
   const mseDiff = mse(X_GDP, THETA_GDP) - curMSE;
 
@@ -108,6 +113,7 @@ export function CategoricalFeaturesLab() {
   // Build a regression line per category (OHE) or one line (GDP only)
   function lineY_GDP(gdp: number) { return THETA_GDP[0] + THETA_GDP[1] * gdp; }
   function lineY_OHE(gdp: number, cat: Category) {
+    if (showCode) return THETA_CODE[0] + THETA_CODE[1] * gdp + THETA_CODE[2] * CODE[cat];
     const catOffset =
       cat === "Europe" ? THETA_OHE[2] :
       cat === "Asia" ? THETA_OHE[3] :
@@ -132,9 +138,10 @@ export function CategoricalFeaturesLab() {
       </div>
 
       {/* Toggle */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
-        <ToggleBtn active={!showOHE} label="GDP only" onClick={() => setShowOHE(false)} color="var(--muted)" />
-        <ToggleBtn active={showOHE} label="GDP + region (one-hot)" onClick={() => setShowOHE(true)} color="var(--brand)" />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <ToggleBtn active={mode === "gdp"} label="GDP only" onClick={() => setMode("gdp")} color="var(--muted)" />
+        <ToggleBtn active={showCode} label="GDP + region as 0, 1, 2, 3" onClick={() => setMode("code")} color="var(--c-neural)" />
+        <ToggleBtn active={showOHE} label="GDP + region (one-hot)" onClick={() => setMode("ohe")} color="var(--brand)" />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
@@ -143,7 +150,7 @@ export function CategoricalFeaturesLab() {
           <rect x={44} y={5} width={210} height={205} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
 
           {/* GDP-only line */}
-          {!showOHE && (
+          {mode === "gdp" && (
             <line
               x1={cx(0)} y1={cy(lineY_GDP(0))}
               x2={cx(70)} y2={cy(lineY_GDP(70))}
@@ -152,7 +159,7 @@ export function CategoricalFeaturesLab() {
           )}
 
           {/* Per-category lines */}
-          {showOHE && CATEGORIES.map(cat => (
+          {mode !== "gdp" && CATEGORIES.map(cat => (
             <line
               key={cat}
               x1={cx(0)} y1={cy(lineY_OHE(0, cat))}
@@ -229,16 +236,18 @@ export function CategoricalFeaturesLab() {
               </>
             ) : (
               <>
-                <CoeffRow label="intercept" val={THETA_GDP[0]} />
-                <CoeffRow label="GDP effect" val={THETA_GDP[1]} />
+                <CoeffRow label="intercept" val={theta[0]} />
+                <CoeffRow label="GDP effect" val={theta[1]} />
+                {showCode && <CoeffRow label="each step up in code" val={theta[2]} color="var(--c-neural)" />}
               </>
             )}
           </div>
 
           {/* MSE comparison */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
             <MiniStat label="MSE (GDP only)" val={mse(X_GDP, THETA_GDP).toFixed(3)} color="var(--muted)" />
-            <MiniStat label="MSE (+ region)" val={mse(X_OHE, THETA_OHE).toFixed(3)} color="var(--good)" />
+            <MiniStat label="MSE (0 to 3)" val={mse(X_CODE, THETA_CODE).toFixed(3)} color="var(--c-neural)" />
+            <MiniStat label="MSE (one-hot)" val={mse(X_OHE, THETA_OHE).toFixed(3)} color="var(--good)" />
           </div>
           {mseDiff > 0 && showOHE && (
             <div style={{ fontSize: 12.5, color: "var(--good)", marginTop: 8 }}>

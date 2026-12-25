@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PolynomialLab } from "@/components/labs/PolynomialLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Polynomial & basis-function regression — Manifold",
@@ -31,12 +32,16 @@ export default function PolyHubPage() {
 
         <h2>A line that can&rsquo;t bend</h2>
         <p>
-          Below, test scores rise with study hours — then <strong>plateau</strong>. A straight line (degree 1) has
-          to compromise: too low early, too high in the middle, wrong at the end. It has no way to curve. Bump the
-          degree up and watch the model gain exactly the flexibility it was missing.
+          Below, test scores rise with study hours — then <strong>plateau</strong>. A straight line (degree 1) has to compromise: too high at both ends, too low in the middle. It has no way to curve.
         </p>
 
-        <PolynomialLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Start with the line and see where it’s wrong. Then go up one degree. How much of that does a single bend fix?</>}
+          insight={<>One bend cuts the error on these eleven scores from 7.6 marks to 3.3, and on a score it hasn’t seen from 9.9 to 4.3. Degrees 3, 5 and 7 keep shaving the first number while the second gets worse. One bend was what this data needed, and knowing when to stop is what this track is about.</>}
+        >
+          <PolynomialLab />
+        </LabFrame>
 
         <p>
           That&rsquo;s polynomial regression: instead of just <em>x</em>, we also feed the model{" "}

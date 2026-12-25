@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ColorQuantizeLab } from "@/components/labs/ColorQuantizeLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { LineChart } from "@/components/figures/kmeans/KmeansCharts";
 import { QUANTIZE } from "@/components/figures/kmeans/data.generated";
 
@@ -53,10 +54,15 @@ export default function CaseImagePage() {
 
         <h2>Do it live</h2>
         <p>
-          Below, every pixel of a synthetic image is clustered in RGB space. Change <em>k</em> and watch
-          the palette shrink and the banding appear — fewer centroids, fewer bits, lower fidelity.
+          Below, every pixel of a synthetic image is clustered in RGB space. The <em>k</em> centres it finds become the only colours the picture may use.
         </p>
-        <ColorQuantizeLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Go down from 16 colours to 2 and stop when the picture no longer looks right to you. How many bits does a pixel need at that k?</>}
+          insight={<>With 16 colours a pixel needs 4 bits instead of 24, a sixth of the space, plus one small palette. With 4 colours it needs 2. Look where the bands appear first: in the smooth parts, where many nearly equal colours have to share one.</>}
+        >
+          <ColorQuantizeLab />
+        </LabFrame>
 
         <h2>The practical details that matter</h2>
         <ul style={ul}>

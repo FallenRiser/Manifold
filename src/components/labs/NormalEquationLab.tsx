@@ -210,7 +210,7 @@ export function NormalEquationLab() {
               <p style={prose}>
                 One matrix–vector multiply and we're done. The result is the{" "}
                 <strong>unique global minimum</strong> — the exact same answer
-                gradient descent spirals toward, but found in a single shot.
+                gradient descent walks toward, but found in a single shot.
               </p>
               <div style={matBox}>
                 <span style={matLabel}>θ* =</span>
@@ -244,7 +244,7 @@ export function NormalEquationLab() {
         </div>
 
         {/* Right: scatter + line */}
-        <svg viewBox="0 0 290 240" style={{ width: "100%", height: "auto", display: "block" }}>
+        <svg viewBox="0 0 290 250" style={{ width: "100%", height: "auto", display: "block" }}>
           <rect x={44} y={10} width={220} height={210} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
 
           {/* Axis ticks */}
@@ -290,7 +290,7 @@ export function NormalEquationLab() {
             />
           ))}
 
-          <text x={154} y={237} fontSize={9.5} fill="var(--faint)" textAnchor="middle">hours studied</text>
+          <text x={154} y={246} fontSize={9.5} fill="var(--faint)" textAnchor="middle">hours studied</text>
           <text x={14} y={115} fontSize={9.5} fill="var(--faint)" textAnchor="middle" transform="rotate(-90 14 115)">score</text>
         </svg>
       </div>

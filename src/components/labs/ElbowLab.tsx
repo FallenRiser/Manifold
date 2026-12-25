@@ -151,13 +151,6 @@ export function ElbowLab() {
         <S label="inertia" value={run.J.toFixed(0)} />
         <S label="drop from k−1" value={k === 1 ? "—" : `${(((inertias[k - 2] - run.J) / inertias[k - 2]) * 100).toFixed(0)}%`} />
       </div>
-
-      <div style={caption}>
-        The four blobs really want k = 4 — and that&rsquo;s exactly where the curve bends. Before the
-        elbow each extra cluster slashes inertia; after it, you&rsquo;re just splitting real groups for
-        tiny gains. The dashed chord finds the elbow as the farthest point from a straight line between
-        the ends. Watch the &ldquo;drop from k−1&rdquo; collapse once you pass k = {elbow}.
-      </div>
     </div>
   );
 }
@@ -173,7 +166,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function chip(active: boolean, isElbow: boolean): React.CSSProperties {
   return { fontSize: 12, width: 24, height: 24, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : isElbow ? "var(--good)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : isElbow ? "var(--good)" : "var(--muted)" };
 }

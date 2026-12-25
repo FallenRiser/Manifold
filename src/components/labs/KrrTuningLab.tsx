@@ -109,7 +109,7 @@ export function KrrTuningLab() {
     <div style={wrap}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
         <span style={head}>The (λ, γ) tuning landscape</span>
-        <span style={{ fontSize: 11.5, color: "var(--faint)" }}>brighter = lower LOOCV error</span>
+        <span style={{ fontSize: 11.5, color: "var(--faint)" }}>stronger colour = lower leave-one-out error</span>
       </div>
 
       <svg viewBox={`0 0 ${HW} ${HH}`} style={{ width: "100%", height: "auto", display: "block", maxWidth: 460 }}>
@@ -145,14 +145,6 @@ export function KrrTuningLab() {
         {data.xs.map((x, i) => <circle key={i} cx={fx(x)} cy={fy(data.ys[i])} r={3.2} fill="var(--c-classification)" fillOpacity={0.7} />)}
         <text x={FW - 10} y={16} fontSize={9.5} fill="var(--faint)" textAnchor="end">fit at selected (λ, γ)</text>
       </svg>
-
-      <div style={caption}>
-        Each cell is one <M>(λ, γ)</M> pair, coloured by its leave-one-out error. The bright region isn&rsquo;t a
-        single spot — it&rsquo;s a <strong>diagonal basin</strong>: a wider kernel (small γ) wants less smoothing
-        (small λ), a spikier kernel (large γ) needs more. That tilt is exactly why you <strong>cannot tune them one
-        at a time</strong>. Click across the map — top-left and bottom-right both underfit or overfit; the good fits
-        live along the ridge between.
-      </div>
     </div>
   );
 }
@@ -163,4 +155,3 @@ function M({ children }: { children: React.ReactNode }) {
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

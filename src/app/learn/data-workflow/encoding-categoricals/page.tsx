@@ -86,8 +86,8 @@ export default function EncodingPage() {
 
         <LabFrame
           accent={AMBER}
-          tryThis={<>Switch between the encodings and watch what the model is allowed to say about each continent. Try to make the integer encoding fit a group whose true value is out of order.</>}
-          insight={<>With integer codes, a linear model gets one slope for all four continents — it can only move them along a single line, in the order you assigned. One-hot gives every continent its own free parameter, so each can sit wherever the data puts it. That is the whole difference: not accuracy in the abstract, but whether the model is <em>permitted</em> to represent what is there.</>}
+          tryThis={<>Put the region in as 0, 1, 2, 3 and look at the four lines. Then switch to one-hot. What was the first model not allowed to say?</>}
+          insight={<>With codes, the four lines have to be evenly spaced, in the order you typed the list. So the model can&rsquo;t put the Americas above Asia, though that&rsquo;s where they belong. One-hot gives each region its own number, and the error falls from 0.372 to 0.160. It isn&rsquo;t a cleverer model. It&rsquo;s one that&rsquo;s <em>allowed</em> to say what the data shows.</>}
         >
           <CategoricalFeaturesLab />
         </LabFrame>

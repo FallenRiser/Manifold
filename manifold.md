@@ -285,11 +285,17 @@ A lab exists to make one idea felt. It is not decoration.
 
 ### Wrapping
 Every lab goes in `LabFrame`:
-- **Try this:** the exact experiment to run.
-- **Insight:** what they should have noticed. It stays hidden until they touch the lab.
+- **Try this:** the exact experiment to run, ending in a question where it can. It never gives the answer away.
+- **Insight:** what they should have noticed, with the numbers they saw. It stays hidden until they touch the lab.
+- **Use the lab before writing either.** Do the experiment, read the numbers off, then write. Add each number to `scripts/lab_lines_check.cjs`, which works it out again from the lab's own code.
+- **The lab itself explains nothing.** An explanation built into it spoils the experiment, and a lab used on two pages then can't make two points.
+- **When a page borrows a lab, read the frame against that lab.** Two pages once described a lab they didn't have.
 
 ### Truth
 - **Labs never lie.** Real calculations, real or honestly made data, with noise and overlap left in.
+- **No curve is ever drawn from a formula made up to look right.** Seven labs did that once, and what they taught was mostly wrong: adjusted R² doesn't fall when you add junk, and a noise fan hardly bothers a confidence interval.
+- **Take an ordinary sample, not a pretty one.** Try a few hundred seeds and use one near the median. Say so in a comment.
+- **Some effects only show over many samples.** One sample can't show that weighting gives a steadier line. Thirty can.
 - **Work out the effect first**, across the whole range of every control and not only the default.
 - **The default must come from the lab's own data**, never copied from a script that uses other data.
 - **A solver in the browser needs a check** that it finished, not only that it stopped.
@@ -297,6 +303,7 @@ Every lab goes in `LabFrame`:
 
 ### Building
 - Hand-built with SVG and React. No chart library.
+- `src/components/labKit.tsx` has the parts: a plot whose lettering keeps its size on a phone, axes, a key, sliders, tiles and buttons. `src/lib/fit.ts` does least squares, ridge and seeded noise, and `src/lib/svr.ts` solves support vector regression and proves it finished.
 - Colours only from the palette (part 13), never fixed codes.
 - Round every coordinate, or the server and browser disagree.
 - Measure the spread of the data *before* choosing a scale.
@@ -443,6 +450,7 @@ The site's credibility is one broken number away from gone.
 | `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`, `neo_regen`) |
 | `python scripts/neo_labs.py --check` | Every number behind the asteroid capstone's labs, about 3 minutes |
 | `python scripts/verify_capstone.py` | Housing capstone, about 8 minutes |
+| `node scripts/lab_lines_check.cjs` | Every number quoted in the "Try this" boxes of the regression, clustering, k-NN, kernel ridge and SVR tracks, 2 seconds |
 | `node scripts/design_audit.mjs` | Counts what every page has and lacks |
 
 ---
@@ -733,7 +741,6 @@ These are true today. New work must not add to them. Counts are from December 20
 | Code runs | 118 pages have code that can't be run. SVM has none |
 | Readers are asked something | 227 pages ask nothing |
 | Something to look at | 283 pages have nothing |
-| Labs are framed | 73 pages have a lab without "Try this", 46 of them in linear and regularised regression |
 | Never three pages in a row with nothing to do | 5 stretches outside Revision. The longest is 4 pages of PCA |
 | Lab text is readable | 47 labels are smaller than 9 pixels |
 | Play before the equation | Many pages lead with maths |

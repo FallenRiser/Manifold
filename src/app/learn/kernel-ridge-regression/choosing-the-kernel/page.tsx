@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { KernelPickerLab } from "@/components/labs/KernelPickerLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Choosing the kernel — Manifold",
@@ -42,11 +43,15 @@ export default function ChoosingKernelPage() {
         </ul>
 
         <p>
-          Switch between the three on the same data and the difference is stark — the linear kernel can only draw a
-          line, the polynomial adds one global bend, and the RBF follows every local wiggle. The lower panel shows
-          <em> why</em>: each kernel&rsquo;s notion of &ldquo;similarity&rdquo; has a completely different shape.
+          Below, all three fit the same data. The lower panel shows each kernel&rsquo;s idea of &ldquo;similar&rdquo;: how much a point at x counts when you ask about x = 0.5.
         </p>
-        <KernelPickerLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Switch kernels and look at the lower panel first. Which points count most when you ask about 0.5? Then see what that does to the fit.</>}
+          insight={<>Linear and polynomial say the far right counts most, even more than 0.5 itself, so every point pulls on the whole curve. RBF asks the neighbours. That’s why it can bend here and straighten out there. Its curve is off the truth by 0.04, the polynomial by 0.13 and the line by 0.17.</>}
+        >
+          <KernelPickerLab />
+        </LabFrame>
 
         <Callout color="var(--c-regression)" title={<>When in doubt, RBF</>}>
           The RBF kernel is the sensible first choice for most problems: it&rsquo;s a <em>universal</em> kernel

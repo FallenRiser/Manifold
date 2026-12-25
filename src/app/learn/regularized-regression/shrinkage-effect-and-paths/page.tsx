@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { CoefPathLab } from "@/components/labs/CoefPathLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The shrinkage effect & coefficient paths — Manifold",
@@ -27,22 +28,25 @@ export default function ShrinkagePathsPage() {
         <p>
           Plot each coefficient&rsquo;s value on the vertical axis against the penalty strength λ on the
           horizontal. At the weak-penalty end (right) the coefficients equal the OLS estimates; as λ
-          strengthens (moving left), watch them migrate. For ridge, every line slides smoothly toward the
-          zero axis — together, gradually, and <strong>never quite arriving</strong>.
+          strengthens (moving left), watch them migrate. For ridge, the lines slide smoothly toward the zero axis, and they <strong>never all arrive</strong>.
         </p>
 
         <h2>See it — and compare to Lasso</h2>
         <p>
-          Drag λ and toggle between the two penalties. With <strong>Ridge</strong>, all six coefficients
-          stay alive, shrinking in proportion. Flip to <strong>Lasso</strong> (a preview of the next chapter)
-          and the difference is stark: paths hit exactly zero and stay there, dropping features one by one.
+          The lab has six features and both penalties. <strong>Lasso</strong> is a preview of the next chapter.
         </p>
-        <CoefPathLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Stay on Ridge and drag λ from right to left, following β₂. Then switch to Lasso and do it again. Where does β₂ end up each time?</>}
+          insight={<>Under ridge it starts at −0.94, crosses zero near λ = 0.2 and finishes slightly positive. It overlaps with β₁, and ridge pulls the two toward each other. All six weights are still there at the end. Under lasso β₂ is gone by λ = 0.06, and at the far left so is everything else.</>}
+        >
+          <CoefPathLab />
+        </LabFrame>
 
         <h2>What the ridge paths tell you</h2>
         <ul style={ul}>
           <li>
-            <strong>Smooth, monotone shrinkage.</strong> No coefficient jumps around; each contracts steadily.
+            <strong>Smooth paths.</strong> No coefficient jumps around, though one can drift across zero on the way, as β₂ does.
             That smoothness is why ridge solutions are stable as you vary λ.
           </li>
           <li>
@@ -50,9 +54,7 @@ export default function ShrinkagePathsPage() {
             visual proof that ridge doesn&rsquo;t do feature selection.
           </li>
           <li>
-            <strong>Correlated features shrink together.</strong> Where two features are correlated, ridge
-            tends to share the weight between them and shrink them in tandem, rather than arbitrarily picking
-            one — the stabilising behaviour we&rsquo;ll see fully on the multicollinearity page.
+            <strong>Correlated features are pulled together.</strong> Where two features are correlated, ridge tends to share the weight between them, rather than arbitrarily picking one — the stabilising behaviour we&rsquo;ll see fully on the multicollinearity page.
           </li>
         </ul>
 

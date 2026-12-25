@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { RidgeShrinkageLab } from "@/components/labs/RidgeShrinkageLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Shrinkage: the core idea — Manifold",
@@ -74,15 +75,20 @@ export default function ShrinkagePage() {
             the last page, set by cross-validation.
           </li>
           <li>
-            <strong>How?</strong> Controlled by which penalty you use. <strong>Ridge</strong> shrinks
-            everything proportionally toward zero; <strong>Lasso</strong> shrinks and can snap coefficients
+            <strong>How?</strong> Controlled by which penalty you use. <strong>Ridge</strong> shrinks everything smoothly toward zero; <strong>Lasso</strong> shrinks and can snap coefficients
             <em> exactly</em> to zero. Same goal, strikingly different behaviour — and the next page&rsquo;s
             geometry explains why.
           </li>
         </ul>
 
         <h2>Watch coefficients shrink</h2>
-        <RidgeShrinkageLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Turn λ up from the far left and follow β₃ and β₆, two of the small ones. Do all six shrink at the same rate?</>}
+          insight={<>No. At λ = 45, β₁ still has about half its size, β₃ little more than a quarter, and β₆ has crossed zero and come out slightly negative. The set as a whole always gets smaller, but no single weight is promised a smooth ride. And the training error climbs the whole way. That’s the price.</>}
+        >
+          <RidgeShrinkageLab />
+        </LabFrame>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <PrevNext

@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { ElbowLab } from "@/components/labs/ElbowLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The elbow method — Manifold",
@@ -47,7 +48,13 @@ export default function ElbowMethodPage() {
           chasing noise.
         </p>
 
-        <ElbowLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Go from k = 1 to 8 and read the drop at each step. Where does it collapse? And does the inertia ever stop falling?</>}
+          insight={<>The drops are 53%, 46% and 83%, and then 14%. The big one is the fourth centre, because that’s when every blob finally gets its own. After that each extra centre still helps a little, by cutting a healthy blob in two. Inertia always falls, so look for where it stops falling fast.</>}
+        >
+          <ElbowLab />
+        </LabFrame>
 
         <h2>Making &ldquo;the bend&rdquo; objective</h2>
         <p>

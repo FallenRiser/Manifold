@@ -60,7 +60,7 @@ export default function ChoosingBasesPage() {
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Slide the degree and compare the two curves. Training error slides toward zero; validation error dips and then climbs. Read off the degree at the bottom of the validation curve — that&rsquo;s your pick.</>}
+          tryThis={<>Slide the degree and compare the two curves. Training error only ever falls; validation error dips and then climbs. Read off the degree at the bottom of the validation curve — that&rsquo;s your pick.</>}
           insight={<>The training curve never turns up, so optimising it picks maximum complexity — pure overfitting. The
             validation curve traces the true U and its minimum is the complexity to deploy. Cross-validation just makes that
             minimum reliable by averaging over several folds instead of trusting one lucky split.</>}

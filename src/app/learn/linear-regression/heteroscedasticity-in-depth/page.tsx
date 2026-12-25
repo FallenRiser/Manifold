@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -89,10 +90,15 @@ export default function HeteroscedasticityInDepthPage() {
         </div>
         <p>
           If the p-value is &lt; 0.05, you reject the null hypothesis of
-          homoscedasticity. You have a variance problem.
+          homoscedasticity. How much that hurts depends on where the noise sits.
         </p>
 
-        <HeteroImpactLab />
+        <LabFrame
+          tryThis={<>Make the noise 100% uneven on the right, then at both ends, then in the middle. Which one fools the usual interval most, and in which direction?</>}
+          insight={<>A fan on the right costs surprisingly little: the usual interval is 9% too narrow and really holds 93% of the time. Noise at both ends is worse: 26% too narrow, and it holds 85% of the time. Noise in the middle does the opposite and makes it almost twice as wide as it needs to be. The points at the ends steer the slope, so what matters is how noisy they are.</>}
+        >
+          <HeteroImpactLab />
+        </LabFrame>
 
         <h2>The Sandwich Estimator (HC SE)</h2>
         <p>

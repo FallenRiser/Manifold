@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { KrrTuningLab } from "@/components/labs/KrrTuningLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Tuning λ and γ — Manifold",
@@ -53,17 +54,21 @@ export default function TuningPage() {
           </div>
           <div style={{ ...cell, background: "color-mix(in srgb, var(--c-neural) 8%, var(--surface))" }}>
             <div className="font-display" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--c-neural)", marginBottom: 3 }}>any γ · large λ — underfit</div>
-            <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>So much shrinkage the coefficients collapse toward zero; the fit flattens to the mean.</div>
+            <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>So much shrinkage that the coefficients collapse, and the whole fit sinks toward zero.</div>
           </div>
         </div>
 
         <p>
           Those four corners are the extremes of one continuous landscape. Below is that landscape for real: every
-          cell is a <M>{String.raw`(\lambda, \gamma)`}</M> pair, coloured by its cross-validated error. Notice the
-          good region is a tilted <em>diagonal</em>, not a spot — click along it and watch the fit stay good while
-          both knobs move together:
+          cell is a <M>{String.raw`(\lambda, \gamma)`}</M> pair, coloured by its cross-validated error. Click a cell to see its fit.
         </p>
-        <KrrTuningLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>In each row, find the strongest cell. Which way does the best λ move as γ grows? Then try to find a good cell in the bottom rows.</>}
+          insight={<>In the top half it leans to the right: γ = 2 wants λ near 0.0003, and γ = 28 wants about 0.2. That lean is why you tune the two together. In the bottom rows nothing is strong. When the kernel is too narrow, no λ can rescue it.</>}
+        >
+          <KrrTuningLab />
+        </LabFrame>
 
         <h2>Search the grid, on a log scale</h2>
         <p>

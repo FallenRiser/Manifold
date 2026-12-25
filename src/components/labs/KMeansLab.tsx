@@ -167,11 +167,6 @@ export function KMeansLab() {
         <button onClick={() => reset(seed, k)} style={btnGhost}>Reset centroids</button>
         <button onClick={() => reset(seed + 1, k)} style={btnGhost}>New data</button>
       </div>
-      <div style={caption}>
-        Each step does two things: recolour every point to its nearest centroid, then slide each
-        centroid (the ✛) to the mean of its points. Inertia — the total squared distance to
-        centroids — falls every step and never rises. That&rsquo;s why it always stops.
-      </div>
     </div>
   );
 }
@@ -187,7 +182,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.5 };
 function btn(active: boolean): React.CSSProperties {
   return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: active ? "pointer" : "not-allowed", border: "1px solid var(--brand)", background: active ? "var(--brand)" : "color-mix(in srgb, var(--brand) 30%, transparent)", color: "var(--surface)", opacity: active ? 1 : 0.6 };
 }

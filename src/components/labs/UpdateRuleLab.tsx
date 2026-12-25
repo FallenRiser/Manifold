@@ -24,6 +24,7 @@ function grad(m: number, b: number): [number, number] {
 }
 
 type Step = {
+  n: number;
   m: number;
   b: number;
   dm: number;
@@ -43,7 +44,7 @@ export function UpdateRuleLab() {
     const [dm, db] = grad(current.m, current.b);
     const nm = current.m - alpha * dm;
     const nb = current.b - alpha * db;
-    const step: Step = { m: current.m, b: current.b, dm, db, alpha, nm, nb };
+    const step: Step = { n: (history[history.length - 1]?.n ?? 0) + 1, m: current.m, b: current.b, dm, db, alpha, nm, nb };
     setHistory((h) => [...h.slice(-4), step]);
     setCurrent({ m: nm, b: nb });
     setHighlight(null);
@@ -357,7 +358,7 @@ export function UpdateRuleLab() {
               {history.map((s, i) => (
                 <tr key={i} style={{ color: "var(--muted)" }}>
                   <td style={{ padding: "2px 8px", textAlign: "right", color: "var(--faint)" }}>
-                    {i + 1}
+                    {s.n}
                   </td>
                   <td style={{ padding: "2px 8px", textAlign: "right" }}>
                     {s.m.toFixed(3)}

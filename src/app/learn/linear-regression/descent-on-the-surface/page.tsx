@@ -1,10 +1,11 @@
 import { DescentSurface3D } from "@/components/labs/DescentSurface3D";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Descent on the surface — Manifold",
   description:
-    "Watch gradient descent trace a path on the actual loss bowl — from any starting point, at any learning rate. The path always spirals to the minimum.",
+    "Watch gradient descent trace a path on the actual loss bowl — from any starting point, at any learning rate. Every path ends at the same minimum.",
 };
 
 export default function DescentOnTheSurfacePage() {
@@ -29,13 +30,15 @@ export default function DescentOnTheSurfacePage() {
           minimises the loss.
         </p>
         <p>
-          The orange dot is the current parameter position. Hit{" "}
-          <strong>Run</strong> and watch it trace a path toward the green
-          minimum. Try different starting points and learning rates to build
-          intuition for how the shape of the journey changes.
+          The big dot is where the parameters are now, and the green ring is the minimum. You can choose where it starts and how big its steps are.
         </p>
 
-        <DescentSurface3D />
+        <LabFrame
+          tryThis={<>Run it from the far corner at 0.25 and look at the shape of the path. Then Reset and try 0.70. Does it take the same route?</>}
+          insight={<>At 0.25 the ball drops fast on the steep side, then creeps along the flat valley floor for 34 steps. At 0.70 it zig-zags across the valley and arrives in 10. The bowl is over three times as steep one way as the other, so no single rate suits both directions. That’s the problem feature scaling solves.</>}
+        >
+          <DescentSurface3D />
+        </LabFrame>
 
         <h2>What the path reveals</h2>
         <p>
@@ -45,8 +48,7 @@ export default function DescentOnTheSurfacePage() {
           <li>
             <strong style={{ color: "var(--ink)" }}>The path isn't straight.</strong>{" "}
             The surface isn't equally steep in m and b. Descent moves fast along
-            the steeper direction and slowly along the shallower one, creating
-            the characteristic spiral or zig-zag.
+            the steeper direction and slowly along the shallower one, so the path bends. With big steps it zig-zags.
           </li>
           <li>
             <strong style={{ color: "var(--ink)" }}>Starting point barely matters here.</strong>{" "}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KernelRidgeLab } from "@/components/labs/KernelRidgeLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Kernel ridge regression — Manifold",
@@ -37,13 +38,18 @@ export default function KRRHubPage() {
           <em> enormous</em> or even infinite-dimensional. Kernel ridge sidesteps all of it.
         </p>
 
-        <KernelRidgeLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Set γ to 150 and λ to 0.001 and see what the curve does between the dots. Then leave γ alone and raise λ to 1. Is that better?</>}
+          insight={<>The first hits every dot and invents bumps in between. The second gives up and sinks toward zero. Oddly, the bumpy one is closer to the curve the dots came from: off by about 0.06, against 0.19. Too much caution can cost more than too little. Around γ = 20 and λ = 0.1 it’s off by 0.04.</>}
+        >
+          <KernelRidgeLab />
+        </LabFrame>
 
         <p>
           Above is real kernel ridge regression on noisy data. It fits a smooth nonlinear curve — yet under the
           hood it&rsquo;s <em>still ridge regression</em>, just measured through a similarity kernel instead of raw
-          coordinates. Slide <strong>λ</strong> and <strong>γ</strong> and you&rsquo;re steering the same
-          bias–variance trade-off you already know, now in a curved world.
+          coordinates. <strong>λ</strong> and <strong>γ</strong> steer the same bias–variance trade-off you already know, now in a curved world.
         </p>
 
         <h2>The one idea: features you never write down</h2>

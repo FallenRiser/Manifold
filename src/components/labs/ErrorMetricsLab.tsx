@@ -107,7 +107,7 @@ export function ErrorMetricsLab() {
               <div style={{ height: "100%", width: `${Math.min(100, maeWidth)}%`, background: "var(--c-neural)", transition: "width 0.1s linear" }} />
             </div>
             <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 6, lineHeight: 1.4 }}>
-              Mean Absolute Error grows linearly.
+              The average size of a miss.
             </div>
           </div>
 
@@ -120,7 +120,7 @@ export function ErrorMetricsLab() {
               <div style={{ height: "100%", width: `${Math.min(100, rmseWidth)}%`, background: "var(--warn)", transition: "width 0.1s linear" }} />
             </div>
             <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 6, lineHeight: 1.4 }}>
-              Root Mean Squared Error explodes as the single error gets large.
+              Square every miss, average, then take the root.
             </div>
           </div>
 

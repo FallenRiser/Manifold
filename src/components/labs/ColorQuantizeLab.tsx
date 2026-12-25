@@ -116,21 +116,12 @@ export function ColorQuantizeLab() {
           ))}
         </div>
       </div>
-
-      <div style={caption}>
-        Each pixel is a point in 3-D RGB space; k-means finds the <strong>k</strong> colours that best
-        represent the whole image, then every pixel is repainted with its cluster&rsquo;s colour. This is{" "}
-        <em>vector quantisation</em> — the centroids are a learned palette. Drop k and the image needs
-        fewer bits to store (the basis of indexed-colour formats like GIF), at the cost of visible
-        banding.
-      </div>
     </div>
   );
 }
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 const fig: React.CSSProperties = { margin: 0, textAlign: "center" };
 const canvas: React.CSSProperties = { width: 150, height: 150, borderRadius: 8, border: "1px solid var(--border-strong)", imageRendering: "pixelated", display: "block" };
 const cap: React.CSSProperties = { fontSize: 11, color: "var(--muted)", marginTop: 5 };

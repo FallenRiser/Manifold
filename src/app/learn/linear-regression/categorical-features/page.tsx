@@ -2,6 +2,7 @@ import { CategoricalFeaturesLab } from "@/components/labs/CategoricalFeaturesLab
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 
 export const metadata = {
@@ -114,13 +115,15 @@ print(f"Baseline (rural) intercept: \${model.intercept_:.0f}k")`;
 
         <h2>See it work</h2>
         <p>
-          The lab uses happiness scores from 16 countries. With GDP alone, all
-          regions sit on the same line. Add one-hot region columns and the
-          model fits a separate parallel line per continent — each shifted by
-          that region's coefficient.
+          The lab uses happiness scores from 16 countries. With GDP alone, every region shares one line. Give the model the region as well, and each gets its own parallel line, shifted by that region's coefficient.
         </p>
 
-        <CategoricalFeaturesLab />
+        <LabFrame
+          tryThis={<>Switch from GDP only to one-hot and watch the GDP effect. Then switch to 0, 1, 2, 3 and look at the gaps between the four lines. Who chose those?</>}
+          insight={<>With one-hot, the GDP effect falls from 0.046 to 0.021: half of what looked like money was really region. With 0, 1, 2, 3 the four lines are forced into equal steps, in the order somebody typed the list, and the error barely improves, from 0.394 to 0.372. One-hot lets each region sit where its own data puts it, and gets 0.160.</>}
+        >
+          <CategoricalFeaturesLab />
+        </LabFrame>
 
         <h2>Ordinal vs nominal categories</h2>
         <p>

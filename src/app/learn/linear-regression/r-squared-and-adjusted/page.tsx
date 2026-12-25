@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -124,15 +125,20 @@ export default function RSquaredAndAdjustedPage() {
         
         <ul style={{ paddingLeft: "1.4em", lineHeight: 1.85, color: "var(--muted)", fontSize: 15 }}>
           <li>If you add a useful feature, R² goes up enough to overcome the penalty, and Adjusted R² increases.</li>
-          <li>If you add a useless feature, R² goes up by a microscopic amount, the penalty kicks in, and <strong>Adjusted R² decreases</strong>.</li>
+          <li>If you add a useless feature, R² goes up a little anyway. The penalty takes that back on average, so <strong>Adjusted R² stays about level</strong>: usually a touch lower, sometimes a touch higher by luck.</li>
         </ul>
 
-        <RSquaredLab />
+        <LabFrame
+          tryThis={<>Add the junk one column at a time and watch all three bars. Then press Other junk and do it again. Does adjusted R² ever go up?</>}
+          insight={<>R² climbs from 0.60 to 0.94 on pure noise. Adjusted R² roughly holds its ground, and about one junk column in three still nudges it up by luck. On new rows the model falls apart: with this junk, ten columns make it worse than guessing the average. Adjusted R² takes back the reward for junk. It doesn’t show you the damage.</>}
+        >
+          <RSquaredLab />
+        </LabFrame>
 
         <Callout color="var(--c-neural)" title={<>When to use which</>}>
           Use <strong>R²</strong> when explaining how much of the variance a
             single, fixed model captures. Use <strong>Adjusted R²</strong> when
-            comparing two models to decide if a new feature is worth keeping.
+            comparing two models of different sizes. To decide whether a feature is worth keeping, nothing beats checking it on data the model hasn&rsquo;t seen.
         </Callout>
 
         <h2>Compute it yourself</h2>

@@ -1,73 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { doIt, LabBox, Plot, row, Slider, Tile } from "@/components/labKit";
+import { mulberry32, normal } from "@/lib/fit";
 
-// A confidence interval for the slope narrows as the sample size grows: the standard
-// error of the slope shrinks like 1/√n, so more data = a tighter, more certain estimate.
-const TRUE_SLOPE = 2.0;
-const SIGMA = 3.0;       // noise level
-const SPREAD = 2.0;      // sd of x
+// Twenty samples, twenty estimates of the same slope, twenty 95% intervals. With noise 3 and an x-spread
+// of 2, an estimate from n rows is normal around the true slope with standard error 3 / (2√n). Moving n
+// keeps each sample's luck (its z), so you can watch the same twenty intervals shrink.
+
+const TRUE = 2, SIZES = [5, 10, 20, 40, 80, 160, 320], ROWS = 20;
+const luck = (draw: number) => { const rand = mulberry32(210 + draw); return Array.from({ length: ROWS }, () => normal(rand)); };
+const missed = (z: number) => Math.abs(z) > 1.96;
 
 export function ConfidenceIntervalLab() {
-  const [n, setN] = useState(20);
-
-  // SE(slope) = sigma / (sd_x * sqrt(n))
-  const se = SIGMA / (SPREAD * Math.sqrt(n));
-  const lo = TRUE_SLOPE - 1.96 * se;
-  const hi = TRUE_SLOPE + 1.96 * se;
-
-  const W = 320, H = 90;
-  const SMIN = 0.5, SMAX = 3.5;
-  const sx = (s: number) => 20 + ((s - SMIN) / (SMAX - SMIN)) * (W - 40);
-
+  const [k, setK] = useState(2);
+  const [draw, setDraw] = useState(0);
+  const z = useMemo(() => luck(draw), [draw]);
+  const soFar = useMemo(() => Array.from({ length: draw + 1 }, (_, i) => luck(i).filter(missed).length).reduce((a, b) => a + b, 0), [draw]);
+  const n = SIZES[k], se = 3 / (2 * Math.sqrt(n));
   return (
-    <div style={wrap}>
-      <div style={head}>Confidence interval for the slope</div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
-        <line x1={20} y1={60} x2={W - 20} y2={60} stroke="var(--border-strong)" />
-        {[1, 2, 3].map((t) => (
-          <g key={t}>
-            <line x1={sx(t)} y1={56} x2={sx(t)} y2={64} stroke="var(--faint)" />
-            <text x={sx(t)} y={78} fontSize={10} fill="var(--faint)" textAnchor="middle">{t.toFixed(1)}</text>
-          </g>
-        ))}
-        {/* true slope marker */}
-        <line x1={sx(TRUE_SLOPE)} y1={20} x2={sx(TRUE_SLOPE)} y2={60} stroke="var(--good)" strokeWidth={1.4} strokeDasharray="3 3" />
-        <text x={sx(TRUE_SLOPE)} y={15} fontSize={9.5} fill="var(--good)" textAnchor="middle">true = 2.0</text>
-        {/* CI band */}
-        <rect x={sx(lo)} y={38} width={Math.max(2, sx(hi) - sx(lo))} height={12} rx={6} fill="color-mix(in srgb, var(--brand) 30%, transparent)" stroke="var(--brand)" />
-        <circle cx={sx(TRUE_SLOPE)} cy={44} r={3.5} fill="var(--brand)" />
-      </svg>
-      <div style={{ display: "flex", gap: 14, margin: "10px 0 2px" }}>
-        <S label="n" value={String(n)} />
-        <S label="SE(slope)" value={se.toFixed(3)} />
-        <S label="95% CI" value={`[${lo.toFixed(2)}, ${hi.toFixed(2)}]`} color="var(--brand)" />
+    <LabBox>
+      <div style={{ ...row, justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+        <span className="font-display" style={{ fontSize: 15, fontWeight: 600 }}>20 samples, 20 intervals, one true slope</span>
+        <button style={doIt} onClick={() => setDraw((v) => v + 1)}>20 new samples</button>
       </div>
-      <div style={{ marginTop: 12 }}>
-        <div style={rowLbl}><span>Sample size n</span><span style={mono}>{n}</span></div>
-        <input type="range" min={5} max={500} step={1} value={n}
-          onChange={(e) => setN(parseInt(e.target.value))}
-          style={{ width: "100%", accentColor: "var(--brand)", cursor: "ew-resize" }} />
+      <Plot h={262} label={`Twenty 95% intervals from samples of ${n}, ${z.filter(missed).length} of which miss the true slope`}>{(w) => {
+        const x = (v: number) => 6 + ((Math.max(0, Math.min(4, v)) - 0) / 4) * (w - 12);
+        return (
+          <>
+            <rect x={0} y={16} width={w} height={226} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
+            <line x1={x(TRUE)} x2={x(TRUE)} y1={16} y2={242} stroke="var(--ink)" strokeDasharray="4 3" />
+            <text x={x(TRUE)} y={11} textAnchor="middle" fontSize={12.5} fill="var(--ink)">the true slope</text>
+            {z.map((v, i) => {
+              const at = TRUE + v * se, y = 27 + i * 10.8, ink = missed(v) ? "var(--mark-bad)" : "var(--mark-regression)";
+              return <g key={i}><line x1={x(at - 1.96 * se).toFixed(1)} x2={x(at + 1.96 * se).toFixed(1)} y1={y} y2={y} stroke={ink} strokeWidth={missed(v) ? 4.5 : 3} strokeLinecap="round" /><circle cx={x(at).toFixed(1)} cy={y} r={3.8} fill={ink} /></g>;
+            })}
+            {[0, 1, 2, 3, 4].map((v) => <text key={v} x={x(v)} y={258} textAnchor={v === 0 ? "start" : v === 4 ? "end" : "middle"} fontSize={12} fill="var(--muted)">{v}</text>)}
+          </>
+        );
+      }}</Plot>
+      <div style={{ margin: "6px 0 12px" }}><Slider label="Rows in each sample" show={n} value={k} min={0} max={SIZES.length - 1} step={1} onChange={setK} /></div>
+      <div style={row}>
+        <Tile label="width of an interval" value={(3.92 * se).toFixed(2)} />
+        <Tile label="misses here" value={`${z.filter(missed).length} of 20`} color={z.some(missed) ? "var(--t-bad)" : undefined} />
+        <Tile label="misses so far" value={`${soFar} of ${(draw + 1) * ROWS}`} />
       </div>
-      <div style={caption}>
-        The interval width scales like 1/√n. Going from n=20 to n=80 (4×) only halves it —
-        diminishing returns are the reason precise estimates need a lot of data.
-      </div>
-    </div>
+    </LabBox>
   );
 }
-
-function S({ label, value, color }: { label: string; value: string; color?: string }) {
-  return (
-    <div>
-      <div style={{ fontSize: 11, color: "var(--muted)" }}>{label}</div>
-      <div style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, color: color || "var(--ink)" }}>{value}</div>
-    </div>
-  );
-}
-
-const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
-const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 12 };
-const rowLbl: React.CSSProperties = { display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)", marginBottom: 6 };
-const mono: React.CSSProperties = { fontFamily: "ui-monospace, monospace", fontSize: 14, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.5 };

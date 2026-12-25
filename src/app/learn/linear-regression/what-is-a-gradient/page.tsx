@@ -2,6 +2,7 @@ import { GradientTangentLab } from "@/components/labs/GradientTangentLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -70,11 +71,15 @@ export default function WhatIsAGradientPage() {
           point, is what mathematicians call the <strong>derivative</strong>.
         </p>
         <p>
-          Drag the ball along the curve below and watch the straight <em>tangent</em> line tilt with
-          it. The number is the slope right under the ball — steep on the sides, flat in the middle.
+          Below, a ball sits on a curve. The straight line touching it there is the <em>tangent</em>, and the number is its slope.
         </p>
 
-        <GradientTangentLab />
+        <LabFrame
+          tryThis={<>Drag the ball to the far left, then to the far right, and read the sign each time. Then press Step downhill three times and watch how far it moves.</>}
+          insight={<>Left of the bottom the slope is negative, right of it it’s positive, and the step always goes the other way. Each step is less than a quarter of the one before, though nobody changed a setting. A step is a fixed multiple of the slope, and the slope is running out.</>}
+        >
+          <GradientTangentLab />
+        </LabFrame>
 
         <h2>The sign tells you which way to step</h2>
         <p>

@@ -28,9 +28,9 @@ function radius(theta: number, alpha: number, t: number) {
 
 export function ElasticNetMixLab() {
   const [alpha, setAlpha] = useState(0.5);   // l1_ratio
-  const [t, setT] = useState(1.0);           // budget (∝ 1/λ)
+  const [t, setT] = useState(0.6);           // budget (∝ 1/λ)
 
-  const N = 160;
+  const N = 1440;
   const boundary = useMemo(() => {
     return Array.from({ length: N + 1 }, (_, i) => {
       const th = (i / N) * 2 * Math.PI;
@@ -39,13 +39,15 @@ export function ElasticNetMixLab() {
     });
   }, [alpha, t]);
 
-  // constrained optimum = boundary point with least loss (fine sample)
+  // constrained optimum = boundary point with least loss (fine sample), unless OLS already fits the budget
+  const inside = ((1 - alpha) / 2) * (BHAT[0] ** 2 + BHAT[1] ** 2) + alpha * (Math.abs(BHAT[0]) + Math.abs(BHAT[1])) <= t;
   const sol = useMemo(() => {
+    if (inside) return BHAT;
     let best = boundary[0], bl = Infinity;
     for (const p of boundary) { const l = loss(p[0], p[1]); if (l < bl) { bl = l; best = p; } }
     return best;
-  }, [boundary]);
-  const sparse1 = Math.abs(sol[0]) < 0.06, sparse2 = Math.abs(sol[1]) < 0.06;
+  }, [boundary, inside]);
+  const sparse1 = Math.abs(sol[0]) < 1e-9, sparse2 = Math.abs(sol[1]) < 1e-9;
   const nnz = (sparse1 ? 0 : 1) + (sparse2 ? 0 : 1);
 
   // ---- drawing ----
@@ -72,7 +74,7 @@ export function ElasticNetMixLab() {
         <span style={{ fontSize: 12, color: name === "Elastic-net" ? "var(--c-regression)" : "var(--muted)", fontFamily: "var(--font-display)" }}>{name}</span>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 320, height: "auto", display: "block", margin: "0 auto" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 420, height: "auto", display: "block", margin: "0 auto" }}>
         <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
         <line x1={0} y1={cy} x2={W} y2={cy} stroke="var(--border-strong)" strokeWidth={0.6} />
         <line x1={cx} y1={0} x2={cx} y2={H} stroke="var(--border-strong)" strokeWidth={0.6} />
@@ -82,12 +84,12 @@ export function ElasticNetMixLab() {
         <polygon points={boundary.map((p) => `${sx(p[0])},${sy(p[1])}`).join(" ")} fill="color-mix(in srgb, var(--c-regression) 16%, transparent)" stroke="var(--c-regression)" strokeWidth={2} />
         {/* OLS solution */}
         <circle cx={sx(BHAT[0])} cy={sy(BHAT[1])} r={3} fill="var(--faint)" />
-        <text x={sx(BHAT[0]) + 5} y={sy(BHAT[1]) - 4} fontSize={8} fill="var(--faint)">OLS β̂</text>
+        <text x={sx(BHAT[0]) + 6} y={sy(BHAT[1]) - 5} fontSize={11} fill="var(--muted)">no penalty</text>
         {/* constrained solution */}
         <circle cx={sx(sol[0])} cy={sy(sol[1])} r={4.5} fill="var(--c-regression)" stroke="var(--surface)" strokeWidth={1} />
-        <text x={12} y={cy - 5} fontSize={8} fill="var(--faint)">β₁</text>
-        <text x={cx + 5} y={13} fontSize={8} fill="var(--faint)">β₂</text>
-        {(sparse1 || sparse2) && <text x={sx(sol[0]) + 6} y={sy(sol[1]) + 3} fontSize={8} fill="var(--good)">corner → sparse</text>}
+        <text x={W - 8} y={cy - 6} fontSize={12} fill="var(--muted)" textAnchor="end">β₁</text>
+        <text x={cx - 6} y={16} fontSize={12} fill="var(--muted)" textAnchor="end">β₂</text>
+        {(sparse1 || sparse2) && <text x={sx(sol[0]) + 8} y={sy(sol[1]) + 18} fontSize={12} fill="var(--good)">on a corner</text>}
       </svg>
 
       <div style={{ marginTop: 12 }}>
@@ -101,16 +103,6 @@ export function ElasticNetMixLab() {
         <S label="β₁, β₂" value={`${sol[0].toFixed(2)}, ${sol[1].toFixed(2)}`} />
         <S label="nonzero coefs" value={`${nnz} / 2`} color={nnz < 2 ? "var(--good)" : "var(--ink)"} />
       </div>
-
-      <div style={caption}>
-        The blue region is the elastic-net budget; the grey ellipses are the loss, centred on the unpenalised
-        OLS estimate. The solution is where the smallest ellipse first touches the region. Slide α toward{" "}
-        <strong>0</strong> and the region rounds into ridge&rsquo;s <strong>circle</strong> — the touch point drifts but
-        both coefficients stay nonzero. Slide toward <strong>1</strong> and it sharpens into lasso&rsquo;s{" "}
-        <strong>diamond</strong>, so the ellipse snaps to a <strong style={{ color: "var(--good)" }}>corner</strong>{" "}
-        and a coefficient becomes exactly zero. Elastic-net lives in between: rounded corners keep <em>some</em>{" "}
-        sparsity while sharing weight across the correlated pair — lasso&rsquo;s weakness, fixed.
-      </div>
     </div>
   );
 }
@@ -120,6 +112,5 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 const lbl: React.CSSProperties = { display: "block", fontSize: 11.5, color: "var(--muted)", margin: "6px 0 2px" };
 const slider: React.CSSProperties = { width: "100%", accentColor: "var(--c-regression)" };

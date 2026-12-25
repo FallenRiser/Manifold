@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 
@@ -88,29 +89,27 @@ for degree in [1, 2, 3, 7]:
 
         <h2>Watch the bend appear</h2>
         <p>
-          The lab below fits study hours to exam scores — a relationship that
-          peaks around 8–9 hours (more than that and fatigue sets in). Click
-          through the degrees and watch the curve bend to fit the data. Pay
-          close attention to degrees 5 and 7.
+          The lab below fits test scores to hours studied, for eleven students. Scores climb, then level off at
+          around 8 hours, when tiredness sets in. A straight line can&rsquo;t do that.
         </p>
 
-        <PolynomialLab />
+        <LabFrame
+          tryThis={<>Go from degree 1 up to 7 and write down both errors at each. Which degree would you trust with next year’s students?</>}
+          insight={<>On the eleven scores it was given, the error only ever falls: from 7.6 marks to 1.4. On a score it hasn’t seen it falls to 4.3 at degree 2, then climbs to 33. The faint lines show why. At degree 2, leaving a student out changes almost nothing. At degree 7, leaving out the last one sends the end of the curve through the floor.</>}
+        >
+          <PolynomialLab />
+        </LabFrame>
 
         <h2>The overfitting warning</h2>
         <p>
-          Degrees 5 and 7 show something alarming: the curve threads through
-          most data points, MSE falls, R² rises — and the line goes wild
-          between them. That wildness is the model memorising the{" "}
-          <strong>noise</strong> rather than the <strong>signal</strong>. On
-          new data, those oscillations will produce terrible predictions. This
-          is <strong>overfitting</strong>, and it's the central problem of
-          machine learning.
+          Look at degree 7 again. On the scores it was given, it&rsquo;s the best of the lot. Take the last student away and it falls apart. It has memorised the <strong>noise</strong> along with the{" "}
+          <strong>signal</strong>, so its guesses for anybody new are terrible. This is{" "}
+          <strong>overfitting</strong>, and it's the central problem of machine learning.
         </p>
         <p>
           The fix is to not choose degree by training MSE alone. Instead,
           evaluate on held-out data (cross-validation) and penalise complexity.
-          Degree 2 or 3 almost always wins on unseen data for smooth real-world
-          curves, even if higher degrees look better on the training set.
+          Here that means degree 2, although every higher degree looks better on the training set.
         </p>
 
         <h2>Interaction terms</h2>

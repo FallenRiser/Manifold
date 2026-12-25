@@ -60,11 +60,16 @@ export default function BuildingEnvironmentsHub() {
 hold the tiller           51 s   tacks 0   left the course
 a sailor who can tack     52 s   tacks 1   rounded the mark`}</CodeOutput>
 
-        <RaceReplay id="hub" races={HUB_RACES} colors={["var(--c-regression)", "var(--c-classification)", "var(--c-rl)"]} title="The same race, drawn: all three helms from start seed 3" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Press play and keep your eyes on the gold boat. When does it point straight at the mark?</>}
+          insight={<>Not until the very end. It sails off at an angle, turns through the wind once, and comes in from the other side. The boats that try something simpler never get there.</>}
+        >
+          <RaceReplay id="hub" races={HUB_RACES} colors={["var(--c-regression)", "var(--c-classification)", "var(--c-rl)"]} title="The same race, drawn: all three helms from start seed 3" />
+        </LabFrame>
 
         <p>
-          Watch the gold boat. It never points at the mark; it sails off at an angle, swings through the wind once, and
-          comes in on the other side. That swing is the tack. That is one race. Over 200 different starts, the random helm reaches the mark <strong>4</strong> times,
+          That one swing through the wind is called a tack. That is one race. Over 200 different starts, the random helm reaches the mark <strong>4</strong> times,
           holding the tiller <strong>0</strong> times, and the sailor who tacks <strong>200 out of 200</strong>, in
           48.3 seconds on average. The world is hard enough that luck does not solve it, and possible enough that a
           single idea does. Both of those facts had to be <em>checked</em> before an agent went anywhere near it —

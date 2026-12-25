@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 from scipy import stats
@@ -89,7 +90,12 @@ export default function ConfidenceIntervalsPage() {
             body="More data points (N). As N grows, the standard error shrinks toward zero, and the confidence interval tightens around the true parameter." />
         </div>
 
-        <ConfidenceIntervalLab />
+        <LabFrame
+          tryThis={<>Press 20 new samples a few times and count the misses. Then go from 20 rows to 80. What happens to the width, and do the misses go away?</>}
+          insight={<>About one interval in 20 misses, and that doesn’t improve with more rows: 95% is a promise about the method, not about the interval you’re holding. The width does shrink, from 1.31 to 0.66. Four times the data for half the width, which is why precision gets expensive.</>}
+        >
+          <ConfidenceIntervalLab />
+        </LabFrame>
 
         <h2>The great interpretation trap</h2>
         <p>
@@ -109,8 +115,7 @@ export default function ConfidenceIntervalsPage() {
         <Callout color="var(--c-neural)" title={<>The correct interpretation</>}>
           "If we were to repeat this exact experiment 100 times, collecting
             100 different random samples and computing 100 different confidence
-            intervals, exactly 95 of those intervals would contain the true
-            population parameter."
+            intervals, about 95 of those intervals would contain the true population parameter."
         </Callout>
         <p>
           The 95% describes the <strong>reliability of the procedure</strong>

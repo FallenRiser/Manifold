@@ -94,21 +94,12 @@ export function KernelRidgeLab() {
           </div>
         </div>
       </div>
-
-      <div style={caption}>
-        <strong>λ</strong> controls smoothness: small λ lets the fit interpolate every point (wiggly, low bias,
-        high variance); large λ pulls it flat toward the mean. <strong>γ</strong> sets how far each point&rsquo;s
-        influence reaches: small γ = wide, gentle bumps; large γ = narrow spikes that can overfit. The best fit
-        needs <em>both</em> tuned together — the sweet spot is a moderate λ with a γ matched to how fast the
-        function really wiggles.
-      </div>
     </div>
   );
 }
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 function chip(active: boolean): React.CSSProperties {
   return { fontSize: 11.5, minWidth: 34, height: 25, padding: "0 6px", borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? ACCENT : "var(--border-strong)"}`, background: active ? ACCENT : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

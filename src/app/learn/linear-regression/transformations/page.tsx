@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -67,7 +68,12 @@ export default function TransformationsPage() {
           <li><strong style={{ color: "var(--ink)" }}>It normalises residuals.</strong> By pulling in the long right tail of the outcome, the residuals often become symmetric and normal.</li>
         </ol>
 
-        <TransformationLab />
+        <LabFrame
+          tryThis={<>Look at where the dots sit around the line: above or below, at each end and in the middle. Then press the button and look again.</>}
+          insight={<>On raw y the dots sit above the line at both ends and below it all through the middle. That pattern says the line is the wrong shape, whatever R² claims. After the log they fall on both sides all the way along. Go by the pattern, not by R² rising from 0.90 to 0.99: one is measured in y and the other in log y, so they can’t be compared.</>}
+        >
+          <TransformationLab />
+        </LabFrame>
 
         <h2>Interpreting log transformations</h2>
         <p>

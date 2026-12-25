@@ -2,7 +2,7 @@ import Link from "next/link";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 import { LabFrame } from "@/components/LabFrame";
-import { FeatureScalingLab } from "@/components/labs/FeatureScalingLab";
+import { ScalingLab } from "@/components/labs/ScalingLab";
 
 export const metadata = {
   title: "Scaling & transforms — Manifold",
@@ -51,10 +51,10 @@ export default function ScalingPage() {
 
         <LabFrame
           accent={AMBER}
-          tryThis={<>Look at the unscaled distances first and work out which column is producing them. Then scale, and see which neighbours change.</>}
-          insight={<>Unscaled, the distances are almost entirely determined by the column with the widest range — the other two features contribute rounding error. After scaling, every feature gets a comparable say and the nearest neighbours change completely. Note what did <em>not</em> happen: no information was added. The features were always there; scaling only stopped one of them from drowning the rest.</>}
+          tryThis={<>These people really come in two groups, younger and older. Look at the raw version first: which column is deciding who belongs together? Then scale.</>}
+          insight={<>Raw, income decides everything because its gaps are the largest numbers, and only 54% end up in the right group. After scaling, both columns get a say and it&rsquo;s 100%. Note what did <em>not</em> happen: no information was added. Age was there all along. Scaling only stopped income from drowning it.</>}
         >
-          <FeatureScalingLab />
+          <ScalingLab />
         </LabFrame>
 
         <h2>Who needs it</h2>

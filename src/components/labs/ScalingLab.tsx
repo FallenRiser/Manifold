@@ -111,14 +111,6 @@ export function ScalingLab() {
         <S label="splits along" value={scaled ? "age (correct)" : "income (wrong)"} color={scaled ? "var(--good)" : "var(--bad)"} />
         <S label="recovers true groups" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.9 ? "var(--good)" : "var(--bad)"} />
       </div>
-
-      <div style={caption}>
-        The real groups differ in <strong>age</strong> (young vs. older), at every income. On{" "}
-        <strong>raw</strong> features, income spans 0–100k while age spans only ~20 units — so squared
-        distance is almost entirely income, and k-means slices the plot vertically, ignoring the real
-        structure. Hit <strong>Standardise</strong> and both features get equal say: the age-based
-        groups snap into place. Scaling isn&rsquo;t cosmetic here — it changes the answer.
-      </div>
     </div>
   );
 }
@@ -128,7 +120,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function toggle(on: boolean): React.CSSProperties {
   return { fontSize: 12.5, padding: "6px 13px", borderRadius: 8, cursor: "pointer", border: `1px solid ${on ? "var(--c-clustering)" : "var(--border-strong)"}`, background: on ? "var(--c-clustering)" : "transparent", color: on ? "var(--surface)" : "var(--muted)" };
 }

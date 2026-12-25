@@ -69,11 +69,9 @@ export default function BiasVarianceDegreePage() {
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Slide complexity from low to high. Watch bias² fall while variance climbs, and total error dip to a minimum before rising again. Find the complexity at the bottom of the U.</>}
+          tryThis={<>Slide the degree from 1 to 12 with 15 points and find the bottom of the U. Then switch to 200 points. Which of the three curves moved?</>}
           insight={<>At low complexity bias dominates (underfitting); at high complexity variance dominates (overfitting); the
-            minimum total error sits between them. That bottom-of-the-U is the flexibility your data can support — enough to
-            capture the signal, not so much that you fit the noise. Crucially it depends on how much data you have: more data
-            suppresses variance, pushing the sweet spot toward higher complexity.</>}
+            minimum total error sits between them. With 15 points the bottom is at degree 5. With 200 it moves to 7, because more data shrinks the variance and leaves the bias alone. The best degree isn&rsquo;t a property of the curve you&rsquo;re after. It depends on how much data you have.</>}
         >
           <BiasVarianceLab />
         </LabFrame>

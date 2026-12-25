@@ -101,13 +101,6 @@ export function KNNLab() {
         <S label="votes (A · B)" value={`${votes[0]} · ${votes[1]}`} />
         <S label="prediction" value={pred === -1 ? "tie" : `class ${CLASSES[pred].name}`} color={predColor} />
       </div>
-
-      <div style={caption}>
-        k-NN keeps no model — it just stores the data. To classify the query (✦) it finds the{" "}
-        <strong>k</strong> closest stored points (highlighted) and takes a <strong>majority vote</strong>.
-        Move the query near the boundary and toggle k: with k = 1 the prediction follows the single
-        closest point and flips erratically; larger k smooths it by polling a wider neighbourhood.
-      </div>
     </div>
   );
 }
@@ -117,7 +110,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function chip(active: boolean): React.CSSProperties {
   return { fontSize: 12, width: 26, height: 26, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-classification)" : "var(--border-strong)"}`, background: active ? "var(--c-classification)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

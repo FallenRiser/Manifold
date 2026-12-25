@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 
 export const metadata = {
@@ -89,7 +90,7 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
         </p>
         <MathBlock>{String.raw`x_{\text{scaled}} = \frac{x - \mu}{\sigma}`}</MathBlock>
         <p>
-          Now the loss surface is roughly spherical, a single learning rate
+          Now the loss surface is much rounder, a single learning rate
           works well for all parameters, and convergence is dramatically faster.
         </p>
 
@@ -101,15 +102,21 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
           can use α = 0.12 — more than a million times larger.
         </p>
 
-        <FeatureScalingLab />
+        <LabFrame
+          tryThis={<>Before you run it: which of the two will stop first? Then compare where each of them stopped.</>}
+          insight={<>The raw run stops after 12 steps, and that’s not a win. It’s stuck at an error of 312, while the scaled run keeps going and reaches 43. Square feet are so large that they set the pace for everyone, and the other weights hardly move. “It stopped improving” isn’t the same as “it arrived”.</>}
+        >
+          <FeatureScalingLab />
+        </LabFrame>
 
         <h2>Does it change the answer?</h2>
         <p>
           Scaling changes the <em>coefficients</em> (a coefficient on a
           standardised feature is measured in units of "per standard deviation
           change"), but it doesn't change the <em>predictions</em> or the
-          final MSE. The model still lands at the same minimum — it just gets
-          there faster. When you scale back to the original space, the
+          final MSE. Both runs are heading for the same minimum. Getting
+          there is the catch: after a million steps, the raw run above would still be at 151, and the best
+          possible is 42. When you scale back to the original space, the
           coefficients rescale accordingly.
         </p>
 

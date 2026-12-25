@@ -41,10 +41,15 @@ export default function WhySquaredErrorPage() {
         <p>
           Here&rsquo;s the interesting one. With absolute error, being off by 2 is exactly twice as
           bad as being off by 1. But with squared error, being off by 2 is <em>four</em> times as
-          bad. Slide the error size below and watch the two penalties pull apart.
+          bad. Here are the two penalties side by side.
         </p>
 
-        <PenaltyCurves />
+        <LabFrame
+          tryThis={<>Go down to an error of 0.5, then up to 3. Which penalty is bigger at each end, and where do they swap?</>}
+          insight={<>They swap at 1. Below it, squaring makes a mistake cheaper: an error of 0.5 costs only 0.25. Above it, squaring makes it dearer: an error of 3 costs 9, three times the plain distance. Squares forgive small misses and fear big ones.</>}
+        >
+          <PenaltyCurves />
+        </LabFrame>
 
         <p>
           Past an error of 1, the squared penalty rockets away from the absolute one. That means a

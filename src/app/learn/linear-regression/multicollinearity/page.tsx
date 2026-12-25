@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -110,7 +111,12 @@ export default function MulticollinearityPage() {
           </p>
         </div>
 
-        <MulticollinearityLab />
+        <LabFrame
+          tryThis={<>Slide the correlation up to 0.99 and watch the dots. The two weights go wild. Does their sum?</>}
+          insight={<>With unrelated features, weight 1 lands between 1.8 and 2.3 in all 20 fits. At 0.99 it runs from 0.3 to 4.5. The sum stays between 3.8 and 4.3. The model knows perfectly well what the two features do together. It just can’t tell which of them did it.</>}
+        >
+          <MulticollinearityLab />
+        </LabFrame>
 
         <h2>How to fix it</h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12, margin: "1.4rem 0" }}>

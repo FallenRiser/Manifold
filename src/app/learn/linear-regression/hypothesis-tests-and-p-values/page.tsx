@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 from scipy import stats
@@ -106,7 +107,12 @@ export default function HypothesisTestsPage() {
           Therefore, I reject the idea that it's useless."
         </p>
 
-        <HypothesisTestLab />
+        <LabFrame
+          tryThis={<>The effect stays the same the whole time. Turn the noise up until the verdict flips. What changed: the effect, or your chance of seeing it?</>}
+          insight={<>The verdict flips at a noise level of about 3.6, and the effect is 1.0 on both sides of it. “Not significant” means this data can’t tell the effect from nothing. It doesn’t mean there’s nothing there.</>}
+        >
+          <HypothesisTestLab />
+        </LabFrame>
 
         <h2>Two massive misunderstandings</h2>
         <div style={{ display: "grid", gap: 12, margin: "1.4rem 0" }}>

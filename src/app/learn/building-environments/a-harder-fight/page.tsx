@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeOutput } from "@/components/CodeOutput";
 import { DecisionPoint } from "@/components/DecisionPoint";
 import { DuelArenaLabV2 } from "@/components/boss/DuelArenaLabV2";
@@ -41,7 +42,13 @@ export default function AHarderFight() {
           window above the arena while you do — it is the instrument the old arena had no need of.
         </p>
 
-        <DuelArenaLabV2 />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Try to win with whatever worked in the first arena. Then find the one attack that neither the shield nor the parry can stop. What’s left?</>}
+          insight={<>It’s the eruption: a full circle that ignores both. You can roll through it, or be somewhere else when it lands. For that you need stamina and distance before it starts, so this fight is decided by what you do between the attacks.</>}
+        >
+          <DuelArenaLabV2 />
+        </LabFrame>
 
         <h2>What the old answer was, and how it is closed</h2>
         <p>

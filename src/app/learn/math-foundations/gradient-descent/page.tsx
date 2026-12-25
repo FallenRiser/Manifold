@@ -49,9 +49,7 @@ export default function GradientDescentPage() {
           accent={LIME}
           tryThis={<>Watch the path descend the contour bowl. Now push the learning rate up past the point where it
             converges — where does the trajectory go? Then set it tiny and count how many steps it wastes.</>}
-          insight={<>A moderate rate walks smoothly to the minimum; too large and the path overshoots and spirals
-            outward (divergence); too small and it inches along, needing far more steps. The elongated bowl also makes
-            it zig-zag — a preview of why feature scaling and <Link href="/learn/pca/whitening" style={link}>whitening</Link>
+          insight={<>A moderate rate walks straight to the minimum. Too large, and it leaps from side to side, further out each time. Too small, and it inches along: 59 steps at 0.05 where 0.50 needs one jump. The path is straight because this bowl is round. On a stretched one no rate suits every direction, which is why feature scaling and <Link href="/learn/pca/whitening" style={link}>whitening</Link>
             help.</>}
         >
           <GradientDescentLab />

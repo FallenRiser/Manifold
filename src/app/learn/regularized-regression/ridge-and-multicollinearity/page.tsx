@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { MulticollinearityRidgeLab } from "@/components/labs/MulticollinearityRidgeLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Ridge & multicollinearity — Manifold",
@@ -52,7 +53,13 @@ export default function MulticollinearityPage() {
           <li><strong>Slashes variance.</strong> The fit becomes stable and reproducible across samples.</li>
         </ul>
 
-        <MulticollinearityRidgeLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Slide ρ from 0 to 0.995 and watch both clouds. Which one stretches, and in which direction? Then look at where the tight one is centred.</>}
+          insight={<>The least-squares cloud stretches along the dashed line, where the two weights still add up to 2, and its spread goes from 0.08 to 0.99. Ridge stays at 0.05. But ridge isn’t centred on the truth: it settles near (0.7, 0.7) instead of (1, 1). You take a small steady error in exchange for a large random one.</>}
+        >
+          <MulticollinearityRidgeLab />
+        </LabFrame>
 
         <Callout color="var(--c-regression)" title={<>Ridge vs Lasso on correlated features</>}>
           This is the cleanest place to feel the difference. Faced with a group of correlated features,

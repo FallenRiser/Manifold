@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeOutput } from "@/components/CodeOutput";
 import { DecisionPoint } from "@/components/DecisionPoint";
 import { DuelArenaLab } from "@/components/boss/DuelArenaLab";
@@ -33,7 +34,13 @@ export default function WatchItFight() {
           rates it above an average button, left means below. The scale is fixed rather than stretched to fit each
           frame, for a reason worth its own section further down.
         </p>
-        <DuelArenaLab showNet />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Press “watch: the trained net”. Count its attack presses for ten seconds, and count the swings you actually see.</>}
+          insight={<>There are far more presses than swings: over a whole duel, 33 presses and 7 swings. Most arrive while it’s already in the middle of a move, or can’t pay for one. What the network wants and what the world allows are two different things.</>}
+        >
+          <DuelArenaLab showNet />
+        </LabFrame>
         <Callout color={GOLD} title={<>What to look for</>}>
           <ul style={{ margin: 0, lineHeight: 1.75 }}>
             <li><strong>It parries constantly</strong> — not once per attack but repeatedly, through the whole windup.

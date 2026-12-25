@@ -2,6 +2,7 @@ import { StoppingRulesLab } from "@/components/labs/StoppingRulesLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -83,10 +84,15 @@ export default function WhenDoWeStopPage() {
           </li>
         </ul>
 
-        <StoppingRulesLab />
+        <LabFrame
+          tryThis={<>Take the gradient rule from its strictest setting to its loosest and compare the training MSE. Then do the same with patience. Which one costs you accuracy, and which only costs you time?</>}
+          insight={<>The loosest gradient setting stops at step 5 with an error of 0.232. The strictest waits until step 11 and gets 0.153. Patience never spoils the line here. It just waits: 2 steps of patience stop at 10, and 18 stop at 26, with the same error to within 0.001. A line has only two numbers to learn, so it can’t overfit while you hesitate.</>}
+        >
+          <StoppingRulesLab />
+        </LabFrame>
 
         <p>
-          Try making each threshold stricter and looser. A loose threshold stops early with a
+          A loose threshold stops early with a
           slightly worse line. A very strict threshold keeps polishing decimal places. Neither is
           morally wrong; the right setting depends on how much accuracy is worth compared with
           training time.

@@ -7,7 +7,9 @@ const YS = [2.1, 3.4, 5.0, 5.8, 7.2, 8.1];
 const N = XS_RAW.length;
 const XMEAN = XS_RAW.reduce((a, b) => a + b, 0) / N;
 const XSD = Math.sqrt(XS_RAW.reduce((s, x) => s + (x - XMEAN) ** 2, 0) / N);
-const XS = XS_RAW.map((x) => (x - XMEAN) / XSD);
+// x is centred and scaled to a spread of 0.55, not 1, so the bowl is over three times as steep along b as
+// along m. With a spread of 1 the bowl would be round and every path a straight line.
+const XS = XS_RAW.map((x) => (0.55 * (x - XMEAN)) / XSD);
 
 function loss(m: number, b: number) {
   let s = 0;
@@ -25,7 +27,7 @@ function grad(m: number, b: number): [number, number] {
 }
 
 // True minimum
-const MSTAR = XS.reduce((s, x, i) => s + x * YS[i], 0) / N;
+const MSTAR = XS.reduce((s, x, i) => s + x * YS[i], 0) / XS.reduce((s, x) => s + x * x, 0);
 const BSTAR = YS.reduce((s, y) => s + y, 0) / N;
 
 // 3D projection (isometric-ish)
@@ -118,7 +120,7 @@ export function DescentSurface3D() {
         const nb = s.b - alphaRef.current * db;
         const L = loss(nm, nb);
         if (!isFinite(L) || L > LOSS_CEIL * 4) { setRunning(false); return s; }
-        const path = [...s.path, [nm, nb] as [number, number]].slice(-80);
+        const path = [...s.path, [nm, nb] as [number, number]].slice(-400);
         return { m: nm, b: nb, path };
       });
     }, 80);
@@ -151,7 +153,7 @@ export function DescentSurface3D() {
         </span>
       </div>
 
-      <svg viewBox="0 0 400 290" style={{ width: "100%", height: "auto", display: "block", marginBottom: 12 }}>
+      <svg viewBox="0 -26 400 236" style={{ width: "100%", height: "auto", display: "block", marginBottom: 12 }}>
         {/* Surface quads */}
         {SURFACE.map(({ pts, loss: l }, i) => {
           const norm = Math.max(0, Math.min(1, (l - LOSS_FLOOR) / LOSS_H));
@@ -200,9 +202,9 @@ export function DescentSurface3D() {
         <circle cx={curX} cy={curY} r={6} fill="var(--brand-2)" stroke="var(--surface)" strokeWidth={1.5} />
 
         {/* Labels */}
-        <text x={20} y={280} fontSize={9.5} fill="var(--faint)">← slope (m)</text>
-        <text x={350} y={280} fontSize={9.5} fill="var(--faint)" textAnchor="end">intercept (b) →</text>
-        <text x={10} y={30} fontSize={9.5} fill="var(--faint)">loss ↑</text>
+        <text x={20} y={202} fontSize={9.5} fill="var(--faint)">← slope (m)</text>
+        <text x={380} y={202} fontSize={9.5} fill="var(--faint)" textAnchor="end">intercept (b) →</text>
+        <text x={10} y={-8} fontSize={9.5} fill="var(--faint)">loss ↑</text>
       </svg>
 
       {/* Current loss bar */}
@@ -210,7 +212,7 @@ export function DescentSurface3D() {
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)", marginBottom: 4 }}>
           <span>Distance from minimum</span>
           <span style={{ color: converged ? "var(--good)" : "var(--ink)", fontWeight: 500 }}>
-            {converged ? "converged ✓" : `loss = ${curLoss.toFixed(3)}`}
+            {`${st.path.length - 1} steps · ${converged ? "arrived ✓" : `loss ${curLoss.toFixed(3)}`}`}
           </span>
         </div>
         <div style={{ background: "var(--canvas)", borderRadius: 4, height: 6, overflow: "hidden" }}>

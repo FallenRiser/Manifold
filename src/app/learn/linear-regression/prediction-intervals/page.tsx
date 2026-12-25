@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -96,11 +97,13 @@ export default function PredictionIntervalsPage() {
           to zero (you know exactly where the true line is). But the Aleatoric
           noise never goes away.
         </p>
-        <p>
-          Turn on both intervals below and drag the Sample Size slider to the right.
-        </p>
 
-        <IntervalsLab />
+        <LabFrame
+          tryThis={<>Switch on the prediction interval, then drag N from 10 to 200. Which band gives up, and which one doesn’t?</>}
+          insight={<>In the middle, the confidence band shrinks from about ±0.6 to ±0.15. The prediction band stays at about ±2. More data tells you where the line is. It can’t tell you what the next single point will do around it.</>}
+        >
+          <IntervalsLab />
+        </LabFrame>
 
         <h2>The bowtie shape</h2>
         <p>
@@ -182,7 +185,6 @@ function IntervalCard({ title, body, color }: { title: string; body: string; col
     </div>
   );
 }
-
 
 const grid2: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, margin: "1.4rem 0" };
 

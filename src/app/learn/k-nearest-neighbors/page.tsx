@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { KNNLab } from "@/components/labs/KNNLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "What is k-NN? — Manifold",
@@ -45,11 +46,15 @@ export default function KNNHubPage() {
 
         <h2>Try it</h2>
         <p>
-          Click anywhere to drop the query point. Its <strong>k</strong> nearest neighbours light up and
-          vote, and the point takes the winning colour. Move it across the fuzzy middle and flip <em>k</em>{" "}
-          — watch how much the answer depends on both where you are and how many neighbours you ask.
+          The star is the new point. Its <strong>k</strong> nearest neighbours light up and vote, and it takes the winning colour. Click anywhere to move it.
         </p>
-        <KNNLab />
+        <LabFrame
+          accent="var(--c-classification)"
+          tryThis={<>Leave the star where it is and go from k = 1 to 7. Then click around for another spot where the answer depends on k.</>}
+          insight={<>In the middle, k = 1 and 3 say class B, and 5 and 7 say class A. Nothing moved except the number of voters. Deep inside either group k makes no difference at all. The arguing happens along the border, and that’s where choosing k well pays.</>}
+        >
+          <KNNLab />
+        </LabFrame>
 
         <h2>Lazy learning: the model <em>is</em> the data</h2>
         <p>

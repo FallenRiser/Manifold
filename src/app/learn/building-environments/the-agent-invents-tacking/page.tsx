@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -132,8 +133,14 @@ held-out race 1: 200 s, 2 tack(s), ran out of time
 
         <HeadingRose />
 
-        <RaceReplay id="tack" races={TACK_RACES} together={false} reward="progress"
-          title="The two held-out races from the cell, replayed exactly" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Watch both races and look at the last 20 metres. One of these boats finishes. What does the other one do instead?</>}
+          insight={<>It reaches the mark on schedule, loops round it, and never gets closer than 10.0 metres, which is exactly where the finish circle begins. Then it sits in one spot for the last 50 seconds. It learned the hard part of the course and got stuck on the doorstep.</>}
+        >
+          <RaceReplay id="tack" races={TACK_RACES} together={false} reward="progress"
+            title="The two held-out races from the cell, replayed exactly" />
+        </LabFrame>
 
         <h2>Reading 2: one race that works</h2>
         <p>

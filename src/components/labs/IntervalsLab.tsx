@@ -117,7 +117,7 @@ export function IntervalsLab() {
             <input type="checkbox" checked={showCI} onChange={e => setShowCI(e.target.checked)} style={{ accentColor: "var(--brand)", marginTop: 2 }} />
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 2 }}>Confidence Interval</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Uncertainty in the <em>mean</em> line. Pinches at centre. Shrinks to zero as N grows.</div>
+              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Where the <em>average</em> of y could be at each x.</div>
             </div>
           </label>
 
@@ -125,15 +125,9 @@ export function IntervalsLab() {
             <input type="checkbox" checked={showPI} onChange={e => setShowPI(e.target.checked)} style={{ accentColor: "var(--c-neural)", marginTop: 2 }} />
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 2 }}>Prediction Interval</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Uncertainty for a <em>single new point</em>. Stays wide forever (irreducible noise).</div>
+              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>Where <em>one new point</em> will probably land.</div>
             </div>
           </label>
-
-          <div style={{ background: "var(--canvas)", border: "1px solid var(--border-strong)", borderRadius: 10, padding: 12, marginTop: "auto" }}>
-            <div style={{ fontSize: 11.5, color: "var(--faint)", lineHeight: 1.5 }}>
-              <strong>Try this:</strong> Turn both on and drag N to 200. The Confidence Interval disappears, but the Prediction Interval remains wide.
-            </div>
-          </div>
 
         </div>
       </div>

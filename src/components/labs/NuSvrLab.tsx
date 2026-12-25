@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { fitSvr } from "@/lib/svr";
 
 // nu-SVR's promise, made tangible: nu directly sets the support-vector fraction,
 // something epsilon can only do indirectly. We solve real epsilon-SVR across a
-// grid of epsilon (coordinate ascent on the box-constrained dual, bias-absorbing
+// grid of epsilon (src/lib/svr.ts, on the box-constrained dual, with the bias-absorbing
 // kernel k~=exp(-g d^2)+1), recording each fit's SV fraction and out-of-tube
 // (error) fraction. Dragging nu picks the epsilon whose SV fraction matches -
 // exactly what nu-SVR does internally (the two share a solution path). The
@@ -30,25 +31,15 @@ function fitEps(eps: number) {
   const { xs, ys } = DATA;
   const K: number[][] = [];
   for (let i = 0; i < N; i++) { K[i] = []; for (let j = 0; j < N; j++) { const d = xs[i] - xs[j]; K[i][j] = Math.exp(-GAMMA * d * d) + 1; } }
-  const beta = new Array(N).fill(0);
-  const soft = (z: number, t: number) => (z > t ? z - t : z < -t ? z + t : 0);
-  for (let sweep = 0; sweep < 220; sweep++) {
-    for (let i = 0; i < N; i++) {
-      let Kb = 0; for (let j = 0; j < N; j++) Kb += K[i][j] * beta[j];
-      const rest = Kb - K[i][i] * beta[i] - ys[i];
-      let bi = -soft(rest, eps) / K[i][i];
-      if (bi > C) bi = C; else if (bi < -C) bi = -C;
-      beta[i] = bi;
-    }
-  }
+  const { beta } = fitSvr(K, ys, C, eps);
   const predict = (x: number) => { let s = 0; for (let j = 0; j < N; j++) { const d = x - xs[j]; s += beta[j] * (Math.exp(-GAMMA * d * d) + 1); } return s; };
   let sv = 0, err = 0;
   const isSV: boolean[] = [];
   for (let i = 0; i < N; i++) {
     const a = Math.abs(beta[i]);
     const resid = Math.abs(ys[i] - predict(xs[i]));
-    const s = a > 1e-4; isSV.push(s); if (s) sv++;
-    if (resid > eps + 1e-4) err++;
+    const s = a > 1e-6; isSV.push(s); if (s) sv++;
+    if (resid > eps + 1e-6) err++;
   }
   return { eps, predict, isSV, svFrac: sv / N, errFrac: err / N };
 }
@@ -116,14 +107,6 @@ export function NuSvrLab() {
         <span style={{ minWidth: 92 }}>ν</span>
         <input type="range" min={0.1} max={0.85} step={0.05} value={nu} onChange={(e) => setNu(Number(e.target.value))} style={{ flex: 1, accentColor: ACCENT }} aria-label="nu" />
       </label>
-
-      <div style={caption}>
-        In ε-SVR you set the tube width and <em>hope</em> for a sensible model size. ν-SVR flips it: you set{" "}
-        <M>ν ∈ (0,1]</M> and it finds the ε for you (shown above). The guarantee holds as you drag —{" "}
-        <strong>error fraction ≤ ν ≤ support-vector fraction</strong>: ν is an upper bound on the points allowed
-        out of the tube and a lower bound on the points that define the fit. A hyperparameter you can actually
-        reason about.
-      </div>
     </div>
   );
 }
@@ -131,10 +114,6 @@ export function NuSvrLab() {
 function Stat({ label, value, color }: { label: string; value: string; color: string }) {
   return <div><div style={{ fontSize: 11, color: "var(--muted)" }}>{label}</div><div style={{ fontFamily: "ui-monospace, monospace", fontSize: 16, color }}>{value}</div></div>;
 }
-function M({ children }: { children: React.ReactNode }) {
-  return <span style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.95em", color: "var(--ink)" }}>{children}</span>;
-}
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

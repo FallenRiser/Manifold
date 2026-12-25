@@ -6,8 +6,8 @@ const RAW: [number, number][] = [
   [7, 7.2], [8, 8.6], [9, 8.9], [10, 9.3], [11, 10.4], [12, 10.1],
 ];
 
-// Deliberately not-quite-optimal so errors are large and visible
-const M = 0.52, B = 4.9;
+// A plainly bad line, far too flat, turned around the average point. Its errors still add up to zero.
+const M = 0.2, B = RAW.reduce((s, [, y]) => s + y, 0) / RAW.length - 0.2 * 6.5;
 
 const W = 320, H = 250;
 const X0 = 36, X1 = 294, Y0 = 222, Y1 = 18;
@@ -87,7 +87,7 @@ export function CostFunctionLab() {
             <div style={infoNote}>residual for each point</div>
           </div>
           <div style={infoBox}>
-            <div style={infoLabel}>{sumE > 0 ? "+" : ""}{sumE.toFixed(2)}</div>
+            <div style={infoLabel}>{Math.abs(sumE).toFixed(2)}</div>
             <div style={infoNote}>Σeᵢ — positives &amp; negatives cancel</div>
           </div>
           <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5, margin: 0, flex: "1 1 180px" }}>

@@ -20,7 +20,7 @@ export function LearningFilmstrip() {
     if (!playing) return;
     let raf = 0, last = performance.now();
     const loop = (now: number) => {
-      const nt = Math.min(maxT, tRef.current + ((now - last) / 1000) * 20);
+      const nt = Math.min(maxT, tRef.current + (Math.max(0, now - last) / 1000) * 20);
       last = now; setT(nt);
       if (nt >= maxT) { setPlaying(false); return; }
       raf = requestAnimationFrame(loop);

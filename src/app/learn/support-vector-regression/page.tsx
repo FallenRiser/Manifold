@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SVRTubeLab } from "@/components/labs/SVRTubeLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Support vector regression — Manifold",
@@ -38,11 +39,16 @@ export default function SVRHubPage() {
           enough.&rdquo;
         </p>
 
-        <SVRTubeLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>With the narrowest tube, compare the two slopes. The twenty tidy points alone would give 0.40. Then widen the tube all the way. Who’s steering the line now?</>}
+          insight={<>With a narrow tube the SVR line has a slope of 0.39 and least squares 0.32: the two outliers can’t pull as hard. Widen it to 0.30 and every tidy point is inside, where it has no say. Only the outliers are left, and they tip the line to −0.17. ε should match the noise. Wider isn’t safer.</>}
+        >
+          <SVRTubeLab />
+        </LabFrame>
 
         <p>
-          Slide ε above and watch what happens: as the tube widens, points slip inside and stop mattering. The
-          only points that shape the model are the ones <em>on or outside</em> the tube — the{" "}
+          As the tube widens, points slip inside and stop mattering. The only points that shape the model are the ones <em>on or outside</em> the tube — the{" "}
           <strong>support vectors</strong>. Everything else could move freely without changing the fit. That&rsquo;s
           why the trained model is <strong>sparse</strong>: it stores only the support vectors, not the whole
           dataset.

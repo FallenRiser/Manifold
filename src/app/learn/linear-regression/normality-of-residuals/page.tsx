@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -106,7 +107,12 @@ export default function NormalityOfResidualsPage() {
           normal, your prediction interval will have the wrong coverage.
         </p>
 
-        <NormalityLab />
+        <LabFrame
+          tryThis={<>Push the slider all the way to the right and watch the two tails. What happens to each of them, and to their total?</>}
+          insight={<>The total hardly moves: 5.2% still falls outside, almost exactly the 5% the model promised. But all of it is on one side. The interval is honest in total and wrong at both ends. It warns you about low values that never come, and hides the high ones that do.</>}
+        >
+          <NormalityLab />
+        </LabFrame>
 
         <h2>How to detect it</h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, margin: "1.4rem 0" }}>

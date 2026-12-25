@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -90,7 +91,12 @@ export default function WeightedLeastSquaresPage() {
           near the origin."</em>
         </p>
 
-        <WLSLab />
+        <LabFrame
+          tryThis={<>Look at how the 30 lines fan out. Then switch to weighted and watch the fan close. Does its middle move?</>}
+          insight={<>Both are right on average: the true line stays in the middle of the bundle. Weighting makes each single try more trustworthy. The slope typically misses by 0.096 instead of 0.152, about a third less, from the very same data. You’d never see that with one sample, because the two lines often land almost on top of each other.</>}
+        >
+          <WLSLab />
+        </LabFrame>
 
         <h2>Where do the weights come from?</h2>
         <p>

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { fitSvr } from "@/lib/svr";
 
 // A REAL epsilon-SVR fit, solved in the browser, that responds to all three
-// knobs at once. We solve the box-constrained dual by coordinate descent on
+// knobs at once. We solve the box-constrained dual (src/lib/svr.ts) in
 // beta_i = alpha_i - alpha_i* in [-C, C], using a bias-absorbing kernel
 // k~(x,z) = exp(-gamma (x-z)^2) + 1 (the +1 removes the equality constraint):
 //
@@ -34,7 +35,7 @@ const DATA = (() => {
   return pts;
 })();
 
-const CS = [1, 10, 100];
+const CS = [0.05, 1, 100];
 const GAMMAS = [4, 12, 30, 80];
 
 type Fit = { beta: number[]; sv: number[]; predict: (x: number) => number };
@@ -51,31 +52,19 @@ function fitSVR(C: number, eps: number, gamma: number): Fit {
       K[i][j] = Math.exp(-gamma * d * d) + 1;
     }
   }
-  const beta = new Array(n).fill(0);
-  const soft = (z: number, t: number) => (z > t ? z - t : z < -t ? z + t : 0);
-  // coordinate ascent — fixed sweep count keeps it deterministic
-  for (let sweep = 0; sweep < 220; sweep++) {
-    for (let i = 0; i < n; i++) {
-      let Kb = 0;
-      for (let j = 0; j < n; j++) Kb += K[i][j] * beta[j];
-      const rest = Kb - K[i][i] * beta[i] - ys[i];   // gradient minus own term
-      let bi = -soft(rest, eps) / K[i][i];
-      if (bi > C) bi = C; else if (bi < -C) bi = -C;
-      beta[i] = bi;
-    }
-  }
+  const { beta } = fitSvr(K, ys, C, eps);
   const predict = (x: number) => {
     let s = 0;
     for (let j = 0; j < n; j++) { const d = x - xs[j]; s += beta[j] * (Math.exp(-gamma * d * d) + 1); }
     return s;
   };
   // support-vector class: 0 = free (inside tube), 1 = edge, 2 = bounded (capped)
-  const sv = beta.map((b) => { const a = Math.abs(b); return a < 1e-4 ? 0 : a > C - 1e-4 ? 2 : 1; });
+  const sv = beta.map((b) => { const a = Math.abs(b); return a < 1e-6 ? 0 : a > C - 1e-6 ? 2 : 1; });
   return { beta, sv, predict };
 }
 
 export function SVRKnobsLab() {
-  const [C, setC] = useState(10);
+  const [C, setC] = useState(1);
   const [eps, setEps] = useState(0.08);
   const [gamma, setGamma] = useState(12);
   const [ready, setReady] = useState(false);
@@ -144,13 +133,6 @@ export function SVRKnobsLab() {
           <input type="range" min={0.0} max={0.24} step={0.01} value={eps} onChange={(e) => setEps(Number(e.target.value))} style={{ flex: 1, accentColor: ACCENT }} aria-label="epsilon tube half-width" />
         </label>
       </div>
-
-      <div style={caption}>
-        <strong>C</strong> caps each point&rsquo;s pull: at low C the outlier can&rsquo;t drag the curve (robust, flatter);
-        at high C the fit chases it. <strong>γ</strong> sets how local the RBF is — small γ is nearly a straight line,
-        large γ grows wiggly bumps. <strong>ε</strong> is the free-error zone — widen it and edge support vectors fall
-        <em> inside</em> the tube and are dropped, sparsifying the model. Watch the counts change with every move.
-      </div>
     </div>
   );
 }
@@ -182,4 +164,3 @@ function ChipRow<T extends number>({ label, hint, values, value, onPick, fmt }: 
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

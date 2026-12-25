@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { LambdaCVLab } from "@/components/labs/LambdaCVLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Choosing λ — Manifold",
@@ -50,7 +51,13 @@ export default function ChoosingLambdaPage() {
           than a single fit.
         </p>
 
-        <LambdaCVLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Choose a λ from the right-hand picture alone, where the curve looks best to you. Then read its validation error, and press the button. How close were you?</>}
+          insight={<>The lowest validation error is 0.273, at λ = 1.6. But everything from 0.4 to 6 is within 0.01 of it, so being a few times off hardly matters. Being a thousand times off does. That’s why you search λ in powers of ten and don’t fuss over the second digit.</>}
+        >
+          <LambdaCVLab />
+        </LabFrame>
 
         <Callout color="var(--c-regression)" title={<>Practical tips</>}>
           Search λ on a <strong>log scale</strong> (e.g. <M>{String.raw`10^{-3}`}</M> to <M>{String.raw`10^{3}`}</M>) —

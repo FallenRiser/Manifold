@@ -42,12 +42,12 @@ export default function CrossValidationPage() {
             "Follows a U: drops, bottoms out, then climbs as the model overfits",
             "Stays flat regardless of complexity",
           ]}
-          nudge={<>Slide the degree up and watch the two curves separate — the purple one turns around.</>}
+          nudge={<>Slide the degree up and watch the two curves separate. One of them turns around.</>}
         />
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Slide the complexity to the far right and compare the two curves. Training error slides to nearly zero; validation error bottoms out and then climbs. Find the degree at the bottom of the U.</>}
+          tryThis={<>Slide the complexity to the far right and compare the two curves. Training error is at its best there. Is the model? Then find the degree at the bottom of the U.</>}
           insight={<>Training error always improves with complexity, so it can never tell you when to stop — that&rsquo;s why
             you can&rsquo;t evaluate on it. Validation error traces a U: too simple underfits (high bias), too complex
             overfits (high variance), and the dip is the sweet spot. Cross-validation is how you locate that dip

@@ -122,13 +122,6 @@ export function SilhouetteLab() {
         <S label="mean silhouette" value={meanSil.toFixed(3)} color={k === bestK ? "var(--good)" : "var(--ink)"} />
         <S label="best k" value={String(bestK)} color="var(--good)" />
       </div>
-
-      <div style={caption}>
-        Each bar is one point&rsquo;s silhouette: how much closer it sits to its own cluster than to the
-        nearest rival, on a scale from −1 (wrong cluster) through 0 (on the border) to +1 (snug). Wide,
-        uniform bars across all clusters mean a clean fit. The mean (dashed) peaks at k = {bestK} — and
-        wrong values of k leave you ragged, short, or even negative bars.
-      </div>
     </div>
   );
 }
@@ -138,7 +131,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function chip(active: boolean, isBest: boolean): React.CSSProperties {
   return { fontSize: 12, width: 24, height: 24, borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : isBest ? "var(--good)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : isBest ? "var(--good)" : "var(--muted)" };
 }

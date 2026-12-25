@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -53,8 +54,14 @@ hold the tiller           0   160       40          -   0.00
 point at the mark         0     0      200          -   0.82
 the expert              200     0        0     48.3 s   1.00`}</CodeOutput>
 
-        <RaceReplay id="sanity" races={SANITY_RACES}
-          title="One of those 200: all four helms on held-out race 0" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Before you press play, look at the table again. Which of the four would you have bet on? Then watch what happens to the one that points at the mark.</>}
+          insight={<>Pointing at the mark sounds like the sensible plan, and it does no better than holding the tiller still. It turns the right way, runs out of drive and sits there until time is up. Only the expert gets round, by never aiming straight at it.</>}
+        >
+          <RaceReplay id="sanity" races={SANITY_RACES}
+            title="One of those 200: all four helms on held-out race 0" />
+        </LabFrame>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: "-0.6rem" }}>
           A single race, not a summary: here the random helm happens to wander until the clock runs out rather than leave, which
           it does in 181 of the 200. The table above is the evidence; the replay shows what each row looks like on the water.

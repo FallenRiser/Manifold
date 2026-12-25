@@ -4,6 +4,7 @@ import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { RidgePolyLab } from "@/components/labs/RidgePolyLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Why regularise? — Manifold",
@@ -56,12 +57,16 @@ export default function RegHubPage() {
 
         <h2>See it happen</h2>
         <p>
-          Below, a degree-9 polynomial is fit to noisy data with a ridge penalty. At tiny{" "}
-          <M>{String.raw`\lambda`}</M> it interpolates the training points and oscillates wildly — perfect
-          train error, terrible test error. Raise <M>{String.raw`\lambda`}</M> and watch it relax toward the
-          true curve, then over-smooth if you go too far.
+          Below, a degree-9 polynomial is fitted to twelve noisy points (the filled dots) with a ridge penalty.
+          The dashed line is the curve they came from.
         </p>
-        <RidgePolyLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Go from the smallest λ to the largest and write down both errors each time. Which λ is best on the hollow dots, the ones it never saw?</>}
+          insight={<>On the filled dots the error only goes up, from 0.072 to 0.216. On the hollow ones it falls from 0.220 to 0.148 at λ = 10⁻², then climbs again. You pay a little on the points you have, to be less wrong about the ones you don’t.</>}
+        >
+          <RidgePolyLab />
+        </LabFrame>
 
         <h2>Two penalties, three methods</h2>
         <p>

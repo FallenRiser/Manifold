@@ -52,7 +52,7 @@ function grad(X: number[][], theta: number[]) {
 const ALPHAS: Record<Mode, number> = { unscaled: 0.0000001, scaled: 0.12 };
 const P = 4;
 
-type RunState = { theta: number[]; losses: number[]; status: "idle" | "running" | "diverged" | "converged" };
+type RunState = { theta: number[]; losses: number[]; status: "idle" | "running" | "diverged" | "stopped moving" };
 
 export function FeatureScalingLab() {
   const [states, setStates] = useState<Record<Mode, RunState>>({
@@ -70,7 +70,7 @@ export function FeatureScalingLab() {
     const prevL = s.losses[s.losses.length - 1] ?? Infinity;
     const status: RunState["status"] =
       !isFinite(L) || L > 1e12 ? "diverged" :
-      Math.abs(prevL - L) < 0.01 && s.losses.length > 10 ? "converged" :
+      Math.abs(prevL - L) < 0.01 && s.losses.length > 10 ? "stopped moving" :
       "running";
     return { theta: newTheta, losses: [...s.losses.slice(-199), L], status };
   }
@@ -129,10 +129,10 @@ export function FeatureScalingLab() {
   const maxL = allLosses.length ? Math.min(Math.max(...allLosses), 1e6) : 1;
 
   // Y-ticks (log-spaced feel)
-  const yTicks = [minL, (minL + maxL) / 2, maxL].map(v => Math.round(v));
+  const yTicks = allLosses.length ? [minL, (minL + maxL) / 2, maxL].map(v => Math.round(v)) : [];
 
   const statusColors: Record<string, string> = {
-    converged: "var(--good)", diverged: "var(--bad)", running: "var(--warn)", idle: "var(--faint)",
+    "stopped moving": "var(--ink)", diverged: "var(--bad)", running: "var(--warn)", idle: "var(--faint)",
   };
 
   return (
@@ -141,7 +141,7 @@ export function FeatureScalingLab() {
         <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
           Feature scaling — two runs, one difference
         </span>
-        <div style={{ display: "flex", gap: 14 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px" }}>
           <Legend color="var(--bad)" label="Unscaled (α=0.0000001)" />
           <Legend color="var(--good)" label="Standardised (α=0.12)" />
         </div>
@@ -152,7 +152,7 @@ export function FeatureScalingLab() {
         <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--faint)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>
           Feature ranges
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
           {[
             { name: "sqft", min: 900, max: 3100, unit: "" },
             { name: "bedrooms", min: 1, max: 7, unit: "" },
@@ -169,7 +169,7 @@ export function FeatureScalingLab() {
                   minWidth: "20%",
                 }}
               />
-              <div style={{ fontSize: 10, color: "var(--faint)", marginTop: 3 }}>range: {f.max - f.min}{f.unit}</div>
+              <div style={{ fontSize: 10, color: "var(--faint)", marginTop: 3 }}>range: {+(f.max - f.min).toFixed(1)}</div>
             </div>
           ))}
         </div>

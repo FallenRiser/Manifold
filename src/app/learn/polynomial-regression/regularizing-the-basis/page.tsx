@@ -52,12 +52,12 @@ export default function RegularizingBasisPage() {
             "They get worse — more penalty means more oscillation",
             "Nothing changes; λ only affects training speed",
           ]}
-          nudge={<>Slide λ up and watch the degree-9 curve go from thrashing to smooth to too-flat.</>}
+          nudge={<>Slide λ up and watch the degree-9 curve change.</>}
         />
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Start with λ near zero (the degree-9 polynomial overfits wildly), then raise it. Watch the fit smooth toward the true curve, then oversmooth if you push λ too far. Find the λ that best matches the underlying shape.</>}
+          tryThis={<>Start with λ near zero, where the degree-9 polynomial chases every dot, then raise it. Watch the fit smooth toward the true curve, then oversmooth if you push λ too far. Find the λ that best matches the underlying shape.</>}
           insight={<>The <em>same</em> degree-9 model can underfit, fit well, or overfit — it&rsquo;s λ, not the degree, that
             decides. That&rsquo;s the shift: rather than agonise over the exact number of bases, use a generous basis and let
             a continuous λ (chosen by cross-validation) set the effective flexibility. Discrete model selection becomes a

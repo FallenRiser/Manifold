@@ -111,8 +111,8 @@ export default function ApproxEstPage() {
 
         <LabFrame
           accent={ORCHID}
-          tryThis={<>Find the degree with the lowest test error. Then go two degrees lower and two higher, and note which of the two errors is responsible for the damage in each direction.</>}
-          insight={<>Too simple and both errors are high together — approximation, and the training error itself tells you. Too complex and training error keeps falling while test error climbs — estimation, visible only as the <em>gap</em>. <strong>One curve can&rsquo;t diagnose you; the pair can.</strong> That&rsquo;s the entire reason you always look at both.</>}
+          tryThis={<>With 15 points, find the degree where the two together are smallest. Then go two degrees lower and five higher, and note which of the two is to blame each time.</>}
+          insight={<>Below the best degree, bias² does the damage: the class can&rsquo;t reach the curve, which is approximation error. Above it, variance does: the class can reach it, but 15 noisy points aren&rsquo;t enough to say where it is, which is estimation error. Give it 200 points and only the second one shrinks. <strong>More data cures estimation, never approximation.</strong></>}
         >
           <BiasVarianceLab />
         </LabFrame>

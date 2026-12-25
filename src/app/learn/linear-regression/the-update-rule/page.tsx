@@ -2,6 +2,7 @@ import { UpdateRuleLab } from "@/components/labs/UpdateRuleLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -116,7 +117,12 @@ export default function UpdateRulePage() {
           beneath records every number so you can verify the arithmetic yourself.
         </p>
 
-        <UpdateRuleLab />
+        <LabFrame
+          tryThis={<>Press Step three times and check one row by hand: m minus α×∇m should give m_new. Then Reset, set α to 0.50 and step again. What does the slope do now?</>}
+          insight={<>At 0.15 the slope m climbs in shrinking steps: 0.84, 0.43, 0.22. At 0.50 it jumps up by 2.80, back down by 1.72, then up again. The minus sign always points downhill. How far you go is up to α, and a big α steps right over the bottom.</>}
+        >
+          <UpdateRuleLab />
+        </LabFrame>
 
         <h2>Why subtract the gradient?</h2>
         <p>

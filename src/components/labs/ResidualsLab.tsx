@@ -1,94 +1,45 @@
 "use client";
+
 import { useState } from "react";
+import { Axes, Keys, LabBox, pathOf, Plot, row, signed, Slider, Tile } from "@/components/labKit";
 
-const RAW: [number, number][] = [
-  [1, 5.5], [2, 5.0], [3, 6.4], [4, 6.0], [5, 7.1], [6, 7.6],
-  [7, 7.2], [8, 8.6], [9, 8.9], [10, 9.3], [11, 10.4], [12, 10.1],
-];
-const OLS_M = 0.483, OLS_B = 4.535;
+// Twelve points and a line that turns around their average point (6.5, 7.675). Any line through that point
+// has residuals that add up to exactly zero, good fit or not, which is why the plain sum measures nothing.
 
-const W = 320, H = 250;
-const X0 = 36, X1 = 294, Y0 = 222, Y1 = 18;
-const px = (x: number) => X0 + ((x - 0.5) / 12.5) * (X1 - X0);
-const py = (y: number) => Y0 - ((y - 3) / 9) * (Y0 - Y1);
+const RAW: [number, number][] = [[1, 5.5], [2, 5.0], [3, 6.4], [4, 6.0], [5, 7.1], [6, 7.6], [7, 7.2], [8, 8.6], [9, 8.9], [10, 9.3], [11, 10.4], [12, 10.1]];
+const MX = 6.5, MY = RAW.reduce((s, p) => s + p[1], 0) / 12;
+const BEST = RAW.reduce((s, [x, y]) => s + (x - MX) * (y - MY), 0) / RAW.reduce((s, [x]) => s + (x - MX) ** 2, 0);
 
 export function ResidualsLab() {
-  const [showRes, setShowRes] = useState(true);
-
-  const residuals = RAW.map(([x, y]) => {
-    const pred = OLS_M * x + OLS_B;
-    return { x, y, pred, e: y - pred };
-  });
-
-  const sumE = residuals.reduce((s, r) => s + r.e, 0);
-
+  const [m, setM] = useState(BEST);
+  const at = (x: number) => MY + m * (x - MX), e = RAW.map(([x, y]) => y - at(x));
+  const up = e.filter((v) => v > 0).reduce((s, v) => s + v, 0), down = e.filter((v) => v < 0).reduce((s, v) => s + v, 0);
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 16, margin: "1.6rem 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-        <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
-          The gap between prediction and reality
-        </span>
-        <button onClick={() => setShowRes(s => !s)} style={btnGhost}>
-          {showRes ? "Hide residuals" : "Show residuals"}
-        </button>
+    <LabBox>
+      <div className="font-display" style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>The gap between the guess and the truth</div>
+      <Keys items={[{ ink: "var(--mark-good)", name: "above the line: guessed too low" }, { ink: "var(--mark-bad)", name: "below the line: guessed too high" }]} />
+      <Plot h={270} label="Twelve points, a line, and the vertical gap from each point to it">{(w) => {
+        const box = { l: 30, r: w - 6, t: 6, b: 244 }, x = (v: number) => box.l + ((v - 0.2) / 12.6) * (box.r - box.l), y = (v: number) => box.b - ((v - 2) / 12) * (box.b - box.t);
+        return (
+          <>
+            <Axes x={x} y={y} box={box} xs={[2, 4, 6, 8, 10, 12]} ys={[4, 6, 8, 10, 12]} />
+            <path d={pathOf([[x(0.5), y(at(0.5))], [x(12.5), y(at(12.5))]])} stroke="var(--mark-regression)" strokeWidth={2.8} fill="none" />
+            {RAW.map(([a, b], i) => <line key={a} x1={x(a)} x2={x(a)} y1={y(b).toFixed(1)} y2={y(at(a)).toFixed(1)} stroke={e[i] > 0 ? "var(--mark-good)" : "var(--mark-bad)"} strokeWidth={3} />)}
+            {RAW.map(([a, b], i) => (
+              <g key={a}>
+                <circle cx={x(a).toFixed(1)} cy={y(b).toFixed(1)} r={4.6} fill="var(--ink)" />
+                <text x={x(a).toFixed(1)} y={(y(b) + (e[i] > 0 ? -10 : 18)).toFixed(1)} textAnchor="middle" fontSize={w > 430 ? 12 : 10} fill="var(--muted)">{signed(e[i], w > 430 ? 2 : 1, true)}</text>
+              </g>
+            ))}
+          </>
+        );
+      }}</Plot>
+      <div style={{ margin: "8px 0 12px" }}><Slider label="Tilt of the line" show={Math.abs(m - BEST) < 0.012 ? "the best fit" : signed(m)} value={m} min={BEST - 0.8} max={BEST + 0.5} step={0.02} onChange={setM} /></div>
+      <div style={row}>
+        <Tile label="all the gaps above" value={signed(up, 2, true)} color="var(--t-good)" />
+        <Tile label="all the gaps below" value={signed(down)} color="var(--t-bad)" />
+        <Tile label="everything added up" value={signed(up + down)} />
       </div>
-
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block", marginBottom: 12 }}>
-        <rect x={X0} y={Y1} width={X1 - X0} height={Y0 - Y1} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-
-        {/* regression line */}
-        <line x1={px(0.5)} y1={py(OLS_M * 0.5 + OLS_B)} x2={px(12.5)} y2={py(OLS_M * 12.5 + OLS_B)}
-          stroke="var(--c-regression)" strokeWidth={2.2} strokeLinecap="round" />
-
-        {/* residual lines */}
-        {showRes && residuals.map((r, i) => (
-          <line key={i}
-            x1={px(r.x)} y1={py(r.y)}
-            x2={px(r.x)} y2={py(r.pred)}
-            stroke={r.e > 0.02 ? "var(--good)" : r.e < -0.02 ? "var(--bad)" : "var(--muted)"}
-            strokeWidth={2} strokeLinecap="round"
-          />
-        ))}
-
-        {/* data points on top */}
-        {residuals.map((r, i) => (
-          <circle key={i} cx={px(r.x)} cy={py(r.y)} r={4.5} fill="var(--ink)" fillOpacity={0.78} />
-        ))}
-
-        {/* residual labels: above a point that sits above the line, below one that sits below, so neighbours never collide */}
-        {showRes && residuals.map((r, i) => {
-          const label = (r.e > 0 ? "+" : "") + r.e.toFixed(2).replace("-", "−");
-          return (
-            <text key={i} x={Math.max(px(r.x), X0 + 16)} y={py(r.y) + (r.e < 0 ? 13 : -12)} fontSize={8.5} textAnchor="middle"
-              fill={r.e > 0.02 ? "var(--good)" : r.e < -0.02 ? "var(--bad)" : "var(--muted)"}
-              dominantBaseline="middle">{label}</text>
-          );
-        })}
-
-        <text x={(X0 + X1) / 2} y={H - 4} fontSize={10.5} fill="var(--faint)" textAnchor="middle">x →</text>
-        <text x={10} y={(Y0 + Y1) / 2} fontSize={10.5} fill="var(--faint)" textAnchor="middle"
-          transform={`rotate(-90 10 ${(Y0 + Y1) / 2})`}>y →</text>
-      </svg>
-
-      {showRes && (
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-start" }}>
-          <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12.5 }}>
-            <span style={{ width: 14, height: 3, background: "var(--good)", borderRadius: 2, display: "inline-block" }} />
-            <span style={{ color: "var(--muted)" }}>above the line (eᵢ &gt; 0)</span>
-          </div>
-          <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12.5 }}>
-            <span style={{ width: 14, height: 3, background: "var(--bad)", borderRadius: 2, display: "inline-block" }} />
-            <span style={{ color: "var(--muted)" }}>below the line (eᵢ &lt; 0)</span>
-          </div>
-          <div style={{ flex: 1 }} />
-          <div style={{ background: "var(--surface-2)", borderRadius: 9, padding: "6px 12px" }}>
-            <div style={{ fontSize: 10, color: "var(--muted)" }}>Σeᵢ (they cancel)</div>
-            <div style={{ fontSize: 15, fontWeight: 500, color: "var(--ink)" }}>{sumE.toFixed(3)}</div>
-          </div>
-        </div>
-      )}
-    </div>
+    </LabBox>
   );
 }
-
-const btnGhost: React.CSSProperties = { background: "transparent", color: "var(--muted)", border: "1px solid var(--border-strong)", fontSize: 13, padding: "7px 12px", borderRadius: 10, cursor: "pointer" };

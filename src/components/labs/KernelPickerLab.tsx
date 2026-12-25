@@ -112,13 +112,7 @@ export function KernelPickerLab() {
       </svg>
 
       <div style={{ fontFamily: "ui-monospace, monospace", fontSize: 12.5, color: "var(--ink)", marginTop: 10 }}>{kernel.formula}</div>
-      <div style={caption}>
-        <strong>{kernel.label}:</strong> {kernel.note}. The lower panel is the kernel&rsquo;s{" "}
-        <em>similarity function</em> — how much a point at <M>x₀ = 0.5</M> influences its neighbours. Linear and
-        polynomial keep rising with distance (every point talks to every other); the RBF is a <em>local bump</em>{" "}
-        that decays to zero. Switch kernels and watch the fit&rsquo;s character change entirely, from a rigid line to
-        a flexible curve — same data, same solver, different <strong>inductive bias</strong>.
-      </div>
+      <div style={{ fontSize: 13.5, color: "var(--muted)", textAlign: "center", marginTop: 4 }}>{kernel.note}</div>
     </div>
   );
 }
@@ -129,4 +123,3 @@ function M({ children }: { children: React.ReactNode }) {
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 10, lineHeight: 1.55 };

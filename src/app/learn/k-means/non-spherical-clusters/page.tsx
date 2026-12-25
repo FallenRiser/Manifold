@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { KMeansFailureLab } from "@/components/labs/KMeansFailureLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Non-spherical clusters — Manifold",
@@ -34,10 +35,15 @@ export default function NonSphericalPage() {
         <h2>Watch it fail</h2>
         <p>
           Each dataset below has obvious structure a human sees instantly — but none of it is round or
-          line-separable. The fill colour is what k-means decided; the outlined points are the true second
-          group. Flip between shapes and watch the recovery score collapse.
+          line-separable. The shape of a mark says which group it really belongs to. The colour is what k-means decided.
         </p>
-        <KMeansFailureLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Before you open each tab, picture where you’d draw the borders. Then look where k-means drew them. Would more random starts help?</>}
+          insight={<>No. It gets 55%, 65% and 64% right, and these aren’t unlucky starts. By its own measure, the squared distance to the centres, the wrong grouping of the rings scores 42,000 and the true one 66,000. It isn’t failing to find your groups. It’s finding something else, and doing it well.</>}
+        >
+          <KMeansFailureLab />
+        </LabFrame>
 
         <h2>Why each one breaks</h2>
         <ul style={ul}>

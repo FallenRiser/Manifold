@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 
 export const metadata = {
@@ -102,14 +103,16 @@ for name, pipe in fits:
 
         <h2>Watch it work</h2>
         <p>
-          Below is a degree-10 polynomial fit to 12 noisy data points. It is
-          massively overfitted — tracing wild loops to hit every point perfectly.
-          As you increase the L2 penalty (λ), watch the model trade a little bit
-          of training error for a massive drop in testing error, as the curve
-          smooths out into a sensible line.
+          Below, a degree-10 polynomial is fitted to 12 noisy points that really come from a straight line. With
+          no penalty it has almost enough freedom to pass through every one of them, and it uses it.
         </p>
 
-        <RegularizationLab />
+        <LabFrame
+          tryThis={<>Raise λ one notch at a time and watch the largest weight and the error on new points. Where would you stop? Then go all the way to 10,000.</>}
+          insight={<>With no penalty the largest weight is 84 and the error on new points is 0.60. A penalty of 0.1 brings the weight down to 1.57 and the error to 0.41, not far above the 0.35 of noise that nobody can predict. Then it turns. At 10,000 every weight is crushed, the model says the average for everything, and it’s off by 2.07.</>}
+        >
+          <RegularizationLab />
+        </LabFrame>
 
         <h2>Ridge (L2) vs Lasso (L1)</h2>
         <p>

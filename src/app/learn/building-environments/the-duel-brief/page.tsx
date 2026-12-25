@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -55,7 +56,13 @@ export default function DuelBrief() {
           finished-looking windup and does nothing at all — are drawn exactly like the windup, because from where you
           are standing that is exactly what they look like.
         </p>
-        <DuelArenaLab />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Fight it once without reading anything. Then watch one of the scripted players, and look for the moment when the raised weapon does nothing at all.</>}
+          insight={<>That pause is the whole design. It looks just like a windup, so whoever reacts to the raised weapon swings too early and takes the real hit on the way back. Beating it takes timing, not speed.</>}
+        >
+          <DuelArenaLab />
+        </LabFrame>
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Everything in that arena is the same simulation the rest of this world runs on, ported to TypeScript so it can
           be played rather than replayed. A check feeds the port and the Python the

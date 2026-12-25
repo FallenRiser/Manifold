@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { SVRKnobsLab } from "@/components/labs/SVRKnobsLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Hyperparameters: C, ε, γ — Manifold",
@@ -58,7 +59,13 @@ export default function HyperparametersPage() {
           ε-SVR, solved in your browser on nonlinear data with one planted outlier. Change any knob and watch the
           fit, the tube, and the support-vector counts respond:
         </p>
-        <SVRKnobsLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>The outlier sits high in the middle. Try to make the curve chase it: raise C to 100, then γ to 80. Didn’t work? Go back to C = 1 and γ = 12, and widen ε instead.</>}
+          insight={<>C can’t do it. From 1 to 100, the curve below the outlier moves from 0.54 to 0.55, and the outlier is at 0.94. Its pull is capped and its neighbours pull back. A wide tube does let it win, because the neighbours fall silent first: at ε = 0.24 the curve is up at 0.68. And C = 0.05 hurts everyone, since then nobody can pull.</>}
+        >
+          <SVRKnobsLab />
+        </LabFrame>
 
         <h2>How they pull on each other</h2>
         <ul style={ul}>

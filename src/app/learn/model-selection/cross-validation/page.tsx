@@ -92,7 +92,7 @@ export default function CrossValidationPage() {
         <LabFrame
           accent={ORCHID}
           tryThis={<>Drag the degree and watch the validation curve. Find the minimum, then look at how flat the curve is on either side of it.</>}
-          insight={<>The validation curve has a minimum, and it is usually <em>flatter</em> around that minimum than people expect. When several degrees score within noise of each other, picking the exact argmin is picking noise — which is precisely the argument for the <Link href="/learn/model-selection/one-standard-error-rule" style={link}>one-standard-error rule</Link> later in this chapter.</>}
+          insight={<>The validation curve has a minimum, and it is usually <em>flatter</em> around that minimum than people expect. Here every degree from 2 to 6 is within 0.03 of the best. When several degrees score within noise of each other, picking the exact argmin is picking noise — which is precisely the argument for the <Link href="/learn/model-selection/one-standard-error-rule" style={link}>one-standard-error rule</Link> later in this chapter.</>}
         >
           <CrossValidationLab />
         </LabFrame>

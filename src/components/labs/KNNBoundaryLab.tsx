@@ -94,14 +94,6 @@ export function KNNBoundaryLab() {
           <input type="checkbox" checked={noisy} onChange={(e) => setNoisy(e.target.checked)} /> noisy points
         </label>
       </div>
-
-      <div style={caption}>
-        Tinted regions are the actual decision regions. At <strong>k = 1</strong> the boundary is jagged
-        and the two noisy points carve out little islands — training accuracy is a perfect (and misleading)
-        100%. Raise <strong>k</strong> and the boundary smooths, the islands vanish, and training accuracy
-        drops <em>because the model stopped memorising noise</em>. Push k too far and it over-smooths,
-        ignoring real structure. The best k is somewhere in between — the next chapter finds it.
-      </div>
     </div>
   );
 }
@@ -111,7 +103,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function chip(active: boolean): React.CSSProperties {
   return { fontSize: 12, minWidth: 26, height: 26, padding: "0 6px", borderRadius: 6, cursor: "pointer", border: `1px solid ${active ? "var(--c-classification)" : "var(--border-strong)"}`, background: active ? "var(--c-classification)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

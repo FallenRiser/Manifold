@@ -45,19 +45,17 @@ export default function RungeInstabilityPage() {
           accent={ACCENT}
           prompt={<>In the lab, slide the polynomial degree from a sensible 3 up toward the maximum. What happens to the training error, and to the curve&rsquo;s behaviour between and beyond the points?</>}
           options={[
-            "Training error keeps dropping, but the curve oscillates wildly and generalises terribly",
+            "Training error keeps dropping, but the curve becomes unstable and generalises terribly",
             "Both training error and the curve's smoothness improve",
             "The curve stays smooth; only training error changes",
           ]}
-          nudge={<>Crank the degree up and watch the fit thrash even as it threads more points exactly.</>}
+          nudge={<>Go up to degree 7 and keep an eye on the faint lines.</>}
         />
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Raise the degree well past what the data needs. Notice the fit passing through nearly every point (train error → 0) while the curve between points swings wildly — memorising, not learning.</>}
-          insight={<>Every extra degree lets the curve thread the training points more exactly, driving training error toward
-            zero — and the between-point behaviour worse. That widening gap between a shrinking training error and a
-            worsening true fit is <em>overfitting</em>, and high-degree polynomials are its poster child. The lesson isn&rsquo;t
+          tryThis={<>Go up to degree 7. The blue curve still looks tame, so look at the faint ones: each is the same fit with one student left out. Where does it go wrong?</>}
+          insight={<>At the end. Degree 7 misses the scores it was given by only 1.4 marks and an unseen one by 33, and nearly all of that comes from the last student: without them the curve dives off the chart. A smooth-looking curve can hang by one point. That gap between a shrinking training error and a growing real one is <em>overfitting</em>, and high-degree polynomials are its poster child. The lesson isn&rsquo;t
             &ldquo;avoid flexibility&rdquo; — it&rsquo;s &ldquo;get flexibility from a better-behaved basis.&rdquo;</>}
         >
           <PolynomialLab />

@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -63,11 +64,15 @@ export default function DetectingNonNormalityPage() {
           <li>Plot the theoretical values on the x-axis, and your actual values on the y-axis.</li>
         </ol>
         <p>
-          If your residuals are perfectly normal, the points will form a strict
-          45-degree diagonal line. Deviations from that line tell a specific story.
+          If your residuals are normal, the points stay close to the diagonal, with a little wobble at the ends. Bigger departures tell a specific story.
         </p>
 
-        <QQPlotLab />
+        <LabFrame
+          tryThis={<>Press New sample a few times without touching the slider. That’s how far a true bell strays by luck. Now skew it, then change the tails. Can you tell the two shapes apart?</>}
+          insight={<>Skew bends the points into a smile or a frown: both ends on the same side of the line. Heavy tails make an S: below the line on the left, above it on the right. And even a true bell wobbles at both ends, so don’t read much into the last two or three dots.</>}
+        >
+          <QQPlotLab />
+        </LabFrame>
 
         <h2>Reading the deviations</h2>
         <div style={readGrid}>
@@ -76,7 +81,7 @@ export default function DetectingNonNormalityPage() {
           <DevCard title="Inverted S (Light tails)" 
             body="Points flatten out at the ends. The distribution is truncated or has thinner tails than normal. Rarely a problem for inference." />
           <DevCard title="U-Shape (Skewed)" 
-            body="Points curve entirely above the line (right skew) or below (left skew). The errors lean heavily in one direction." />
+            body="Both ends sit on the same side of the line and the middle on the other: a smile for right skew, a frown for left skew. The errors lean heavily in one direction." />
         </div>
 
         <h2>Formal testing: Shapiro-Wilk</h2>

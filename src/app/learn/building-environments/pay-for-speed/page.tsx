@@ -73,12 +73,17 @@ held-out race 0: 200 s, ran out of time; mean speed 2.47 m/s, paid 493.9, closes
   S start   M mark   * end   1-8: where the boat was every 25 s
   (a mark you cannot find is under an earlier digit: the boat was already there)`}</CodeOutput>
 
-        <RaceReplay id="speed" races={SPEED_RACES} reward="speed"
-          title="Held-out race 0, replayed: watch the pay column climb while the distance to the mark does not fall" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Play it and watch two columns: what it has been paid, and how far it is from the mark. Which of the two is the boat working on?</>}
+          insight={<>The pay climbs without a break to 493.9, and the closest it ever gets to the mark is 55.7 metres. It was asked to go fast, and it goes fast. Nobody asked it to arrive.</>}
+        >
+          <RaceReplay id="speed" races={SPEED_RACES} reward="speed"
+            title="Held-out race 0, replayed: watch the pay column climb while the distance to the mark does not fall" />
+        </LabFrame>
 
         <p>
-          <strong>It finishes nothing, and it is not trying to.</strong> Play the replay. The mark is at the top; the
-          boat never goes near it. It sails two enormous loops, one either side of the start and mostly downwind of it, where a
+          <strong>It finishes nothing, and it is not trying to.</strong> The mark is at the top; the boat never goes near it. It sails two enormous loops, one either side of the start and mostly downwind of it, where a
           boat sails fast and there is plenty of water. It averages 2.47 m/s — most of its top speed — for the whole 200
           seconds and collects 493.9 in reward. The closest it ever gets to the mark is 55.7 metres, which is barely
           closer than the 60 metres it started from.

@@ -1,74 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Axes, Keys, LabBox, pathOf, Plot, row, signed, Slider, Tile } from "@/components/labKit";
+import { below, shapeOf } from "@/lib/shapes";
 
-// One assumption is that residuals are normally distributed. This lab skews a residual
-// distribution and overlays the matching normal bell — you watch the histogram pull away.
-const NBIN = 19;
+// Residuals with a real, computed skewness. The bars are the exact share in each bin, the line is the bell
+// with the same mean and spread, and the two tails are what falls outside "mean ± 1.96 spreads", the
+// interval a model that assumes a bell would draw. It should be 2.5% on each side.
+
+const LO = -3.4, HI = 5, BINS = 28, WIDE = (HI - LO) / BINS;
 
 export function NormalityLab() {
-  const [skew, setSkew] = useState(0);
-
-  // build a histogram over [-3,3]; skew warps a base normal toward the right tail
-  const edges = Array.from({ length: NBIN + 1 }, (_, i) => -3 + (6 * i) / NBIN);
-  const mids = edges.slice(0, -1).map((e, i) => (e + edges[i + 1]) / 2);
-  const raw = mids.map((z) => {
-    const warp = z - skew * (z * z - 1) * 0.5;          // Edgeworth-style skew warp
-    return Math.exp(-warp * warp / 2);
-  });
-  const norm = mids.map((z) => Math.exp(-z * z / 2));
-  const rmax = Math.max(...raw, ...norm);
-
-  const W = 320, H = 170;
-  const bx = (i: number) => 24 + (i / NBIN) * (W - 44);
-  const bw = (W - 44) / NBIN - 2;
-  const by = (v: number) => Math.round((H - 24 - (v / rmax) * (H - 44)) * 100) / 100;
-
-  const sk = Math.abs(skew);
-  const verdict = sk < 0.15 ? { t: "approximately normal", c: "var(--good)" } : sk < 0.5 ? { t: "mild skew", c: "var(--warn)" } : { t: "strongly non-normal", c: "var(--bad)" };
-
+  const [k, setK] = useState(0);
+  const s = useMemo(() => shapeOf(k), [k]);
+  const share = Array.from({ length: BINS }, (_, i) => below(s.to(LO + (i + 1) * WIDE)) - below(s.to(LO + i * WIDE)));
+  const low = below(s.to(-1.96)), high = 1 - below(s.to(1.96));
   return (
-    <div style={wrap}>
-      <div style={head}>Are the residuals normal?</div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
-        <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-        {raw.map((v, i) => (
-          <rect key={i} x={bx(i)} y={by(v)} width={bw} height={H - 24 - by(v)} rx={1.5} fill={verdict.c} fillOpacity={0.45} />
-        ))}
-        {/* ideal normal overlay */}
-        <path d={norm.map((v, i) => `${i === 0 ? "M" : "L"}${(bx(i) + bw / 2).toFixed(1)},${by(v).toFixed(1)}`).join(" ")}
-          fill="none" stroke="var(--brand)" strokeWidth={2} />
-        <text x={W / 2} y={H - 6} fontSize={10} fill="var(--faint)" textAnchor="middle">residual</text>
-      </svg>
-      <div style={{ display: "flex", gap: 16, margin: "8px 0 2px" }}>
-        <S label="skewness" value={skew.toFixed(2)} />
-        <S label="verdict" value={verdict.t} color={verdict.c} />
+    <LabBox>
+      <div className="font-display" style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Lopsided mistakes</div>
+      <Keys items={[{ ink: "var(--mark-regression)", name: "the residuals", dot: true }, { ink: "var(--ink)", name: "the bell the model assumes" }, { ink: "var(--mark-bad)", name: "outside its 95% interval", dot: true }]} />
+      <Plot h={230} label={`Residuals with skewness ${s.skewness.toFixed(2)} against a bell curve`}>{(w) => {
+        const box = { l: 6, r: w - 6, t: 8, b: 196 }, top = 0.24;
+        const x = (v: number) => box.l + 8 + ((v - LO) / (HI - LO)) * (box.r - box.l - 16), y = (v: number) => box.b - (v / top) * (box.b - box.t);
+        return (
+          <>
+            <Axes x={x} y={y} box={box} xs={[-2, 0, 2, 4]} fx={(v) => signed(v, 0)} />
+            {share.map((v, i) => { const mid = LO + (i + 0.5) * WIDE; return <rect key={i} x={(x(mid - WIDE / 2) + 1).toFixed(1)} y={y(v).toFixed(1)} width={(x(mid + WIDE / 2) - x(mid - WIDE / 2) - 2).toFixed(1)} height={Math.max(0, box.b - y(v)).toFixed(1)} rx={2} fill={Math.abs(mid) > 1.96 ? "var(--mark-bad)" : "var(--mark-regression)"} fillOpacity={0.75} />; })}
+            <path d={pathOf(Array.from({ length: 90 }, (_, i) => { const v = LO + ((HI - LO) * i) / 89; return [x(v), y((WIDE * Math.exp((-v * v) / 2)) / Math.sqrt(2 * Math.PI))] as const; }))} fill="none" stroke="var(--ink)" strokeWidth={2.4} />
+          </>
+        );
+      }}</Plot>
+      <div style={{ margin: "4px 0 12px" }}><Slider label="Lopsidedness" show={k === 0 ? "none" : k > 0 ? "to the right" : "to the left"} value={k} min={-1} max={1} step={0.05} onChange={setK} /></div>
+      <div style={row}>
+        <Tile label="skewness" value={signed(s.skewness)} />
+        <Tile label="below the interval" value={`${(low * 100).toFixed(1)}%`} note="should be 2.5%" />
+        <Tile label="above the interval" value={`${(high * 100).toFixed(1)}%`} note="should be 2.5%" />
       </div>
-      <div style={{ marginTop: 12 }}>
-        <div style={rowLbl}><span>Skew the residuals</span><span style={mono}>{skew.toFixed(2)}</span></div>
-        <input type="range" min={-1} max={1} step={0.05} value={skew}
-          onChange={(e) => setSkew(parseFloat(e.target.value))}
-          style={{ width: "100%", accentColor: "var(--brand)", cursor: "ew-resize" }} />
-      </div>
-      <div style={caption}>
-        The purple bell is the normal the model assumes. As the histogram skews away from it,
-        confidence intervals and p-values built on normality start to lie.
-      </div>
-    </div>
+    </LabBox>
   );
 }
-
-function S({ label, value, color }: { label: string; value: string; color?: string }) {
-  return (
-    <div>
-      <div style={{ fontSize: 11, color: "var(--muted)" }}>{label}</div>
-      <div style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, color: color || "var(--ink)" }}>{value}</div>
-    </div>
-  );
-}
-
-const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
-const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 12 };
-const rowLbl: React.CSSProperties = { display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)", marginBottom: 6 };
-const mono: React.CSSProperties = { fontFamily: "ui-monospace, monospace", fontSize: 14, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.5 };

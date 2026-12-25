@@ -134,7 +134,7 @@ export function GradientDescentLab() {
         <svg viewBox={`0 0 ${CW} ${CH}`} style={{ width: "100%", height: "auto", display: "block" }}>
           <rect x={cX0} y={cY1} width={cX1 - cX0} height={cY0 - cY1} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
           {heat.map((c, i) => (
-            <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill="var(--brand)" fillOpacity={c.op} />
+            <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={`color-mix(in srgb, var(--brand) ${(c.op * 100).toFixed(1)}%, var(--canvas))`} />
           ))}
           {/* minimum */}
           <circle cx={mToPx(MSTAR)} cy={bToPy(BSTAR)} r={5} fill="none" stroke="var(--good)" strokeWidth={2} />

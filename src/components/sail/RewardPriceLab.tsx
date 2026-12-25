@@ -52,7 +52,7 @@ export function RewardPriceLab() {
               <text x={L - 10} y={y + 15} fontSize={13} textAnchor="end" fill={i === best ? "var(--ink)" : "var(--muted)"} fontWeight={i === best ? 600 : 400}>{o.name}</text>
               <rect x={x0} y={y} width={Math.max(1.5, x1 - x0)} height={22} rx={4}
                 fill={i === best ? "var(--c-rl)" : o.v < 0 ? "color-mix(in srgb, var(--bad) 45%, transparent)" : "color-mix(in srgb, var(--muted) 35%, transparent)"} />
-              <text x={o.v >= 0 ? x1 + 6 : x0 - 6} y={y + 15} fontSize={12.5} textAnchor={o.v >= 0 ? "start" : "end"} fill="var(--ink)" fontFamily="ui-monospace, monospace">{o.v.toFixed(1)}</text>
+              <text x={o.v >= 0 ? x1 + 6 : sx(0) + 6} y={y + 15} fontSize={12.5} textAnchor="start" fill="var(--ink)" fontFamily="ui-monospace, monospace">{o.v.toFixed(1)}</text>
               <text x={L} y={y + 36} fontSize={10.5} fill="var(--faint)">{o.note}</text>
             </g>
           );

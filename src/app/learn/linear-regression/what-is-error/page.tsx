@@ -1,5 +1,6 @@
 import { ResidualsLab } from "@/components/labs/ResidualsLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
@@ -59,14 +60,18 @@ export default function WhatIsErrorPage() {
           when it&rsquo;s below.
         </p>
 
-        <ResidualsLab />
+        <LabFrame
+          tryThis={<>Tilt the line until it’s plainly wrong. What happens to the gaps above it, the gaps below it, and their total?</>}
+          insight={<>Tilted hard, the gaps above grow from 1.98 to over 14. The gaps below grow by exactly as much, and the total never leaves zero. That’s true of every line through the middle of the data, from the best one to a hopeless one.</>}
+        >
+          <ResidualsLab />
+        </LabFrame>
 
         <p>
-          Notice something in that &ldquo;Σeᵢ&rdquo; number: the positives and negatives nearly
-          cancel out. That&rsquo;s not a coincidence — it&rsquo;s a property of the best-fit line.
-          The OLS line is the unique line for which the sum of residuals is <em>exactly zero</em>.
-          But that cancellation is precisely why we can&rsquo;t just add up errors to measure how
-          bad a line is — a terrible line could also have errors that cancel.
+          The best-fit line always runs through the average point of the data, so its residuals
+          always add up to <em>exactly zero</em>. But so do the residuals of every other line through that
+          point, however badly it&rsquo;s tilted. That&rsquo;s why we can&rsquo;t just add up the errors to measure how
+          bad a line is. We have to stop them cancelling first.
         </p>
 
         <h2>What makes a residual small?</h2>

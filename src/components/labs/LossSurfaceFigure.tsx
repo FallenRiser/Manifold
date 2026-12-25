@@ -18,17 +18,14 @@ function polyline(fixed: number, axis: "u" | "v"): string {
 
 const depth = (c: number) => 0.28 + ((c + 1) / 2) * 0.5;
 
-// a static descent path curving down the inside of the bowl to the minimum
-const descent: string[] = [];
-for (let i = 0; i <= 16; i++) {
-  const t = i / 16;
-  const u = 0.92 * (1 - t) * Math.cos(t * 4.2);
-  const v = 0.92 * (1 - t) * Math.sin(t * 4.2);
-  const [x, y] = project(u, v);
-  descent.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-}
+// Gradient descent on this very bowl, z = (u² + v²)/2, with a rate of 0.35: each step keeps 65% of what's
+// left, in both directions at once, so from above the path is a straight line with shrinking steps.
+const START: [number, number] = [0.95, -0.7];
+const STEPS = Array.from({ length: 11 }, (_, i) => project(START[0] * 0.65 ** i, START[1] * 0.65 ** i));
+const PATH = Array.from({ length: 25 }, (_, i) => project(START[0] * (1 - i / 24), START[1] * (1 - i / 24)));
+const descent = PATH.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`);
 
-export function LossSurface3D() {
+export function LossSurfaceFigure() {
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "16px 16px 8px", margin: "1.6rem 0" }}>
       <div className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 2 }}>
@@ -47,7 +44,7 @@ export function LossSurface3D() {
           ))}
         </g>
         <polyline points={descent.join(" ")} fill="none" stroke="var(--c-neural)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={project(0.92, 0)[0]} cy={project(0.92, 0)[1]} r={3} fill="var(--c-neural)" />
+        {STEPS.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={i ? 2.6 : 3.6} fill="var(--c-neural)" />)}
         <circle cx={project(0, 0)[0]} cy={project(0, 0)[1]} r={4.5} fill="var(--good)" />
         <text x={project(0, 0)[0] + 9} y={project(0, 0)[1] + 4} fontSize={11} fill="var(--muted)">the best line</text>
       </svg>

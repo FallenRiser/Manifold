@@ -91,8 +91,14 @@ export default function WhereTheCourseEnds() {
 edge=free     practice:  99/200 left the course after 100.6 s on average   test: rounded   0, left 115
 edge=penalty  practice:  33/200 left the course after 135.8 s on average   test: rounded   4, left  37`}</CodeOutput>
 
-        <RaceReplay id="edges" races={EDGE_RACES} wholeCourse reward="time"
-          title="The three trained boats on the same start (held-out race 0), with the race area drawn in red" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Play all three. One of them leaves the course. Is it lost?</>}
+          insight={<>No. That’s the boat with the free edge. Every second costs it 1, and it hasn’t learned to reach the mark, so leaving is the cheapest thing it knows. It found the way out of the bill, not the way out of the race.</>}
+        >
+          <RaceReplay id="edges" races={EDGE_RACES} wholeCourse reward="time"
+            title="The three trained boats on the same start (held-out race 0), with the race area drawn in red" />
+        </LabFrame>
 
         <p>
           <strong>With a free edge the boat learns to leave.</strong> Half of its last 200 practice races ended off

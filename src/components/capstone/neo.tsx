@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { r2 } from "@/components/labKit";
 
-// Shared pieces of the asteroid capstone's labs: the rocks, the plot that keeps its lettering readable at
-// any width, a slider, a number tile and the size-by-distance map. Orange is hazardous and indigo is
+export { Choose, num, pct, Plot, r2, row, say, Slider, Tile } from "@/components/labKit";
+
+// Shared pieces of the asteroid capstone's labs: the rocks, the night sky and the size-by-distance map.
+// The plot, slider, tile and buttons they use come from labKit. Orange is hazardous and indigo is
 // harmless everywhere. A lab that happens on the night sky puts <Sky> around itself.
 
 export const HAZ = "var(--mark-neural)", SAFE = "var(--mark-space)";
-export const r2 = (n: number) => Math.round(n * 100) / 100;
-export const num = (n: number) => n.toLocaleString("en-US");
-export const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;
 /** width in metres of an asteroid of absolute magnitude h, at NASA's usual 14% reflectivity */
 export const metres = (h: number) => { const m = (1329 / Math.sqrt(0.14)) * 10 ** (-h / 5) * 1000; return m >= 100 ? Math.round(m / 10) * 10 : Math.round(m); };
 /** NASA's distance limit, 0.05 AU, in million km */
@@ -46,61 +45,6 @@ export function Rock({ x, y, r, seed, fill, ring }: { x: number; y: number; r: n
         <circle cx={0.02} cy={0.36} r={0.08} fill="#000" opacity={0.2} />
       </g>
     </g>
-  );
-}
-
-/** An svg as wide as its place, drawn one unit to a pixel, so lettering keeps its size on a phone. */
-export function Plot({ h, label, children, style }: { h: number; label: string; children: (w: number) => React.ReactNode; style?: React.CSSProperties }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(620);
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const see = () => { if (el.clientWidth) setW(el.clientWidth); };
-    see();
-    const o = new ResizeObserver(see);
-    o.observe(el);
-    return () => o.disconnect();
-  }, []);
-  return (
-    <div ref={box} style={{ width: "100%", minWidth: 0, ...style }}>
-      <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} role="img" aria-label={label} style={{ display: "block", overflow: "visible" }}>{children(w)}</svg>
-    </div>
-  );
-}
-
-export function Slider({ label, show, value, min, max, step, onChange, disabled }: { label: string; show: React.ReactNode; value: number; min: number; max: number; step: number; onChange: (v: number) => void; disabled?: boolean }) {
-  return (
-    <label style={{ display: "block", flex: "1 1 220px", minWidth: 0, fontSize: 14, color: "var(--muted)", lineHeight: 1.45 }}>
-      <span style={{ display: "flex", justifyContent: "space-between", gap: 10, marginBottom: 3 }}>
-        <span>{label}</span>
-        <b style={{ color: "var(--ink)", fontVariantNumeric: "tabular-nums", textAlign: "right", whiteSpace: "nowrap" }}>{show}</b>
-      </span>
-      <input type="range" aria-label={label} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(+e.target.value)} style={{ width: "100%", display: "block", height: 26, accentColor: "var(--mark-space)" }} />
-    </label>
-  );
-}
-
-export function Tile({ label, value, note, color }: { label: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; color?: string }) {
-  return (
-    <div style={{ flex: "1 1 128px", minWidth: 0, background: "var(--surface-2)", borderRadius: 12, padding: "10px 13px" }}>
-      <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.35 }}>{label}</div>
-      <div className="font-display" style={{ fontSize: 25, lineHeight: 1.25, color: color ?? "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{value}</div>
-      {note && <div style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.4 }}>{note}</div>}
-    </div>
-  );
-}
-
-export const row: React.CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10 };
-/** the sentence under a lab that says what just happened */
-export const say: React.CSSProperties = { fontSize: 14.5, lineHeight: 1.6, color: "var(--ink)", background: "var(--surface-2)", borderRadius: 12, padding: "11px 14px", marginTop: 12, minHeight: 46 };
-
-/** Choices side by side; `aria-pressed` carries the state. */
-export function Choose<T extends string | number>({ options, value, onChange, label }: { options: readonly (readonly [T, string])[]; value: T | null; onChange: (v: T) => void; label: string }) {
-  return (
-    <div className="picks" role="group" aria-label={label} style={{ ["--ask" as string]: "var(--mark-space)" }}>
-      {options.map(([k, t]) => <button key={k} className={`pick${value === k ? " on" : ""}`} aria-pressed={value === k} onClick={() => onChange(k)} style={value === k ? undefined : { background: "var(--surface-2)" }}>{t}</button>)}
-    </div>
   );
 }
 

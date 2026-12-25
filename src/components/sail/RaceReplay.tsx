@@ -46,7 +46,7 @@ export function RaceReplay({
     if (!playing) return;
     let raf = 0, last = performance.now();
     const tick = (now: number) => {
-      const nt = Math.min(maxT, tRef.current + ((now - last) / 1000) * rate);
+      const nt = Math.min(maxT, tRef.current + (Math.max(0, now - last) / 1000) * rate);
       last = now;
       setT(nt);
       if (nt >= maxT) { setPlaying(false); return; }

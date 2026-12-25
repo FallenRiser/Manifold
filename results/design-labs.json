@@ -350,7 +350,7 @@
  {
   "dir": "labs",
   "name": "AssumptionsDiagnosticLab",
-  "lines": 152,
+  "lines": 155,
   "client": true,
   "usedBy": [
    "linear-regression/the-five-assumptions"
@@ -371,7 +371,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 37,
+  "tokens": 38,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -395,7 +395,7 @@
  {
   "dir": "labs",
   "name": "AutocorrelationLab",
-  "lines": 95,
+  "lines": 85,
   "client": true,
   "usedBy": [
    "linear-regression/independence-of-errors"
@@ -416,7 +416,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 21,
+  "tokens": 19,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -432,7 +432,6 @@
    11,
    15,
    14,
-   12.5,
    11.5
   ]
  },
@@ -708,7 +707,7 @@
  {
   "dir": "labs",
   "name": "BiasVarianceLab",
-  "lines": 77,
+  "lines": 79,
   "client": true,
   "usedBy": [
    "linear-regression/bias-variance-revisited",
@@ -716,7 +715,7 @@
    "model-selection/approximation-vs-estimation"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
@@ -727,28 +726,20 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 25,
+  "tokens": 13,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   9.5,
-   10,
-   11,
-   15,
-   14,
-   12,
-   12.5
+   15
   ]
  },
  {
@@ -1211,7 +1202,7 @@
  {
   "dir": "labs",
   "name": "CategoricalFeaturesLab",
-  "lines": 286,
+  "lines": 295,
   "client": true,
   "usedBy": [
    "linear-regression/categorical-features",
@@ -1233,7 +1224,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 39,
+  "tokens": 42,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -1826,7 +1817,7 @@
  {
   "dir": "labs",
   "name": "CoefPathLab",
-  "lines": 161,
+  "lines": 159,
   "client": true,
   "usedBy": [
    "regularized-regression/shrinkage-effect-and-paths",
@@ -1850,7 +1841,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 26,
+  "tokens": 25,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -1862,19 +1853,18 @@
    8
   ],
   "font": [
-   8,
+   10,
    9,
    11,
    16,
    14,
-   12.5,
    12
   ]
  },
  {
   "dir": "labs",
   "name": "ColorQuantizeLab",
-  "lines": 140,
+  "lines": 131,
   "client": true,
   "usedBy": [
    "k-means/case-image-quantization"
@@ -1895,7 +1885,7 @@
   "canvas": true,
   "three": false,
   "hex": 2,
-  "tokens": 15,
+  "tokens": 14,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -1911,21 +1901,20 @@
   "font": [
    11,
    14,
-   12.5,
    12
   ]
  },
  {
   "dir": "labs",
   "name": "ConfidenceIntervalLab",
-  "lines": 74,
+  "lines": 51,
   "client": true,
   "usedBy": [
    "linear-regression/confidence-intervals"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 0,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -1935,28 +1924,22 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 19,
+  "tokens": 8,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   10,
-   9.5,
-   11,
    15,
-   14,
-   12,
-   12.5
+   12.5,
+   12
   ]
  },
  {
@@ -2361,7 +2344,7 @@
  {
   "dir": "labs",
   "name": "CrossValidationLab",
-  "lines": 77,
+  "lines": 76,
   "client": true,
   "usedBy": [
    "linear-regression/cross-validation-bias-variance",
@@ -2370,7 +2353,7 @@
    "model-selection/cross-validation"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
@@ -2381,28 +2364,20 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 22,
+  "tokens": 11,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   9.5,
-   10,
-   11,
-   15,
-   14,
-   12,
-   12.5
+   15
   ]
  },
  {
@@ -2818,7 +2793,7 @@
  {
   "dir": "labs",
   "name": "DescentSurface3D",
-  "lines": 262,
+  "lines": 264,
   "client": true,
   "usedBy": [
    "linear-regression/descent-on-the-surface"
@@ -3329,7 +3304,7 @@
  {
   "dir": "labs",
   "name": "ElasticNetMixLab",
-  "lines": 126,
+  "lines": 117,
   "client": true,
   "usedBy": [
    "regularized-regression/elastic-net",
@@ -3351,7 +3326,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 32,
+  "tokens": 30,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -3363,18 +3338,16 @@
   ],
   "font": [
    12,
-   8,
    11,
    15,
    14,
-   12.5,
    11.5
   ]
  },
  {
   "dir": "labs",
   "name": "ElbowLab",
-  "lines": 180,
+  "lines": 172,
   "client": true,
   "usedBy": [
    "k-means/the-elbow-method"
@@ -3395,7 +3368,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 38,
+  "tokens": 37,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -3411,7 +3384,6 @@
    10,
    16,
    14,
-   12.5,
    12
   ]
  },
@@ -3546,7 +3518,7 @@
  {
   "dir": "labs",
   "name": "EpsilonLossLab",
-  "lines": 95,
+  "lines": 87,
   "client": true,
   "usedBy": [
    "support-vector-regression/the-epsilon-insensitive-loss"
@@ -3567,7 +3539,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 23,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -3579,8 +3551,8 @@
   ],
   "font": [
    11.5,
+   10,
    12.5,
-   0.95,
    14
   ]
  },
@@ -3808,8 +3780,7 @@
   "lines": 237,
   "client": true,
   "usedBy": [
-   "linear-regression/feature-scaling",
-   "data-workflow/scaling-and-transforms"
+   "linear-regression/feature-scaling"
   ],
   "firstTrack": "linear-regression",
   "sliders": 0,
@@ -4212,7 +4183,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 31,
+  "tokens": 32,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -4578,13 +4549,13 @@
  {
   "dir": "labs",
   "name": "HeteroImpactLab",
-  "lines": 60,
+  "lines": 73,
   "client": true,
   "usedBy": [
    "linear-regression/heteroscedasticity-in-depth"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
@@ -4595,26 +4566,22 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 9,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   9,
-   9.5,
-   14,
-   12,
-   12.5
+   15,
+   13.5,
+   12
   ]
  },
  {
@@ -4789,7 +4756,7 @@
  {
   "dir": "labs",
   "name": "HypothesisTestLab",
-  "lines": 88,
+  "lines": 89,
   "client": true,
   "usedBy": [
    "linear-regression/hypothesis-tests-and-p-values"
@@ -4966,7 +4933,7 @@
  {
   "dir": "labs",
   "name": "InfluenceLab",
-  "lines": 187,
+  "lines": 60,
   "client": true,
   "usedBy": [
    "linear-regression/outliers-leverage-influence",
@@ -4979,31 +4946,25 @@
   "hover": true,
   "raf": false,
   "timer": false,
-  "cssAnim": true,
+  "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 0,
-  "keyboard": false,
-  "svg": true,
+  "aria": 4,
+  "keyboard": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 32,
+  "tokens": 11,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   12
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   14,
-   12,
-   9,
-   11
+   15
   ]
  },
  {
@@ -5177,7 +5138,7 @@
  {
   "dir": "labs",
   "name": "IntervalsLab",
-  "lines": 143,
+  "lines": 137,
   "client": true,
   "usedBy": [
    "linear-regression/prediction-intervals"
@@ -5198,7 +5159,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 33,
+  "tokens": 30,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5213,8 +5174,7 @@
    14,
    12,
    13,
-   11,
-   11.5
+   11
   ]
  },
  {
@@ -5420,7 +5380,7 @@
  {
   "dir": "labs",
   "name": "KernelPickerLab",
-  "lines": 133,
+  "lines": 126,
   "client": true,
   "usedBy": [
    "kernel-ridge-regression/choosing-the-kernel"
@@ -5458,6 +5418,7 @@
    9.5,
    8.5,
    12.5,
+   13.5,
    0.95,
    14
   ]
@@ -5508,7 +5469,7 @@
  {
   "dir": "labs",
   "name": "KernelRidgeLab",
-  "lines": 115,
+  "lines": 106,
   "client": true,
   "usedBy": [
    "kernel-ridge-regression/(index)",
@@ -5530,7 +5491,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 16,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5544,8 +5505,7 @@
   "font": [
    11.5,
    12,
-   14,
-   12.5
+   14
   ]
  },
  {
@@ -5680,7 +5640,7 @@
  {
   "dir": "labs",
   "name": "KMeansFailureLab",
-  "lines": 143,
+  "lines": 137,
   "client": true,
   "usedBy": [
    "k-means/non-spherical-clusters"
@@ -5701,7 +5661,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 18,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5716,14 +5676,13 @@
    11,
    16,
    14,
-   12.5,
    11.5
   ]
  },
  {
   "dir": "labs",
   "name": "KMeansLab",
-  "lines": 198,
+  "lines": 192,
   "client": true,
   "usedBy": [
    "k-means/(index)"
@@ -5744,7 +5703,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 29,
+  "tokens": 28,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5811,7 +5770,7 @@
  {
   "dir": "labs",
   "name": "KNNBoundaryLab",
-  "lines": 118,
+  "lines": 109,
   "client": true,
   "usedBy": [
    "k-nearest-neighbors/decision-boundaries",
@@ -5833,7 +5792,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 21,
+  "tokens": 20,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5848,8 +5807,7 @@
    11,
    12,
    16,
-   14,
-   12.5
+   14
   ]
  },
  {
@@ -5900,7 +5858,7 @@
  {
   "dir": "labs",
   "name": "KNNLab",
-  "lines": 124,
+  "lines": 116,
   "client": true,
   "usedBy": [
    "k-nearest-neighbors/(index)"
@@ -5921,7 +5879,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 19,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5936,14 +5894,13 @@
    11,
    16,
    14,
-   12.5,
    12
   ]
  },
  {
   "dir": "labs",
   "name": "KrrTuningLab",
-  "lines": 167,
+  "lines": 158,
   "client": true,
   "usedBy": [
    "kernel-ridge-regression/tuning-lambda-and-gamma"
@@ -5964,7 +5921,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 23,
+  "tokens": 22,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -5982,8 +5939,7 @@
    12,
    9.5,
    0.95,
-   14,
-   12.5
+   14
   ]
  },
  {
@@ -6082,15 +6038,15 @@
  {
   "dir": "labs",
   "name": "LambdaCVLab",
-  "lines": 152,
+  "lines": 79,
   "client": true,
   "usedBy": [
    "regularized-regression/choosing-lambda",
    "regularized-regression/cross-validating-the-penalty"
   ],
   "firstTrack": "regularized-regression",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 0,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -6100,30 +6056,23 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 33,
+  "tokens": 14,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
+  "own": false,
   "radius": [
-   8,
-   16
+   10
   ],
   "font": [
-   11,
-   7.5,
-   8,
-   9,
-   10,
    15,
-   14,
-   12.5
+   13.5
   ]
  },
  {
@@ -6942,7 +6891,7 @@
  {
   "dir": "labs",
   "name": "LoocvLab",
-  "lines": 167,
+  "lines": 159,
   "client": true,
   "usedBy": [
    "kernel-ridge-regression/solving-the-linear-system"
@@ -6963,7 +6912,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 28,
+  "tokens": 27,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -7026,8 +6975,8 @@
  },
  {
   "dir": "labs",
-  "name": "LossSurface3D",
-  "lines": 57,
+  "name": "LossSurfaceFigure",
+  "lines": 54,
   "client": false,
   "usedBy": [
    "linear-regression/the-loss-surface"
@@ -7843,14 +7792,14 @@
  {
   "dir": "labs",
   "name": "MulticollinearityLab",
-  "lines": 78,
+  "lines": 70,
   "client": true,
   "usedBy": [
    "linear-regression/multicollinearity"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 0,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -7860,33 +7809,29 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 13,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   12
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   10,
-   11,
-   14,
-   12,
-   12.5
+   15,
+   12.5,
+   13,
+   12
   ]
  },
  {
   "dir": "labs",
   "name": "MulticollinearityRidgeLab",
-  "lines": 109,
+  "lines": 97,
   "client": true,
   "usedBy": [
    "regularized-regression/ridge-and-multicollinearity"
@@ -7907,7 +7852,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 30,
+  "tokens": 27,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -7919,11 +7864,9 @@
   ],
   "font": [
    11,
-   8,
-   0.95,
+   12,
    15,
    14,
-   12.5,
    11.5
   ]
  },
@@ -9181,13 +9124,13 @@
  {
   "dir": "labs",
   "name": "NormalityLab",
-  "lines": 75,
+  "lines": 42,
   "client": true,
   "usedBy": [
    "linear-regression/normality-of-residuals"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
@@ -9198,27 +9141,20 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 6,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   10,
-   11,
-   15,
-   14,
-   12,
-   12.5
+   15
   ]
  },
  {
@@ -9445,7 +9381,7 @@
  {
   "dir": "labs",
   "name": "NuSvrLab",
-  "lines": 141,
+  "lines": 120,
   "client": true,
   "usedBy": [
    "support-vector-regression/nu-svr"
@@ -9466,7 +9402,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 18,
+  "tokens": 16,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -9481,7 +9417,6 @@
    12.5,
    11,
    16,
-   0.95,
    14
   ]
  },
@@ -10216,7 +10151,7 @@
  {
   "dir": "labs",
   "name": "PolynomialLab",
-  "lines": 222,
+  "lines": 56,
   "client": true,
   "usedBy": [
    "linear-regression/polynomial-and-interaction-terms",
@@ -10225,42 +10160,30 @@
   ],
   "firstTrack": "linear-regression",
   "sliders": 0,
-  "buttons": 1,
+  "buttons": 0,
   "drag": false,
   "hover": false,
   "raf": false,
   "timer": false,
-  "cssAnim": true,
+  "cssAnim": false,
   "smil": false,
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 38,
+  "tokens": 6,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   999,
-   10
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   14,
-   11.5,
-   12.5,
-   9,
-   9.5,
-   13,
-   11,
-   12,
-   10
+   15
   ]
  },
  {
@@ -10518,14 +10441,14 @@
  {
   "dir": "labs",
   "name": "QQPlotLab",
-  "lines": 89,
+  "lines": 53,
   "client": true,
   "usedBy": [
    "linear-regression/detecting-non-normality"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 0,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -10535,28 +10458,19 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 2,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   12
-  ],
-  "font": [
-   10,
-   11,
-   14,
-   12,
-   12.5
-  ]
+  "own": false,
+  "radius": [],
+  "font": []
  },
  {
   "dir": "labs",
@@ -10852,43 +10766,37 @@
  {
   "dir": "labs",
   "name": "RegularizationLab",
-  "lines": 158,
+  "lines": 58,
   "client": true,
   "usedBy": [
    "linear-regression/regularization"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
   "raf": false,
   "timer": false,
-  "cssAnim": true,
+  "cssAnim": false,
   "smil": false,
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 26,
+  "tokens": 6,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   12,
-   3
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   14,
-   12,
-   11
+   15
   ]
  },
  {
@@ -11062,14 +10970,14 @@
  {
   "dir": "labs",
   "name": "ResidualsLab",
-  "lines": 95,
+  "lines": 46,
   "client": true,
   "usedBy": [
    "linear-regression/what-is-error"
   ],
   "firstTrack": "linear-regression",
   "sliders": 0,
-  "buttons": 1,
+  "buttons": 0,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -11079,31 +10987,20 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 24,
+  "tokens": 9,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   2,
-   9,
-   10
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   14,
-   8.5,
-   10.5,
-   12.5,
-   10,
-   15,
-   13
+   15
   ]
  },
  {
@@ -11236,7 +11133,7 @@
  {
   "dir": "labs",
   "name": "RidgePolyLab",
-  "lines": 158,
+  "lines": 149,
   "client": true,
   "usedBy": [
    "regularized-regression/(index)",
@@ -11259,7 +11156,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 28,
+  "tokens": 27,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -11275,14 +11172,13 @@
    9,
    15,
    14,
-   12.5,
    11.5
   ]
  },
  {
   "dir": "labs",
   "name": "RidgeShrinkageLab",
-  "lines": 113,
+  "lines": 104,
   "client": true,
   "usedBy": [
    "regularized-regression/shrinkage-the-core-idea",
@@ -11304,7 +11200,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 20,
+  "tokens": 19,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -11316,11 +11212,10 @@
   ],
   "font": [
    11,
-   8,
-   7.5,
+   10,
+   9,
    15,
    14,
-   12.5,
    11.5
   ]
  },
@@ -11452,20 +11347,20 @@
  {
   "dir": "labs",
   "name": "RSquaredLab",
-  "lines": 63,
+  "lines": 56,
   "client": true,
   "usedBy": [
    "linear-regression/r-squared-and-adjusted",
    "evaluation/r-squared"
   ],
   "firstTrack": "linear-regression",
-  "sliders": 1,
-  "buttons": 0,
+  "sliders": 0,
+  "buttons": 1,
   "drag": false,
   "hover": false,
   "raf": false,
   "timer": false,
-  "cssAnim": true,
+  "cssAnim": false,
   "smil": false,
   "reduced": false,
   "aria": 0,
@@ -11474,23 +11369,20 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 13,
+  "tokens": 5,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
+  "own": false,
   "radius": [
-   6,
-   16
+   7
   ],
   "font": [
-   13,
-   11.5,
+   15,
    14,
-   12,
-   12.5
+   20
   ]
  },
  {
@@ -11672,10 +11564,11 @@
  {
   "dir": "labs",
   "name": "ScalingLab",
-  "lines": 135,
+  "lines": 126,
   "client": true,
   "usedBy": [
-   "k-means/why-scaling-matters"
+   "k-means/why-scaling-matters",
+   "data-workflow/scaling-and-transforms"
   ],
   "firstTrack": "k-means",
   "sliders": 0,
@@ -11693,7 +11586,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 25,
+  "tokens": 24,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -12290,7 +12183,7 @@
  {
   "dir": "labs",
   "name": "SilhouetteLab",
-  "lines": 145,
+  "lines": 137,
   "client": true,
   "usedBy": [
    "k-means/silhouette-analysis"
@@ -12311,7 +12204,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 33,
+  "tokens": 32,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -12328,7 +12221,6 @@
    9,
    16,
    14,
-   12.5,
    12
   ]
  },
@@ -13262,7 +13154,7 @@
  {
   "dir": "labs",
   "name": "StoppingRulesLab",
-  "lines": 317,
+  "lines": 316,
   "client": true,
   "usedBy": [
    "linear-regression/when-do-we-stop"
@@ -13514,7 +13406,7 @@
  {
   "dir": "labs",
   "name": "SVRKnobsLab",
-  "lines": 186,
+  "lines": 167,
   "client": true,
   "usedBy": [
    "support-vector-regression/hyperparameters-c-epsilon-gamma"
@@ -13535,7 +13427,7 @@
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 24,
+  "tokens": 23,
   "hit": false,
   "sourceNote": false,
   "presets": false,
@@ -13557,14 +13449,14 @@
  {
   "dir": "labs",
   "name": "SVRTubeLab",
-  "lines": 109,
+  "lines": 56,
   "client": true,
   "usedBy": [
    "support-vector-regression/(index)",
    "support-vector-regression/the-tube-and-support-vectors"
   ],
   "firstTrack": "support-vector-regression",
-  "sliders": 1,
+  "sliders": 0,
   "buttons": 0,
   "drag": false,
   "hover": false,
@@ -13573,28 +13465,22 @@
   "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 1,
+  "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 18,
+  "tokens": 12,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16
-  ],
+  "own": false,
+  "radius": [],
   "font": [
-   11.5,
-   12.5,
-   11,
-   16,
-   14
+   15
   ]
  },
  {
@@ -14565,7 +14451,7 @@
  {
   "dir": "labs",
   "name": "UpdateRuleLab",
-  "lines": 560,
+  "lines": 561,
   "client": true,
   "usedBy": [
    "linear-regression/the-update-rule"
@@ -15051,7 +14937,7 @@
  {
   "dir": "labs",
   "name": "WLSLab",
-  "lines": 84,
+  "lines": 55,
   "client": true,
   "usedBy": [
    "linear-regression/weighted-least-squares"
@@ -15068,29 +14954,19 @@
   "reduced": false,
   "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 18,
+  "tokens": 6,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
-  "own": true,
-  "radius": [
-   16,
-   999
-  ],
-  "font": [
-   10,
-   11,
-   15,
-   14,
-   12.5,
-   12
-  ]
+  "own": false,
+  "radius": [],
+  "font": []
  },
  {
   "dir": "labs",
@@ -18667,12 +18543,12 @@
  {
   "dir": "capstone",
   "name": "neo",
-  "lines": 136,
+  "lines": 80,
   "client": true,
   "usedBy": [],
   "firstTrack": null,
-  "sliders": 1,
-  "buttons": 1,
+  "sliders": 0,
+  "buttons": 0,
   "drag": false,
   "hover": false,
   "raf": false,
@@ -18680,29 +18556,23 @@
   "cssAnim": false,
   "smil": false,
   "reduced": false,
-  "aria": 7,
+  "aria": 0,
   "keyboard": false,
-  "svg": true,
+  "svg": false,
   "canvas": false,
   "three": false,
   "hex": 0,
-  "tokens": 17,
+  "tokens": 6,
   "hit": false,
   "sourceNote": false,
   "presets": false,
   "reset": false,
   "play": false,
   "own": false,
-  "radius": [
-   12
-  ],
+  "radius": [],
   "font": [
-   14,
-   13,
-   25,
-   12.5,
-   14.5,
-   12
+   12,
+   12.5
   ]
  },
  {

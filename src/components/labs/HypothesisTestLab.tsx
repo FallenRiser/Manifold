@@ -39,11 +39,12 @@ export function HypothesisTestLab() {
         <line x1={cx(0)} y1={H - 24} x2={cx(0)} y2={cy(0.4)} stroke="var(--faint)" strokeDasharray="2 2" />
         {/* observed t */}
         <line x1={cx(tClamp)} y1={14} x2={cx(tClamp)} y2={H - 24} stroke={sig ? "var(--good)" : "var(--warn)"} strokeWidth={2} />
-        <text x={cx(tClamp)} y={11} fontSize={10} fill={sig ? "var(--good)" : "var(--warn)"} textAnchor="middle">t = {t.toFixed(1)}</text>
+        <text x={Math.max(26, Math.min(W - 26, cx(tClamp)))} y={11} fontSize={10} fill={sig ? "var(--good)" : "var(--warn)"} textAnchor="middle">t = {t.toFixed(1)}</text>
         <text x={cx(1.96)} y={H - 8} fontSize={9} fill="var(--bad)" textAnchor="middle">+1.96</text>
         <text x={cx(-1.96)} y={H - 8} fontSize={9} fill="var(--bad)" textAnchor="middle">−1.96</text>
       </svg>
       <div style={{ display: "flex", gap: 14, margin: "10px 0 2px" }}>
+        <S label="estimated effect" value={EFFECT.toFixed(1)} />
         <S label="t-statistic" value={t.toFixed(2)} />
         <S label="p-value" value={p < 0.001 ? "<0.001" : p.toFixed(3)} color={sig ? "var(--good)" : "var(--warn)"} />
         <S label="verdict" value={sig ? "significant" : "not sig."} color={sig ? "var(--good)" : "var(--warn)"} />
@@ -56,7 +57,7 @@ export function HypothesisTestLab() {
       </div>
       <div style={caption}>
         {sig
-          ? `t = ${t.toFixed(1)} lands in the tail — only a ${(p * 100).toFixed(1)}% chance of seeing this if the true effect were zero. We reject the null.`
+          ? `t = ${t.toFixed(1)} lands in the tail — ${p < 0.001 ? "less than a 0.1%" : `only a ${(p * 100).toFixed(1)}%`} chance of a result this extreme if the true effect were zero. We reject the null.`
           : `With this much noise, t = ${t.toFixed(1)} sits near the centre. The effect is real, but the data can't distinguish it from zero — p = ${p.toFixed(2)}.`}
       </div>
     </div>

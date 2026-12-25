@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { RidgeShrinkageLab } from "@/components/labs/RidgeShrinkageLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Ridge regression — Manifold",
@@ -43,7 +44,7 @@ export default function RidgePage() {
             it&rsquo;s worth knowing the penalty is on the relationships, not the baseline.
         </Callout>
 
-        <h2>Smooth, proportional shrinkage</h2>
+        <h2>Smooth shrinkage, nothing dropped</h2>
         <p>
           The defining behaviour of ridge: it shrinks every coefficient toward zero, but <strong>never
           exactly to zero</strong>. A feature with a tiny true effect gets a tiny coefficient, not a removed
@@ -53,7 +54,13 @@ export default function RidgePage() {
           as data points.
         </p>
 
-        <RidgeShrinkageLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Find the λ that cuts the overall size of the weights in half. What did that do to the training error? Then go all the way right. Is anything dropped?</>}
+          insight={<>At λ ≈ 40 the weights are at half their plain size, and the training error has gone from 0.03 to 0.75. At the far right they’re down to 10%, and all six are still there. Ridge turns every weight down and never switches one off.</>}
+        >
+          <RidgeShrinkageLab />
+        </LabFrame>
 
         <h2>When ridge is the right call</h2>
         <ul style={ul}>

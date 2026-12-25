@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ElasticNetMixLab } from "@/components/labs/ElasticNetMixLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Elastic-net: blending L1 & L2 — Manifold",
@@ -43,7 +44,13 @@ export default function ElasticNetPage() {
           rather than one-or-nothing. You keep L1&rsquo;s zeros and borrow L2&rsquo;s smoothness.
         </p>
 
-        <ElasticNetMixLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Slide α from 0 to 1 and watch where the dot touches the shape. When does β₂ become exactly zero? Then loosen the budget to 0.80 and try again.</>}
+          insight={<>Only from α = 0.98. Every α above 0 has corners, but they’re so blunt that the ellipse rarely lands on one. With a budget of 0.80 even a pure lasso keeps both weights. A zero needs a sharp corner and a tight budget, so the mix and the strength have to be chosen together.</>}
+        >
+          <ElasticNetMixLab />
+        </LabFrame>
 
         <h2>How it fixes each Lasso weakness</h2>
         <ul style={ul}>

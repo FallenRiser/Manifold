@@ -61,8 +61,10 @@ export function AssumptionsDiagnosticLab() {
   const W = 230, H = 180;
   const px = (x: number) => 16 + x * (W - 32);
   const py = (y: number) => H - 16 - ((y - -0.4) / (3.8 - -0.4)) * (H - 32);
-  const rx = (fitted: number) => 16 + ((fitted - 0.3) / (1.8 - 0.3)) * (W - 32);
-  const ry = (resid: number) => H / 2 - resid * 120;
+  const rx = (fitted: number) => 16 + ((fitted - 0.3) / (1.95 - 0.3)) * (W - 32);
+  // the biggest residual reaches the edge, and the two numbers on the axis say how big that is
+  const far = Math.max(0.3, ...data.map((d) => Math.abs(d.residual)));
+  const ry = (resid: number) => H / 2 - (resid / far) * 70;
 
   const sc = SCENARIOS.find(s => s.id === scenario)!;
   const isViolation = scenario !== "ok";
@@ -141,6 +143,7 @@ export function AssumptionsDiagnosticLab() {
                 fillOpacity={0.8}
               />
             ))}
+            {[1, -1].map((s) => <text key={s} x={W - 6} y={ry(s * far) + (s > 0 ? 1 : 5)} fontSize={9} fill="var(--muted)" textAnchor="end">{s > 0 ? "+" : "−"}{far.toFixed(1)}</text>)}
             <text x={W / 2} y={H - 2} fontSize={9} fill="var(--faint)" textAnchor="middle">fitted →</text>
             <text x={6} y={H / 2 + 3} fontSize={9} fill="var(--faint)" textAnchor="middle" transform={`rotate(-90 6 ${H / 2})`}>resid</text>
           </svg>

@@ -2,6 +2,7 @@ import { ModelSliderLab } from "@/components/labs/ModelSliderLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "What a model really is — Manifold",
@@ -84,7 +85,7 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
           These are called the model&rsquo;s <strong>parameters</strong>.
         </p>
 
-        <h2>Try it yourself</h2>
+        <h2>Two knobs, one line</h2>
         <p>
           Below is a dataset of twelve points (size → price, same data we&rsquo;ll use throughout
           this track). Adjust the slope and intercept with the sliders and watch how the line
@@ -92,7 +93,12 @@ print(f"Prediction for 3.2k sqft: \${model.predict([[3.2]])[0]:.0f}k")`;
           the mathematical best fit; try to match it.
         </p>
 
-        <ModelSliderLab />
+        <LabFrame
+          tryThis={<>Leave the slope at 0.80 and get the MSE as low as you can with the intercept alone. Then move both. How much further can you get?</>}
+          insight={<>With the slope stuck at 0.80, the best you can do is about 1.35, at an intercept of 2.5. With both free it drops to 0.15, at a slope of 0.48 and an intercept of 4.55. The best value for one knob depends on the other, so you can’t set them one at a time.</>}
+        >
+          <ModelSliderLab />
+        </LabFrame>
 
         <p>
           A few things to notice as you play:

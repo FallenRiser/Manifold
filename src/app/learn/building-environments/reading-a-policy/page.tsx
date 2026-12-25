@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeOutput } from "@/components/CodeOutput";
 import { DecisionPoint } from "@/components/DecisionPoint";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -166,13 +167,16 @@ export default function ReadingAPolicy() {
           shows the button it picked, the button it beat, and by how much.
         </p>
         <p>
-          Two things to look for. First, <strong>the <code>parry</code> and <code>guard</code>{" "}
-          rows sit empty almost the entire fight</strong> — you can watch it not consider the
-          mechanic. Second, watch the bars spread apart as a windup begins and collapse back
-          together during recovery. That is the table above, live.
+          The bars spread apart as a windup begins and collapse back together during recovery. That is the table above, live.
         </p>
 
-        <DuelArenaLabV2 />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Press “watch: the trained net” and look at the parry and guard rows. Then watch how far apart the bars get when a windup begins.</>}
+          insight={<>Those two rows stay empty almost the whole fight: it never learned to want them. The bars spread when a choice matters and close up when any button would do. A near tie usually means it doesn’t matter, not that the network is lost.</>}
+        >
+          <DuelArenaLabV2 />
+        </LabFrame>
 
         <Callout color={GOLD} title={<>Why the bars are on a fixed scale</>}>
           <p style={{ margin: 0 }}>

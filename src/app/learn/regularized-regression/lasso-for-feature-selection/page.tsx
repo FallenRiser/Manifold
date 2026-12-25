@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CoefPathLab } from "@/components/labs/CoefPathLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Lasso for feature selection — Manifold",
@@ -33,7 +34,13 @@ export default function FeatureSelectionPage() {
           estimation use the same criterion.
         </p>
 
-        <CoefPathLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Find a λ that keeps exactly three features. How far can you move before a fourth sneaks in or one of the three drops out?</>}
+          insight={<>Two notches: λ = 0.044 and λ = 0.033. One step weaker and β₄, which does nothing, gets a tiny weight. One step stronger and β₂, which matters, is gone. The right list is there, but you have to hit it. So check it on resampled data before you believe it.</>}
+        >
+          <CoefPathLab start="lasso" />
+        </LabFrame>
 
         <h2>Why it&rsquo;s so widely used</h2>
         <ul style={ul}>

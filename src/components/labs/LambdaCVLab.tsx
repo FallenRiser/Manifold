@@ -1,151 +1,78 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Axes, Keys, LabBox, pair, pathOf, Plot, row, Slider, Tile } from "@/components/labKit";
+import { dot, leastSquares, mean, mulberry32, normal, rmse, spread } from "@/lib/fit";
 
-// The bias–variance U-curve, made draggable. We fit a high-degree polynomial with a
-// ridge penalty λ. Sweep λ: at the weak end the model overfits (train error ~0,
-// validation error high — variance); at the strong end it underfits (both high —
-// bias). Validation error dips in the middle, and that minimum is the λ CV picks.
+// Real 5-fold cross-validation over 36 penalties, for a degree 9 ridge fit to 30 points. The columns are
+// standardised inside each fold, so nothing leaks. Of 120 samples this one's curve is the closest to the median.
 
-const DEG = 9;                 // polynomial degree — enough to overfit
-const NREG = 40;               // λ grid points
-const r2 = (v: number) => Math.round(v * 1000) / 1000;
+const N = 30, DEGREE = 9, FOLDS = 5, STEPS = 36, LAMBDAS = Array.from({ length: STEPS }, (_, i) => 10 ** (-4 + (i * 7) / (STEPS - 1)));
+const truth = (t: number) => 0.6 * Math.sin(5 * t) + 0.4 * t, GRID = Array.from({ length: 81 }, (_, i) => i / 80);
+const powers = (t: number) => Array.from({ length: DEGREE }, (_, k) => (2 * t - 1) ** (k + 1));
+const show = (v: number) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= 0.01 ? v.toFixed(2) : v.toFixed(4));
 
-function mulberry32(a: number) {
-  return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-function solve(A: number[][], rhs: number[]): number[] {
-  const n = rhs.length; const M = A.map((r, i) => [...r, rhs[i]]);
-  for (let c = 0; c < n; c++) {
-    let piv = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
-    [M[c], M[piv]] = [M[piv], M[c]]; const d = M[c][c] || 1e-12;
-    for (let r = 0; r < n; r++) { if (r === c) continue; const f = M[r][c] / d; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
-  }
-  return M.map((row, i) => row[n] / (M[i][i] || 1e-12));
+function fit(xs: number[], ys: number[], lam: number) {
+  const A = xs.map(powers), mu = A[0].map((_, j) => mean(A.map((r) => r[j]))), sd = A[0].map((_, j) => spread(A.map((r) => r[j])));
+  const columns = (t: number) => [1, ...powers(t).map((v, j) => (v - mu[j]) / sd[j])], w = leastSquares(xs.map(columns), ys, lam);
+  return (t: number) => dot(columns(t), w);
 }
 
-// raw polynomial design matrix on x in [0,1]
-function polyRaw(xs: number[]) {
-  return xs.map((x) => Array.from({ length: DEG + 1 }, (_, d) => Math.pow(x * 2 - 1, d)));
-}
-// column means/sds from the TRAINING design (skip bias col 0), for uniform penalty scale
-function colStats(Phi: number[][]) {
-  const p = Phi[0].length, n = Phi.length;
-  const mu = Array.from({ length: p }, (_, j) => (j === 0 ? 0 : Phi.reduce((s, r) => s + r[j], 0) / n));
-  const sd = Array.from({ length: p }, (_, j) => (j === 0 ? 1 : Math.sqrt(Phi.reduce((s, r) => s + (r[j] - mu[j]) ** 2, 0) / n) || 1));
-  return { mu, sd };
-}
-const applyStats = (Phi: number[][], mu: number[], sd: number[]) => Phi.map((r) => r.map((v, j) => (v - mu[j]) / sd[j]));
-function fitRidge(Phi: number[][], y: number[], lam: number) {
-  const p = Phi[0].length;
-  const G = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => Phi.reduce((s, r) => s + r[i] * r[j], 0)));
-  const rhs = Array.from({ length: p }, (_, i) => Phi.reduce((s, r, k) => s + r[i] * y[k], 0));
-  const A = G.map((row, i) => row.map((v, j) => (i === j && i > 0 ? v + lam : v))); // don't penalize bias
-  return solve(A, rhs);
-}
-const mse = (Phi: number[][], y: number[], w: number[]) =>
-  Phi.reduce((s, r, k) => { const p = r.reduce((a, v, j) => a + v * w[j], 0); return s + (p - y[k]) ** 2; }, 0) / y.length;
-
-function makeData() {
-  const rand = mulberry32(7);
-  const f = (x: number) => Math.sin(x * 5) * 0.6 + x * 0.4;   // truth
-  const xs: number[] = [], ys: number[] = [];
-  for (let i = 0; i < 32; i++) { const x = rand(); xs.push(x); ys.push(f(x) + (rand() - 0.5) * 0.5); }
-  const idx = xs.map((_, i) => i);
-  const tr = idx.filter((i) => i % 2 === 0), va = idx.filter((i) => i % 2 === 1);
-  return {
-    xtr: tr.map((i) => xs[i]), ytr: tr.map((i) => ys[i]),
-    xva: va.map((i) => xs[i]), yva: va.map((i) => ys[i]), f,
-  };
+function run() {
+  const rand = mulberry32(41), xs = Array.from({ length: N }, () => rand()), ys = xs.map((t) => truth(t) + 0.25 * normal(rand)), all = xs.map((_, i) => i);
+  const rows = LAMBDAS.map((lam) => {
+    let miss = 0;
+    for (let f = 0; f < FOLDS; f++) {
+      const seen = all.filter((i) => i % FOLDS !== f), h = fit(seen.map((i) => xs[i]), seen.map((i) => ys[i]), lam);
+      for (const i of all) if (i % FOLDS === f) miss += (h(xs[i]) - ys[i]) ** 2;
+    }
+    const h = fit(xs, ys, lam);
+    return { train: rmse(xs.map(h), ys), cv: Math.sqrt(miss / N), curve: GRID.map(h) };
+  });
+  return { xs, ys, rows, best: rows.reduce((b, r, i) => (r.cv < rows[b].cv ? i : b), 0) };
 }
 
 export function LambdaCVLab() {
-  const d = useMemo(() => makeData(), []);
-  const lambdas = useMemo(() => Array.from({ length: NREG }, (_, i) => 1e-3 * Math.pow(10, (i / (NREG - 1)) * 6)), []);
-  const stats = useMemo(() => colStats(polyRaw(d.xtr)), [d]);
-  const curves = useMemo(() => {
-    const Ptr = applyStats(polyRaw(d.xtr), stats.mu, stats.sd), Pva = applyStats(polyRaw(d.xva), stats.mu, stats.sd);
-    return lambdas.map((lam) => { const w = fitRidge(Ptr, d.ytr, lam); return { tr: mse(Ptr, d.ytr, w), va: mse(Pva, d.yva, w), w }; });
-  }, [d, lambdas, stats]);
-  const optIdx = useMemo(() => curves.reduce((best, c, i) => (c.va < curves[best].va ? i : best), 0), [curves]);
-  const [li, setLi] = useState(optIdx);
-  const cur = curves[li];
-
-  const maxE = Math.max(...curves.map((c) => Math.max(c.tr, c.va))) * 1.05;
-  const W = 340, H = 210, padL = 34, padR = 12, padT = 12, padB = 40;
-  const px = (i: number) => r2(padL + (i / (NREG - 1)) * (W - padL - padR));
-  const py = (e: number) => r2(padT + (1 - e / maxE) * (H - padT - padB));
-
-  // right-hand fit preview
-  const w = cur.w;
-  const gx = Array.from({ length: 40 }, (_, i) => i / 39);
-  const gp = applyStats(polyRaw(gx), stats.mu, stats.sd).map((r) => r.reduce((a, v, j) => a + v * w[j], 0));
-  const FW = 150, FH = 110;
-  const fx = (x: number) => r2(6 + x * (FW - 12));
-  const yLo = -1.2, yHi = 1.4;
-  const fy = (y: number) => r2(6 + (1 - (y - yLo) / (yHi - yLo)) * (FH - 12));
-
-  const regime = li < optIdx - 4 ? "overfitting" : li > optIdx + 4 ? "underfitting" : "well-balanced";
-
+  const [k, setK] = useState(0);
+  const { xs, ys, rows, best } = useMemo(run, []), now = rows[k];
   return (
-    <div style={wrap}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-        <span style={head}>Validation-error curve</span>
-        <span style={{ fontSize: 11, color: "var(--muted)" }}>degree-{DEG} polynomial · ridge</span>
+    <LabBox>
+      <div className="font-display" style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Which penalty would you pick?</div>
+      <Keys items={[{ ink: "var(--mark-regression)", name: "training error" }, { ink: "var(--mark-neural)", name: "validation error, averaged over 5 folds" }]} />
+      <div style={pair}>
+        <Plot h={240} label="Training and validation error for penalties from 0.0001 to 1000">{(w) => {
+          const box = { l: 38, r: w - 8, t: 10, b: 200 };
+          const x = (i: number) => box.l + 10 + (i / (STEPS - 1)) * (box.r - box.l - 20), y = (e: number) => box.b - ((e - 0.1) / 0.4) * (box.b - box.t);
+          return (
+            <>
+              <Axes x={(v) => x(((v + 4) / 7) * (STEPS - 1))} y={y} box={box} xs={[-4, -2, 0, 2]} fx={(v) => String(10 ** v)} ys={[0.2, 0.3, 0.4]} fy={(v) => v.toFixed(1)} xName="penalty λ, ten times more at each step" />
+              <line x1={x(k)} x2={x(k)} y1={box.t} y2={box.b} stroke="var(--muted)" strokeDasharray="3 3" />
+              <path d={pathOf(rows.map((r, i) => [x(i), y(r.train)] as const))} fill="none" stroke="var(--mark-regression)" strokeWidth={2.4} />
+              <path d={pathOf(rows.map((r, i) => [x(i), y(r.cv)] as const))} fill="none" stroke="var(--mark-neural)" strokeWidth={2.4} />
+              <circle cx={x(k)} cy={y(now.train)} r={5} fill="var(--mark-regression)" />
+              <circle cx={x(k)} cy={y(now.cv)} r={5} fill="var(--mark-neural)" />
+            </>
+          );
+        }}</Plot>
+        <Plot h={240} label="The degree 9 fit at this penalty">{(w) => {
+          const box = { l: 8, r: w - 8, t: 10, b: 200 };
+          const x = (t: number) => box.l + 8 + t * (box.r - box.l - 16), y = (v: number) => box.b - 6 - ((Math.max(-1, Math.min(1.3, v)) + 1) / 2.3) * (box.b - box.t - 12);
+          return (
+            <>
+              <Axes x={x} y={y} box={box} xName="the degree 9 fit · dashed: the truth" />
+              <path d={pathOf(GRID.map((t) => [x(t), y(truth(t))] as const))} fill="none" stroke="var(--ink)" strokeWidth={1.8} strokeDasharray="5 4" />
+              {xs.map((t, i) => <circle key={i} cx={x(t).toFixed(1)} cy={y(ys[i]).toFixed(1)} r={3.6} fill="var(--ink)" fillOpacity={0.5} />)}
+              <path d={pathOf(GRID.map((t, i) => [x(t), y(now.curve[i])] as const))} fill="none" stroke="var(--mark-regression)" strokeWidth={2.6} />
+            </>
+          );
+        }}</Plot>
       </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 150px", gap: 12, alignItems: "center" }} className="elbow-grid">
-        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
-          <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-          {/* optimal λ marker */}
-          <line x1={px(optIdx)} y1={padT} x2={px(optIdx)} y2={H - padB} stroke="var(--good)" strokeWidth={1} strokeDasharray="3 3" opacity={0.7} />
-          <text x={px(optIdx)} y={padT + 8} fontSize={7.5} fill="var(--good)" textAnchor="middle">CV min</text>
-          {/* train + validation curves */}
-          <polyline points={curves.map((c, i) => `${px(i)},${py(c.tr)}`).join(" ")} fill="none" stroke="var(--faint)" strokeWidth={2} />
-          <polyline points={curves.map((c, i) => `${px(i)},${py(c.va)}`).join(" ")} fill="none" stroke="var(--c-regression)" strokeWidth={2.6} />
-          {/* current λ */}
-          <line x1={px(li)} y1={padT} x2={px(li)} y2={H - padB} stroke="var(--ink)" strokeWidth={1} strokeDasharray="2 2" opacity={0.45} />
-          <circle cx={px(li)} cy={py(cur.va)} r={3.4} fill="var(--c-regression)" />
-          <circle cx={px(li)} cy={py(cur.tr)} r={3} fill="var(--faint)" />
-          <text x={W - padR} y={py(curves[NREG - 1].va) - 5} fontSize={8} fill="var(--c-regression)" textAnchor="end">validation</text>
-          <text x={W - padR} y={py(curves[NREG - 1].tr) + 11} fontSize={8} fill="var(--muted)" textAnchor="end">training</text>
-          <text x={W / 2} y={H - 22} fontSize={9} fill="var(--faint)" textAnchor="middle">← weaker λ (overfit)　　stronger λ (underfit) →</text>
-          <text x={11} y={H / 2 - padB / 2} fontSize={9} fill="var(--faint)" textAnchor="middle" transform={`rotate(-90 11 ${H / 2 - padB / 2})`}>MSE</text>
-        </svg>
-
-        <div>
-          <svg viewBox={`0 0 ${FW} ${FH}`} style={{ width: "100%", height: "auto", display: "block", border: "1px solid var(--border)", borderRadius: 8, background: "var(--canvas)" }}>
-            <polyline points={gx.map((x, i) => `${fx(x)},${fy(d.f(x))}`).join(" ")} fill="none" stroke="var(--faint)" strokeWidth={1.4} strokeDasharray="3 2" />
-            <polyline points={gx.map((x, i) => `${fx(x)},${fy(Math.max(yLo, Math.min(yHi, gp[i])))}`).join(" ")} fill="none" stroke="var(--c-regression)" strokeWidth={2} />
-            {d.xtr.map((x, i) => <circle key={i} cx={fx(x)} cy={fy(d.ytr[i])} r={1.8} fill="var(--ink)" fillOpacity={0.55} />)}
-          </svg>
-          <div style={{ fontSize: 10, color: "var(--faint)", textAlign: "center", marginTop: 2 }}>fit at this λ</div>
-        </div>
+      <div style={{ margin: "10px 0 12px" }}><Slider label="Penalty λ" show={show(LAMBDAS[k])} value={k} min={0} max={STEPS - 1} step={1} onChange={setK} /></div>
+      <div style={row}>
+        <Tile label="training error" value={now.train.toFixed(3)} color="var(--t-regression)" />
+        <Tile label="validation error" value={now.cv.toFixed(3)} color="var(--t-neural)" note={k === best ? "the lowest there is" : undefined} />
       </div>
-
-      <input type="range" min={0} max={NREG - 1} value={li} onChange={(e) => setLi(+e.target.value)} style={{ width: "100%", marginTop: 10, accentColor: "var(--c-regression)" }} />
-
-      <div style={{ display: "flex", gap: 16, margin: "8px 0 2px", flexWrap: "wrap" }}>
-        <S label="λ" value={lambdas[li] < 0.01 ? lambdas[li].toExponential(1) : lambdas[li].toFixed(2)} />
-        <S label="training MSE" value={cur.tr.toFixed(3)} />
-        <S label="validation MSE" value={cur.va.toFixed(3)} color={li === optIdx ? "var(--good)" : "var(--ink)"} />
-        <S label="regime" value={regime} color={regime === "well-balanced" ? "var(--good)" : "var(--warn)"} />
-      </div>
-
-      <div style={caption}>
-        Slide λ and watch the two curves diverge. At the <strong>weak-λ</strong> end the polynomial wiggles through
-        every point — training error near zero, validation error high (<em>overfitting</em>). At the{" "}
-        <strong>strong-λ</strong> end it flattens toward a line — both errors high (<em>underfitting</em>). The{" "}
-        <strong style={{ color: "var(--good)" }}>validation minimum</strong> is the sweet spot cross-validation
-        finds automatically — no peeking at the test set required.
-      </div>
-    </div>
+      <button onClick={() => setK(best)} style={{ marginTop: 12, background: "transparent", border: "1px solid var(--border-strong)", borderRadius: 10, padding: "8px 14px", fontSize: 13.5, color: "var(--ink)", cursor: "pointer" }}>Show the one cross-validation picks</button>
+    </LabBox>
   );
 }
-
-function S({ label, value, color }: { label: string; value: string; color?: string }) {
-  return (<div><div style={{ fontSize: 11, color: "var(--muted)" }}>{label}</div><div style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, color: color || "var(--ink)" }}>{value}</div></div>);
-}
-const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
-const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

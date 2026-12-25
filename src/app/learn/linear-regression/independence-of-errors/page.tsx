@@ -1,6 +1,7 @@
 import { M } from "@/components/Math";
 import { AutocorrelationLab } from "@/components/labs/AutocorrelationLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Independence of errors — Manifold",
@@ -41,7 +42,12 @@ export default function IndependenceOfErrorsPage() {
             body="Multiple measurements on the same subject across time or conditions. Within-subject errors correlate strongly." />
         </div>
 
-        <AutocorrelationLab />
+        <LabFrame
+          tryThis={<>Drag ρ up slowly and stop when you first see a pattern. What does Durbin–Watson say there? Then go all the way to 0.97.</>}
+          insight={<>With no memory at all the statistic is 2.33, not far from the 2 you’d expect. At 0.50 it’s already down to 1.33, and the runs are still easy to miss by eye. At 0.97 the errors drift in long, slow waves and it’s 0.08. Neighbours who agree tell you less than they seem to, so the usual standard errors come out too small.</>}
+        >
+          <AutocorrelationLab />
+        </LabFrame>
 
         <h2>Why it matters</h2>
         <p>

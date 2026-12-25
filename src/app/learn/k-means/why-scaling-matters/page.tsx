@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { ScalingLab } from "@/components/labs/ScalingLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { ScatterRow } from "@/components/figures/kmeans/Scatter";
 import { SCALING } from "@/components/figures/kmeans/data.generated";
 
@@ -41,11 +42,15 @@ export default function ScalingPage() {
 
         <h2>See it flip</h2>
         <p>
-          Below, the real groups differ by age at every income level. On raw features k-means slices
-          along income and misses them entirely; standardise and the true groups appear. Same data,
-          same algorithm — only the scaling changed.
+          Below are 48 people in two real groups, younger and older, at every level of income. The colour is what k-means decided.
         </p>
-        <ScalingLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>With raw features, guess which way k-means will cut the crowd: by income or by age? Then standardise and look again.</>}
+          insight={<>Raw, it cuts by income and puts 54% in the right group, hardly better than a coin. An income gap of 40 beats an age gap of 20 every time, whatever the units mean. Standardised, both count equally and it gets 100%. Nothing about the people changed. Only the ruler did.</>}
+        >
+          <ScalingLab />
+        </LabFrame>
 
         <h2>The fixes</h2>
         <ul style={ul}>

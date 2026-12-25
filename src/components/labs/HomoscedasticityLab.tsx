@@ -11,7 +11,7 @@ export function HomoscedasticityLab() {
 
   const W = 320, H = 180;
   const cx = (x: number) => Math.round((28 + x * (W - 48)) * 100) / 100;
-  const cy = (e: number) => Math.round((H / 2 - 6 + e * 62) * 100) / 100;
+  const cy = (e: number) => Math.round((H / 2 - 6 + e * 38) * 100) / 100;
 
   const pts = Array.from({ length: N }, (_, i) => {
     const x = i / (N - 1);

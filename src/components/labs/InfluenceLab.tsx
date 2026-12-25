@@ -1,186 +1,59 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
+import { Axes, Keys, LabBox, pathOf, Plot, row, Tile } from "@/components/labKit";
 
-const N = 15;
-// Generate some tight linear data
-const INITIAL_DATA = Array.from({ length: N - 1 }, (_, i) => {
-  const x = 2 + (i / (N - 2)) * 6; // 2 to 8
-  const y = 3 + 1.5 * x + (Math.sin(i * 4.3) * 1.5);
-  return { x, y };
-});
-// Add the special draggable point initially in the middle
-INITIAL_DATA.push({ x: 5, y: 10.5 });
+// Fourteen points in a tidy line and one you can move. Everything is refitted as you drag: leverage is
+// 1/n + (x - x̄)²/Sxx, and Cook's distance is e²/(2s²) · h/(1-h)².
 
-function solveOLS(pts: {x: number, y: number}[]) {
-  const n = pts.length;
-  const mx = pts.reduce((s, p) => s + p.x, 0) / n;
-  const my = pts.reduce((s, p) => s + p.y, 0) / n;
-  const num = pts.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0);
-  const den = pts.reduce((s, p) => s + (p.x - mx) ** 2, 0);
-  const m = num / den;
-  const b = my - m * mx;
-  return { m, b, mx, den };
+const FIXED = Array.from({ length: 14 }, (_, i) => { const x = 2 + (i / 13) * 6; return { x, y: 3 + 1.5 * x + Math.sin(i * 4.3) * 1.5 }; });
+type P = { x: number; y: number };
+function fit(pts: P[]) {
+  const n = pts.length, mx = pts.reduce((s, p) => s + p.x, 0) / n, my = pts.reduce((s, p) => s + p.y, 0) / n, sxx = pts.reduce((s, p) => s + (p.x - mx) ** 2, 0);
+  const m = pts.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0) / sxx;
+  return { m, b: my - m * mx, mx, sxx };
 }
+const WITHOUT = fit(FIXED), clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function InfluenceLab() {
-  const [pts, setPts] = useState(INITIAL_DATA);
-  const [dragging, setDragging] = useState(false);
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  const { m, b, mx, den } = solveOLS(pts);
-
-  // Compute stats for the special point (the last one)
-  const sp = pts[N - 1];
-  const fitted = m * sp.x + b;
-  const resid = sp.y - fitted;
-  
-  // Leverage h_ii = 1/n + (x_i - mx)^2 / sum((x_j - mx)^2)
-  const leverage = 1 / N + ((sp.x - mx) ** 2) / den;
-  
-  // Compute MSE (s^2) for Cook's D
-  let sse = 0;
-  pts.forEach(p => sse += (p.y - (m * p.x + b)) ** 2);
-  const mse = sse / (N - 2);
-  
-  // Cook's D = (r_i^2 / (p * MSE)) * (h_ii / (1 - h_ii)^2)  where r_i is raw residual, p=2
-  const cooksD = (resid ** 2 / (2 * mse)) * (leverage / ((1 - leverage) ** 2));
-
-  // Chart geometry
-  const W = 360, H = 240;
-  const cx = (x: number) => 30 + ((x - 0) / 14) * (W - 40);
-  const cy = (y: number) => H - 20 - ((y - -5) / 30) * (H - 30);
-  
-  const invX = (svgX: number) => 0 + ((svgX - 30) / (W - 40)) * 14;
-  const invY = (svgY: number) => -5 + ((H - 20 - svgY) / (H - 30)) * 30;
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    // Only grab if close to the special point
-    if (!svgRef.current) return;
-    const rect = svgRef.current.getBoundingClientRect();
-    const ex = e.clientX - rect.left;
-    const ey = e.clientY - rect.top;
-    const px = cx(sp.x);
-    const py = cy(sp.y);
-    if (Math.hypot(ex - px, ey - py) < 20) {
-      setDragging(true);
-      (e.target as Element).setPointerCapture(e.pointerId);
-    }
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!dragging || !svgRef.current) return;
-    const rect = svgRef.current.getBoundingClientRect();
-    const ex = e.clientX - rect.left;
-    const ey = e.clientY - rect.top;
-    const newX = Math.max(0, Math.min(14, invX(ex)));
-    const newY = Math.max(-5, Math.min(25, invY(ey)));
-    setPts(prev => {
-      const nw = [...prev];
-      nw[N - 1] = { x: newX, y: newY };
-      return nw;
-    });
-  };
-
-  const handlePointerUp = () => setDragging(false);
-
-  // OLS without the special point
-  const { m: mBase, b: bBase } = solveOLS(pts.slice(0, N - 1));
-
+  const [p, setP] = useState<P>({ x: 5, y: 10.5 });
+  const held = useRef(false);
+  const pts = [...FIXED, p], { m, b, mx, sxx } = fit(pts), gap = p.y - (m * p.x + b), h = 1 / 15 + (p.x - mx) ** 2 / sxx;
+  const s2 = pts.reduce((s, q) => s + (q.y - m * q.x - b) ** 2, 0) / 13, cook = ((gap * gap) / (2 * s2)) * (h / (1 - h) ** 2);
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14, flexWrap: "wrap", gap: 8 }}>
-        <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
-          Interactive Influence: Drag the red point
-        </span>
-        <div style={{ display: "flex", gap: 12 }}>
-          <span style={{ fontSize: 12, color: "var(--brand)", display: "flex", alignItems: "center", gap: 4 }}>
-            <div style={{ width: 12, height: 2, background: "var(--brand)" }}/> Full model
-          </span>
-          <span style={{ fontSize: 12, color: "var(--faint)", display: "flex", alignItems: "center", gap: 4 }}>
-            <div style={{ width: 12, height: 2, background: "var(--border-strong)", borderStyle: "dashed" }}/> Without red point
-          </span>
-        </div>
+    <LabBox>
+      <div className="font-display" style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>One point against fourteen</div>
+      <Keys items={[{ ink: "var(--mark-neural)", name: "the point you can drag", dot: true }, { ink: "var(--mark-regression)", name: "the fitted line" }, { ink: "var(--ink)", name: "the line without your point", dash: true }]} />
+      <Plot h={290} label="A scatter with one point that can be dragged anywhere">{(w) => {
+        const box = { l: 6, r: w - 6, t: 6, b: 284 }, x = (v: number) => box.l + 14 + (v / 14) * (box.r - box.l - 28), y = (v: number) => box.b - 12 - ((v + 5) / 32) * (box.b - box.t - 24);
+        const line = (f: { m: number; b: number }) => pathOf([[x(0), y(f.b)], [x(14), y(f.b + 14 * f.m)]]);
+        const to = (e: React.PointerEvent<SVGElement>) => {
+          const r = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
+          setP({ x: clamp(((e.clientX - r.left - box.l - 14) / (box.r - box.l - 28)) * 14, 0, 14), y: clamp(((box.b - 12 - (e.clientY - r.top)) / (box.b - box.t - 24)) * 32 - 5, -5, 27) });
+        };
+        const key = (e: React.KeyboardEvent) => {
+          const d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+          if (d) { e.preventDefault(); setP((q) => ({ x: clamp(q.x + d[0], 0, 14), y: clamp(q.y + d[1], -5, 27) })); }
+        };
+        return (
+          <>
+            <Axes x={x} y={y} box={box} />
+            <path d={line(WITHOUT)} stroke="var(--ink)" strokeWidth={1.8} strokeDasharray="5 4" fill="none" />
+            <path d={line({ m, b })} stroke="var(--mark-regression)" strokeWidth={2.8} fill="none" />
+            <line x1={x(p.x)} x2={x(p.x)} y1={y(p.y)} y2={y(m * p.x + b)} stroke="var(--mark-neural)" strokeWidth={2} strokeDasharray="3 3" />
+            {FIXED.map((q, i) => <circle key={i} cx={x(q.x).toFixed(1)} cy={y(q.y).toFixed(1)} r={4.2} fill="var(--ink)" fillOpacity={0.6} />)}
+            <circle cx={x(p.x).toFixed(1)} cy={y(p.y).toFixed(1)} r={8} fill="var(--mark-neural)" stroke="var(--canvas)" strokeWidth={2} />
+            <circle cx={x(p.x)} cy={y(p.y)} r={24} fill="transparent" style={{ cursor: "grab", touchAction: "none" }} tabIndex={0} role="slider" aria-label="The point you can drag" aria-valuenow={Math.round(p.x * 10) / 10} aria-valuetext={`x ${p.x.toFixed(1)}, y ${p.y.toFixed(1)}`}
+              onPointerDown={(e) => { held.current = true; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (held.current) to(e); }} onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }} onKeyDown={key} />
+          </>
+        );
+      }}</Plot>
+      <div style={{ ...row, marginTop: 12 }}>
+        <Tile label="leverage" value={h.toFixed(2)} note="how far out in x" />
+        <Tile label="gap to the line" value={Math.abs(gap).toFixed(1)} note="the residual" />
+        <Tile label="Cook&rsquo;s distance" value={cook.toFixed(2)} note="how much it moves the fit" color={cook > 1 ? "var(--t-bad)" : undefined} />
+        <Tile label="slope" value={m.toFixed(2)} note={`${WITHOUT.m.toFixed(2)} without it`} color="var(--t-regression)" />
       </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 200px", gap: 16, alignItems: "start" }}>
-        
-        {/* SVG Area */}
-        <div style={{ touchAction: "none" }}>
-          <svg 
-            ref={svgRef}
-            viewBox={`0 0 ${W} ${H}`} 
-            style={{ width: "100%", height: "auto", display: "block", cursor: dragging ? "grabbing" : "default" }}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-            
-            {/* Grid lines to show leverage areas (far x = high leverage) */}
-            <rect x={cx(11)} y={0} width={cx(14)-cx(11)} height={H} fill="var(--c-neural)" fillOpacity={0.05} />
-            <rect x={cx(0)} y={0} width={cx(1)-cx(0)} height={H} fill="var(--c-neural)" fillOpacity={0.05} />
-            <text x={cx(12.5)} y={20} fontSize={9} fill="var(--c-neural)" textAnchor="middle">High leverage</text>
-            
-            {/* Base line (without red point) */}
-            <line x1={cx(0)} y1={cy(bBase)} x2={cx(14)} y2={cy(mBase * 14 + bBase)} stroke="var(--border-strong)" strokeWidth={2} strokeDasharray="4 4" strokeLinecap="round" />
-            
-            {/* Full model line */}
-            <line x1={cx(0)} y1={cy(b)} x2={cx(14)} y2={cy(m * 14 + b)} stroke="var(--brand)" strokeWidth={2} strokeLinecap="round" />
-            
-            {/* Residual line for red point */}
-            <line x1={cx(sp.x)} y1={cy(sp.y)} x2={cx(sp.x)} y2={cy(fitted)} stroke="var(--bad)" strokeWidth={1.5} strokeOpacity={0.5} strokeDasharray="2 2" />
-
-            {/* Static points */}
-            {pts.slice(0, N - 1).map((p, i) => (
-              <circle key={i} cx={cx(p.x)} cy={cy(p.y)} r={3.5} fill="var(--c-regression)" fillOpacity={0.6} />
-            ))}
-            
-            {/* Draggable point */}
-            <circle cx={cx(sp.x)} cy={cy(sp.y)} r={dragging ? 7 : 5.5} fill="var(--bad)" 
-              stroke="var(--surface)" strokeWidth={2}
-              style={{ cursor: "grab", transition: "r 0.1s" }}
-            />
-          </svg>
-          <div style={{ fontSize: 11, color: "var(--faint)", textAlign: "center", marginTop: 8 }}>
-            Move it far left/right to increase <strong>leverage</strong>. Move it far up/down to increase <strong>discrepancy (residual)</strong>.
-          </div>
-        </div>
-
-        {/* Stats Panel */}
-        <div style={{ background: "var(--canvas)", border: "1px solid var(--border-strong)", borderRadius: 12, padding: "12px 14px" }}>
-          <div style={{ fontSize: 11, fontWeight: 600, color: "var(--faint)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>
-            Red Point Metrics
-          </div>
-          
-          <StatBox label="Leverage (x-distance)" val={leverage.toFixed(3)} 
-            desc={leverage > 0.25 ? "High (potential to tilt)" : "Low (safe in middle)"} 
-            color={leverage > 0.25 ? "var(--warn)" : "var(--good)"} 
-          />
-          <StatBox label="Residual (y-distance)" val={Math.abs(resid).toFixed(2)} 
-            desc={Math.abs(resid) > 6 ? "High (outlier)" : "Low (fits pattern)"} 
-            color={Math.abs(resid) > 6 ? "var(--warn)" : "var(--good)"} 
-          />
-          <div style={{ height: 1, background: "var(--border)", margin: "12px 0" }} />
-          <StatBox label="Cook's Distance" val={cooksD.toFixed(3)} 
-            desc={cooksD > 1.0 ? "High Influence! Pulling line." : "Low Influence"} 
-            color={cooksD > 1.0 ? "var(--bad)" : (cooksD > 0.5 ? "var(--warn)" : "var(--good)")} 
-            big
-          />
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
-function StatBox({ label, val, desc, color, big }: { label: string, val: string, desc: string, color: string, big?: boolean }) {
-  return (
-    <div style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: big ? 20 : 15, fontWeight: 600, color, fontFamily: "ui-monospace, monospace" }}>{val}</div>
-      <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 1 }}>{desc}</div>
-    </div>
+    </LabBox>
   );
 }

@@ -3,6 +3,7 @@ import { MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -77,13 +78,15 @@ export default function OutliersLeverageInfluencePage() {
 
         <h2>Play with leverage</h2>
         <p>
-          In the lab below, the red point starts in the middle (low leverage).
-          Drag it straight up: the residual gets huge, but the line barely
-          tilts. Now drag it far to the right (high leverage) and up: watch the
-          line snap toward it.
+          The lab below has fourteen points in a tidy line, and one that you can put anywhere.
         </p>
 
-        <InfluenceLab />
+        <LabFrame
+          tryThis={<>Drag the orange point straight up. Then bring it back, take it far to the right, and move it up and down from there. When does the line follow?</>}
+          insight={<>Straight up, the gap grows past 15 and the slope stays at 1.52: a point in the middle can lift the line but never tilt it. Far out on the right, pulling it down to the height of the middle points more than halves the slope. And look at the gap there. It’s only about 5, because the line has come to meet it. An influential point hides its own error.</>}
+        >
+          <InfluenceLab />
+        </LabFrame>
 
         <h2>The math of leverage (h_ii)</h2>
         <p>

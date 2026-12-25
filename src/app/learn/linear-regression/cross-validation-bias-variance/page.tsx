@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -110,7 +111,12 @@ export default function CrossValidationBiasVariancePage() {
 
         <hr style={{ border: "none", borderTop: "1px solid var(--border)", margin: "2.5rem 0" }} />
 
-        <CrossValidationLab />
+        <LabFrame
+          tryThis={<>Look only at the training error and pick a degree. Then look at the validation error and pick again. How far apart are your two answers?</>}
+          insight={<>Training error says 11, the most complicated one on offer. Validation says 3. At degree 11 the model is off by 0.54 on points it hasn’t seen, twice as much as at degree 3, while its training error has never looked better.</>}
+        >
+          <CrossValidationLab />
+        </LabFrame>
 
         <h2>The bias–variance trade-off</h2>
         <p>

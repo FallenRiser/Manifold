@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 // Coefficient paths: how each fitted coefficient changes as the penalty λ sweeps
 // from strong (left) to weak (right). Ridge paths glide toward zero but never reach
 // it; Lasso paths hit EXACTLY zero one by one — that's feature selection, made
-// visible. One fixed dataset, two penalties, toggle between them.
+// visible. One fixed dataset, two penalties, toggle between them. Both use the same λ:
+// (1/2n)·|y - Zβ|² + λ·Σ|β| for lasso, and + λ/2·Σβ² for ridge, so ridge adds n·λ to ZᵀZ.
 
 const P = 6;
 const NREG = 28; // number of λ values along the path
@@ -60,7 +61,7 @@ function ridgePath(Z: number[][], yc: number[], lambdas: number[]): number[][] {
   const G = Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => Z.reduce((s, r) => s + r[i] * r[j], 0)));
   const Zy = Array.from({ length: P }, (_, i) => Z.reduce((s, r, k) => s + r[i] * yc[k], 0));
   return lambdas.map((lam) => {
-    const A = G.map((row, i) => row.map((v, j) => (i === j ? v + lam : v)));
+    const A = G.map((row, i) => row.map((v, j) => (i === j ? v + lam * Z.length : v)));
     return solve(A, Zy);
   });
 }
@@ -87,7 +88,7 @@ function lassoPath(Z: number[][], yc: number[], lambdas: number[]): number[][] {
   });
 }
 
-export function CoefPathLab() {
+export function CoefPathLab({ start = "ridge" }: { start?: "ridge" | "lasso" }) {
   const { X, y } = useMemo(() => makeData(), []);
   const { Z, yc } = useMemo(() => standardize(X, y), [X, y]);
   // λ grid (log-spaced, strong → weak as index grows)
@@ -95,7 +96,7 @@ export function CoefPathLab() {
   const ridge = useMemo(() => ridgePath(Z, yc, lambdas), [Z, yc, lambdas]);
   const lasso = useMemo(() => lassoPath(Z, yc, lambdas), [Z, yc, lambdas]);
 
-  const [mode, setMode] = useState<"ridge" | "lasso">("ridge");
+  const [mode, setMode] = useState<"ridge" | "lasso">(start);
   const [li, setLi] = useState(NREG - 8);
   const paths = mode === "ridge" ? ridge : lasso;
   const cur = paths[li];
@@ -105,6 +106,13 @@ export function CoefPathLab() {
   const W = 340, H = 220, padL = 30, padR = 56, padT = 12, padB = 26;
   const px = (i: number) => r2(padL + (i / (NREG - 1)) * (W - padL - padR));
   const py = (v: number) => r2(padT + (1 - (v + maxAbs) / (2 * maxAbs)) * (H - padT - padB));
+
+  // names at the right-hand ends, pushed apart where the lines finish together
+  const tagY: number[] = [];
+  [0, 1, 2, 3, 4, 5].sort((a, b) => paths[NREG - 1][b] - paths[NREG - 1][a]).forEach((j, k, order) => {
+    const want = py(paths[NREG - 1][j]) + 3.5, above = k ? tagY[order[k - 1]] : -99;
+    tagY[j] = r2(Math.max(want - (Math.abs(paths[NREG - 1][j]) < 0.1 ? 9 : 0), above + 11));
+  });
 
   return (
     <div style={wrap}>
@@ -122,7 +130,7 @@ export function CoefPathLab() {
         {Array.from({ length: P }, (_, j) => (
           <g key={j}>
             <polyline points={paths.map((b, i) => `${px(i)},${py(b[j])}`).join(" ")} fill="none" stroke={COLORS[j]} strokeWidth={2} strokeOpacity={0.9} />
-            <text x={W - padR + 4} y={py(paths[NREG - 1][j]) + 3} fontSize={8} fill={COLORS[j]}>β{j + 1}</text>
+            <text x={W - padR + 5} y={tagY[j]} fontSize={10} fill={COLORS[j]}>β{j + 1}</text>
           </g>
         ))}
         {/* current λ marker */}
@@ -136,15 +144,6 @@ export function CoefPathLab() {
         <S label="λ" value={lambdas[li].toFixed(3)} />
         <S label="nonzero coefficients" value={`${nonzero} / ${P}`} color={mode === "lasso" && nonzero < P ? "var(--good)" : "var(--ink)"} />
       </div>
-
-      <div style={caption}>
-        Each line is one coefficient as λ slides from strong (left) to weak (right). With{" "}
-        <strong>Ridge</strong> every path glides smoothly toward zero but stays nonzero — all six features
-        survive, just shrunken. Switch to <strong>Lasso</strong> and the paths hit <strong>exactly
-        zero</strong> and stick, one feature dropping out at a time. At this λ, Lasso keeps{" "}
-        {mode === "lasso" ? nonzero : "all 6"} of 6 features. That&rsquo;s automatic feature selection — the
-        corner geometry from the previous page, in motion.
-      </div>
     </div>
   );
 }
@@ -154,7 +153,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 function tab(active: boolean): React.CSSProperties {
   return { fontSize: 12, padding: "5px 12px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-regression)" : "var(--border-strong)"}`, background: active ? "var(--c-regression)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

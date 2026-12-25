@@ -3,6 +3,7 @@ import { LearningRateLab } from "@/components/labs/LearningRateLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -68,12 +69,15 @@ export default function LearningRatePage() {
 
         <h2>Three fates</h2>
         <p>
-          Watch the same starting point, same data — only α changes. Hit{" "}
-          <strong>Replay</strong> to run all three simultaneously and see where
-          each one ends up.
+          Same starting point, same data, three values of α. <strong>Replay</strong> runs all three at once.
         </p>
 
-        <LearningRateLab />
+        <LabFrame
+          tryThis={<>Drag the step slider to 4 and compare the three losses. Then drag it to the end. Does the slow one ever arrive?</>}
+          insight={<>After four steps the large rate has turned a loss of 14 into more than 1,000. The middle one is down to 0.19, and the small one has barely left home, at 8.93. After 60 steps the small one is at 0.06, still four times the lowest possible. Too small isn’t safe. It’s a quieter way of not arriving.</>}
+        >
+          <LearningRateLab />
+        </LabFrame>
 
         <h2>Why divergence happens</h2>
         <p>

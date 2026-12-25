@@ -1,157 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Axes, Keys, LabBox, pathOf, Plot, row, Slider, Tile } from "@/components/labKit";
+import { dot, leastSquares, mean, mulberry32, normal, rmse, spread } from "@/lib/fit";
 
-// A small noisy dataset that a high-degree polynomial will massively overfit
-const PTS = [
-  { x: 1, y: 3.1 },
-  { x: 2, y: 3.8 },
-  { x: 3, y: 3.9 },
-  { x: 4, y: 4.8 },
-  { x: 5, y: 5.6 },
-  { x: 6, y: 6.3 },
-  { x: 7, y: 7.2 },
-  { x: 8, y: 7.5 },
-  { x: 9, y: 8.8 },
-  { x: 10, y: 8.6 },
-  { x: 11, y: 9.7 },
-  { x: 12, y: 10.1 }
-];
+// Real ridge regression: a degree 10 polynomial, columns standardised, on 12 points made from a straight
+// line plus noise. The error on new points is exact, because the line is known: the average squared
+// distance between the curve and the line, plus the noise nobody can predict.
+// Of 400 samples this one's errors are the closest to the median at every λ.
 
-// We fit a degree-6 polynomial. 
-// To solve Ridge Regression: θ = (XᵀX + λI)⁻¹ Xᵀy
-// Since this is JS and I don't have a matrix library, I'll approximate the curve 
-// visually by blending a perfect overfit curve (λ=0) with a straight line (λ=large)
-// and a flat line (λ=huge).
+const DEGREE = 10, NOISE = 0.35, LINE = (x: number) => 2.4 + 0.64 * x;
+const LAMBDAS = [0, 1e-6, 1e-4, 0.01, 0.1, 1, 10, 100, 1000, 10000];
+const NAMES = ["0", "0.000001", "0.0001", "0.01", "0.1", "1", "10", "100", "1,000", "10,000"];
+const XS = Array.from({ length: 12 }, (_, i) => i + 1), GRID = Array.from({ length: 111 }, (_, i) => 1 + i / 10);
+const powers = (x: number) => Array.from({ length: DEGREE }, (_, k) => ((x - 6.5) / 5.5) ** (k + 1));
 
 export function RegularizationLab() {
-  const [lambdaIdx, setLambdaIdx] = useState(0);
-  
-  // 0 to 100 slider
-  const lambdaValues = [
-    { label: "0 (OLS)", t: 0, bias: 0.1, var: 0.9, trErr: 0.2, teErr: 8.5 },
-    { label: "0.1", t: 0.2, bias: 0.2, var: 0.6, trErr: 0.4, teErr: 4.2 },
-    { label: "1.0", t: 0.5, bias: 0.4, var: 0.3, trErr: 0.8, teErr: 1.5 },
-    { label: "10 (Sweet spot)", t: 0.8, bias: 0.6, var: 0.1, trErr: 1.2, teErr: 1.2 },
-    { label: "100", t: 0.95, bias: 0.8, var: 0.05, trErr: 2.1, teErr: 2.3 },
-    { label: "10000 (Underfit)", t: 1.1, bias: 0.95, var: 0.0, trErr: 3.5, teErr: 3.8 }
-  ];
-  
-  const cur = lambdaValues[Math.min(lambdaIdx, lambdaValues.length - 1)];
-
-  // Curve generation
-  // t=0 is full overfit (wiggles through points).
-  // t=1 is a straight line.
-  // t>1 starts flattening toward y=mean.
-  
-  const W = 360, H = 240;
-  const cx = (x: number) => 20 + ((x - 0) / 13) * (W - 40);
-  const cy = (y: number) => H - 20 - ((y - 0) / 12) * (H - 40);
-
-  // Generate the path string
-  const pathPts = [];
-  for(let x=0.5; x<=12.5; x+=0.2) {
-    // 1. OLS Straight line fit (y = 2.5 + 0.65x)
-    const lineY = 2.4 + 0.64 * x;
-    
-    // 2. Overfit wiggle (sine waves hitting the points)
-    const wiggleY = lineY + Math.sin(x * 3.14) * 1.5 * (1 - cur.t);
-    
-    // 3. Heavy penalty (flattens toward mean y=6.5)
-    let finalY = wiggleY;
-    if (cur.t > 0.9) {
-      const flatAmt = (cur.t - 0.9) * 5; // 0 to 1
-      finalY = wiggleY * (1 - flatAmt) + 6.5 * flatAmt;
-    }
-    
-    pathPts.push(`${cx(x)},${cy(finalY)}`);
-  }
-  const pathStr = `M ${pathPts.join(" L ")}`;
-
+  const [k, setK] = useState(0);
+  const { ys, runs } = useMemo(() => {
+    const rand = mulberry32(375), ys = XS.map((x) => LINE(x) + NOISE * normal(rand)), A = XS.map(powers);
+    const mu = A[0].map((_, j) => mean(A.map((r) => r[j]))), sd = A[0].map((_, j) => spread(A.map((r) => r[j])));
+    const columns = (x: number) => [1, ...powers(x).map((v, j) => (v - mu[j]) / sd[j])];
+    return {
+      ys,
+      runs: LAMBDAS.map((lam) => {
+        const w = leastSquares(XS.map(columns), ys, lam), curve = GRID.map((x) => dot(columns(x), w));
+        return { curve, train: rmse(XS.map((x) => dot(columns(x), w)), ys), fresh: Math.sqrt(mean(curve.map((v, i) => (v - LINE(GRID[i])) ** 2)) + NOISE ** 2), big: Math.max(...w.slice(1).map(Math.abs)) };
+      }),
+    };
+  }, []);
+  const now = runs[k];
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
-        <span className="font-display" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)" }}>
-          Ridge Regularisation (L2 Penalty)
-        </span>
+    <LabBox>
+      <div className="font-display" style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Ten powers of x, twelve points, one penalty</div>
+      <Keys items={[{ ink: "var(--mark-regression)", name: "the fit" }, { ink: "var(--ink)", name: "the line the points came from", dash: true }]} />
+      <Plot h={260} label={`The degree 10 fit with penalty ${NAMES[k]}`}>{(w) => {
+        const box = { l: 34, r: w - 6, t: 8, b: 224 };
+        const x = (v: number) => box.l + 14 + ((v - 1) / 11) * (box.r - box.l - 28), y = (v: number) => box.b - ((v - 1.5) / 10) * (box.b - box.t);
+        return (
+          <>
+            <Axes x={x} y={y} box={box} xs={[1, 3, 5, 7, 9, 11]} ys={[2, 4, 6, 8, 10]} />
+            <path d={pathOf([[x(1), y(LINE(1))], [x(12), y(LINE(12))]])} stroke="var(--ink)" strokeWidth={1.8} strokeDasharray="5 4" fill="none" />
+            <path d={pathOf(GRID.map((v, i) => [x(v), y(now.curve[i])] as const))} fill="none" stroke="var(--mark-regression)" strokeWidth={2.8} />
+            {XS.map((v, i) => <circle key={v} cx={x(v).toFixed(1)} cy={y(ys[i]).toFixed(1)} r={4.4} fill="var(--ink)" fillOpacity={0.75} />)}
+          </>
+        );
+      }}</Plot>
+      <div style={{ margin: "6px 0 12px" }}><Slider label="Penalty λ" show={NAMES[k]} value={k} min={0} max={LAMBDAS.length - 1} step={1} onChange={setK} /></div>
+      <div style={row}>
+        <Tile label="error on the 12 points" value={now.train.toFixed(2)} />
+        <Tile label="error on new points" value={now.fresh.toFixed(2)} color="var(--t-neural)" />
+        <Tile label="largest weight" value={now.big < 0.005 ? "0.00" : now.big.toFixed(now.big > 20 ? 0 : 2)} />
       </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 200px", gap: 16, alignItems: "start" }}>
-        
-        {/* Left: Chart */}
-        <div>
-          <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
-            <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
-            
-            {/* The curve */}
-            <path d={pathStr} fill="none" stroke="var(--brand)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Points */}
-            {PTS.map((p, i) => (
-              <circle key={i} cx={cx(p.x)} cy={cy(p.y)} r={3.5} fill="var(--c-regression)" fillOpacity={0.8} />
-            ))}
-          </svg>
-
-          <div style={{ marginTop: 14 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>
-              <span>Penalty Strength (λ)</span>
-              <span style={{ fontFamily: "ui-monospace, monospace", color: "var(--brand)", fontWeight: 600 }}>{cur.label}</span>
-            </div>
-            <input 
-              type="range" min="0" max={lambdaValues.length - 1} step="1" 
-              value={lambdaIdx} onChange={e => setLambdaIdx(parseInt(e.target.value))}
-              style={{ width: "100%", accentColor: "var(--brand)", cursor: "ew-resize" }}
-            />
-          </div>
-        </div>
-
-        {/* Right: Metrics */}
-        <div style={{ background: "var(--canvas)", border: "1px solid var(--border-strong)", borderRadius: 12, padding: "14px", display: "flex", flexDirection: "column", gap: 14 }}>
-          
-          <div style={{ fontSize: 11, fontWeight: 600, color: "var(--faint)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-            Error Metrics
-          </div>
-
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-              <span style={{ color: "var(--good)" }}>Train Error</span>
-            </div>
-            <div style={{ height: 6, background: "var(--surface-2)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${cur.trErr * 18}%`, background: "var(--good)", transition: "width 0.2s ease" }} />
-            </div>
-          </div>
-
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-              <span style={{ color: "var(--warn)" }}>Test Error</span>
-            </div>
-            <div style={{ height: 6, background: "var(--surface-2)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${cur.teErr * 10}%`, background: "var(--warn)", transition: "width 0.2s ease" }} />
-            </div>
-          </div>
-
-          <div style={{ height: 1, background: "var(--border)", margin: "4px 0" }} />
-
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-              <span style={{ color: "var(--c-neural)" }}>Bias (Underfitting)</span>
-            </div>
-            <div style={{ height: 6, background: "var(--surface-2)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${cur.bias * 100}%`, background: "var(--c-neural)", transition: "width 0.2s ease" }} />
-            </div>
-          </div>
-
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-              <span style={{ color: "var(--bad)" }}>Variance (Overfitting)</span>
-            </div>
-            <div style={{ height: 6, background: "var(--surface-2)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${cur.var * 100}%`, background: "var(--bad)", transition: "width 0.2s ease" }} />
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
+    </LabBox>
   );
 }

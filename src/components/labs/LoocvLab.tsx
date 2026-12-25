@@ -150,17 +150,9 @@ export function LoocvLab() {
           </div>
         </div>
       </div>
-
-      <div style={caption}>
-        The lower curve is the <strong>entire leave-one-out error</strong> across λ — computed in closed form from
-        the hat-matrix diagonal, <em>without refitting once</em>. Drag λ: the marker rides the curve while the fit
-        above responds. The ○ is the minimum — the λ this shortcut would choose. Change γ and the whole curve
-        recomputes. This is the trick that makes tuning λ nearly free.
-      </div>
     </div>
   );
 }
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AssumptionsDiagnosticLab } from "@/components/labs/AssumptionsDiagnosticLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The five assumptions — Manifold",
@@ -72,7 +73,12 @@ export default function TheFiveAssumptionsPage() {
           right panel signals each type of violation.
         </p>
 
-        <AssumptionsDiagnosticLab />
+        <LabFrame
+          tryThis={<>Go through the four tabs and look only at the left-hand plot. Which problems can you see there? Then go round again with the right-hand one.</>}
+          insight={<>On the left the fan hides: the points still hug the line. On the right you can’t miss it, because the line has been taken away and only the mistakes are left. In the last tab, notice the scale as well. One point is off by 1.5, and next to it everybody else’s errors look like nothing.</>}
+        >
+          <AssumptionsDiagnosticLab />
+        </LabFrame>
 
         <h2>The order of concern</h2>
         <div style={priorityList}>

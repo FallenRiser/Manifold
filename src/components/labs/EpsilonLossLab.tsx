@@ -14,9 +14,9 @@ const ACCENT = "var(--c-regression)";
 export function EpsilonLossLab() {
   const [eps, setEps] = useState(0.9);
 
-  const W = 380, H = 250, padX = 30, padY = 24;
+  const W = 380, H = 268, padX = 30, padY = 30;
   const RMAX = 3;            // residual axis runs -3..3
-  const LMAX = 3;            // loss axis runs 0..3
+  const LMAX = 4.5;          // loss axis runs 0..4.5, so a residual of 2 is on all three curves
   const px = (r: number) => Math.round((W / 2 + (r / RMAX) * (W / 2 - padX)) * 100) / 100;
   const py = (l: number) => Math.round((H - padY - (l / LMAX) * (H - 2 * padY)) * 100) / 100;
 
@@ -45,6 +45,10 @@ export function EpsilonLossLab() {
         {/* axes */}
         <line x1={px(-RMAX)} y1={py(0)} x2={px(RMAX)} y2={py(0)} stroke="var(--border-strong)" strokeWidth={1} />
         <line x1={px(0)} y1={padY} x2={px(0)} y2={H - padY} stroke="var(--border-strong)" strokeWidth={1} />
+        {[1, 2, 3, 4].map((v) => <g key={v}><line x1={px(-RMAX)} x2={px(RMAX)} y1={py(v)} y2={py(v)} stroke="var(--border)" strokeWidth={0.8} /><text x={px(-RMAX) - 6} y={py(v) + 3.5} fontSize={10} fill="var(--muted)" textAnchor="end">{v}</text></g>)}
+        {[-3, -2, -1, 0, 1, 2, 3].map((v) => <text key={v} x={px(v)} y={H - padY + 16} fontSize={10} fill="var(--muted)" textAnchor="middle">{v < 0 ? "−" : ""}{Math.abs(v)}</text>)}
+        <text x={px(-RMAX)} y={padY - 12} fontSize={10} fill="var(--muted)">cost</text>
+        <text x={px(RMAX)} y={H - 2} fontSize={10} fill="var(--muted)" textAnchor="end">residual</text>
         {/* loss curves */}
         <polyline points={sq} fill="none" stroke="var(--faint)" strokeWidth={1.8} strokeDasharray="5 3" />
         <polyline points={abs} fill="none" stroke="var(--muted)" strokeWidth={1.8} strokeDasharray="2 3" />
@@ -64,21 +68,10 @@ export function EpsilonLossLab() {
         <span style={{ minWidth: 118 }}>ε (free zone): <b style={{ color: "var(--ink)", fontFamily: "ui-monospace, monospace" }}>{eps.toFixed(1)}</b></span>
         <input type="range" min={0} max={2} step={0.1} value={eps} onChange={(e) => setEps(Number(e.target.value))} style={{ flex: 1, accentColor: ACCENT }} aria-label="epsilon free zone half-width" />
       </label>
-
-      <div style={caption}>
-        Inside the shaded band <M>|r| ≤ ε</M> the ε-insensitive loss is <strong>flat at zero</strong> — those errors
-        are free, so points there become no one&rsquo;s problem and drop out of the model. Outside, it rises only{" "}
-        <strong>linearly</strong>, like <M>|r|</M> — so a far-off outlier is penalised in proportion, not by its
-        square. That flat bottom is where <em>sparsity</em> comes from; the linear (not quadratic) tails are where{" "}
-        <em>robustness</em> comes from. Set ε = 0 and it collapses to plain absolute-error loss.
-      </div>
     </div>
   );
 }
 
-function M({ children }: { children: React.ReactNode }) {
-  return <span style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.95em", color: "var(--ink)" }}>{children}</span>;
-}
 
 function Key({ color, label, solid }: { color: string; label: string; solid?: boolean }) {
   return (
@@ -91,4 +84,3 @@ function Key({ color, label, solid }: { color: string; label: string; solid?: bo
 
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };

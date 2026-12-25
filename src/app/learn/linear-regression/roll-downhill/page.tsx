@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { GradientDescentLab } from "@/components/labs/GradientDescentLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Roll downhill — Manifold",
@@ -90,17 +92,19 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
 
         <h2>See it happen</h2>
         <p>
-          The left panel shows the loss surface from above as a heatmap — darker
-          means lower loss, and the green circle is the true minimum. The right
+          The left panel shows the loss surface from above as a heatmap: the stronger the shading, the higher the loss, and the green circle is the true minimum. The right
           panel shows what that means in terms of the actual fitted line.
         </p>
         <p>
-          Hit <strong>Step</strong> once to take a single update. Hit{" "}
-          <strong>Run</strong> to let it animate. Watch the path spiral toward
-          the bottom.
+          <strong>Step</strong> takes a single update, and <strong>Run</strong> keeps going until it arrives.
         </p>
 
-        <GradientDescentLab />
+        <LabFrame
+          tryThis={<>Press Step a few times at 0.30 and watch the jumps shrink. Then Reset, and run it at 0.10, at 0.50 and at 0.90. Which gets there fastest?</>}
+          insight={<>0.50 lands in a single jump. 0.10 and 0.90 both take 28 steps: one creeps down its own side of the valley, the other leaps across it every time. At 1.00 the leaps stop shrinking, and above that they grow until the error explodes.</>}
+        >
+          <GradientDescentLab />
+        </LabFrame>
 
         <h2>What you should notice</h2>
         <p>
@@ -115,10 +119,10 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
             any extra logic.
           </li>
           <li>
-            <strong style={{ color: "var(--ink)" }}>The path curves.</strong>{" "}
-            The surface isn't equally steep in every direction, so the ball
-            doesn't fall straight toward the bottom. It oscillates and spirals a
-            little — perfectly normal.
+            <strong style={{ color: "var(--ink)" }}>The path is straight here.</strong>{" "}
+            That's a gift, not a rule. This bowl is equally steep in every direction, because x was put on a
+            standard scale first. On a stretched bowl the path bends, or zig-zags. You'll see one when we get to{" "}
+            <Link href="/learn/linear-regression/descent-on-the-surface" style={{ color: "var(--brand)" }}>descent on the surface</Link>.
           </li>
           <li>
             <strong style={{ color: "var(--ink)" }}>Learning rate matters.</strong>{" "}

@@ -121,12 +121,16 @@ test, table still learning:    rounded the mark 117   stuck in one cell for the 
           treatment, barely changes: 175.8 frozen, 184.0 still learning.
         </p>
 
-        <RaceReplay id="paying" races={PAYING_RACES} reward="time" showCells
-          title="Held-out race 0, both ways: the same table, frozen and still learning" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Scrub to the end and read the “table cell” column. Which boat has stopped changing its mind?</>}
+          insight={<>The frozen one. It’s parked in a single cell, and the ×N counts the seconds it has been there. The boat that’s still learning keeps turning out of trouble and rounds the mark at 187 s.</>}
+        >
+          <RaceReplay id="paying" races={PAYING_RACES} reward="time" showCells
+            title="Held-out race 0, both ways: the same table, frozen and still learning" />
+        </LabFrame>
         <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: "-0.6rem" }}>
-          Race 0 is simply the first test race, and it happens to show both behaviours. Scrub to the end and read the
-          &ldquo;table cell&rdquo; column: the frozen boat is parked in one cell (the ×N counts the seconds it has not changed),
-          while the learning boat keeps turning out of trouble and rounds the mark at 187 s.
+          Race 0 is simply the first test race, and it happens to show both behaviours.
         </p>
         <p>
           So the −1 boat&rsquo;s practice success was never stored in its table. It lived in its <em>update rule</em>.

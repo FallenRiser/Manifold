@@ -1,4 +1,4 @@
-import { LossSurface3D } from "@/components/labs/LossSurface3D";
+import { LossSurfaceFigure } from "@/components/labs/LossSurfaceFigure";
 import { GradientDescentLab } from "@/components/labs/GradientDescentLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
@@ -38,7 +38,7 @@ export default function LossSurfacePage() {
           smooth <strong>bowl</strong> — and the lowest point of the bowl is the best line there is.
         </p>
 
-        <LossSurface3D />
+        <LossSurfaceFigure />
 
         <p>
           Because we used squared error, this bowl is always a single, smooth valley with one
@@ -51,15 +51,14 @@ export default function LossSurfacePage() {
           Here&rsquo;s the trick. Drop a ball anywhere on the bowl. Which way does it roll? Downhill,
           in the steepest direction. The <strong>gradient</strong> is simply the arrow pointing
           straight <em>uphill</em>, so to go down we step the opposite way. Take a small step,
-          check the slope again, step again — and you spiral down to the bottom. That&rsquo;s the
+          check the slope again, step again, and you walk down to the bottom. That&rsquo;s the
           whole algorithm:
         </p>
         <p>
           <code>new value = old value − (learning rate) × (gradient)</code>
         </p>
         <p>
-          Below, the left panel is the bowl seen <em>from above</em> — bright is the valley, deep
-          violet is high error. Hit <strong>Run</strong> and watch the ball find its way down. The
+          Below, the left panel is the bowl seen <em>from above</em>: the stronger the shading, the higher the error, and the green ring is the bottom. Hit <strong>Run</strong> and watch the ball find its way down. The
           right panel shows the same thing as a line on the data: as the ball descends, the line
           quietly snaps into the perfect fit. They&rsquo;re two views of the <em>same</em> moment.
         </p>

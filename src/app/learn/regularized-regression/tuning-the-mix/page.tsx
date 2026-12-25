@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ElasticNetMixLab } from "@/components/labs/ElasticNetMixLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Tuning the mix — Manifold",
@@ -40,7 +41,13 @@ export default function TuningMixPage() {
           <M>{String.raw`\{0.1, 0.5, 0.7, 0.9, 0.95, 1.0\}`}</M>.
         </p>
 
-        <ElasticNetMixLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Set α to 0.95 and tighten the budget until β₂ is gone. Now do the same at 0.90. What did that small step in α cost you?</>}
+          insight={<>At 0.95 a budget of 0.43 is tight enough. At 0.90 β₂ survives even the tightest budget on the slider. A little ridge in the mix goes a long way: it holds on to the second of two overlapping features. That’s what you want if the pair belongs together, and a nuisance if you want a short list.</>}
+        >
+          <ElasticNetMixLab />
+        </LabFrame>
 
         <Callout color="var(--c-regression)" title={<>Where the sweet spot usually sits</>}>
           For problems where you want sparsity, a high <M>{String.raw`\alpha`}</M> (0.7–0.95) is a common winner:

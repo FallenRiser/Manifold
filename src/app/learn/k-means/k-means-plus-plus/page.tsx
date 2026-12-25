@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { KMeansPlusPlusLab } from "@/components/labs/KMeansPlusPlusLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { InitDistribution } from "@/components/figures/kmeans/KmeansCharts";
 import { INIT_DIST } from "@/components/figures/kmeans/data.generated";
 
@@ -61,12 +62,15 @@ export default function KMeansPlusPlusPage() {
 
         <h2>See the D² weighting in action</h2>
         <p>
-          Switch between the two strategies and place centroids one at a time. In k-means++ mode, each
-          candidate point grows and brightens with its <M>{String.raw`D^2`}</M> — its chance of being picked
-          next. Watch how the seeds fan out across the four blobs, then flip to random and watch them
-          clump.
+          In k-means++ mode, each candidate point grows and brightens with its <M>{String.raw`D^2`}</M> — its chance of being picked next. In random mode every point has the same chance.
         </p>
-        <KMeansPlusPlusLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Place all four with k-means++, then Reset and do it again, five or six times. Then do the same with random. How often does each give every blob its own seed?</>}
+          insight={<>Here k-means++ manages it about 8 times in 10, and random picking about 1 time in 10. It isn’t magic: 2 times in 10 some blob still gets two seeds. That’s why people run it more than once and keep the best.</>}
+        >
+          <KMeansPlusPlusLab />
+        </LabFrame>
 
         <Callout color="var(--c-clustering)" title={<>The guarantee</>}>
           Arthur &amp; Vassilvitskii (2007) proved k-means++ seeding is{" "}

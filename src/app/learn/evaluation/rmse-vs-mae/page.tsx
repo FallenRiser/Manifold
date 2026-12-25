@@ -52,9 +52,8 @@ export default function RmseVsMaePage() {
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Start with the outlier shift at 0 (RMSE and MAE nearly equal). Drag it right and watch RMSE pull away from MAE — one bad point barely moves MAE but sends RMSE climbing.</>}
-          insight={<>With no outlier the two metrics almost agree. Move one point far off and RMSE races ahead while MAE
-            strolls — because the squared residual grows quadratically. That gap <em>is</em> the choice: RMSE if a single
+          tryThis={<>Start with the outlier shift at 0 (RMSE and MAE nearly equal). Drag it all the way right. How many times bigger does each of them get, from one bad point in twelve?</>}
+          insight={<>With no outlier the two almost agree. One point far off makes MAE 4.5 times as big and RMSE more than 7 times. Neither ignores it, but squaring lets the big miss speak louder than the eleven small ones. That&rsquo;s the choice: RMSE if a single
             large error is genuinely much worse (a delivery ETA off by an hour, a dosage off by a lot); MAE if all errors
             scale linearly with cost and you don&rsquo;t want a few outliers to dominate the score. RMSE is always ≥ MAE.</>}
         >

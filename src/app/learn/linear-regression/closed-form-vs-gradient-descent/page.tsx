@@ -2,6 +2,7 @@ import { ClosedFormVsGDLab } from "@/components/labs/ClosedFormVsGDLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -57,13 +58,15 @@ export default function ClosedFormVsGDPage() {
 
       <div className="lesson">
         <p>
-          Run the lab below. Toggle both lines onto the scatter. Let gradient
-          descent run until it converges. Notice: they land in exactly the same
-          place. The normal equation wins on elegance; gradient descent wins on
-          scale.
+          Here are both of them on the same ten students. The normal equation wins on elegance, and gradient descent wins on scale.
         </p>
 
-        <ClosedFormVsGDLab />
+        <LabFrame
+          tryThis={<>Show both lines, then press Run GD and watch one chase the other. Reset and try α at 0.05 and at 0.50. How many steps does each need?</>}
+          insight={<>Every run ends at an MSE of 1.48, the normal equation’s answer. Only the journey changes: 70 steps at 0.05, 14 at 0.22 and 2 at 0.50. That last one is a gift. With a single standardised feature the bowl is perfectly round, and 0.50 happens to be exactly the right step.</>}
+        >
+          <ClosedFormVsGDLab />
+        </LabFrame>
 
         <h2>Why they always agree (for linear regression)</h2>
         <p>

@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { LambdaCVLab } from "@/components/labs/LambdaCVLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Cross-validating the penalty — Manifold",
@@ -30,7 +31,13 @@ export default function CVPenaltyPage() {
           <code>LassoCV</code>, and <code>ElasticNetCV</code> do.
         </p>
 
-        <LambdaCVLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Drag λ to the lowest point of the validation curve and write the error down. Would you promise somebody that number for new data?</>}
+          insight={<>The lowest point is 0.273, and you picked it because it was the lowest of 36. Part of that is skill and part is luck. On 200 data sets made the same way, a λ fixed in advance got a score that was too hopeful 100 times, a coin flip. The winner of the search did 134 times. And that’s with a single knob.</>}
+        >
+          <LambdaCVLab />
+        </LabFrame>
 
         <h2>The trap: selection leaks into your score</h2>
         <p>

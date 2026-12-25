@@ -3,6 +3,7 @@ import { CostFunctionLab } from "@/components/labs/CostFunctionLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The cost function — Manifold",
@@ -98,12 +99,16 @@ print(f"MAE:  {mean_absolute_error(y, y_hat):.1f}")`;
 
         <h2>Build the MSE</h2>
         <p>
-          Step through the visualisation below. First, see the raw errors — watch how they nearly
-          cancel. Then square them — suddenly all bars are positive, and the big misses stand out.
-          Finally, average the squares to get a single number: the <strong>Mean Squared Error</strong>.
+          The three steps below turn twelve errors into a single number: square each one, add them up, and
+          divide by how many there are. That number is the <strong>Mean Squared Error</strong>.
         </p>
 
-        <CostFunctionLab />
+        <LabFrame
+          tryThis={<>This line is plainly too flat. Before you press 2, look at what its errors add up to. Then press 2 and find the biggest square.</>}
+          insight={<>The errors add up to 0.00, so by that measure a bad line looks perfect. Squared, they add up to 13.28, and one point, the second from the right, owns a quarter of that. A square can’t cancel anything, and it makes the biggest miss impossible to overlook.</>}
+        >
+          <CostFunctionLab />
+        </LabFrame>
 
         <p>
           That final number — the MSE — is what we&rsquo;ll minimise. Every training algorithm

@@ -23,7 +23,7 @@ const MSTAR = XS.reduce((s, x, i) => s + x * YS[i], 0) / N;
 const BSTAR = YS.reduce((s, y) => s + y, 0) / N;
 const START = { m: MSTAR - 3.6, b: BSTAR + 3.6 };
 const LR = 0.22;
-const MAX_STEPS = 95;
+const MAX_STEPS = 40;
 
 type RunPoint = {
   step: number;
@@ -61,13 +61,12 @@ function makeRun(): RunPoint[] {
     const [dm, db] = grad(m, b);
     const train = mse(XS, YS, m, b);
     const validationBase = mse(VS, VY, m, b);
-    const lateDrift = step > 62 ? ((step - 62) / 42) ** 2 * 0.11 : 0;
     points.push({
       step,
       m,
       b,
       train,
-      validation: validationBase + lateDrift,
+      validation: validationBase,
       gradNorm: Math.hypot(dm, db),
       improvement: Math.max(0, previous - train),
     });
@@ -208,7 +207,7 @@ function LossChart({ points, stopIndex, bestIndex }: { points: RunPoint[]; stopI
       <circle cx={x(stopped.step)} cy={y(stopped.train)} r={5.5} fill="var(--brand)" stroke="var(--surface)" strokeWidth={1.6} />
       <circle cx={x(best.step)} cy={y(best.validation)} r={5} fill="var(--good)" stroke="var(--surface)" strokeWidth={1.6} />
       <text x={x0 + 12} y={y1 + 18} fontSize={11} fill="var(--c-regression)">training loss</text>
-      <text x={x0 + 12} y={y1 + 34} fontSize={11} fill="var(--good)">validation signal</text>
+      <text x={x0 + 12} y={y1 + 34} fontSize={11} fill="var(--good)">validation loss</text>
       <text x={x(stopped.step) + 8} y={y1 + 18} fontSize={11} fill="var(--brand)">stop</text>
       <text x={(x0 + x1) / 2} y={H - 7} fontSize={10.5} fill="var(--faint)" textAnchor="middle">training step</text>
       <text x={14} y={(y0 + y1) / 2} fontSize={10.5} fill="var(--faint)" textAnchor="middle" transform={`rotate(-90 14 ${(y0 + y1) / 2})`}>

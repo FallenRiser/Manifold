@@ -76,7 +76,7 @@ export default function BatchVsSGDPage() {
             color="var(--c-regression)"
             name="Batch GD"
             badge="all N examples"
-            body="Uses every data point to compute one gradient — the true, exact gradient of the loss. Steps are slow to compute but dead-on. Spirals cleanly to the minimum."
+            body="Uses every data point to compute one gradient — the true, exact gradient of the loss. Steps are slow to compute but dead-on. Heads cleanly for the minimum."
           />
           <FlavorCard
             color="var(--brand)"
@@ -107,7 +107,7 @@ export default function BatchVsSGDPage() {
         <h2>See the paths diverge</h2>
         <p>
           All three start from the same point on the loss surface. Watch how differently they move.
-          Batch (blue) traces a smooth arc straight to the minimum. Mini-batch (violet) takes a
+          Batch (blue) traces a smooth arc straight to the minimum. Mini-batch takes a
           slightly wiggly route but still converges. SGD (orange) darts around — it finds the
           neighbourhood of the answer fast but keeps bouncing once it arrives.
         </p>

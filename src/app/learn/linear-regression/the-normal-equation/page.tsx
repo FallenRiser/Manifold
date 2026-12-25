@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The normal equation — Manifold",
@@ -101,11 +102,15 @@ print(f"lstsq → intercept={theta[0]:.2f}, slope={theta[1]:.2f}")`;
         </div>
         <p>
           That's the normal equation. One formula. No hyperparameters, no loop
-          counter. Walk through every step below and watch the matrix computation
-          turn raw data into the best-fit line.
+          counter. Below, the whole calculation runs on ten students, one step at a time.
         </p>
 
-        <NormalEquationLab />
+        <LabFrame
+          tryThis={<>Stop at step 3 and check the bottom-right number: it should be 1² + 2² + … + 10². Then stop at step 5 and work out the intercept yourself, from the top row of the inverse and Xᵀy.</>}
+          insight={<>The squares add up to 385. And 0.46667 × 733 − 0.06667 × 4378 = 50.2, the intercept. That’s all the formula does: a few sums over the data and one small inverse. There’s no rate to choose and no loop to stop.</>}
+        >
+          <NormalEquationLab />
+        </LabFrame>
 
         <h2>What XᵀX and Xᵀy actually encode</h2>
         <p>

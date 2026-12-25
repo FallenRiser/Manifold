@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -84,7 +85,12 @@ export default function HomoscedasticityPage() {
           <FanPlot good={false} label="✗ Heteroscedastic (fan)" caption="Variance grows with fitted values — the classic 'fan' or 'cone' shape. OLS treats all residuals equally, inflating error estimates on the left and deflating on the right." />
         </div>
 
-        <HomoscedasticityLab />
+        <LabFrame
+          tryThis={<>Raise the growth until you’re sure it’s a fan. How far did you have to go? Then look at the far left at full growth.</>}
+          insight={<>At full growth the right side is more than five times as spread out as the left. The line itself is still right on average. What breaks is the single number the model quotes for its noise: too big for the left and far too small for the right.</>}
+        >
+          <HomoscedasticityLab />
+        </LabFrame>
 
         <h2>Consequences</h2>
         <p>

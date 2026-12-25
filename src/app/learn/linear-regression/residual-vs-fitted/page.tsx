@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -77,7 +78,12 @@ export default function ResidualVsFittedPage() {
           uncorrelated with the residuals in OLS.
         </p>
 
-        <ResidualPatternLab />
+        <LabFrame
+          tryThis={<>Before you press the other two, say what each should look like: a curve the line can’t follow, and errors that grow. Then press and check.</>}
+          insight={<>The line has already been subtracted, so anything you can still see is something the model missed. A bend means the shape is wrong. A fan means the size of the errors isn’t constant. A band with no shape means there’s nothing left for this x to explain.</>}
+        >
+          <ResidualPatternLab />
+        </LabFrame>
 
         <h2>How to read it</h2>
         <p>

@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { CoefPathLab } from "@/components/labs/CoefPathLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The regularisation path — Manifold",
@@ -30,20 +31,23 @@ export default function PathPage() {
           active. The Lasso path traces this whole journey from empty to full.
         </p>
         <p>
-          The order of entry matters: the first features to appear are the ones the data finds most useful,
-          giving you an <strong>importance ranking</strong> as a side effect of fitting. And the path is{" "}
+          The order of entry tells you what the model finds most useful <strong>next</strong>, given what it already has. And the path is{" "}
           <strong>piecewise linear</strong> — each coefficient moves in straight-line segments, bending only
           at the λ values where a feature enters or leaves — which is what makes it so cheap to compute exactly.
         </p>
 
         <h2>See the difference from ridge</h2>
         <p>
-          Switch the lab to <strong>Lasso</strong> and slide λ from left (strong) to right (weak). Watch
-          coefficients leave zero one by one and the &ldquo;nonzero&rdquo; count climb. Then flip to{" "}
-          <strong>Ridge</strong>: every coefficient is nonzero at every λ — there&rsquo;s no entry sequence, because
-          nothing is ever exactly off.
+          Strong penalties are on the left, weak ones on the right. <strong>Ridge</strong> has no entry sequence at
+          all, because nothing is ever exactly off.
         </p>
-        <CoefPathLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Go from left to right and note the order in which the weights wake up. The data was made with 2.4, −1.8 and 1.0 on β₁, β₂ and β₅. Does the order match?</>}
+          insight={<>No. β₅ wakes up first and β₁ right behind it. β₂, the second largest, sleeps until λ is fifteen times smaller. It overlaps with β₁ and pulls the other way, so while β₁ is still small it looks useless. The order tells you what helps next, given what’s already in. It isn’t a ranking of importance.</>}
+        >
+          <CoefPathLab start="lasso" />
+        </LabFrame>
 
         <h2>The whole path for the price of one fit</h2>
         <p>

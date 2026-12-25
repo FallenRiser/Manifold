@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CoefPathLab } from "@/components/labs/CoefPathLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The Lasso — Manifold",
@@ -53,7 +54,13 @@ export default function LassoPage() {
             you need, and it&rsquo;s why Lasso is everywhere in high-dimensional statistics.
         </Callout>
 
-        <CoefPathLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Start at the right and go left until exactly three weights are left. Which three are they?</>}
+          insight={<>β₁, β₂ and β₅. This data was made with exactly those three, and the other three features do nothing, so the lasso found the truth. Now look at the sizes. β₁ is at 0.78 at best, where the plain fit says 1.43. What the lasso keeps, it also shrinks.</>}
+        >
+          <CoefPathLab start="lasso" />
+        </LabFrame>
 
         <h2>The trade-offs vs ridge</h2>
         <ul style={ul}>

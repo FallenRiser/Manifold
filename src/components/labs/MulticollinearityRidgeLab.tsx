@@ -7,8 +7,8 @@ import { useMemo, useState } from "react";
 // independent noisy samples and plot every estimate in (β₁, β₂) space. As ρ → 1, XᵀX
 // becomes near-singular and the OLS cloud stretches into a huge streak along β₁+β₂≈2
 // (the twins trade weight almost for free). Ridge's +λ keeps the problem conditioned,
-// so its cloud stays a tight blob near the truth. Same expected value, wildly different
-// variance — that's the whole point.
+// so its cloud stays a tight blob near the truth. Ridge pays for that with a
+// small bias: its cloud sits near (0.7, 0.7), not (1, 1).
 
 const K = 60;        // independent samples
 const N = 40;        // rows per sample
@@ -56,7 +56,7 @@ export function MulticollinearityRidgeLab() {
         <span style={{ fontSize: 11, color: "var(--muted)" }}>{K} refits · true β = (1, 1)</span>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 320, height: "auto", display: "block", margin: "0 auto" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 420, height: "auto", display: "block", margin: "0 auto" }}>
         <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
         {/* axes */}
         <line x1={sx(0)} y1={16} x2={sx(0)} y2={H - 16} stroke="var(--border-strong)" strokeWidth={0.6} />
@@ -68,11 +68,11 @@ export function MulticollinearityRidgeLab() {
         {ridge.map((p, i) => <circle key={`r${i}`} cx={sx(p[0])} cy={sy(p[1])} r={2.4} fill="var(--c-regression)" fillOpacity={0.6} />)}
         {/* truth */}
         <circle cx={sx(1)} cy={sy(1)} r={4} fill="none" stroke="var(--good)" strokeWidth={1.6} />
-        <text x={sx(1) + 6} y={sy(1) - 5} fontSize={8} fill="var(--good)">true (1,1)</text>
-        <text x={W - 12} y={sy(0) - 4} fontSize={8} fill="var(--faint)" textAnchor="end">β₁</text>
-        <text x={sx(0) + 4} y={20} fontSize={8} fill="var(--faint)">β₂</text>
-        <circle cx={30} cy={H - 12} r={3} fill="var(--bad)" fillOpacity={0.6} /><text x={37} y={H - 9} fontSize={8} fill="var(--muted)">OLS</text>
-        <circle cx={78} cy={H - 12} r={3} fill="var(--c-regression)" fillOpacity={0.7} /><text x={85} y={H - 9} fontSize={8} fill="var(--muted)">Ridge (λ=12)</text>
+        <text x={sx(1) + 14} y={sy(1) - 14} fontSize={12} fill="var(--good)">the truth</text>
+        <text x={W - 12} y={sy(0) - 5} fontSize={12} fill="var(--muted)" textAnchor="end">β₁</text>
+        <text x={sx(0) + 6} y={24} fontSize={12} fill="var(--muted)">β₂</text>
+        <circle cx={18} cy={H - 14} r={4} fill="var(--bad)" /><text x={27} y={H - 10} fontSize={12} fill="var(--muted)">least squares</text>
+        <circle cx={122} cy={H - 14} r={4} fill="var(--c-regression)" /><text x={131} y={H - 10} fontSize={12} fill="var(--muted)">ridge, λ = 12</text>
       </svg>
 
       <label style={lbl}>correlation between the two features ρ = <b style={{ color: "var(--ink)" }}>{rho.toFixed(2)}</b></label>
@@ -83,26 +83,14 @@ export function MulticollinearityRidgeLab() {
         <S label="Ridge spread" value={sRidge.toFixed(2)} color="var(--c-regression)" />
         <S label="ratio" value={`${(sOls / sRidge).toFixed(1)}×`} />
       </div>
-
-      <div style={caption}>
-        Each dot is one refit on a fresh noisy sample. At low ρ, both clouds sit tight on the true value. Slide ρ
-        toward <strong>1</strong> and the two features become near-duplicates: <code>XᵀX</code> turns nearly
-        singular, and the <strong style={{ color: "var(--bad)" }}>OLS estimates smear into a huge streak</strong>{" "}
-        along the dashed <M>β₁+β₂≈2</M> line — each fit trades wildly between the twins to chase noise. Ridge&rsquo;s{" "}
-        <code>+λ</code> keeps the <strong style={{ color: "var(--c-regression)" }}>estimates a tight blob</strong>,
-        shrunk slightly toward zero but <strong>{(sOls / sRidge).toFixed(1)}× less variable</strong> here. Same
-        average, far less variance — that stability is why you reach for ridge under multicollinearity.
-      </div>
     </div>
   );
 }
 
-const M = ({ children }: { children: string }) => <span style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.95em" }}>{children}</span>;
 function S({ label, value, color }: { label: string; value: string; color?: string }) {
   return (<div><div style={{ fontSize: 11, color: "var(--muted)" }}>{label}</div><div style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, color: color || "var(--ink)" }}>{value}</div></div>);
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 const lbl: React.CSSProperties = { display: "block", fontSize: 11.5, color: "var(--muted)", margin: "8px 0 2px" };
 const slider: React.CSSProperties = { width: "100%", accentColor: "var(--c-regression)" };

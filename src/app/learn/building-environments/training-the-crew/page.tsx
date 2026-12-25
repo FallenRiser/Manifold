@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -224,7 +225,13 @@ export default function TrainingTheCrew() {
             It was written before any of these runs existed.</>}
         />
 
-        <RaceLab />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Drag the race to its end. Then switch the axis from steps to minutes. Does the order change?</>}
+          insight={<>It doesn’t. PPO gets through a step faster, so on the same clock it fits in far more practice, and it still doesn’t catch up.</>}
+        >
+          <RaceLab />
+        </LabFrame>
 
         <p>
           At equal simulator steps the means separate: <strong>0.75</strong> village cells for DQN against{" "}

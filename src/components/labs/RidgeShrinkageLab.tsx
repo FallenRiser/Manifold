@@ -74,11 +74,11 @@ export function RidgeShrinkageLab() {
               <rect x={x + bw * 0.16} y={b >= 0 ? mid - bh(b) : mid} width={bw * 0.68} height={Math.abs(bh(b))} fill="var(--faint)" fillOpacity={0.25} rx={1.5} />
               {/* ridge bar */}
               <rect x={x + bw * 0.16} y={beta[j] >= 0 ? mid - bh(beta[j]) : mid} width={bw * 0.68} height={Math.abs(bh(beta[j]))} fill="var(--c-regression)" fillOpacity={0.85} rx={1.5} />
-              <text x={x + bw / 2} y={H - 6} fontSize={8} fill="var(--muted)" textAnchor="middle">β{j + 1}</text>
+              <text x={x + bw / 2} y={H - 6} fontSize={10} fill="var(--muted)" textAnchor="middle">β{j + 1}</text>
             </g>
           );
         })}
-        <text x={W - 6} y={padT + 2} fontSize={7.5} fill="var(--faint)" textAnchor="end">ghost = OLS (λ=0)</text>
+        <text x={W - 6} y={padT + 2} fontSize={9} fill="var(--muted)" textAnchor="end">grey: without a penalty</text>
       </svg>
 
       <label style={lbl}>penalty λ = <b style={{ color: "var(--ink)" }}>{lam < 1 ? lam.toFixed(2) : lam.toFixed(1)}</b></label>
@@ -90,14 +90,6 @@ export function RidgeShrinkageLab() {
         <S label="shrunk to" value={`${Math.round((norm / olsNorm) * 100)}%`} />
         <S label="training MSE" value={trainMSE.toFixed(3)} color="var(--warn)" />
       </div>
-
-      <div style={caption}>
-        The faint bars are the OLS coefficients; the solid blue bars are ridge&rsquo;s. Turn up <strong>λ</strong> and
-        every coefficient is pulled toward the centre line together — the whole vector shrinks to{" "}
-        <strong>{Math.round((norm / olsNorm) * 100)}%</strong> of its OLS size here. Notice none of them ever hit{" "}
-        <em>exactly</em> zero: ridge <strong>shrinks, it doesn&rsquo;t select</strong>. And training error rises as λ
-        grows — that&rsquo;s the bias you accept in exchange for lower variance on new data.
-      </div>
     </div>
   );
 }
@@ -107,6 +99,5 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 12, lineHeight: 1.55 };
 const lbl: React.CSSProperties = { display: "block", fontSize: 11.5, color: "var(--muted)", margin: "8px 0 2px" };
 const slider: React.CSSProperties = { width: "100%", accentColor: "var(--c-regression)" };

@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { NuSvrLab } from "@/components/labs/NuSvrLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "ν-SVR: controlling the support vectors — Manifold",
@@ -56,11 +57,15 @@ export default function NuSvrPage() {
         </Callout>
 
         <p>
-          Watch the guarantee hold. Drag <M>{String.raw`\nu`}</M> below and the model finds the tube width for you;
-          the readout always keeps <strong>error fraction ≤ ν ≤ support-vector fraction</strong>, and the fit stays
-          sensible throughout:
+          In the lab you set <M>{String.raw`\nu`}</M> and the model finds the tube width for you. The promise is <strong>error fraction ≤ ν ≤ support-vector fraction</strong>.
         </p>
-        <NuSvrLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Drag ν from 0.10 to 0.85 and check the promise at every stop: the error fraction below ν, the support-vector fraction above it. What happens to ε meanwhile?</>}
+          insight={<>The promise holds at every stop. At ν = 0.10 no point is outside the tube and 21% are support vectors. At 0.50 it’s 33% and 67%. Meanwhile ε shrinks from 0.068 to nothing. You said how many points may matter, and the model worked out the width.</>}
+        >
+          <NuSvrLab />
+        </LabFrame>
 
         <h2>Why that is easier to reason about</h2>
         <ul style={ul}>

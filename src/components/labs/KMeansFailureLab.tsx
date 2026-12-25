@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 
-// Show k-means breaking on shapes it can't represent. The TRUE structure is drawn
-// with outline color; k-means' actual labels fill the dots. Because its only
+// Show k-means breaking on shapes it can't represent. The TRUE group is the shape of
+// a mark; k-means' answer is its colour. Because its only
 // boundaries are straight perpendicular bisectors, it slices rings, moons, and
 // elongated blobs the wrong way — visibly.
 
@@ -43,11 +43,11 @@ function genPoints(shape: Shape): Pt[] {
       }
     }
   } else {
-    // three elongated, sheared blobs
-    const centers = [{ x: 32, y: 35 }, { x: 50, y: 50 }, { x: 68, y: 65 }];
+    // three long parallel streaks, side by side
+    const centers = [{ x: 32, y: 68 }, { x: 50, y: 50 }, { x: 68, y: 32 }];
     centers.forEach((c, g) => {
       for (let i = 0; i < 34; i++) {
-        const t = (rand() - 0.5) * 40;
+        const t = (rand() - 0.5) * 84;
         pts.push({ x: r2(c.x + t * 0.7 + (rand() - 0.5) * 6), y: r2(c.y + t * 0.7 + (rand() - 0.5) * 6), truth: g });
       }
     });
@@ -77,17 +77,23 @@ function kmeans(pts: Pt[], k: number, seed: number): number[] {
   return lab;
 }
 
+/** the shape says which group a point really belongs to: circle, square or triangle */
+function Mark({ x, y, kind, ink }: { x: number; y: number; kind: number; ink: string }) {
+  if (kind === 0) return <circle cx={x} cy={y} r={3.5} fill={ink} />;
+  if (kind === 1) return <rect x={r2(x - 3.2)} y={r2(y - 3.2)} width={6.4} height={6.4} fill={ink} />;
+  return <path d={`M${x} ${r2(y - 4.3)}L${r2(x + 4)} ${r2(y + 3)}H${r2(x - 4)}Z`} fill={ink} />;
+}
+
 export function KMeansFailureLab() {
   const [shape, setShape] = useState<Shape>("rings");
   const cfg = SHAPES.find((s) => s.id === shape)!;
   const points = useMemo(() => genPoints(shape), [shape]);
   const lab = useMemo(() => kmeans(points, cfg.k, 21), [points, cfg.k]);
 
-  // how well k-means recovered the truth (best label matching, 2 clusters only)
+  // how well k-means recovered the truth, under whichever naming of its clusters flatters it most
   const acc = useMemo(() => {
-    if (cfg.k !== 2) return null;
-    const same = points.filter((p, i) => lab[i] === p.truth).length;
-    return Math.max(same, points.length - same) / points.length;
+    const names = cfg.k === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    return Math.max(...names.map((to) => points.filter((p, i) => to[lab[i]] === p.truth).length)) / points.length;
   }, [points, lab, cfg.k]);
 
   const W = 320, H = 240;
@@ -108,24 +114,13 @@ export function KMeansFailureLab() {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
         <rect x={0} y={0} width={W} height={H} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
         {points.map((p, i) => (
-          <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={3.4}
-            fill={KM_COLORS[lab[i] % KM_COLORS.length]} fillOpacity={0.85}
-            stroke={p.truth === 0 ? "none" : "var(--ink)"} strokeWidth={p.truth === 0 ? 0 : 1} strokeOpacity={0.5} />
+          <Mark key={i} x={sx(p.x)} y={sy(p.y)} kind={p.truth} ink={KM_COLORS[lab[i] % KM_COLORS.length]} />
         ))}
       </svg>
 
       <div style={{ display: "flex", gap: 16, margin: "10px 0 2px" }}>
         <S label="true groups" value={String(new Set(points.map((p) => p.truth)).size)} />
-        {acc !== null && <S label="recovered correctly" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.85 ? "var(--good)" : "var(--bad)"} />}
-      </div>
-
-      <div style={caption}>
-        Fill colour = the cluster k-means assigned. <strong>Outlined</strong> dots belong to true group 2,
-        plain dots to true group 1.{" "}
-        {shape === "rings" && "The rings share a centre, so no straight line separates them — k-means cuts the doughnut in half instead of inner-vs-outer."}
-        {shape === "moons" && "The interlocking crescents can only be split by a curve. k-means draws a straight line and mixes both moons together."}
-        {shape === "aniso" && "The blobs are long and diagonal. k-means prefers round, equal cells, so it carves across the true elongated groups."}
-        {" "}Its only tool is a straight perpendicular bisector — fine for round blobs, wrong for everything here.
+        <S label="put in the right group" value={`${(acc * 100).toFixed(0)}%`} color={acc > 0.85 ? "var(--good)" : "var(--bad)"} />
       </div>
     </div>
   );
@@ -136,7 +131,6 @@ function S({ label, value, color }: { label: string; value: string; color?: stri
 }
 const wrap: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: 18, margin: "1.6rem 0" };
 const head: React.CSSProperties = { fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 500, color: "var(--ink)" };
-const caption: React.CSSProperties = { fontSize: 12.5, color: "var(--muted)", marginTop: 14, lineHeight: 1.55 };
 function tab(active: boolean): React.CSSProperties {
   return { fontSize: 11.5, padding: "5px 10px", borderRadius: 8, cursor: "pointer", border: `1px solid ${active ? "var(--c-clustering)" : "var(--border-strong)"}`, background: active ? "var(--c-clustering)" : "transparent", color: active ? "var(--surface)" : "var(--muted)" };
 }

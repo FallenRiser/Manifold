@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
 const codeScratch = `import numpy as np
@@ -86,7 +87,12 @@ export default function BiasVarianceRevisitedPage() {
           of error by intentionally increasing the other.
         </p>
 
-        <BiasVarianceLab />
+        <LabFrame
+          tryThis={<>With 15 points, find the degree where the two together are smallest. Then switch to 200 points and look for it again.</>}
+          insight={<>With 15 points the best degree is 5, and past 10 the variance explodes. With 200 points the best moves up to 7, and even degree 12 does no harm. Bias² hardly changed. More data can’t help a model that’s too stiff. What it buys you is the right to use a more flexible one.</>}
+        >
+          <BiasVarianceLab />
+        </LabFrame>
 
         <h2>Levers that reduce bias (and increase variance)</h2>
         <p>

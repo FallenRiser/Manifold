@@ -59,19 +59,16 @@ export default function RSquaredPage() {
           prompt={<>In the lab you add pure-noise features one at a time. What happens to plain R² versus adjusted R²?</>}
           options={[
             "Both climb — more features, more explanation",
-            "R² creeps up; adjusted R² eventually falls as the penalty bites",
+            "R² creeps up; adjusted R² stays roughly level",
             "Both fall immediately",
           ]}
-          nudge={<>Drag the noise-feature count up and watch the two bars diverge.</>}
+          nudge={<>Drag the count of random columns up and watch the bars.</>}
         />
 
         <LabFrame
           accent={ACCENT}
-          tryThis={<>Add noise features one at a time. Watch plain R² tick <em>upward</em> on garbage, while adjusted R² rises only if a feature earns its keep — and drops once they&rsquo;re just noise.</>}
-          insight={<>Plain R² rewards you for adding columns even when they&rsquo;re random — it literally cannot decrease.
-            Adjusted R² charges a penalty per feature, so it only rises when a new feature explains more than noise would
-            by chance. When you&rsquo;re comparing models with different feature counts, adjusted R² is the honest one;
-            plain R² will always crown the biggest model.</>}
+          tryThis={<>Add random columns one at a time and compare the three bars at 0, 5 and 15. Then press Other junk and do it again. Which bar would have warned you?</>}
+          insight={<>Plain R² rewards you for random columns: it can&rsquo;t go down. Adjusted R² takes the reward back, so it stays about level, and about one random column in three still nudges it up. Neither shows the damage. On new rows the same model goes from 0.58 to worse than guessing the average. Adjusted R² is fairer than plain R². Only new data is honest.</>}
         >
           <RSquaredLab />
         </LabFrame>
@@ -86,9 +83,7 @@ export default function RSquaredPage() {
         </p>
         <p>
           As <M>p</M> grows, the fraction <M>{String.raw`\frac{n-1}{n-p-1}`}</M> inflates, which shrinks the score
-          unless the added feature raised R² enough to pay for itself. So adjusted R² can, and does, go down when
-          you add junk — exactly the signal plain R² refuses to give. Use it whenever you compare models with
-          different numbers of features.
+          unless the added feature raised R² enough to pay for itself. Junk pays for itself by luck about one time in three, so on average adjusted R² stays level where plain R² climbs. Use it to compare models of different sizes, and check the winner on data it hasn&rsquo;t seen.
         </p>
 
         <Callout color={ACCENT} title={<>R² is a score, not a verdict</>}>

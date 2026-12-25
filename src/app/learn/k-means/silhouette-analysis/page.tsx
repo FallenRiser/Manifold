@@ -2,6 +2,7 @@ import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { SilhouetteLab } from "@/components/labs/SilhouetteLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Silhouette analysis — Manifold",
@@ -53,10 +54,15 @@ export default function SilhouettePage() {
         <p>
           Better still, don&rsquo;t collapse to one number — draw every point&rsquo;s score as a bar, grouped by
           cluster and sorted. The shape is diagnostic: fat, even blocks all above the mean signal a
-          healthy <em>k</em>; a cluster with short or negative bars is being forced. Try each <em>k</em>{" "}
-          and watch the plot fall apart away from the best value.
+          healthy <em>k</em>; a cluster with short or negative bars is being forced.
         </p>
-        <SilhouetteLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Try k = 3 and find the cluster with the short bars. What happened to it? Then try k = 5. Different problem, or the same one?</>}
+          insight={<>At k = 3 two blobs were forced together, and their bars are about half as long as the others: 0.43 on average against 0.80. At k = 5 one blob was cut in two, and both halves score badly because each sits right next to the other. Too few and too many both shorten the bars. At 4 they’re all long, and the average peaks at 0.805.</>}
+        >
+          <SilhouetteLab />
+        </LabFrame>
 
         <Callout color="var(--c-clustering)" title={<>Silhouette vs. elbow</>}>
           Silhouette gives a sharper, less subjective answer and a per-cluster diagnostic the elbow

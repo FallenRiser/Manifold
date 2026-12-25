@@ -105,13 +105,13 @@ export function ClosedFormVsGDLab() {
       </div>
 
       {/* Scatter chart */}
-      <svg viewBox="0 0 290 230" style={{ width: "100%", height: "auto", display: "block", marginBottom: 14 }}>
+      <svg viewBox="0 0 290 240" style={{ width: "100%", height: "auto", display: "block", marginBottom: 14 }}>
         <rect x={44} y={5} width={220} height={205} rx={8} fill="var(--canvas)" stroke="var(--border-strong)" />
 
         {/* Axis labels */}
         {[2, 4, 6, 8, 10].map(v => (
           <g key={v}>
-            <text x={px(v)} y={224} fontSize={9} fill="var(--faint)" textAnchor="middle">{v}</text>
+            <text x={px(v)} y={221} fontSize={9} fill="var(--faint)" textAnchor="middle">{v}</text>
           </g>
         ))}
         {[50, 60, 70, 80, 90].map(v => (
@@ -144,7 +144,7 @@ export function ClosedFormVsGDLab() {
           <circle key={i} cx={px(x)} cy={py(y)} r={3.8} fill="var(--c-regression)" fillOpacity={0.8} />
         ))}
 
-        <text x={154} y={229} fontSize={9.5} fill="var(--faint)" textAnchor="middle">hours studied</text>
+        <text x={154} y={236} fontSize={9.5} fill="var(--faint)" textAnchor="middle">hours studied</text>
       </svg>
 
       {/* Toggle reveal */}
@@ -175,7 +175,7 @@ export function ClosedFormVsGDLab() {
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <button onClick={() => setRunning(r => !r)} style={btnPrimary}>{running ? "Pause" : "Run GD"}</button>
-          <button onClick={() => { resetGD(); setRevealed(r => r.filter(x => x !== "gd")); }} style={btnGhost}>Reset</button>
+          <button onClick={() => resetGD()} style={btnGhost}>Reset</button>
           <StatChip label="steps" value={String(gdState.steps)} />
           <StatChip label="MSE" value={gdLoss.toFixed(4)} />
           {gdConverged && <span style={{ fontSize: 12, color: "var(--good)", fontWeight: 500 }}>converged ✓</span>}

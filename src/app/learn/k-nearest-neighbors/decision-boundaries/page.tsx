@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { KNNBoundaryLab } from "@/components/labs/KNNBoundaryLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Decision boundaries — Manifold",
@@ -26,10 +27,15 @@ export default function DecisionBoundariesPage() {
         <p>
           A decision boundary is the dividing line where the prediction flips from one class to another. To
           see k-NN&rsquo;s, classify <em>every</em> point on a fine grid and colour it by the predicted class —
-          the coloured regions <em>are</em> the decision regions, and their border is the boundary. Below,
-          do exactly that and slide <em>k</em>:
+          the coloured regions <em>are</em> the decision regions, and their border is the boundary. Below is exactly that, for five values of <em>k</em>.
         </p>
-        <KNNBoundaryLab />
+        <LabFrame
+          accent="var(--c-classification)"
+          tryThis={<>At k = 1, find the two islands. What does k = 3 do to them, and to the training accuracy? Then go up to 31.</>}
+          insight={<>At k = 3 each stray point is outvoted and its island is gone. Training accuracy falls from 100% to 91%, and that’s good news: the 100% came from memorising two mistakes. By 31 the border is almost straight. That does no harm here, because these two groups really are split by something close to a straight line.</>}
+        >
+          <KNNBoundaryLab />
+        </LabFrame>
 
         <h2>What you&rsquo;re seeing</h2>
         <ul style={ul}>

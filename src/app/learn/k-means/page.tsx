@@ -2,6 +2,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { KMeansLab } from "@/components/labs/KMeansLab";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "What is clustering? — Manifold",
@@ -58,20 +59,23 @@ export default function KMeansHubPage() {
 
         <PredictPrompt
           accent="var(--c-clustering)"
-          prompt={<>You give k-means <em>k</em> = 3 on data that clearly has 4 blobs. What does it do?</>}
-          options={["Refuses to converge", "Converges happily — two blobs end up sharing a centroid", "Detects the 4th blob and adds a centroid"]}
-          nudge={<>Locked in. In the lab below, set k to 3, run to convergence, and see for yourself.</>}
+          prompt={<>You give k-means <em>k</em> = 2 on data that clearly has 3 blobs. What does it do?</>}
+          options={["Refuses to converge", "Converges happily — two blobs end up sharing a centroid", "Detects the 3rd blob and adds a centroid"]}
+          nudge={<>Locked in. In the lab below, set k to 2, run to convergence, and see for yourself.</>}
         />
 
         <h2>Watch it work</h2>
         <p>
-          Below is the entire algorithm. Press <strong>Run to convergence</strong> and watch the
-          centroids (the ✛ marks) crawl into the heart of each blob while the points recolour to
-          their nearest centre. Or hit <strong>Assign + update</strong> to take it one step at a
-          time. Change <em>k</em>, or generate new data, and run it again.
+          Below is the entire algorithm. The ✛ marks are the centroids. <strong>Assign + update</strong> takes one step: colour every point by its nearest centroid, then move each centroid to the middle of its points.
         </p>
 
-        <KMeansLab />
+        <LabFrame
+          accent="var(--c-clustering)"
+          tryThis={<>Run it with k = 3 and note the inertia. Then try k = 2, and k = 4. Does it ever tell you that you chose wrong?</>}
+          insight={<>No. With 3 it settles at 8,056. With 2 it settles just as calmly at 28,961, with two blobs sharing one centre. With 4 it cuts a healthy blob in half and gets 6,605, the lowest of all. k-means always answers the question you asked. Choosing k is your job.</>}
+        >
+          <KMeansLab />
+        </LabFrame>
 
         <p>
           Notice the <strong>inertia</strong> number only ever falls. Every step makes the clusters

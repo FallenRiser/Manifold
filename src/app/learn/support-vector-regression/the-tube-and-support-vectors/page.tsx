@@ -55,8 +55,8 @@ export default function TubeAndSupportVectorsPage() {
         />
         <LabFrame
           accent="var(--c-regression)"
-          tryThis={<>Drag ε from narrow to wide. Watch filled (support-vector) points turn hollow (free) as the tube swallows them, and the support-vector count fall.</>}
-          insight={<>Wider tube → fewer support vectors → sparser, flatter model. The two outliers stay support vectors, but their influence is capped at C — that&rsquo;s the robustness.</>}
+          tryThis={<>Drag ε from narrow to wide and watch the filled points turn hollow. How many are left at 0.10? And who are they at 0.30?</>}
+          insight={<>There are 13 support vectors at 0.02, 6 at 0.10 and 2 at 0.30. A hollow point could move anywhere inside the tube and nothing would change. At 0.30 the only two left are the outliers, and the line now follows them: its slope goes from 0.39 to −0.17. Their pull is capped, but it&rsquo;s the only pull there is.</>}
         >
           <SVRTubeLab />
         </LabFrame>

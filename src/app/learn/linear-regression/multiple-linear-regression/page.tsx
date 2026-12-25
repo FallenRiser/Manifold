@@ -3,6 +3,7 @@ import { MultipleRegressionLab } from "@/components/labs/MultipleRegressionLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "Multiple linear regression — Manifold",
@@ -101,12 +102,15 @@ print(f"Predicted price: \${model.predict(new_house)[0]:.0f}k")`;
         <h2>Tune it yourself</h2>
         <p>
           The model below predicts house prices from square footage,
-          bedroom count, and age. Slide the coefficients and watch how each
-          one shifts the predicted prices — and the partial regression line
-          for whichever feature you've selected.
+          bedroom count, and age. The line shows the effect of the feature you've selected, with the other two held at their average.
         </p>
 
-        <MultipleRegressionLab />
+        <LabFrame
+          tryThis={<>The dots are the real prices, and the line is the best model. Yet it’s flatter than the cloud. Raise the sqft coefficient until the line follows the dots. What does that do to the MSE?</>}
+          insight={<>It follows the dots at about 106, and the MSE goes from 17 to 1,500. Bigger houses here also have more bedrooms and are newer, so the cloud’s steep climb is all three at work. The best model gives sqft only 67 of it and leaves the rest to the other two. The table shows the real errors, and they’re small.</>}
+        >
+          <MultipleRegressionLab />
+        </LabFrame>
 
         <h2>The design matrix</h2>
         <p>

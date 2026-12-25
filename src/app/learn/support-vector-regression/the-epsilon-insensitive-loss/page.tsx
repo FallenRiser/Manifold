@@ -2,6 +2,7 @@ import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { EpsilonLossLab } from "@/components/labs/EpsilonLossLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
   title: "The ε-insensitive loss — Manifold",
@@ -32,7 +33,13 @@ export default function EpsInsensitiveLossPage() {
           know:
         </p>
 
-        <EpsilonLossLab />
+        <LabFrame
+          accent="var(--c-regression)"
+          tryThis={<>Set ε to 0. Which of the other two curves are you on? Then widen it to 0.9 and read off what a residual of 2 costs on each curve.</>}
+          insight={<>At ε = 0 it’s the absolute loss. Widening it pushes that curve down by ε and cuts it off at zero, so a residual of 2 costs 1.1, against 2 for the absolute loss and 4 for the squared one. The flat floor sets points free. The straight sides keep outliers affordable.</>}
+        >
+          <EpsilonLossLab />
+        </LabFrame>
 
         <h2>Two consequences, straight from the shape</h2>
         <ul style={ul}>

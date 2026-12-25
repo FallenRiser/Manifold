@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { Backlinks } from "@/components/Backlinks";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 
 const codeScratch = `import numpy as np
 
@@ -81,17 +82,18 @@ export default function RmseVsMaePage() {
 
         <h2>The quadratic penalty</h2>
         <p>
-          In MAE, a $100k error is twice as bad as a $50k error. In RMSE,
-          because of the square, a $100k error is <strong>four times</strong> as
-          bad as a $50k error.
+          In MAE, a $100k error is twice as bad as a $50k error. Inside RMSE&rsquo;s average, because of the square, a $100k error counts <strong>four times</strong> as much as a $50k error.
         </p>
         <p>
-          This means RMSE is highly sensitive to large errors (outliers). Play
-          with the slider below. Watch how pushing one single point further away
-          causes the MAE to grow linearly, while the RMSE accelerates.
+          This makes RMSE much more sensitive to a few large errors. Below, eleven points behave and the twelfth is up to you.
         </p>
 
-        <ErrorMetricsLab />
+        <LabFrame
+          tryThis={<>Push the outlier from 0 to 10 and compare the two scores at each end. Which would you quote to somebody who only cares about a typical day?</>}
+          insight={<>With no outlier they nearly agree: 0.31 and 0.35. With one point in twelve far off, MAE is 1.41 and RMSE is 2.56. Past a shift of about 3 both climb in a straight line, RMSE nearly twice as fast. So the distance between them is itself a clue: when RMSE is far above MAE, a few big misses are hiding in there.</>}
+        >
+          <ErrorMetricsLab />
+        </LabFrame>
 
         <h2>Which one should you use?</h2>
         <p>

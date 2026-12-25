@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -139,7 +140,13 @@ standing by: the fire went out on its own after 88 steps, 214 of 256 cells burnt
           baselines page. Play each and watch where the water goes.
         </p>
 
-        <FireReplay episodes={BRIEF_FIRES} title="World 1002, three helms" />
+        <LabFrame
+          accent={GOLD}
+          tryThis={<>Play “standing by” first, then the nearest-fire rule, and watch the village rather than the flames. Then play the third. What does it give up, and for what?</>}
+          insight={<>It guards the houses first and lets more forest go: 113 cells burn, against 98 for the nearest-fire rule and 214 with nobody helping. Both rules save the whole village here, so on this one map guarding looks like a waste. One map can’t tell you that.</>}
+        >
+          <FireReplay episodes={BRIEF_FIRES} title="World 1002, three helms" />
+        </LabFrame>
 
         <p>
           On this map the obvious rule saved every house and burned fewer than half as many cells as standing by. One
