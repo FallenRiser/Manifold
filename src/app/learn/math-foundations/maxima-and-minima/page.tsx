@@ -99,8 +99,14 @@ export default function MaximaPage() {
         <p>
           In general, list the heights at the critical points and at both far ends. <strong>Every change of sign along that list is one root.</strong>
         </p>
+        <p>
+          The first test, as a program. It looks at the slope a little to the left and a little to the right of each critical point.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeMax} />
         <CodeOutput>{outMax}</CodeOutput>
+        <p>
+          The two critical points that turn out to be neither are the ledges: the slope is 0 there, and has the same sign on both sides.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -113,9 +119,12 @@ export default function MaximaPage() {
           read={<>Values are wanted for the first two, and a place for the third.</>}
           plan={<>Zeros of <M>{r`f'`}</M>, signs of <M>{r`f''`}</M>, then put them back into <M>f</M>.</>}
           steps={[
-            { math: r`f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)`, why: <>Critical at 1 and 3.</> },
-            { math: r`f''(x) = 6x - 12: \quad f''(1) = -6, \; f''(3) = 6`, why: <>A maximum at 1 and a minimum at 3.</> },
-            { math: r`f(1) = 6, \qquad f(3) = 2, \qquad f''(x) = 0 \text{ at } x = 2`, why: <>There the bend changes from down to up.</> },
+            { do: <>Find the slope.</>, math: r`f'(x) = 3x^2 - 12x + 9` },
+            { do: <>Factor it. Take out the 3. Then you need two numbers with the sum 4 and the product 3.</>, math: r`3(x^2 - 4x + 3) = 3(x - 1)(x - 3)` },
+            { do: <>So the slope is 0 at 1 and at 3. These are the two candidates.</> },
+            { do: <>Which one is which? Look at the second derivative.</>, math: r`f''(x) = 6x - 12, \qquad f''(1) = -6, \qquad f''(3) = 6`, why: <>Negative means it bends down: a maximum at 1. Positive means it bends up: a minimum at 3.</> },
+            { do: <>The question asks for the values, so go back to <M>{r`f`}</M>.</>, math: r`f(1) = 1 - 6 + 9 + 2 = 6, \qquad f(3) = 27 - 54 + 27 + 2 = 2` },
+            { do: <>The bend changes where <M>{r`f''`}</M> is 0.</>, math: r`6x - 12 = 0 \;\Rightarrow\; x = 2` },
           ]}
           answer={<>6, 2, and <M>{r`x = 2`}</M>.</>}
           check={<>For a cubic, the inflection point lies halfway between the two extremes, and <M>{r`\tfrac{1+3}2 = 2`}</M>.</>}
@@ -131,9 +140,13 @@ export default function MaximaPage() {
           read={<>The power <M>{r`\tfrac23`}</M> is a warning.</>}
           plan={<>Differentiate, factor, and keep the zeros of the bottom as well.</>}
           steps={[
-            { math: r`f'(x) = \tfrac{10}3x^{-1/3} - \tfrac53x^{2/3} = \frac{5(2 - x)}{3x^{1/3}}`, why: <>Zero at 2, and missing at 0.</> },
-            { math: r`x < 0: -, \qquad 0 < x < 2: +, \qquad x > 2: -`, why: <>A minimum at 0 and a maximum at 2.</> },
-            { math: r`f(2) = 2^{2/3} \cdot 3 = 4.762`, why: <>And <M>{r`f(0) = 0`}</M>.</> },
+            { do: <>Multiply out first. Then there are only powers.</>, math: r`f(x) = 5x^{2/3} - x^{5/3}` },
+            { do: <>Find the slope with the power rule.</>, math: r`f'(x) = \tfrac{10}{3}x^{-1/3} - \tfrac53x^{2/3}` },
+            { do: <>Put both terms over <M>{r`3x^{1/3}`}</M>. In the second one, <M>{r`x^{2/3} \cdot x^{1/3} = x`}</M>.</>, math: r`f'(x) = \frac{10 - 5x}{3x^{1/3}} = \frac{5(2 - x)}{3x^{1/3}}` },
+            { do: <>The slope is 0 where the top is 0, at <M>{r`x = 2`}</M>. And it doesn’t exist where the bottom is 0, at <M>{r`x = 0`}</M>. So there are two candidates.</> },
+            { do: <>Find the sign of the slope on each side. To the left of 0 the top is positive and the bottom negative. Between 0 and 2 both are positive. To the right of 2 the top is negative.</>, math: r`x < 0: \; -, \qquad 0 < x < 2: \; +, \qquad x > 2: \; -` },
+            { do: <>At 0 it goes from down to up, so that’s a minimum. At 2 it goes from up to down, so that’s a maximum.</> },
+            { do: <>Find the value at 2.</>, math: r`f(2) = 2^{2/3} \cdot (5 - 2) = 1.5874 \cdot 3 = 4.762` },
           ]}
           answer={<>Minimum at 0, maximum at 2 with value 4.762.</>}
           check={<><M>{r`x^{2/3}`}</M> is never negative, so just beside 0 the function is above 0. It really is a valley, with a sharp point.</>}
@@ -149,9 +162,14 @@ export default function MaximaPage() {
           read={<>Two critical points, and one of them is very flat.</>}
           plan={<>The second-derivative test works at one of them. For the other, use signs or higher derivatives.</>}
           steps={[
-            { math: r`f'(x) = 5x^3(x - 4), \qquad f''(x) = 20x^2(x - 3)`, why: <>Critical at 0 and 4.</> },
-            { math: r`f''(4) = 320 > 0 \;\Rightarrow\; \text{minimum}, \quad f(4) = 1024 - 1280 = -256`, why: <>The usual test.</> },
-            { math: r`f''(0) = f'''(0) = 0, \quad f^{(4)}(0) = -120 < 0`, why: <>The first one that isn&rsquo;t 0 is the 4th. Even, and negative: a maximum.</> },
+            { do: <>Find the slope, and factor it.</>, math: r`f'(x) = 5x^4 - 20x^3 = 5x^3(x - 4)` },
+            { do: <>It’s 0 at 0 and at 4.</> },
+            { do: <>Find the second derivative.</>, math: r`f''(x) = 20x^3 - 60x^2 = 20x^2(x - 3)` },
+            { do: <><strong>At 4</strong> it’s positive, so that’s a minimum.</>, math: r`f''(4) = 20 \cdot 16 \cdot 1 = 320` },
+            { do: <>Its value:</>, math: r`f(4) = 1024 - 5 \cdot 256 = 1024 - 1280 = -256` },
+            { do: <><strong>At 0</strong> the second derivative is 0, and that says nothing. So keep differentiating.</>, math: r`f'''(x) = 60x^2 - 120x \;\Rightarrow\; f'''(0) = 0` },
+            { do: <>Still 0. Once more.</>, math: r`f^{(4)}(x) = 120x - 120 \;\Rightarrow\; f^{(4)}(0) = -120`, why: <>The first one that isn’t 0 is the 4th. That’s even, and it’s negative, so it’s a maximum.</> },
+            { do: <>Its value is <M>{r`f(0) = 0`}</M>.</> },
           ]}
           answer={<>0 at <M>{r`x = 0`}</M>, and −256 at <M>{r`x = 4`}</M>.</>}
           check={<>By signs: just left of 0, <M>{r`5x^3(x-4)`}</M> is minus times minus, so plus. Just right of 0 it&rsquo;s minus. Up, then down.</>}
@@ -167,10 +185,25 @@ export default function MaximaPage() {
             roots?</>}
           read={<>Changing <M>c</M> only moves the graph up and down.</>}
           plan={<>One hilltop, one valley. Three roots need the hilltop above 0 and the valley below.</>}
-          steps={[
-            { math: r`f'(x) = 3(x - 1)(x + 1): \quad f(-1) = 2 + c,\; f(1) = -2 + c`, why: <>Hilltop and valley.</> },
-            { math: r`c = 1: \quad -\infty,\ 3,\ -1,\ +\infty`, why: <>Three changes of sign, so 3 roots.</> },
-            { math: r`2 + c > 0 > -2 + c \iff -2 < c < 2`, why: <>Both conditions together.</> },
+          parts={[
+            {
+              title: <>How many roots has the given cubic?</>,
+              steps: [
+                { do: <>Find the turning points.</>, math: r`f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1) \;\Rightarrow\; x = -1 \text{ and } x = 1` },
+                { do: <>How high is the curve there?</>, math: r`f(-1) = -1 + 3 + 1 = 3, \qquad f(1) = 1 - 3 + 1 = -1` },
+                { do: <>Far to the left the cubic goes to minus infinity, and far to the right to plus infinity. Write all four heights in a row.</>, math: r`-\infty, \quad 3, \quad -1, \quad +\infty` },
+                { do: <>Each time the sign changes, the curve crosses 0. It changes three times.</> },
+              ],
+              so: <>3 roots</>,
+            },
+            {
+              title: <>For which c are there three roots?</>,
+              steps: [
+                { do: <>With <M>{r`c`}</M> in place of 1, the whole curve moves up or down. The turning points stay at −1 and 1.</>, math: r`f(-1) = -1 + 3 + c = 2 + c, \qquad f(1) = 1 - 3 + c = c - 2` },
+                { do: <>For three crossings the hilltop must be above 0, and the valley below 0.</>, math: r`2 + c > 0 \;\Rightarrow\; c > -2, \qquad c - 2 < 0 \;\Rightarrow\; c < 2` },
+              ],
+              so: <>Between −2 and 2</>,
+            },
           ]}
           answer={<>3 roots, and <M>c</M> between −2 and 2.</>}
           check={<>At <M>{r`c = 2`}</M> it&rsquo;s <M>{r`(x - 1)^2(x + 2)`}</M>: the valley just touches zero, and two roots have merged.</>}
@@ -212,18 +245,29 @@ export default function MaximaPage() {
   );
 }
 
-const codeMax = `def signs(slope, points):
-    "the sign of the slope in each stretch between the critical points"
-    cuts = [points[0] - 1] + [(a + b) / 2 for a, b in zip(points, points[1:])] + [points[-1] + 1]
-    return ["+" if slope(c) > 0 else "-" for c in cuts]
+const codeMax = `def kind(slope, point):
+    "compare the sign of the slope just before and just after the point"
+    before = slope(point - 0.1)
+    after = slope(point + 0.1)
+    if before > 0 and after < 0:
+        return "maximum"
+    if before < 0 and after > 0:
+        return "minimum"
+    return "neither"
 
-kind = {("+", "-"): "maximum", ("-", "+"): "minimum"}
-for name, slope, points in [("x^3 - 6x^2 + 9x + 2", lambda x: 3 * (x - 1) * (x - 3), [1, 3]),
-                            ("x^3               ", lambda x: 3 * x**2, [0]),
-                            ("x^4 - 4x^3        ", lambda x: 4 * x**2 * (x - 3), [0, 3])]:
-    s = signs(slope, points)
-    print(name, " slope", " ".join(s), "  ", {p: kind.get(pair, "neither") for p, pair in zip(points, zip(s, s[1:]))})`;
+def slope_1(x):                       # of x^3 - 6x^2 + 9x + 2
+    return 3 * (x - 1) * (x - 3)
 
-const outMax = `x^3 - 6x^2 + 9x + 2  slope + - +    {1: 'maximum', 3: 'minimum'}
-x^3                 slope + +    {0: 'neither'}
-x^4 - 4x^3          slope - - +    {0: 'neither', 3: 'minimum'}`;
+def slope_2(x):                       # of x^3
+    return 3 * x**2
+
+def slope_3(x):                       # of x^4 - 4x^3
+    return 4 * x**2 * (x - 3)
+
+print("x^3 - 6x^2 + 9x + 2   at 1:", kind(slope_1, 1), "  at 3:", kind(slope_1, 3))
+print("x^3                   at 0:", kind(slope_2, 0))
+print("x^4 - 4x^3            at 0:", kind(slope_3, 0), "  at 3:", kind(slope_3, 3))`;
+
+const outMax = `x^3 - 6x^2 + 9x + 2   at 1: maximum   at 3: minimum
+x^3                   at 0: neither
+x^4 - 4x^3            at 0: neither   at 3: minimum`;

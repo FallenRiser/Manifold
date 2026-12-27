@@ -133,10 +133,22 @@ while line:
           )}
           read={<>Run the method exactly. The node numbers have nothing to do with the rings.</>}
           plan={<>Write one row for each node taken out: who is new, and the queue afterwards.</>}
-          steps={[
-            { math: r`\begin{array}{c|c|l} \text{taken} & \text{added} & \text{queue} \\ \hline 1 & 4, 6 & 4\ 6 \\ 4 & 2 & 6\ 2 \\ 6 & 7 & 2\ 7 \\ 2 & 5 & 7\ 5 \\ 7 & 3, 8 & 5\ 3\ 8 \end{array}`, why: <>4
-              doesn&rsquo;t add 6, because 6 is already in the queue. After this only old nodes are left to look at.</> },
-            { math: r`1 \to 6 \to 7 \to 3`, why: <>Node 3 was added by 7, which was added by 6, which was added by 1. Three edges.</> },
+          parts={[
+            {
+              title: <>The fifth node</>,
+              steps: [
+                { do: <>Start with 1 in the queue. Take out the front node, and put its new neighbours at the back, the smallest first.</>, math: r`\begin{array}{c|c|l} \text{taken out} & \text{added} & \text{queue afterwards} \\ \hline 1 & 4, 6 & 4\;\;6 \\ 4 & 2 & 6\;\;2 \\ 6 & 7 & 2\;\;7 \\ 2 & 5 & 7\;\;5 \\ 7 & 3, 8 & 5\;\;3\;\;8 \end{array}`, why: <>4 also has the neighbour 6. But 6 is in the queue already, so it isn’t added again.</> },
+                { do: <>The nodes leave in the order 1, 4, 6, 2, 7.</> },
+              ],
+              so: <>Node 7</>,
+            },
+            {
+              title: <>The distance of node 3</>,
+              steps: [
+                { do: <>Go back along the “added” column. 3 was added by 7, 7 by 6, and 6 by 1.</>, math: r`1 \to 6 \to 7 \to 3` },
+              ],
+              so: <>3 steps</>,
+            },
           ]}
           answer={<>Node 7 is fifth, and node 3 is 3 away.</>}
           check={<>Going through 4 instead takes four edges: 1, 4, 2, 5, 3. Longer, as it should be.</>}
@@ -157,7 +169,10 @@ while line:
           read={<>Each time a node leaves the queue, its new neighbours can go in in any order. Count those choices.</>}
           plan={<>Multiply the choices made at each node. Once the order of 2 and 3 is fixed, the order of their blocks is fixed too.</>}
           steps={[
-            { math: r`2! \times 2! \times 1! = 4`, why: <>Node 1 orders 2 and 3. Node 2 orders 4 and 5. Node 3 has only 6.</> },
+            { do: <>Node 1 leaves the queue first. It adds 2 and 3, in either order. That’s 2 ways.</> },
+            { do: <>Node 2 adds 4 and 5, in either order. That’s 2 ways as well.</> },
+            { do: <>Node 3 adds only 6. That’s 1 way.</>, why: <>Is there any more freedom? No. If 2 left before 3, then the children of 2 also leave before the child of 3.</> },
+            { do: <>The choices are independent, so multiply.</>, math: r`2 \cdot 2 \cdot 1 = 4` },
           ]}
           answer={<>4.</>}
           check={<>All of them: 1 2 3 4 5 6, 1 2 3 5 4 6, 1 3 2 6 4 5 and 1 3 2 6 5 4. Node 6 is always at one end of its ring, never between 4 and 5.</>}
@@ -173,8 +188,9 @@ while line:
           read={<><code>#</code> is a wall. The search starts at the top left, and <code>dist</code> holds the steps to every tile it can reach.</>}
           plan={<>Write the distances into the picture, ring by ring. That&rsquo;s quicker than following the code.</>}
           steps={[
-            { math: r`\begin{array}{cccc} 0 & 1 & 2 & \# \\ 1 & \# & 3 & 4 \\ 2 & 3 & 4 & 5 \end{array}`, why: <>Each tile gets one more than its smallest neighbour.</> },
-            { why: <>Row 1, column 3 holds 4. There are 12 tiles and 2 walls, and every open tile got a number, so <code>len(dist)</code> is 10.</> },
+            { do: <>The search spreads from the top left corner, one step at a time. So write the number of steps into the map: 0 at the start, 1 beside it, 2 beside those, and so on. A <code>#</code> can’t be entered.</>, math: r`\begin{array}{cccc} 0 & 1 & 2 & \# \\ 1 & \# & 3 & 4 \\ 2 & 3 & 4 & 5 \end{array}` },
+            { do: <><code>dist[1, 3]</code> is row 1, column 3. Rows and columns start at 0, so it’s the second row and the last column.</>, why: <><strong>4</strong></> },
+            { do: <><code>len(dist)</code> counts the tiles that were reached. The map has 12 tiles, and 2 of them are walls.</>, math: r`12 - 2 = 10` },
           ]}
           answer={<>4 and 10.</>}
           check={<>Row 1, column 3 is <M>{r`1 + 3 = 4`}</M> steps from the corner even with no walls at all, so nothing shorter is possible.</>}
@@ -194,11 +210,23 @@ while line:
           )}
           read={<>First the rings, then a count carried from ring to ring.</>}
           plan={<>Write 1 at the start. Every other node gets the sum over its neighbours one ring closer.</>}
-          steps={[
-            { why: <>Rings: {"{1}"}, then {"{2, 3, 4}"}, then {"{5, 6}"}, then {"{7}"}. So node 7 is 3 away.</> },
-            { math: r`\text{ways}(5) = \underbrace{1}_{2} + \underbrace{1}_{3} = 2, \qquad \text{ways}(6) = \underbrace{1}_{3} + \underbrace{1}_{4} = 2`, why: <>Node 6 is also a
-              neighbour of 5, but it&rsquo;s in the same ring, so it adds nothing.</> },
-            { math: r`\text{ways}(7) = 2 + 2 = 4`, why: <>From 5 and from 6.</> },
+          parts={[
+            {
+              title: <>How far is node 7?</>,
+              steps: [
+                { do: <>Go outwards in rings. From 1 you reach 2, 3 and 4. From these you reach 5 and 6. From these you reach 7.</> },
+              ],
+              so: <>3 edges</>,
+            },
+            {
+              title: <>How many shortest routes?</>,
+              steps: [
+                { do: <>Count the ways into each node from the ring before it. There’s 1 way to each of 2, 3 and 4.</> },
+                { do: <>Node 5 is reached from 2 and from 3. Node 6 is reached from 3 and from 4.</>, math: r`\begin{aligned}\text{ways to } 5 &= 1 + 1 = 2\\ \text{ways to } 6 &= 1 + 1 = 2\end{aligned}`, why: <>5 and 6 are joined too. But they’re in the same ring, so that edge isn’t on a shortest route.</> },
+                { do: <>Node 7 is reached from 5 and from 6.</>, math: r`2 + 2 = 4` },
+              ],
+              so: <>4 routes</>,
+            },
           ]}
           answer={<>3 edges, 4 routes.</>}
           check={<>List them: 1-2-5-7, 1-3-5-7, 1-3-6-7, 1-4-6-7.</>}

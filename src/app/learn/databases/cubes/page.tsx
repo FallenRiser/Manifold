@@ -138,6 +138,9 @@ export default function CubesPage() {
           </p>
         </Callout>
 
+        <p>
+          First count the rows of a cube, once for a table where every combination occurs, and once for a table that’s spread thinly. Then choose which totals to store, always the one that saves the most reading.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeCube} />
         <CodeOutput>{outCube}</CodeOutput>
         <p>
@@ -157,10 +160,29 @@ export default function CubesPage() {
             <code>GROUP BY ROLLUP(product, city, month)</code>?</>}
           read={<>Three counts of rows.</>}
           plan={<>For the cube, use the short formula. For the staircase, add up its four steps.</>}
-          steps={[
-            { math: r`5 \cdot 4 \cdot 12 = 240`, why: <>One row for each combination.</> },
-            { math: r`6 \cdot 5 \cdot 13 = 390`, why: <>Each dimension gets &ldquo;all&rdquo; as an extra value.</> },
-            { math: r`240 + 5 \cdot 4 + 5 + 1 = 266`, why: <>Drop the month, then the city, then the product.</> },
+          parts={[
+            {
+              title: <>GROUP BY</>,
+              steps: [
+                { do: <>Every combination occurs, and each makes one row.</>, math: r`5 \cdot 4 \cdot 12 = 240` },
+              ],
+              so: <>240</>,
+            },
+            {
+              title: <>CUBE</>,
+              steps: [
+                { do: <>A cube also has the totals. In each column “all” is one more value: 6, 5 and 13 instead of 5, 4 and 12.</>, math: r`6 \cdot 5 \cdot 13 = 390` },
+              ],
+              so: <>390</>,
+            },
+            {
+              title: <>ROLLUP</>,
+              steps: [
+                { do: <>It gives four groupings, dropping one column at a time from the right.</>, math: r`\begin{aligned}\text{product, city, month:}\quad 5 \cdot 4 \cdot 12 &= 240\\ \text{product, city:}\quad 5 \cdot 4 &= 20\\ \text{product:}\quad & 5\\ \text{nothing:}\quad & 1\end{aligned}` },
+                { do: <>Add them up.</>, math: r`240 + 20 + 5 + 1 = 266` },
+              ],
+              so: <>266</>,
+            },
           ]}
           answer={<>240, 390 and 266.</>}
           check={<>The cube has four more groupings than the staircase: by month 12, by city 4, by city and month 48, by product and month 60. And <M>{r`266 + 12 + 4 + 48 + 60 = 390`}</M>.</>}
@@ -176,11 +198,24 @@ export default function CubesPage() {
           given={<>Time has the levels day, month, quarter and year. The place has shop, city and region. The product has item and category. How many cuboids are there? And how many can be worked out from the totals by month, city and category?</>}
           read={<>All combinations of levels, and then only the ones that are coarser or equal in every dimension.</>}
           plan={<>Count the choices in each dimension, with &ldquo;left out&rdquo; as one of them.</>}
-          steps={[
-            { math: r`(4 + 1)(3 + 1)(2 + 1) = 60`, why: <>All cuboids.</> },
-            { why: <>From the month you can reach month, quarter, year and nothing: 4. The day is lost.</> },
-            { why: <>From the city: city, region and nothing: 3. From the category: category and nothing: 2.</> },
-            { math: r`4 \cdot 3 \cdot 2 = 24`, why: <>Every combination of those works, because you can add up in each dimension separately.</> },
+          parts={[
+            {
+              title: <>All cuboids</>,
+              steps: [
+                { do: <>For each dimension you choose one level, or leave the dimension out. Time has 4 levels, so 5 choices. The place has 3, so 4 choices. The product has 2, so 3 choices.</>, math: r`5 \cdot 4 \cdot 3 = 60` },
+              ],
+              so: <>60</>,
+            },
+            {
+              title: <>From the totals by month, city and category</>,
+              steps: [
+                { do: <>You can only go to coarser levels. From the month you reach month, quarter, year, and “left out”.</>, why: <>4 choices. The day is lost.</> },
+                { do: <>From the city: city, region, and left out.</>, why: <>3 choices</> },
+                { do: <>From the category: category, and left out.</>, why: <>2 choices</> },
+                { do: <>Any combination of them works.</>, math: r`4 \cdot 3 \cdot 2 = 24` },
+              ],
+              so: <>24</>,
+            },
           ]}
           answer={<>60 cuboids, and 24 of them can be made from this one, counting itself.</>}
           check={<>From the base (day, shop, item) the same count gives <M>{r`5 \cdot 4 \cdot 3`}</M>, all 60. That&rsquo;s why it must be stored.</>}
@@ -197,9 +232,10 @@ export default function CubesPage() {
           read={<>Three sizes, one after the other.</>}
           plan={<>Write down how many values each dimension has, and change only the one that the step touches.</>}
           steps={[
-            { math: r`10 \times 6 \times 12 \;\to\; 10 \times 6 = 60`, why: <>The slice fixes the month, so that dimension is gone.</> },
-            { math: r`10 \times 6 \;\to\; 10 \times 2 = 20`, why: <>Three cities on average go into one region. The numbers are added.</> },
-            { math: r`10 \times 2 \;\to\; 3 \times 2 = 6`, why: <>The dice throws cells away and changes none of the rest.</> },
+            { do: <><strong>The full cube</strong> has a cell for each item, city and month.</>, math: r`10 \cdot 6 \cdot 12 = 720` },
+            { do: <><strong>Slice.</strong> The month is fixed to May, so this dimension is gone.</>, math: r`10 \cdot 6 = 60` },
+            { do: <><strong>Roll up.</strong> The 6 cities become 2 regions. The numbers of the cities in a region are added up.</>, math: r`10 \cdot 2 = 20` },
+            { do: <><strong>Dice.</strong> Keep 3 of the 10 items, and both regions. The rest is cut away.</>, math: r`3 \cdot 2 = 6` },
           ]}
           answer={<>60, 20 and 6.</>}
           check={<>If you dice first and roll up last, you get the same 6 cells with the same numbers. Cutting out items has nothing to do with adding up cities.</>}
@@ -216,11 +252,32 @@ export default function CubesPage() {
             save? How many rows do all eight questions read in the end?</>}
           read={<>The routine of this page, by hand.</>}
           plan={<>For each candidate: (1,000 minus its size) times the number of questions it can answer. After the first choice, compare with the new costs.</>}
-          steps={[
-            { math: r`AC: 4 \cdot 900 = 3600, \quad BC: 4 \cdot 800 = 3200, \quad AB: 4 \cdot 200 = 800`, why: <>Each pair answers itself, its two single dimensions, and the grand total.</> },
-            { math: r`A: 2 \cdot 950 = 1900, \quad B: 1920, \quad C: 1980`, why: <>The small ones save more on each question, but help with two only. So AC is best.</> },
-            { math: r`BC: 2 \cdot 800 = 1600, \quad AB: 2 \cdot 200 = 400`, why: <>AC now answers C and the grand total in 100 reads. BC still helps with BC and B only.</> },
-            { math: r`B: 960, \quad A: 50 + 50, \quad C: 90 + 90`, why: <>B saves 960 on itself, and 60 more on the grand total. None of them gets near 1,600.</> },
+          parts={[
+            {
+              title: <>The best first choice</>,
+              steps: [
+                { do: <>A stored grouping can answer every question that needs only some of its columns. AC can answer AC, A, C and “nothing”: 4 questions.</> },
+                { do: <>Each of them now reads 100 rows instead of 1,000. So AC saves</>, math: r`4 \cdot (1000 - 100) = 3600` },
+                { do: <>Do the same for the other two pairs.</>, math: r`\begin{aligned}\text{BC:}\quad 4 \cdot (1000 - 200) &= 3200\\ \text{AB:}\quad 4 \cdot (1000 - 800) &= 800\end{aligned}` },
+                { do: <>A single column answers only itself and “nothing”: 2 questions.</>, math: r`\begin{aligned}\text{A:}\quad 2 \cdot (1000 - 50) &= 1900\\ \text{B:}\quad 2 \cdot (1000 - 40) &= 1920\\ \text{C:}\quad 2 \cdot (1000 - 10) &= 1980\end{aligned}` },
+              ],
+              so: <>AC saves the most: 3,600</>,
+            },
+            {
+              title: <>The best second choice</>,
+              steps: [
+                { do: <>Now AC, A, C and “nothing” already read only 100 rows. What does BC still help with? BC and B, which read 1,000 each.</>, math: r`2 \cdot (1000 - 200) = 1600` },
+                { do: <>AB still helps with AB and B. A smaller one helps with itself, and a little with “nothing”.</>, math: r`\begin{aligned}\text{AB:}\quad 2 \cdot (1000 - 800) &= 400\\ \text{B:}\quad (1000 - 40) + (100 - 40) &= 1020\\ \text{A:}\quad (100 - 50) + (100 - 50) &= 100\\ \text{C:}\quad (100 - 10) + (100 - 10) &= 180\end{aligned}` },
+              ],
+              so: <>BC saves the most: 1,600</>,
+            },
+            {
+              title: <>All eight questions in the end</>,
+              steps: [
+                { do: <>At the start they read 8 times 1,000 rows. Take away both savings.</>, math: r`8000 - 3600 - 1600 = 2800` },
+              ],
+              so: <>2,800 rows</>,
+            },
           ]}
           answer={<>AC saves 3,600, then BC saves 1,600. All eight questions together read <M>{r`8000 - 3600 - 1600 = 2800`}</M> rows.</>}
           check={<>One by one: ABC and AB read 1,000 each. AC, A, C and nothing read 100 each. BC and B read 200 each. <M>{r`2000 + 400 + 400 = 2800`}</M>.</>}
@@ -264,36 +321,51 @@ export default function CubesPage() {
   );
 }
 
-const codeCube = `from itertools import combinations, product
+const codeCube = `from itertools import product
 
-def cube(rows, n):
-    "all 2^n groupings of (values, number) rows; '*' stands for 'all'"
-    out = {}
-    for k in range(n + 1):
-        for keep in combinations(range(n), k):
-            for values, number in rows:
-                key = tuple(v if i in keep else "*" for i, v in enumerate(values))
-                out[key] = out.get(key, 0) + number
-    return out
+def cube(rows):
+    "every row counts in 8 groupings: each value is kept, or replaced by a *"
+    totals = {}
+    for (a, b, c) in rows:
+        for first in [a, "*"]:
+            for second in [b, "*"]:
+                for third in [c, "*"]:
+                    key = (first, second, third)
+                    totals[key] = totals.get(key, 0) + 1
+    return totals
 
-full = [(key, 1) for key in product("ABCD", "xyz", "12")]            # 4 * 3 * 2 = 24 rows
-thin = [((i % 23, i * 5 % 19, i * 7 % 17), 1) for i in range(24)]    # 24 rows, large dimensions
-for name, rows in (("full", full), ("thin", thin)):
-    c = cube(rows, 3)
-    print(f"{name}: {len(rows)} rows, cube {len(c)} rows, grand total {c['*', '*', '*']}")
+full = list(product("ABCD", "xyz", "12"))                          # 4 * 3 * 2 rows
+thin = [(i % 23, i * 5 % 19, i * 7 % 17) for i in range(24)]       # 24 rows, spread out
+print("full:", len(full), "rows, and the cube has", len(cube(full)))
+print("thin:", len(thin), "rows, and the cube has", len(cube(thin)))
 
+# rows in each grouping of a sales table by product, shop and day
 size = {"PSD": 6000, "PS": 200, "PD": 600, "SD": 300, "P": 20, "S": 10, "D": 30, "": 1}
-stored = ["PSD"]
-reads = lambda stored: sum(min(size[s] for s in stored if set(g) <= set(s)) for g in size)
-print("only the base:", reads(stored))
-for _ in range(3):
-    best = min((g for g in size if g not in stored), key=lambda g: reads(stored + [g]))
-    stored.append(best)
-    print("also store", best, "->", reads(stored))`;
 
-const outCube = `full: 24 rows, cube 60 rows, grand total 24
-thin: 24 rows, cube 156 rows, grand total 24
-only the base: 48000
+def rows_to_read(stored):
+    "answer each of the 8 groupings once, from the smallest stored table that can do it"
+    total = 0
+    for wanted in size:
+        useful = [size[s] for s in stored if set(wanted) <= set(s)]
+        total = total + min(useful)
+    return total
+
+stored = ["PSD"]
+print("only the base table:", rows_to_read(stored))
+for step in range(3):
+    best = None
+    fewest = rows_to_read(stored)
+    for candidate in size:                    # try each one, and keep the best
+        rows = rows_to_read(stored + [candidate])
+        if rows < fewest:
+            best = candidate
+            fewest = rows
+    stored.append(best)
+    print("also store", best, "->", fewest)`;
+
+const outCube = `full: 24 rows, and the cube has 60
+thin: 24 rows, and the cube has 156
+only the base table: 48000
 also store PS -> 24800
 also store SD -> 13400
 also store PD -> 8000`;

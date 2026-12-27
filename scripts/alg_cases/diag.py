@@ -119,9 +119,9 @@ def compute():
     assert lab[0] == text[0] and lab[2] * M([2, -2]) == R(3, 5) * M([2, -2]) and lab[3] * M([-3, 2]) - M([-3, 2]) == M([1, 0])
 
     # --- worked examples ---
-    A, P, D, Pi, PD5, P5, last = ex(1)[:7]
+    A, P, D, Pi, PD5, last = ex(1)[:6]
     out["d-w1"] = list(power(A, 5))
-    assert A * P == P * D and P * Pi == I(2) and P * power(D, 5) == PD5 and P5 == last == power(A, 5) and last.trace() == 244 == 3 ** 5 + 1
+    assert A * P == P * D and P * Pi == I(2) and P * power(D, 5) == PD5 and last == power(A, 5) and last.trace() == 244 == 3 ** 5 + 1
     A = ex(2)[0]
     good = [v for v in range(-20, 21) if enough(A.subs(k, v))]
     other = {dirs(A.subs(k, v), 2) for v in range(-20, 21) if v not in good}
@@ -135,7 +135,7 @@ def compute():
     out["d-w3"] = [far[0], (power(A, 3) * rain)[0]]
     assert values(A) == [R(1, 2), 1] and far == M([R(4, 5), R(1, 5)]) and [(power(A, n) * rain)[0] for n in (1, 2, 3)] == [R(2, 5), R(3, 5), R(7, 10)]
     assert A * M([-1, 1]) == R(1, 2) * M([-1, 1]) and abs(float((power(A, 60) * rain)[0]) - .8) < 1e-12
-    A, NN, last = ex(4)[:3]
+    A, NN, last = ex(4)[0], ex(4)[1], ex(4)[-1]
     out["d-w4"] = list(power(A, 100))
     assert NN == A - I(2) and NN * NN == sp.zeros(2) and values(A) == [1, 1] and not enough(A) and last == power(A, 100) and det(last) == 1
 

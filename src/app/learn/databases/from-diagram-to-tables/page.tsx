@@ -5,12 +5,14 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { Snippet } from "@/components/Snippet";
 import { Practice } from "@/components/Practice";
 import { ErDraw, Outline, RowTable, Tables } from "@/components/dbDraw";
 import { DiagramToTablesLab } from "@/components/labs/DiagramToTablesLab";
 import { DATABASE_SETUP } from "@/lib/runtimeSetup";
 import { TABLE_PROBLEMS } from "@/content/databases/tables";
 
+const r = String.raw;
 export const metadata = {
   title: "From diagram to tables — Manifold",
   description:
@@ -151,10 +153,10 @@ export default function DiagramToTablesPage() {
           read={<>Three entity sets, one multivalued attribute and two relationships.</>}
           plan={<>Rectangles first. Then the double oval. Then ask for the key of each relationship.</>}
           steps={[
-            { why: <>Book, Author and Member: 3 tables.</> },
-            { why: <>Phones: a table with <code>member</code> and <code>number</code>. That&rsquo;s 4, and 1 foreign key.</> },
-            { why: <>Writes is many-to-many: a table of its own with 2 foreign keys. That&rsquo;s 5, and 3 foreign keys.</> },
-            { why: <>Borrows is one-to-many: a column <code>member</code> in Book, empty while the book is on the shelf. No new table, and the 4th foreign key.</> },
+            { do: <>Start with the entity sets. Each of them gets a table: Book, Author and Member.</>, why: <>Tables: 3. Foreign keys: 0.</> },
+            { do: <>Then the attribute with several values. One cell can’t hold several phone numbers, so they get a table of their own, <code>Phone(member, number)</code>. The column <code>member</code> points at Member.</>, why: <>Tables: 4. Foreign keys: 1.</> },
+            { do: <>“Writes” is many-to-many: a book has several authors, and an author several books. A column in Book has room for one author only. So it needs a table, <code>Writes(book, author)</code>, that points at both.</>, why: <>Tables: 5. Foreign keys: 3.</> },
+            { do: <>“Borrows” is one-to-many: a book is with one member at most. So one column <code>member</code> in Book is enough. It’s empty while the book is on the shelf, and that’s allowed here.</>, why: <>Tables: still 5. Foreign keys: 4.</> },
           ]}
           answer={<>5 tables and 4 foreign keys.</>}
           check={<>Every line of the diagram between a table and another one shows up as one arrow: phone to member, writes to book, writes to author, book to member.</>}
@@ -171,9 +173,22 @@ export default function DiagramToTablesPage() {
             Employee? With a column <code>employee</code> in Car?</>}
           read={<>One-to-one, total for Car and partial for Employee.</>}
           plan={<>Count the rows that have no partner.</>}
-          steps={[
-            { why: <>In Employee: 100 rows and only 20 cars, so 80 cells stay empty.</> },
-            { why: <>In Car: 20 rows, and each has its employee. None is empty.</> },
+          parts={[
+            {
+              title: <>A column “car” in Employee</>,
+              steps: [
+                { do: <>The table Employee has a row for each employee, so 100 rows. Each row now has a cell for the car.</> },
+                { do: <>Only 20 of these cells get filled, one for each car.</>, math: r`100 - 20 = 80` },
+              ],
+              so: <>80 empty cells</>,
+            },
+            {
+              title: <>A column “employee” in Car</>,
+              steps: [
+                { do: <>The table Car has 20 rows. Every car is assigned to somebody, so every cell gets filled.</>, math: r`20 - 20 = 0` },
+              ],
+              so: <>0 empty cells</>,
+            },
           ]}
           answer={<>80 and 0.</>}
           check={<>Both designs hold the same 20 links. One of them stores 80 blanks as well.</>}
@@ -190,9 +205,10 @@ export default function DiagramToTablesPage() {
           read={<>You start with three tables: A, B and the relationship R.</>}
           plan={<>All three have a common key. Merge two of them whenever each row of both has a partner.</>}
           steps={[
-            { why: <>Both total: every A has its R and its B. Merge all three into 1.</> },
-            { why: <>Only A total: R fits into A. Some B has no partner, so B stays apart. That&rsquo;s 2.</> },
-            { why: <>Neither: R fits neither into A nor into B without blanks. That leaves 3.</> },
+            { do: <>You start with three tables: A, B, and R for the links. You may merge two of them if every row finds a partner in the other. Otherwise the merged table gets empty cells.</> },
+            { do: <><strong>Both sides total.</strong> Every A has a link, and every link has a B. So each row of A gets its link and its B beside it, and nothing stays empty. All three become one table.</>, why: <>1 table</> },
+            { do: <><strong>Only A is total.</strong> Every A has a link, so R fits into A. But some B has no link. In a common table its row would have empty cells, so B stays apart.</>, why: <>2 tables</> },
+            { do: <><strong>Neither is total.</strong> Some A has no link, so R doesn’t fit into A. Some B has none either, so it doesn’t fit into B. All three stay.</>, why: <>3 tables</> },
           ]}
           answer={<>1, 2 and 3.</>}
           check={<>With empty cells allowed, the three numbers would be 1, 1 and 2, as in the table above.</>}
@@ -209,9 +225,9 @@ export default function DiagramToTablesPage() {
           read={<>One table for each box, then only the lower boxes, then all in one.</>}
           plan={<>Write the outlines and count.</>}
           steps={[
-            { why: <><code>Person(id, name)</code>, <code>Student(id, course)</code>, <code>Teacher(id, salary)</code>: 3.</> },
-            { why: <><code>Student(id, name, course)</code>, <code>Teacher(id, name, salary)</code>: 2.</> },
-            { why: <><code>Person(id, name, kind, course, salary)</code>: 1.</> },
+            { do: <><strong>One table for each box.</strong> Student and Teacher only hold what’s new, and the <code>id</code> leads back to Person.</>, why: <><Snippet>{"Person(id, name)\nStudent(id, course)\nTeacher(id, salary)"}</Snippet>3 tables</> },
+            { do: <><strong>Only the lower boxes.</strong> There’s no Person, so each table has to repeat the name.</>, why: <><Snippet>{"Student(id, name, course)\nTeacher(id, name, salary)"}</Snippet>2 tables</> },
+            { do: <><strong>All in one.</strong> One table has every column, and <code>kind</code> says what somebody is. A student’s salary stays empty.</>, why: <><Snippet>{"Person(id, name, kind, course, salary)"}</Snippet>1 table</> },
           ]}
           answer={<>3, 2 and 1.</>}
           check={<>Send a person who&rsquo;s neither through each. The first and the third can store them, and the second can&rsquo;t. So the second needs a total specialisation.</>}

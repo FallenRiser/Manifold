@@ -136,9 +136,14 @@ export default function BinomialPage() {
             </tbody>
           </table>
         </div>
+        <p>
+          Two questions for the computer. How likely is it to get exactly half heads? And does it matter whether you put a part back before you take the next?
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeBinom} />
         <CodeOutput>{outBinom}</CodeOutput>
-        <p>Same mean on both sides of the last comparison. The handful taken without putting back is less spread out.</p>
+        <p>
+          Exactly half heads gets less likely, the more you flip. And both ways of taking parts have the same mean. But without putting back, the number is less spread out: 0.56 against 0.72.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -151,10 +156,30 @@ export default function BinomialPage() {
             At least 4? And what is the variance of the number right?</>}
           read={<>A fixed 5 tries, each right or wrong, the same chance, independent. Binomial.</>}
           plan={<>One formula for exactly 4. &ldquo;At least 4&rdquo; adds only one more term, so the direct way is the short one.</>}
-          steps={[
-            { math: r`P(X = 4) = \binom54 (0.8)^4 (0.2) = 5 \times 0.4096 \times 0.2 = 0.4096`, why: <>Five orders: the one mistake can be anywhere.</> },
-            { math: r`P(X \ge 4) = 0.4096 + 0.8^5 = 0.4096 + 0.3277 = 0.7373`, why: <>Add the chance that all five are right.</> },
-            { math: r`\operatorname{Var}(X) = 5 \times 0.8 \times 0.2 = 0.8`, why: <>No need for the bars.</> },
+          parts={[
+            {
+              title: <>Exactly 4 right</>,
+              steps: [
+                { do: <>One way is: right, right, right, right, wrong. The cases are independent, so multiply.</>, math: r`0.8^4 \times 0.2 = 0.4096 \times 0.2 = 0.08192` },
+                { do: <>The wrong one can be any of the 5 cases. So there are 5 such orders, each just as likely.</>, math: r`\binom54 \times 0.08192 = 5 \times 0.08192 = 0.4096` },
+              ],
+              so: <>0.4096</>,
+            },
+            {
+              title: <>At least 4 right</>,
+              steps: [
+                { do: <>That’s exactly 4, or all 5.</>, math: r`P(X = 5) = 0.8^5 = 0.3277` },
+                { do: <>Add the two.</>, math: r`0.4096 + 0.3277 = 0.7373` },
+              ],
+              so: <>0.7373</>,
+            },
+            {
+              title: <>The variance</>,
+              steps: [
+                { do: <>For a binomial there’s a formula with <M>{r`n = 5`}</M> and <M>{r`p = 0.8`}</M>.</>, math: r`np(1 - p) = 5 \times 0.8 \times 0.2 = 0.8` },
+              ],
+              so: <>0.8</>,
+            },
           ]}
           answer={<>0.4096, 0.7373 and 0.8.</>}
           check={<>The mean is 4, and <M>{r`(n+1)p = 4.8`}</M> puts the peak at 4. A probability of 41% for the peak of a short list is
@@ -171,9 +196,25 @@ export default function BinomialPage() {
             part back before taking the next?</>}
           read={<>The same words, but in the first case the box remembers.</>}
           plan={<>Without putting back, count sets of 3. With putting back, it&rsquo;s binomial with <M>{r`p = 0.4`}</M>.</>}
-          steps={[
-            { math: r`\frac{\binom42 \binom61}{\binom{10}3} = \frac{6 \times 6}{120} = 0.3`, why: <>Two of the 4 faulty, one of the 6 good.</> },
-            { math: r`\binom32 (0.4)^2(0.6) = 3 \times 0.096 = 0.288`, why: <>Now every draw sees the same box.</> },
+          parts={[
+            {
+              title: <>Without putting back</>,
+              steps: [
+                { do: <>You take a set of 3 out of 10 parts. Count all these sets.</>, math: r`\binom{10}{3} = \frac{10 \times 9 \times 8}{6} = 120` },
+                { do: <>Now count the ones you want. They hold 2 of the 4 faulty parts, and 1 of the 6 good ones.</>, math: r`\binom42 = 6, \qquad \binom61 = 6` },
+                { do: <>Any faulty pair goes with any good part, so multiply. Then divide by all sets.</>, math: r`\frac{6 \times 6}{120} = \frac{36}{120} = 0.3` },
+              ],
+              so: <>0.3</>,
+            },
+            {
+              title: <>With putting back</>,
+              steps: [
+                { do: <>Now every draw sees the same box, with 4 faulty parts out of 10. So it’s binomial with 3 tries and <M>{r`p = 0.4`}</M>.</> },
+                { do: <>One order is faulty, faulty, good.</>, math: r`0.4 \times 0.4 \times 0.6 = 0.096` },
+                { do: <>The good one can come first, second or third.</>, math: r`3 \times 0.096 = 0.288` },
+              ],
+              so: <>0.288</>,
+            },
           ]}
           answer={<>0.3 without, 0.288 with.</>}
           check={<>One draw at a time without putting back: <M>{r`3 \times \tfrac{4}{10} \cdot \tfrac39 \cdot \tfrac68 = 0.3`}</M>. The three orders come
@@ -190,9 +231,23 @@ export default function BinomialPage() {
           given={<>Each visitor signs up with probability 0.3. What is the most likely number of sign-ups among 20 visitors? Among 19?</>}
           read={<>The peak of two binomials. No probabilities are asked for.</>}
           plan={<>Use the comparison of neighbours. Watch for a whole number.</>}
-          steps={[
-            { math: r`n = 20: \quad 21 \times 0.3 = 6.3 \;\Rightarrow\; 6`, why: <>The bars rise up to 6 and fall afterwards.</> },
-            { math: r`n = 19: \quad 20 \times 0.3 = 6 \;\Rightarrow\; 5 \text{ and } 6 \text{ tie}`, why: <>At <M>{r`k + 1 = (n+1)p`}</M> the neighbours are equal.</> },
+          parts={[
+            {
+              title: <>20 visitors</>,
+              steps: [
+                { do: <>The peak is <M>{r`(n + 1)p`}</M>, rounded down.</>, math: r`(20 + 1) \times 0.3 = 6.3` },
+                { do: <>Round down.</> },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>19 visitors</>,
+              steps: [
+                { do: <>Again <M>{r`(n + 1)p`}</M>.</>, math: r`(19 + 1) \times 0.3 = 6` },
+                { do: <>This time it’s a whole number. Then that value and the one below it are equally likely.</> },
+              ],
+              so: <>5 and 6 tie</>,
+            },
           ]}
           answer={<>6 for 20 visitors. For 19, both 5 and 6.</>}
           check={<>For 19: <M>{r`\frac{P(6)}{P(5)} = \frac{14}{6} \cdot \frac{0.3}{0.7} = 1`}</M>.</>}
@@ -209,10 +264,32 @@ export default function BinomialPage() {
           read={<>The number of calls isn&rsquo;t fixed, so this isn&rsquo;t binomial. But the first seven calls are.</>}
           plan={<>&ldquo;Call 4 or later&rdquo; says that three calls failed. &ldquo;Third on call 8&rdquo; says two successes in seven calls, then
             one more.</>}
-          steps={[
-            { math: r`P(T > 3) = 0.8^3 = 0.512`, why: <>Nothing after the first three calls matters.</> },
-            { math: r`\binom72 (0.2)^2 (0.8)^5 \times 0.2 = 21 \times 0.04 \times 0.32768 \times 0.2 = 0.0551`, why: <>Call 8 itself has to be a success.</> },
-            { math: r`\frac1{0.2} \times 3 = 15`, why: <>Three waits, one after another, 5 calls each. Averages add.</> },
+          parts={[
+            {
+              title: <>The first success comes on call 4 or later</>,
+              steps: [
+                { do: <>That means that calls 1, 2 and 3 all fail. What happens later plays no part.</>, math: r`0.8 \times 0.8 \times 0.8 = 0.512` },
+              ],
+              so: <>0.512</>,
+            },
+            {
+              title: <>The third success comes exactly on call 8</>,
+              steps: [
+                { do: <>Then call 8 is a success, and the 7 calls before it contain exactly 2 successes.</> },
+                { do: <>Choose which 2 of the 7 calls work.</>, math: r`\binom72 = \frac{7 \times 6}{2} = 21` },
+                { do: <>Each such pattern has 2 successes and 5 failures.</>, math: r`21 \times 0.2^2 \times 0.8^5 = 21 \times 0.04 \times 0.32768 = 0.27525` },
+                { do: <>Multiply by the chance that call 8 works.</>, math: r`0.27525 \times 0.2 = 0.0551` },
+              ],
+              so: <>0.0551</>,
+            },
+            {
+              title: <>The expected number of calls</>,
+              steps: [
+                { do: <>Waiting for one success takes <M>{r`\tfrac1p`}</M> calls on average.</>, math: r`\frac{1}{0.2} = 5` },
+                { do: <>You wait three times, one after the other. Averages add.</>, math: r`5 + 5 + 5 = 15` },
+              ],
+              so: <>15 calls</>,
+            },
           ]}
           answer={<>0.512, 0.0551 and 15 calls.</>}
           check={<>The mean of 15 is well past 8, so a small probability at 8 is right.</>}
@@ -260,23 +337,35 @@ export default function BinomialPage() {
   );
 }
 
-const codeBinom = `def binom(n, p, k):
+const codeBinom = `def binomial(n, p, k):
     return math.comb(n, k) * p**k * (1 - p)**(n - k)
 
-for n in (10, 100, 1000):
-    print(f"{n:5} flips, exactly half heads: {binom(n, 0.5, n // 2):.4f}")
+print("exactly half heads")
+for flips in [10, 100, 1000]:
+    print("  ", flips, "flips:", round(binomial(flips, 0.5, flips // 2), 4))
 
-def mean_var(chances):
-    m = sum(k * c for k, c in enumerate(chances))
-    return round(m, 4), round(sum(k * k * c for k, c in enumerate(chances)) - m * m, 4)
+def mean_and_variance(chances):
+    "chances[k] is the chance of the value k"
+    mean = 0
+    mean_of_squares = 0
+    for k in range(len(chances)):
+        mean = mean + k * chances[k]
+        mean_of_squares = mean_of_squares + k**2 * chances[k]
+    return round(mean, 4), round(mean_of_squares - mean**2, 4)
 
-back = [binom(3, 0.4, k) for k in range(4)]
-keep = [math.comb(4, k) * math.comb(6, 3 - k) / math.comb(10, 3) for k in range(4)]
-print("3 parts, put back:     mean and variance", mean_var(back))
-print("3 parts, not put back: mean and variance", mean_var(keep))`;
+# a box holds 10 parts, 4 of them faulty. You take 3.
+put_back = []
+not_put_back = []
+for k in range(4):                     # k faulty ones among your 3
+    put_back.append(binomial(3, 0.4, k))
+    not_put_back.append(math.comb(4, k) * math.comb(6, 3 - k) / math.comb(10, 3))
 
-const outBinom = `   10 flips, exactly half heads: 0.2461
-  100 flips, exactly half heads: 0.0796
- 1000 flips, exactly half heads: 0.0252
-3 parts, put back:     mean and variance (1.2, 0.72)
-3 parts, not put back: mean and variance (1.2, 0.56)`;
+print("mean and variance, put back:    ", mean_and_variance(put_back))
+print("mean and variance, not put back:", mean_and_variance(not_put_back))`;
+
+const outBinom = `exactly half heads
+   10 flips: 0.2461
+   100 flips: 0.0796
+   1000 flips: 0.0252
+mean and variance, put back:     (1.2, 0.72)
+mean and variance, not put back: (1.2, 0.56)`;

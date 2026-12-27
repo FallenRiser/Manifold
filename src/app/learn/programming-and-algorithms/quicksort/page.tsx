@@ -160,10 +160,11 @@ export default function QuicksortPage() {
           read={<>One pass, not a full sort. The pivot is 5.</>}
           plan={<>Go left to right looking only for items smaller than 5. Each one changes places with the first item that isn&rsquo;t. Put the pivot in last.</>}
           steps={[
-            { math: r`\underline{7}\ \mathbf 2\ 9\ 4\ 8\ 1\ 5 \;\to\; 2\ 7\ 9\ 4\ 8\ 1\ 5`, why: <>2 is small. The first big one is 7.</> },
-            { math: r`2\ \underline{7}\ 9\ \mathbf 4\ 8\ 1\ 5 \;\to\; 2\ 4\ 9\ 7\ 8\ 1\ 5`, why: <>4 is small. The first big one is still 7.</> },
-            { math: r`2\ 4\ \underline{9}\ 7\ 8\ \mathbf 1\ 5 \;\to\; 2\ 4\ 1\ 7\ 8\ 9\ 5`, why: <>1 is small. Now 9 is first in line.</> },
-            { math: r`2\ 4\ 1\ \underline{7}\ 8\ 9\ \mathbf 5 \;\to\; 2\ 4\ 1\ \mathbf 5\ 8\ 9\ 7`, why: <>The pivot takes the place of the first big one.</> },
+            { do: <>The pivot is the last number, 5. Go through the others from left to right. When you meet one smaller than 5, swap it with the first number that isn’t smaller.</> },
+            { do: <>7 isn’t smaller. 2 is. The first one that isn’t smaller is the 7.</>, math: r`7\;2\;9\;4\;8\;1\;5 \;\to\; 2\;7\;9\;4\;8\;1\;5` },
+            { do: <>9 isn’t smaller. 4 is. The first one that isn’t smaller is still the 7.</>, math: r`2\;7\;9\;4\;8\;1\;5 \;\to\; 2\;4\;9\;7\;8\;1\;5` },
+            { do: <>8 isn’t smaller. 1 is. Now the 9 is the first one that isn’t smaller.</>, math: r`2\;4\;9\;7\;8\;1\;5 \;\to\; 2\;4\;1\;7\;8\;9\;5` },
+            { do: <>At last, swap the pivot with the first one that isn’t smaller, the 7.</>, math: r`2\;4\;1\;7\;8\;9\;5 \;\to\; 2\;4\;1\;5\;8\;9\;7` },
           ]}
           answer={<>2 4 1 5 8 9 7.</>}
           check={<>Everything before the 5 is smaller and everything after is bigger. Three items are smaller than 5, so it belongs in the fourth place, and it&rsquo;s
@@ -182,9 +183,8 @@ export default function QuicksortPage() {
           plan={<>The tempting route is to count the items that are in their sorted place. That&rsquo;s five of them: 2, 4, 6, 7 and 9. But the pivot also splits the
             others, so test both sides.</>}
           steps={[
-            { why: <><strong>Left to right</strong>, items bigger than everything before them: 3, 4, 8, 9.</> },
-            { why: <><strong>Right to left</strong>, items smaller than everything after them: 9, 5, 4, 1.</> },
-            { why: <>On both lists: 4 and 9.</> },
+            { do: <>After a partition, everything on the left of the pivot is smaller, and everything on the right is larger. So test every number for both.</>, math: r`\begin{array}{r|ccccccccc} \text{number} & 3 & 2 & 1 & 4 & 8 & 6 & 7 & 5 & 9 \\ \hline \text{all before it smaller?} & \text{yes} & \text{no} & \text{no} & \text{yes} & \text{yes} & \text{no} & \text{no} & \text{no} & \text{yes} \\ \text{all after it larger?} & \text{no} & \text{no} & \text{yes} & \text{yes} & \text{no} & \text{no} & \text{no} & \text{yes} & \text{yes} \end{array}` },
+            { do: <>Only 4 and 9 have a yes in both rows.</> },
           ]}
           answer={<>2.</>}
           check={<>Look at the 6. It&rsquo;s in place six, where it belongs, but 8 stands to its left. If 6 had been the pivot, 8 would have gone to the right.</>}
@@ -200,9 +200,11 @@ export default function QuicksortPage() {
           read={<>Quickselect with the last item as pivot. <code>looks</code> counts <code>len(v) - 1</code> for every pass.</>}
           plan={<>Follow only the calls that happen. Each time, note the pivot, how many are smaller, and what <code>k</code> becomes.</>}
           steps={[
-            { why: <>Pivot 6, 6 comparisons. Smaller: 3, 1, 2. We want number 3 of those, so go left with <code>k = 3</code>.</> },
-            { why: <>Pivot 2, 2 comparisons. Smaller: only 1. So 2 is second smallest, and we want the first of what&rsquo;s right: <code>k = 3 - 1 - 1 = 1</code>.</> },
-            { why: <>The list is just 3, with no comparisons. It&rsquo;s the answer.</> },
+            { do: <><code>kth(v, k)</code> looks for the <code>k</code>-th smallest number. The last one is the pivot, and all others are compared with it.</> },
+            { do: <><strong>First call:</strong> the third smallest of 9 3 7 1 8 2 6. The pivot is 6, and there are 6 comparisons.</>, math: r`\text{smaller: } 3, 1, 2 \qquad \text{the rest: } 9, 7, 8`, why: <>Three are smaller, so the third smallest is among them. Go on with 3 1 2 and k = 3.</> },
+            { do: <><strong>Second call:</strong> the third smallest of 3 1 2. The pivot is 2, and there are 2 comparisons.</>, math: r`\text{smaller: } 1 \qquad \text{the rest: } 3`, why: <>1 and the pivot 2 are the two smallest. So take the first of the rest: k = 3 − 2 = 1.</> },
+            { do: <><strong>Third call:</strong> the smallest of the single number 3. No comparison is needed.</> },
+            { do: <>Add the comparisons.</>, math: r`6 + 2 + 0 = 8` },
           ]}
           answer={<>3, after 8 comparisons.</>}
           check={<>In order the numbers are 1, 2, 3, 6, 7, 8, 9, and the third is 3.</>}
@@ -217,10 +219,25 @@ export default function QuicksortPage() {
           given={<>Quicksort runs on a list in random order. How many comparisons does it make on average for 3 items? And for 4?</>}
           read={<>The average over all orders. So each place for the pivot is equally likely.</>}
           plan={<>Build up <M>{r`A(0), A(1), A(2), \ldots`}</M>. Each is the cost of the pass, plus the average of what the two parts cost.</>}
-          steps={[
-            { math: r`A(0) = A(1) = 0, \qquad A(2) = 1`, why: <>Nothing to compare, then a single pair.</> },
-            { math: r`A(3) = 2 + \tfrac23\bigl(A(0) + A(1) + A(2)\bigr) = 2 + \tfrac23 = \tfrac83`, why: <>The pass costs 2. The smaller parts have sizes (0, 2), (1, 1) or (2, 0).</> },
-            { math: r`A(4) = 3 + \tfrac24\bigl(0 + 0 + 1 + \tfrac83\bigr) = 3 + \tfrac{11}6 = \tfrac{29}6`, why: <>The same rule, one size up.</> },
+          parts={[
+            {
+              title: <>Three items</>,
+              steps: [
+                { do: <>Call the average for <M>{r`n`}</M> items <M>{r`A(n)`}</M>. With no item or one item there’s nothing to do, and two items take one comparison.</>, math: r`A(0) = 0, \qquad A(1) = 0, \qquad A(2) = 1` },
+                { do: <>With three items, the first pass compares the other two with the pivot: 2 comparisons.</> },
+                { do: <>The pivot is the smallest, the middle or the largest, each with chance <M>{r`\tfrac13`}</M>. What’s left are parts of the sizes 0 and 2, or 1 and 1, or 2 and 0.</>, math: r`\begin{aligned}\text{smallest:}\quad A(0) + A(2) &= 1\\ \text{middle:}\quad A(1) + A(1) &= 0\\ \text{largest:}\quad A(2) + A(0) &= 1\end{aligned}` },
+                { do: <>Take the average of these three, and add the first pass.</>, math: r`A(3) = 2 + \frac{1 + 0 + 1}{3} = \frac83` },
+              ],
+              so: <><M>{r`\tfrac83 \approx 2.67`}</M></>,
+            },
+            {
+              title: <>Four items</>,
+              steps: [
+                { do: <>The first pass takes 3 comparisons. The parts are now 0 and 3, 1 and 2, 2 and 1, or 3 and 0.</>, math: r`\begin{aligned}A(0) + A(3) &= \tfrac83\\ A(1) + A(2) &= 1\\ A(2) + A(1) &= 1\\ A(3) + A(0) &= \tfrac83\end{aligned}` },
+                { do: <>Average the four, and add the first pass.</>, math: r`A(4) = 3 + \frac{\tfrac83 + 1 + 1 + \tfrac83}{4} = 3 + \frac{11}{6} = \frac{29}{6}` },
+              ],
+              so: <><M>{r`\tfrac{29}{6} \approx 4.83`}</M></>,
+            },
           ]}
           answer={<><M>{r`8/3`}</M> and <M>{r`29/6`}</M>, about 2.67 and 4.83.</>}
           check={<>For 3 items: a third of the time the pivot is the middle value and 2 comparisons are enough. Otherwise it takes 3. So{" "}

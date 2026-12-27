@@ -140,9 +140,11 @@ a.deposit(50)`}</Snippet>
           read={<><code>n</code> belongs to each object. <code>made</code> belongs to the class.</>}
           plan={<>Three columns: a, b and the class. Since <code>up</code> returns <code>self</code>, calls can be strung together.</>}
           steps={[
-            { why: <>Making a and b sets their <code>n</code> to 5 and 10, and adds 1 to <code>Counter.made</code> twice.</> },
-            { why: <><code>a.up().up(3)</code>: 5, 6, 9. The first call hands back a itself, so the second works on the same object.</> },
-            { why: <><code>b.up()</code>: 11.</> },
+            { do: <>Making the two objects runs <code>__init__</code> twice. Each time, <code>n</code> is set for that object, and the class counts one more.</>, why: <><Snippet>{"a, b = Counter(5), Counter(10)     # a.n = 5   b.n = 10   made = 2"}</Snippet></> },
+            { do: <><code>a.up().up(3)</code> starts with <code>a.up()</code>. No value is given, so <code>k</code> is 1.</>, why: <><Snippet>{"a.up()                             # a.n = 6"}</Snippet></> },
+            { do: <>It returns <code>self</code>, and that’s <code>a</code> again. So <code>.up(3)</code> works on the same object.</>, why: <><Snippet>{"  .up(3)                           # a.n = 9"}</Snippet></> },
+            { do: <>The last call changes the other object.</>, why: <><Snippet>{"b.up()                             # b.n = 11"}</Snippet></> },
+            { do: <>It prints <code>a.n</code>, <code>b.n</code> and <code>Counter.made</code>: 9, 11 and 2.</> },
           ]}
           answer={<>9, 11 and 2.</>}
           check={<>The class was called twice, so <code>made</code> is 2, however often <code>up</code> was used.</>}
@@ -157,10 +159,24 @@ a.deposit(50)`}</Snippet>
           given={<>What five numbers are printed? <Snippet>{w2}</Snippet></>}
           read={<>Both <code>members</code> and <code>size</code> are written in the class. They behave differently.</>}
           plan={<>For each line of <code>add</code>, ask: does it write to <code>self.something</code>, or only read it?</>}
-          steps={[
-            { why: <><code>self.members.append(x)</code> only reads the name. Nobody has a private <code>members</code>, so all three people go into the one list.</> },
-            { why: <><code>self.size += 1</code> writes. The first time it reads 0 from the class and stores 1 in the object.</> },
-            { why: <>a has been used twice and b once. <code>Team.size</code> has never been written to.</> },
+          parts={[
+            {
+              title: <>The list <code>members</code></>,
+              steps: [
+                { do: <>It’s written in the class, so there’s one list for everybody. <code>self.members.append(x)</code> only <em>reads</em> the name <code>members</code>, and finds that list.</> },
+                { do: <>All three calls put a name into the same list: Ana, Bo and Cy.</> },
+              ],
+              so: <><code>len(a.members)</code> and <code>len(b.members)</code> are both 3.</>,
+            },
+            {
+              title: <>The number <code>size</code></>,
+              steps: [
+                { do: <><code>self.size += 1</code> means <code>self.size = self.size + 1</code>. The right side reads 0 from the class. The left side then <em>writes</em> into the object.</> },
+                { do: <>So from the first call on, each object has a <code>size</code> of its own. <code>a</code> was used twice, and <code>b</code> once.</> },
+                { do: <>Nobody has written to the class itself.</> },
+              ],
+              so: <><code>Team.size</code> is still 0.</>,
+            },
           ]}
           answer={<>3 3 2 1 0.</>}
           check={<>The sizes add to 3, the number of people. Only the lists are wrong for a team of its own.</>}
@@ -175,10 +191,23 @@ a.deposit(50)`}</Snippet>
           given={<>What two numbers are printed? <Snippet>{w3}</Snippet></>}
           read={<><code>g</code> is written only in <code>A</code>, and it calls <code>self.f()</code>.</>}
           plan={<>For each call, write down what kind of object <code>self</code> is. Then search from there.</>}
-          steps={[
-            { why: <><code>A().g()</code>: self is an A. Its <code>f</code> gives 1, so 10.</> },
-            { why: <><code>B().g()</code>: <code>g</code> is found in A, but self is a B. So <code>self.f()</code> finds B&rsquo;s version.</> },
-            { why: <>That one gives <M>{r`2 + 1 = 3`}</M>, using <code>super().f()</code> for the 1. So 30.</> },
+          parts={[
+            {
+              title: <>A().g()</>,
+              steps: [
+                { do: <>The object is an A. Its <code>g</code> asks for <code>self.f()</code>, and that’s the <code>f</code> of A. It returns 1.</>, math: r`10 \cdot 1 = 10` },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>B().g()</>,
+              steps: [
+                { do: <>B has no <code>g</code> of its own, so Python takes the one from A. But the object is still a B.</> },
+                { do: <>So <code>self.f()</code> starts looking in B, and finds the <code>f</code> there. It returns 2 plus the result of <code>super().f()</code>, which is the <code>f</code> of A.</>, math: r`2 + 1 = 3` },
+                { do: <>Back in <code>g</code>:</>, math: r`10 \cdot 3 = 30` },
+              ],
+              so: <>30</>,
+            },
           ]}
           answer={<>10 and 30.</>}
           check={<>If the parent&rsquo;s code always used the parent&rsquo;s <code>f</code>, overriding would be pointless.</>}
@@ -193,10 +222,30 @@ a.deposit(50)`}</Snippet>
           given={<>What four numbers are printed? <Snippet>{w4}</Snippet></>}
           read={<>A small vector class with <code>+</code>, <code>*</code> and <code>==</code>.</>}
           plan={<>The operators keep their usual strength, so <code>b * 2</code> goes first. Each one makes a new object.</>}
-          steps={[
-            { math: r`(3, -1) \times 2 = (6, -2), \qquad (1, 2) + (6, -2) = (7, 0)`, why: <>That&rsquo;s c.</> },
-            { why: <><code>a * 3</code> is (3, 6), and <code>__eq__</code> compares the contents: equal, 1.</> },
-            { why: <><code>is</code> can&rsquo;t be redefined. <code>V(1, 2)</code> is a new object, so it isn&rsquo;t a: 0.</> },
+          parts={[
+            {
+              title: <>The vector c</>,
+              steps: [
+                { do: <>Times is stronger than plus, so <code>b * 2</code> comes first. It calls <code>__mul__</code>.</>, math: r`(3, -1) \cdot 2 = (6, -2)` },
+                { do: <>Then the plus calls <code>__add__</code>.</>, math: r`(1, 2) + (6, -2) = (7, 0)` },
+              ],
+              so: <><code>c.x</code> is 7 and <code>c.y</code> is 0.</>,
+            },
+            {
+              title: <>a * 3 == V(3, 6)</>,
+              steps: [
+                { do: <>The left side is a new vector.</>, math: r`(1, 2) \cdot 3 = (3, 6)` },
+                { do: <><code>==</code> calls <code>__eq__</code>, and that compares the numbers inside. They’re equal, and <code>int(True)</code> is 1.</> },
+              ],
+              so: <>1</>,
+            },
+            {
+              title: <>a is V(1, 2)</>,
+              steps: [
+                { do: <><code>is</code> asks whether both sides are the same object. <code>V(1, 2)</code> has just been made, so it’s another one, even with the same numbers in it.</> },
+              ],
+              so: <>0</>,
+            },
           ]}
           answer={<>7 0 1 0.</>}
           check={<>a and b haven&rsquo;t changed: all three methods return something new.</>}

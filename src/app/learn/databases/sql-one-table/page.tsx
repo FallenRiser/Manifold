@@ -13,6 +13,7 @@ import { UnknownLab } from "@/components/labs/UnknownLab";
 import { KITCHEN_SETUP } from "@/lib/runtimeSetup";
 import { SQL_ONE_PROBLEMS } from "@/content/databases/sqlOne";
 
+const r = String.raw;
 export const metadata = {
   title: "SQL: one table — Manifold",
   description:
@@ -142,10 +143,24 @@ DELETE FROM Guest WHERE age IS NULL`}</Snippet>
           given={<>How many rows does each query give?<Snippet>{W1}</Snippet></>}
           read={<>The first has a range. The second has a &ldquo;different from&rdquo; and a DISTINCT.</>}
           plan={<>Filter first, and then look at the selected column.</>}
-          steps={[
-            { why: <>From 25 to 31, ends included: Ada 31, Bob 25, Eve 25. That&rsquo;s 3.</> },
-            { why: <>Age different from 25: Ada, Di and Fay. For Cy it&rsquo;s unknown.</> },
-            { why: <>Their towns: Pune, Pune, Delhi. With DISTINCT: 2.</> },
+          parts={[
+            {
+              title: <>The first query</>,
+              steps: [
+                { do: <>BETWEEN includes both ends. So you want the ages 25, 31 and everything in between.</> },
+                { do: <>Go down the column. Ada is 31: in. Bob is 25: in. Cy is unknown: out. Di is 40: out. Eve is 25: in. Fay is 19: out.</> },
+              ],
+              so: <>3 rows</>,
+            },
+            {
+              title: <>The second query</>,
+              steps: [
+                { do: <>Keep the guests whose age differs from 25: Ada (31), Di (40) and Fay (19). For Cy the answer is unknown, and WHERE only keeps what’s true.</> },
+                { do: <>Write down their towns.</>, math: r`\text{Pune}, \quad \text{Pune}, \quad \text{Delhi}` },
+                { do: <>DISTINCT removes the second Pune.</> },
+              ],
+              so: <>2 rows</>,
+            },
           ]}
           answer={<>3 and 2.</>}
           check={<>Without DISTINCT the second would give 3 rows, because SQL keeps duplicates.</>}
@@ -162,8 +177,11 @@ DELETE FROM Guest WHERE age IS NULL`}</Snippet>
           read={<>One row with four numbers.</>}
           plan={<>Write down the ages without the NULL: 31, 25, 40, 25, 19.</>}
           steps={[
-            { why: <>Rows: 6. Values: 5. Different values: 4, since 25 stands twice.</> },
-            { why: <>Average: <code>(31 + 25 + 40 + 25 + 19) / 5 = 140 / 5 = 28</code>.</> },
+            { do: <><strong>All rows.</strong> <code>COUNT(*)</code> counts rows, whatever is in them. There are 6 guests.</> },
+            { do: <><strong>The ages.</strong> <code>COUNT(age)</code> counts the cells that aren’t NULL. Cy has no age. So there are 5 values.</>, math: r`31, \quad 25, \quad 40, \quad 25, \quad 19` },
+            { do: <><strong>Different ages.</strong> 25 is there twice, so there are 4 different ones: 19, 25, 31 and 40.</> },
+            { do: <><strong>The average.</strong> Add up the five values.</>, math: r`31 + 25 + 40 + 25 + 19 = 140` },
+            { do: <>Divide by the number of values. That’s 5, since the NULL doesn’t count.</>, math: r`\frac{140}{5} = 28` },
           ]}
           answer={<>6, 5, 4 and 28.</>}
           check={<>Rows ≥ values ≥ different values, always.</>}
@@ -180,10 +198,11 @@ DELETE FROM Guest WHERE age IS NULL`}</Snippet>
           read={<>You want everyone for whom the bracket is <em>false</em>.</>}
           plan={<>Find the value of the bracket for each guest.</>}
           steps={[
-            { why: <>Ada, Di: not from Goa, so false, and NOT makes it true. Fay the same.</> },
-            { why: <>Bob: true and true. NOT makes it false.</> },
-            { why: <>Cy: from Goa, and the age is unknown. That stays unknown.</> },
-            { why: <>Eve: the town is unknown, and the age fits. Unknown as well.</> },
+            { do: <>WHERE keeps a row if <code>NOT (...)</code> is true. So the bracket itself has to be <em>false</em>. Work it out for each guest.</> },
+            { do: <><strong>Ada, Di and Fay</strong> aren’t from Goa. The first half is false, and “false AND anything” is false. NOT makes it true, so all three are in.</> },
+            { do: <><strong>Bob</strong> is from Goa, and his age fits. The bracket is true, and NOT makes it false. Out.</> },
+            { do: <><strong>Cy</strong> is from Goa, but the age is unknown. “True AND unknown” is unknown, and NOT leaves it unknown. Out.</> },
+            { do: <><strong>Eve’s</strong> town is unknown, and her age fits. “Unknown AND true” is unknown as well. Out.</> },
           ]}
           answer={<>3: Ada, Di and Fay.</>}
           check={<>If Eve were 18, <code>unknown AND false</code> would be false, and she&rsquo;d be in.</>}
@@ -200,9 +219,11 @@ DELETE FROM Guest WHERE age IS NULL`}</Snippet>
           read={<>Each statement works on what the one before left behind.</>}
           plan={<>Follow the ages.</>}
           steps={[
-            { why: <>Below 30: Bob and Eve become 26, Fay becomes 20. Cy&rsquo;s age is unknown, so that row isn&rsquo;t touched.</> },
-            { why: <>Age 26 is deleted: Bob and Eve go.</> },
-            { why: <>Left: Ada 31, Cy NULL, Di 40, Fay 20. That&rsquo;s 4 rows with the sum 91.</> },
+            { do: <><strong>UPDATE</strong> adds 1 to every age below 30. Go through the guests: Bob 25 becomes 26, Eve 25 becomes 26, and Fay 19 becomes 20.</>, why: <>Is Cy below 30? That’s unknown, so Cy’s row stays as it is.</> },
+            { do: <>Now the table looks like this.</>, why: <><RowTable cols="name age" rows="Ada 31 | Bob 26 | Cy NULL | Di 40 | Eve 26 | Fay 20" /></> },
+            { do: <><strong>DELETE</strong> removes the rows with age 26: Bob and Eve.</>, why: <><RowTable cols="name age" rows="Ada 31 | Cy NULL | Di 40 | Fay 20" /></> },
+            { do: <><strong>SELECT</strong> counts the rows. That’s 4, since <code>COUNT(*)</code> counts Cy too.</> },
+            { do: <>And it adds the ages. A NULL is left out of a sum.</>, math: r`31 + 40 + 20 = 91` },
           ]}
           answer={<>4 and 91.</>}
           check={<><code>6 − 2 = 4</code>, and <code>31 + 40 + 20 = 91</code>.</>}

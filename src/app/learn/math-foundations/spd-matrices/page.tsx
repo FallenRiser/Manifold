@@ -199,6 +199,9 @@ export default function QuadraticFormsPage() {
           <Link href="/learn/math-foundations/convexity" style={link}>convex</Link>, so every valley is the deepest one.
         </p>
 
+        <p>
+          Four forms, looked at in three ways: their pivots, their eigenvalues, and their height at 1,800 points of the unit circle.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeQuad} />
         <CodeOutput>{outQuad}</CodeOutput>
         <p>Pivots and eigenvalues are different numbers with the same signs. And 1800 directions tried one by one find nothing outside the eigenvalues.</p>
@@ -214,9 +217,10 @@ export default function QuadraticFormsPage() {
           read={<>Matrix first. Its eigenvalues give the landscape.</>}
           plan={<>For 2 by 2, the trace is the sum of the eigenvalues and the determinant is their product.</>}
           steps={[
-            { math: r`A = \begin{pmatrix}6&2\\2&3\end{pmatrix}`, why: <>The 4 is shared by two places.</> },
-            { math: r`\lambda_1 + \lambda_2 = 9, \qquad \lambda_1\lambda_2 = 18 - 4 = 14`, why: <>Trace and determinant.</> },
-            { math: r`\lambda = 2 \text{ and } 7`, why: <>Both positive, so it&rsquo;s a bowl: positive definite.</> },
+            { do: <>The numbers in front of the squares go on the diagonal: 6 and 3.</> },
+            { do: <>The mixed term <M>{r`4xy`}</M> is made in two places, as <M>{r`xy`}</M> and as <M>{r`yx`}</M>. Give each of them half.</>, math: r`A = \begin{pmatrix}6&2\\2&3\end{pmatrix}` },
+            { do: <>The eigenvalues add up to the trace, and multiply to the determinant.</>, math: r`6 + 3 = 9, \qquad 6 \cdot 3 - 2 \cdot 2 = 14` },
+            { do: <>Which two numbers have the sum 9 and the product 14? That’s 2 and 7.</>, why: <>Both are positive, so the form is positive definite: a bowl.</> },
           ]}
           answer={<>2, and the eigenvalues 2 and 7.</>}
           check={<>Complete the square: <M>{r`6(x + \tfrac13y)^2 + \tfrac73y^2`}</M>. Two plus signs.</>}
@@ -233,9 +237,15 @@ export default function QuadraticFormsPage() {
           read={<>The covariance matrix <M>{r`\begin{pmatrix}1&\frac45&c\\\frac45&1&\frac45\\c&\frac45&1\end{pmatrix}`}</M> must be positive semidefinite.</>}
           plan={<>The eigenvalues would be the roots of a cubic with a letter in it. Principal minors are only determinants. It has to be all of them, because 0 is allowed here.</>}
           steps={[
-            { math: r`1, \qquad 1 - \tfrac{16}{25} = \tfrac9{25}, \qquad 1 - c^2 \ge 0`, why: <>One row, then two rows at a time. So <M>c</M> is between −1 and 1.</> },
-            { math: r`\det = 1 + 2 \cdot \tfrac{16}{25}c - c^2 - 2 \cdot \tfrac{16}{25}`, why: <>All three rows.</> },
-            { math: r`25c^2 - 32c + 7 = (25c - 7)(c - 1) \le 0`, why: <>The determinant must not be negative. Multiply by −25, and the sign turns round.</> },
+            { do: <>A covariance matrix must be positive semidefinite. So none of its principal minors may be negative. Go through them.</> },
+            { do: <>One row at a time, you get the diagonal: 1, 1 and 1. These are fine.</> },
+            { do: <>Two rows at a time. Rows 1 and 2, and rows 2 and 3, give the same.</>, math: r`1 \cdot 1 - \tfrac45 \cdot \tfrac45 = \tfrac{9}{25}` },
+            { do: <>Rows 1 and 3 give the first condition.</>, math: r`1 - c^2 \ge 0 \;\Rightarrow\; -1 \le c \le 1` },
+            { do: <>All three rows. Work out the determinant along the first row.</>, math: r`1\left(1 - \tfrac{16}{25}\right) - \tfrac45\left(\tfrac45 - \tfrac45c\right) + c\left(\tfrac{16}{25} - c\right)` },
+            { do: <>Multiply out, and collect.</>, math: r`\tfrac{9}{25} - \tfrac{16}{25} + \tfrac{16}{25}c + \tfrac{16}{25}c - c^2 = -\tfrac{7}{25} + \tfrac{32}{25}c - c^2` },
+            { do: <>That must not be negative. Multiply by −25, and the sign turns round.</>, math: r`25c^2 - 32c + 7 \le 0` },
+            { do: <>Factor it.</>, math: r`(25c - 7)(c - 1) \le 0` },
+            { do: <>A product is negative between its two zeros, and 0 at them.</>, math: r`\tfrac{7}{25} \le c \le 1` },
           ]}
           answer={<>From <M>{r`\tfrac7{25}`}</M> to 1.</>}
           check={<><M>{r`c = 1`}</M> means that the first and the third are the same measurement, and that fits. At the other end, think of unit vectors: each has <M>{r`\tfrac45`}</M> in the direction of the
@@ -252,10 +262,25 @@ export default function QuadraticFormsPage() {
             <M>m</M>.</>}
           read={<>A form on a circle round the origin, with radius 3.</>}
           plan={<>Eigenvalues give the unit circle. Radius 3 makes everything 9 times as high.</>}
-          steps={[
-            { math: r`A = \begin{pmatrix}2&2\\2&5\end{pmatrix}, \qquad \lambda_1 + \lambda_2 = 7, \quad \lambda_1\lambda_2 = 6`, why: <>So the eigenvalues are 1 and 6.</> },
-            { math: r`9 \cdot 1 = 9, \qquad 9 \cdot 6 = 54`, why: <><M>{r`r^2 = 9`}</M>.</> },
-            { math: r`(A - 6I)\mathbf x = \mathbf 0: \quad -4x + 2y = 0, \quad y = 2x`, why: <>The largest value sits on the eigenvector of the largest eigenvalue.</> },
+          parts={[
+            {
+              title: <>The smallest and the largest value</>,
+              steps: [
+                { do: <>Write down the matrix. Half of the 4 goes to each side.</>, math: r`A = \begin{pmatrix}2&2\\2&5\end{pmatrix}` },
+                { do: <>Its eigenvalues have the sum 7 and the product <M>{r`10 - 4 = 6`}</M>. That’s 1 and 6.</> },
+                { do: <>On the circle with radius 1, the form runs from 1 to 6.</> },
+                { do: <>Here <M>{r`x^2 + y^2 = 9`}</M>, so the radius is 3. Every term has degree two, so everything is <M>{r`3^2 = 9`}</M> times as large.</>, math: r`9 \cdot 1 = 9, \qquad 9 \cdot 6 = 54` },
+              ],
+              so: <>9 and 54</>,
+            },
+            {
+              title: <>Where the largest value is</>,
+              steps: [
+                { do: <>It lies along the eigenvector for 6. Subtract 6 from the diagonal.</>, math: r`A - 6I = \begin{pmatrix}-4&2\\2&-1\end{pmatrix}` },
+                { do: <>The first row says</>, math: r`-4x + 2y = 0 \;\Rightarrow\; y = 2x` },
+              ],
+              so: <><M>{r`m = 2`}</M></>,
+            },
           ]}
           answer={<>9 and 54, and <M>{r`m = 2`}</M>.</>}
           check={<>At <M>{r`(1, 2)`}</M> the form is <M>{r`2 + 8 + 20 = 30`}</M>, and <M>{r`|\mathbf x|^2 = 5`}</M>. The ratio is 6.</>}
@@ -271,9 +296,13 @@ export default function QuadraticFormsPage() {
           read={<>Only signs are asked for, not the eigenvalues themselves.</>}
           plan={<>There&rsquo;s no square to complete. The product <M>{r`xy`}</M> turns into squares with <M>{r`x = u + v`}</M> and <M>{r`y = u - v`}</M>.</>}
           steps={[
-            { math: r`xy = u^2 - v^2, \qquad yz + zx = (x + y)z = 2uz`, why: <>Put the new unknowns in.</> },
-            { math: r`u^2 + 2uz - v^2 = (u + z)^2 - z^2 - v^2`, why: <>Now there&rsquo;s a <M>{r`u^2`}</M>, and you can complete the square.</> },
-            { math: r`+, \;-, \;-`, why: <>The three brackets <M>{r`u + z`}</M>, <M>z</M> and <M>v</M> are independent, so the signs count.</> },
+            { do: <>There’s no square to begin with, so make one. Replace <M>{r`x`}</M> and <M>{r`y`}</M> by a sum and a difference.</>, math: r`x = u + v, \qquad y = u - v` },
+            { do: <>Then the first product becomes a difference of squares.</>, math: r`xy = (u + v)(u - v) = u^2 - v^2` },
+            { do: <>The other two share a <M>{r`z`}</M>.</>, math: r`yz + zx = (x + y)\,z = 2uz` },
+            { do: <>Put them together.</>, math: r`u^2 + 2uz - v^2` },
+            { do: <>Now complete the square for <M>{r`u`}</M>.</>, math: r`u^2 + 2uz = (u + z)^2 - z^2` },
+            { do: <>So the whole form is</>, math: r`(u + z)^2 - z^2 - v^2` },
+            { do: <>The three brackets <M>{r`u + z`}</M>, <M>{r`z`}</M> and <M>{r`v`}</M> are independent. So you may count the signs: one plus, two minus.</> },
           ]}
           answer={<>1 positive and 2 negative.</>}
           check={<>The matrix has <M>{r`\tfrac12`}</M> everywhere off the diagonal. Each row adds up to 1, so 1 is an eigenvalue. Add <M>{r`\tfrac12I`}</M>, and every entry is <M>{r`\tfrac12`}</M>. That has rank 1, so{" "}
@@ -367,48 +396,47 @@ function Landscapes() {
   );
 }
 
-const codeQuad = `def pivots(rows):
-    "the numbers in front of the completed squares, as exact fractions. Works as long as no pivot on the way is 0"
-    A = [[F(v) for v in row] for row in rows]
-    for p in range(len(A)):
-        for i in range(p + 1, len(A)):
-            m = A[i][p] / A[p][p]
-            A[i] = [a - m * b for a, b in zip(A[i], A[p])]
-    return [A[i][i] for i in range(len(A))]
+const codeQuad = `def pivots(a, b, d):
+    "completing the square for a x^2 + 2b xy + d y^2 gives these two numbers"
+    return [float(a), d - b * b / a]
 
-def name(values):
-    low, high = min(values), max(values)
-    if low > 0:   return "positive definite"
-    if high < 0:  return "negative definite"
-    if low == 0:  return "positive semidefinite"
-    if high == 0: return "negative semidefinite"
-    return "indefinite"
+def heights(a, b, d):
+    "lowest and highest value on the unit circle, tried in 1800 directions"
+    angle = np.radians(np.arange(0, 180, 0.1))
+    x = np.cos(angle)
+    y = np.sin(angle)
+    height = a * x**2 + 2 * b * x * y + d * y**2
+    return [round(float(height.min()), 2), round(float(height.max()), 2)]
 
-turn = np.radians(np.arange(0, 180, 0.1))
-circle = np.array([np.cos(turn), np.sin(turn)])             # 1800 points of the unit circle
-short = lambda values: [round(float(v), 2) + 0 for v in values]
-
-for rows in ([[5, 2], [2, 2]], [[1, 2], [2, 1]], [[1, 2], [2, 4]], [[-3, 1], [1, -3]]):
-    A = np.array(rows)
-    height = (circle * (A @ circle)).sum(axis=0)            # x^T A x for each of them
-    print(rows, name(pivots(rows)))
-    print("   pivots     ", *pivots(rows))
-    print("   eigenvalues", *short(np.linalg.eigvalsh(A)))
-    print("   heights    ", *short([height.min(), height.max()]))`;
+for a, b, d in [(5, 2, 2), (1, 2, 1), (1, 2, 4), (-3, 1, -3)]:
+    A = np.array([[a, b], [b, d]])
+    low, high = np.linalg.eigvalsh(A)
+    if low > 0.000001:
+        name = "positive definite"
+    elif high < -0.000001:
+        name = "negative definite"
+    elif low < -0.000001 and high > 0.000001:
+        name = "indefinite"
+    else:
+        name = "semidefinite"
+    print(A.tolist(), name)
+    print("   pivots     ", np.round(pivots(a, b, d), 2))
+    print("   eigenvalues", round(float(low), 2) + 0.0, round(float(high), 2))
+    print("   heights    ", heights(a, b, d))`;
 
 const outQuad = `[[5, 2], [2, 2]] positive definite
-   pivots      5 6/5
+   pivots      [5.  1.2]
    eigenvalues 1.0 6.0
-   heights     1.0 6.0
+   heights     [1.0, 6.0]
 [[1, 2], [2, 1]] indefinite
-   pivots      1 -3
+   pivots      [ 1. -3.]
    eigenvalues -1.0 3.0
-   heights     -1.0 3.0
-[[1, 2], [2, 4]] positive semidefinite
-   pivots      1 0
+   heights     [-1.0, 3.0]
+[[1, 2], [2, 4]] semidefinite
+   pivots      [1. 0.]
    eigenvalues 0.0 5.0
-   heights     0.0 5.0
+   heights     [0.0, 5.0]
 [[-3, 1], [1, -3]] negative definite
-   pivots      -3 -8/3
+   pivots      [-3.   -2.67]
    eigenvalues -4.0 -2.0
-   heights     -4.0 -2.0`;
+   heights     [-4.0, -2.0]`;

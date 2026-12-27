@@ -67,8 +67,8 @@ export default function GradientDescentPage() {
 
         <Callout color={LIME} title={<>Convex vs not, revisited</>}>
           On a <Link href="/learn/math-foundations/convexity" style={link}>convex</Link> loss, gradient descent with a
-          sensible rate is <em>guaranteed</em> to reach the global minimum — one bowl, no traps. On a non-convex loss
-          (neural nets) it finds <em>a</em> good minimum, not provably the best, which is why initialisation,
+          sensible rate gets as low as the loss can go. There&rsquo;s no false valley to stop it. On a non-convex loss
+          (neural nets) it settles <em>somewhere</em> low, with no promise of how low, which is why initialisation,
           momentum (Adam, RMSProp), and learning-rate schedules matter so much. Same update rule, very different
           guarantees.
         </Callout>

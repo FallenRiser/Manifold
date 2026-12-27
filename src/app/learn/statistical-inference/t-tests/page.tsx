@@ -12,6 +12,7 @@ import PairingLab from "@/components/labs/PairingLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { TTEST_PROBLEMS } from "@/content/inference/ttests";
 
+const r = String.raw;
 export const metadata = {
   title: "t-tests — Manifold",
   description:
@@ -217,14 +218,9 @@ export default function TTestsPage() {
             is what has to be shown, so <M>{String.raw`H_1\colon \mu < 0.45`}</M> and only the lower tail counts.</>}
           plan={<>Standard error, then <M>t</M>, then the lower tail of <M>{String.raw`t_{499}`}</M>.</>}
           steps={[
-            {
-              math: String.raw`\text{SE} = \frac{0.65193}{\sqrt{500}} = 0.0292`,
-              why: <>The spread of the mean.</>,
-            },
-            {
-              math: String.raw`t = \frac{0.43072 - 0.45}{0.0292} = -0.661, \qquad p = P(t_{499} \le -0.661) = 0.254`,
-              why: <>Less than one standard error below the target.</>,
-            },
+            { do: <>Find the standard error of the mean loss.</>, math: r`\text{SE} = \frac{0.65193}{\sqrt{500}} = 0.0292` },
+            { do: <>How many standard errors is the mean below the target?</>, math: r`t = \frac{0.43072 - 0.45}{0.02916} = -0.661` },
+            { do: <>You want to show “below”, so only the lower tail counts. With 499 degrees of freedom:</>, math: r`p = P(t_{499} \le -0.661) = 0.254`, why: <>If the true mean loss were exactly 0.45, one test set in four would look at least this good. So the target isn’t shown to be met.</> },
           ]}
           answer={<><M>{String.raw`t = -0.661`}</M>, one-sided p = 0.254. The data do not show the target is met.</>}
           check={<>With 499 degrees of freedom t is almost normal: <M>{String.raw`\Phi(-0.661) = 0.254`}</M> as well. And
@@ -247,18 +243,26 @@ export default function TTestsPage() {
             Welch&rsquo;s can disagree.</>}
           plan={<>Welch&rsquo;s standard error, <M>t</M> and <M>{String.raw`\nu`}</M>; then the pooled versions for
             comparison.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{SE} = \sqrt{\frac{144}{8} + \frac{16}{30}} = \sqrt{18.533} = 4.305, \qquad t = \frac{84 - 76}{4.305} = 1.858`,
-              why: <>The new path&rsquo;s eight requests carry 97% of the variance.</>,
+              title: <>Welch’s test</>,
+              steps: [
+                { do: <>Each group has its own variance, divided by its own size.</>, math: r`\text{SE} = \sqrt{\frac{12^2}{8} + \frac{4^2}{30}} = \sqrt{18 + 0.533} = 4.305`, why: <>Nearly all of it comes from the 8 requests on the new path.</> },
+                { do: <>Divide the gap by it.</>, math: r`t = \frac{84 - 76}{4.305} = 1.858` },
+                { do: <>Find the degrees of freedom.</>, math: r`\nu = \frac{(18 + 0.533)^2}{\frac{18^2}{7} + \frac{0.533^2}{29}} = 7.42` },
+                { do: <>So the cut-off lies between 2.306 and 2.365. And 1.858 is below both.</> },
+              ],
+              so: <>t = 1.858, p = 0.10. “Slower” isn’t shown.</>,
             },
             {
-              math: String.raw`\nu = \frac{18.533^2}{18^2/7 + 0.5333^2/29} = 7.42`,
-              why: <>So the cut-off is between 2.306 and 2.365, and 1.858 falls short of both.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} s_p^2 = \frac{7 \times 144 + 29 \times 16}{36} = 40.89, \qquad \text{SE}_{\text{pool}} = \sqrt{40.89\left(\tfrac{1}{8} + \tfrac{1}{30}\right)} = 2.544, \\ t_{\text{pool}} = \frac{8}{2.544} = 3.144 \end{gathered}`,
-              why: <>Pooling lends the eight noisy requests the old path&rsquo;s small spread.</>,
+              title: <>The pooled test</>,
+              steps: [
+                { do: <>It assumes that both groups have the same spread, and mixes the two variances.</>, math: r`s_p^2 = \frac{7 \cdot 144 + 29 \cdot 16}{36} = 40.89` },
+                { do: <>The standard error:</>, math: r`\sqrt{40.89\left(\frac18 + \frac{1}{30}\right)} = 2.544` },
+                { do: <>Divide the gap by it.</>, math: r`t = \frac{8}{2.544} = 3.144` },
+                { do: <>The cut-off with 36 degrees of freedom is 2.028.</> },
+              ],
+              so: <>t = 3.144, p = 0.0033. It says “slower”, but it lends the 8 noisy requests the small spread of the other 30.</>,
             },
           ]}
           answer={<>Welch: <M>t = 1.858</M> on 7.42 df, p = 0.10, not shown. Pooled: <M>t = 3.144</M>, p = 0.0033,
@@ -281,18 +285,24 @@ export default function TTestsPage() {
           read={<>One set of cases, two measurements each: the differences are one sample. Their spread follows from the
             two spreads and the correlation.</>}
           plan={<>Spread of the differences, the paired <M>t</M>; then the unpaired standard error for contrast.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`s_d = \sqrt{0.7021^2 + 0.6519^2 - 2 \times 0.969 \times 0.7021 \times 0.6519} = \sqrt{0.0309} = 0.1758`,
-              why: <>The covariance removes 97% of the variance.</>,
+              title: <>As pairs</>,
+              steps: [
+                { do: <>Every case has two losses. The variance of a difference is the sum of both variances, minus twice the covariance.</>, math: r`s_d^2 = 0.7021^2 + 0.6519^2 - 2 \cdot 0.969 \cdot 0.7021 \cdot 0.6519 = 0.0309` },
+                { do: <>Take the root.</>, math: r`s_d = \sqrt{0.0309} = 0.1758` },
+                { do: <>The standard error of the mean difference:</>, math: r`\frac{0.1758}{\sqrt{500}} = 0.00786` },
+                { do: <>Divide the gap by it.</>, math: r`t = \frac{0.0235}{0.00786} = 2.99` },
+              ],
+              so: <>t = 2.99, p = 0.003. The gap is real.</>,
             },
             {
-              math: String.raw`\text{SE} = \frac{0.1758}{\sqrt{500}} = 0.00786, \qquad t = \frac{0.0235}{0.00786} = 2.99`,
-              why: <>Three standard errors: p = 0.003 on 499 df.</>,
-            },
-            {
-              math: String.raw`\text{SE}_{\text{two}} = \sqrt{\frac{0.7021^2 + 0.6519^2}{500}} = 0.0428, \qquad t = \frac{0.0235}{0.0428} = 0.55`,
-              why: <>The same gap, measured against the case-to-case spread.</>,
+              title: <>As two samples</>,
+              steps: [
+                { do: <>Without the pairs, there’s no covariance to take away.</>, math: r`\sqrt{\frac{0.7021^2 + 0.6519^2}{500}} = 0.0428` },
+                { do: <>The same gap, divided by that:</>, math: r`t = \frac{0.0235}{0.0428} = 0.55` },
+              ],
+              so: <>t = 0.55. The gap drowns in the differences between the cases.</>,
             },
           ]}
           answer={<>Paired: <M>t = 2.99</M>, p = 0.003, and the gap is real. As two samples: <M>t = 0.55</M>.</>}
@@ -314,18 +324,25 @@ export default function TTestsPage() {
             that.</>}
           plan={<>Differences, their mean and <M>s</M>, the paired <M>t</M>; then Welch&rsquo;s <M>t</M> on the two rows
             for contrast.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`d = 1.2,\ 2.4,\ 1.3,\ 1.3,\ 0.0,\ 1.0,\ 1.8,\ 0.8,\ 4.6,\ 1.4, \qquad \bar d = 1.58, \quad s_d = 1.230`,
-              why: <>Drug 2 minus drug 1, patient by patient.</>,
+              title: <>Paired</>,
+              steps: [
+                { do: <>Subtract patient by patient: drug 2 minus drug 1.</>, math: r`1.2, \; 2.4, \; 1.3, \; 1.3, \; 0.0, \; 1.0, \; 1.8, \; 0.8, \; 4.6, \; 1.4` },
+                { do: <>Their mean:</>, math: r`\bar d = \frac{15.8}{10} = 1.58` },
+                { do: <>Their standard deviation is 1.230. So the standard error is</>, math: r`\frac{1.230}{\sqrt{10}} = 0.389` },
+                { do: <>Divide.</>, math: r`t = \frac{1.58}{0.389} = 4.062` },
+                { do: <>The cut-off for 9 degrees of freedom is 2.262.</> },
+              ],
+              so: <>t = 4.062, p = 0.0028. Drug 2 gives more sleep.</>,
             },
             {
-              math: String.raw`t = \frac{1.58}{1.230/\sqrt{10}} = 4.062 > 2.262`,
-              why: <>p = 0.0028 on 9 degrees of freedom.</>,
-            },
-            {
-              math: String.raw`t_{\text{W}} = \frac{2.33 - 0.75}{\sqrt{1.789^2/10 + 2.002^2/10}} = 1.861`,
-              why: <>As two groups of ten: p = 0.079.</>,
+              title: <>Without the pairs</>,
+              steps: [
+                { do: <>Now take each row by itself. The means are 0.75 and 2.33, and the standard deviations 1.789 and 2.002.</>, math: r`\sqrt{\frac{1.789^2}{10} + \frac{2.002^2}{10}} = 0.849` },
+                { do: <>The gap between the means is the same as before.</>, math: r`t = \frac{2.33 - 0.75}{0.849} = 1.861` },
+              ],
+              so: <>t = 1.861, p = 0.079. The differences between the patients hide the effect.</>,
             },
           ]}
           answer={<>Paired: <M>t = 4.062</M>, p = 0.0028, so drug 2 gives more sleep. Ignoring the pairing:{" "}

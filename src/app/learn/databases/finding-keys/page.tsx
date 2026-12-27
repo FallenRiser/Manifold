@@ -11,6 +11,7 @@ import { KeyHuntLab } from "@/components/labs/KeyHuntLab";
 import { DEPEND_SETUP } from "@/lib/runtimeSetup";
 import { CANDIDATE_KEY_PROBLEMS } from "@/content/databases/candidateKeys";
 
+const r = String.raw;
 export const metadata = {
   title: "Finding every key — Manifold",
   description:
@@ -156,10 +157,24 @@ export default function FindingKeysPage() {
           }
           read={<>Sort the six columns, and see how far the first kind gets you.</>}
           plan={<>Go through the <em>columns</em>, not through the rules. Otherwise you miss a column that no rule mentions.</>}
-          steps={[
-            { why: <>On a right side: B, C and E. Not on a right side: A, D and F. So every key contains A, D and F.</> },
-            { why: <><code>(ADF)⁺</code>: A gives B and C, then C and D give E. With F that&rsquo;s everything. So ADF is the only key, and it has 3 columns.</> },
-            { why: <>A superkey contains A, D and F, and B, C and E are free: <code>2 × 2 × 2 = 8</code>.</> },
+          parts={[
+            {
+              title: <>The candidate keys</>,
+              steps: [
+                { do: <>Which columns can you get from a rule? Those on a right side: B, C and E.</> },
+                { do: <>A, D and F are on no right side. Nothing gives them, so every key must contain all three.</> },
+                { do: <>See how far these three get you. A gives B and C. Now you have C and D, and CD gives E. Together with F that’s all six columns.</>, math: r`(ADF)^+ = ABCDEF` },
+                { do: <>So ADF is a key. Every other key would have to contain it, and then it wouldn’t be as short as possible.</> },
+              ],
+              so: <>1 key, with 3 columns</>,
+            },
+            {
+              title: <>The superkeys</>,
+              steps: [
+                { do: <>A superkey is any set that contains A, D and F. The other three, B, C and E, may be in or out.</>, math: r`2 \cdot 2 \cdot 2 = 8` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>1 key, with 3 columns, and 8 superkeys.</>}
           check={<>C stands on both sides, but it isn&rsquo;t needed, since A brings it. So &ldquo;both sides&rdquo; really only means maybe.</>}
@@ -180,11 +195,13 @@ export default function FindingKeysPage() {
           read={<>All of them, and not only the shortest.</>}
           plan={<>D is on no right side, so it&rsquo;s always in. The others are on both sides. Add one, then two.</>}
           steps={[
-            { why: <><code>D⁺ = D</code>. Not enough.</> },
-            { why: <>One more. AD gives C and E, then C gives B: a key. BD and DE give nothing. CD gives B, and stops there.</> },
-            { why: <>Two more, without A, since AD is a key already. BDE: B and E give A, and then all the rest. A key. CDE: C gives B, and you&rsquo;re at BDE. A key.</> },
-            { why: <>BCD reaches only itself. And BCDE contains a key, so you skip it.</> },
-            { why: <>That&rsquo;s AD, BDE and CDE: 3 keys, and 2 of them have three columns.</> },
+            { do: <>D is on no right side. So every key contains D. Alone it gives nothing more.</> },
+            { do: <><strong>Add one column.</strong> Go through A, B, C and E.</>, math: r`\begin{aligned}(AD)^+ &= ABCDE \quad\text{a key}\\ (BD)^+ &= BD\\ (CD)^+ &= BCD\\ (DE)^+ &= DE\end{aligned}`, why: <>AD gives C and E, and then C gives B. That’s everything.</> },
+            { do: <><strong>Add two columns.</strong> A isn’t allowed any more, since AD is a key by itself. That leaves BC, BE and CE.</> },
+            { do: <>BDE: B and E give A. Then A and D give C. That’s everything, so BDE is a key.</> },
+            { do: <>CDE: C gives B. Now you have B, D and E, and you’ve just seen that this is enough. So CDE is a key.</> },
+            { do: <>BCD: no rule can be used. It isn’t a key.</> },
+            { do: <><strong>Add three columns.</strong> BCDE contains BDE, so it isn’t as short as possible. You’re done.</>, why: <>The keys are AD, BDE and CDE. Two of them have three columns.</> },
           ]}
           answer={<>3 keys, 2 of them with three columns.</>}
           check={<>By swapping: in AD, the rule BE → A turns A into B and E, which gives BDE. There, C → B turns B into C: CDE. From both of them, AD → CE leads back to AD. Nothing new, so the list is complete.</>}
@@ -204,13 +221,35 @@ export default function FindingKeysPage() {
           }
           read={<>Three questions, and the second and third are easy once you&rsquo;ve got all the keys.</>}
           plan={<>Every column is on some right side, so there&rsquo;s nothing you must bring. Look for one key among the single columns, and swap from there.</>}
-          steps={[
-            { why: <><code>A⁺</code>: A gives C, D and E, then D and E give B. So A is a key.</> },
-            { why: <>BE → A gives A. Swap A for B and E: BE. Neither B nor E gives anything alone, so BE is a key.</> },
-            { why: <>DE → B gives B. In BE, swap B for D and E: DE. Neither D nor E gives anything alone. A key.</> },
-            { why: <>A → CDE gives D and E. In DE, both go and A comes in: A again. In BE only the E goes: AB, which contains A. Nothing new, so it&rsquo;s 3 keys: A, BE and DE.</> },
-            { why: <>C is only on a right side and in no key. The other four are prime. So 1 column isn&rsquo;t.</> },
-            { why: <>Superkeys: with A, the other four are free: 16. Without A, you need E, and B or D or both, and C is free: <code>3 × 2 = 6</code>. Together 22.</> },
+          parts={[
+            {
+              title: <>The candidate keys</>,
+              steps: [
+                { do: <>Start with single columns. A gives C, D and E. Then D and E give B. That’s everything, so A is a key.</> },
+                { do: <>B, C, D and E alone give nothing. So go on to pairs without A.</> },
+                { do: <>BE gives A, and A gives everything. BE is a key.</> },
+                { do: <>DE gives B. Now you have B and E, which give A. DE is a key.</> },
+                { do: <>Try the other pairs: BC, BD, CD and CE. None of them contains the left side of a rule, so none is a key.</> },
+                { do: <>With three columns, only BCD has no key inside. It has no left side in it either.</> },
+              ],
+              so: <>3 keys: A, BE and DE</>,
+            },
+            {
+              title: <>Columns that aren’t prime</>,
+              steps: [
+                { do: <>Prime means that the column is in some key. A, B, D and E are. C isn’t.</> },
+              ],
+              so: <>1 column</>,
+            },
+            {
+              title: <>The superkeys</>,
+              steps: [
+                { do: <>Every set with an A in it is a superkey. The other four columns are free.</>, math: r`2^4 = 16` },
+                { do: <>Without A, the set must contain BE or DE. So it has E, and B or D or both. That’s 3 ways, and C is free.</>, math: r`3 \cdot 2 = 6` },
+                { do: <>Add the two.</>, math: r`16 + 6 = 22` },
+              ],
+              so: <>22</>,
+            },
           ]}
           answer={<>3 keys, 1 column that isn&rsquo;t prime, 22 superkeys.</>}
           check={<>The sets that aren&rsquo;t superkeys have no A. Without E there are 8 of them. With E, but without B and D, there are 2. <code>32 − 10 = 22</code>.</>}
@@ -231,11 +270,25 @@ export default function FindingKeysPage() {
           }
           read={<>The rules are about the real world. They don&rsquo;t end because a column isn&rsquo;t stored any more.</>}
           plan={<>For the part, use closures over all four columns, and ask whether A, C and D are in there.</>}
-          steps={[
-            { why: <>C is on no right side. <code>C⁺ = C</code>. AC gives B and then D. BC gives D and then A. CD gives A and then B. So 3 keys.</> },
-            { why: <>For the part, C must be in as well: no rule gives it.</> },
-            { why: <>AC still gives D, by way of B. A key. CD gives A. A key. C alone isn&rsquo;t enough, and ACD contains a key.</> },
-            { why: <>So 2 keys: AC and CD.</> },
+          parts={[
+            {
+              title: <>The whole table</>,
+              steps: [
+                { do: <>C is on no right side, so every key contains it. Alone it gives nothing.</> },
+                { do: <>Add one column at a time.</>, math: r`\begin{aligned}(AC)^+:&\quad A \to B, \text{ then } BC \to D\\ (BC)^+:&\quad BC \to D, \text{ then } D \to A\\ (CD)^+:&\quad D \to A, \text{ then } A \to B\end{aligned}`, why: <>All three reach everything.</> },
+              ],
+              so: <>3 keys: AC, BC and CD</>,
+            },
+            {
+              title: <>The table without B</>,
+              steps: [
+                { do: <>The column is gone, but the facts are still true. If two rows agree in A, they’d still agree in B. So you may use all the rules, and B on the way.</> },
+                { do: <>BC isn’t possible any more, since B isn’t there.</> },
+                { do: <>AC: A gives B, then B and C give D. So A, C and D are all reached. Still a key.</> },
+                { do: <>CD: D gives A. Still a key.</> },
+              ],
+              so: <>2 keys: AC and CD</>,
+            },
           ]}
           answer={<>3 and 2.</>}
           check={<>Say two rows of the small table agree on A and C. In the big table they came from rows that agree on A, so on B, so on B and C, so on D. They agree everywhere.</>}

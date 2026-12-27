@@ -12,6 +12,7 @@ import McNemarLab from "@/components/labs/McNemarLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { MCNEMAR_PROBLEMS } from "@/content/inference/mcnemar";
 
+const r = String.raw;
 export const metadata = {
   title: "Two models, one test set — Manifold",
   description:
@@ -219,18 +220,30 @@ export default function McNemarPage() {
             out.</>}
           plan={<><M>{String.raw`X^2 = (c - b)^2/(b + c)`}</M> and its p-value from <M>{String.raw`\sqrt{X^2}`}</M> on the
             normal scale; then the pooled z-test for contrast.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} X^2 = \frac{(39 - 20)^2}{59} = \frac{361}{59} = 6.119, \\ \sqrt{6.119} = 2.474, \quad p = 2\big(1 - \Phi(2.474)\big) = 0.0134 \end{gathered}`,
-              why: <>Rejects at 0.05.</>,
+              title: <>McNemar’s test</>,
+              steps: [
+                { do: <>Only the cases count on which exactly one model is right: 20 for the model, and 39 for the challenger. If neither were better, they’d split evenly.</>, math: r`X^2 = \frac{(39 - 20)^2}{39 + 20} = \frac{361}{59} = 6.119` },
+                { do: <>With 1 degree of freedom, its root is a z-score.</>, math: r`z = \sqrt{6.119} = 2.474, \qquad p = 2\,\Phi(-2.474) = 0.0134` },
+              ],
+              so: <>6.119, with p = 0.0134. The challenger is better.</>,
             },
             {
-              math: String.raw`X^2_{\text{corr}} = \frac{(19 - 1)^2}{59} = \frac{324}{59} = 5.492, \qquad p = 0.0191`,
-              why: <>Still rejects; with 59 disagreements the correction moves the p-value only a little.</>,
+              title: <>With the correction</>,
+              steps: [
+                { do: <>Make the difference smaller by 1 before you square it.</>, math: r`X^2 = \frac{(19 - 1)^2}{59} = \frac{324}{59} = 5.492` },
+              ],
+              so: <>5.492, with p = 0.019</>,
             },
             {
-              math: String.raw`\begin{gathered} \bar p = \frac{412 + 431}{1000} = 0.843, \qquad \text{SE} = \sqrt{0.843 \times 0.157 \times \tfrac{2}{500}} = 0.02301, \\ z = \frac{0.038}{0.02301} = 1.652, \quad p = 0.099 \end{gathered}`,
-              why: <>The unpaired test does not reject. It divides by the spread of two independent scores.</>,
+              title: <>The unpaired test</>,
+              steps: [
+                { do: <>It only sees the two accuracies.</>, math: r`\frac{412}{500} = 0.824, \qquad \frac{431}{500} = 0.862` },
+                { do: <>The common rate is <M>{r`\tfrac{843}{1000} = 0.843`}</M>. So the standard error of the difference is</>, math: r`\sqrt{0.843 \cdot 0.157 \cdot \left(\frac{1}{500} + \frac{1}{500}\right)} = 0.02301` },
+                { do: <>Divide the gap by it.</>, math: r`z = \frac{0.862 - 0.824}{0.02301} = 1.652` },
+              ],
+              so: <>1.652, with p = 0.099. It misses the difference, because it ignores that the cases are the same.</>,
             },
           ]}
           answer={<>McNemar: <M>{String.raw`X^2 = 6.119`}</M>, p = 0.0134; corrected 5.492, p = 0.019. The unpaired test:
@@ -253,18 +266,23 @@ export default function McNemarPage() {
             &plusmn;1 on a disagreement and 0 otherwise.</>}
           plan={<><M>{String.raw`\text{SE} = \sqrt{b + c - (c - b)^2/n}\,/\,n`}</M>; the unpaired one is{" "}
             <M>{String.raw`\sqrt{\hat p_A\hat q_A/n + \hat p_B\hat q_B/n}`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{SE} = \frac{\sqrt{59 - 361/500}}{500} = \frac{\sqrt{58.278}}{500} = \frac{7.634}{500} = 0.01527`,
-              why: <>The disagreements, minus the part of their spread that the lead itself explains.</>,
+              title: <>The interval</>,
+              steps: [
+                { do: <>The lead is</>, math: r`\frac{39 - 20}{500} = 0.038` },
+                { do: <>Its paired standard error uses only the disagreements.</>, math: r`\text{SE} = \frac{\sqrt{59 - \frac{19^2}{500}}}{500} = \frac{\sqrt{58.278}}{500} = \frac{7.634}{500} = 0.01527` },
+                { do: <>Multiply by 1.96.</>, math: r`1.96 \cdot 0.01527 = 0.0299` },
+                { do: <>Take it away, and add it.</>, math: r`0.038 - 0.0299 = 0.0081, \qquad 0.038 + 0.0299 = 0.0679` },
+              ],
+              so: <>From 0.0081 to 0.0679. 0 isn’t in it.</>,
             },
             {
-              math: String.raw`0.038 \pm 1.96 \times 0.01527 = 0.038 \pm 0.0299 = (0.0081,\ 0.0679)`,
-              why: <>The interval excludes 0, as McNemar&rsquo;s test said.</>,
-            },
-            {
-              math: String.raw`\sqrt{\frac{0.824 \times 0.176 + 0.862 \times 0.138}{500}} = \sqrt{0.00052796} = 0.02298`,
-              why: <>1.5 times larger; its interval, <M>{String.raw`0.038 \pm 0.045`}</M>, includes 0.</>,
+              title: <>The unpaired standard error</>,
+              steps: [
+                { do: <>It adds up the variances of both accuracies.</>, math: r`\sqrt{\frac{0.824 \cdot 0.176 + 0.862 \cdot 0.138}{500}} = 0.02298` },
+              ],
+              so: <>0.02298, half as large again. With it, the interval would include 0.</>,
             },
           ]}
           answer={<>Paired standard error 0.01527 and interval (0.0081, 0.0679); the unpaired standard error is 0.02298.</>}
@@ -288,19 +306,22 @@ export default function McNemarPage() {
             <M>{String.raw`\psi - \delta^2`}</M>; with no gap its variance is <M>{String.raw`\psi`}</M>.</>}
           plan={<><M>{String.raw`n = (z_{\alpha/2}\sqrt\psi + z_\beta\sqrt{\psi - \delta^2})^2/\delta^2`}</M>, the power
             page&rsquo;s two-spread formula.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\sqrt{0.10069} = 0.31732, \qquad \sqrt{0.10069 - 0.01363^2} = \sqrt{0.10050} = 0.31702`,
-              why: <>The two spreads differ in the fourth decimal: the lead is small beside the disagreements.</>,
+              title: <>Shared cases</>,
+              steps: [
+                { do: <>The formula needs the spread of a single case’s difference, once without a lead and once with it.</>, math: r`\sqrt{0.10069} = 0.31732, \qquad \sqrt{0.10069 - 0.01363^2} = 0.31702` },
+                { do: <>Put them in, with 1.96 for the 5% and 0.8416 for the 80%.</>, math: r`1.96 \cdot 0.31732 + 0.8416 \cdot 0.31702 = 0.88875` },
+                { do: <>Square it, and divide by the squared lead.</>, math: r`n = \frac{0.88875^2}{0.01363^2} = 4251.7 \;\to\; 4252` },
+              ],
+              so: <>4,252 cases</>,
             },
             {
-              math: String.raw`n = \frac{(1.96 \times 0.31732 + 0.8416 \times 0.31702)^2}{0.01363^2} = \frac{0.88875^2}{0.00018578} = 4251.7 \;\to\; 4{,}252`,
-              why: <>About 428 disagreements in all.</>,
-            },
-            {
-              math: String.raw`\frac{21570}{4252} = 5.07`,
-              why: <>A factor of 2 from each model seeing every case, and 2.54 from the correlation the shared cases
-                cancel.</>,
+              title: <>How many times fewer?</>,
+              steps: [
+                { do: <>Divide.</>, math: r`\frac{21\,570}{4252} = 5.07` },
+              ],
+              so: <>About 5 times fewer</>,
             },
           ]}
           answer={<>4,252 shared cases, about 5.07 times fewer than separate cases need.</>}
@@ -323,18 +344,29 @@ export default function McNemarPage() {
             <M>{String.raw`\binom{11}{k}/2048`}</M>.</>}
           plan={<>Sum the lower tail to 2 and double it; the mid-p value takes half the probability of the split
             seen.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`P(X \le 2) = \frac{1 + 11 + 55}{2048} = \frac{67}{2048}, \qquad p = \frac{134}{2048} = 0.0654`,
-              why: <>Does not reject.</>,
+              title: <>The exact p-value</>,
+              steps: [
+                { do: <>The models disagree on <M>{r`2 + 9 = 11`}</M> cases. If neither were better, each would go to either side like a fair coin. That’s <M>{r`2^{11} = 2048`}</M> equally likely ways.</> },
+                { do: <>How many ways give 2 or fewer to one side?</>, math: r`\binom{11}{0} + \binom{11}{1} + \binom{11}{2} = 1 + 11 + 55 = 67` },
+                { do: <>The other side could be the lucky one as well. So double it.</>, math: r`p = \frac{2 \cdot 67}{2048} = \frac{134}{2048} = 0.0654` },
+              ],
+              so: <>0.0654. Not significant.</>,
             },
             {
-              math: String.raw`\text{mid-}p = 2\,\frac{1 + 11 + 55/2}{2048} = \frac{79}{2048} = 0.0386`,
-              why: <>Rejects.</>,
+              title: <>The mid-p value</>,
+              steps: [
+                { do: <>Count the split you’ve seen, 2 to 9, only half.</>, math: r`p = \frac{2 \cdot (1 + 11 + 27.5)}{2048} = \frac{79}{2048} = 0.0386` },
+              ],
+              so: <>0.0386</>,
             },
             {
-              math: String.raw`X^2 = \frac{(9 - 2)^2}{11} = \frac{49}{11} = 4.455, \qquad p = 0.0348`,
-              why: <>Rejects.</>,
+              title: <>The chi-squared statistic</>,
+              steps: [
+                { do: <>The usual formula, with 9 and 2.</>, math: r`X^2 = \frac{(9 - 2)^2}{9 + 2} = \frac{49}{11} = 4.455` },
+              ],
+              so: <>4.455, with p = 0.0348. With so few cases, trust the exact one.</>,
             },
           ]}
           answer={<>Exact p = 0.0654; mid-p 0.0386; <M>{String.raw`X^2 = 4.455`}</M>, p = 0.0348. Report the exact test:

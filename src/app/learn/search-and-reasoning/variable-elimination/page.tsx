@@ -113,10 +113,13 @@ export default function VariableEliminationPage() {
           </p>
         </Callout>
 
+        <p>
+          The two operations from this page as functions, and then the whole recipe. A table is stored as its letters, plus a number for every combination of 1 (yes) and 0 (no).
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeFactors} />
         <CodeOutput>{outFactors}</CodeOutput>
         <p>
-          <code>times</code> and <code>sum_out</code> are the two operations, and <code>chance</code> is the recipe. For the patients, both orders print the same chance, one with tables of 4 rows and the other starting with 32.
+          <code>multiply</code> and <code>sum_out</code> are the two operations, and <code>eliminate</code> is the recipe. For the patients, both orders print the same chance, one with tables of 4 rows and the other starting with 32.
         </p>
 
         <h2>Four worked examples</h2>
@@ -137,9 +140,11 @@ export default function VariableEliminationPage() {
           read={<>The two tables share <M>B</M>. The product would have 8 rows, for <M>A</M>, <M>B</M> and <M>C</M>. Only 4 are left at the end.</>}
           plan={<>For each pair of values of <M>A</M> and <M>C</M>, add two products: one for <M>B</M> yes, and one for <M>B</M> no.</>}
           steps={[
-            { math: r`h(\text{yes}, \text{yes}) = 2 \cdot 1 + 1 \cdot 2 = 4`, why: <><M>A</M> is yes, so use the first two rows of <M>f</M>. <M>C</M> is yes, so use rows 1 and 3 of <M>g</M>.</> },
-            { math: r`h(\text{yes}, \text{no}) = 2 \cdot 5 + 1 \cdot 3 = 13`, why: <>The same rows of <M>f</M>, and rows 2 and 4 of <M>g</M>.</> },
-            { math: r`h(\text{no}, \text{yes}) = 3 \cdot 1 + 4 \cdot 2 = 11, \qquad h(\text{no}, \text{no}) = 3 \cdot 5 + 4 \cdot 3 = 27`, why: <>Now with the last two rows of <M>f</M>.</> },
+            { do: <>For each pair of values of <M>{r`A`}</M> and <M>{r`C`}</M>, there are two ways through the middle: <M>{r`B`}</M> yes and <M>{r`B`}</M> no. For each, multiply the number from <M>{r`f`}</M> by the one from <M>{r`g`}</M>. Then add the two.</> },
+            { do: <><strong>A yes, C yes.</strong> From <M>{r`f`}</M> take the rows with <M>{r`A`}</M> yes: 2 for <M>{r`B`}</M> yes, and 1 for <M>{r`B`}</M> no. From <M>{r`g`}</M> take the rows with <M>{r`C`}</M> yes: 1 for <M>{r`B`}</M> yes, and 2 for <M>{r`B`}</M> no.</>, math: r`2 \cdot 1 + 1 \cdot 2 = 4` },
+            { do: <><strong>A yes, C no.</strong> The same from <M>{r`f`}</M>. From <M>{r`g`}</M> now 5 and 3.</>, math: r`2 \cdot 5 + 1 \cdot 3 = 13` },
+            { do: <><strong>A no, C yes.</strong> From <M>{r`f`}</M> now 3 and 4. From <M>{r`g`}</M> again 1 and 2.</>, math: r`3 \cdot 1 + 4 \cdot 2 = 11` },
+            { do: <><strong>A no, C no.</strong></>, math: r`3 \cdot 5 + 4 \cdot 3 = 27` },
           ]}
           answer={<>4, 13, 11 and 27.</>}
           check={<>Write <M>f</M> and <M>g</M> as 2 by 2 matrices: <M>{r`\begin{pmatrix}2&1\\3&4\end{pmatrix}\begin{pmatrix}1&5\\2&3\end{pmatrix} = \begin{pmatrix}4&13\\11&27\end{pmatrix}`}</M>. Taking out the middle variable <em>is</em> <Link href="/learn/math-foundations/matrix-multiplication" style={link}>matrix multiplication</Link>.</>}
@@ -158,11 +163,30 @@ export default function VariableEliminationPage() {
           </>}
           read={<>Seen: <M>L</M> yes, <M>U</M> no. Hidden: <M>R</M> and <M>J</M>. Nothing can be crossed out.</>}
           plan={<>First <M>R</M>, whose tables are small once <M>U</M> is fixed. Then <M>J</M>.</>}
-          steps={[
-            { math: r`R: \; 0.3 \cdot 0.1 = 0.03, \qquad \neg R: \; 0.7 \cdot 0.8 = 0.56`, why: <>The table of <M>R</M> times &ldquo;dry given <M>R</M>&rdquo;.</> },
-            { math: r`\begin{array}{c|cc} & J & \neg J \\ \hline W & 0.03 \cdot 0.9 + 0.56 \cdot 0.5 = 0.307 & 0.283 \\ \neg W & 0.03 \cdot 0.6 + 0.56 \cdot 0.05 = 0.046 & 0.544 \end{array}`, why: <>Multiply by the table of <M>J</M>, and sum out <M>R</M>. In each row, both numbers together give <M>{r`0.03 + 0.56 = 0.59`}</M>.</> },
-            { math: r`0.307 \cdot 0.8 + 0.283 \cdot 0.1 = 0.2739, \qquad 0.046 \cdot 0.8 + 0.544 \cdot 0.1 = 0.0912`, why: <>Multiply by &ldquo;late given <M>J</M>&rdquo;, and sum out <M>J</M>.</> },
-            { math: r`\frac{0.2 \cdot 0.2739}{0.2 \cdot 0.2739 + 0.8 \cdot 0.0912} = \frac{0.05478}{0.12774} = \frac{913}{2129} \approx 0.429`, why: <>Multiply by the table of <M>W</M>, and divide by the total.</> },
+          parts={[
+            {
+              title: <>Take out the rain</>,
+              steps: [
+                { do: <>The umbrellas are dry. So start with the rain, and multiply by the chance of dry umbrellas.</>, math: r`\begin{aligned}\text{rain:}\quad 0.3 \cdot 0.1 &= 0.03\\ \text{no rain:}\quad 0.7 \cdot 0.8 &= 0.56\end{aligned}` },
+                { do: <>Now the jam. For each case of road works, multiply by the chance of a jam in rain and without, and add.</>, math: r`\begin{aligned}W, J:&\quad 0.03 \cdot 0.9 + 0.56 \cdot 0.5 = 0.307\\ \neg W, J:&\quad 0.03 \cdot 0.6 + 0.56 \cdot 0.05 = 0.046\end{aligned}` },
+                { do: <>Without a jam, take the opposite chances.</>, math: r`\begin{aligned}W, \neg J:&\quad 0.03 \cdot 0.1 + 0.56 \cdot 0.5 = 0.283\\ \neg W, \neg J:&\quad 0.03 \cdot 0.4 + 0.56 \cdot 0.95 = 0.544\end{aligned}` },
+              ],
+            },
+            {
+              title: <>Take out the jam</>,
+              steps: [
+                { do: <>You’re late. So multiply by 0.8 with a jam and by 0.1 without, and add.</>, math: r`\begin{aligned}W:&\quad 0.307 \cdot 0.8 + 0.283 \cdot 0.1 = 0.2739\\ \neg W:&\quad 0.046 \cdot 0.8 + 0.544 \cdot 0.1 = 0.0912\end{aligned}` },
+              ],
+              so: <>0.2739 with road works, and 0.0912 without</>,
+            },
+            {
+              title: <>The chance of road works</>,
+              steps: [
+                { do: <>Multiply by how likely each case was at the start.</>, math: r`\begin{aligned}0.2 \cdot 0.2739 &= 0.05478\\ 0.8 \cdot 0.0912 &= 0.07296\end{aligned}` },
+                { do: <>Divide the first by the sum of both.</>, math: r`\frac{0.05478}{0.05478 + 0.07296} = \frac{0.05478}{0.12774} \approx 0.429` },
+              ],
+              so: <>About 43%</>,
+            },
           ]}
           answer={<>0.2739 with road works, 0.0912 without. The chance is about 43%.</>}
           check={<>If you&rsquo;re just late, it&rsquo;s 35%. Dry umbrellas speak against rain, and so the road works have to explain more.</>}
@@ -181,11 +205,31 @@ export default function VariableEliminationPage() {
           </>}
           read={<>Four tables, about <M>A</M>, about <M>AB</M>, about <M>AC</M>, and about <M>BCD</M>.</>}
           plan={<>For each variable, collect the tables that mention it. The new table is about all the letters in them.</>}
-          steps={[
-            { why: <><M>A</M> stands in <M>A</M>, <M>AB</M> and <M>AC</M>. Together that&rsquo;s <M>ABC</M>: 8 rows.</> },
-            { why: <><M>B</M> stands in <M>AB</M> and <M>BCD</M>. Together that&rsquo;s <M>ABCD</M>: 16 rows.</> },
-            { why: <>Order <M>A</M>, <M>B</M>, <M>C</M>: first 8 rows, and a table about <M>BC</M> is left. Then <M>B</M> with <M>BC</M> and <M>BCD</M>: 8 rows, and a table about <M>CD</M> is left. Then <M>C</M>: 4 rows.</> },
-            { math: r`8 + 8 + 4 = 20`, why: <>In total.</> },
+          parts={[
+            {
+              title: <>Begin with A</>,
+              steps: [
+                { do: <>There are four tables: one about <M>{r`A`}</M>, one about <M>{r`A`}</M> and <M>{r`B`}</M>, one about <M>{r`A`}</M> and <M>{r`C`}</M>, and one about <M>{r`B`}</M>, <M>{r`C`}</M> and <M>{r`D`}</M>. To take out a variable, join all tables that mention it. With <M>{r`k`}</M> letters, the joined table has <M>{r`2^k`}</M> rows.</> },
+                { do: <><M>{r`A`}</M> is in the first three tables. Together they’re about <M>{r`A`}</M>, <M>{r`B`}</M> and <M>{r`C`}</M>.</>, math: r`2^3 = 8` },
+              ],
+              so: <>8 rows</>,
+            },
+            {
+              title: <>Begin with B</>,
+              steps: [
+                { do: <><M>{r`B`}</M> is in the second and the last table. Together they’re about <M>{r`A`}</M>, <M>{r`B`}</M>, <M>{r`C`}</M> and <M>{r`D`}</M>.</>, math: r`2^4 = 16` },
+              ],
+              so: <>16 rows</>,
+            },
+            {
+              title: <>The order A, B, C</>,
+              steps: [
+                { do: <><M>{r`A`}</M> takes 8 rows, and leaves a table about <M>{r`B`}</M> and <M>{r`C`}</M>.</> },
+                { do: <><M>{r`B`}</M> is now in that table and in the last one. Together they’re about <M>{r`B`}</M>, <M>{r`C`}</M> and <M>{r`D`}</M>: 8 rows. That leaves a table about <M>{r`C`}</M> and <M>{r`D`}</M>.</> },
+                { do: <><M>{r`C`}</M> is only in that one: 4 rows.</>, math: r`8 + 8 + 4 = 20` },
+              ],
+              so: <>20 rows</>,
+            },
           ]}
           answer={<>8, 16 and 20.</>}
           check={<><M>A</M> has two neighbours and <M>B</M> has three: <M>A</M>, <M>D</M>, and <M>C</M>, the other parent of <M>D</M>. That fits <M>{r`2^{2+1}`}</M> and <M>{r`2^{3+1}`}</M>.</>}
@@ -201,10 +245,28 @@ export default function VariableEliminationPage() {
           given={<>A simple language model is a chain of 100 variables, each with 50 values. You want the chances of the last one. How many rows does each table have if you go from left to right? How many multiplications is that in total? And how many rows would the first table have if you began in the middle?</>}
           read={<>A chain is a tree with <M>{r`k = 50`}</M>.</>}
           plan={<>For each step, one multiplication for each combination of a variable and the next one.</>}
-          steps={[
-            { math: r`50 \cdot 50 = 2500`, why: <>The table is about the variable that goes and the one after it.</> },
-            { math: r`99 \cdot 2500 = 247{,}500`, why: <>99 variables have to go, and each of the 2,500 rows takes one multiplication: what&rsquo;s known so far, times the table of the next variable.</> },
-            { math: r`50^3 = 125{,}000`, why: <>A variable in the middle has two neighbours.</> },
+          parts={[
+            {
+              title: <>The rows from left to right</>,
+              steps: [
+                { do: <>When you take out a variable, the joined table is about that variable and the next one. Each has 50 values.</>, math: r`50 \cdot 50 = 2500` },
+              ],
+              so: <>2,500 rows</>,
+            },
+            {
+              title: <>The multiplications</>,
+              steps: [
+                { do: <>99 variables have to go, all but the last. Each time, every one of the 2,500 rows takes one multiplication: what you know so far, times the table of the next variable.</>, math: r`99 \cdot 2500 = 247\,500` },
+              ],
+              so: <>247,500</>,
+            },
+            {
+              title: <>Beginning in the middle</>,
+              steps: [
+                { do: <>A variable in the middle has a neighbour on each side. So the joined table is about three variables.</>, math: r`50 \cdot 50 \cdot 50 = 125\,000` },
+              ],
+              so: <>125,000 rows</>,
+            },
           ]}
           answer={<>2,500 rows, 247,500 multiplications, and 125,000 rows from the middle.</>}
           check={<>The full sum would have <M>{r`50^{99}`}</M> terms for each value of the last variable. That&rsquo;s a number with 169 digits.</>}
@@ -254,52 +316,76 @@ export default function VariableEliminationPage() {
 
 const codeFactors = `from itertools import product
 
-def table(letters, f):                           # a factor: its letters, and a number for each combination
-    return letters, {w: f(*w) for w in product((1, 0), repeat=len(letters))}
-
-def times(f, g):
-    letters = f[0] + "".join(v for v in g[0] if v not in f[0])
-    part = lambda w, some: tuple(w[letters.index(v)] for v in some)
-    return table(letters, lambda *w: f[1][part(w, f[0])] * g[1][part(w, g[0])])
+def multiply(f, g):
+    "one table with the letters of both"
+    letters = f[0]
+    for v in g[0]:
+        if v not in letters:
+            letters = letters + v
+    result = {}
+    for values in product([1, 0], repeat=len(letters)):
+        case = dict(zip(letters, values))              # for example {"R": 1, "W": 0}
+        number_f = f[1][tuple(case[v] for v in f[0])]
+        number_g = g[1][tuple(case[v] for v in g[0])]
+        result[values] = number_f * number_g
+    return letters, result
 
 def sum_out(f, v):
-    i, out = f[0].index(v), {}
-    for w, p in f[1].items():
-        rest = w[:i] + w[i + 1:]
-        out[rest] = out.get(rest, 0) + p
-    return f[0].replace(v, ""), out
+    "add up the rows that only differ in v"
+    letters = f[0].replace(v, "")
+    result = {}
+    for values, number in f[1].items():
+        case = dict(zip(f[0], values))
+        rest = tuple(case[u] for u in letters)
+        result[rest] = result.get(rest, 0) + number
+    return letters, result
 
-def product_of(fs):
-    all_in_one = fs[0]
-    for f in fs[1:]:
-        all_in_one = times(all_in_one, f)
-    return all_in_one
-
-def chance(factors, order):
-    rows = []
+def eliminate(tables, order):
+    "one variable after the other: join the tables that mention it, then sum it out"
+    sizes = []
     for v in order:
-        joined = product_of([f for f in factors if v in f[0]])
-        factors = [f for f in factors if v not in f[0]] + [sum_out(joined, v)]
-        rows.append(len(joined[1]))
-    last = product_of(factors)[1]
-    return round(last[(1,)] / sum(last.values()), 4), rows
+        others = [t for t in tables if v not in t[0]]
+        joined = ("", {(): 1})                         # an empty table to start with
+        for t in tables:
+            if v in t[0]:
+                joined = multiply(joined, t)
+        sizes.append(len(joined[1]))
+        tables = others + [sum_out(joined, v)]
+    # only the variable you asked for is left
+    last = ("", {(): 1})
+    for t in tables:
+        last = multiply(last, t)
+    yes = last[1][(1,)]
+    no = last[1][(0,)]
+    return round(yes / (yes + no), 4), sizes
 
-yes = lambda p, x: p if x else 1 - p
-jam = {(1, 1): .9, (1, 0): .6, (0, 1): .5, (0, 0): .05}
-road = [table("R", lambda r: yes(.3, r)), table("W", lambda w: yes(.2, w)),
-        table("JRW", lambda j, r, w: yes(jam[r, w], j)),
-        table("J", lambda j: .8 if j else .1)]   # you're late: only that row of L's table
+# rain, road works, and a jam that depends on both
+R = ("R", {(1,): 0.3, (0,): 0.7})
+W = ("W", {(1,): 0.2, (0,): 0.8})
+J = ("JRW", {(1, 1, 1): 0.9,  (0, 1, 1): 0.1,
+             (1, 1, 0): 0.6,  (0, 1, 0): 0.4,
+             (1, 0, 1): 0.5,  (0, 0, 1): 0.5,
+             (1, 0, 0): 0.05, (0, 0, 0): 0.95})
+L = ("J", {(1,): 0.8, (0,): 0.1})                      # you're late: only that row
+
 for order in ["WJ", "JW"]:
-    print("rain, if late:", *chance(road, order), "in the order", order)
+    chance, sizes = eliminate([R, W, J, L], order)
+    print("order", order, "  rain, if late:", chance, "  rows:", sizes)
 
-flu = [table("F", lambda f: yes(.2, f))]
-for p, positive in zip("ABCD", [1, 1, 1, 0]):    # three tests were positive, one wasn't
-    flu.append(table(p + "F", lambda x, f: yes(.5 if f else .1, x)))
-    flu.append(table(p, lambda x, t=positive: yes(.9 if x else .2, t)))
+# is there a flu? Four patients: three tests were positive, one wasn't
+tables = [("F", {(1,): 0.2, (0,): 0.8})]
+for patient in "ABCD":
+    tables.append((patient + "F", {(1, 1): 0.5, (0, 1): 0.5, (1, 0): 0.1, (0, 0): 0.9}))
+    if patient == "D":
+        tables.append((patient, {(1,): 0.1, (0,): 0.8}))      # a negative test
+    else:
+        tables.append((patient, {(1,): 0.9, (0,): 0.2}))      # a positive test
+
 for order in ["BCDF", "FBCD"]:
-    print("A has the flu:", *chance(flu, order), "in the order", order)`;
+    chance, sizes = eliminate(tables, order)
+    print("order", order, "  A has the flu:", chance, "  rows:", sizes)`;
 
-const outFactors = `rain, if late: 0.5488 [8, 4] in the order WJ
-rain, if late: 0.5488 [8, 4] in the order JW
-A has the flu: 0.6076 [4, 4, 4, 4] in the order BCDF
-A has the flu: 0.6076 [32, 16, 8, 4] in the order FBCD`;
+const outFactors = `order WJ   rain, if late: 0.5488   rows: [8, 4]
+order JW   rain, if late: 0.5488   rows: [8, 4]
+order BCDF   A has the flu: 0.6076   rows: [4, 4, 4, 4]
+order FBCD   A has the flu: 0.6076   rows: [32, 16, 8, 4]`;

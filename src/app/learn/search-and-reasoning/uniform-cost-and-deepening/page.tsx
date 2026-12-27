@@ -137,11 +137,12 @@ export default function UniformCostPage() {
           read={<>One trace, in which two costs get corrected.</>}
           plan={<>Write the waiting list after each step, and always take the smallest.</>}
           steps={[
-            { why: <>Take S (0). Waiting: A 1, B 4.</> },
-            { why: <>Take A (1). B gets cheaper, <M>{r`1 + 2 = 3`}</M>. C is 7, and G is listed with <M>{r`1 + 9 = 10`}</M>. Waiting: B 3, C 7, G 10.</> },
-            { why: <>Take B (3). C gets cheaper, 6. D is 9. Waiting: C 6, D 9, G 10.</> },
-            { why: <>Take C (6). G gets cheaper, 8. Waiting: G 8, D 9.</> },
-            { why: <>Take G (8). Done. D was never needed.</> },
+            { do: <>Always take the state with the smallest cost so far. After each step, see whether something on the list has got cheaper.</> },
+            { do: <><strong>Take S (0).</strong> List: A 1, B 4.</> },
+            { do: <><strong>Take A (1).</strong> B now costs <M>{r`1 + 2 = 3`}</M>, better than 4. New: C with <M>{r`1 + 6 = 7`}</M>, and G with <M>{r`1 + 9 = 10`}</M>. List: B 3, C 7, G 10.</>, why: <>G is listed for the first time, with 10. But it isn’t taken yet.</> },
+            { do: <><strong>Take B (3).</strong> C now costs <M>{r`3 + 3 = 6`}</M>, better than 7. New: D with <M>{r`3 + 6 = 9`}</M>. List: C 6, D 9, G 10.</> },
+            { do: <><strong>Take C (6).</strong> G now costs <M>{r`6 + 2 = 8`}</M>, better than 10. List: G 8, D 9.</> },
+            { do: <><strong>Take G (8).</strong> Now it’s the smallest, and the search is over.</>, why: <>5 states taken: S, A, B, C and G</> },
           ]}
           answer={<>First 10, in the end 8, by S, A, B, C, G. 5 states.</>}
           check={<><M>{r`1 + 2 + 3 + 2 = 8`}</M>. The way over D costs <M>{r`1 + 2 + 6 + 1 = 10`}</M>.</>}
@@ -157,9 +158,22 @@ export default function UniformCostPage() {
           given={<>Every node has 3 children, and the goal is the last node at depth 3. How many nodes does iterative deepening take in all its rounds, and how many does breadth-first search take?</>}
           read={<>In the worst case, every round is a whole tree.</>}
           plan={<>Work out the size of a full tree for the limits 0, 1, 2 and 3.</>}
-          steps={[
-            { math: r`1, \qquad 1 + 3 = 4, \qquad 4 + 9 = 13, \qquad 13 + 27 = 40`, why: <>Each tree is the last one plus a level.</> },
-            { math: r`1 + 4 + 13 + 40 = 58`, why: <>Every round starts again at the root.</> },
+          parts={[
+            {
+              title: <>Iterative deepening</>,
+              steps: [
+                { do: <>Each round is a depth-first search down to a limit, and it starts again at the root. The goal is the very last node, so every round takes the whole tree down to its limit.</>, math: r`\begin{aligned}\text{limit } 0:&\quad 1\\ \text{limit } 1:&\quad 1 + 3 = 4\\ \text{limit } 2:&\quad 1 + 3 + 9 = 13\\ \text{limit } 3:&\quad 1 + 3 + 9 + 27 = 40\end{aligned}` },
+                { do: <>Add up the rounds.</>, math: r`1 + 4 + 13 + 40 = 58` },
+              ],
+              so: <>58</>,
+            },
+            {
+              title: <>Breadth-first search</>,
+              steps: [
+                { do: <>It goes through the tree once.</>, math: r`1 + 3 + 9 + 27 = 40` },
+              ],
+              so: <>40</>,
+            },
           ]}
           answer={<>58 and 40.</>}
           check={<>By levels: <M>{r`27 + 2 \cdot 9 + 3 \cdot 3 + 4 \cdot 1 = 58`}</M>.</>}
@@ -175,9 +189,22 @@ export default function UniformCostPage() {
           given={<>Every state has 10 new neighbours, and the goal is 6 steps away. How many nodes are there if both ends search down to depth 3 (count both roots)? And how many down to depth 6 from one end?</>}
           read={<>Two trees of depth 3, or one of depth 6.</>}
           plan={<>Add up the levels.</>}
-          steps={[
-            { math: r`2 \cdot (1 + 10 + 100 + 1000) = 2 \cdot 1111 = 2222`, why: <>Each side goes half of the way.</> },
-            { math: r`1 + 10 + \dots + 10^6 = 1{,}111{,}111`, why: <>One side goes all of it.</> },
+          parts={[
+            {
+              title: <>From both ends</>,
+              steps: [
+                { do: <>Each search goes down 3 levels. Add up its tree.</>, math: r`1 + 10 + 100 + 1000 = 1111` },
+                { do: <>There are two of them.</>, math: r`2 \cdot 1111 = 2222` },
+              ],
+              so: <>2,222</>,
+            },
+            {
+              title: <>From one end</>,
+              steps: [
+                { do: <>Now a single search has to go down 6 levels.</>, math: r`1 + 10 + 100 + \dots + 1\,000\,000 = 1\,111\,111` },
+              ],
+              so: <>1,111,111</>,
+            },
           ]}
           answer={<>2,222 against 1,111,111.</>}
           check={<>The factor is 500. The two together have about <M>{r`2\sqrt{10^6}`}</M> nodes.</>}
@@ -193,9 +220,21 @@ export default function UniformCostPage() {
           given={<>From S to G there are two ways. One has three steps, for 2 each. The other is a single step for 7. What do they cost, the long one first? Now a fee of 1 is added to every step. What do they cost now? Which way does uniform cost search take before, and which after?</>}
           read={<>Does the same change for every edge change the answer?</>}
           plan={<>Work out both ways twice.</>}
-          steps={[
-            { math: r`2 + 2 + 2 = 6, \qquad 7`, why: <>The long way is cheaper.</> },
-            { math: r`3 + 3 + 3 = 9, \qquad 8`, why: <>It pays the fee three times.</> },
+          parts={[
+            {
+              title: <>Before the fee</>,
+              steps: [
+                { do: <>Add up both ways.</>, math: r`\begin{aligned}\text{three steps:}&\quad 2 + 2 + 2 = 6\\ \text{one step:}&\quad 7\end{aligned}` },
+              ],
+              so: <>6 and 7. It takes the long way.</>,
+            },
+            {
+              title: <>With the fee</>,
+              steps: [
+                { do: <>Every step now costs 1 more. The long way pays that three times, and the direct one only once.</>, math: r`\begin{aligned}\text{three steps:}&\quad 3 + 3 + 3 = 9\\ \text{one step:}&\quad 7 + 1 = 8\end{aligned}` },
+              ],
+              so: <>9 and 8. It takes the direct way.</>,
+            },
           ]}
           answer={<>6 and 7, then 9 and 8. First the long way, then the direct one.</>}
           check={<>With a fee of <M>f</M> it&rsquo;s <M>{r`6 + 3f`}</M> against <M>{r`7 + f`}</M>. They&rsquo;re equal at <M>{r`f = \tfrac12`}</M>.</>}

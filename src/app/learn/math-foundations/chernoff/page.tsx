@@ -49,6 +49,10 @@ export default function ChernoffPage() {
         </p>
         <MathBlock>{String.raw`P\big(X \ge (1+\delta)\mu\big) \le \left(\frac{e^{\delta}}{(1+\delta)^{1+\delta}}\right)^{\!\mu} \le e^{-\mu\delta^2/3}.`}</MathBlock>
         <p>
+          The first bound holds for every <M>{String.raw`\delta > 0`}</M>. The short one on the right holds only up to{" "}
+          <M>{String.raw`\delta = 1`}</M>, that is, up to twice the mean. Beyond that, use the first.
+        </p>
+        <p>
           The probability of exceeding the mean by a factor decays <em>exponentially</em> in the mean itself. This is
           why, when you flip a fair coin a million times, seeing even slightly more than 51% heads is astronomically
           unlikely — the sharp concentration that makes randomised algorithms and large-scale sampling reliable.

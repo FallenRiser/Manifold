@@ -155,11 +155,8 @@ export default function HashTablesPage() {
           read={<>One table, one pass. The count is the length of all five walks.</>}
           plan={<>First slots: 3, 3, 4, 4, 3. Then place them in order, moving right from a full slot.</>}
           steps={[
-            { why: <>43 goes to 3. One look.</> },
-            { why: <>23 finds 3 full and takes 4. Two looks.</> },
-            { why: <>64 finds 4 full and takes 5. Two looks.</> },
-            { why: <>14 passes 4 and 5 and takes 6. Three looks.</> },
-            { why: <>33 passes 3, 4, 5 and 6 and takes 7. Five looks.</> },
+            { do: <>The first slot to try is the last digit of the key. If it’s full, go one to the right. Count every slot you look at.</>, why: <><Snippet>{"43   looks at 3               goes to 3   1 look\n23   looks at 3, 4            goes to 4   2 looks\n64   looks at 4, 5            goes to 5   2 looks\n14   looks at 4, 5, 6         goes to 6   3 looks\n33   looks at 3, 4, 5, 6, 7   goes to 7   5 looks"}</Snippet></> },
+            { do: <>Add up the looks.</>, math: r`1 + 2 + 2 + 3 + 5 = 13` },
           ]}
           answer={<>33 is in slot 7, after 13 looks in all.</>}
           check={<>The full slots are 3 to 7, which add to 25. The first slots add to 17. So the keys moved 8 places in all, and <M>{r`8 + 5 = 13`}</M> looks.</>}
@@ -176,11 +173,24 @@ export default function HashTablesPage() {
             <span style={{ display: "block", height: 8 }} />How many of the four remaining keys can no longer be found? If a marker had been left instead, how many looks would finding 33 take?</>}
           read={<>All four are still in the table. The question is which walks reach them.</>}
           plan={<>Walk from each key&rsquo;s first slot and stop at the first free one, which is now slot 4.</>}
-          steps={[
-            { why: <>43 starts at 3 and is found at once.</> },
-            { why: <>64 and 14 both start at 4. It&rsquo;s free, so the search gives up. Lost.</> },
-            { why: <>33 starts at 3, moves to 4, and gives up. Lost.</> },
-            { why: <>With a marker in slot 4, the walk for 33 goes 3, 4, 5, 6, 7.</> },
+          parts={[
+            {
+              title: <>Which keys are lost?</>,
+              steps: [
+                { do: <>A search starts at the last digit, goes to the right, and gives up at the first free slot. Slot 4 is free now. Go through the four keys.</> },
+                { do: <>43 starts at slot 3, and it’s there. Found.</> },
+                { do: <>64 and 14 start at slot 4. It’s free, so the search gives up at once. Both are lost, although they’re in slots 5 and 6.</> },
+                { do: <>33 starts at slot 3, finds another key, moves to slot 4, and gives up. Lost.</> },
+              ],
+              so: <>3 keys</>,
+            },
+            {
+              title: <>With a marker</>,
+              steps: [
+                { do: <>The marker says: somebody was here, go on. So the search for 33 looks at 3, 4, 5, 6 and 7.</> },
+              ],
+              so: <>5 looks</>,
+            },
           ]}
           answer={<>3 keys are lost. With a marker, 33 takes 5 looks.</>}
           check={<>Any key whose walk crossed slot 4 on the way in is in danger. That&rsquo;s everything stored after 23, and only those.</>}
@@ -196,9 +206,10 @@ export default function HashTablesPage() {
           read={<>Each slot is a list. The last line asks for the longest one, how many are empty, and at which look 22 is found.</>}
           plan={<>Write each key into the list for its remainder, in the order they arrive.</>}
           steps={[
-            { why: <>Remainder 0: 15. Remainder 2: 12, 7, 22, 2. Remainder 4: 9, 14.</> },
-            { why: <>The longest has 4 keys. Slots 1 and 3 are empty, so 2 are.</> },
-            { why: <>22 is third in its list.</> },
+            { do: <>Divide every key by 5, and put it into the list for its remainder, in the order they come.</>, why: <><Snippet>{"slot 0: 15\nslot 1:\nslot 2: 12, 7, 22, 2\nslot 3:\nslot 4: 9, 14"}</Snippet></> },
+            { do: <>The longest list is the one in slot 2.</>, why: <><strong>4 keys</strong></> },
+            { do: <>Slots 1 and 3 are empty.</>, why: <><strong>2 slots</strong></> },
+            { do: <>22 stands third in its list. (<code>index</code> starts at 0 and gives 2, and the program adds 1.)</>, why: <><strong>3</strong></> },
           ]}
           answer={<>4 2 3</>}
           check={<><M>{r`1 + 4 + 2 = 7`}</M> keys, so none is missing.</>}
@@ -214,10 +225,22 @@ export default function HashTablesPage() {
             5? In slot 8? And what is the expected number of looks?</>}
           read={<>There are only ten equally likely starts, so list them.</>}
           plan={<>For each start, find the first free slot at or after it, and count the looks.</>}
-          steps={[
-            { math: r`\text{starts } 2, 3, 4, 5 \to 5, \qquad \text{starts } 7, 8 \to 8`, why: <>That&rsquo;s 4 starts out of 10, and 2 out of 10.</> },
-            { math: r`1, 1, 4, 3, 2, 1, 1, 2, 1, 1`, why: <>The looks for starts 0 to 9.</> },
-            { math: r`17/10 = 1.7`, why: <>Their average.</> },
+          parts={[
+            {
+              title: <>Where does the key go?</>,
+              steps: [
+                { do: <>Slots 2, 3, 4 and 7 are full. Go through the ten possible starts, and see where each one ends.</>, math: r`\begin{array}{r|cccccccccc} \text{start} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline \text{ends in} & 0 & 1 & 5 & 5 & 5 & 5 & 6 & 8 & 8 & 9 \\ \text{looks} & 1 & 1 & 4 & 3 & 2 & 1 & 1 & 2 & 1 & 1 \end{array}` },
+                { do: <>Four of the ten starts end in slot 5, and two end in slot 8. All starts are equally likely.</>, math: r`\frac{4}{10} = 0.4, \qquad \frac{2}{10} = 0.2` },
+              ],
+              so: <>0.4 for slot 5, and 0.2 for slot 8</>,
+            },
+            {
+              title: <>The expected number of looks</>,
+              steps: [
+                { do: <>Take the average of the last row.</>, math: r`\frac{1 + 1 + 4 + 3 + 2 + 1 + 1 + 2 + 1 + 1}{10} = \frac{17}{10} = 1.7` },
+              ],
+              so: <>1.7</>,
+            },
           ]}
           answer={<>0.4, 0.2 and 1.7 looks.</>}
           check={<>With evenly spread looks the formula gives <M>{r`1/(1 - 0.4) \approx 1.67`}</M>. A little more than that is right, because the full slots stand together.</>}
@@ -296,33 +319,59 @@ for k in [12, 7, 22, 9, 15, 2, 14]:
     slots[k % m].append(k)
 print(max(len(s) for s in slots), sum(s == [] for s in slots), slots[2].index(22) + 1)`;
 
-const codeLoad = `from random import random, seed
+const codeLoad = `import random
 
-m = 10007                                   # slots, a prime number
-def look(k, table, rule):
-    "how many looks until a free slot, and which slot it is"
-    s, n = k % m, 1
-    step = 1 if rule == "next slot" else 1 + k % (m - 2)
-    while table[s] is not None:
-        s, n = (s + step) % m, n + 1
-    return n, s
+SLOTS = 10007                                     # a prime number
 
-seed(0)
-new_key = lambda: int(random() * 1e9)
-tables = {"second hash": [None] * m, "next slot": [None] * m}
-keys = 0
-print("how full   1/(1 - full)   second hash   next slot")
-for full in (0.5, 0.75, 0.9):
-    while keys < full * m:
-        k = new_key()
-        for rule, t in tables.items():
-            t[look(k, t, rule)[1]] = k
-        keys += 1
-    tries = [new_key() for _ in range(5000)]
-    second, linear = (sum(look(k, t, rule)[0] for k in tries) / 5000 for rule, t in tables.items())
-    print(f"{full:>8.0%} {1 / (1 - full):>14.1f} {second:>13.1f} {linear:>11.1f}")`;
+def look(key, table, rule):
+    "go on until a slot is free. Return how many looks that took, and the slot"
+    if rule == "next slot":
+        step = 1
+    else:
+        step = 1 + key % (SLOTS - 2)              # a second hash decides the step
+    slot = key % SLOTS
+    looks = 1
+    while table[slot] is not None:
+        slot = (slot + step) % SLOTS
+        looks = looks + 1
+    return looks, slot
 
-const outLoad = `how full   1/(1 - full)   second hash   next slot
-     50%            2.0           2.0         2.6
-     75%            4.0           3.9         9.5
-     90%           10.0          10.0        51.6`;
+def average_looks(table, rule, keys):
+    total = 0
+    for key in keys:
+        looks, slot = look(key, table, rule)
+        total = total + looks
+    return round(total / len(keys), 1)
+
+random.seed(0)
+table_a = [None] * SLOTS                          # filled with the second hash
+table_b = [None] * SLOTS                          # filled with the next slot
+stored = 0
+for full in [0.5, 0.75, 0.9]:
+    # put in new keys until the tables are this full
+    while stored < full * SLOTS:
+        key = int(random.random() * 1e9)
+        looks, slot = look(key, table_a, "second hash")
+        table_a[slot] = key
+        looks, slot = look(key, table_b, "next slot")
+        table_b[slot] = key
+        stored = stored + 1
+    # then look for 5,000 keys that aren't in there
+    others = [int(random.random() * 1e9) for i in range(5000)]
+    print(f"{full:.0%} full")
+    print("   1 / (1 - full):", round(1 / (1 - full), 1))
+    print("   second hash:   ", average_looks(table_a, "second hash", others))
+    print("   next slot:     ", average_looks(table_b, "next slot", others))`;
+
+const outLoad = `50% full
+   1 / (1 - full): 2.0
+   second hash:    2.0
+   next slot:      2.6
+75% full
+   1 / (1 - full): 4.0
+   second hash:    3.9
+   next slot:      9.5
+90% full
+   1 / (1 - full): 10.0
+   second hash:    10.0
+   next slot:      51.6`;

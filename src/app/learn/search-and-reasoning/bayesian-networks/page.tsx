@@ -136,11 +136,25 @@ export default function BayesianNetworksPage() {
           given={<>In the network above: how likely is a morning without rain, with road works and a jam, on which you&rsquo;re on time and the umbrellas are dry? And how likely is it that there&rsquo;s a jam <em>and</em> the umbrellas are wet?</>}
           read={<>The first question names all five variables. The second names two.</>}
           plan={<>One product for the first. For the second, cross out <M>L</M>, and add over <M>R</M> and <M>W</M>.</>}
-          steps={[
-            { math: r`0.7 \cdot 0.2 \cdot 0.5 \cdot 0.2 \cdot 0.8 = 0.0112`, why: <>No rain, road works, a jam given these two, on time given a jam, dry given no rain.</> },
-            { math: r`P(J \mid R) = 0.2 \cdot 0.9 + 0.8 \cdot 0.6 = 0.66`, why: <><M>W</M> is only needed for the jam, so add over it first.</> },
-            { math: r`P(J \mid \neg R) = 0.2 \cdot 0.5 + 0.8 \cdot 0.05 = 0.14`, why: <>The same without rain.</> },
-            { math: r`0.3 \cdot 0.66 \cdot 0.9 + 0.7 \cdot 0.14 \cdot 0.2 = 0.1978`, why: <>Now add over the rain. Given the weather, the jam and the umbrellas are separate, so their chances multiply.</> },
+          parts={[
+            {
+              title: <>The full morning</>,
+              steps: [
+                { do: <>All five variables are named. So take one number from each table, always in the row that fits.</>, math: r`\begin{aligned}\text{no rain:}&\quad 1 - 0.3 = 0.7\\ \text{road works:}&\quad 0.2\\ \text{a jam, with road works and no rain:}&\quad 0.5\\ \text{on time, although there's a jam:}&\quad 1 - 0.8 = 0.2\\ \text{dry umbrellas, with no rain:}&\quad 1 - 0.2 = 0.8\end{aligned}` },
+                { do: <>Multiply them.</>, math: r`0.7 \cdot 0.2 \cdot 0.5 \cdot 0.2 \cdot 0.8 = 0.0112` },
+              ],
+              so: <>0.0112</>,
+            },
+            {
+              title: <>A jam and wet umbrellas</>,
+              steps: [
+                { do: <>Now rain and road works aren’t mentioned, so you have to add over them. Start with road works. How likely is a jam if it rains?</>, math: r`P(J \mid R) = 0.2 \cdot 0.9 + 0.8 \cdot 0.6 = 0.66` },
+                { do: <>And if it doesn’t rain?</>, math: r`P(J \mid \neg R) = 0.2 \cdot 0.5 + 0.8 \cdot 0.05 = 0.14` },
+                { do: <>Once you know the weather, the jam and the umbrellas have nothing to do with each other. So multiply their chances, for each weather.</>, math: r`\begin{aligned}\text{rain, jam, wet:}\quad 0.3 \cdot 0.66 \cdot 0.9 &= 0.1782\\ \text{no rain, jam, wet:}\quad 0.7 \cdot 0.14 \cdot 0.2 &= 0.0196\end{aligned}` },
+                { do: <>Add the two.</>, math: r`0.1782 + 0.0196 = 0.1978` },
+              ],
+              so: <>0.1978</>,
+            },
           ]}
           answer={<>0.0112 and 0.1978.</>}
           check={<>If the jam and the umbrellas had nothing to do with each other, it would be <M>{r`0.296 \cdot 0.41 \approx 0.121`}</M>. The rain behind both makes them come together more often.</>}
@@ -156,12 +170,25 @@ export default function BayesianNetworksPage() {
           given={<>How often are you late? And if you&rsquo;re late, how likely are road works?</>}
           read={<><M>L</M> doesn&rsquo;t listen to <M>W</M> directly. The way leads through the jam, and rain is mixed in as well.</>}
           plan={<>First the chance of a jam with and without road works. Then the chance of being late. Then Bayes.</>}
-          steps={[
-            { math: r`P(J \mid W) = 0.3 \cdot 0.9 + 0.7 \cdot 0.5 = 0.62`, why: <>Rain isn&rsquo;t mentioned, so it&rsquo;s added over.</> },
-            { math: r`P(J \mid \neg W) = 0.3 \cdot 0.6 + 0.7 \cdot 0.05 = 0.215`, why: <>The same without road works.</> },
-            { math: r`P(L \mid W) = 0.62 \cdot 0.8 + 0.38 \cdot 0.1 = 0.534`, why: <>One step further down. Without road works: <M>{r`0.215 \cdot 0.8 + 0.785 \cdot 0.1 = 0.2505`}</M>.</> },
-            { math: r`0.2 \cdot 0.534 = 0.1068, \qquad 0.8 \cdot 0.2505 = 0.2004`, why: <>The two weights: late with road works, late without. Their sum is <M>{r`P(L) = 0.3072`}</M>.</> },
-            { math: r`\frac{0.1068}{0.3072} = \frac{89}{256} \approx 0.348`, why: <>Divide.</> },
+          parts={[
+            {
+              title: <>How often are you late?</>,
+              steps: [
+                { do: <>Being late depends on the jam, and the jam on rain and road works. So begin with the jam. With road works, adding over the rain:</>, math: r`P(J \mid W) = 0.3 \cdot 0.9 + 0.7 \cdot 0.5 = 0.62` },
+                { do: <>Without road works:</>, math: r`P(J \mid \neg W) = 0.3 \cdot 0.6 + 0.7 \cdot 0.05 = 0.215` },
+                { do: <>Go one step on. With a jam you’re late with chance 0.8, and without one with 0.1.</>, math: r`\begin{aligned}P(L \mid W) &= 0.62 \cdot 0.8 + 0.38 \cdot 0.1 = 0.534\\ P(L \mid \neg W) &= 0.215 \cdot 0.8 + 0.785 \cdot 0.1 = 0.2505\end{aligned}` },
+                { do: <>Weigh both with the chance of road works, 0.2, and of none, 0.8.</>, math: r`\begin{aligned}\text{late, with road works:}\quad 0.2 \cdot 0.534 &= 0.1068\\ \text{late, without:}\quad 0.8 \cdot 0.2505 &= 0.2004\end{aligned}` },
+                { do: <>Add them.</>, math: r`P(L) = 0.1068 + 0.2004 = 0.3072` },
+              ],
+              so: <>0.3072, so on about 31% of mornings</>,
+            },
+            {
+              title: <>Road works, if you’re late</>,
+              steps: [
+                { do: <>Which part of all the late mornings has road works?</>, math: r`P(W \mid L) = \frac{0.1068}{0.3072} \approx 0.348` },
+              ],
+              so: <>About 35%</>,
+            },
           ]}
           answer={<>On about 31% of mornings. If you&rsquo;re late, there are road works with a chance of about 35%.</>}
           check={<>It rose from 20% to 35%. Being late is a sign of a jam, and a jam is a sign of road works. With each step, the sign gets weaker.</>}
@@ -180,10 +207,31 @@ export default function BayesianNetworksPage() {
           </>}
           read={<>Three graphs over the same five variables.</>}
           plan={<>For each variable, own values minus one, times the combinations of its parents.</>}
-          steps={[
-            { math: r`2 + 4 \cdot 3 = 14`, why: <><M>C</M> has no parents and needs 2. Each word needs one number for each of the three classes.</> },
-            { math: r`2 + 3 \cdot 3 + 3 \cdot 2 = 17`, why: <>The second word now has two parents, with <M>{r`3 \cdot 2 = 6`}</M> combinations.</> },
-            { math: r`4 \cdot 1 + 2 \cdot 2^4 = 36`, why: <>Turned round: each word is a parent and needs one number. <M>C</M> has 16 combinations of parents, and 2 numbers for each.</> },
+          parts={[
+            {
+              title: <>Naive Bayes: the class points at each word</>,
+              steps: [
+                { do: <>Count the free numbers for each variable. A variable with <M>{r`k`}</M> values needs <M>{r`k - 1`}</M>, for every combination of its parents.</> },
+                { do: <><M>{r`C`}</M> has 3 values and no parents. That’s 2 numbers.</> },
+                { do: <>Each word has 2 values, so 1 number. Its only parent is <M>{r`C`}</M>, with 3 values. That’s 3 numbers for each word.</>, math: r`2 + 4 \cdot 3 = 14` },
+              ],
+              so: <>14</>,
+            },
+            {
+              title: <>With an extra arrow</>,
+              steps: [
+                { do: <>Now the second word has two parents: <M>{r`C`}</M> with 3 values, and the first word with 2. That’s <M>{r`3 \cdot 2 = 6`}</M> combinations. The other three words are as before.</>, math: r`2 + 3 \cdot 3 + 6 = 17` },
+              ],
+              so: <>17</>,
+            },
+            {
+              title: <>Turned round: the words point at the class</>,
+              steps: [
+                { do: <>The words have no parents now. Each needs 1 number.</> },
+                { do: <><M>{r`C`}</M> has four parents with 2 values each. That’s <M>{r`2^4 = 16`}</M> combinations, and each needs 2 numbers.</>, math: r`4 \cdot 1 + 16 \cdot 2 = 36` },
+              ],
+              so: <>36</>,
+            },
           ]}
           answer={<>14, 17 and 36.</>}
           check={<>The complete list has <M>{r`3 \cdot 2^4 = 48`}</M> entries, so 47 are free. All three are below that. With 20 words, the third graph would need over two million.</>}
@@ -200,9 +248,10 @@ export default function BayesianNetworksPage() {
           read={<>The joint table has four cells. Both networks must produce the same four.</>}
           plan={<>Work out the cells from the old tables. Then add and divide the other way.</>}
           steps={[
-            { math: r`\begin{array}{c|cc} & U & \neg U \\ \hline R & 0.27 & 0.03 \\ \neg R & 0.14 & 0.56 \end{array}`, why: <>For instance <M>{r`0.3 \cdot 0.9 = 0.27`}</M> and <M>{r`0.7 \cdot 0.2 = 0.14`}</M>.</> },
-            { math: r`P(U) = 0.27 + 0.14 = 0.41`, why: <>The first column.</> },
-            { math: r`P(R \mid U) = \frac{0.27}{0.41} = \frac{27}{41}, \qquad P(R \mid \neg U) = \frac{0.03}{0.59} = \frac{3}{59}`, why: <>Within each column, the share of rain.</> },
+            { do: <>Both networks have to give the same chances for the four combinations of <M>{r`R`}</M> and <M>{r`U`}</M>. Work them out from the old tables.</>, math: r`\begin{aligned}\text{rain, wet:}\quad 0.3 \cdot 0.9 &= 0.27\\ \text{rain, dry:}\quad 0.3 \cdot 0.1 &= 0.03\\ \text{no rain, wet:}\quad 0.7 \cdot 0.2 &= 0.14\\ \text{no rain, dry:}\quad 0.7 \cdot 0.8 &= 0.56\end{aligned}` },
+            { do: <><M>{r`P(U)`}</M>: add up the two with wet umbrellas.</>, math: r`0.27 + 0.14 = 0.41` },
+            { do: <><M>{r`P(R \mid U)`}</M>: what part of the wet mornings has rain?</>, math: r`\frac{0.27}{0.41} \approx 0.659` },
+            { do: <><M>{r`P(R \mid \neg U)`}</M>: what part of the dry ones has rain? The dry ones are <M>{r`0.03 + 0.56 = 0.59`}</M>.</>, math: r`\frac{0.03}{0.59} \approx 0.051` },
           ]}
           answer={<>0.41, about 0.659 and about 0.051.</>}
           check={<><M>{r`0.41 \cdot \tfrac{27}{41} + 0.59 \cdot \tfrac{3}{59} = 0.3`}</M>, the old chance of rain.</>}

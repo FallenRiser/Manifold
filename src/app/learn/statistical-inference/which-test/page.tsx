@@ -15,6 +15,7 @@ import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { VERDICT_PROBLEMS } from "@/content/inference/verdict";
 import finder from "@/data/inference/finder.json";
 
+const r = String.raw;
 export const metadata = {
   title: "Which test, and the checklist — Manifold",
   description:
@@ -423,18 +424,23 @@ export default function WhichTestPage() {
           read={<>Which of two is better, on the same cases, with a right-or-wrong score.</>}
           plan={<>McNemar&rsquo;s statistic from the 30 and the 54. The lead is their difference over all 1,200, and its variance
             comes from the column of −1, 0 and +1.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`X^2 = \frac{(54 - 30)^2}{54 + 30} = \frac{576}{84} = 6.857, \qquad p = 0.0088`,
-              why: <>84 disagreements, split 30 to 54.</>,
+              title: <>The test</>,
+              steps: [
+                { do: <>Both filters judged the same messages, right or wrong. That’s McNemar’s test. Only the disagreements count, 30 and 54.</>, math: r`X^2 = \frac{(54 - 30)^2}{54 + 30} = \frac{576}{84} = 6.857` },
+              ],
+              so: <>6.857, with p = 0.0088. The new one is better.</>,
             },
             {
-              math: String.raw`\hat\delta = \frac{54 - 30}{1200} = 0.0200`,
-              why: <>Two points. The denominator is every case, not only the disagreements.</>,
-            },
-            {
-              math: String.raw`\text{SE} = \frac{\sqrt{84 - 24^2/1200}}{1200} = 0.00762, \qquad 0.0200 \pm 0.0149`,
-              why: <>The interval runs from 0.0051 to 0.0349.</>,
+              title: <>The interval for the lead</>,
+              steps: [
+                { do: <>The lead is the difference, over <em>all</em> messages.</>, math: r`\frac{54 - 30}{1200} = 0.0200` },
+                { do: <>Its standard error:</>, math: r`\frac{\sqrt{84 - \frac{24^2}{1200}}}{1200} = 0.00762` },
+                { do: <>Multiply by 1.96.</>, math: r`1.96 \cdot 0.00762 = 0.0149` },
+                { do: <>Take it away, and add it.</>, math: r`0.0200 - 0.0149 = 0.0051, \qquad 0.0200 + 0.0149 = 0.0349` },
+              ],
+              so: <>2.0 points, from 0.5 to 3.5</>,
             },
           ]}
           answer={<><M>{String.raw`X^2 = 6.857`}</M>, p = 0.0088; the new filter leads by 2.0 points, 0.5 to 3.5.</>}
@@ -454,18 +460,27 @@ export default function WhichTestPage() {
             that allows for the shared rows, and the t it gives. (The 95% point of t on 24 degrees of freedom is 2.064.)</>}
           read={<>Which of two is better, with only training rows: two recipes, compared across folds.</>}
           plan={<>The corrected resampled t. With five folds each test part is a quarter of its training part.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`t_{\text{plain}} = \frac{0.9}{1.5/\sqrt{25}} = \frac{0.9}{0.3} = 3.000`,
-              why: <>This treats 25 leads from one dataset as 25 datasets.</>,
+              title: <>The plain t</>,
+              steps: [
+                { do: <>It treats the 25 leads as independent.</>, math: r`t = \frac{0.9}{1.5/\sqrt{25}} = \frac{0.9}{0.3} = 3.000` },
+              ],
+              so: <>3.000</>,
             },
             {
-              math: String.raw`\text{SE} = 1.5\sqrt{\frac{1}{25} + \frac{1}{4}} = 1.5 \times 0.5385 = 0.8078`,
-              why: <>The <M>1/4</M> does not shrink however many repetitions are run.</>,
+              title: <>The corrected standard error</>,
+              steps: [
+                { do: <>The leads share their training rows. So add the size of a test part over that of a training part. With 5 folds that’s 1 to 4.</>, math: r`1.5\sqrt{\frac{1}{25} + \frac14} = 1.5 \cdot 0.5385 = 0.8078` },
+              ],
+              so: <>0.8078</>,
             },
             {
-              math: String.raw`t = \frac{0.9}{0.8078} = 1.114 < 2.064`,
-              why: <>No difference shown.</>,
+              title: <>The corrected t</>,
+              steps: [
+                { do: <>Divide the same lead by it.</>, math: r`t = \frac{0.9}{0.8078} = 1.114` },
+              ],
+              so: <>1.114. That’s below 2.064, so no difference is shown.</>,
             },
           ]}
           answer={<>Plain t 3.000, corrected standard error 0.8078, corrected t 1.114.</>}
@@ -487,18 +502,34 @@ export default function WhichTestPage() {
           read={<>How good is one rate, with a count of zero, and with cases that are not separate draws.</>}
           plan={<>The rule of three gives <M>{String.raw`3/n`}</M>. Replace <M>n</M> by the effective number,{" "}
             <M>{String.raw`n/(1 + (m - 1)\rho)`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`3/400 = 0.0075`,
-              why: <>The bound people quote.</>,
+              title: <>As if the messages were independent</>,
+              steps: [
+                { do: <>With no miss in 400, use the rule of three.</>, math: r`\frac{3}{400} = 0.0075` },
+              ],
+              so: <>0.75%</>,
             },
             {
-              math: String.raw`1 + (10 - 1) \times 0.5 = 5.5, \qquad 400/5.5 = 72.7`,
-              why: <>Ten alike messages carry about as much news as two.</>,
+              title: <>What the grouping does</>,
+              steps: [
+                { do: <>Ten messages come from each user, and they’re alike. That inflates the variance by</>, math: r`1 + (10 - 1) \cdot 0.5 = 5.5` },
+              ],
+              so: <>5.5 times</>,
             },
             {
-              math: String.raw`3/72.7 = 0.041`,
-              why: <>Over five times higher.</>,
+              title: <>What the 400 are worth</>,
+              steps: [
+                { do: <>Divide by that.</>, math: r`\frac{400}{5.5} = 72.7` },
+              ],
+              so: <>72.7 independent messages</>,
+            },
+            {
+              title: <>The honest bound</>,
+              steps: [
+                { do: <>Use the rule of three again, with this number.</>, math: r`\frac{3}{72.7} = 0.041` },
+              ],
+              so: <>4.1%, over five times as much</>,
             },
           ]}
           answer={<>0.75% as if independent; a factor of 5.5; 72.7 effective messages; a bound of 4.1%.</>}
@@ -519,18 +550,22 @@ export default function WhichTestPage() {
           read={<>Two questions: what to say about the best of many, and how many cases to label.</>}
           plan={<>Bonferroni for the first. For the second, the paired sample-size formula with{" "}
             <M>{String.raw`\psi = 0.08`}</M> and <M>{String.raw`\delta = 0.02`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`12 \times 0.012 = 0.144`,
-              why: <>Not evidence of a win. Not evidence against one either.</>,
+              title: <>The corrected p-value</>,
+              steps: [
+                { do: <>You looked at twelve prompts and picked the best. So multiply by 12.</>, math: r`12 \cdot 0.012 = 0.144` },
+              ],
+              so: <>0.144. It’s no evidence any more.</>,
             },
             {
-              math: String.raw`1.96\sqrt{0.08} + 0.8416\sqrt{0.08 - 0.0004} = 0.5544 + 0.2374 = 0.7918`,
-              why: <>The cut-off&rsquo;s spread, then the spread with the lead present.</>,
-            },
-            {
-              math: String.raw`n = \Big(\frac{0.7918}{0.02}\Big)^2 = 1567.4 \;\to\; 1568`,
-              why: <>One candidate, named in advance, tested once at 0.05.</>,
+              title: <>Fresh cases</>,
+              steps: [
+                { do: <>For two prompts on the same cases, the formula needs the spread without a lead and with it.</>, math: r`\sqrt{0.08} = 0.2828, \qquad \sqrt{0.08 - 0.02^2} = 0.2821` },
+                { do: <>Put them in.</>, math: r`1.96 \cdot 0.2828 + 0.8416 \cdot 0.2821 = 0.7918` },
+                { do: <>Divide by the lead, and square.</>, math: r`n = \left(\frac{0.7918}{0.02}\right)^2 = 1567.4` },
+              ],
+              so: <>1,568 cases</>,
             },
           ]}
           answer={<>A corrected p of 0.144; 1,568 fresh cases.</>}

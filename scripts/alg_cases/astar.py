@@ -94,7 +94,7 @@ def compute():
     assert [{v: int(c + h[v]) for v, c in x.items()} for x in log[:4]] == [{"A": 11, "B": 13, "C": 12}, {"B": 13, "C": 12, "D": 15}, {"B": 13, "D": 15, "E": 15}, {"D": 15, "E": 13}]
     assert sorted(int(sg.cost(g, p)) for p in sg.all_paths(g, "S", "G")) == [13, 15, 15, 17]
     out["a-w1"] = [q(gr[2]), q(len(gr[0])), q(a[2]), q(len(a[0]))]
-    cell = eval(re.search(r"edges = (\{.*\})\n", page)[1])
+    cell = eval(re.search(r"edges = (\{.*?\})\nh = ", page, re.S)[1])
     assert cell == {u: {v: int(c) for v, c in vs.items()} for u, vs in g.items()} and eval(re.search(r"\nh = (\{.*\})", page)[1]) == h
     # w2: a graph with exactly these counts: a star of 80 leaves cheaper than the goal, with chosen guesses
     star = {"S": {"G": F(40), **{f"x{i:02}": F(39) for i in range(80)}}, "G": {}, **{f"x{i:02}": {} for i in range(80)}}

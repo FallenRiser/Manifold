@@ -12,6 +12,7 @@ import CentreSpreadLab from "@/components/labs/CentreSpreadLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { CENTRE_PROBLEMS } from "@/content/inference/centre";
 
+const r = String.raw;
 export const metadata = {
   title: "Describing a sample: centre and spread — Manifold",
   description:
@@ -229,23 +230,35 @@ export default function DescribingASamplePage() {
             1.75 and <M>{String.raw`Q_3`}</M> at 5.25, counting from 0. <em>The alternative</em> for quartiles,
             taking the median of each half, is common in textbooks and gives a slightly different answer here; the
             trap below compares them.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} \bar x = \frac{3+5+5+6+8+9+12+40}{8} = \frac{88}{8} = 11, \\ \text{median} = \frac{6+8}{2} = 7, \qquad \text{mode} = 5 \end{gathered}`,
-              why: <>Eight values, so the median averages the 4th and 5th. Only 5 appears twice.</>,
+              title: <>Mean, median and mode</>,
+              steps: [
+                { do: <><strong>Mean:</strong> add up, and divide by 8.</>, math: r`\frac{3 + 5 + 5 + 6 + 8 + 9 + 12 + 40}{8} = \frac{88}{8} = 11` },
+                { do: <><strong>Median:</strong> with eight sorted values there’s no middle one. Take the mean of the 4th and the 5th.</>, math: r`\frac{6 + 8}{2} = 7` },
+                { do: <><strong>Mode:</strong> the value that comes most often. Only 5 is there twice.</> },
+              ],
+              so: <>11, 7 and 5</>,
             },
             {
-              math: String.raw`\begin{aligned} x - \bar x &: \ -8,\ -6,\ -6,\ -5,\ -3,\ -2,\ 1,\ 29 \\ \textstyle\sum (x-\bar x)^2 &= 64+36+36+25+9+4+1+841 = 1016 \end{aligned}`,
-              why: <>The squared distances. Notice that one of the eight terms is 841 of the 1,016.</>,
+              title: <>The standard deviation</>,
+              steps: [
+                { do: <>Write down how far each value is from the mean, 11.</>, math: r`-8, \; -6, \; -6, \; -5, \; -3, \; -2, \; 1, \; 29` },
+                { do: <>Square them, and add.</>, math: r`64 + 36 + 36 + 25 + 9 + 4 + 1 + 841 = 1016`, why: <>The 40 alone brings 841 of the 1,016.</> },
+                { do: <>Divide by 8, since you’re describing just these eight numbers. Then take the root.</>, math: r`s = \sqrt{\frac{1016}{8}} = \sqrt{127} \approx 11.27` },
+              ],
+              so: <>11.27</>,
             },
             {
-              math: String.raw`s^2 = \frac{1016}{8} = 127, \qquad s = \sqrt{127} \approx 11.27`,
-              why: <>The variance divides by <M>n</M>: it describes these eight numbers.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} Q_1 = x_{[1]} + 0.75\,(x_{[2]} - x_{[1]}) = 5 + 0.75 \times 0 = 5, \\ Q_3 = x_{[5]} + 0.25\,(x_{[6]} - x_{[5]}) = 9 + 0.75 = 9.75 \end{gathered}`,
-              why: <>Positions 1.75 and 5.25, with <M>{String.raw`x_{[i]}`}</M> the value at position <M>i</M> from 0.
-                The IQR is <M>{String.raw`9.75 - 5 = 4.75`}</M>.</>,
+              title: <>The IQR</>,
+              steps: [
+                { do: <>The lower quartile sits a quarter of the way along. Counting from position 0, there are 7 steps to the last value.</>, math: r`0.25 \cdot 7 = 1.75` },
+                { do: <>Position 1 holds 5, and position 2 holds 5. So whatever lies between them is 5.</>, math: r`Q_1 = 5` },
+                { do: <>The upper quartile sits three quarters along.</>, math: r`0.75 \cdot 7 = 5.25` },
+                { do: <>Position 5 holds 9, and position 6 holds 12. Go a quarter of the way from one to the other.</>, math: r`Q_3 = 9 + 0.25 \cdot (12 - 9) = 9.75` },
+                { do: <>Subtract.</>, math: r`9.75 - 5 = 4.75` },
+              ],
+              so: <>4.75</>,
             },
           ]}
           answer={<>Mean 11, median 7, mode 5; standard deviation 11.27, IQR 4.75 (in thousands of dollars).</>}
@@ -275,15 +288,9 @@ export default function DescribingASamplePage() {
             <M>b</M>, so the standard deviation does too. <em>The slow route</em>, re-running the computation on
             500 converted values, gives the same four numbers.</>}
           steps={[
-            {
-              math: String.raw`\frac{0.4307}{0.6931} = 0.6214, \qquad \frac{0.2165}{0.6931} = 0.3123`,
-              why: <>The two centres.</>,
-            },
-            {
-              math: String.raw`\frac{0.6513}{0.6931} = 0.9396, \qquad \frac{0.4312}{0.6931} = 0.6221`,
-              why: <>The two spreads. The variance, being squared, would scale by{" "}
-                <M>{String.raw`1/(\ln 2)^2 \approx 2.08`}</M>.</>,
-            },
+            { do: <>Every single loss is divided by 0.6931. What does that do to the summaries?</> },
+            { do: <><strong>Mean and median.</strong> The sum is divided by that number, so the mean is too. And the order stays the same, so the value in the middle is still in the middle.</>, math: r`\frac{0.4307}{0.6931} = 0.6214, \qquad \frac{0.2165}{0.6931} = 0.3123` },
+            { do: <><strong>Standard deviation and IQR.</strong> Every distance between two values is divided by that number, so both spreads are too.</>, math: r`\frac{0.6513}{0.6931} = 0.9396, \qquad \frac{0.4312}{0.6931} = 0.6221`, why: <>The variance would have to be divided by <M>{r`0.6931^2`}</M>, since it’s made of squares.</> },
           ]}
           answer={<>In bits: mean 0.6214, median 0.3123, standard deviation 0.9396, IQR 0.6221.</>}
           check={<>Ratios do not care about units. The standard deviation is 1.512 times the mean in nats (
@@ -309,18 +316,31 @@ export default function DescribingASamplePage() {
             variance. For the median, rather than squaring seven new distances, use the decomposition{" "}
             <M>{String.raw`\mathrm{MSE}(c) = s^2 + (\bar x - c)^2`}</M> (problem 10 and the proof below derive it).
             Absolute errors have no such shortcut, so sum them directly.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} x - 350:\ -150, -130, -110, -100, -80, -60, 630, \\ \frac{1}{7}\sum (x - 350)^2 = \frac{468{,}400}{7} = 66{,}914.29 \end{gathered}`,
-              why: <>The variance, and so the squared error of predicting the mean.</>,
+              title: <>The two candidates</>,
+              steps: [
+                { do: <>The mean:</>, math: r`\frac{200 + 220 + 240 + 250 + 270 + 290 + 980}{7} = \frac{2450}{7} = 350` },
+                { do: <>The median is the 4th of the seven sorted values.</> },
+              ],
+              so: <>350 and 250</>,
             },
             {
-              math: String.raw`\mathrm{MSE}(250) = 66{,}914.29 + (350 - 250)^2 = 76{,}914.29`,
-              why: <>Predicting the median costs the variance plus the squared gap between median and mean.</>,
+              title: <>The squared error</>,
+              steps: [
+                { do: <><strong>Predict the mean.</strong> Write down the distances from 350.</>, math: r`-150, \; -130, \; -110, \; -100, \; -80, \; -60, \; 630` },
+                { do: <>Square them, add, and divide by 7.</>, math: r`\frac{468\,400}{7} = 66\,914.29` },
+                { do: <><strong>Predict the median.</strong> You needn’t square everything again. For any constant <M>{r`c`}</M>, the squared error is the one of the mean, plus the squared distance between <M>{r`c`}</M> and the mean.</>, math: r`66\,914.29 + (350 - 250)^2 = 76\,914.29` },
+              ],
+              so: <>66,914.29 for the mean, and 76,914.29 for the median</>,
             },
             {
-              math: String.raw`\begin{gathered} \mathrm{MAE}(250) = \frac{50+30+10+0+20+40+730}{7} = \frac{880}{7} = 125.71, \\ \mathrm{MAE}(350) = \frac{1260}{7} = 180 \end{gathered}`,
-              why: <>The absolute distances, from each candidate.</>,
+              title: <>The absolute error</>,
+              steps: [
+                { do: <><strong>Predict the mean.</strong> Take the distances from above, without their signs.</>, math: r`\frac{150 + 130 + 110 + 100 + 80 + 60 + 630}{7} = \frac{1260}{7} = 180` },
+                { do: <><strong>Predict the median.</strong> Now the distances from 250.</>, math: r`\frac{50 + 30 + 10 + 0 + 20 + 40 + 730}{7} = \frac{880}{7} = 125.71` },
+              ],
+              so: <>180 for the mean, and 125.71 for the median. Each one wins by its own ruler.</>,
             },
           ]}
           answer={<>Predicting the mean: MSE 66,914.29 and MAE 180. Predicting the median: MSE 76,914.29 and MAE
@@ -346,18 +366,10 @@ export default function DescribingASamplePage() {
             divide by the new count. <em>The alternative</em> of recomputing over 495 values gives the same answer
             and needs data you do not have.</>}
           steps={[
-            {
-              math: String.raw`\bar x = \frac{215.36}{500} = 0.4307`,
-              why: <>The log-loss as sklearn reports it.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} 5.084 + 4.206 + 4.099 + 3.922 + 3.598 = 20.909, \\ \frac{215.36 - 20.909}{495} = \frac{194.451}{495} = 0.3928 \end{gathered}`,
-              why: <>Remove the five from the total and from the count.</>,
-            },
-            {
-              math: String.raw`\frac{20.909}{215.36} = 0.0971`,
-              why: <>One per cent of the cases, 9.7% of the loss.</>,
-            },
+            { do: <><strong>(a)</strong> Divide the total by the number of cases.</>, math: r`\frac{215.36}{500} = 0.4307` },
+            { do: <><strong>(b)</strong> Add up the five largest.</>, math: r`5.084 + 4.206 + 4.099 + 3.922 + 3.598 = 20.909` },
+            { do: <>Take them out of the total, and divide by the 495 that are left.</>, math: r`\frac{215.36 - 20.909}{495} = \frac{194.451}{495} = 0.3928` },
+            { do: <><strong>(c)</strong> Divide the five by the total.</>, math: r`\frac{20.909}{215.36} = 0.0971`, why: <>One case in a hundred makes almost 10% of the loss.</> },
           ]}
           answer={<>(a) 0.4307, (b) 0.3928, (c) 9.7% of the total.</>}
           check={<>Set the lab&rsquo;s slider to 5: the mean tile reads 0.3928. And the code output above printed the

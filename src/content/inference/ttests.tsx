@@ -110,7 +110,7 @@ export const TTEST_PROBLEMS: Problem[] = [
     verify: "0.0424, 0.00949, 4.472",
     solution: (
       <>
-        <MathBlock>{String.raw`\begin{gathered} \sqrt{\frac{0.36}{400} + \frac{0.36}{400}} = 0.0424, \qquad s_d = \sqrt{0.36 + 0.36 - 2 \times 0.95 \times 0.36} = 0.1897, \\ \frac{0.1897}{\sqrt{400}} = 0.00949, \qquad \frac{0.0424}{0.00949} = 4.472. \end{gathered}`}</MathBlock>
+        <MathBlock>{String.raw`\begin{gathered} \sqrt{\frac{0.36}{400} + \frac{0.36}{400}} = 0.04243, \qquad s_d = \sqrt{0.36 + 0.36 - 2 \times 0.95 \times 0.36} = 0.1897, \\ \frac{0.1897}{\sqrt{400}} = 0.009487, \qquad \frac{0.04243}{0.009487} = 4.472. \end{gathered}`}</MathBlock>
         <p>The covariance term removes 95% of the variance of the difference.</p>
         <p>
           <strong>Check:</strong> with equal spreads the ratio is <M>{String.raw`1/\sqrt{1 - \rho} = \sqrt{20} = 4.472`}</M>.
@@ -132,7 +132,7 @@ export const TTEST_PROBLEMS: Problem[] = [
     verify: "0.0667, 3.162, 0.214",
     solution: (
       <>
-        <MathBlock>{String.raw`\begin{gathered} d = 0.05, 0.10, 0.05, 0.15, 0.05, 0, \qquad \bar d = 0.0667, \quad s_d = 0.0516, \\ t = \frac{0.0667}{0.0516/\sqrt 6} = 3.162. \end{gathered}`}</MathBlock>
+        <MathBlock>{String.raw`\begin{gathered} d = 0.05, 0.10, 0.05, 0.15, 0.05, 0, \qquad \bar d = 0.06667, \quad s_d = 0.05164, \\ t = \frac{0.06667}{0.05164/\sqrt 6} = 3.162. \end{gathered}`}</MathBlock>
         <p>
           As two samples, <M>{String.raw`s_A = 0.559`}</M> and <M>{String.raw`s_B = 0.519`}</M>, so
         </p>

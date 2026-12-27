@@ -120,8 +120,14 @@ export default function UniformExponentialPage() {
           <li><strong>Made to order.</strong> If <M>U</M> is uniform on 0 to 1, then <M>{r`-\tfrac1\lambda \ln U`}</M> is exponential. In general{" "}
             <M>{r`F^{-1}(U)`}</M> has CDF <M>F</M>. That&rsquo;s how a computer turns one random number generator into every distribution there is.</li>
         </ul>
+        <p>
+          A million people wait, 10 minutes on average. The waits are made from evenly spread numbers with the formula above. Then the program asks: if you’ve already waited, how much longer will it take?
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeExpo} />
         <CodeOutput>{outExpo}</CodeOutput>
+        <p>
+          The mean and the standard deviation are both 10, and half of the people are done after 6.93 minutes. However long you’ve waited, the average rest is again 10 minutes. And counted in blocks of 10 minutes, the exponential turns into the geometric.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -134,9 +140,23 @@ export default function UniformExponentialPage() {
             after 10 minutes, what is the chance that it comes in the 5 minutes after that?</>}
           read={<>A uniform on 0 to 30, and then a clue that rules out the first third.</>}
           plan={<>Formulas for the first part. For the second, start again with the stretch that&rsquo;s left.</>}
-          steps={[
-            { math: r`E[X] = 15, \qquad \operatorname{Var}(X) = \frac{30^2}{12} = 75`, why: <>In minutes, and minutes squared.</> },
-            { math: r`\frac{5}{30 - 10} = \frac14`, why: <>Now it&rsquo;s uniform on 10 to 30, a length of 20.</> },
+          parts={[
+            {
+              title: <>Mean and variance</>,
+              steps: [
+                { do: <>The arrival time is uniform from <M>{r`a = 0`}</M> to <M>{r`b = 30`}</M>. The mean is the middle.</>, math: r`\frac{0 + 30}{2} = 15` },
+                { do: <>The variance is the squared length, divided by 12.</>, math: r`\frac{(30 - 0)^2}{12} = \frac{900}{12} = 75` },
+              ],
+              so: <>15 minutes, and 75</>,
+            },
+            {
+              title: <>After 10 minutes without a train</>,
+              steps: [
+                { do: <>The first 10 minutes are ruled out. What’s left runs from 10 to 30, a length of 20.</> },
+                { do: <>On that stretch every moment is still equally likely. The next 5 minutes are a length of 5.</>, math: r`\frac{5}{20} = \frac14` },
+              ],
+              so: <><M>{r`\tfrac14`}</M></>,
+            },
           ]}
           answer={<>15, 75 and <M>{r`\tfrac14`}</M>.</>}
           check={<>By the definition: <M>{r`\frac{P(10 < X < 15)}{P(X > 10)} = \frac{5/30}{20/30} = \frac14`}</M>.</>}
@@ -152,10 +172,31 @@ export default function UniformExponentialPage() {
             median to three.</>}
           read={<>The mean is given, not the rate. So the exponent is time over 8.</>}
           plan={<>A range is a difference of two tails. The median is where the tail is one half.</>}
-          steps={[
-            { math: r`P(T > 12) = e^{-12/8} = e^{-1.5} = 0.2231`, why: <>One tail.</> },
-            { math: r`P(4 < T < 8) = e^{-0.5} - e^{-1} = 0.6065 - 0.3679 = 0.2387`, why: <>Later than 4, but not later than 8.</> },
-            { math: r`e^{-m/8} = \tfrac12 \;\Rightarrow\; m = 8 \ln 2 = 5.545`, why: <>Half of all waits are shorter than this.</> },
+          parts={[
+            {
+              title: <>Longer than 12 minutes</>,
+              steps: [
+                { do: <>The tail of an exponential is <M>{r`e`}</M> to the minus time over mean.</>, math: r`P(T > 12) = e^{-12/8} = e^{-1.5} = 0.2231` },
+              ],
+              so: <>0.2231</>,
+            },
+            {
+              title: <>Between 4 and 8 minutes</>,
+              steps: [
+                { do: <>“Longer than 4, but not longer than 8” is a difference of two tails.</>, math: r`P(T > 4) = e^{-4/8} = e^{-0.5} = 0.6065, \qquad P(T > 8) = e^{-8/8} = e^{-1} = 0.3679` },
+                { do: <>Subtract. (With more decimals it’s <M>{r`0.60653 - 0.36788`}</M>.)</>, math: r`0.60653 - 0.36788 = 0.2387` },
+              ],
+              so: <>0.2387</>,
+            },
+            {
+              title: <>The median</>,
+              steps: [
+                { do: <>Half of all waits are longer than the median <M>{r`m`}</M>.</>, math: r`e^{-m/8} = \tfrac12` },
+                { do: <>The unknown is in the exponent, so take the log.</>, math: r`-\frac m8 = \ln\tfrac12 = -\ln 2` },
+                { do: <>Multiply by −8.</>, math: r`m = 8\ln 2 = 8 \times 0.693147 = 5.545` },
+              ],
+              so: <>5.545 minutes</>,
+            },
           ]}
           answer={<>0.2231, 0.2387 and 5.545 minutes.</>}
           check={<>A few long waits pull the mean up to 8 while the median stays at 5.5. The tail at the mean is always{" "}
@@ -172,10 +213,30 @@ export default function UniformExponentialPage() {
             on average? What is the chance that the part with the 3-year mean is the first to fail? That nothing fails in two years?</>}
           read={<>Three clocks running together, and we want the first to ring.</>}
           plan={<>Means don&rsquo;t add. Rates do.</>}
-          steps={[
-            { math: r`\tfrac12 + \tfrac13 + \tfrac16 = 1 \text{ per year} \;\Rightarrow\; E = 1 \text{ year}`, why: <>The first failure is exponential with the total rate.</> },
-            { math: r`\frac{1/3}{1} = \frac13`, why: <>Its share of the total rate.</> },
-            { math: r`e^{-1 \times 2} = 0.1353`, why: <>The tail of the first failure at two years.</> },
+          parts={[
+            {
+              title: <>The time until the first failure</>,
+              steps: [
+                { do: <>Turn each mean into a rate: one over the mean.</>, math: r`\tfrac12, \qquad \tfrac13, \qquad \tfrac16 \quad \text{failures per year}` },
+                { do: <>The first of several exponentials is exponential too, and its rate is the sum of the rates.</>, math: r`\tfrac12 + \tfrac13 + \tfrac16 = \tfrac36 + \tfrac26 + \tfrac16 = 1` },
+                { do: <>The mean is one over the rate.</>, math: r`\frac11 = 1 \text{ year}` },
+              ],
+              so: <>1 year</>,
+            },
+            {
+              title: <>Which part fails first?</>,
+              steps: [
+                { do: <>Each part comes first with its share of the total rate. The part with the 3-year mean has the rate <M>{r`\tfrac13`}</M>.</>, math: r`\frac{1/3}{1} = \frac13` },
+              ],
+              so: <><M>{r`\tfrac13`}</M></>,
+            },
+            {
+              title: <>No failure in two years</>,
+              steps: [
+                { do: <>That’s the tail of the first failure at 2, with the rate 1.</>, math: r`e^{-1 \cdot 2} = e^{-2} = 0.1353` },
+              ],
+              so: <>0.1353</>,
+            },
           ]}
           answer={<>1 year, <M>{r`\tfrac13`}</M> and 0.1353.</>}
           check={<>The three shares are <M>{r`\tfrac12, \tfrac13, \tfrac16`}</M> and add to 1. The first failure comes earlier than even the weakest part&rsquo;s own
@@ -193,9 +254,25 @@ export default function UniformExponentialPage() {
           read={<>Two functions of <M>T</M>: <M>{r`\min(T, 10)`}</M>, and <M>T</M> rounded up.</>}
           plan={<>Neither needs a new density. For the cap, stop the tail integral at 10. For rounding up, find the chance that a started minute is the
             last.</>}
-          steps={[
-            { math: r`E[\min(T, 10)] = \int_0^{10} e^{-t/5}dt = 5\left(1 - e^{-2}\right) = 4.3233`, why: <>The average is the area under <M>{r`P(\min(T, 10) > t)`}</M>, which drops to 0 at 10.</> },
-            { math: r`p = 1 - e^{-1/5} = 0.1813, \qquad E[\lceil T \rceil] = \frac1p = 5.5167`, why: <>Each started minute turns out to be the last with the same chance.</> },
+          parts={[
+            {
+              title: <>Plan A: charged time, at most 10 minutes</>,
+              steps: [
+                { do: <>For something that can’t be negative, the average is the area under its tail. So look at the tail of the charged time.</> },
+                { do: <>Up to 10 minutes it’s the tail of the call itself, <M>{r`e^{-t/5}`}</M>. Beyond 10 it’s 0, because nobody is charged more.</>, math: r`E = \int_0^{10} e^{-t/5}\,dt` },
+                { do: <>An antiderivative of <M>{r`e^{-t/5}`}</M> is <M>{r`-5e^{-t/5}`}</M>.</>, math: r`\left[-5e^{-t/5}\right]_0^{10} = -5e^{-2} + 5 = 5(1 - e^{-2})` },
+                { do: <>Work it out.</>, math: r`5 \times (1 - 0.135335) = 4.3233` },
+              ],
+              so: <>4.3233 minutes</>,
+            },
+            {
+              title: <>Plan B: every started minute</>,
+              steps: [
+                { do: <>Take a minute that has just started. The call doesn’t remember how long it has lasted. So the chance that it ends within this minute is always the same.</>, math: r`p = 1 - e^{-1/5} = 1 - 0.818731 = 0.181269` },
+                { do: <>So the number of started minutes is a wait for the first success, with probability <M>{r`p`}</M> each time. On average that takes <M>{r`\tfrac1p`}</M>.</>, math: r`\frac{1}{0.181269} = 5.5167` },
+              ],
+              so: <>5.5167 minutes</>,
+            },
           ]}
           answer={<>4.3233 minutes under A and 5.5167 under B.</>}
           check={<>A must be a little below 5, since it only cuts off long calls. B must be above 5 by about half a minute, the average rounding.</>}
@@ -238,23 +315,41 @@ export default function UniformExponentialPage() {
   );
 }
 
-const codeExpo = `n = 1_000_000
-u = (np.arange(n) + 0.5) / n               # an even spread over 0 to 1
-t = -10 * np.log(u)                        # waits with a mean of 10 minutes
+const codeExpo = `people = 1_000_000
+u = (np.arange(people) + 0.5) / people        # spread evenly over 0 to 1
+wait = -10 * np.log(u)                        # exponential with mean 10
 
-print("mean wait:", round(t.mean(), 2), "  standard deviation:", round(t.std(), 2), "  median:", round(np.median(t), 2))
-for s in (0, 10, 30):
-    late = t[t > s]
-    print(f"still waiting after {s:2}: {len(late) / n:6.1%} of people, and on average {late.mean() - s:.2f} minutes to go")
+print("mean", round(wait.mean(), 2))
+print("standard deviation", round(wait.std(), 2))
+print("median", round(np.median(wait), 2))
 
-up = np.ceil(t / 10)                       # rounded up to blocks of 10 minutes
-print("ends in block 1, 2, 3:  ", [round(float(np.mean(up == k)), 4) for k in (1, 2, 3)])
-p = 1 - math.exp(-1)
-print("geometric with that p:  ", [round(p * (1 - p) ** (k - 1), 4) for k in (1, 2, 3)])`;
+for already in [0, 10, 30]:
+    still_there = wait[wait > already]
+    share = len(still_there) / people
+    rest = still_there.mean() - already
+    print(f"after {already} minutes, {share:.1%} are still waiting")
+    print(f"   for another {rest:.2f} minutes on average")
 
-const outExpo = `mean wait: 10.0   standard deviation: 10.0   median: 6.93
-still waiting after  0: 100.0% of people, and on average 10.00 minutes to go
-still waiting after 10:  36.8% of people, and on average 10.00 minutes to go
-still waiting after 30:   5.0% of people, and on average 10.00 minutes to go
-ends in block 1, 2, 3:   [0.6321, 0.2325, 0.0855]
-geometric with that p:   [0.6321, 0.2325, 0.0855]`;
+# in which block of 10 minutes does the wait end?
+p = 1 - math.exp(-1)                          # chance that a block is the last one
+for block in [1, 2, 3]:
+    counted = np.mean((wait > 10 * (block - 1)) & (wait <= 10 * block))
+    geometric = (1 - p)**(block - 1) * p
+    print("ends in block", block, " counted:", round(counted, 4))
+    print("                 geometric:", round(geometric, 4))`;
+
+const outExpo = `mean 10.0
+standard deviation 10.0
+median 6.93
+after 0 minutes, 100.0% are still waiting
+   for another 10.00 minutes on average
+after 10 minutes, 36.8% are still waiting
+   for another 10.00 minutes on average
+after 30 minutes, 5.0% are still waiting
+   for another 10.00 minutes on average
+ends in block 1  counted: 0.6321
+                 geometric: 0.6321
+ends in block 2  counted: 0.2325
+                 geometric: 0.2325
+ends in block 3  counted: 0.0855
+                 geometric: 0.0855`;

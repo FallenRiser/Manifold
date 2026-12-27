@@ -121,8 +121,14 @@ export default function BasisPage() {
           </p>
         </Callout>
 
+        <p>
+          How do you get a basis out of a pile of vectors? Go through them one by one. Keep a vector if it raises the rank, and drop it if the ones you’ve kept can build it already.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeBasis} />
         <CodeOutput>{outBasis}</CodeOutput>
+        <p>
+          The order matters for which vectors you keep, but not for how many: it’s three both times. And <M>{r`(3, 2)`}</M> are the coordinates from the second example below.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -136,9 +142,11 @@ export default function BasisPage() {
           read={<>Three equations, two unknowns. If they agree, the set is dependent.</>}
           plan={<>The last entry of the second vector is 0, so the last equation contains only <M>a</M>.</>}
           steps={[
-            { math: r`3a = 6 \;\Rightarrow\; a = 2`, why: <>Last entry.</> },
-            { math: r`a + 2b = 4 \;\Rightarrow\; b = 1`, why: <>First entry.</> },
-            { math: r`2a + b = 5`, why: <>The middle entry agrees, so they&rsquo;re dependent.</> },
+            { do: <>You look for two numbers <M>{r`a`}</M> and <M>{r`b`}</M> that build the third vector from the first two.</>, math: r`a\,(1, 2, 3) + b\,(2, 1, 0) = (4, 5, 6)` },
+            { do: <>Read off one equation for each entry.</>, math: r`\begin{cases}a + 2b = 4 & \quad(1)\\ 2a + b = 5 & \quad(2)\\ 3a = 6 & \quad(3)\end{cases}` },
+            { do: <>Equation (3) contains only <M>{r`a`}</M>. Start there.</>, math: r`3a = 6 \;\Rightarrow\; a = 2` },
+            { do: <>Put <M>{r`a = 2`}</M> into (1).</>, math: r`2 + 2b = 4 \;\Rightarrow\; b = 1` },
+            { do: <>You haven’t used (2) yet. Test it.</>, math: r`2 \cdot 2 + 1 = 5`, why: <>It holds. So the third vector is built from the other two, and the set is dependent.</> },
           ]}
           answer={<><M>{r`a = 2`}</M>, <M>{r`b = 1`}</M>.</>}
           check={<>As one equation without a favourite: <M>{r`2\mathbf v_1 + \mathbf v_2 - \mathbf v_3 = \mathbf 0`}</M>.</>}
@@ -154,8 +162,11 @@ export default function BasisPage() {
           read={<>Find <M>a</M> and <M>b</M> with <M>{r`a(2, 1) + b(1, 3) = (8, 9)`}</M>.</>}
           plan={<>Two equations, two unknowns. A basis guarantees exactly one solution.</>}
           steps={[
-            { math: r`2a + b = 8, \qquad a + 3b = 9`, why: <>Entry by entry.</> },
-            { math: r`6a + 3b - (a + 3b) = 24 - 9 \;\Rightarrow\; a = 3, \; b = 2`, why: <>Three times the first minus the second.</> },
+            { do: <>The coordinates are the numbers <M>{r`a`}</M> and <M>{r`b`}</M> with</>, math: r`a\,(2, 1) + b\,(1, 3) = (8, 9)` },
+            { do: <>One equation for each entry.</>, math: r`\begin{cases}2a + b = 8 & \quad(1)\\ a + 3b = 9 & \quad(2)\end{cases}` },
+            { do: <>Multiply (1) by 3, so that both have <M>{r`3b`}</M>.</>, math: r`6a + 3b = 24` },
+            { do: <>Subtract (2) from that. The <M>{r`b`}</M> cancels.</>, math: r`\begin{aligned}(6a + 3b) - (a + 3b) &= 24 - 9\\ 5a &= 15\\ a &= 3\end{aligned}` },
+            { do: <>Put <M>{r`a = 3`}</M> into (1).</>, math: r`6 + b = 8 \;\Rightarrow\; b = 2` },
           ]}
           answer={<>3 and 2.</>}
           check={<><M>{r`(6, 3) + (2, 6) = (8, 9)`}</M>.</>}
@@ -170,10 +181,38 @@ export default function BasisPage() {
           given={<>Find the dimensions of these spaces of 3 by 3 matrices: the symmetric ones, the skew-symmetric ones, those with trace 0, and the symmetric ones with trace 0.</>}
           read={<>All 3 by 3 matrices together have dimension 9.</>}
           plan={<>Which entries can you still choose once the condition holds?</>}
-          steps={[
-            { math: r`3 + 3 = 6`, why: <>Symmetric: the diagonal and the three entries above it.</> },
-            { math: r`0 + 3 = 3`, why: <>Skew-symmetric, <M>{r`A^\top = -A`}</M>: the diagonal must be 0.</> },
-            { math: r`9 - 1 = 8, \qquad 6 - 1 = 5`, why: <>Trace 0 is one equation, and it takes away one choice.</> },
+          parts={[
+            {
+              title: <>Symmetric</>,
+              steps: [
+                { do: <>Write one down. The entry in row 1, column 2 must equal the one in row 2, column 1, and so on.</>, math: r`\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix}` },
+                { do: <>Count the letters you can choose freely: <M>{r`a, d, f`}</M> on the diagonal, and <M>{r`b, c, e`}</M> above it.</>, math: r`3 + 3 = 6` },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>Skew-symmetric</>,
+              steps: [
+                { do: <>Now the two mirrored entries must be opposites. On the diagonal, an entry is its own mirror image, so it has to be 0.</>, math: r`\begin{pmatrix}0&b&c\\-b&0&e\\-c&-e&0\end{pmatrix}` },
+                { do: <>Only <M>{r`b`}</M>, <M>{r`c`}</M> and <M>{r`e`}</M> are free.</> },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>Trace 0</>,
+              steps: [
+                { do: <>All 9 entries are free at first. The condition says that the diagonal adds up to 0.</>, math: r`a_{11} + a_{22} + a_{33} = 0` },
+                { do: <>That’s one equation. Once you’ve chosen <M>{r`a_{11}`}</M> and <M>{r`a_{22}`}</M>, the third is fixed. So one choice is gone.</>, math: r`9 - 1 = 8` },
+              ],
+              so: <>8</>,
+            },
+            {
+              title: <>Symmetric with trace 0</>,
+              steps: [
+                { do: <>Start with the 6 free choices of a symmetric matrix. The trace condition takes one away.</>, math: r`6 - 1 = 5` },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>6, 3, 8 and 5.</>}
           check={<><M>{r`6 + 3 = 9`}</M>: every matrix is a symmetric one plus a skew one, and only the zero matrix is both.</>}
@@ -190,8 +229,9 @@ export default function BasisPage() {
           read={<>4 and 3 add to 7, and there&rsquo;s only room for 5.</>}
           plan={<>The intersection has dimension <M>{r`4 + 3 - \dim(U + V)`}</M>, and you know the range of the last number.</>}
           steps={[
-            { math: r`\dim(U + V) \le 5 \;\Rightarrow\; \dim(U \cap V) \ge 7 - 5 = 2`, why: <>The sum can&rsquo;t be larger than the whole space.</> },
-            { math: r`\dim(U + V) \ge 4 \;\Rightarrow\; \dim(U \cap V) \le 7 - 4 = 3`, why: <>It contains <M>U</M>.</> },
+            { do: <>Write down the formula for the sum, and solve it for the intersection.</>, math: r`\begin{aligned}\dim(U + V) &= \dim U + \dim V - \dim(U \cap V)\\ \dim(U \cap V) &= 4 + 3 - \dim(U + V)\end{aligned}` },
+            { do: <><strong>The smallest.</strong> It’s smallest when <M>{r`U + V`}</M> is as large as possible. The whole space has dimension 5, so <M>{r`U + V`}</M> can’t have more.</>, math: r`\dim(U \cap V) \ge 7 - 5 = 2` },
+            { do: <><strong>The largest.</strong> It’s largest when <M>{r`U + V`}</M> is as small as possible. But <M>{r`U + V`}</M> contains <M>{r`U`}</M>, so it has at least dimension 4.</>, math: r`\dim(U \cap V) \le 7 - 4 = 3` },
           ]}
           answer={<>2 and 3.</>}
           check={<>3 happens when <M>V</M> lies inside <M>U</M>.</>}
@@ -234,21 +274,26 @@ export default function BasisPage() {
 
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 16px 7px 0" };
 
-const codeBasis = `def keep(vectors):
-    "go through the vectors and keep each one that the kept ones can't build"
+const codeBasis = `def find_basis(vectors):
+    "keep each vector that the ones before it can't build"
     kept = []
-    for v in vectors:
-        if np.linalg.matrix_rank(np.array(kept + [v])) > len(kept):
-            kept.append(v)
+    for vector in vectors:
+        together = np.array(kept + [vector])
+        if np.linalg.matrix_rank(together) > len(kept):     # it adds a new direction
+            kept.append(vector)
     return kept
 
-pool = [(1, 0, 1), (0, 1, 1), (1, 1, 2), (1, -1, 0), (1, 0, 0), (2, 3, 4)]
-print("in this order", keep(pool))
-print("in reverse   ", keep(pool[::-1]))
+vectors = [(1, 0, 1), (0, 1, 1), (1, 1, 2), (1, -1, 0), (1, 0, 0), (2, 3, 4)]
+print("from the front:", find_basis(vectors))
 
-B = np.array([(2, 1), (1, 3)]).T                       # basis vectors as columns
+vectors.reverse()
+print("from the back: ", find_basis(vectors))
+
+# coordinates of (8, 9) in the basis (2, 1), (1, 3)
+B = np.array([[2, 1],
+              [1, 3]])                # the basis vectors are the columns
 print("coordinates of (8, 9):", np.linalg.solve(B, [8, 9]))`;
 
-const outBasis = `in this order [(1, 0, 1), (0, 1, 1), (1, 0, 0)]
-in reverse    [(2, 3, 4), (1, 0, 0), (1, -1, 0)]
+const outBasis = `from the front: [(1, 0, 1), (0, 1, 1), (1, 0, 0)]
+from the back:  [(2, 3, 4), (1, 0, 0), (1, -1, 0)]
 coordinates of (8, 9): [3. 2.]`;

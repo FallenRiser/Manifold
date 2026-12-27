@@ -21,8 +21,8 @@ export default function ConvexityPage() {
         chips={["Calculus & optimisation", "Core idea"]}
         title={<>Convex sets &amp; convex functions</>}
         intro={<>Why can we trust gradient descent on some problems and not others? The dividing line is convexity. A
-          convex loss has exactly one valley, so downhill always leads home; a non-convex one can trap you in a local
-          dip. It&rsquo;s the property that separates &ldquo;solved&rdquo; from &ldquo;hard.&rdquo;</>}
+          convex loss has no second-best valley to get stuck in. A non-convex one can trap you in a local
+          dip.</>}
       />
 
       <div className="lesson">
@@ -58,28 +58,35 @@ export default function ConvexityPage() {
 
         <h2>Why convexity is the prize</h2>
         <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
-          <li><strong>Every local minimum is global.</strong> There&rsquo;s only one valley, so <Link href="/learn/math-foundations/gradient-descent" style={link}>gradient descent</Link> can&rsquo;t get stuck in a bad one — downhill always reaches the best answer.</li>
+          <li><strong>Every local minimum is global.</strong> There are no second-best valleys, so <Link href="/learn/math-foundations/gradient-descent" style={link}>gradient descent</Link> can&rsquo;t get stuck in one. If there&rsquo;s a lowest point, downhill leads there.</li>
           <li><strong>A zero gradient means you&rsquo;re done.</strong> On a convex function, <M>{String.raw`\nabla f = 0`}</M> certifies the global optimum; no need to wonder if a better point hides elsewhere.</li>
           <li><strong>It&rsquo;s checkable.</strong> A twice-differentiable function is convex exactly when its <Link href="/learn/math-foundations/spd-matrices" style={link}>Hessian is positive semidefinite</Link> everywhere — curvature that never turns downward.</li>
         </ul>
 
         <h2>Who&rsquo;s convex and who isn&rsquo;t</h2>
         <p>
-          <strong>Convex:</strong> linear and ridge/lasso regression, logistic regression, SVMs — their losses are
-          bowls, which is why they train reliably to a unique answer. <strong>Non-convex:</strong> neural networks,
+          <strong>Convex:</strong> linear and ridge/lasso regression, logistic regression, SVMs. No start is a
+          bad start for them, and nobody has to train them ten times and keep the best. <strong>Non-convex:</strong> neural networks,
           k-means, most deep models — riddled with local minima and saddles, which is why training them is an art of
           good initialisation, momentum, and stochasticity rather than a guarantee. Knowing which camp a model is in
           tells you how much to trust its training.
         </p>
+        <p>
+          But convex doesn&rsquo;t promise <em>one</em> answer. There can be many that are equally good: with the same column in
+          your data twice, linear regression can split its weight between the two in any way it likes. And there can be none.
+          If a line separates two classes perfectly, the loss of logistic regression keeps falling as the weights grow, and
+          never reaches a lowest point. An added <M>{String.raw`\lambda\lVert\mathbf w\rVert^2`}</M> cures both, and leaves
+          exactly one.
+        </p>
 
         <Callout color={LIME} title={<>The practical upshot</>}>
           When you can <em>formulate</em> a problem convexly — a well-chosen loss, a convex surrogate for a nasty
-          objective — you buy certainty: one minimum, reachable by descent, no restarts needed. Half of classical ML
+          objective — you buy certainty: whatever descent settles on is as good as it gets, with no restarts needed. Half of classical ML
           is the search for convex formulations of problems that look hopeless at first. It&rsquo;s worth a lot.
         </Callout>
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
+          prev={{ href: "/learn/math-foundations/gradients", label: "Gradients & partial derivatives" }}
           next={{ href: "/learn/math-foundations/gradient-descent", label: "Gradient descent" }}
         />
       </div>

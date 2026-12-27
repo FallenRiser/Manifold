@@ -5,11 +5,13 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { IndexLookupLab } from "@/components/labs/IndexLookupLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { INDEX_PROBLEMS } from "@/content/databases/indexes";
 
+const r = String.raw;
 export const metadata = {
   title: "Indexes — Manifold",
   description:
@@ -201,11 +203,32 @@ export default function IndexesPage() {
             blocks does the index have? With binary search in it, how many reads does it take at most to get a row? And how many without the index?</>}
           read={<>The number of entries depends on the blocks of the table, not on its rows.</>}
           plan={<>Go from the table to the index, one division at a time, and round after each.</>}
-          steps={[
-            { why: <>Table: <code>4000 / 200 = 20</code> rows to a block, so <code>90000 / 20 = 4500</code> blocks.</> },
-            { why: <>Index: <code>4000 / 20 = 200</code> entries to a block. 4,500 entries need 22.5 blocks, so 23.</> },
-            { why: <>2<sup>4</sup> = 16 is less than 23, and 2<sup>5</sup> = 32 is more. So 5 reads in the index, and 1 for the row: 6.</> },
-            { why: <>Without it, binary search over 4,500 blocks: 2<sup>12</sup> = 4,096 is less, 2<sup>13</sup> = 8,192 is more. So 13.</> },
+          parts={[
+            {
+              title: <>The blocks of the index</>,
+              steps: [
+                { do: <>First the table. How many rows fit in a block?</>, math: r`\frac{4000}{200} = 20` },
+                { do: <>So the table has</>, math: r`\frac{90\,000}{20} = 4500 \text{ blocks}` },
+                { do: <>The index has one entry for each of these blocks, so 4,500 entries. An entry takes <M>{r`12 + 8 = 20`}</M> bytes.</>, math: r`\frac{4000}{20} = 200 \text{ entries in a block}` },
+                { do: <>Divide, and round up, since a part of a block is a block too.</>, math: r`\frac{4500}{200} = 22.5 \;\to\; 23` },
+              ],
+              so: <>23 blocks</>,
+            },
+            {
+              title: <>Reads with the index</>,
+              steps: [
+                { do: <>Binary search in 23 blocks:</>, math: r`2^4 = 16 < 23 \le 32 = 2^5` },
+                { do: <>That’s 5 reads in the index. The entry tells you the block of the table. That’s 1 more.</>, math: r`5 + 1 = 6` },
+              ],
+              so: <>6 reads</>,
+            },
+            {
+              title: <>Reads without it</>,
+              steps: [
+                { do: <>Binary search in the 4,500 blocks of the table:</>, math: r`2^{12} = 4096 < 4500 \le 8192 = 2^{13}` },
+              ],
+              so: <>13 reads</>,
+            },
           ]}
           answer={<>23 blocks, 6 reads, and 13 without the index.</>}
           check={<>One entry stands for 20 rows and is a tenth as long as one of them. So the index should be about 200 times smaller than the table, and <code>4500 / 200 = 22.5</code>.</>}
@@ -223,11 +246,31 @@ export default function IndexesPage() {
             a single block?</>}
           read={<>Three ways to get the same 18,000 rows.</>}
           plan={<>For each way: the index blocks, then the blocks of the table.</>}
-          steps={[
-            { why: <>Down through the index: 2 upper blocks, then the 90 with the entries. That&rsquo;s 92.</> },
-            { why: <>Then 18,000 rows, each perhaps in another block. Together 18,092.</> },
-            { why: <>A scan reads the 3,000 blocks, and it reads them in a row.</> },
-            { why: <>There are <code>60000 / 3000 = 20</code> rows in a block. Sorted by status, the open orders stand in <code>18000 / 20 = 900</code> neighbouring blocks. With the index block, 901.</> },
+          parts={[
+            {
+              title: <>Through the index</>,
+              steps: [
+                { do: <>The index has 3 levels. Go down through the 2 upper ones, 1 block each. On the lowest level, read the 90 blocks with the entries.</>, math: r`2 + 90 = 92` },
+                { do: <>Every entry points at one row, and the rows are scattered. In the worst case each costs its own read.</>, math: r`92 + 18\,000 = 18\,092` },
+              ],
+              so: <>18,092 blocks</>,
+            },
+            {
+              title: <>By a scan</>,
+              steps: [
+                { do: <>Read the whole table, whatever is in it.</> },
+              ],
+              so: <>3,000 blocks</>,
+            },
+            {
+              title: <>Sorted by status</>,
+              steps: [
+                { do: <>How many rows are in a block?</>, math: r`\frac{60\,000}{3000} = 20` },
+                { do: <>Now the open orders stand side by side.</>, math: r`\frac{18\,000}{20} = 900 \text{ blocks}` },
+                { do: <>Add the one block of the index.</>, math: r`900 + 1 = 901` },
+              ],
+              so: <>901 blocks</>,
+            },
           ]}
           answer={<>18,092, then 3,000, then 901.</>}
           check={<>On average 6 rows of each block are open. So even a database that reads no block twice would have to open nearly all 3,000.</>}
@@ -244,11 +287,31 @@ export default function IndexesPage() {
             together? How many reads does it take to get a row?</>}
           read={<>Each block of one level is one entry on the level above.</>}
           plan={<>Find the fan-out, then divide again and again.</>}
-          steps={[
-            { why: <>The fan-out is <code>1024 / 16 = 64</code>.</> },
-            { why: <><code>1000000 / 64 = 15625</code> blocks on the lowest level.</> },
-            { why: <><code>15625 / 64 = 244.1</code>, so 245. Then <code>245 / 64 = 3.8</code>, so 4. Then 1.</> },
-            { why: <>That&rsquo;s 4 levels with <code>15625 + 245 + 4 + 1 = 15875</code> blocks. One read on each level and one for the row: 5.</> },
+          parts={[
+            {
+              title: <>The levels</>,
+              steps: [
+                { do: <>How many entries fit in a block?</>, math: r`\frac{1024}{16} = 64` },
+                { do: <>The lowest level holds all the entries.</>, math: r`\frac{1\,000\,000}{64} = 15\,625 \text{ blocks}` },
+                { do: <>The level above has one entry for each of these blocks. Divide by 64 again, and round up.</>, math: r`\frac{15\,625}{64} \approx 244.1 \;\to\; 245` },
+                { do: <>And again, until a single block is left.</>, math: r`\frac{245}{64} \approx 3.8 \;\to\; 4, \qquad \frac{4}{64} \;\to\; 1` },
+              ],
+              so: <>4 levels</>,
+            },
+            {
+              title: <>The blocks</>,
+              steps: [
+                { do: <>Add up the four levels.</>, math: r`15\,625 + 245 + 4 + 1 = 15\,875` },
+              ],
+              so: <>15,875 blocks</>,
+            },
+            {
+              title: <>The reads for one row</>,
+              steps: [
+                { do: <>One block on each level, and then the block of the table with the row.</>, math: r`4 + 1 = 5` },
+              ],
+              so: <>5 reads</>,
+            },
           ]}
           answer={<>4 levels, 15,875 blocks, 5 reads.</>}
           check={<>64 × 64 × 64 = 262,144 is less than a million. Times 64 again, it&rsquo;s almost 17 million. So 3 levels are too few, and 4 are plenty.</>}
@@ -265,9 +328,23 @@ export default function IndexesPage() {
             <code>=</code>. How many entries must be read in an index on <code>(town, day)</code>? And in one on <code>(day, town)</code>?</>}
           read={<>The same two columns, in two orders. Which entries stand between the first and the last one you need?</>}
           plan={<>For each index, see which columns narrow the search. Then count the entries that are left.</>}
-          steps={[
-            { why: <><code>(town, day)</code>: town is tested with <code>=</code>, so day still helps. Goa&rsquo;s days 1 to 7 stand side by side: <code>7 × 20 = 140</code> entries.</> },
-            { why: <><code>(day, town)</code>: day comes first, and it&rsquo;s a range. So town doesn&rsquo;t help any more. All entries of 7 days are read: <code>7 × 100 × 20 = 14000</code>.</> },
+          parts={[
+            {
+              title: <>The index on town, then day</>,
+              steps: [
+                { do: <>The entries are sorted by town first. So all of Goa stands together, and inside Goa the days are in order.</> },
+                { do: <>You want Goa’s days 1 to 7. They stand side by side, with 20 orders on each day.</>, math: r`7 \cdot 20 = 140` },
+              ],
+              so: <>140 entries</>,
+            },
+            {
+              title: <>The index on day, then town</>,
+              steps: [
+                { do: <>Now the entries are sorted by day first. Days 1 to 7 stand together, but inside each day all the towns follow one another.</> },
+                { do: <>Goa’s orders are scattered over these 7 days. So all entries of the 7 days have to be read: 100 towns with 20 orders each.</>, math: r`7 \cdot 100 \cdot 20 = 14\,000` },
+              ],
+              so: <>14,000 entries</>,
+            },
           ]}
           answer={<>140 and 14,000.</>}
           check={<>Both find the same 140 orders. The second index reads 100 times as many entries, once for each town.</>}

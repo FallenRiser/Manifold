@@ -140,9 +140,11 @@ export default function DepthFirstPage() {
           read={<>The order of the nodes comes first, the times second.</>}
           plan={<>Write an opening bracket for each start and a closing one for each finish. Number them from left to right at the end.</>}
           steps={[
-            { why: <>From 1 to 3, then 4, then 7. Node 7&rsquo;s other neighbour, 3, is open already. Close 7, 4 and 3. From 1 to 6, then 2, then 5. Close them all.</> },
-            { math: r`\underset{1}{(_1}\ \underset{2}{(_3}\ \underset{3}{(_4}\ \underset{4}{(_7}\ \underset{5}{)_7}\ \underset{6}{)_4}\ \underset{7}{)_3}\ \underset{8}{(_6}\ \underset{9}{(_2}\ \underset{10}{(_5}\ \underset{11}{)_5}\ \underset{12}{)_2}\ \underset{13}{)_6}\ \underset{14}{)_1}`, why: <>The
-              small numbers next to the brackets are the nodes. The clock runs underneath.</> },
+            { do: <>Start at 1 and always go on to the smallest new neighbour. When a node has none left, it’s finished, and you go back.</> },
+            { do: <>From 1 to 3, from 3 to 4, from 4 to 7. The neighbours of 7 are 3 and 4, and both have been started. So 7 is finished, then 4, then 3.</> },
+            { do: <>Back at 1, the next one is 6. From 6 to 2, and from 2 to 5. The neighbours of 5 are 2 and 6, both started. So 5 is finished, then 2, then 6, and at last 1.</> },
+            { do: <>Now let the clock run. Every start and every finish takes one tick.</>, math: r`\begin{array}{r|cccccccccccccc} \text{time} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\ \hline \text{start} & 1 & 3 & 4 & 7 & & & & 6 & 2 & 5 & & & & \\ \text{finish} & & & & & 7 & 4 & 3 & & & & 5 & 2 & 6 & 1 \end{array}` },
+            { do: <>Look up node 3: it starts at 2 and finishes at 7. Node 2 starts at 9 and finishes at 12.</> },
           ]}
           answer={<>Node 3 runs from 2 to 7, node 2 from 9 to 12.</>}
           check={<>Node 3 has two nodes below it, so 6 ticks: 2 to 7. Node 2 has one, so 4 ticks: 9 to 12.</>}
@@ -157,9 +159,24 @@ export default function DepthFirstPage() {
           given={<>In a graph with 6 nodes, every pair is joined. A depth-first search starts anywhere. How many nodes are on the stack at the deepest moment, and how many back edges are there?</>}
           read={<>No neighbour order is given, so the answer must be the same for all of them.</>}
           plan={<>Find the shape of the tree. Then use &ldquo;edges that aren&rsquo;t in the tree are back edges&rdquo;.</>}
-          steps={[
-            { why: <>From any node, every unvisited node is a neighbour. So the search never backs up until all six are on the stack. The tree is one line.</> },
-            { math: r`\binom62 - (6 - 1) = 15 - 5 = 10`, why: <>All the edges, minus the 5 in the tree.</> },
+          parts={[
+            {
+              title: <>Nodes on the stack</>,
+              steps: [
+                { do: <>Everybody is joined to everybody. So as long as there’s an unvisited node, the node you’re on has it as a neighbour, and you go on without turning back.</> },
+                { do: <>You go through all 6 nodes in one line, and all of them are open at the end.</> },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>Back edges</>,
+              steps: [
+                { do: <>How many edges does the graph have? One for every pair.</>, math: r`\binom62 = 15` },
+                { do: <>The search used 5 of them to get from node to node.</> },
+                { do: <>In an undirected graph, every other edge is a back edge.</>, math: r`15 - 5 = 10` },
+              ],
+              so: <>10</>,
+            },
           ]}
           answer={<>6 on the stack, 10 back edges.</>}
           check={<>In the line, the node at depth <M>k</M> has an edge to every node above it, and one of those is its tree edge. The rest: <M>{r`0 + 0 + 1 + 2 + 3 + 4 = 10`}</M>.</>}
@@ -175,8 +192,12 @@ export default function DepthFirstPage() {
           read={<>The print comes after the loop, so it shows the order of <em>finishing</em>.</>}
           plan={<>Follow the search and write a node down only when it has nothing left.</>}
           steps={[
-            { why: <>1 → 2 → 3. From 3, node 1 is seen, so on to 4. Node 4 has nowhere to go: it prints first. Then 3, then 2.</> },
-            { why: <>Back at 1, go to 5. Node 4 is seen, so on to 6, which prints. Then 5. Then 1.</> },
+            { do: <>The <code>print</code> comes after the loop. So a node is printed when all its neighbours are done, and not when you arrive.</> },
+            { do: <>From 1 go to 2, and from 2 to 3. The first neighbour of 3 is 1, which has been seen. The next is 4, so go there.</> },
+            { do: <>4 has no neighbours. It’s done.</>, why: <>Printed: 4</> },
+            { do: <>Back at 3, nothing is left. Then back at 2, nothing is left either.</>, why: <>Printed: 4 3 2</> },
+            { do: <>Back at 1, the next neighbour is 5. From 5, 4 has been seen, so go to 6. It has no neighbours.</>, why: <>Printed: 4 3 2 6</> },
+            { do: <>Back at 5, nothing is left. Then back at 1, nothing is left.</>, why: <>Printed: 4 3 2 6 5 1</> },
           ]}
           answer={<>4 3 2 6 5 1.</>}
           check={<>Node 1 has to be last, since it&rsquo;s waiting for everybody. And 3 comes before 2 because 2 called it.</>}

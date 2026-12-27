@@ -5,13 +5,15 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
-import { Alg } from "@/components/dbDraw";
+import { RowTable, Alg } from "@/components/dbDraw";
 import { Kitchen } from "@/components/kitchen";
 import { JoinKindsLab } from "@/components/labs/JoinKindsLab";
 import { KITCHEN_ROWS_SETUP } from "@/lib/runtimeSetup";
 import { ALGEBRA_PROBLEMS } from "@/content/databases/algebra";
 
+const r = String.raw;
 export const metadata = {
   title: "Relational algebra: select, project, join — Manifold",
   description:
@@ -140,9 +142,14 @@ export default function AlgebraPage() {
         <p>
           Without the second condition, each cook would also pair up with themselves, and each real pair would appear twice.
         </p>
+        <p>
+          The same operations in Python. A table is a set of rows here, and each row is a tuple. For the kitchen, <code>Cook</code> has the rows (cook, name, town), and <code>Makes</code> has (cook, dish, stars).
+        </p>
         <CodeBlock setup={KITCHEN_ROWS_SETUP} fromScratch={codeAlg} />
         <CodeOutput>{outAlg}</CodeOutput>
-        <p>Each operation is one line of Python, because a table is a set of tuples. A real database does the same and only hides how.</p>
+        <p>
+          Every operation is one loop over a table: a selection keeps some rows, a projection keeps some columns, and a join is a loop inside a loop. A real database does the same and only hides how.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -155,10 +162,23 @@ export default function AlgebraPage() {
           given={<>How many rows does <Alg>{"σ[stars > 3](Cook ⋈ Makes)"}</Alg> have? And <Alg>{"π[name](σ[stars > 3](Cook ⋈ Makes))"}</Alg>?</>}
           read={<>&ldquo;Cooks with more than 3 stars for something&rdquo;, first with all the details, and then only the names.</>}
           plan={<>Join, then select, then project.</>}
-          steps={[
-            { why: <>The join has 6 rows, one for each row of Makes. Dia finds no partner.</> },
-            { why: <>With more than 3 stars: Ana 5, Ana 4, Ben 4, Cem 5. That&rsquo;s 4 rows.</> },
-            { why: <>The names are Ana, Ana, Ben, Cem. As a set: 3.</> },
+          parts={[
+            {
+              title: <>The rows of the selection</>,
+              steps: [
+                { do: <>Work from the inside out. The innermost part is the join <Alg>{"Cook ⋈ Makes"}</Alg>. Each row of Makes finds exactly one cook.</>, why: <><RowTable cols="cook name dish stars" rows="1 Ana s 5 | 1 Ana p 3 | 1 Ana c 4 | 2 Ben s 4 | 2 Ben c 2 | 3 Cem p 5" />6 rows. Dia makes nothing, so she isn’t in it.</> },
+                { do: <>Keep the rows with more than 3 stars.</>, why: <><RowTable cols="cook name dish stars" rows="1 Ana s 5 | 1 Ana c 4 | 2 Ben s 4 | 3 Cem p 5" /></> },
+              ],
+              so: <>4 rows</>,
+            },
+            {
+              title: <>Only the names</>,
+              steps: [
+                { do: <>The projection keeps one column: Ana, Ana, Ben, Cem.</> },
+                { do: <>The result is a set, so the second Ana disappears.</> },
+              ],
+              so: <>3 rows: Ana, Ben and Cem</>,
+            },
           ]}
           answer={<>4 and 3.</>}
           check={<>You could select first: <Alg>{"Cook ⋈ σ[stars > 3](Makes)"}</Alg> has the same 4 rows.</>}
@@ -175,10 +195,29 @@ export default function AlgebraPage() {
             left) have?</>}
           read={<>The foreign key points at the key of S.</>}
           plan={<>For each row of R, count its partners: one, or none.</>}
-          steps={[
-            { why: <>Cross product: <code>100 × 20 = 2000</code>.</> },
-            { why: <>Join: 85 rows find exactly one partner each, and 15 find none. So 85.</> },
-            { why: <>Left join: the same 85, and the 15 with NULL. So 100.</> },
+          parts={[
+            {
+              title: <>The cross product</>,
+              steps: [
+                { do: <>Each of the 100 rows of R is put beside each of the 20 rows of S.</>, math: r`100 \cdot 20 = 2000` },
+              ],
+              so: <>2000</>,
+            },
+            {
+              title: <>The join</>,
+              steps: [
+                { do: <>Take one row of R. Its foreign key names one row of S, since it points at the key. So it finds exactly one partner.</> },
+                { do: <>In 15 rows the foreign key is NULL. These find no partner, and they drop out.</>, math: r`100 - 15 = 85` },
+              ],
+              so: <>85</>,
+            },
+            {
+              title: <>The left join</>,
+              steps: [
+                { do: <>It starts with the same 85 rows. But the left table loses nobody: the 15 rows without a partner come back, with NULL on the right.</>, math: r`85 + 15 = 100` },
+              ],
+              so: <>100</>,
+            },
           ]}
           answer={<>2000, 85 and 100.</>}
           check={<>The number 20 plays no part in the joins. Some rows of S may be used many times, and others never.</>}
@@ -195,10 +234,28 @@ export default function AlgebraPage() {
             <code>B</code> is a key of S?</>}
           read={<>They share only the column B.</>}
           plan={<>Make no B fit, and then all of them.</>}
-          steps={[
-            { why: <>No common value of B: 0 rows.</> },
-            { why: <>The same B in all 15 rows: each of the 10 fits each of the 5, so 50.</> },
-            { why: <>B is a key of S: each row of R finds at most one partner, so 10.</> },
+          parts={[
+            {
+              title: <>The fewest</>,
+              steps: [
+                { do: <>Two rows fit if they have the same B. Suppose that no value of B appears in both tables. Then nothing fits.</> },
+              ],
+              so: <>0 rows</>,
+            },
+            {
+              title: <>The most</>,
+              steps: [
+                { do: <>Now suppose that all 15 rows have the same B. Then each of the 10 rows of R fits each of the 5 rows of S.</>, math: r`10 \cdot 5 = 50` },
+              ],
+              so: <>50 rows</>,
+            },
+            {
+              title: <>The most, if B is a key of S</>,
+              steps: [
+                { do: <>Now every B appears at most once in S. So a row of R finds one partner at most.</>, math: r`10 \cdot 1 = 10` },
+              ],
+              so: <>10 rows</>,
+            },
           ]}
           answer={<>0, 50 and 10.</>}
           check={<>With the same B everywhere, the 10 rows of R must differ in A, and the 5 rows of S in C. That&rsquo;s allowed.</>}
@@ -215,10 +272,29 @@ export default function AlgebraPage() {
             <code>A.cook &lt; B.cook</code> instead?</>}
           read={<>A join of the cooks with themselves.</>}
           plan={<>Count for each town.</>}
-          steps={[
-            { why: <>Pune has 2 cooks, which makes <code>2 × 2 = 4</code> pairs. Goa and Delhi add 1 each: 6.</> },
-            { why: <>With ≠ the four pairs of a cook with themselves disappear: 2. Ana with Cem, and Cem with Ana.</> },
-            { why: <>With &lt; only one of the two is left.</> },
+          parts={[
+            {
+              title: <>Same town</>,
+              steps: [
+                { do: <>Take a town and put each of its cooks beside each of its cooks. With <M>{r`n`}</M> cooks that’s <M>{r`n \cdot n`}</M> pairs.</>, math: r`\begin{aligned}\text{Pune (Ana, Cem):}\quad 2 \cdot 2 &= 4\\ \text{Goa (Ben):}\quad 1 \cdot 1 &= 1\\ \text{Delhi (Dia):}\quad 1 \cdot 1 &= 1\end{aligned}` },
+                { do: <>Add them up.</>, math: r`4 + 1 + 1 = 6` },
+              ],
+              so: <>6 rows</>,
+            },
+            {
+              title: <>With ≠</>,
+              steps: [
+                { do: <>Each of the 4 cooks stands beside themselves once. These pairs have the same number on both sides, so they go.</>, math: r`6 - 4 = 2`, why: <>Left are Ana with Cem, and Cem with Ana.</> },
+              ],
+              so: <>2 rows</>,
+            },
+            {
+              title: <>With &lt;</>,
+              steps: [
+                { do: <>Ana is cook 1 and Cem is cook 3. Only “1 with 3” has the smaller number first.</> },
+              ],
+              so: <>1 row</>,
+            },
           ]}
           answer={<>6, 2 and 1.</>}
           check={<><code>6 − 4 = 2</code>, and half of that is 1.</>}
@@ -259,24 +335,50 @@ export default function AlgebraPage() {
 
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 16px 7px 0" };
 
-const codeAlg = `select = lambda rows, test: {r for r in rows if test(*r)}
-project = lambda rows, *cols: {tuple(r[c] for c in cols) for r in rows}
-join = lambda R, S, fits: {r + s for r in R for s in S if fits(r, s)}
+const codeAlg = `# product: every cook next to every row of Makes
+pairs = set()
+for c in Cook:
+    for m in Makes:
+        pairs.add(c + m)                      # columns: cook name town cook dish stars
+print("product:", len(pairs), "rows")
 
-pairs = join(Cook, Makes, lambda c, m: True)
-fits = join(Cook, Makes, lambda c, m: c[0] == m[0])            # columns: cook name town cook dish stars
-print(len(pairs), "pairs,", len(fits), "fit")
+# join: keep only the pairs with the same cook number
+joined = set()
+for (cook, name, town, cook2, dish, stars) in pairs:
+    if cook == cook2:
+        joined.add((cook, name, town, dish, stars))
+print("join:", len(joined), "rows")
 
-good = select(fits, lambda cook, name, town, cook2, dish, stars: stars > 3)
-print(len(good), "rows with more than 3 stars, names:", sorted(project(good, 1)))
+# selection: keep some rows
+good = set()
+for (cook, name, town, dish, stars) in joined:
+    if stars > 3:
+        good.add((cook, name, town, dish, stars))
+print("more than 3 stars:", len(good), "rows")
 
-early = join(Cook, select(Makes, lambda cook, dish, stars: stars > 3), lambda c, m: c[0] == m[0])
-print("select before the join gives the same:", early == good)
+# projection: keep some columns. A set drops the doubles by itself.
+names = {name for (cook, name, town, dish, stars) in good}
+print("their names:", sorted(names))
 
-lonely = Cook - project(fits, 0, 1, 2)
-print("no partner:", lonely, "  left join has", len(fits) + len(lonely), "rows")`;
+# the other order: select first, join afterwards
+few = {(cook, dish, stars) for (cook, dish, stars) in Makes if stars > 3}
+early = set()
+for (cook, name, town) in Cook:
+    for (cook2, dish, stars) in few:
+        if cook == cook2:
+            early.add((cook, name, town, dish, stars))
+print("selecting first gives the same:", early == good)
 
-const outAlg = `24 pairs, 6 fit
-4 rows with more than 3 stars, names: [('Ana',), ('Ben',), ('Cem',)]
-select before the join gives the same: True
-no partner: {(4, 'Dia', 'Delhi')}   left join has 7 rows`;
+# cooks without a partner, which only a left join keeps
+with_partner = {(cook, name, town) for (cook, name, town, dish, stars) in joined}
+lonely = Cook - with_partner
+print("no partner:", lonely)
+print("left join:", len(joined) + len(lonely), "rows")`;
+
+const outAlg = `product: 24 rows
+join: 6 rows
+more than 3 stars: 4 rows
+their names: ['Ana', 'Ben', 'Cem']
+selecting first gives the same: True
+no partner: {(4, 'Dia', 'Delhi')}
+left join: 7 rows`;

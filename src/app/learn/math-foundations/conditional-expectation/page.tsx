@@ -108,9 +108,14 @@ export default function ConditionalExpectationPage() {
           <M>{r`E[Y \mid X]`}</M>. The squared error that remains on average is the first part of the variance rule, and nothing can remove it. This is what every regression model is
           trying to find.
         </p>
+        <p>
+          A small shop gets 0, 1 or 2 customers, and each spends 2, 4 or 10. This program goes through every possible day, and compares the mean and variance of the takings with the two rules.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeCond} />
         <CodeOutput>{outCond}</CodeOutput>
-        <p>The computer listed every case for a shop with a small number of customers. Both rules come out exactly.</p>
+        <p>
+          Both rules come out exactly.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -123,10 +128,31 @@ export default function ConditionalExpectationPage() {
             <M>{r`X = 1`}</M>. Find <M>{r`E[Y \mid X = 0]`}</M>, <M>{r`E[Y \mid X = 1]`}</M> and <M>{r`E[Y]`}</M>.</>}
           read={<>Two averages in smaller worlds, and one in the whole.</>}
           plan={<>The row totals are 0.4 and 0.6. Divide by them, and use them as weights at the end.</>}
-          steps={[
-            { math: r`E[Y \mid X = 0] = \frac{1(0.1) + 2(0.1) + 3(0.2)}{0.4} = \frac{0.9}{0.4} = 2.25`, why: <>The first row, rescaled.</> },
-            { math: r`E[Y \mid X = 1] = \frac{0.3 + 0.4 + 0.3}{0.6} = \frac53`, why: <>The second row.</> },
-            { math: r`E[Y] = 0.4(2.25) + 0.6\left(\tfrac53\right) = 0.9 + 1 = 1.9`, why: <>Total expectation. The divisions cancel.</> },
+          parts={[
+            {
+              title: <>The average of Y in the first row</>,
+              steps: [
+                { do: <>For <M>{r`X = 0`}</M> the row is 0.1, 0.1, 0.2, with the total 0.4.</> },
+                { do: <>Multiply each value 1, 2, 3 by its cell, and add up.</>, math: r`1(0.1) + 2(0.1) + 3(0.2) = 0.1 + 0.2 + 0.6 = 0.9` },
+                { do: <>Divide by the total of the row, so that its probabilities add up to 1.</>, math: r`E[Y \mid X = 0] = \frac{0.9}{0.4} = 2.25` },
+              ],
+              so: <>2.25</>,
+            },
+            {
+              title: <>The average of Y in the second row</>,
+              steps: [
+                { do: <>For <M>{r`X = 1`}</M> the row is 0.3, 0.2, 0.1, with the total 0.6.</>, math: r`1(0.3) + 2(0.2) + 3(0.1) = 0.3 + 0.4 + 0.3 = 1` },
+                { do: <>Divide by the total.</>, math: r`E[Y \mid X = 1] = \frac{1}{0.6} = \frac53` },
+              ],
+              so: <><M>{r`\tfrac53`}</M></>,
+            },
+            {
+              title: <>The average of Y overall</>,
+              steps: [
+                { do: <>Weigh the two row averages by how likely each row is.</>, math: r`0.4 \cdot 2.25 + 0.6 \cdot \tfrac53 = 0.9 + 1 = 1.9` },
+              ],
+              so: <>1.9</>,
+            },
           ]}
           answer={<>2.25, <M>{r`\tfrac53`}</M> and 1.9.</>}
           check={<>From the column totals 0.4, 0.3, 0.3: <M>{r`0.4 + 0.6 + 0.9 = 1.9`}</M>.</>}
@@ -143,10 +169,30 @@ export default function ConditionalExpectationPage() {
           read={<>From the last page: <M>{r`f_Y(y) = 3y^2`}</M>, <M>{r`f_X(x) = 6x(1-x)`}</M> and <M>{r`f(x \mid y) = 2x/y^2`}</M>.</>}
           plan={<>Given <M>x</M>, the density doesn&rsquo;t change along the slice, so <M>Y</M> is uniform there. For <M>{r`E[X]`}</M>, average{" "}
             <M>{r`E[X \mid Y]`}</M>.</>}
-          steps={[
-            { math: r`Y \mid X = \tfrac12 \text{ is uniform on } \tfrac12 \text{ to } 1 \;\Rightarrow\; \tfrac34`, why: <>The middle of the slice.</> },
-            { math: r`E[Y] = \int_0^1 y \cdot 3y^2\,dy = \tfrac34`, why: <>From the marginal.</> },
-            { math: r`E[X \mid Y = y] = \int_0^y x \cdot \frac{2x}{y^2}\,dx = \tfrac23 y \;\Rightarrow\; E[X] = \tfrac23\,E[Y] = \tfrac12`, why: <>So <M>{r`E[X \mid Y] = \tfrac23Y`}</M>, and averages carry constants along.</> },
+          parts={[
+            {
+              title: <>The average of Y when X is one half</>,
+              steps: [
+                { do: <>Fix <M>{r`x = \tfrac12`}</M>. In the joint density <M>{r`6x`}</M> there’s no <M>{r`y`}</M>, so along this slice it’s the same everywhere. That means <M>{r`Y`}</M> is uniform there.</> },
+                { do: <>In the region <M>{r`y`}</M> is larger than <M>{r`x`}</M>. So <M>{r`Y`}</M> runs from <M>{r`\tfrac12`}</M> to 1, and its average is the middle.</>, math: r`\frac{\frac12 + 1}{2} = \frac34` },
+              ],
+              so: <><M>{r`\tfrac34`}</M></>,
+            },
+            {
+              title: <>The average of Y</>,
+              steps: [
+                { do: <>Use its density <M>{r`3y^2`}</M> from the last page.</>, math: r`E[Y] = \int_0^1 y \cdot 3y^2\,dy = \left[\tfrac{3y^4}{4}\right]_0^1 = \tfrac34` },
+              ],
+              so: <><M>{r`\tfrac34`}</M></>,
+            },
+            {
+              title: <>The average of X</>,
+              steps: [
+                { do: <>Find the average of <M>{r`X`}</M> for a fixed <M>{r`y`}</M> first. The slice has the density <M>{r`\tfrac{2x}{y^2}`}</M>, for <M>{r`x`}</M> from 0 to <M>{r`y`}</M>.</>, math: r`E[X \mid Y = y] = \int_0^y x \cdot \frac{2x}{y^2}\,dx = \frac{2}{y^2}\left[\tfrac{x^3}{3}\right]_0^y = \tfrac23y` },
+                { do: <>So whatever <M>{r`Y`}</M> is, <M>{r`X`}</M> averages two thirds of it. Now average over <M>{r`Y`}</M>.</>, math: r`E[X] = \tfrac23\,E[Y] = \tfrac23 \cdot \tfrac34 = \tfrac12` },
+              ],
+              so: <><M>{r`\tfrac12`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac34`}</M>, <M>{r`\tfrac34`}</M> and <M>{r`\tfrac12`}</M>.</>}
           check={<><M>{r`6x(1 - x)`}</M> is symmetric about <M>{r`\tfrac12`}</M>, so <M>{r`E[X] = \tfrac12`}</M>.</>}
@@ -163,9 +209,12 @@ export default function ConditionalExpectationPage() {
           read={<>A random number of random things.</>}
           plan={<>For a Poisson count, <M>{r`\operatorname{Var}(N) = E[N] = 50`}</M>.</>}
           steps={[
-            { math: r`E[S] = 50 \times 8 = 400`, why: <>Customers times average spend.</> },
-            { math: r`\operatorname{Var}(S) = 50 \times 36 + 50 \times 64 = 1800 + 3200 = 5000`, why: <>Different customers, plus an uncertain number of them.</> },
-            { math: r`\sqrt{5000} = 70.71`, why: <>Back in money.</> },
+            { do: <>Write down what you know. The number of customers <M>{r`N`}</M> is Poisson with mean 50, so its variance is 50 as well. One customer spends 8 on average, with variance <M>{r`6^2 = 36`}</M>.</> },
+            { do: <>The mean of the total is the average number of customers, times what one spends.</>, math: r`E[S] = 50 \times 8 = 400` },
+            { do: <>The variance has two parts. The first comes from customers who spend different amounts.</>, math: r`E[N] \cdot \sigma^2 = 50 \times 36 = 1800` },
+            { do: <>The second comes from not knowing how many there are.</>, math: r`\operatorname{Var}(N) \cdot \mu^2 = 50 \times 8^2 = 50 \times 64 = 3200` },
+            { do: <>Add the two.</>, math: r`\operatorname{Var}(S) = 1800 + 3200 = 5000` },
+            { do: <>The standard deviation is the root of that.</>, math: r`\sqrt{5000} = 70.71` },
           ]}
           answer={<>400, 5000 and 70.71.</>}
           check={<>For a Poisson count the two parts combine into <M>{r`E[N]\,E[\text{spend}^2] = 50 \times (36 + 64) = 5000`}</M>.</>}
@@ -181,11 +230,24 @@ export default function ConditionalExpectationPage() {
             the whole column.</>}
           read={<>Two stages: which sensor, then what it reads.</>}
           plan={<>Both rules, with <M>X</M> as the sensor.</>}
-          steps={[
-            { math: r`E[Y] = 0.6(10) + 0.4(20) = 14`, why: <>Total expectation.</> },
-            { math: r`\text{inside: } 0.6(4) + 0.4(9) = 6`, why: <>The average of the two variances.</> },
-            { math: r`\text{between: } 0.6(10 - 14)^2 + 0.4(20 - 14)^2 = 9.6 + 14.4 = 24`, why: <>How far the two averages lie from 14.</> },
-            { math: r`\operatorname{Var}(Y) = 6 + 24 = 30`, why: <>Four fifths of the spread is just which sensor it was.</> },
+          parts={[
+            {
+              title: <>The mean of the column</>,
+              steps: [
+                { do: <>Weigh the two means by their shares.</>, math: r`0.6 \cdot 10 + 0.4 \cdot 20 = 6 + 8 = 14` },
+              ],
+              so: <>14</>,
+            },
+            {
+              title: <>The variance of the column</>,
+              steps: [
+                { do: <>First the average spread inside a sensor. Weigh the two variances.</>, math: r`0.6 \cdot 4 + 0.4 \cdot 9 = 2.4 + 3.6 = 6` },
+                { do: <>Then the spread between the sensors. How far does each mean lie from 14?</>, math: r`(10 - 14)^2 = 16, \qquad (20 - 14)^2 = 36` },
+                { do: <>Weigh these two as well.</>, math: r`0.6 \cdot 16 + 0.4 \cdot 36 = 9.6 + 14.4 = 24` },
+                { do: <>Add the two parts.</>, math: r`6 + 24 = 30` },
+              ],
+              so: <>30</>,
+            },
           ]}
           answer={<>14 and 30.</>}
           check={<>With <M>{r`E[Y^2]`}</M>: <M>{r`0.6(104) + 0.4(409) = 226`}</M>, and <M>{r`226 - 196 = 30`}</M>.</>}
@@ -228,23 +290,38 @@ export default function ConditionalExpectationPage() {
   );
 }
 
-const codeCond = `from itertools import product
+const codeCond = `customers = {0: 0.2, 1: 0.5, 2: 0.3}          # how many come, with the chances
+spends = {2: 0.25, 4: 0.5, 10: 0.25}          # what one of them spends
 
-count = {0: 0.2, 1: 0.5, 2: 0.3}                 # how many customers
-spend = {2: 0.25, 4: 0.5, 10: 0.25}              # what each one spends
+def mean(table):
+    return sum(value * chance for value, chance in table.items())
 
-mean = lambda p: sum(v * w for v, w in p.items())
-var = lambda p: sum(v * v * w for v, w in p.items()) - mean(p) ** 2
+def variance(table):
+    m = mean(table)
+    return sum((value - m)**2 * chance for value, chance in table.items())
 
-total = {}                                       # every possible day, with its chance
-for n, pn in count.items():
-    for basket in product(spend, repeat=n):
-        chance = pn * math.prod(spend[b] for b in basket)
-        total[sum(basket)] = total.get(sum(basket), 0) + chance
+# go through every possible day
+takings = {0: customers[0]}                   # nobody came
+def add(amount, chance):
+    takings[amount] = takings.get(amount, 0) + chance
 
-print("listed:   mean", round(mean(total), 4), "  variance", round(var(total), 4))
-print("by rule:  mean", round(mean(count) * mean(spend), 4),
-      "  variance", round(mean(count) * var(spend) + var(count) * mean(spend) ** 2, 4))`;
+for a in spends:                              # one customer, who spends a
+    add(a, customers[1] * spends[a])
+for a in spends:                              # two customers, who spend a and b
+    for b in spends:
+        add(a + b, customers[2] * spends[a] * spends[b])
 
-const outCond = `listed:   mean 5.5   variance 22.15
-by rule:  mean 5.5   variance 22.15`;
+print("listed:   mean", round(mean(takings), 4))
+print("          variance", round(variance(takings), 4))
+
+# the two rules
+rule_mean = mean(customers) * mean(spends)
+inside = mean(customers) * variance(spends)
+between = variance(customers) * mean(spends)**2
+print("by rule:  mean", round(rule_mean, 4))
+print("          variance", round(inside + between, 4))`;
+
+const outCond = `listed:   mean 5.5
+          variance 22.15
+by rule:  mean 5.5
+          variance 22.15`;

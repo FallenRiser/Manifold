@@ -5,12 +5,14 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { Snippet } from "@/components/Snippet";
 import { Practice } from "@/components/Practice";
 import { Fds, RowTable, Tables } from "@/components/dbDraw";
 import { SplitRejoinLab } from "@/components/labs/SplitRejoinLab";
 import { DEPEND_SETUP } from "@/lib/runtimeSetup";
 import { SPLIT_PROBLEMS } from "@/content/databases/splitting";
 
+const r = String.raw;
 export const metadata = {
   title: "Splitting tables safely — Manifold",
   description:
@@ -167,6 +169,9 @@ export default function SplittingTablesPage() {
           Build the third normal form first. Often its tables are in Boyce-Codd already, and you have both. If not, you must choose: a fact that&rsquo;s written several times, or a rule that no table checks. Many people keep the rule.
         </p>
 
+        <p>
+          Both tests from this page as functions: <code>fill</code> is the table method for a lossless split, and <code>lost</code> looks for rules that no part can check any more.
+        </p>
         <CodeBlock setup={DEPEND_SETUP} fromScratch={codeSplit} />
         <CodeOutput>{outSplit}</CodeOutput>
         <p>The first split is the one from the tables above. The second cuts at the instrument, as this page did at the start. In the last one, each teacher gives one instrument.</p>
@@ -187,10 +192,23 @@ export default function SplittingTablesPage() {
           }
           read={<>Count the rows of the join, then take away the old ones.</>}
           plan={<>You needn&rsquo;t write the join out. Two pieces meet when they have the same city. So for each city, multiply the number of rows on both sides.</>}
-          steps={[
-            { why: <>Left part: 5 rows, 2 for Linz, 2 for Graz, 1 for Wels. Right part: Linz has Kim and Lou, Graz has Kim and Mo, Wels has Kim.</> },
-            { why: <>Linz gives <code>2 × 2 = 4</code>, Graz <code>2 × 2 = 4</code>, Wels <code>1 × 1 = 1</code>. That&rsquo;s 9.</> },
-            { why: <>All 5 old rows are among them. So <code>9 − 5 = 4</code> are invented.</> },
+          parts={[
+            {
+              title: <>The rows of the join</>,
+              steps: [
+                { do: <>Cut the table into its two parts, and write the city first.</>, why: <><RowTable cols="city customers couriers" rows="Linz 2 Kim,_Lou | Graz 2 Kim,_Mo | Wels 1 Kim" /></> },
+                { do: <>In the join, each customer of a city meets each courier of that city. So multiply.</>, math: r`\begin{aligned}\text{Linz:}\quad 2 \cdot 2 &= 4\\ \text{Graz:}\quad 2 \cdot 2 &= 4\\ \text{Wels:}\quad 1 \cdot 1 &= 1\end{aligned}` },
+                { do: <>Add them up.</>, math: r`4 + 4 + 1 = 9` },
+              ],
+              so: <>9 rows</>,
+            },
+            {
+              title: <>The invented ones</>,
+              steps: [
+                { do: <>All 5 old rows are among them. The rest was never in the table.</>, math: r`9 - 5 = 4` },
+              ],
+              so: <>4 rows</>,
+            },
           ]}
           answer={<>9 and 4.</>}
           check={<>One of the invented rows is Ana, Linz, Lou. In this table Ana gets her parcels from Kim. The shared column, the city, gives neither the customer nor the courier, so the test for two parts warned you.</>}
@@ -212,11 +230,26 @@ export default function SplittingTablesPage() {
           }
           read={<>Two different counts. A rule that lies in no part may still follow from the rules of the parts.</>}
           plan={<>Set aside the rules that lie in a part. For each of the others, start with its left side and collect columns part by part.</>}
-          steps={[
-            { why: <><Fds>{"B -> C"}</Fds> and <Fds>{"C -> B"}</Fds> lie in <code>BC</code>. <Fds>{"A -> B"}</Fds> and <Fds>{"CD -> E"}</Fds> lie in no part: that&rsquo;s 2.</> },
-            { why: <>Start with A. In <code>AC</code>, A gives C, because A gives B and B gives C. In <code>BC</code>, C gives B. You have B, so <Fds>{"A -> B"}</Fds> is kept.</> },
-            { why: <>Start with C and D. In <code>AC</code> you hold only C, and it gives nothing there. In <code>BC</code>, C gives B. In <code>ADE</code> you hold only D, and D alone gives nothing. A second round adds nothing. So{" "}
-              <Fds>{"CD -> E"}</Fds> is lost.</> },
+          parts={[
+            {
+              title: <>Rules that lie in no part</>,
+              steps: [
+                { do: <>A rule lies in a part if all its letters are there. B → C and C → B lie in BC.</> },
+                { do: <>A → B would need A and B in one part. There’s none. And CD → E would need C, D and E together. There’s none either.</> },
+              ],
+              so: <>2 rules</>,
+            },
+            {
+              title: <>Rules that are really lost</>,
+              steps: [
+                { do: <>Test A → B. Start with A, and go through the parts. In AC: A gives B, B gives C, and C is a column of this part. So you have C.</> },
+                { do: <>In BC: C gives B. Now you have B.</>, why: <>A → B is kept, although no part contains it.</> },
+                { do: <>Test CD → E. Start with C and D. In AC you hold only C. It gives B, but B isn’t in this part, so you gain nothing.</> },
+                { do: <>In BC: C gives B. In ADE you hold only D, and D alone gives nothing.</> },
+                { do: <>Go round once more with B, C and D. Still nothing new, so E is never reached.</>, why: <>CD → E is lost.</> },
+              ],
+              so: <>1 rule</>,
+            },
           ]}
           answer={<>2, and only 1 of them is lost.</>}
           check={<>These rows show the loss: <code>1 5</code> and <code>2 5</code> in <code>AC</code>, <code>7 5</code> in <code>BC</code>, <code>1 1 1</code> and <code>2 1 2</code> in <code>ADE</code>. Each part obeys its own rules. But after the
@@ -240,12 +273,26 @@ export default function SplittingTablesPage() {
           }
           read={<>5 means that a row is full, and the split is lossless. Anything less means it&rsquo;s lossy.</>}
           plan={<>One row for each part. Look for rows that agree on a left side, and fill in.</>}
-          steps={[
-            { why: <>First split, start: row <code>BC</code> has <code>a</code> in B and C, row <code>ACD</code> in A, C and D, row <code>ABE</code> in A, B and E.</> },
-            { why: <><Fds>{"C -> AD"}</Fds>: rows 1 and 2 agree in C. So row 1 gets A and D. It has A, B, C and D now.</> },
-            { why: <><Fds>{"AB -> E"}</Fds>: now rows 1 and 3 agree in A and B. Row 1 gets E, and it&rsquo;s full: 5.</> },
-            { why: <>Second split: only row <code>BC</code> has the <code>a</code> in C, so <Fds>{"C -> AD"}</Fds> never finds two equal rows. <Fds>{"AB -> E"}</Fds>: rows 2 and 3 agree in A and B, and row 2 gets E. It has A, B, D and E.
-              Nothing else moves: 4.</> },
+          parts={[
+            {
+              title: <>The first split: BC, ACD, ABE</>,
+              steps: [
+                { do: <>One row for each part. Write <code>a</code> where the part has the column.</>, why: <><RowTable cols="part A B C D E" rows="BC . a a . . | ACD a . a a . | ABE a a . . a" /></> },
+                { do: <><strong>C → AD.</strong> Rows 1 and 2 both have <code>a</code> in C. So they must agree in A and D too. Row 1 gets both.</>, why: <><RowTable cols="part A B C D E" rows="BC a a a a . | ACD a . a a . | ABE a a . . a" /></> },
+                { do: <><strong>AB → E.</strong> Rows 1 and 3 now both have <code>a</code> in A and B. So row 1 gets E.</>, why: <><RowTable cols="part A B C D E" rows="BC a a a a a | ACD a . a a . | ABE a a . . a" /></> },
+              ],
+              so: <>5: the first row is full, and the split is lossless</>,
+            },
+            {
+              title: <>The second split: BC, ABD, ABE</>,
+              steps: [
+                { do: <>Start again.</>, why: <><RowTable cols="part A B C D E" rows="BC . a a . . | ABD a a . a . | ABE a a . . a" /></> },
+                { do: <><strong>C → AD.</strong> Only row 1 has an <code>a</code> in C. There are no two rows to compare.</> },
+                { do: <><strong>AB → E.</strong> Rows 2 and 3 agree in A and B. Row 2 gets E.</>, why: <><RowTable cols="part A B C D E" rows="BC . a a . . | ABD a a . a a | ABE a a . . a" /></> },
+                { do: <>Try both rules again: nothing more happens. The fullest row has A, B, D and E.</> },
+              ],
+              so: <>4: no row is full, and the split is lossy</>,
+            },
           ]}
           answer={<>5 and 4. The first split is lossless, the second isn&rsquo;t.</>}
           check={<>The key of the whole table is <code>BC</code>, and both splits have a part with it. The first also keeps both rules, so the shortcut agrees. The second keeps a key and loses <Fds>{"C -> AD"}</Fds>, so there the shortcut says
@@ -269,13 +316,33 @@ export default function SplittingTablesPage() {
           }
           read={<>One table, two routines, and three numbers to compare.</>}
           plan={<>For each cut: what does the left side give inside this table? That&rsquo;s one part. The left side with the rest is the other.</>}
-          steps={[
-            { why: <>C gives B. Cut into <code>BC</code> and <code>ACDE</code>.</> },
-            { why: <>In <code>ACDE</code>, A gives D and E. Cut into <code>ADE</code> and <code>AC</code>.</> },
-            { why: <>In <code>ADE</code>, D gives E. Cut into <code>DE</code> and <code>AD</code>. Three cuts, four tables: <code>BC</code>, <code>AC</code>, <code>DE</code> and <code>AD</code>. Each has two columns, so you&rsquo;re done.</> },
-            { why: <>Lost: from A and B you reach D and E, but never C. So <Fds>{"AB -> C"}</Fds> is lost. The others each lie in one table.</> },
-            { why: <>Now build. The rules are a minimal cover already. The left sides give <code>ABC</code>, <code>BC</code>, <code>AD</code> and <code>DE</code>. <code>BC</code> lies inside <code>ABC</code>, so drop it. The key{" "}
-              <code>AB</code> is in <code>ABC</code>, so add nothing: 3 tables.</> },
+          parts={[
+            {
+              title: <>Cut to Boyce-Codd</>,
+              steps: [
+                { do: <><strong>Cut along C → B.</strong> One part holds C and what it gives: BC. The other holds everything but B: ACDE.</> },
+                { do: <><strong>Cut ACDE along A → D.</strong> In this table A gives D, and D gives E. So one part is ADE, and the other holds everything but D and E: AC.</> },
+                { do: <><strong>Cut ADE along D → E.</strong> One part is DE, and the other AD.</> },
+                { do: <>Now you have BC, AC, AD and DE. Each has two columns, and a table with two columns is always in Boyce-Codd.</> },
+              ],
+              so: <>4 tables</>,
+            },
+            {
+              title: <>The rules that are lost</>,
+              steps: [
+                { do: <>C → B lies in BC, A → D in AD, and D → E in DE. These three are kept.</> },
+                { do: <>AB → C lies in no part. Start with A and B: in AC and AD you hold A, which gives D. In DE, D gives E. In BC you hold only B, and it gives nothing. C is never reached.</> },
+              ],
+              so: <>1 rule is lost</>,
+            },
+            {
+              title: <>Build third normal form</>,
+              steps: [
+                { do: <>Take one table for each left side, with everything it gives.</>, why: <><Snippet>{"AB -> C   gives ABC\nC  -> B   gives BC\nA  -> D   gives AD\nD  -> E   gives DE"}</Snippet></> },
+                { do: <>BC lies inside ABC, so you don’t need it. And ABC contains the key AB, so no table for a key has to be added.</> },
+              ],
+              so: <>3 tables, and no rule is lost</>,
+            },
           ]}
           answer={<>4 tables with 1 rule lost, or 3 tables with none lost.</>}
           check={<>The price of keeping the rule is in <code>ABC</code>: there C gives B, and C isn&rsquo;t a superkey. If one C goes with ten values of A, its B is written ten times.</>}
@@ -320,53 +387,71 @@ const JOINED = "yes Ana piano Ruiz 4471 | no Ana piano Sato 9034 | no Ben piano 
 const W1 = "Ana Linz Kim | Ben Linz Lou | Cem Graz Kim | Dee Graz Mo | Eli Wels Kim";
 
 const codeSplit = `def fill(columns, rules, parts):
-    "the table method: one row for each part, filled in until nothing changes"
-    rows = [{c: "a" if c in p else f"b{i}" for c in columns} for i, p in enumerate(parts, 1)]
+    "one row for each part. Then use the rules until nothing changes"
+    rows = []
+    for number, part in enumerate(parts, 1):
+        row = {}
+        for c in columns:
+            row[c] = "a" if c in part else "b" + str(number)
+        rows.append(row)
+
     changed = True
     while changed:
         changed = False
         for left, right in parse(rules):
             for r in rows:
                 for s in rows:
-                    if any(r[c] != s[c] for c in left):
+                    same_left = all(r[c] == s[c] for c in left)
+                    if not same_left:
                         continue
-                    for c in right:
+                    for c in right:               # then the right side must agree too
                         if r[c] != s[c]:
-                            keep, drop = sorted([r[c], s[c]])      # "a" comes before "b1"
+                            keep = min(r[c], s[c])    # "a" comes before "b1"
+                            drop = max(r[c], s[c])
                             for t in rows:
-                                t[c] = keep if t[c] == drop else t[c]
+                                if t[c] == drop:
+                                    t[c] = keep
                             changed = True
     return rows
 
 def lost(rules, parts):
-    "the rules that can't be rebuilt from inside the parts"
-    out = []
+    "the rules you can't get back from what the parts can check"
+    result = []
     for left, right in parse(rules):
-        have, before = set(left), set()
-        while have != before:
+        have = set(left)
+        before = None
+        while have != before:                         # until nothing new comes in
             before = set(have)
-            for p in parts:
-                have |= set(closure(have & set(p), parse(rules))) & set(p)
+            for part in parts:
+                inside = have & set(part)
+                have = have | (set(closure(inside, parse(rules))) & set(part))
         if not set(right) <= have:
-            out.append(left + " -> " + right)
-    return out
+            result.append(left + " -> " + right)
+    return result
+
+def check(columns, rules, parts):
+    rows = fill(columns, rules, parts)
+    lossless = any(all(row[c] == "a" for c in columns) for row in rows)
+    print(parts, "lossless" if lossless else "lossy")
+    print("    rules lost:", lost(rules, parts))
+    for part, row in zip(parts, rows):
+        print("    row for", part.ljust(4), [row[c] for c in columns])
 
 rules = "PI -> T, T -> H, I -> F"
-for r, parts in [(rules, ["PIT", "TH", "IF"]), (rules, ["PI", "ITHF"]), ("PI -> T, T -> I", ["TI", "PT"])]:
-    columns = "PITHF" if r == rules else "PIT"
-    rows = fill(columns, r, parts)
-    safe = any(all(row[c] == "a" for c in columns) for row in rows)
-    print(*parts, "| lossless" if safe else "| lossy", "| lost:", ", ".join(lost(r, parts)) or "none")
-    for p, row in zip(parts, rows):
-        print("   ", p.ljust(5), *[row[c].ljust(2) for c in columns])`;
+check("PITHF", rules, ["PIT", "TH", "IF"])
+check("PITHF", rules, ["PI", "ITHF"])
+check("PIT", "PI -> T, T -> I", ["TI", "PT"])`;
 
-const outSplit = `PIT TH IF | lossless | lost: none
-    PIT   a  a  a  a  a 
-    TH    b2 b2 a  a  b2
-    IF    b3 a  b3 b3 a 
-PI ITHF | lossy | lost: PI -> T
-    PI    a  a  b1 b1 a 
-    ITHF  b2 a  a  a  a 
-TI PT | lossless | lost: PI -> T
-    TI    b1 a  a 
-    PT    a  a  a `;
+const outSplit = `['PIT', 'TH', 'IF'] lossless
+    rules lost: []
+    row for PIT  ['a', 'a', 'a', 'a', 'a']
+    row for TH   ['b2', 'b2', 'a', 'a', 'b2']
+    row for IF   ['b3', 'a', 'b3', 'b3', 'a']
+['PI', 'ITHF'] lossy
+    rules lost: ['PI -> T']
+    row for PI   ['a', 'a', 'b1', 'b1', 'a']
+    row for ITHF ['b2', 'a', 'a', 'a', 'a']
+['TI', 'PT'] lossless
+    rules lost: ['PI -> T']
+    row for TI   ['b1', 'a', 'a']
+    row for PT   ['a', 'a', 'a']`;

@@ -11,6 +11,7 @@ import { TraceLab } from "@/components/labs/TraceLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { NAMES_PROBLEMS } from "@/content/algorithms/names";
 
+const r = String.raw;
 export const metadata = {
   title: "Names and what they point to — Manifold",
   description:
@@ -132,9 +133,10 @@ export default function NamesPage() {
           read={<>Three names. The question is how many lists there are.</>}
           plan={<>Go through the first three lines only to count boxes. Then apply the changes to the right ones.</>}
           steps={[
-            { why: <><code>x</code> and <code>y</code> share one list, <code>[3, 1]</code>. <code>x + [2]</code> builds a new list, <code>[3, 1, 2]</code>, for <code>z</code>. Two boxes.</> },
-            { why: <><code>y.append(4)</code> changes the shared box to <code>[3, 1, 4]</code>.</> },
-            { why: <><code>z[0] = 0</code> changes the other box to <code>[0, 1, 2]</code>.</> },
+            { do: <>Go through the first three lines, and count how many lists get built.</>, why: <><Snippet>{"x = [3, 1]        # list A: [3, 1]\ny = x             # no new list. y is another name for A\nz = x + [2]       # a + builds a new one. List B: [3, 1, 2]"}</Snippet>Two lists. <code>x</code> and <code>y</code> are two names for the same one.</> },
+            { do: <>Now follow the two changes.</>, why: <><Snippet>{"y.append(4)       # list A: [3, 1, 4]\nz[0] = 0          # list B: [0, 1, 2]"}</Snippet></> },
+            { do: <>Read the four answers off. <code>len(x)</code> and <code>x[-1]</code> ask about list A: it has 3 items, and the last is 4.</> },
+            { do: <><code>z[0]</code> and <code>len(z)</code> ask about list B: 0, and 3 items.</> },
           ]}
           answer={<>3, 4, 0, 3.</>}
           check={<>Only one line mentions <code>x</code> after it&rsquo;s made, and only to read it. Any change you see in <code>x</code> has to have come
@@ -151,9 +153,10 @@ export default function NamesPage() {
           read={<>One function, one list passed in, one list returned. Are they the same list?</>}
           plan={<>Follow <code>a</code>. Until it&rsquo;s reassigned it <em>is</em> the caller&rsquo;s list. After that it isn&rsquo;t.</>}
           steps={[
-            { why: <><code>a.append(b)</code>: still <code>p</code>&rsquo;s list, which becomes <code>[0, 1]</code>.</> },
-            { why: <><code>a = a + [b]</code>: a new list <code>[0, 1, 1]</code>, and <code>a</code> now points at it.</> },
-            { why: <><code>a.append(b)</code>: the new list becomes <code>[0, 1, 1, 1]</code>, which is returned as <code>q</code>.</> },
+            { do: <>At the call, <code>a</code> becomes another name for the list <code>p</code>. Follow the lines.</>, why: <><Snippet>{"a.append(b)       # p and a: [0, 1]"}</Snippet></> },
+            { do: <>The next line has a <code>+</code>. That builds a new list, and <code>a</code> moves over to it. <code>p</code> stays with the old one.</>, why: <><Snippet>{"a = a + [b]       # p: [0, 1]     a: [0, 1, 1]"}</Snippet></> },
+            { do: <>The last append only changes the new list.</>, why: <><Snippet>{"a.append(b)       # p: [0, 1]     a: [0, 1, 1, 1]"}</Snippet></> },
+            { do: <>The new list is returned and called <code>q</code>. So <code>p</code> has 2 items and <code>q</code> has 4.</> },
           ]}
           answer={<>2 and 4.</>}
           check={<>Swap the middle line for <code>a += [b]</code>. That extends in place, so there&rsquo;d be one list and both numbers would be 4.</>}
@@ -169,9 +172,9 @@ export default function NamesPage() {
           read={<>Three calls, and none of them passes <code>seen</code>.</>}
           plan={<>Keep one list for <code>seen</code> across all three calls, and write its state after each.</>}
           steps={[
-            { why: <>First call: <code>[4]</code>, mean 4.</> },
-            { why: <>Second: <code>[4, 8]</code>, mean 6.</> },
-            { why: <>Third: <code>[4, 8, 0]</code>, mean 4.</> },
+            { do: <>The default list <code>[]</code> is made once, when Python reads the <code>def</code>. All calls without a second value share it.</> },
+            { do: <>Write down that one list after every call.</>, why: <><Snippet>{"mean(4)     # seen: [4]\nmean(8)     # seen: [4, 8]\nmean(0)     # seen: [4, 8, 0]"}</Snippet></> },
+            { do: <>Each call returns the sum of the list divided by its length.</>, math: r`\begin{aligned}\frac{4}{1} &= 4.0\\ \frac{4 + 8}{2} &= 6.0\\ \frac{4 + 8 + 0}{3} &= 4.0\end{aligned}` },
           ]}
           answer={<>4.0, 6.0 and 4.0.</>}
           check={<>With a fresh list each time you&rsquo;d get 4, 8 and 0, the inputs themselves.</>}
@@ -187,9 +190,10 @@ export default function NamesPage() {
           read={<>It prints the last row, which was never mentioned by name.</>}
           plan={<>First decide how many rows really exist. Then the loop is easy.</>}
           steps={[
-            { why: <><code>[[0] * 3] * 3</code> has one row, reached by three arrows.</> },
-            { why: <><code>board[0][0] = 1</code> makes that row <code>[1, 0, 0]</code>.</> },
-            { why: <>The loop runs three times, and every time <code>r</code> is that same row. Its middle entry goes up three times: <code>[1, 3, 0]</code>.</> },
+            { do: <>How many rows are there? <code>[[0] * 3] * 3</code> builds one row, and then puts the same row into the list three times.</>, why: <>One row, with three names: <code>board[0]</code>, <code>board[1]</code> and <code>board[2]</code>.</> },
+            { do: <>Change its first entry.</>, why: <><Snippet>{"board[0][0] = 1     # the row: [1, 0, 0]"}</Snippet></> },
+            { do: <>The loop runs three times. Each time, <code>r</code> is that same row, and its middle entry goes up by 1.</>, why: <><Snippet>{"r[1] += 1           # the row: [1, 1, 0]\nr[1] += 1           # the row: [1, 2, 0]\nr[1] += 1           # the row: [1, 3, 0]"}</Snippet></> },
+            { do: <><code>board[2]</code> is the same row again. So it prints 1, 3 and 0.</> },
           ]}
           answer={<>1, 3 and 0.</>}
           check={<>Sum the grid as Python sees it: three arrows to a row that adds to 4, so 12. With three real rows it would be 1 + 3 = 4.</>}

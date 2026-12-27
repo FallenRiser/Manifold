@@ -159,9 +159,14 @@ export default function IntegralsPage() {
         <MathBlock>{r`\int_0^1\!\!\int_0^y f(x, y)\,dx\,dy \;=\; \int_0^1\!\!\int_x^1 f(x, y)\,dy\,dx.`}</MathBlock>
         <p>Both orders give the same number, and often one of them is far easier. Swapping them means reading new limits off the sketch. Never just
           exchange the old ones.</p>
+        <p>
+          A computer finds an area by cutting it into thin strips and adding them up. This program does that with 200,000 strips.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeStrips} />
         <CodeOutput>{outStrips}</CodeOutput>
-        <p>Strips are how a computer does it. They&rsquo;re also how you can check yourself when you don&rsquo;t trust an antiderivative.</p>
+        <p>
+          The area under <M>{r`\tfrac1x`}</M> grows by 2.3026 every time you go ten times as far, and never stops. The one under <M>{r`\tfrac{1}{x^2}`}</M> closes in on 1. And the last lines confirm the factorial formula. When you don’t trust an antiderivative, this is how to check it.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -173,10 +178,25 @@ export default function IntegralsPage() {
           given={<>Find <M>{r`\int_0^2 (3x^2 - 4x + 1)\,dx`}</M>, and the area enclosed by <M>{r`y = x`}</M> and <M>{r`y = x^2`}</M>.</>}
           read={<>One plain integral, then one where you have to find the limits yourself.</>}
           plan={<>Term by term for the first. For the second, see where the curves meet and which one is on top.</>}
-          steps={[
-            { math: r`\big[x^3 - 2x^2 + x\big]_0^2 = 8 - 8 + 2 = 2`, why: <>Raise each power by one and divide by the new power.</> },
-            { math: r`x = x^2 \;\Rightarrow\; x = 0 \text{ or } 1`, why: <>Those are the limits. In between, <M>x</M> is above <M>{r`x^2`}</M>.</> },
-            { math: r`\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13 = \tfrac16`, why: <>Top minus bottom.</> },
+          parts={[
+            {
+              title: <>The integral</>,
+              steps: [
+                { do: <>Find an antiderivative, one term at a time: raise the power by one, and divide by the new power.</>, math: r`\begin{aligned}3x^2 &\to x^3\\ -4x &\to -2x^2\\ 1 &\to x\end{aligned}` },
+                { do: <>Put in the upper limit 2, then the lower limit 0, and subtract.</>, math: r`(2^3 - 2 \cdot 2^2 + 2) - 0 = 8 - 8 + 2 = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The area between the two curves</>,
+              steps: [
+                { do: <>Where do they meet? Set them equal.</>, math: r`x = x^2 \;\Rightarrow\; x(1 - x) = 0 \;\Rightarrow\; x = 0 \text{ or } x = 1` },
+                { do: <>Which one is on top in between? Try <M>{r`x = \tfrac12`}</M>.</>, math: r`\tfrac12 > \left(\tfrac12\right)^2 = \tfrac14`, why: <>So the line <M>{r`y = x`}</M> is on top.</> },
+                { do: <>Integrate the upper one minus the lower one, from 0 to 1.</>, math: r`\int_0^1 (x - x^2)\,dx = \left[\tfrac{x^2}{2} - \tfrac{x^3}{3}\right]_0^1` },
+                { do: <>Put in the limits.</>, math: r`\tfrac12 - \tfrac13 = \tfrac16` },
+              ],
+              so: <><M>{r`\tfrac16`}</M></>,
+            },
           ]}
           answer={<>2 and <M>{r`\tfrac16`}</M>.</>}
           check={<>The gap is at most <M>{r`\tfrac14`}</M>, at <M>{r`x = \tfrac12`}</M>, over a width of 1. An average gap of <M>{r`\tfrac16`}</M> fits: a parabola&rsquo;s
@@ -193,9 +213,25 @@ export default function IntegralsPage() {
           given={<>Find <M>{r`\int_0^1 x\,e^{-x^2}dx`}</M> to four decimal places, and <M>{r`\int_0^\infty x\,e^{-x^2/2}dx`}</M>.</>}
           read={<>The curve <M>{r`e^{-x^2}`}</M> alone has no antiderivative you can write down. The <M>x</M> in front is what saves you.</>}
           plan={<>Let <M>u</M> be the exponent without its sign.</>}
-          steps={[
-            { math: r`u = x^2,\ du = 2x\,dx: \quad \tfrac12\int_0^1 e^{-u}du = \tfrac12(1 - e^{-1}) = 0.3161`, why: <>The limits 0 and 1 go to 0 and 1.</> },
-            { math: r`u = \tfrac{x^2}2,\ du = x\,dx: \quad \int_0^\infty e^{-u}du = 1`, why: <>Here <M>{r`x\,dx`}</M> is exactly <M>{r`du`}</M>.</> },
+          parts={[
+            {
+              title: <>The first integral</>,
+              steps: [
+                { do: <>Name the inside of the exponential, without its sign.</>, math: r`u = x^2` },
+                { do: <>Find <M>{r`du`}</M>. You have <M>{r`x\,dx`}</M> in the integral, so solve for that.</>, math: r`du = 2x\,dx \;\Rightarrow\; x\,dx = \tfrac12\,du` },
+                { do: <>Move the limits as well. <M>{r`x = 0`}</M> becomes <M>{r`u = 0`}</M>, and <M>{r`x = 1`}</M> becomes <M>{r`u = 1`}</M>.</>, math: r`\int_0^1 x\,e^{-x^2}\,dx = \tfrac12\int_0^1 e^{-u}\,du` },
+                { do: <>An antiderivative of <M>{r`e^{-u}`}</M> is <M>{r`-e^{-u}`}</M>.</>, math: r`\tfrac12\left[-e^{-u}\right]_0^1 = \tfrac12\left(-e^{-1} + 1\right) = 0.3161` },
+              ],
+              so: <>0.3161</>,
+            },
+            {
+              title: <>The second integral</>,
+              steps: [
+                { do: <>The inside is now <M>{r`\tfrac{x^2}{2}`}</M>.</>, math: r`u = \tfrac{x^2}{2} \;\Rightarrow\; du = x\,dx` },
+                { do: <>This time <M>{r`x\,dx`}</M> is exactly <M>{r`du`}</M>. The limits stay 0 and infinity.</>, math: r`\int_0^\infty x\,e^{-x^2/2}\,dx = \int_0^\infty e^{-u}\,du = 1` },
+              ],
+              so: <>1</>,
+            },
           ]}
           answer={<>0.3161 and 1.</>}
           check={<>Differentiate: <M>{r`-e^{-x^2/2}`}</M> has derivative <M>{r`x\,e^{-x^2/2}`}</M>, and it goes from −1 up to 0.</>}
@@ -210,9 +246,24 @@ export default function IntegralsPage() {
           given={<>Find <M>{r`\int_0^\infty x\,e^{-3x}dx`}</M> and <M>{r`\int_0^\infty x^2 e^{-3x}dx`}</M>.</>}
           read={<>A power that differentiation will wear down, times something easy to integrate.</>}
           plan={<>Do the first by parts, to see it work. Then use the formula with <M>{r`n = 2, a = 3`}</M>, and check it by parts from the first.</>}
-          steps={[
-            { math: r`\left[-\tfrac{x}{3}e^{-3x}\right]_0^\infty + \tfrac13\int_0^\infty e^{-3x}dx = 0 + \tfrac13 \cdot \tfrac13 = \tfrac19`, why: <>Differentiate <M>x</M>, integrate <M>{r`e^{-3x}`}</M>.</> },
-            { math: r`\int_0^\infty x^2e^{-3x}dx = \frac{2!}{3^3} = \frac{2}{27}`, why: <>Straight from the formula.</> },
+          parts={[
+            {
+              title: <>The first integral, by parts</>,
+              steps: [
+                { do: <>Choose the part that gets simpler when you differentiate it. That’s <M>{r`x`}</M>.</>, math: r`\begin{aligned}u &= x & u' &= 1\\ v' &= e^{-3x} & v &= -\tfrac13e^{-3x}\end{aligned}` },
+                { do: <>Put the four pieces into the formula <M>{r`\big[uv\big] - \int u'v`}</M>.</>, math: r`\left[-\tfrac{x}{3}e^{-3x}\right]_0^\infty + \tfrac13\int_0^\infty e^{-3x}\,dx` },
+                { do: <>The bracket is 0 at 0, because of the <M>{r`x`}</M>. And it goes to 0 at infinity, because the exponential wins.</> },
+                { do: <>What’s left is an integral you know: <M>{r`\int_0^\infty e^{-3x}dx = \tfrac13`}</M>.</>, math: r`\tfrac13 \cdot \tfrac13 = \tfrac19` },
+              ],
+              so: <><M>{r`\tfrac19`}</M></>,
+            },
+            {
+              title: <>The second integral, with the formula</>,
+              steps: [
+                { do: <>Compare it with <M>{r`\int_0^\infty x^n e^{-ax}dx = \tfrac{n!}{a^{n+1}}`}</M>. Here <M>{r`n = 2`}</M> and <M>{r`a = 3`}</M>.</>, math: r`\frac{2!}{3^{2+1}} = \frac{2}{27}` },
+              ],
+              so: <><M>{r`\tfrac{2}{27}`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac19`}</M> and <M>{r`\tfrac2{27}`}</M>.</>}
           check={<>By parts, the second is <M>{r`\tfrac23`}</M> times the first: <M>{r`\tfrac23 \cdot \tfrac19 = \tfrac2{27}`}</M>.</>}
@@ -227,10 +278,22 @@ export default function IntegralsPage() {
           given={<>Integrate <M>{r`8xy`}</M> over the region <M>{r`0 < x < y < 1`}</M>. Then over the part of it where <M>{r`y < \tfrac12`}</M>.</>}
           read={<>It&rsquo;s the triangle in the pictures above. The second region is a smaller copy at the bottom left.</>}
           plan={<>Fix <M>y</M>. Then <M>x</M> runs from 0 to <M>y</M>.</>}
-          steps={[
-            { math: r`\int_0^y 8xy\,dx = 8y \cdot \tfrac{y^2}{2} = 4y^3`, why: <>Inside, <M>y</M> is only a number.</> },
-            { math: r`\int_0^1 4y^3\,dy = 1`, why: <>Add up the slices.</> },
-            { math: r`\int_0^{1/2} 4y^3\,dy = \left(\tfrac12\right)^4 = \tfrac1{16}`, why: <>The same slices, stopped earlier.</> },
+          parts={[
+            {
+              title: <>Over the whole triangle</>,
+              steps: [
+                { do: <>Fix a value of <M>{r`y`}</M>. In the region <M>{r`x`}</M> is smaller than <M>{r`y`}</M>, so it runs from 0 to <M>{r`y`}</M>. Integrate by <M>{r`x`}</M> first, and treat <M>{r`y`}</M> as a number.</>, math: r`\int_0^y 8xy\,dx = 8y\left[\tfrac{x^2}{2}\right]_0^y = 8y \cdot \tfrac{y^2}{2} = 4y^3` },
+                { do: <>Now let <M>{r`y`}</M> run over all its values, from 0 to 1.</>, math: r`\int_0^1 4y^3\,dy = \left[y^4\right]_0^1 = 1` },
+              ],
+              so: <>1</>,
+            },
+            {
+              title: <>Only where y is below one half</>,
+              steps: [
+                { do: <>The slices are the same. Just stop earlier.</>, math: r`\int_0^{1/2} 4y^3\,dy = \left[y^4\right]_0^{1/2} = \left(\tfrac12\right)^4 = \tfrac{1}{16}` },
+              ],
+              so: <><M>{r`\tfrac{1}{16}`}</M></>,
+            },
           ]}
           answer={<>1 and <M>{r`\tfrac1{16}`}</M>.</>}
           check={<>The other order: <M>{r`\int_0^1\!\int_x^1 8xy\,dy\,dx = \int_0^1 4x(1 - x^2)\,dx = 2 - 1 = 1`}</M>.</>}
@@ -280,25 +343,37 @@ export default function IntegralsPage() {
   );
 }
 
-const codeStrips = `def area(f, a, b, strips=200_000):
-    width = (b - a) / strips
-    x = a + (np.arange(strips) + 0.5) * width      # the middle of each strip
-    return float(np.sum(f(x)) * width)
+const codeStrips = `def area(f, start, end):
+    "add up 200,000 thin strips, each as high as f in its middle"
+    strips = 200_000
+    width = (end - start) / strips
+    middles = start + (np.arange(strips) + 0.5) * width
+    return float(np.sum(f(middles)) * width)
 
-print("right end        10       100      1000")
-for name, f in [("1/x    ", lambda x: 1 / x), ("1/x^2  ", lambda x: 1 / x**2)]:
-    print(name, *[f"{area(f, 1, b):9.4f}" for b in (10, 100, 1000)])
+def one_over_x(x):
+    return 1 / x
 
-for n in range(1, 5):
-    print(f"x^{n} e^-x from 0 to 60: {area(lambda x: x**n * np.exp(-x), 0, 60):.4f}   {n}! = {math.factorial(n)}")
+def one_over_x_squared(x):
+    return 1 / x**2
 
-print(f"x e^(-x^2) from 0 to 1: {area(lambda x: x * np.exp(-x * x), 0, 1):.4f}")`;
+for end in [10, 100, 1000]:
+    a = round(area(one_over_x, 1, end), 4)
+    b = round(area(one_over_x_squared, 1, end), 4)
+    print("from 1 to", end, "   under 1/x:", a, "   under 1/x^2:", b)
 
-const outStrips = `right end        10       100      1000
-1/x        2.3026    4.6052    6.9078
-1/x^2      0.9000    0.9900    0.9990
-x^1 e^-x from 0 to 60: 1.0000   1! = 1
-x^2 e^-x from 0 to 60: 2.0000   2! = 2
-x^3 e^-x from 0 to 60: 6.0000   3! = 6
-x^4 e^-x from 0 to 60: 24.0000   4! = 24
+def cube_times_exp(x):
+    return x**3 * np.exp(-x)
+
+result = area(cube_times_exp, 0, 60)
+print("x^3 e^-x from 0 to 60:", round(result, 4), " and 3! =", math.factorial(3))
+
+def inside_example(x):
+    return x * np.exp(-x * x)
+
+print("x e^(-x^2) from 0 to 1:", round(area(inside_example, 0, 1), 4))`;
+
+const outStrips = `from 1 to 10    under 1/x: 2.3026    under 1/x^2: 0.9
+from 1 to 100    under 1/x: 4.6052    under 1/x^2: 0.99
+from 1 to 1000    under 1/x: 6.9078    under 1/x^2: 0.999
+x^3 e^-x from 0 to 60: 6.0  and 3! = 6
 x e^(-x^2) from 0 to 1: 0.3161`;

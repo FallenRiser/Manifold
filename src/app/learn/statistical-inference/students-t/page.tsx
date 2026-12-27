@@ -12,6 +12,7 @@ import StudentTLab from "@/components/labs/StudentTLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { STUDENT_PROBLEMS } from "@/content/inference/studentt";
 
+const r = String.raw;
 export const metadata = {
   title: "Student's t — Manifold",
   description:
@@ -265,18 +266,12 @@ export default function StudentsTPage() {
           plan={<>Mean, then <M>s</M> with the <M>{String.raw`n-1`}</M> divisor, then the standard error{" "}
             <M>{String.raw`s/\sqrt5`}</M>, and the multiplier <M>{String.raw`t_{4,\,0.975} = 2.776`}</M>.</>}
           steps={[
-            {
-              math: String.raw`\bar x = \frac{4.232}{5} = 0.8464`,
-              why: <>The mean.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} s^2 = \frac{0.0044^2 + 0.0146^2 + 0.0174^2 + 0.0066^2 + 0.0006^2}{4} = \frac{0.0005792}{4}, \\ s = 0.0120 \end{gathered}`,
-              why: <>Deviations from 0.8464, squared, over <M>{String.raw`n - 1 = 4`}</M>.</>,
-            },
-            {
-              math: String.raw`0.8464 \pm 2.776 \times \frac{0.0120}{\sqrt5} = 0.8464 \pm 0.0149`,
-              why: <>Four degrees of freedom.</>,
-            },
+            { do: <>Find the mean of the five scores.</>, math: r`\bar x = \frac{0.842 + 0.861 + 0.829 + 0.853 + 0.847}{5} = \frac{4.232}{5} = 0.8464` },
+            { do: <>Write down their distances from it.</>, math: r`-0.0044, \; 0.0146, \; -0.0174, \; 0.0066, \; 0.0006` },
+            { do: <>Square them, add, and divide by 4 (one less than the number of scores).</>, math: r`s^2 = \frac{0.0005792}{4} = 0.0001448, \qquad s = 0.01203` },
+            { do: <>The standard error of the mean:</>, math: r`\frac{0.01203}{\sqrt5} = 0.00538` },
+            { do: <>With five scores there are 4 degrees of freedom, and the multiplier is 2.776.</>, math: r`2.776 \cdot 0.00538 = 0.0149` },
+            { do: <>Take it away from the mean, and add it.</>, math: r`0.8464 - 0.0149 = 0.8315, \qquad 0.8464 + 0.0149 = 0.8613` },
           ]}
           answer={<>The average over seeds lies between 0.8315 and 0.8613, with 95% confidence.</>}
           check={<>The half-width is <M>{String.raw`2.776/\sqrt5 = 1.24`}</M> times <M>s</M>: with five scores, the mean is
@@ -296,14 +291,21 @@ export default function StudentsTPage() {
             <M>{String.raw`|\bar x - \mu|/(s/\sqrt5) \le 1.96`}</M>, and that ratio is <M>{String.raw`t_4`}</M>.</>}
           plan={<>Read <M>{String.raw`P(|t_4| > 1.96)`}</M> off the first cell&rsquo;s output (0.1216, the column the density
             computes), then compare the two multipliers.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`P\big(|t_4| \le 1.96\big) = 1 - 0.1216 = 0.8784`,
-              why: <>The chance the 1.96 interval contains <M>{String.raw`\mu`}</M>.</>,
+              title: <>How often does it cover?</>,
+              steps: [
+                { do: <>The interval misses if the mean is more than 1.96 standard errors away. But the standard error is estimated from the same five scores, so this distance follows <M>{r`t_4`}</M>, not the normal curve.</> },
+                { do: <>For <M>{r`t_4`}</M>, the chance of being farther out than 1.96 is 0.1216.</>, math: r`1 - 0.1216 = 0.8784` },
+              ],
+              so: <>87.84% of the time, and not 95%</>,
             },
             {
-              math: String.raw`\frac{2.776}{1.960} = 1.42`,
-              why: <>Both widths scale with <M>{String.raw`s/\sqrt5`}</M>, so only the multipliers differ.</>,
+              title: <>How much wider is the t interval?</>,
+              steps: [
+                { do: <>Both intervals use the same standard error. Only the multipliers differ.</>, math: r`\frac{2.776}{1.960} = 1.42` },
+              ],
+              so: <>1.42 times</>,
             },
           ]}
           answer={<>The 1.96 interval covers 87.84% of the time; the t interval is 1.42 times as wide.</>}
@@ -325,14 +327,23 @@ export default function StudentsTPage() {
           plan={<>The 97.5% point solves <M>{String.raw`F(t) = 0.975`}</M>, which means{" "}
             <M>{String.raw`t/\sqrt{2 + t^2} = 0.95`}</M>; square and solve. The coverage is{" "}
             <M>{String.raw`2F(1.96) - 1 = 1.96/\sqrt{2 + 1.96^2}`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`t^2 = 0.9025\,(2 + t^2) \;\Rightarrow\; t^2 = \frac{1.805}{0.0975} = 18.51, \quad t = 4.303`,
-              why: <>Squaring is safe because <M>t</M> is positive.</>,
+              title: <>The multiplier</>,
+              steps: [
+                { do: <>95% in the middle leaves 2.5% on each side. So look for the <M>{r`t`}</M> with <M>{r`F(t) = 0.975`}</M>.</>, math: r`\frac12 + \frac{t}{2\sqrt{2 + t^2}} = 0.975` },
+                { do: <>Take away the <M>{r`\tfrac12`}</M>, and multiply by 2.</>, math: r`\frac{t}{\sqrt{2 + t^2}} = 0.95` },
+                { do: <>Square both sides, and multiply by <M>{r`2 + t^2`}</M>.</>, math: r`t^2 = 0.9025\,(2 + t^2) = 1.805 + 0.9025\,t^2` },
+                { do: <>Bring the <M>{r`t^2`}</M> together.</>, math: r`0.0975\,t^2 = 1.805 \;\Rightarrow\; t^2 = 18.51 \;\Rightarrow\; t = 4.303` },
+              ],
+              so: <>4.303</>,
             },
             {
-              math: String.raw`2F(1.96) - 1 = \frac{1.96}{\sqrt{5.8416}} = \frac{1.96}{2.4170} = 0.8109`,
-              why: <>The 1.96 interval&rsquo;s coverage.</>,
+              title: <>The coverage of the 1.96 interval</>,
+              steps: [
+                { do: <>The chance of being between −1.96 and 1.96 is <M>{r`2F(1.96) - 1`}</M>. With the formula above, the halves cancel.</>, math: r`\frac{1.96}{\sqrt{2 + 1.96^2}} = \frac{1.96}{\sqrt{5.8416}} = \frac{1.96}{2.417} = 0.8109` },
+              ],
+              so: <>81.09%</>,
             },
           ]}
           answer={<>A 95% interval from three scores needs 4.303; the 1.96 interval covers 81.09% of the time.</>}
@@ -354,18 +365,11 @@ export default function StudentsTPage() {
             interval for their mean leaves out 0.</>}
           plan={<>A t interval on the five differences, with <M>{String.raw`t_{4,\,0.975} = 2.776`}</M>.</>}
           steps={[
-            {
-              math: String.raw`\bar d = \frac{0.028}{5} = 0.0056`,
-              why: <>The average gain.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} s_d^2 = \frac{0.0004^2 + 0.0054^2 + 0.0076^2 + 0.0034^2 + 0.0016^2}{4} = \frac{0.0001012}{4}, \\ s_d = 0.0050 \end{gathered}`,
-              why: <>The spread of the differences.</>,
-            },
-            {
-              math: String.raw`0.0056 \pm 2.776 \times \frac{0.0050}{\sqrt5} = 0.0056 \pm 0.0062`,
-              why: <>Four degrees of freedom.</>,
-            },
+            { do: <>Both configurations use the same seeds. So work with the five gains, and forget the single scores. Their mean:</>, math: r`\bar d = \frac{0.006 + 0.011 - 0.002 + 0.009 + 0.004}{5} = \frac{0.028}{5} = 0.0056` },
+            { do: <>The distances from it:</>, math: r`0.0004, \; 0.0054, \; -0.0076, \; 0.0034, \; -0.0016` },
+            { do: <>Square, add, and divide by 4.</>, math: r`s^2 = \frac{0.0001012}{4} = 0.0000253, \qquad s = 0.0050` },
+            { do: <>The standard error, times the multiplier for 4 degrees of freedom:</>, math: r`2.776 \cdot \frac{0.0050}{\sqrt5} = 0.0062` },
+            { do: <>Take it away from the mean, and add it.</>, math: r`0.0056 - 0.0062 = -0.0006, \qquad 0.0056 + 0.0062 = 0.0118`, why: <>0 is inside. So the gain could still be nothing but seed noise.</> },
           ]}
           answer={<>The true average gain lies between −0.0006 and 0.0118. The interval includes 0, so five seeds cannot
             tell this gain from seed noise at 95%.</>}

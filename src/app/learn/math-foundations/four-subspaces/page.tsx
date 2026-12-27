@@ -188,9 +188,14 @@ export default function FourSpacesPage() {
         <MathBlock>{r`\begin{pmatrix}1&1&1\\1&k&1\\1&1&k^2\end{pmatrix} \to \begin{pmatrix}1&1&1\\0&k-1&0\\0&0&k^2-1\end{pmatrix}`}</MathBlock>
         <p>For most <M>k</M> that&rsquo;s rank 3. For <M>{r`k = -1`}</M> it&rsquo;s 2, and for <M>{r`k = 1`}</M> only 1.</p>
 
+        <p>
+          The program reads the four bases off one elimination, for the matrix from the text. Then it splits one input into its two parts.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeFour} />
         <CodeOutput>{outFour}</CodeOutput>
-        <p>The last line is the split of one input. Its two parts have the dot product 0, and only the first changes the output.</p>
+        <p>
+          The two parts have the dot product 0, and only the first one changes the output: both the input and its row part give <M>{r`(3, 0)`}</M>.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -203,11 +208,26 @@ export default function FourSpacesPage() {
             <M>{r`(3, 4, k)`}</M> in the column space?</>}
           read={<>Three counts and one test. All of them come from the same elimination.</>}
           plan={<>Eliminate, count pivots, and note how the zero row came about.</>}
-          steps={[
-            { math: r`R_2 - 2R_1 = (0, -1, -1, 1), \qquad R_3 - R_1 = (0, -1, -1, 1)`, why: <>The two new rows are equal, so their difference is a row of zeros. Two pivots: rank 2.</> },
-            { math: r`4 - 2 = 2, \qquad 3 - 2 = 1`, why: <>The nullity counts from the 4 columns, the left null space from the 3 rows.</> },
-            { math: r`(R_3 - R_1) - (R_2 - 2R_1) = R_1 - R_2 + R_3 = \mathbf 0`, why: <>So the left null space is spanned by <M>{r`(1, -1, 1)`}</M>.</> },
-            { math: r`3 - 4 + k = 0, \qquad k = 1`, why: <>A reachable vector must be perpendicular to it.</> },
+          parts={[
+            {
+              title: <>Rank, nullity and the left null space</>,
+              steps: [
+                { do: <>Clear the first column.</>, math: r`\begin{aligned}R_2 - 2R_1 &= (2, 1, 3, 1) - (2, 2, 4, 0) = (0, -1, -1, 1)\\ R_3 - R_1 &= (1, 0, 1, 1) - (1, 1, 2, 0) = (0, -1, -1, 1)\end{aligned}` },
+                { do: <>The two new rows are equal. Subtract one from the other, and a row of zeros is left. So there are 2 pivots.</>, math: r`\operatorname{rank}A = 2` },
+                { do: <>The nullity counts from the columns, and there are 4.</>, math: r`4 - 2 = 2` },
+                { do: <>The left null space counts from the rows, and there are 3.</>, math: r`3 - 2 = 1` },
+              ],
+              so: <>Rank 2, nullity 2, and dimension 1</>,
+            },
+            {
+              title: <>For which k is the vector in the column space?</>,
+              steps: [
+                { do: <>How did the zero row come about? It’s the third new row minus the second one.</>, math: r`(R_3 - R_1) - (R_2 - 2R_1) = R_1 - R_2 + R_3 = \mathbf 0` },
+                { do: <>So the three rows always satisfy that rule. Then the three entries of any output <M>{r`A\mathbf x`}</M> do too.</>, math: r`b_1 - b_2 + b_3 = 0` },
+                { do: <>Put in <M>{r`(3, 4, k)`}</M>.</>, math: r`3 - 4 + k = 0 \;\Rightarrow\; k = 1` },
+              ],
+              so: <><M>{r`k = 1`}</M></>,
+            },
           ]}
           answer={<>2, 2, 1, and <M>{r`k = 1`}</M>.</>}
           check={<>With the first two columns: <M>{r`(3, 4, 1) = 1 \cdot (1, 2, 1) + 2 \cdot (1, 1, 0)`}</M>.</>}
@@ -223,11 +243,26 @@ export default function FourSpacesPage() {
             null vector with <M>{r`x_3 = 1`}</M> and <M>{r`x_4 = 0`}</M>.</>}
           read={<>You could work out all 16 entries and eliminate. But the sum already shows what <M>A</M> does to <M>{r`\mathbf x`}</M>.</>}
           plan={<>Multiply the sum by <M>{r`\mathbf x`}</M>. Each row turns into a number.</>}
-          steps={[
-            { math: r`A\mathbf x = (x_1 + x_2 + x_3 + x_4)\begin{pmatrix}1\\2\\0\\1\end{pmatrix} \qquad + (x_1 + 2x_2 + 3x_3 + 4x_4)\begin{pmatrix}0\\1\\1\\2\end{pmatrix}`, why: <>Two numbers, times two fixed columns.</> },
-            { math: r`x_1 + x_2 + x_3 + x_4 = 0, \qquad x_1 + 2x_2 + 3x_3 + 4x_4 = 0`, why: <>The two columns are independent, so <M>{r`A\mathbf x = \mathbf 0`}</M> only if both numbers are 0.</> },
-            { math: r`\text{nullity} = 4 - 2 = 2, \qquad \text{rank} = 2`, why: <>The two rows are independent as well, so these are two real conditions on 4 unknowns.</> },
-            { math: r`x_1 + x_2 = -1, \; x_1 + 2x_2 = -3: \quad x_2 = -2, \; x_1 = 1`, why: <>With <M>{r`x_3 = 1`}</M> and <M>{r`x_4 = 0`}</M>.</> },
+          parts={[
+            {
+              title: <>Rank and nullity</>,
+              steps: [
+                { do: <>Multiply the sum by <M>{r`\mathbf x`}</M>. Each row times <M>{r`\mathbf x`}</M> is a number. Call them <M>{r`s`}</M> and <M>{r`t`}</M>.</>, math: r`\begin{aligned}s &= x_1 + x_2 + x_3 + x_4\\ t &= x_1 + 2x_2 + 3x_3 + 4x_4\end{aligned}` },
+                { do: <>So the output is two fixed columns with these numbers in front.</>, math: r`A\mathbf x = s\,\begin{pmatrix}1\\2\\0\\1\end{pmatrix} + t\,\begin{pmatrix}0\\1\\1\\2\end{pmatrix}` },
+                { do: <>The two columns are independent, since neither is a multiple of the other. So the output is <M>{r`\mathbf 0`}</M> only if both numbers are 0.</>, math: r`\begin{cases}x_1 + x_2 + x_3 + x_4 = 0 & \quad(1)\\ x_1 + 2x_2 + 3x_3 + 4x_4 = 0 & \quad(2)\end{cases}` },
+                { do: <>These are two independent conditions on 4 unknowns.</>, math: r`\text{nullity} = 4 - 2 = 2, \qquad \text{rank} = 4 - 2 = 2` },
+              ],
+              so: <>Rank 2 and nullity 2</>,
+            },
+            {
+              title: <>The null vector</>,
+              steps: [
+                { do: <>Put <M>{r`x_3 = 1`}</M> and <M>{r`x_4 = 0`}</M> into both equations.</>, math: r`\begin{cases}x_1 + x_2 = -1 & \quad(1)\\ x_1 + 2x_2 = -3 & \quad(2)\end{cases}` },
+                { do: <>Subtract (1) from (2).</>, math: r`x_2 = -2` },
+                { do: <>Put it into (1).</>, math: r`x_1 - 2 = -1 \;\Rightarrow\; x_1 = 1` },
+              ],
+              so: <><M>{r`(1, -2, 1, 0)`}</M></>,
+            },
           ]}
           answer={<>Rank 2, nullity 2, and the null vector is <M>{r`(1, -2, 1, 0)`}</M>.</>}
           check={<>The last row of <M>A</M> is <M>{r`(3, 5, 7, 9)`}</M>, and <M>{r`3 - 10 + 7 + 0 = 0`}</M>.</>}
@@ -243,10 +278,24 @@ export default function FourSpacesPage() {
             <M>{r`A + C`}</M>?</>}
           read={<>You only know sizes and ranks. So the answer is a range.</>}
           plan={<>Ask what <M>A</M> can wipe out, and what <M>C</M> can add or take away.</>}
-          steps={[
-            { math: r`\operatorname{rank}(AB) \ge 3 + 4 - 6 = 1`, why: <><M>A</M> has nullity 3. Of the 4 dimensions that <M>B</M> hands over, it can wipe out 3.</> },
-            { math: r`\operatorname{rank}(AB) \le 3`, why: <>No more than <M>A</M> has itself.</> },
-            { math: r`3 - 1 = 2 \le \operatorname{rank}(A + C) \le 3 + 1 = 4`, why: <>A matrix of rank 1 moves the rank by at most 1. And 4 rows leave room for 4.</> },
+          parts={[
+            {
+              title: <>The rank of AB</>,
+              steps: [
+                { do: <><M>{r`B`}</M> hands over 4 dimensions. <M>{r`A`}</M> has 6 columns and rank 3, so it wipes out</>, math: r`6 - 3 = 3` },
+                { do: <>In the worst case all three of these lie among the 4 that <M>{r`B`}</M> hands over. Then only one is left.</>, math: r`4 - 3 = 1` },
+                { do: <>In the best case <M>{r`A`}</M> loses nothing of them that it could keep. But it can’t have more than its own rank.</>, math: r`\operatorname{rank}(AB) \le 3` },
+              ],
+              so: <>From 1 to 3</>,
+            },
+            {
+              title: <>The rank of A + C</>,
+              steps: [
+                { do: <><M>{r`C`}</M> has rank 1, so it’s a single column times a row. Adding it can raise the rank by 1 at most, or lower it by 1 at most.</>, math: r`3 - 1 = 2, \qquad 3 + 1 = 4` },
+                { do: <>Is there room for 4? Yes, both matrices have 4 rows and 6 columns.</> },
+              ],
+              so: <>From 2 to 4</>,
+            },
           ]}
           answer={<>1 and 3, then 2 and 4.</>}
           check={<>All four really happen. Let <M>A</M> have three ones on its diagonal and zeros elsewhere, so that it keeps the first three entries of its input. If the columns of <M>B</M> span the last four entries, one dimension survives. If they span the first four, three do. And a
@@ -263,10 +312,12 @@ export default function FourSpacesPage() {
           read={<>That&rsquo;s the row space part of <M>{r`\mathbf x`}</M>.</>}
           plan={<>The row space is a plane, and the null space is only a line. So find the part on the line, and subtract it.</>}
           steps={[
-            { math: r`x_1 = -x_3, \; x_2 = -x_3: \quad \mathbf n = (1, 1, -1)`, why: <>The null space.</> },
-            { math: r`\frac{\mathbf x \cdot \mathbf n}{\mathbf n \cdot \mathbf n}\,\mathbf n = \frac{4 + 1 + 1}{3}\,\mathbf n = (2, 2, -2)`, why: <>The shadow of <M>{r`\mathbf x`}</M> on that line, as with the{" "}
-              <Link href="/learn/math-foundations/dot-product" style={link}>dot product</Link>.</> },
-            { math: r`(4, 1, -1) - (2, 2, -2) = (2, -1, 1)`, why: <>What&rsquo;s left is perpendicular to the null space, so it&rsquo;s in the row space.</> },
+            { do: <>The input splits into a part in the row space and a part in the null space. The second one does nothing. So take it away, and the first is left, which is the shortest.</> },
+            { do: <>Find the null space. Write <M>{r`A\mathbf x = \mathbf 0`}</M> as equations.</>, math: r`\begin{cases}x_1 + x_3 = 0 & \quad(1)\\ x_2 + x_3 = 0 & \quad(2)\end{cases}` },
+            { do: <>Choose <M>{r`x_3 = -1`}</M>. Then both others are 1.</>, math: r`\mathbf n = (1, 1, -1)` },
+            { do: <>How much of <M>{r`\mathbf x = (4, 1, -1)`}</M> lies along <M>{r`\mathbf n`}</M>? Dot product over squared length.</>, math: r`\frac{\mathbf x \cdot \mathbf n}{\mathbf n \cdot \mathbf n} = \frac{4 + 1 + 1}{1 + 1 + 1} = \frac63 = 2` },
+            { do: <>So the null space part is</>, math: r`2\,(1, 1, -1) = (2, 2, -2)` },
+            { do: <>Take it away.</>, math: r`(4, 1, -1) - (2, 2, -2) = (2, -1, 1)` },
           ]}
           answer={<><M>{r`(2, -1, 1)`}</M>.</>}
           check={<>It&rsquo;s a combination of the rows, <M>{r`2(1, 0, 1) - 1(0, 1, 1)`}</M>. Both inputs give the output <M>{r`(3, 0)`}</M>. And the squared lengths add up: <M>{r`6 + 12 = 18`}</M>.</>}
@@ -311,46 +362,44 @@ export default function FourSpacesPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 18px 7px 0" };
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
-const codeFour = `def four(rows):
-    "a basis of each of the four spaces, from one elimination of A with I behind it"
-    m, n, pivots = len(rows), len(rows[0]), []
-    W = [[F(v) for v in row] + [F(int(i == j)) for j in range(m)] for i, row in enumerate(rows)]
-    for col in range(n):
-        top = len(pivots)
-        good = [i for i in range(top, m) if W[i][col] != 0]
-        if not good:
-            continue                                        # a free unknown
-        W[top], W[good[0]] = W[good[0]], W[top]
-        W[top] = [v / W[top][col] for v in W[top]]
-        for i in range(m):
-            if i != top:
-                W[i] = [a - W[i][col] * b for a, b in zip(W[i], W[top])]
-        pivots.append(col)
-    r, null = len(pivots), []
-    for free in [c for c in range(n) if c not in pivots]:
-        x = [F(int(c == free)) for c in range(n)]
-        for i, p in enumerate(pivots):
-            x[p] = -W[i][free]
-        null.append(x)
-    return {"row space": [w[:n] for w in W[:r]], "null space": null,
-            "column space": [[row[p] for row in rows] for p in pivots], "left null space": [w[n:] for w in W[r:]]}
+const codeFour = `A = np.array([[1, 2, 0, 1],
+              [2, 4, 1, 4],
+              [3, 6, 1, 5]], float)
 
-show = lambda v: "(" + ", ".join(str(a) for a in v) + ")"
-A = [[1, 2, 0, 1], [2, 4, 1, 4], [3, 6, 1, 5]]
-for name, basis in four(A).items():
-    print(f"{name:>15}: dimension {len(basis)}  ", "  ".join(show(v) for v in basis))
+# eliminate A with I behind it
+grid = np.hstack([A, np.eye(3)])
+grid[1] = grid[1] - 2 * grid[0]            # clear column 1
+grid[2] = grid[2] - 3 * grid[0]
+grid[2] = grid[2] - grid[1]                # clear column 3
+print(grid)
 
-B = np.array(A)
-print("ranks of A, its transpose, A'A and AA':", [int(np.linalg.matrix_rank(X)) for X in (B, B.T, B.T @ B, B @ B.T)])
+# the pivots stand in columns 1 and 3 (numbers 0 and 2 for Python)
+print("row space:       ", grid[0, :4], grid[1, :4])
+print("column space:    ", A[:, 0], A[:, 2])
+print("left null space: ", grid[2, 4:])
 
-T = [[1, 0, 1], [0, 1, 1]]                                  # split one input of this matrix
-x, n = [F(4), F(1), F(-1)], four(T)["null space"][0]
-t = sum(a * b for a, b in zip(x, n)) / sum(b * b for b in n)
-print(show(x), "=", show([a - t * b for a, b in zip(x, n)]), "+", show([t * b for b in n]))`;
+# null space: one vector for each free unknown, x2 and x4
+n1 = np.array([-2, 1, 0, 0])
+n2 = np.array([-1, 0, -2, 1])
+print("null space:      ", n1, n2, "  test:", A @ n1, A @ n2)
 
-const outFour = `      row space: dimension 2   (1, 2, 0, 1)  (0, 0, 1, 2)
-     null space: dimension 2   (-2, 1, 0, 0)  (-1, 0, -2, 1)
-   column space: dimension 2   (1, 2, 3)  (0, 1, 1)
-left null space: dimension 1   (-1, -1, 1)
-ranks of A, its transpose, A'A and AA': [2, 2, 2, 2]
-(4, 1, -1) = (2, -1, 1) + (2, 2, -2)`;
+# split one input of another matrix
+T = np.array([[1, 0, 1], [0, 1, 1]])
+x = np.array([4, 1, -1])
+n = np.array([1, 1, -1])                   # its null space
+null_part = (x @ n) / (n @ n) * n
+row_part = x - null_part
+print("x =", x, "= row part", row_part, "+ null part", null_part)
+print("output of x:", T @ x, "  output of the row part:", T @ row_part)
+print("dot product of the two parts:", row_part @ null_part)`;
+
+const outFour = `[[ 1.  2.  0.  1.  1.  0.  0.]
+ [ 0.  0.  1.  2. -2.  1.  0.]
+ [ 0.  0.  0.  0. -1. -1.  1.]]
+row space:        [1. 2. 0. 1.] [0. 0. 1. 2.]
+column space:     [1. 2. 3.] [0. 1. 1.]
+left null space:  [-1. -1.  1.]
+null space:       [-2  1  0  0] [-1  0 -2  1]   test: [0. 0. 0.] [0. 0. 0.]
+x = [ 4  1 -1] = row part [ 2. -1.  1.] + null part [ 2.  2. -2.]
+output of x: [3 0]   output of the row part: [3. 0.]
+dot product of the two parts: 0.0`;

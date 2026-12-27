@@ -134,6 +134,9 @@ export default function RandomVariablesPage() {
         </p>
         <MathBlock>{r`P(Y = 0) = \tfrac15, \qquad P(Y = 1) = \tfrac25, \qquad P(Y = 4) = \tfrac25.`}</MathBlock>
         <p>The probabilities travel with the values. You never square a probability here.</p>
+        <p>
+          Roll two dice, and write down either the larger one or the total. The program counts, for all 36 pairs, how often each value comes up.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeMass} />
         <CodeOutput>{outMass}</CodeOutput>
         <p>The total of the two dice has its peak in the middle, at 7. The larger one has its peak at the end. It&rsquo;s the same 36
@@ -151,10 +154,29 @@ export default function RandomVariablesPage() {
           read={<>A formula with a gap in it, then two events.</>}
           plan={<>Write the four weights without <M>c</M>. Their total gives <M>c</M>, and after that every answer is a ratio of
             weights.</>}
-          steps={[
-            { math: r`k = 0, 1, 2, 3: \quad 1,\ 2,\ 5,\ 10 \quad\text{total } 18`, why: <>So <M>{r`c = \tfrac1{18}`}</M>.</> },
-            { math: r`P(X \ge 2) = \frac{5 + 10}{18} = \frac56`, why: <>Add the bars for 2 and 3.</> },
-            { math: r`P(X = 3 \mid X \ge 2) = \frac{10}{5 + 10} = \frac23`, why: <>Only two bars are left, so divide by those two.</> },
+          parts={[
+            {
+              title: <>Find c</>,
+              steps: [
+                { do: <>Put 0, 1, 2 and 3 into <M>{r`k^2 + 1`}</M>. That gives a weight for each value.</>, math: r`0^2 + 1 = 1, \qquad 1^2 + 1 = 2, \qquad 2^2 + 1 = 5, \qquad 3^2 + 1 = 10` },
+                { do: <>Each probability is <M>{r`c`}</M> times its weight, and together they must be 1.</>, math: r`c\,(1 + 2 + 5 + 10) = 18c = 1 \;\Rightarrow\; c = \tfrac{1}{18}` },
+              ],
+              so: <><M>{r`c = \tfrac{1}{18}`}</M></>,
+            },
+            {
+              title: <>The chance that X is at least 2</>,
+              steps: [
+                { do: <>That’s the values 2 and 3. Add their probabilities.</>, math: r`\tfrac{5}{18} + \tfrac{10}{18} = \tfrac{15}{18} = \tfrac56` },
+              ],
+              so: <><M>{r`\tfrac56`}</M></>,
+            },
+            {
+              title: <>The chance of a 3, once you know that X is at least 2</>,
+              steps: [
+                { do: <>Only the values 2 and 3 are left. Take the share of the 3 in them.</>, math: r`\frac{10/18}{15/18} = \frac{10}{15} = \frac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
           ]}
           answer={<><M>{r`\frac1{18}`}</M>, <M>{r`\frac56`}</M> and <M>{r`\frac23`}</M>.</>}
           check={<>The long way for the last one: <M>{r`\frac{10/18}{15/18} = \frac{10}{15}`}</M>. The constant always cancels in a
@@ -171,10 +193,21 @@ export default function RandomVariablesPage() {
             Find <M>{r`P(X = 4)`}</M>, <M>{r`P(1 < X \le 4)`}</M> and <M>{r`P(1 \le X < 4)`}</M>.</>}
           read={<>The last two look alike, and the only difference is which end is included.</>}
           plan={<>Turn the staircase into a table of jumps first. After that no question about ends can trick you.</>}
-          steps={[
-            { math: r`p(1) = 0.2, \quad p(3) = 0.3, \quad p(4) = 0.4, \quad p(7) = 0.1`, why: <>Each height minus the one before. They add to 1.</> },
-            { math: r`P(1 < X \le 4) = p(3) + p(4) = 0.7`, why: <>1 is out and 4 is in. It&rsquo;s also <M>{r`F(4) - F(1) = 0.9 - 0.2`}</M>.</> },
-            { math: r`P(1 \le X < 4) = p(1) + p(3) = 0.5`, why: <>1 is in and 4 is out.</> },
+          parts={[
+            {
+              title: <>Turn the staircase into a table</>,
+              steps: [
+                { do: <>Wherever the staircase jumps, there’s a value. The size of the jump is its probability.</>, math: r`\begin{aligned}p(1) &= 0.2 - 0 = 0.2\\ p(3) &= 0.5 - 0.2 = 0.3\\ p(4) &= 0.9 - 0.5 = 0.4\\ p(7) &= 1 - 0.9 = 0.1\end{aligned}`, why: <>They add up to 1, so no value is missing.</> },
+              ],
+            },
+            {
+              title: <>Now read off the three answers</>,
+              steps: [
+                { do: <>The first one stands in the table.</>, math: r`P(X = 4) = 0.4` },
+                { do: <>In <M>{r`1 < X \le 4`}</M> the 1 is out and the 4 is in. That leaves the values 3 and 4.</>, math: r`p(3) + p(4) = 0.3 + 0.4 = 0.7` },
+                { do: <>In <M>{r`1 \le X < 4`}</M> the 1 is in and the 4 is out. That leaves the values 1 and 3.</>, math: r`p(1) + p(3) = 0.2 + 0.3 = 0.5` },
+              ],
+            },
           ]}
           answer={<>0.4, 0.7 and 0.5.</>}
           check={<>The two ranges differ by swapping <M>{r`p(1) = 0.2`}</M> for <M>{r`p(4) = 0.4`}</M>, so the answers must differ by
@@ -192,9 +225,23 @@ export default function RandomVariablesPage() {
             <M>{r`Y = X^2`}</M>. Find <M>{r`P(Y = 1)`}</M>, <M>{r`P(Y = 4)`}</M> and the median of <M>Y</M>.</>}
           read={<>A new variable built from an old one. It needs its own table.</>}
           plan={<>Squaring folds the table at 0: −1 meets 1, and −2 meets 2.</>}
-          steps={[
-            { math: r`P(Y = 1) = 0.2 + 0.25 = 0.45, \qquad P(Y = 4) = 0.1 + 0.15 = 0.25`, why: <>Two old values land on each new one.</> },
-            { math: r`P(Y = 0) = 0.3, \qquad F_Y(0) = 0.3, \quad F_Y(1) = 0.75`, why: <>Climb the staircase of <M>Y</M> until it passes a half.</> },
+          parts={[
+            {
+              title: <>Build the table of Y</>,
+              steps: [
+                { do: <>Square each value of <M>{r`X`}</M>, and note which ones meet.</>, math: r`(-2)^2 = 4, \qquad (-1)^2 = 1, \qquad 0^2 = 0, \qquad 1^2 = 1, \qquad 2^2 = 4` },
+                { do: <><M>{r`Y = 0`}</M> comes from <M>{r`X = 0`}</M> alone.</>, math: r`P(Y = 0) = 0.3` },
+                { do: <><M>{r`Y = 1`}</M> comes from <M>{r`X = -1`}</M> and from <M>{r`X = 1`}</M>. Add their probabilities.</>, math: r`P(Y = 1) = 0.2 + 0.25 = 0.45` },
+                { do: <><M>{r`Y = 4`}</M> comes from <M>{r`X = -2`}</M> and from <M>{r`X = 2`}</M>.</>, math: r`P(Y = 4) = 0.1 + 0.15 = 0.25` },
+              ],
+            },
+            {
+              title: <>Find the median of Y</>,
+              steps: [
+                { do: <>Add up the probabilities from the smallest value on, until you reach one half.</>, math: r`P(Y \le 0) = 0.3, \qquad P(Y \le 1) = 0.3 + 0.45 = 0.75` },
+                { do: <>At 0 you’re still below a half, and at 1 you’ve passed it. So the median is 1.</> },
+              ],
+            },
           ]}
           answer={<>0.45, 0.25, and the median of <M>Y</M> is 1.</>}
           check={<><M>{r`0.3 + 0.45 + 0.25 = 1`}</M>. Nothing was lost in the fold.</>}
@@ -212,11 +259,36 @@ export default function RandomVariablesPage() {
           read={<>Counting triples whose largest number is 7 needs cases: one 7, two 7s, three 7s.</>}
           plan={<>&ldquo;The largest is at most <M>k</M>&rdquo; needs no cases. It means all three are at most <M>k</M>. So build the
             staircase and take a jump.</>}
-          steps={[
-            { math: r`F(k) = P(M \le k) = \left(\frac{k}{10}\right)^3`, why: <>Three independent presses, each at most <M>k</M>.</> },
-            { math: r`P(M = 7) = \frac{343 - 216}{1000} = 0.127`, why: <><M>{r`F(7) - F(6)`}</M>.</> },
-            { math: r`k^3 - (k-1)^3 \text{ grows with } k, \text{ so the peak is at } 10`, why: <>There, <M>{r`P(M = 10) = \tfrac{1000 - 729}{1000} = 0.271`}</M>.</> },
-            { math: r`7^3 = 343 < 500 \le 512 = 8^3`, why: <>The staircase first reaches one half at 8.</> },
+          parts={[
+            {
+              title: <>The chance of “at most k”</>,
+              steps: [
+                { do: <>The largest of the three is at most <M>{r`k`}</M> exactly when all three numbers are. Each one is, with probability <M>{r`\tfrac{k}{10}`}</M>.</>, math: r`P(M \le k) = \tfrac{k}{10} \cdot \tfrac{k}{10} \cdot \tfrac{k}{10} = \left(\tfrac{k}{10}\right)^3` },
+              ],
+            },
+            {
+              title: <>The chance that the largest is 7</>,
+              steps: [
+                { do: <>“Exactly 7” means “at most 7, but not at most 6”.</>, math: r`P(M = 7) = P(M \le 7) - P(M \le 6)` },
+                { do: <>Put the numbers in.</>, math: r`\frac{7^3}{1000} - \frac{6^3}{1000} = \frac{343 - 216}{1000} = 0.127` },
+              ],
+              so: <>0.127</>,
+            },
+            {
+              title: <>The most likely value</>,
+              steps: [
+                { do: <>In the same way, <M>{r`P(M = k)`}</M> is <M>{r`k^3 - (k-1)^3`}</M>, divided by 1000. Look at how that grows.</>, math: r`1^3 - 0^3 = 1, \qquad 2^3 - 1^3 = 7, \qquad 3^3 - 2^3 = 19, \qquad \dots, \qquad 10^3 - 9^3 = 271` },
+                { do: <>It gets larger with every step, so the last value is the most likely one.</> },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>The median</>,
+              steps: [
+                { do: <>Find the first <M>{r`k`}</M> for which “at most <M>{r`k`}</M>” reaches one half, so <M>{r`k^3 \ge 500`}</M>.</>, math: r`7^3 = 343 < 500, \qquad 8^3 = 512 \ge 500` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>0.127, then 10, then 8.</>}
           check={<>By cases: exactly one 7 is <M>{r`3 \times 6^2 = 108`}</M>, exactly two <M>{r`3 \times 6 = 18`}</M>, three is 1. In
@@ -268,39 +340,47 @@ export default function RandomVariablesPage() {
   );
 }
 
-const codeMass = `from fractions import Fraction
-from collections import Counter
-from itertools import product
+const codeMass = `def table(rule):
+    "count each value over the 36 pairs, and print its chance and the running total"
+    counts = {}
+    for first in range(1, 7):
+        for second in range(1, 7):
+            value = rule(first, second)
+            counts[value] = counts.get(value, 0) + 1
 
-pairs = list(product(range(1, 7), repeat=2))
+    so_far = 0
+    for value in sorted(counts):
+        so_far = so_far + counts[value]
+        bar = "#" * counts[value]
+        print(f"{value:4}   p = {counts[value]:2}/36   F = {so_far:2}/36   {bar}")
 
-def mass(rule):
-    counts = Counter(rule(a, b) for a, b in pairs)
-    return {k: Fraction(counts[k], 36) for k in sorted(counts)}
+def larger(a, b):
+    return max(a, b)
 
-for name, rule in [("larger", max), ("total", lambda a, b: a + b)]:
-    p, climb = mass(rule), 0
-    print(name)
-    for k in p:
-        climb += p[k]
-        print(f"  {k:2}  p = {str(p[k]):5}  F = {str(climb):6}", "#" * int(p[k] * 36))`;
+def total(a, b):
+    return a + b
 
-const outMass = `larger
-   1  p = 1/36   F = 1/36   #
-   2  p = 1/12   F = 1/9    ###
-   3  p = 5/36   F = 1/4    #####
-   4  p = 7/36   F = 4/9    #######
-   5  p = 1/4    F = 25/36  #########
-   6  p = 11/36  F = 1      ###########
-total
-   2  p = 1/36   F = 1/36   #
-   3  p = 1/18   F = 1/12   ##
-   4  p = 1/12   F = 1/6    ###
-   5  p = 1/9    F = 5/18   ####
-   6  p = 5/36   F = 5/12   #####
-   7  p = 1/6    F = 7/12   ######
-   8  p = 5/36   F = 13/18  #####
-   9  p = 1/9    F = 5/6    ####
-  10  p = 1/12   F = 11/12  ###
-  11  p = 1/18   F = 35/36  ##
-  12  p = 1/36   F = 1      #`;
+print("the larger of the two")
+table(larger)
+print("the total")
+table(total)`;
+
+const outMass = `the larger of the two
+   1   p =  1/36   F =  1/36   #
+   2   p =  3/36   F =  4/36   ###
+   3   p =  5/36   F =  9/36   #####
+   4   p =  7/36   F = 16/36   #######
+   5   p =  9/36   F = 25/36   #########
+   6   p = 11/36   F = 36/36   ###########
+the total
+   2   p =  1/36   F =  1/36   #
+   3   p =  2/36   F =  3/36   ##
+   4   p =  3/36   F =  6/36   ###
+   5   p =  4/36   F = 10/36   ####
+   6   p =  5/36   F = 15/36   #####
+   7   p =  6/36   F = 21/36   ######
+   8   p =  5/36   F = 26/36   #####
+   9   p =  4/36   F = 30/36   ####
+  10   p =  3/36   F = 33/36   ###
+  11   p =  2/36   F = 35/36   ##
+  12   p =  1/36   F = 36/36   #`;

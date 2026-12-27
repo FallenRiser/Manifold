@@ -179,10 +179,23 @@ export default function TypesPage() {
           given={<>Test points run from 40 to 90. They&rsquo;re turned into grades from 1 to 5 with min-max. Which grade belongs to 65 points? Which number of points gives the grade 4.2?</>}
           read={<>The same rule forwards, and then backwards.</>}
           plan={<>Don&rsquo;t put numbers into the long formula. Work with the share of the way, which is the same on both scales.</>}
-          steps={[
-            { math: r`\frac{65 - 40}{90 - 40} = 0.5`, why: <>65 is half of the way up.</> },
-            { math: r`1 + 0.5 \cdot 4 = 3`, why: <>Half of the way from 1 to 5. The new range is 4 long, not 5.</> },
-            { math: r`\frac{4.2 - 1}{4} = 0.8, \qquad 40 + 0.8 \cdot 50 = 80`, why: <>Backwards: first the share, then the same share of the old range.</> },
+          parts={[
+            {
+              title: <>The grade for 65 points</>,
+              steps: [
+                { do: <>How far up the old scale is 65? Divide the way from the bottom by the whole range.</>, math: r`\frac{65 - 40}{90 - 40} = \frac{25}{50} = 0.5` },
+                { do: <>Go the same share of the way up the new scale. It starts at 1, and it’s <M>{r`5 - 1 = 4`}</M> long.</>, math: r`1 + 0.5 \cdot 4 = 3` },
+              ],
+              so: <>Grade 3</>,
+            },
+            {
+              title: <>The points for grade 4.2</>,
+              steps: [
+                { do: <>Now the other way round. How far up the grades is 4.2?</>, math: r`\frac{4.2 - 1}{4} = \frac{3.2}{4} = 0.8` },
+                { do: <>Go the same share of the way up the points. They start at 40, and the range is 50.</>, math: r`40 + 0.8 \cdot 50 = 80` },
+              ],
+              so: <>80 points</>,
+            },
           ]}
           answer={<>The grade 3, and 80 points.</>}
           check={<>10 points are 0.8 grades. From 65 to 80 are 15 points, so 1.2 grades: <M>{r`3 + 1.2 = 4.2`}</M>.</>}
@@ -199,9 +212,22 @@ export default function TypesPage() {
             Ana&rsquo;s?</>}
           read={<>Two columns with different units, although both say &ldquo;points&rdquo;.</>}
           plan={<>Turn both into standard deviations above the mean, then take Ana&rsquo;s back into Ben&rsquo;s test.</>}
-          steps={[
-            { math: r`\frac{78 - 70}{4} = 2, \qquad \frac{85 - 75}{8} = 1.25`, why: <>Ben is further above the mean in points. But in Ben&rsquo;s test, points are spread more widely, so they&rsquo;re worth less.</> },
-            { math: r`75 + 2 \cdot 8 = 91`, why: <>Two standard deviations above the mean of Ben&rsquo;s test.</> },
+          parts={[
+            {
+              title: <>The two z-scores</>,
+              steps: [
+                { do: <>A z-score says how many standard deviations you are above the mean. For Ana:</>, math: r`\frac{78 - 70}{4} = \frac{8}{4} = 2` },
+                { do: <>For Ben:</>, math: r`\frac{85 - 75}{8} = \frac{10}{8} = 1.25`, why: <>Ben is 10 points above the mean and Ana only 8. But in Ben’s test the points are spread twice as widely, so a point is worth less.</> },
+              ],
+              so: <>2 and 1.25</>,
+            },
+            {
+              title: <>What Ben would have needed</>,
+              steps: [
+                { do: <>To match Ana, Ben has to be 2 standard deviations above the mean of Ben’s own test.</>, math: r`75 + 2 \cdot 8 = 91` },
+              ],
+              so: <>91 points</>,
+            },
           ]}
           answer={<>2 and 1.25. Ben would have needed 91.</>}
           check={<>91 is 6 more than 85, and 6 points are <M>{r`\tfrac68 = 0.75`}</M> standard deviations: <M>{r`1.25 + 0.75 = 2`}</M>.</>}
@@ -217,11 +243,38 @@ export default function TypesPage() {
           given={<>A sensor reports 10, 10, 10, 10 and 20. Find the mean and the standard deviation (dividing by <M>n</M>). What&rsquo;s the z-score of 20? And what is it if you divide by the mean absolute deviation instead?</>}
           read={<>The last value is clearly odd. Do the two rulers show that?</>}
           plan={<>Mean first, then the distances from it. Square them for <M>s</M>, or only average them.</>}
-          steps={[
-            { math: r`\text{mean} = \tfrac{60}5 = 12`, why: <>One row has already pulled the mean up by 2.</> },
-            { math: r`s^2 = \frac{4 \cdot 2^2 + 8^2}{5} = \frac{80}5 = 16, \qquad s = 4`, why: <>The outlier alone brings 64 of the 80.</> },
-            { math: r`\frac{4 \cdot 2 + 8}{5} = 3.2`, why: <>Without squares it brings only half of the sum.</> },
-            { math: r`\frac{20 - 12}4 = 2, \qquad \frac{20 - 12}{3.2} = 2.5`, why: <>The smaller ruler makes it stand out more.</> },
+          parts={[
+            {
+              title: <>The mean</>,
+              steps: [
+                { do: <>Add up the five values and divide.</>, math: r`\frac{10 + 10 + 10 + 10 + 20}{5} = \frac{60}{5} = 12` },
+              ],
+              so: <>12</>,
+            },
+            {
+              title: <>The standard deviation</>,
+              steps: [
+                { do: <>Find the distance of each value from 12. The four 10s are 2 away, and the 20 is 8 away.</> },
+                { do: <>Square the distances and add them up.</>, math: r`4 \cdot 2^2 + 8^2 = 16 + 64 = 80` },
+                { do: <>Divide by 5, and take the root.</>, math: r`s^2 = \frac{80}{5} = 16, \qquad s = \sqrt{16} = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The z-score of 20</>,
+              steps: [
+                { do: <>Divide its distance by <M>{r`s`}</M>.</>, math: r`\frac{20 - 12}{4} = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>With the mean absolute deviation</>,
+              steps: [
+                { do: <>Now average the distances without squaring them.</>, math: r`\frac{4 \cdot 2 + 8}{5} = \frac{16}{5} = 3.2` },
+                { do: <>Divide by that instead.</>, math: r`\frac{20 - 12}{3.2} = 2.5`, why: <>Squaring lets the outlier stretch the ruler that measures it. Without squares it stands out a bit more.</> },
+              ],
+              so: <>2.5</>,
+            },
           ]}
           answer={<>Mean 12, <M>{r`s = 4`}</M>, the z-score 2, and 2.5 with the mean absolute deviation.</>}
           check={<>With 1,000 in place of 20, the mean is 208 and <M>s</M> is 396, so the z-score is <M>{r`792/396 = 2`}</M> again. In five rows, a z-score can&rsquo;t get above 2.</>}
@@ -238,10 +291,22 @@ export default function TypesPage() {
             numbers, then after min-max to the range from 0 to 1.</p><RowTable cols="flat* area rooms" rows="Q 60 2 | A 70 2 | B 60 5" /></>}
           read={<>Two distances, each in two versions.</>}
           plan={<>For differences you don&rsquo;t need the smallest value, because it cancels. Dividing by the range is enough.</>}
-          steps={[
-            { math: r`\text{raw:}\quad 10^2 + 0^2 = 100, \qquad 0^2 + 3^2 = 9`, why: <>B looks much closer, although it has 5 rooms instead of 2.</> },
-            { math: r`\frac{10}{100} = 0.1, \qquad \frac35 = 0.6`, why: <>10 m² are a tenth of the whole range of areas. 3 rooms are most of the range of rooms.</> },
-            { math: r`\text{scaled:}\quad 0.1^2 = 0.01, \qquad 0.6^2 = 0.36`, why: <>Now A is closer.</> },
+          parts={[
+            {
+              title: <>With the raw numbers</>,
+              steps: [
+                { do: <>For each column, take the difference and square it. Then add.</>, math: r`\begin{aligned}\text{Q to A:}\quad (70 - 60)^2 + (2 - 2)^2 &= 100\\ \text{Q to B:}\quad (60 - 60)^2 + (5 - 2)^2 &= 9\end{aligned}`, why: <>B looks much nearer, although it has 5 rooms and not 2.</> },
+              ],
+              so: <>100 and 9</>,
+            },
+            {
+              title: <>After min-max</>,
+              steps: [
+                { do: <>The areas have a range of <M>{r`140 - 40 = 100`}</M>, and the rooms one of <M>{r`6 - 1 = 5`}</M>. Divide each difference by the range of its column.</>, math: r`\begin{aligned}\text{Q to A:}\quad \frac{10}{100} &= 0.1\\ \text{Q to B:}\quad \frac{3}{5} &= 0.6\end{aligned}`, why: <>You don’t need the smallest value here. It cancels in a difference.</> },
+                { do: <>Square them. The other column is 0 both times.</>, math: r`0.1^2 = 0.01, \qquad 0.6^2 = 0.36` },
+              ],
+              so: <>0.01 and 0.36. Now A is nearer.</>,
+            },
           ]}
           answer={<>100 and 9, then 0.01 and 0.36. The nearest flat changes from B to A.</>}
           check={<>Write the areas in square feet, and the raw distance to A grows by more than a hundred times. The scaled ones don&rsquo;t change at all.</>}

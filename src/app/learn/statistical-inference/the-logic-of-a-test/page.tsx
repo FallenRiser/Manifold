@@ -12,6 +12,7 @@ import PValueLab from "@/components/labs/PValueLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { LOGIC_PROBLEMS } from "@/content/inference/logic";
 
+const r = String.raw;
 export const metadata = {
   title: "The logic of a test — Manifold",
   description:
@@ -271,18 +272,11 @@ export default function LogicOfATestPage() {
           plan={<><M>{String.raw`P(K \le 16)`}</M> has seventeen terms; its complement, <M>{String.raw`P(K \ge 17)`}</M>,
             has four. Compute those and subtract.</>}
           steps={[
-            {
-              math: String.raw`P(20) = 0.95^{20} = 0.35849, \qquad P(19) = 20 \times 0.95^{19} \times 0.05 = 0.37735`,
-              why: <>The two most likely counts under the claim.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} P(18) = 190 \times 0.95^{18} \times 0.05^2 = 0.18868, \\ P(17) = 1140 \times 0.95^{17} \times 0.05^3 = 0.05958 \end{gathered}`,
-              why: <>The binomial coefficients are <M>{String.raw`\binom{20}{2}`}</M> and <M>{String.raw`\binom{20}{3}`}</M>.</>,
-            },
-            {
-              math: String.raw`P(K \le 16) = 1 - 0.98410 = 0.0159`,
-              why: <>The four terms add to 0.98410.</>,
-            },
+            { do: <>Suppose the claim is true. Then the number of right answers is binomial, with 20 tries and chance 0.95. How likely are 16 or fewer?</> },
+            { do: <>The opposite, 17 or more, has only four terms.</>, math: r`\begin{aligned}P(20) &= 0.95^{20} = 0.35849\\ P(19) &= 20 \cdot 0.95^{19} \cdot 0.05 = 0.37735\\ P(18) &= 190 \cdot 0.95^{18} \cdot 0.05^2 = 0.18868\\ P(17) &= 1140 \cdot 0.95^{17} \cdot 0.05^3 = 0.05958\end{aligned}` },
+            { do: <>Add them.</>, math: r`0.35849 + 0.37735 + 0.18868 + 0.05958 = 0.98410` },
+            { do: <>Take that away from 1.</>, math: r`p = 1 - 0.98410 = 0.0159` },
+            { do: <>That’s below 0.05.</>, why: <>The claim is rejected at 0.05. At 0.01 it wouldn’t be.</> },
           ]}
           answer={<>p = 0.0159. The claim is rejected at 0.05, though not at 0.01.</>}
           check={<>Set the lab to 20 cases, the count to 16, the claim to 0.950 and the test to one-sided below: it shows
@@ -305,14 +299,22 @@ export default function LogicOfATestPage() {
             error under the truth.</>}
           plan={<>Type I is <M>{String.raw`P(K \le 15 \mid 0.9)`}</M>, type II at 0.8 is{" "}
             <M>{String.raw`P(K \ge 16 \mid 0.8)`}</M>. Each needs the five counts from 16 to 20.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} P(K \ge 16 \mid 0.9) = 0.121577 + 0.270170 + 0.285180 \\ + 0.190120 + 0.089779 = 0.956826 \end{gathered}`,
-              why: <>Counts 20 down to 16 under the claim; type I is <M>{String.raw`1 - 0.956826 = 0.0432`}</M>.</>,
+              title: <>False alarms</>,
+              steps: [
+                { do: <>Suppose the claim is true: accuracy 0.9. The rule rejects at 15 or fewer. Work out the opposite, 16 to 20.</>, math: r`\begin{array}{c|ccccc} \text{right} & 16 & 17 & 18 & 19 & 20 \\ \hline \text{chance} & 0.0898 & 0.1901 & 0.2852 & 0.2702 & 0.1216 \end{array}` },
+                { do: <>With all decimals they add up to 0.9568.</>, math: r`1 - 0.9568 = 0.0432` },
+              ],
+              so: <>4.32%</>,
             },
             {
-              math: String.raw`\begin{gathered} P(K \ge 16 \mid 0.8) = 0.011529 + 0.057646 + 0.136909 \\ + 0.205364 + 0.218199 = 0.6296 \end{gathered}`,
-              why: <>The same counts under the truth: the rule fails to reject on all of them.</>,
+              title: <>Misses</>,
+              steps: [
+                { do: <>Now the true accuracy is 0.8. The rule misses that if it does <em>not</em> reject, so at 16 or more.</>, math: r`\begin{array}{c|ccccc} \text{right} & 16 & 17 & 18 & 19 & 20 \\ \hline \text{chance} & 0.2182 & 0.2054 & 0.1369 & 0.0576 & 0.0115 \end{array}` },
+                { do: <>Add them up.</>, math: r`0.2182 + 0.2054 + 0.1369 + 0.0576 + 0.0115 = 0.6296` },
+              ],
+              so: <>62.96%. More often than not, the rule lets a worse model pass.</>,
             },
           ]}
           answer={<>False alarms 4.32% of the time; misses 62.96% of the time. A model 10 points worse than claimed passes
@@ -336,18 +338,24 @@ export default function LogicOfATestPage() {
             not at <M>{String.raw`\hat p`}</M>. If the duality holds, the claim outside the interval is rejected and the
             one inside is not.</>}
           plan={<>Compute <M>z</M> for each claim and the two-sided p-value <M>{String.raw`2\Phi(-|z|)`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`p_0 = 0.86{:}\ \ z = \frac{-0.036}{\sqrt{0.86 \times 0.14/500}} = \frac{-0.036}{0.015518} = -2.320, \quad p = 0.0203`,
-              why: <>Past &minus;1.96: rejected.</>,
+              title: <>The claim 0.86</>,
+              steps: [
+                { do: <>The observed accuracy is <M>{r`\tfrac{412}{500} = 0.824`}</M>.</> },
+                { do: <>The standard error comes from the claim, not from the data.</>, math: r`\sqrt{\frac{0.86 \cdot 0.14}{500}} = 0.015518` },
+                { do: <>How many of them is 0.824 away from the claim?</>, math: r`z = \frac{0.824 - 0.86}{0.015518} = \frac{-0.036}{0.015518} = -2.320` },
+                { do: <>Look up both tails.</>, math: r`p = 2\,\Phi(-2.320) = 0.0203` },
+              ],
+              so: <>Rejected. And 0.86 lies outside Wilson’s interval.</>,
             },
             {
-              math: String.raw`p_0 = 0.85{:}\ \ z = \frac{-0.026}{0.015969} = -1.628, \quad p = 0.1035`,
-              why: <>Inside &plusmn;1.96: not rejected.</>,
-            },
-            {
-              math: String.raw`p_0 = 0.8549{:}\ \ z = \frac{-0.0309}{0.015751} = -1.96`,
-              why: <>At Wilson&rsquo;s upper end the statistic sits exactly on the boundary.</>,
+              title: <>The claim 0.85</>,
+              steps: [
+                { do: <>The same with 0.85.</>, math: r`\sqrt{\frac{0.85 \cdot 0.15}{500}} = 0.015969, \qquad z = \frac{-0.026}{0.015969} = -1.628` },
+                { do: <>Both tails:</>, math: r`p = 2\,\Phi(-1.628) = 0.1035` },
+              ],
+              so: <>Not rejected. And 0.85 lies inside Wilson’s interval.</>,
             },
           ]}
           answer={<>0.86 is rejected (z = &minus;2.320, p = 0.0203); 0.85 is not (z = &minus;1.628, p = 0.1035). As the
@@ -370,14 +378,23 @@ export default function LogicOfATestPage() {
           read={<><M>{String.raw`\alpha`}</M> is the false-alarm rate among true claims. The question runs the other way:
             among rejections, how many came from true claims? That depends on how many claims are true.</>}
           plan={<>Count the expected rejections from each group, then divide.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{half true:}\ \ \frac{50 \times 0.05}{50 \times 0.05 + 50 \times 0.8} = \frac{2.5}{42.5} = 0.0588`,
-              why: <>2.5 false alarms against 40 correct rejections.</>,
+              title: <>Half of the claims are true</>,
+              steps: [
+                { do: <>Take the 100 claims. 50 are true, and 5% of these get rejected by mistake.</>, math: r`50 \cdot 0.05 = 2.5` },
+                { do: <>50 are false, and 80% of these get rejected, as they should.</>, math: r`50 \cdot 0.8 = 40` },
+                { do: <>Which part of all the rejections is a mistake?</>, math: r`\frac{2.5}{2.5 + 40} = \frac{2.5}{42.5} = 0.0588` },
+              ],
+              so: <>5.88%</>,
             },
             {
-              math: String.raw`\text{90 true:}\ \ \frac{90 \times 0.05}{90 \times 0.05 + 10 \times 0.8} = \frac{4.5}{12.5} = 0.36`,
-              why: <>More true claims means more false alarms, and fewer false claims to catch.</>,
+              title: <>90 of 100 are true</>,
+              steps: [
+                { do: <>Now more true claims can be rejected by mistake, and there are fewer false ones to catch.</>, math: r`90 \cdot 0.05 = 4.5, \qquad 10 \cdot 0.8 = 8` },
+                { do: <>The share again:</>, math: r`\frac{4.5}{4.5 + 8} = \frac{4.5}{12.5} = 0.36` },
+              ],
+              so: <>36%, with the same test and the same <M>{r`\alpha`}</M></>,
             },
           ]}
           answer={<>5.88% of rejections are false alarms when half the claims are true, and 36% when nine in ten are.</>}

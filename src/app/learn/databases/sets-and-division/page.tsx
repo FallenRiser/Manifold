@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { Alg, RowTable, Tables } from "@/components/dbDraw";
 import { Kitchen } from "@/components/kitchen";
@@ -12,6 +13,7 @@ import { DivisionLab } from "@/components/labs/DivisionLab";
 import { KITCHEN_ROWS_SETUP } from "@/lib/runtimeSetup";
 import { DIVISION_PROBLEMS } from "@/content/databases/division";
 
+const r = String.raw;
 export const metadata = {
   title: "Relational algebra: sets and division — Manifold",
   description:
@@ -123,8 +125,14 @@ export default function DivisionPage() {
           The classic operations can&rsquo;t count. So one more was added. <Alg>{"γ[town; count(cook)→n](Cook)"}</Alg> puts rows with the same town into one group and gives one row for each group. You can
           use count, sum, average, smallest and largest. In front of the semicolon stands what you group by. If there&rsquo;s nothing, the whole table is one group.
         </p>
+        <p>
+          Three questions with a trap in them, on the kitchen tables: who never makes curry, who makes everything on a list, and what the largest price is without using “largest”.
+        </p>
         <CodeBlock setup={KITCHEN_ROWS_SETUP} fromScratch={codeDiv} />
         <CodeOutput>{outDiv}</CodeOutput>
+        <p>
+          The wrong version also names cooks 1 and 2. They make curry, and other things too. The empty list is worth a look: all three cooks in the table make “all of nothing”. And no price is above 9, so 9 is left over.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -138,10 +146,24 @@ export default function DivisionPage() {
             <Alg>{"π[cook](σ[dish ≠ 'c'](Makes))"}</Alg>?</>}
           read={<>Code c is the curry.</>}
           plan={<>Work out both sides of the difference as sets of cooks.</>}
-          steps={[
-            { why: <>Everybody: 1, 2, 3, 4. Curry makers: 1 and 2.</> },
-            { why: <>The difference: 3 and 4, so 2 cooks.</> },
-            { why: <>The wrong version finds rows about soup and pasta: cooks 1, 2 and 3.</> },
+          parts={[
+            {
+              title: <>The right version</>,
+              steps: [
+                { do: <>Before the minus stand all cooks: 1, 2, 3 and 4.</> },
+                { do: <>After the minus stand those with a row for dish c in Makes: 1 and 2.</> },
+                { do: <>Take them away.</>, math: r`\{1, 2, 3, 4\} - \{1, 2\} = \{3, 4\}` },
+              ],
+              so: <>2 cooks</>,
+            },
+            {
+              title: <>The wrong version</>,
+              steps: [
+                { do: <>It looks for rows of Makes in which the dish isn’t c.</>, why: <><RowTable cols="cook dish stars" rows="1 s 5 | 1 p 3 | 2 s 4 | 3 p 5" /></> },
+                { do: <>Their cooks are 1, 1, 2 and 3. As a set: 1, 2 and 3.</>, why: <>Cooks 1 and 2 do make curry. They’re in it because they make something else as well.</> },
+              ],
+              so: <>3 cooks</>,
+            },
           ]}
           answer={<>2 and 3.</>}
           check={<>Cook 4 has no rows in Makes. Only the version that starts from Cook can find her.</>}
@@ -165,10 +187,28 @@ export default function DivisionPage() {
           }
           read={<>Which X comes with both 1 and 2?</>}
           plan={<>Do the four steps.</>}
-          steps={[
-            { why: <>Everyone: a, b, c. Times S: <code>3 × 2 = 6</code> pairs.</> },
-            { why: <>Missing in R: only <code>b 2</code>. So 1.</> },
-            { why: <>b fails. Left: a and c, 2 rows.</> },
+          parts={[
+            {
+              title: <>All pairs</>,
+              steps: [
+                { do: <><M>{r`\pi_X(R)`}</M> lists every X that appears in R: a, b and c. S has the two rows 1 and 2. Combine them.</>, math: r`3 \cdot 2 = 6`, why: <>The pairs are a 1, a 2, b 1, b 2, c 1 and c 2.</> },
+              ],
+              so: <>6 rows</>,
+            },
+            {
+              title: <>The missing ones</>,
+              steps: [
+                { do: <>Look for each of the six in R. a 1 and a 2 are there, and so is b 1. But b 2 isn’t. c 1 and c 2 are there.</> },
+              ],
+              so: <>1 missing pair: b 2</>,
+            },
+            {
+              title: <>The division</>,
+              steps: [
+                { do: <>Whoever misses a pair fails. That’s b. The others have everything that S asks for.</>, math: r`\{a, b, c\} - \{b\} = \{a, c\}` },
+              ],
+              so: <>2 rows: a and c</>,
+            },
           ]}
           answer={<>6, 1 and 2.</>}
           check={<>c also has 3, which nobody asked for. That doesn&rsquo;t hurt.</>}
@@ -184,10 +224,26 @@ export default function DivisionPage() {
           given={<>In <Alg>{"π[price](Dish) − π[A.price](ρ[A](Dish) ⋈[A.price < B.price] ρ[B](Dish))"}</Alg>, how many rows does the part after the minus have? What&rsquo;s the result?</>}
           read={<>A row of the join is a dish together with a more expensive one.</>}
           plan={<>For each price, ask whether a larger one exists.</>}
-          steps={[
-            { why: <>4 is beaten by 9, 7 and 6. 6 is beaten by 9 and 7. 7 is beaten by 9.</> },
-            { why: <>After the projection: 4, 6 and 7, so 3 rows.</> },
-            { why: <>What&rsquo;s left of 4, 9, 7, 6 is 9.</> },
+          parts={[
+            {
+              title: <>The part after the minus</>,
+              steps: [
+                { do: <>The join puts two dishes side by side if the first is cheaper than the second. So a price gets into the left column if some other price is larger. Go through the four.</> },
+                { do: <>4 is smaller than 6, 7 and 9. It’s in.</> },
+                { do: <>6 is smaller than 7 and 9. It’s in.</> },
+                { do: <>7 is smaller than 9. It’s in.</> },
+                { do: <>9 isn’t smaller than any of them. It’s not in.</> },
+                { do: <>The projection keeps each price once.</> },
+              ],
+              so: <>3 rows: 4, 6 and 7</>,
+            },
+            {
+              title: <>The result</>,
+              steps: [
+                { do: <>Take these away from all prices.</>, math: r`\{4, 6, 7, 9\} - \{4, 6, 7\} = \{9\}` },
+              ],
+              so: <>9, the largest price</>,
+            },
           ]}
           answer={<>3 rows, and the result is 9.</>}
           check={<>With &gt; instead of &lt; you&rsquo;d get the smallest.</>}
@@ -203,10 +259,30 @@ export default function DivisionPage() {
           given={<>How many cooks make at least two dishes? At most one? Exactly one?</>}
           read={<>The cooks make 3, 2, 1 and 0 dishes.</>}
           plan={<>Write each as a difference, and see where cook 4 ends up.</>}
-          steps={[
-            { why: <>At least two: Ana and Ben. The self-join finds two different dishes for each of them.</> },
-            { why: <>At most one: all four cooks minus these two. Cem and Dia.</> },
-            { why: <>Exactly one: those in Makes (Ana, Ben, Cem) minus the same two. Only Cem.</> },
+          parts={[
+            {
+              title: <>At least two</>,
+              steps: [
+                { do: <>Count the dishes of each cook in Makes.</>, why: <><RowTable cols="cook dishes" rows="Ana 3 | Ben 2 | Cem 1 | Dia 0" /></> },
+                { do: <>Two or more: Ana and Ben.</> },
+              ],
+              so: <>2 cooks</>,
+            },
+            {
+              title: <>At most one</>,
+              steps: [
+                { do: <>That’s the opposite, so take these two away from <em>all</em> cooks.</>, math: r`4 - 2 = 2`, why: <>Cem with one dish, and Dia with none. None is “at most one” too.</> },
+              ],
+              so: <>2 cooks</>,
+            },
+            {
+              title: <>Exactly one</>,
+              steps: [
+                { do: <>Now somebody without any dish must stay out. So start from the cooks in Makes, not from all cooks: Ana, Ben and Cem.</> },
+                { do: <>Take away those with at least two: Ana and Ben.</> },
+              ],
+              so: <>1 cook: Cem</>,
+            },
           ]}
           answer={<>2, 2 and 1.</>}
           check={<><code>2 + 2 = 4</code>: at least two and at most one are opposites.</>}
@@ -249,25 +325,42 @@ export default function DivisionPage() {
   );
 }
 
-const codeDiv = `cooks = {c for c, _, _ in Cook}
-pairs = {(c, d) for c, d, _ in Makes}
-makers = {c for c, _ in pairs}
+const codeDiv = `# never curry: everybody, minus those who did
+everybody = {cook for (cook, name, town) in Cook}
+made_curry = {cook for (cook, dish, stars) in Makes if dish == "c"}
+print("never curry:  ", everybody - made_curry)
 
-print("never curry:", cooks - {c for c, d in pairs if d == "c"}, "  wrong version:", {c for c, d in pairs if d != "c"})
+# the wrong version: they made something that isn't curry
+print("wrong version:", {cook for (cook, dish, stars) in Makes if dish != "c"})
+
+pairs = {(cook, dish) for (cook, dish, stars) in Makes}
 
 def divide(pairs, required):
-    everyone = {x for x, _ in pairs}
-    missing = {(x, y) for x in everyone for y in required} - pairs
-    return everyone - {x for x, _ in missing}
+    "who is paired with everything that's required?"
+    candidates = {cook for (cook, dish) in pairs}
+    failed = set()
+    for cook in candidates:
+        for dish in required:
+            if (cook, dish) not in pairs:         # one missing pair is enough
+                failed.add(cook)
+    return candidates - failed
 
-for required in ({"s", "c"}, {"s", "c", "p"}, set()):
-    print("makes all of", sorted(required), ":", divide(pairs, required))
+print("makes soup and curry:       ", divide(pairs, ["s", "c"]))
+print("makes soup, curry and pasta:", divide(pairs, ["s", "c", "p"]))
+print("makes all of an empty list: ", divide(pairs, []))
 
-prices = {p for _, _, p in Dish}
-print("largest price:", prices - {a for a in prices for b in prices if a < b})`;
+# the largest price: throw out every price that's smaller than another one
+prices = {price for (dish, name, price) in Dish}
+beaten = set()
+for a in prices:
+    for b in prices:
+        if a < b:
+            beaten.add(a)
+print("largest price:", prices - beaten)`;
 
-const outDiv = `never curry: {3, 4}   wrong version: {1, 2, 3}
-makes all of ['c', 's'] : {1, 2}
-makes all of ['c', 'p', 's'] : {1}
-makes all of [] : {1, 2, 3}
+const outDiv = `never curry:   {3, 4}
+wrong version: {1, 2, 3}
+makes soup and curry:        {1, 2}
+makes soup, curry and pasta: {1}
+makes all of an empty list:  {1, 2, 3}
 largest price: {9}`;

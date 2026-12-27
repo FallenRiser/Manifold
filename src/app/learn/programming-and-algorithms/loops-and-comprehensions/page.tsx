@@ -111,6 +111,9 @@ out = [x * x for x in v if x > 0]`}</Snippet>
             </tbody>
           </table>
         </div>
+        <p>
+          The four ideas of this page, one after the other: a generator that only makes what’s asked for, the helpers from the table, a comprehension with two loops, and the <code>else</code> of a loop.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeLoops} />
         <CodeOutput>{outLoops}</CodeOutput>
 
@@ -132,8 +135,9 @@ out = [x * x for x in v if x > 0]`}</Snippet>
           read={<>From the middle outwards: x from 0 to 9, keep those with remainder 1, square, add.</>}
           plan={<>Write the survivors first. Then square.</>}
           steps={[
-            { math: r`x = 1,\ 4,\ 7`, why: <>The numbers below 10 that leave 1 when divided by 3.</> },
-            { math: r`1 + 16 + 49 = 66`, why: <>Square each and add.</> },
+            { do: <>Read it from the <code>for</code> on: <code>x</code> goes from 0 to 9. The <code>if</code> keeps those that leave the remainder 1 when you divide by 3.</>, math: r`x = 1, \; 4, \; 7` },
+            { do: <>In front stands what happens to each: it’s squared.</>, math: r`1, \; 16, \; 49` },
+            { do: <><code>sum</code> adds them up.</>, math: r`1 + 16 + 49 = 66` },
           ]}
           answer={<>66.</>}
           check={<>About a third of the ten numbers should pass. Three did.</>}
@@ -149,9 +153,10 @@ out = [x * x for x in v if x > 0]`}</Snippet>
           read={<>Two <code>for</code>s, and the second one uses the name from the first.</>}
           plan={<>Write them underneath each other in the order they stand. Then run the inner loop once for each <code>a</code>.</>}
           steps={[
-            { why: <><code>a = 1</code>: <code>range(1)</code> gives b = 0. That&rsquo;s 10.</> },
-            { why: <><code>a = 2</code>: b = 0, 1. That&rsquo;s 20, 21.</> },
-            { why: <><code>a = 3</code>: b = 0, 1, 2. That&rsquo;s 30, 31, 32.</> },
+            { do: <>Two <code>for</code>s in one line mean a loop inside a loop. Write them the long way.</>, why: <><Snippet>{"for a in (1, 2, 3):\n    for b in range(a):\n        10 * a + b"}</Snippet></> },
+            { do: <><strong>a = 1.</strong> <code>range(1)</code> gives only 0.</>, math: r`10` },
+            { do: <><strong>a = 2.</strong> <code>range(2)</code> gives 0 and 1.</>, math: r`20, \; 21` },
+            { do: <><strong>a = 3.</strong> <code>range(3)</code> gives 0, 1 and 2.</>, math: r`30, \; 31, \; 32` },
           ]}
           answer={<>10 20 21 30 31 32.</>}
           check={<><M>{r`1 + 2 + 3 = 6`}</M> numbers. If the right-hand <code>for</code> were the outer one, <code>range(a)</code> would use an <code>a</code> that doesn&rsquo;t exist yet.</>}
@@ -167,9 +172,10 @@ out = [x * x for x in v if x > 0]`}</Snippet>
           read={<>A generator that never ends. It&rsquo;s fine, as long as nobody asks for everything.</>}
           plan={<>Follow <code>it</code> through four requests. Then ask what <code>g()</code> on the last line makes.</>}
           steps={[
-            { why: <>Three requests give 1, 3, 7. Their sum is 11.</> },
-            { why: <><code>it</code> goes on from where it paused, with x = 7: the next is 15.</> },
-            { why: <><code>g()</code> makes a <em>new</em> generator with its own x. Its first value is 1.</> },
+            { do: <>What does the generator hand out? It starts at 1, and each value is twice the last one plus 1.</>, math: r`1, \; 3, \; 7, \; 15, \; 31, \; \dots` },
+            { do: <><code>a</code> asks <code>it</code> for three values: 1, 3 and 7. <code>sum(a)</code> adds them.</>, math: r`1 + 3 + 7 = 11` },
+            { do: <><code>b</code> asks <code>it</code> for one more. It was paused after the 7, so the next is 15.</> },
+            { do: <><code>c</code> calls <code>g()</code> once more. That makes a new generator, which starts from the beginning. Its first value is 1.</> },
           ]}
           answer={<>11, 15 and 1.</>}
           check={<>The values are <M>{r`2^k - 1`}</M>: 1, 3, 7, 15.</>}
@@ -184,10 +190,24 @@ out = [x * x for x in v if x > 0]`}</Snippet>
           given={<>What two numbers are printed? <Snippet>{w4}</Snippet></>}
           read={<><code>count</code> goes up when the inner loop was never broken, so it counts primes. <code>tests</code> counts divisions.</>}
           plan={<>For a prime every <code>d</code> is tried: <M>{r`n - 2`}</M> tests. For the others it stops at the smallest divisor <M>d</M>: <M>{r`d - 1`}</M> tests.</>}
-          steps={[
-            { math: r`2, 3, 5, 7, 11, 13, 17, 19`, why: <>Eight primes below 20.</> },
-            { math: r`0 + 1 + 3 + 5 + 9 + 11 + 15 + 17 = 61`, why: <>Their tests.</> },
-            { math: r`8 \times 1 + 2 \times 2 = 12`, why: <>The eight even ones stop at once. 9 and 15 need two tests each.</> },
+          parts={[
+            {
+              title: <>What does <code>count</code> count?</>,
+              steps: [
+                { do: <>The <code>else</code> of the inner loop runs if there was no <code>break</code>. So <code>n</code> had no divisor from 2 to <M>{r`n - 1`}</M>: it’s a prime.</>, math: r`2, 3, 5, 7, 11, 13, 17, 19` },
+              ],
+              so: <>8</>,
+            },
+            {
+              title: <>What does <code>tests</code> count?</>,
+              steps: [
+                { do: <>It counts how many <code>d</code> are tried. For a prime, all of them, from 2 to <M>{r`n - 1`}</M>. That’s <M>{r`n - 2`}</M> tests.</>, math: r`0 + 1 + 3 + 5 + 9 + 11 + 15 + 17 = 61` },
+                { do: <>For the others the loop stops at the smallest divisor. The even numbers from 4 to 18 stop at <M>{r`d = 2`}</M>, after one test. There are 8 of them.</>, math: r`8 \cdot 1 = 8` },
+                { do: <>9 and 15 stop at <M>{r`d = 3`}</M>, after two tests.</>, math: r`2 \cdot 2 = 4` },
+                { do: <>Add everything.</>, math: r`61 + 8 + 4 = 73` },
+              ],
+              so: <>73</>,
+            },
           ]}
           answer={<>8 primes, 73 tests.</>}
           check={<>From 2 to 19 there are 18 numbers: 8 primes, 8 even ones and 2 more. All counted.</>}
@@ -263,9 +283,10 @@ for n in range(2, 20):
         count += 1
 print(count, tests)`;
 
-const codeLoops = `def up_to(n):
+const codeLoops = `# 1. a generator makes one value at a time
+def up_to(n):
     for i in range(1, n + 1):
-        print("make", i, end="; ")
+        print("make", i)
         yield i
 
 for x in up_to(10):
@@ -273,13 +294,24 @@ for x in up_to(10):
         break
 print("stopped at", x)
 
-names, ages = ["Ana", "Bo", "Cy"], [31, 25, 40]
+# 2. the helpers
+names = ["Ana", "Bo", "Cy"]
+ages = [31, 25, 40]
 age = dict(zip(names, ages))
-print(age, [f"{i}:{n}" for i, n in enumerate(names)])
-print(sorted(names, key=lambda n: age[n]), min(names, key=lambda n: age[n]))
+print(age)
+for i, name in enumerate(names):
+    print(i, name)
+
+def age_of(name):
+    return age[name]
+print("by age:  ", sorted(names, key=age_of))
+print("youngest:", min(names, key=age_of))
+
+# 3. two loops in a comprehension, read from left to right
 print([x for row in [[1, 2], [3], []] for x in row])
 
-for n in (9, 7):
+# 4. the else belongs to the for, and runs only if there was no break
+for n in [9, 7]:
     for d in range(2, n):
         if n % d == 0:
             print(n, "is", d, "x", n // d)
@@ -287,9 +319,16 @@ for n in (9, 7):
     else:
         print(n, "has no divisor")`;
 
-const outLoops = `make 1; make 2; make 3; stopped at 3
-{'Ana': 31, 'Bo': 25, 'Cy': 40} ['0:Ana', '1:Bo', '2:Cy']
-['Bo', 'Ana', 'Cy'] Bo
+const outLoops = `make 1
+make 2
+make 3
+stopped at 3
+{'Ana': 31, 'Bo': 25, 'Cy': 40}
+0 Ana
+1 Bo
+2 Cy
+by age:   ['Bo', 'Ana', 'Cy']
+youngest: Bo
 [1, 2, 3]
 9 is 3 x 3
 7 has no divisor`;

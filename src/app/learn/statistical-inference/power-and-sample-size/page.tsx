@@ -12,6 +12,7 @@ import PowerLab from "@/components/labs/PowerLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { POWER_PROBLEMS } from "@/content/inference/power";
 
+const r = String.raw;
 export const metadata = {
   title: "Power and sample size — Manifold",
   description:
@@ -227,18 +228,32 @@ export default function PowerPage() {
             <M>n</M>.</>}
           plan={<>The cut-off on the gap scale from the pooled spread; the observed gap spreads with each class&rsquo;s
             own rate. Then <M>{String.raw`n = (1.96\,\sigma_0 + 0.8416\,\sigma_1)^2/\delta^2`}</M> per class.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{cut-off} = 1.96\sqrt{0.1571 \times 0.8429 \times \tfrac{2}{250}} = 1.96 \times 0.03255 = 0.0638`,
-              why: <>If there were no gap, an observed gap beyond 6.38 points would happen 5% of the time.</>,
+              title: <>Where does the test reject?</>,
+              steps: [
+                { do: <>Suppose there’s no gap. Then both classes have the common rate 0.1571, and the difference of the two rates has the standard error</>, math: r`\sqrt{0.1571 \cdot 0.8429 \cdot \left(\frac{1}{250} + \frac{1}{250}\right)} = 0.03255` },
+                { do: <>The test rejects beyond 1.96 of them.</>, math: r`1.96 \cdot 0.03255 = 0.0638` },
+              ],
+              so: <>It needs to see a gap of at least 6.38 points.</>,
             },
             {
-              math: String.raw`\begin{gathered} \text{SE}_1 = \sqrt{\frac{0.1813 \times 0.8187 + 0.1329 \times 0.8671}{250}} = 0.03248, \\ \Phi\Big(\frac{0.0484 - 0.0638}{0.03248}\Big) = \Phi(-0.474) = 0.318 \end{gathered}`,
-              why: <>The far tail, a gap beyond 6.38 points the wrong way, adds 0.0003.</>,
+              title: <>How often does that happen?</>,
+              steps: [
+                { do: <>The real gap is <M>{r`0.1813 - 0.1329 = 0.0484`}</M>. The observed gap varies around it, with</>, math: r`\sqrt{\frac{0.1813 \cdot 0.8187 + 0.1329 \cdot 0.8671}{250}} = 0.03248` },
+                { do: <>How far is the cut-off from the real gap, in these units?</>, math: r`\frac{0.0484 - 0.0638}{0.03248} = -0.474` },
+                { do: <>Look up the chance of getting beyond the cut-off.</>, math: r`\Phi(-0.474) = 0.318` },
+              ],
+              so: <>0.318. In two of three cases the test would miss the gap.</>,
             },
             {
-              math: String.raw`\begin{gathered} \sigma_0 = \sqrt{2 \times 0.1571 \times 0.8429} = 0.5146, \quad \sigma_1 = \sqrt{0.2637} = 0.5135, \\ n = \frac{(1.96 \times 0.5146 + 0.8416 \times 0.5135)^2}{0.0484^2} = \frac{2.0759}{0.0023426} = 886.2 \;\to\; 887 \end{gathered}`,
-              why: <>Per class, so 1,774 cases in all.</>,
+              title: <>Cases for 80%</>,
+              steps: [
+                { do: <>Use the sample size formula. It needs the spread per case without a gap, and with it.</>, math: r`\sigma_0 = \sqrt{2 \cdot 0.1571 \cdot 0.8429} = 0.5146, \qquad \sigma_1 = \sqrt{0.1813 \cdot 0.8187 + 0.1329 \cdot 0.8671} = 0.5135` },
+                { do: <>Put them in. 1.96 belongs to the 5%, and 0.8416 to the 80%.</>, math: r`n = \frac{(1.96 \cdot 0.5146 + 0.8416 \cdot 0.5135)^2}{0.0484^2} = 886.2` },
+                { do: <>Round up. That’s for one class, and there are two.</>, math: r`887 \cdot 2 = 1774` },
+              ],
+              so: <>887 for each class, so about 1,774 cases</>,
             },
           ]}
           answer={<>Power 0.318 on 500 cases; 887 per class, about 1,774 cases, for 80%.</>}
@@ -260,18 +275,25 @@ export default function PowerPage() {
             the pooled spread under no gap differs from it by 0.03%, so one <M>{String.raw`\sigma`}</M> serves.</>}
           plan={<><M>{String.raw`n = 7.849\,(p_Aq_A + p_Bq_B)/\delta^2`}</M>, then the power formula at{" "}
             <M>{String.raw`n = 5{,}000`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} p_Aq_A + p_Bq_B = 0.84293 \times 0.15707 + 0.85656 \times 0.14344 \\ = 0.13240 + 0.12286 = 0.25526 \end{gathered}`,
-              why: <>The variance of the gap, times the cases per arm.</>,
+              title: <>Cases for 80%</>,
+              steps: [
+                { do: <>The gap is <M>{r`0.85656 - 0.84293 = 0.01363`}</M>.</> },
+                { do: <>Its variance is the sum of both variances, divided by the cases in each arm. Work out the sum.</>, math: r`0.84293 \cdot 0.15707 + 0.85656 \cdot 0.14344 = 0.13240 + 0.12286 = 0.25526` },
+                { do: <>The number 7.849 is <M>{r`(1.96 + 0.8416)^2`}</M>, for 5% and 80%.</>, math: r`n = \frac{7.849 \cdot 0.25526}{0.01363^2} \approx 10\,785` },
+                { do: <>There are two arms.</>, math: r`2 \cdot 10\,785 = 21\,570` },
+              ],
+              so: <>10,785 for each arm, 21,570 in all</>,
             },
             {
-              math: String.raw`n = \frac{7.849 \times 0.25526}{0.01363^2} = 10784.9 \;\to\; 10{,}785 \text{ per arm}`,
-              why: <>21,570 cases in all.</>,
-            },
-            {
-              math: String.raw`\frac{0.01363}{\sqrt{0.25526/5000}} = \frac{0.01363}{0.007145} = 1.908, \qquad \Phi(1.908 - 1.96) = 0.479`,
-              why: <>A shift of 1.9 standard errors puts the curve&rsquo;s centre almost on the cut-off: half in, half out.</>,
+              title: <>The power with 5,000 in each arm</>,
+              steps: [
+                { do: <>Find the standard error of the gap.</>, math: r`\sqrt{\frac{0.25526}{5000}} = 0.007145` },
+                { do: <>How many standard errors is the real gap?</>, math: r`\frac{0.01363}{0.007145} = 1.908` },
+                { do: <>The test rejects beyond 1.96. So the chance is</>, math: r`\Phi(1.908 - 1.96) = \Phi(-0.052) = 0.479` },
+              ],
+              so: <>0.479, about a coin flip</>,
             },
           ]}
           answer={<>10,785 cases per arm, 21,570 in all; at 5,000 per arm the power is 0.479.</>}
@@ -295,14 +317,23 @@ export default function PowerPage() {
             <M>{String.raw`\sqrt\lambda`}</M>. And <M>{String.raw`\lambda`}</M> is <M>n</M> times a fixed amount per case.</>}
           plan={<>The z-test power at shift <M>{String.raw`\sqrt{1.224}`}</M>; then scale <M>n</M> by{" "}
             <M>{String.raw`\lambda_{80}/\lambda`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} \sqrt{1.224} = 1.1063{:} \\ \Phi(1.1063 - 1.96) + \Phi(-1.1063 - 1.96) = 0.1966 + 0.0011 = 0.198 \end{gathered}`,
-              why: <>The chi-squared page&rsquo;s lab found halves rejecting 20.1% of the time.</>,
+              title: <>The power of halves</>,
+              steps: [
+                { do: <>With 1 degree of freedom, the test is a z-test, shifted by the root of <M>{r`\lambda`}</M>.</>, math: r`\sqrt{1.224} = 1.1063` },
+                { do: <>It rejects beyond 1.96, on either side.</>, math: r`\Phi(1.1063 - 1.96) + \Phi(-1.1063 - 1.96) = 0.1966 + 0.0011 = 0.198` },
+              ],
+              so: <>0.198</>,
             },
             {
-              math: String.raw`\text{halves: } 500 \times \frac{7.849}{1.224} = 3206.3 \;\to\; 3{,}207, \qquad \text{fifths: } 500 \times \frac{11.94}{20.50} = 291.2 \;\to\; 292`,
-              why: <>Fifths need fewer cases despite paying for three more degrees of freedom.</>,
+              title: <>Cases for 80%</>,
+              steps: [
+                { do: <><M>{r`\lambda`}</M> grows in step with the number of cases. So ask how many times larger it has to be.</> },
+                { do: <><strong>Halves</strong> have 1.224 with 500 cases, and need 7.849.</>, math: r`500 \cdot \frac{7.849}{1.224} = 3206.3 \;\to\; 3207` },
+                { do: <><strong>Fifths</strong> have 20.50 with 500 cases, and need 11.94.</>, math: r`500 \cdot \frac{11.94}{20.50} = 291.2 \;\to\; 292` },
+              ],
+              so: <>3,207 for halves, and 292 for fifths</>,
             },
           ]}
           answer={<>Halves have power 0.198 on 500 cases and need 3,207 for 80%; fifths need 292.</>}
@@ -325,18 +356,30 @@ export default function PowerPage() {
           read={<>In standard-error units the observed gap is <M>{String.raw`Z \sim N(\mu, 1)`}</M> with{" "}
             <M>{String.raw`\mu = 0.01363/0.02259`}</M>. Significant means beyond <M>{String.raw`\pm 1.96`}</M>.</>}
           plan={<>The two tails give the power and the wrong-sign share; the truncated-normal mean gives the size.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} \mu = 0.6034{:}\quad P(Z > 1.96) = 1 - \Phi(1.357) = 0.08745, \\ P(Z < -1.96) = \Phi(-2.563) = 0.00518 \end{gathered}`,
-              why: <>Power 0.0926, and 0.00518/0.0926 = 0.056 of the significant results point the wrong way.</>,
+              title: <>The power</>,
+              steps: [
+                { do: <>Measure the real gap in standard errors.</>, math: r`\mu = \frac{0.01363}{0.02259} = 0.6034` },
+                { do: <>How often does the result land above 1.96? And below −1.96, on the wrong side?</>, math: r`\begin{aligned}P(Z > 1.96) &= 1 - \Phi(1.96 - 0.6034) = 0.08745\\ P(Z < -1.96) &= \Phi(-1.96 - 0.6034) = 0.00518\end{aligned}` },
+                { do: <>Add them.</>, math: r`0.08745 + 0.00518 = 0.0926` },
+              ],
+              so: <>0.0926. Only one in eleven tests is significant.</>,
             },
             {
-              math: String.raw`E[Z \mid Z > 1.96] = 0.6034 + \frac{\varphi(1.357)}{0.08745} = 0.6034 + \frac{0.1590}{0.08745} = 2.421`,
-              why: <>The average significant result sits 2.42 standard errors out, just past the cut-off.</>,
+              title: <>The wrong sign</>,
+              steps: [
+                { do: <>What part of the significant results lies on the wrong side?</>, math: r`\frac{0.00518}{0.0926} = 0.056` },
+              ],
+              so: <>5.6%</>,
             },
             {
-              math: String.raw`\frac{2.421}{0.6034} = 4.01`,
-              why: <>2.421 standard errors is 5.47 points, against a truth of 1.36.</>,
+              title: <>The average reported gap</>,
+              steps: [
+                { do: <>Take only the results above 1.96. The average of a normal variable beyond a cut-off is its mean, plus the height of the curve there over the area beyond.</>, math: r`0.6034 + \frac{\varphi(1.357)}{0.08745} = 0.6034 + \frac{0.1590}{0.08745} = 2.421` },
+                { do: <>Compare that with the truth.</>, math: r`\frac{2.421}{0.6034} = 4.01` },
+              ],
+              so: <>2.421 standard errors, about four times the real gap</>,
             },
           ]}
           answer={<>Power 0.0926; 5.6% of significant results have the wrong sign; the others report on average 2.421

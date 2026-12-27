@@ -12,6 +12,7 @@ import CdfLab from "@/components/labs/CdfLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { CDF_PROBLEMS } from "@/content/inference/cdf";
 
+const r = String.raw;
 export const metadata = {
   title: "The CDF and its inverse — Manifold",
   description:
@@ -242,18 +243,27 @@ export default function TheCdfPage() {
             <M>{String.raw`1 \le X`}</M> means <M>{String.raw`X > 0`}</M>. For the median, apply the definition of{" "}
             <M>Q</M> literally. <em>The alternative</em> of adding the table&rsquo;s entries directly gives the same two
             probabilities and is fine for a short table; the CDF route is the one that scales.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`F(0) = 0.5,\quad F(1) = 0.8,\quad F(2) = 0.95,\quad F(3) = 1`,
-              why: <>Running totals of the table.</>,
+              title: <>The CDF</>,
+              steps: [
+                { do: <><M>{r`F(x)`}</M> is the chance of at most <M>{r`x`}</M>. So add up the table from the left.</>, math: r`\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X = x) & 0.5 & 0.3 & 0.15 & 0.05 \\ F(x) & 0.5 & 0.8 & 0.95 & 1 \end{array}` },
+              ],
             },
             {
-              math: String.raw`P(X \ge 2) = 1 - F(1) = 0.2, \qquad P(1 \le X \le 2) = F(2) - F(0) = 0.45`,
-              why: <>Each event becomes a difference of two readings, with the endpoints placed on the right side.</>,
+              title: <>The two probabilities</>,
+              steps: [
+                { do: <>“At least 2” is the opposite of “at most 1”.</>, math: r`P(X \ge 2) = 1 - F(1) = 1 - 0.8 = 0.2` },
+                { do: <>“1 or 2” is “at most 2”, without “at most 0”.</>, math: r`P(1 \le X \le 2) = F(2) - F(0) = 0.95 - 0.5 = 0.45` },
+              ],
+              so: <>0.2 and 0.45</>,
             },
             {
-              math: String.raw`Q(0.5) = \min\{x : F(x) \ge 0.5\} = 0`,
-              why: <><M>{String.raw`F(0)`}</M> is already 0.5, so 0 is the first value to reach it.</>,
+              title: <>The median</>,
+              steps: [
+                { do: <>It’s the smallest value at which <M>{r`F`}</M> has reached 0.5. <M>{r`F(0)`}</M> is 0.5 already.</> },
+              ],
+              so: <>0</>,
             },
           ]}
           answer={<><M>{String.raw`P(X \ge 2) = 0.2`}</M>, <M>{String.raw`P(1 \le X \le 2) = 0.45`}</M>, and the median by
@@ -279,18 +289,25 @@ export default function TheCdfPage() {
           plan={<>The interval is a difference of two CDF values. The two percentiles solve{" "}
             <M>{String.raw`F(t) = u`}</M>, which here can be done by hand. <em>The alternative</em> is to integrate the
             density <M>{String.raw`f(t) = e^{-t/50}/50`}</M> from 25 to 100, which lands on the same difference.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`F(100) - F(25) = e^{-25/50} - e^{-100/50} = 0.6065 - 0.1353 = 0.4712`,
-              why: <>The 1s cancel and the exponentials are left.</>,
+              title: <>Between 25 and 100 ms</>,
+              steps: [
+                { do: <>Take the CDF at both ends, and subtract.</>, math: r`F(100) - F(25) = (1 - e^{-100/50}) - (1 - e^{-25/50})` },
+                { do: <>The two 1s cancel.</>, math: r`e^{-0.5} - e^{-2} = 0.6065 - 0.1353 = 0.4712` },
+              ],
+              so: <>47.1%</>,
             },
             {
-              math: String.raw`1 - e^{-t/50} = u \;\Rightarrow\; Q(u) = -50\ln(1 - u)`,
-              why: <>The quantile function, in one line.</>,
-            },
-            {
-              math: String.raw`Q(0.5) = 50\ln 2 = 34.66, \qquad Q(0.99) = 50\ln 100 = 230.26`,
-              why: <>The median and the p99.</>,
+              title: <>Median and 99th percentile</>,
+              steps: [
+                { do: <>Now go backwards: which <M>{r`t`}</M> has <M>{r`F(t) = u`}</M>?</>, math: r`1 - e^{-t/50} = u` },
+                { do: <>Bring the power to one side.</>, math: r`e^{-t/50} = 1 - u` },
+                { do: <>Take the logarithm, and multiply by −50.</>, math: r`t = -50\ln(1 - u)` },
+                { do: <>For the median, <M>{r`u = 0.5`}</M>.</>, math: r`t = -50\ln 0.5 = 34.66` },
+                { do: <>For the 99th percentile, <M>{r`u = 0.99`}</M>.</>, math: r`t = -50\ln 0.01 = 230.26` },
+              ],
+              so: <>34.66 ms and 230.26 ms</>,
             },
           ]}
           answer={<>47.1% of responses take between 25 and 100 ms; the median is 34.66 ms and the 99th percentile
@@ -315,18 +332,23 @@ export default function TheCdfPage() {
             staircase at work.</>}
           plan={<>The lower tail <M>{String.raw`F(7)`}</M> has eight terms; its complement has three, so compute those.
             Then step down one value at a time until <M>F</M> falls to 0.05 or below.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} P(10) = 0.3487, \\ P(9) = 10 \times 0.9^9 \times 0.1 = 0.3874, \\ P(8) = 45 \times 0.9^8 \times 0.01 = 0.1937 \end{gathered}`,
-              why: <>The top of the distribution, where almost all the probability is.</>,
+              title: <>7 or fewer</>,
+              steps: [
+                { do: <>That’s eight terms, from 0 to 7. The opposite, 8 or more, has only three.</>, math: r`\begin{aligned}P(10) &= 0.9^{10} = 0.3487\\ P(9) &= 10 \cdot 0.9^9 \cdot 0.1 = 0.3874\\ P(8) &= 45 \cdot 0.9^8 \cdot 0.1^2 = 0.1937\end{aligned}` },
+                { do: <>Take them away from 1.</>, math: r`1 - (0.3487 + 0.3874 + 0.1937) = 0.0702` },
+              ],
+              so: <>0.0702</>,
             },
             {
-              math: String.raw`F(7) = 1 - (0.3487 + 0.3874 + 0.1937) = 0.0702`,
-              why: <>The p-value: the CDF at what you saw.</>,
-            },
-            {
-              math: String.raw`P(7) = 120 \times 0.9^7 \times 0.001 = 0.0574, \qquad F(6) = 0.0702 - 0.0574 = 0.0128`,
-              why: <><M>{String.raw`F(7) > 0.05`}</M> but <M>{String.raw`F(6) \le 0.05`}</M>, so <M>{String.raw`c = 6`}</M>.</>,
+              title: <>The critical value</>,
+              steps: [
+                { do: <><M>{r`F(7)`}</M> is 0.0702, and that’s more than 0.05. So go one lower. Find the chance of exactly 7.</>, math: r`P(7) = 120 \cdot 0.9^7 \cdot 0.1^3 = 0.0574` },
+                { do: <>Take it away.</>, math: r`F(6) = 0.0702 - 0.0574 = 0.0128` },
+                { do: <>That’s below 0.05. So <M>{r`c = 6`}</M>.</> },
+              ],
+              so: <>6. The rule rejects a true claim in 1.28% of the cases.</>,
             },
           ]}
           answer={<>A score of 7 or fewer has probability 0.0702 if the claim is true. The critical value is 6, and
@@ -352,14 +374,23 @@ export default function TheCdfPage() {
             catch rate through the other.</>}
           plan={<>&ldquo;Flags 1% of legitimate&rdquo; means <M>{String.raw`1 - F_0(t) = 0.01`}</M>, so{" "}
             <M>t</M> is the 0.99 quantile of the legitimate scores. Then recall is <M>{String.raw`1 - F_1(t)`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`(1 - t)^2 = 0.01 \;\Rightarrow\; t = 0.9, \qquad 1 - F_1(0.9) = 1 - 0.81 = 0.19`,
-              why: <>The 1% budget.</>,
+              title: <>A budget of 1%</>,
+              steps: [
+                { do: <>“Flagged” means a score above the threshold <M>{r`t`}</M>. For the legitimate ones, that should happen with chance 0.01.</>, math: r`1 - F_0(t) = (1 - t)^2 = 0.01` },
+                { do: <>Take the root.</>, math: r`1 - t = 0.1 \;\Rightarrow\; t = 0.9` },
+                { do: <>Which share of the fraud lies above that?</>, math: r`1 - F_1(0.9) = 1 - 0.9^2 = 1 - 0.81 = 0.19` },
+              ],
+              so: <>Threshold 0.9, and 19% of the fraud is caught</>,
             },
             {
-              math: String.raw`(1 - t)^2 = 0.05 \;\Rightarrow\; t = 1 - \sqrt{0.05} = 0.7764, \qquad 1 - 0.7764^2 = 0.3972`,
-              why: <>The 5% budget.</>,
+              title: <>A budget of 5%</>,
+              steps: [
+                { do: <>The same with 0.05.</>, math: r`(1 - t)^2 = 0.05 \;\Rightarrow\; t = 1 - \sqrt{0.05} = 0.7764` },
+                { do: <>The fraud above it:</>, math: r`1 - 0.7764^2 = 0.3972` },
+              ],
+              so: <>Threshold 0.7764, and 39.7% of the fraud is caught</>,
             },
           ]}
           answer={<>A 1% budget means a threshold of 0.9 and catches 19% of fraud; a 5% budget means 0.7764 and catches

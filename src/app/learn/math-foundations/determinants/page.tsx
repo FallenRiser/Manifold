@@ -189,6 +189,9 @@ export default function DeterminantsPage() {
           no such rule.
         </p>
 
+        <p>
+          Two ways to the same number. The first makes zeros and multiplies the diagonal. The second expands along the first row, again and again. Both count their multiplications.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeDet} />
         <CodeOutput>{outDet}</CodeOutput>
         <p>
@@ -205,11 +208,23 @@ export default function DeterminantsPage() {
           given={<>Find <M>{r`\det A`}</M> and <M>{r`\det(2A)`}</M> for <M>{r`A = \begin{pmatrix}2&3&1\\4&7&5\\6&5&2\end{pmatrix}`}</M>.</>}
           read={<>No line has a 0. So you make some.</>}
           plan={<>The multipliers for the first column are 2 and 3, so there are no fractions. Slides don&rsquo;t change the determinant.</>}
-          steps={[
-            { math: r`R_2 - 2R_1 = (0, 1, 3), \qquad R_3 - 3R_1 = (0, -4, -1)`, why: <>First column cleared.</> },
-            { math: r`R_3 + 4R_2 = (0, 0, 11)`, why: <>Triangular now.</> },
-            { math: r`\det A = 2 \cdot 1 \cdot 11 = 22`, why: <>The product of the diagonal. There was no swap, so no change of sign.</> },
-            { math: r`\det(2A) = 2^3 \cdot 22 = 176`, why: <>A 2 comes out of each of the three rows.</> },
+          parts={[
+            {
+              title: <>The determinant of A</>,
+              steps: [
+                { do: <>Make zeros below the 2. Subtracting a multiple of one row from another doesn’t change the determinant.</>, math: r`\begin{aligned}R_2 - 2R_1 &= (4, 7, 5) - (4, 6, 2) = (0, 1, 3)\\ R_3 - 3R_1 &= (6, 5, 2) - (6, 9, 3) = (0, -4, -1)\end{aligned}` },
+                { do: <>Make a zero below the 1. Row 3 has −4 there, so add row 2 four times.</>, math: r`(0, -4, -1) + 4\,(0, 1, 3) = (0, 0, 11)` },
+                { do: <>Now the matrix is triangular. Multiply its diagonal.</>, math: r`\det A = \begin{vmatrix}2&3&1\\0&1&3\\0&0&11\end{vmatrix} = 2 \cdot 1 \cdot 11 = 22` },
+              ],
+              so: <>22</>,
+            },
+            {
+              title: <>The determinant of 2A</>,
+              steps: [
+                { do: <>The 2 multiplies every entry, so it multiplies each of the three rows. From every row a factor 2 comes out.</>, math: r`\det(2A) = 2 \cdot 2 \cdot 2 \cdot \det A = 8 \cdot 22 = 176` },
+              ],
+              so: <>176</>,
+            },
           ]}
           answer={<>22 and 176.</>}
           check={<>Expand along the first row: <M>{r`2(14 - 25) - 3(8 - 30) + 1(20 - 42) = -22 + 66 - 22 = 22`}</M>.</>}
@@ -225,9 +240,13 @@ export default function DeterminantsPage() {
           read={<>You could expand, and work with six products above a million. But the columns hardly differ.</>}
           plan={<>Subtract neighbouring columns. That leaves tiny numbers, and then a zero or two is easy to make.</>}
           steps={[
-            { math: r`C_3 - C_2, \text{ then } C_2 - C_1: \; \begin{vmatrix}101&1&1\\102&1&2\\104&2&1\end{vmatrix}`, why: <>Start on the right, so that column 2 is still the old one when you need it.</> },
-            { math: r`R_2 - R_1, \; R_3 - 2R_1: \; \begin{vmatrix}101&1&1\\1&0&1\\-98&0&-1\end{vmatrix}`, why: <>Row moves after column moves are fine. Now column 2 has a single entry.</> },
-            { math: r`-1 \cdot \begin{vmatrix}1&1\\-98&-1\end{vmatrix} = -(-1 + 98) = -97`, why: <>Expand along column 2. The place in row 1, column 2 has a minus.</> },
+            { do: <>The columns hardly differ, so subtract neighbours. First column 3 minus column 2.</>, math: r`(103, 105, 107) - (102, 103, 106) = (1, 2, 1)` },
+            { do: <>Then column 2 minus column 1.</>, math: r`(102, 103, 106) - (101, 102, 104) = (1, 1, 2)` },
+            { do: <>The determinant hasn’t changed, and now it reads</>, math: r`\begin{vmatrix}101&1&1\\102&1&2\\104&2&1\end{vmatrix}` },
+            { do: <>Make zeros in the second column. Row 2 minus row 1, and row 3 minus twice row 1.</>, math: r`\begin{aligned}(102, 1, 2) - (101, 1, 1) &= (1, 0, 1)\\ (104, 2, 1) - 2\,(101, 1, 1) &= (-98, 0, -1)\end{aligned}` },
+            { do: <>Now the second column has a single entry, the 1 at the top. Expand along it. The place in row 1, column 2 has a minus.</>, math: r`\begin{vmatrix}101&1&1\\1&0&1\\-98&0&-1\end{vmatrix} = -1 \cdot \begin{vmatrix}1&1\\-98&-1\end{vmatrix}` },
+            { do: <>Work out the small one.</>, math: r`1 \cdot (-1) - 1 \cdot (-98) = -1 + 98 = 97` },
+            { do: <>With the minus in front, that’s −97.</> },
           ]}
           answer={<>−97.</>}
           check={<>The last digit of a determinant depends only on the last digits of its entries. With <M>{r`\begin{vmatrix}1&2&3\\2&3&5\\4&6&7\end{vmatrix} = 3`}</M> the result must be 3 plus a multiple of
@@ -246,10 +265,32 @@ export default function DeterminantsPage() {
             rows of <M>A</M>.</>}
           read={<>You don&rsquo;t know a single entry, and you don&rsquo;t need one.</>}
           plan={<>Take each expression apart: numbers in front, products, transposes, inverses. Rows are changed by moves.</>}
-          steps={[
-            { math: r`(-2)^3 \cdot 2 \cdot \left(-\tfrac13\right) = \tfrac{16}3`, why: <>The −2 comes out of three rows. The transpose has the same determinant, and the inverse has one over it.</> },
-            { math: r`\det(\operatorname{adj}A) = 2^{3-1} = 4`, why: <>From <M>{r`A \cdot \operatorname{adj}A = 2I`}</M>: the right side has determinant 8, and <M>A</M> brings 2 of it.</> },
-            { math: r`5 \cdot 2 = 10`, why: <>Adding <M>{r`\mathbf r_2`}</M> to the first row is a slide. Multiplying the third row by 5 isn&rsquo;t.</> },
+          parts={[
+            {
+              title: <>The first one</>,
+              steps: [
+                { do: <>Take it apart. The −2 comes out of each of the 3 rows.</>, math: r`(-2)^3 = -8` },
+                { do: <>The transpose has the same determinant as <M>{r`A`}</M>, and the inverse has one over that of <M>{r`B`}</M>.</>, math: r`\det A^\top = 2, \qquad \det B^{-1} = \frac{1}{-3} = -\tfrac13` },
+                { do: <>The determinant of a product is the product of the determinants.</>, math: r`-8 \cdot 2 \cdot \left(-\tfrac13\right) = \tfrac{16}{3}` },
+              ],
+              so: <><M>{r`\tfrac{16}{3}`}</M></>,
+            },
+            {
+              title: <>The adjugate</>,
+              steps: [
+                { do: <>You know that <M>{r`A \cdot \operatorname{adj}A = (\det A)\,I = 2I`}</M>. Take determinants on both sides.</>, math: r`\det A \cdot \det(\operatorname{adj}A) = 2^3` },
+                { do: <>Put in <M>{r`\det A = 2`}</M>, and divide.</>, math: r`\det(\operatorname{adj}A) = \frac82 = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The matrix with the changed rows</>,
+              steps: [
+                { do: <>Go row by row. <M>{r`\mathbf r_1 + \mathbf r_2`}</M> in place of <M>{r`\mathbf r_1`}</M>: a row was added to another one, and that changes nothing.</> },
+                { do: <><M>{r`\mathbf r_2`}</M> is as before. <M>{r`5\mathbf r_3`}</M> in place of <M>{r`\mathbf r_3`}</M>: one row was multiplied by 5, so the determinant is too.</>, math: r`5 \cdot 2 = 10` },
+              ],
+              so: <>10</>,
+            },
           ]}
           answer={<><M>{r`\tfrac{16}3`}</M>, 4 and 10.</>}
           check={<>Try the simplest matrices with these determinants: <M>A</M> with the diagonal <M>{r`2, 1, 1`}</M> and <M>B</M> with <M>{r`-3, 1, 1`}</M>. Then <M>{r`-2A^\top B^{-1}`}</M> has the diagonal{" "}
@@ -266,11 +307,25 @@ export default function DeterminantsPage() {
             first.)</>}
           read={<>Every row contains the same numbers, in another order. So all rows have the same sum, and all columns too.</>}
           plan={<>Clearing the first column would bring fractions. If you first add all rows to the first one, it becomes constant.</>}
-          steps={[
-            { math: r`R_1 + R_2 + R_3 + R_4 = (11, 11, 11, 11)`, why: <>Each column adds up to <M>{r`5 + 3 \cdot 2 = 11`}</M>.</> },
-            { math: r`\det = 11 \cdot \begin{vmatrix}1&1&1&1\\2&5&2&2\\2&2&5&2\\2&2&2&5\end{vmatrix}`, why: <>Take the 11 out of this one row.</> },
-            { math: r`11 \cdot \begin{vmatrix}1&1&1&1\\0&3&0&0\\0&0&3&0\\0&0&0&3\end{vmatrix} = 11 \cdot 3^3 = 297`, why: <>Subtract twice the first row from each other row.</> },
-            { math: r`(x + 6)(x - 2)^3 = 0`, why: <>The same steps with <M>x</M> in place of 5. So it&rsquo;s 0 for −6 and for 2.</> },
+          parts={[
+            {
+              title: <>With 5 on the diagonal</>,
+              steps: [
+                { do: <>Every column holds one 5 and three 2s. So add the other three rows to the first one.</>, math: r`5 + 2 + 2 + 2 = 11 \;\Rightarrow\; (11, 11, 11, 11)` },
+                { do: <>Take the 11 out of this row.</>, math: r`11 \cdot \begin{vmatrix}1&1&1&1\\2&5&2&2\\2&2&5&2\\2&2&2&5\end{vmatrix}` },
+                { do: <>Subtract the first row twice from each of the others.</>, math: r`(2, 5, 2, 2) - 2\,(1, 1, 1, 1) = (0, 3, 0, 0)` },
+                { do: <>The same happens in the last two rows. Now it’s triangular.</>, math: r`11 \cdot \begin{vmatrix}1&1&1&1\\0&3&0&0\\0&0&3&0\\0&0&0&3\end{vmatrix} = 11 \cdot 3^3 = 11 \cdot 27 = 297` },
+              ],
+              so: <>297</>,
+            },
+            {
+              title: <>With which x on the diagonal is there no inverse?</>,
+              steps: [
+                { do: <>Do the same steps with <M>{r`x`}</M> in place of 5. The sum of a column is now <M>{r`x + 6`}</M>, and in the last step <M>{r`x - 2`}</M> is left on the diagonal.</>, math: r`\det = (x + 6)(x - 2)^3` },
+                { do: <>There’s no inverse where that’s 0.</>, math: r`x + 6 = 0 \;\Rightarrow\; x = -6, \qquad x - 2 = 0 \;\Rightarrow\; x = 2` },
+              ],
+              so: <>−6 and 2</>,
+            },
           ]}
           answer={<>297. No inverse for −6 and 2.</>}
           check={<>With 2 on the diagonal, all rows are equal. With −6, each row adds up to <M>{r`-6 + 6 = 0`}</M>, so the four columns add up to the zero column.</>}
@@ -324,38 +379,58 @@ const cell: React.CSSProperties = { textAlign: "left", padding: "7px 18px 7px 0"
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
 const codeDet = `def by_zeros(rows):
-    "slide to triangular, count swaps in the sign, multiply the diagonal"
-    A, n, det, work = [[F(v) for v in row] for row in rows], len(rows), F(1), 0
+    "make the matrix triangular, then multiply the diagonal"
+    A = [[F(value) for value in row] for row in rows]          # exact fractions
+    n = len(A)
+    determinant = F(1)
+    work = 0
     for p in range(n):
-        good = [i for i in range(p, n) if A[i][p] != 0]
-        if not good:
-            return F(0), work                               # no pivot here: flat
-        if good[0] != p:
-            A[p], A[good[0]], det = A[good[0]], A[p], -det
+        # if the pivot is 0, swap a better row up. That turns the sign round.
+        row = p
+        while row < n and A[row][p] == 0:
+            row = row + 1
+        if row == n:
+            return F(0), work
+        if row != p:
+            A[p], A[row] = A[row], A[p]
+            determinant = -determinant
+        # clear the column below the pivot
         for i in range(p + 1, n):
-            m = A[i][p] / A[p][p]
-            A[i] = [a - m * b for a, b in zip(A[i], A[p])]
-            work += n - p                                   # one division, and the entries to the right
-        det, work = det * A[p][p], work + (p > 0)
-    return det, work
+            multiplier = A[i][p] / A[p][p]
+            work = work + 1
+            for j in range(p, n):
+                A[i][j] = A[i][j] - multiplier * A[p][j]
+                work = work + (j > p)
+        determinant = determinant * A[p][p]
+        work = work + (p > 0)
+    return determinant, work
 
 def by_expanding(A):
     "along the first row, down to 1 by 1"
     if len(A) == 1:
         return A[0][0], 0
-    total, work = 0, 0
-    for j, a in enumerate(A[0]):
-        small, w = by_expanding([row[:j] + row[j + 1:] for row in A[1:]])
-        total, work = total + (-1) ** j * a * small, work + w + 1
+    total = 0
+    work = 0
+    sign = 1
+    for j in range(len(A)):
+        smaller = [row[:j] + row[j + 1:] for row in A[1:]]     # without row 1, column j
+        value, steps = by_expanding(smaller)
+        total = total + sign * A[0][j] * value
+        work = work + steps + 1
+        sign = -sign
     return total, work
 
-print("example", by_zeros([[2, 3, 1], [4, 7, 5], [6, 5, 2]])[0], "and doubled", by_zeros([[4, 6, 2], [8, 14, 10], [12, 10, 4]])[0])
-for n in (3, 5, 8):
-    A = [[(i * i + 3 * j + i * j * j) % 11 + 1 for j in range(n)] for i in range(n)]
-    (d1, w1), (d2, w2) = by_zeros(A), by_expanding(A)
-    print(f"{n} by {n}: determinant {d1} and {d2}, with {w1} or {w2} multiplications")`;
+print("the first example below:", by_zeros([[2, 3, 1], [4, 7, 5], [6, 5, 2]])[0])
 
-const outDet = `example 22 and doubled 176
-3 by 3: determinant -76 and -76, with 10 or 9 multiplications
-5 by 5: determinant -1936 and -1936, with 44 or 205 multiplications
-8 by 8: determinant 18359814 and 18359814, with 175 or 69280 multiplications`;
+# larger matrices, filled by a simple rule
+for n in [3, 5, 8]:
+    A = [[(i * i + 3 * j + i * j * j) % 11 + 1 for j in range(n)] for i in range(n)]
+    d1, work1 = by_zeros(A)
+    d2, work2 = by_expanding(A)
+    print(n, "by", n, "  with zeros:", d1, "in", work1, "steps",
+          "  by expanding:", d2, "in", work2, "steps")`;
+
+const outDet = `the first example below: 22
+3 by 3   with zeros: -76 in 10 steps   by expanding: -76 in 9 steps
+5 by 5   with zeros: -1936 in 44 steps   by expanding: -1936 in 205 steps
+8 by 8   with zeros: 18359814 in 175 steps   by expanding: 18359814 in 69280 steps`;

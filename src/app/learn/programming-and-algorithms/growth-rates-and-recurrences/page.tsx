@@ -140,8 +140,10 @@ export default function GrowthPage() {
           read={<>The middle loop depends on the outer one. The inner one doesn&rsquo;t depend on anything.</>}
           plan={<>Replace the inner loop by 3. Then add up the lengths of the middle loop.</>}
           steps={[
-            { math: r`\text{middle loop lengths: } 20 + 19 + \cdots + 1 = \frac{20 \times 21}{2} = 210`, why: <>For <M>{r`i = 0`}</M> it runs 20 times, for <M>{r`i = 19`}</M> once.</> },
-            { math: r`210 \times 3 = 630`, why: <>Each of those rounds runs the inner line 3 times.</> },
+            { do: <>Start inside. The loop over <code>k</code> always runs 3 times, whatever <code>i</code> and <code>j</code> are.</> },
+            { do: <>The loop over <code>j</code> starts at <code>i</code>. So for <code>i = 0</code> it runs 20 times, for <code>i = 1</code> 19 times, and for <code>i = 19</code> once.</> },
+            { do: <>Add these up. It’s the sum of the numbers from 1 to 20.</>, math: r`20 + 19 + \cdots + 1 = \frac{20 \cdot 21}{2} = 210` },
+            { do: <>Each of the 210 rounds adds 3.</>, math: r`210 \cdot 3 = 630` },
           ]}
           answer={<>630. In general <M>{r`\frac{3n(n+1)}{2}`}</M>, which is <M>{r`\Theta(n^2)`}</M>.</>}
           check={<>Three loops but only two of them grow with <M>n</M>, so quadratic is right.</>}
@@ -157,9 +159,10 @@ export default function GrowthPage() {
           read={<>An exact number is wanted, not a growth rate.</>}
           plan={<>Build up: <M>{r`T(2)`}</M>, <M>{r`T(4)`}</M>, <M>{r`T(8)`}</M>. Then confirm with the level sum.</>}
           steps={[
-            { math: r`T(2) = 2 \times 1 + 2 = 4`, why: <>Two calls on size 1, plus 2.</> },
-            { math: r`T(4) = 2 \times 4 + 4 = 12`, why: <>The same rule.</> },
-            { math: r`T(8) = 2 \times 12 + 8 = 32`, why: <>And again.</> },
+            { do: <>To get <M>{r`T(8)`}</M> you need <M>{r`T(4)`}</M>. For that you need <M>{r`T(2)`}</M>, and for that <M>{r`T(1)`}</M>, which you know. So start at the bottom.</> },
+            { do: <>Put <M>{r`n = 2`}</M> into the rule.</>, math: r`T(2) = 2\,T(1) + 2 = 2 \cdot 1 + 2 = 4` },
+            { do: <>Put <M>{r`n = 4`}</M> into the rule.</>, math: r`T(4) = 2\,T(2) + 4 = 2 \cdot 4 + 4 = 12` },
+            { do: <>Put <M>{r`n = 8`}</M> into the rule.</>, math: r`T(8) = 2\,T(4) + 8 = 2 \cdot 12 + 8 = 32` },
           ]}
           answer={<>32.</>}
           check={<>By levels: sizes 8, 4, 2, 1 make four levels, and each costs 8. That&rsquo;s 32, or <M>{r`n\log_2 n + n`}</M>.</>}
@@ -175,7 +178,9 @@ export default function GrowthPage() {
           read={<>The function loops over its input and then calls itself once on half.</>}
           plan={<>Write the recurrence, <M>{r`T(n) = T(n/2) + n`}</M>, and add the levels from the top.</>}
           steps={[
-            { math: r`64 + 32 + 16 + 8 + 4 + 2 = 126`, why: <>It stops when <M>{r`n \le 1`}</M>, so size 1 does nothing.</> },
+            { do: <><code>f(n)</code> adds <code>n</code> steps, and then calls itself once with half of <code>n</code>. So the arguments are</>, math: r`64, \; 32, \; 16, \; 8, \; 4, \; 2, \; 1` },
+            { do: <>The last call, with 1, returns at once and adds nothing.</> },
+            { do: <>Add up the others.</>, math: r`64 + 32 + 16 + 8 + 4 + 2 = 126` },
           ]}
           answer={<>126, which is <M>{r`2n - 2`}</M>. So it&rsquo;s <M>{r`\Theta(n)`}</M>.</>}
           check={<>In the table, <M>{r`a = 1`}</M>, <M>{r`b = 2`}</M>, <M>{r`d = 1`}</M>. Since <M>{r`1 < 2`}</M>, the top level decides: <M>{r`\Theta(n)`}</M>.</>}
@@ -192,8 +197,9 @@ export default function GrowthPage() {
           read={<>B grows more slowly but carries a constant of 100. For small inputs A wins.</>}
           plan={<>Cancel an <M>n</M> from both sides and try powers of 2, where the logarithm is easy.</>}
           steps={[
-            { math: r`n^2 > 100\,n\log_2 n \iff n > 100\log_2 n`, why: <>Both sides are positive, so dividing by <M>n</M> is safe.</> },
-            { math: r`n = 512:\ 100 \times 9 = 900 > 512, \qquad n = 1024:\ 100 \times 10 = 1000 < 1024`, why: <>The first power of 2 to pass.</> },
+            { do: <>B is better as soon as it takes fewer steps.</>, math: r`100\,n\log_2 n < n^2` },
+            { do: <>Divide both sides by <M>{r`n`}</M>. That’s allowed, since <M>{r`n`}</M> is positive.</>, math: r`100\log_2 n < n` },
+            { do: <>Try powers of 2, where the logarithm is easy.</>, math: r`\begin{aligned}n = 512:&\quad 100 \cdot 9 = 900, \text{ and } 900 < 512 \text{ is false}\\ n = 1024:&\quad 100 \cdot 10 = 1000, \text{ and } 1000 < 1024 \text{ is true}\end{aligned}` },
           ]}
           answer={<>1024.</>}
           check={<>At 1024 they&rsquo;re nearly level: 1,048,576 against 1,024,000. By a million rows, A needs about 500 times as many steps.</>}

@@ -147,10 +147,11 @@ head = prev`}</Snippet>
           read={<>A list 3, 8, 5, 2 with some surgery through the name <code>p</code>.</>}
           plan={<>Draw the four boxes. After every line, redraw either the finger or an arrow.</>}
           steps={[
-            { why: <><code>p = a.next</code>: the finger goes to 8.</> },
-            { why: <><code>p.next = p.next.next</code>: 8 now points to 2. The 5 is out.</> },
-            { why: <><code>p = p.next</code>: the finger goes to 2, using the new arrow.</> },
-            { why: <><code>p.next = Node(7)</code>: 2 used to be the last. Now 7 follows it.</> },
+            { do: <>Draw the list, and put a finger called <code>p</code> on the second node.</>, why: <><Snippet>{"3 -> 8 -> 5 -> 2\n     p                      # p = a.next"}</Snippet></> },
+            { do: <><code>p.next = p.next.next</code> changes an arrow. 8 now points to the node behind the next one, the 2. So the 5 drops out.</>, why: <><Snippet>{"3 -> 8 -> 2\n     p"}</Snippet></> },
+            { do: <><code>p = p.next</code> moves the finger along the new arrow. No arrow changes.</>, why: <><Snippet>{"3 -> 8 -> 2\n          p"}</Snippet></> },
+            { do: <><code>p.next = Node(7)</code> changes an arrow again. The 2 was the last node, and now a 7 follows.</>, why: <><Snippet>{"3 -> 8 -> 2 -> 7\n          p"}</Snippet></> },
+            { do: <>The loop prints the list from the front.</> },
           ]}
           answer={<>3 8 2 7.</>}
           check={<>Four nodes, minus one, plus one: four numbers. And the first is still 3, because nothing changed the name <code>a</code> before the printing loop.</>}
@@ -166,11 +167,24 @@ head = prev`}</Snippet>
             assigned altogether, at the least? How many of those are fields of nodes that were in the list from the start?</>}
           read={<>Each neighbour pair has two arrows, one each way. Count the fields written.</>}
           plan={<>Handle the two operations separately. For each, list the new neighbour pairs.</>}
-          steps={[
-            { why: <>Deleting 3 creates one new pair, 2 and 4. Two fields: <code>two.next = four</code> and <code>four.prev = two</code>.</> },
-            { why: <>Inserting 9 creates two new pairs, 4 and 9, then 9 and 5. Four fields: <code>nine.prev</code>, <code>nine.next</code>, <code>four.next</code>,{" "}
-              <code>five.prev</code>.</> },
-            { math: r`2 + 4 = 6, \qquad 6 - 2 = 4`, why: <>Two of the six belong to the new node.</> },
+          parts={[
+            {
+              title: <>All assignments</>,
+              steps: [
+                { do: <>Every pair of neighbours needs two arrows: <code>next</code> one way and <code>prev</code> the other. So ask which pairs are new.</> },
+                { do: <><strong>Deleting 3</strong> makes 2 and 4 neighbours. That’s one new pair, so 2 arrows.</>, why: <><Snippet>{"two.next = four\nfour.prev = two"}</Snippet></> },
+                { do: <><strong>Inserting 9</strong> between 4 and 5 makes two new pairs: 4 with 9, and 9 with 5. That’s 4 arrows.</>, why: <><Snippet>{"four.next = nine\nnine.prev = four\nnine.next = five\nfive.prev = nine"}</Snippet></> },
+                { do: <>Add them up.</>, math: r`2 + 4 = 6` },
+              ],
+              so: <>6 assignments</>,
+            },
+            {
+              title: <>Those in old nodes</>,
+              steps: [
+                { do: <>Two of them are fields of the new node: <code>nine.prev</code> and <code>nine.next</code>.</>, math: r`6 - 2 = 4` },
+              ],
+              so: <>4</>,
+            },
           ]}
           answer={<>6 assignments, 4 of them in old nodes.</>}
           check={<>Read the result backwards: 5, 9, 4, 2, 1. If one <code>prev</code> had been forgotten, the forward walk would look fine and the backward one wouldn&rsquo;t.</>}
@@ -185,9 +199,22 @@ head = prev`}</Snippet>
           given={<>What two numbers are printed? <Snippet>{w3}</Snippet></>}
           read={<>The slow and fast pointers, on a list with 7 nodes and then one with 8. An even list has two middles, so which one do we get?</>}
           plan={<>Write the two positions side by side. The loop goes on while <code>fast</code> stands on a node that has a next.</>}
-          steps={[
-            { math: r`n = 7:\quad (1,1),\ (2,3),\ (3,5),\ (4,7)`, why: <>7 is the last node, so it stops. Slow is on 4, the exact middle.</> },
-            { math: r`n = 8:\quad (1,1),\ (2,3),\ (3,5),\ (4,7),\ (5,\text{None})`, why: <>7 still has a next, so there&rsquo;s one more round. Slow ends on 5, the second of the two middles.</> },
+          parts={[
+            {
+              title: <>7 nodes</>,
+              steps: [
+                { do: <>Both pointers start on node 1. In every round slow moves one node and fast moves two. Write down where they are.</>, math: r`\begin{array}{c|cccc} \text{slow} & 1 & 2 & 3 & 4 \\ \hline \text{fast} & 1 & 3 & 5 & 7 \end{array}` },
+                { do: <>7 is the last node. It has no next, so the loop stops.</> },
+              ],
+              so: <>4, exactly the middle</>,
+            },
+            {
+              title: <>8 nodes</>,
+              steps: [
+                { do: <>It starts in the same way. But now node 7 has a next, so there’s one more round. Fast jumps past the end.</>, math: r`\begin{array}{c|ccccc} \text{slow} & 1 & 2 & 3 & 4 & 5 \\ \hline \text{fast} & 1 & 3 & 5 & 7 & \text{None} \end{array}` },
+              ],
+              so: <>5, the second of the two middle nodes</>,
+            },
           ]}
           answer={<>4 and 5.</>}
           check={<>With 2 nodes: one round, and slow is on 2, again the second middle. With 1 node: no rounds, slow on 1. In general it&rsquo;s node{" "}
@@ -210,10 +237,21 @@ head = prev`}</Snippet>
           }
           read={<>Three nodes lead in, and five form the loop. Three answers are wanted.</>}
           plan={<>After <M>t</M> turns fast is <M>t</M> ahead. In the loop, being 5 ahead is the same as being level.</>}
-          steps={[
-            { math: r`t \text{ a multiple of } 5, \quad t \ge 3 \;\Rightarrow\; t = 5`, why: <>The first multiple of 5 at which slow is already in the loop.</> },
-            { why: <>Slow has made 5 steps from node 0: it&rsquo;s on node 5. So is fast, after 10 steps.</> },
-            { why: <>Now one starts at 0 and the other at 5. After 3 single steps, the first is on 3. The other goes 6, 7, 3. They meet on 3.</> },
+          parts={[
+            {
+              title: <>Where they first meet</>,
+              steps: [
+                { do: <>Write down both positions after each turn. After node 7 the loop leads back to 3.</>, math: r`\begin{array}{c|cccccc} \text{turn} & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline \text{slow} & 0 & 1 & 2 & 3 & 4 & 5 \\ \text{fast} & 0 & 2 & 4 & 6 & 3 & 5 \end{array}`, why: <>Fast goes 6, 7, 3 in turn 4, and 3, 4, 5 in turn 5.</> },
+              ],
+              so: <>After 5 turns, on node 5</>,
+            },
+            {
+              title: <>Where they meet again</>,
+              steps: [
+                { do: <>One pointer goes back to node 0, and the other stays on 5. Now both move one node at a time.</>, math: r`\begin{array}{c|cccc} \text{step} & 0 & 1 & 2 & 3 \\ \hline \text{one} & 0 & 1 & 2 & 3 \\ \text{other} & 5 & 6 & 7 & 3 \end{array}` },
+              ],
+              so: <>On node 3. That’s where the loop begins.</>,
+            },
           ]}
           answer={<>5 turns, on node 5. Then they meet on node 3, where the loop begins.</>}
           check={<>Fast: 0, 2, 4, 6, 3, 5. Yes, after 5 turns it&rsquo;s on 5. The second meeting is always at the entrance, and the proof below says why.</>}

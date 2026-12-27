@@ -141,6 +141,9 @@ export default function CountingPage() {
         </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeCount} />
         <CodeOutput>{outCount}</CodeOutput>
+        <p>
+          Every formula agrees with the list. A flush comes once in about 505 hands.
+        </p>
 
         <Callout color={LIME} title="Why this runs through machine learning">
           <p style={{ marginBottom: 0 }}>
@@ -164,10 +167,31 @@ export default function CountingPage() {
           read={<>Order matters (1234 isn&rsquo;t 4321). The first question allows repeats and the second doesn&rsquo;t.</>}
           plan={<>Build the PIN digit by digit. For &ldquo;at least one repeat&rdquo;, don&rsquo;t chase the cases (one pair,
             two pairs, three alike, four alike). Its opposite is the second answer.</>}
-          steps={[
-            { math: r`10 \times 10 \times 10 \times 10 = 10\,000`, why: <>Every digit is free.</> },
-            { math: r`10 \times 9 \times 8 \times 7 = 5040`, why: <>Each digit must avoid the ones before it.</> },
-            { math: r`10\,000 - 5040 = 4960`, why: <>Whatever isn&rsquo;t all-different has a repeat.</> },
+          parts={[
+            {
+              title: <>How many PINs are there?</>,
+              steps: [
+                { do: <>Build the PIN one digit at a time. Each of the four digits can be any of 0 to 9.</>, math: r`10 \times 10 \times 10 \times 10 = 10\,000` },
+              ],
+              so: <>10,000 PINs.</>,
+            },
+            {
+              title: <>How many have four different digits?</>,
+              steps: [
+                { do: <>The first digit can be anything, so there are 10 options.</> },
+                { do: <>The second must differ from the first. That leaves 9.</> },
+                { do: <>The third must differ from two digits, which leaves 8. For the fourth, 7 are left.</> },
+                { do: <>Multiply the four numbers of options.</>, math: r`10 \times 9 \times 8 \times 7 = 5040` },
+              ],
+              so: <>5,040 PINs.</>,
+            },
+            {
+              title: <>How many have at least one digit repeated?</>,
+              steps: [
+                { do: <>Every PIN either has four different digits, or it repeats at least one. So take the second answer away from the first.</>, math: r`10\,000 - 5040 = 4960` },
+              ],
+              so: <>4,960 PINs.</>,
+            },
           ]}
           answer={<>10,000 in all, 5,040 with different digits, 4,960 with a repeat.</>}
           check={<>Count the repeats directly: 4,320 with one pair, 270 with two pairs, 360 with three alike and 10 with four
@@ -185,10 +209,23 @@ export default function CountingPage() {
             fine.</>}
           plan={<>Count the banned teams, which are easy to describe: Dev, Esha and one more. <em>The alternative</em> is to add
             the teams with neither and the teams with exactly one, which takes three sums instead of one.</>}
-          steps={[
-            { math: r`\binom83 = \frac{8 \times 7 \times 6}{6} = 56`, why: <>All teams.</> },
-            { math: r`1 \times 6 = 6`, why: <>Dev and Esha are in, and the third is any of the other 6.</> },
-            { math: r`56 - 6 = 50`, why: <>What&rsquo;s left is allowed.</> },
+          parts={[
+            {
+              title: <>All teams</>,
+              steps: [
+                { do: <>A team is a set, so the order doesn’t matter: choose 3 of 8.</>, math: r`\binom83 = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = \frac{336}{6} = 56` },
+              ],
+              so: <>56 teams.</>,
+            },
+            {
+              title: <>Teams without both Dev and Esha</>,
+              steps: [
+                { do: <>Count the teams that aren’t allowed. Dev and Esha are both in, so two places are taken.</> },
+                { do: <>The third place goes to any of the other 6 people.</>, math: r`1 \times 6 = 6` },
+                { do: <>Take these away from all teams.</>, math: r`56 - 6 = 50` },
+              ],
+              so: <>50 teams are allowed.</>,
+            },
           ]}
           answer={<>56 teams, of which 50 are allowed.</>}
           check={<>The long way: neither <M>{r`\binom63 = 20`}</M>, Dev only <M>{r`\binom62 = 15`}</M>, Esha only 15. The sum is 50.</>}
@@ -205,9 +242,25 @@ export default function CountingPage() {
           read={<>S appears 3 times, T 3 times, I twice, A and C once each. That&rsquo;s ten letters.</>}
           plan={<>Pretend all ten are different, then divide by the swaps nobody can see. For the second part, glue SSS into one
             block and start again with eight things.</>}
-          steps={[
-            { math: r`\frac{10!}{3!\,3!\,2!} = \frac{3\,628\,800}{72} = 50\,400`, why: <>The S&rsquo;s, T&rsquo;s and I&rsquo;s can each be shuffled among themselves unseen.</> },
-            { math: r`\frac{8!}{3!\,2!} = \frac{40\,320}{12} = 3360`, why: <>Eight things now: the block, three T&rsquo;s, two I&rsquo;s, A and C. The S&rsquo;s are identical, so the block has only one inside order.</> },
+          parts={[
+            {
+              title: <>All strings from the ten letters</>,
+              steps: [
+                { do: <>Count the letters: S three times, T three times, I twice, A once and C once. That’s 10.</> },
+                { do: <>Pretend for a moment that all ten are different. Then there are <M>{r`10!`}</M> orders.</>, math: r`10! = 3\,628\,800` },
+                { do: <>But swapping the three S’s among themselves changes nothing you can see. So every string was counted <M>{r`3!`}</M> times for the S’s, <M>{r`3!`}</M> times for the T’s and <M>{r`2!`}</M> times for the I’s.</>, math: r`3! \times 3! \times 2! = 6 \times 6 \times 2 = 72` },
+                { do: <>Divide.</>, math: r`\frac{3\,628\,800}{72} = 50\,400` },
+              ],
+              so: <>50,400 strings.</>,
+            },
+            {
+              title: <>The three S’s together</>,
+              steps: [
+                { do: <>Glue the three S’s into one block. Now there are 8 things to line up: the block, T, T, T, I, I, A and C.</> },
+                { do: <>Line up 8 things, and divide by the swaps you can’t see: <M>{r`3!`}</M> for the T’s and <M>{r`2!`}</M> for the I’s.</>, math: r`\frac{8!}{3! \times 2!} = \frac{40\,320}{12} = 3360`, why: <>Inside the block nothing can be rearranged, because the S’s are all alike.</> },
+              ],
+              so: <>3,360 strings.</>,
+            },
           ]}
           answer={<>50,400 strings, 3,360 with the S&rsquo;s together.</>}
           check={<>The three S&rsquo;s can sit in <M>{r`\binom{10}{3} = 120`}</M> sets of places, and 8 of those are three in a row.
@@ -227,9 +280,23 @@ export default function CountingPage() {
             between the two questions.</>}
           plan={<>Fill the numbered folds one at a time. Then notice that dropping the numbers merges every{" "}
             <M>{r`5!`}</M> numberings into one.</>}
-          steps={[
-            { math: r`\binom{10}2\binom82\binom62\binom42\binom22 = 45 \times 28 \times 15 \times 6 \times 1 = 113\,400`, why: <>Each fold picks 2 of the rows still left.</> },
-            { math: r`\frac{113\,400}{5!} = 945`, why: <>The same five pairs can be numbered in 120 ways.</> },
+          parts={[
+            {
+              title: <>The folds are numbered</>,
+              steps: [
+                { do: <>Fold 1 takes 2 of the 10 rows. Fold 2 takes 2 of the 8 that are left, and so on.</>, math: r`\binom{10}2 = 45, \qquad \binom82 = 28, \qquad \binom62 = 15, \qquad \binom42 = 6, \qquad \binom22 = 1` },
+                { do: <>These choices follow each other, so multiply.</>, math: r`45 \times 28 \times 15 \times 6 \times 1 = 113\,400` },
+              ],
+              so: <>113,400 splits.</>,
+            },
+            {
+              title: <>The folds have no numbers</>,
+              steps: [
+                { do: <>Take one split into five pairs. In the first count it appeared once for every way to number its five pairs.</>, math: r`5! = 120` },
+                { do: <>So each split was counted 120 times. Divide.</>, math: r`\frac{113\,400}{120} = 945` },
+              ],
+              so: <>945 splits.</>,
+            },
           ]}
           answer={<>113,400 numbered splits, 945 without numbers.</>}
           check={<>Pair the rows directly. The first row has 9 possible partners, the next one left has 7, then 5, 3 and 1:{" "}
@@ -275,18 +342,27 @@ export default function CountingPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "9px 16px 9px 0", verticalAlign: "top", lineHeight: 1.6 };
 
 const codeCount = `from itertools import combinations, permutations
-from math import comb, perm
 
-runners = range(8)
-print("medals   listed", len(list(permutations(runners, 3))), " formula", perm(8, 3))
-print("teams    listed", len(list(combinations(runners, 3))), " formula", comb(8, 3))
-print("LEVEL    listed", len(set(permutations("LEVEL"))), " formula", 120 // (2 * 2))
+runners = [1, 2, 3, 4, 5, 6, 7, 8]
 
-# five cards: chance they are all the same suit
-one_suit = 4 * comb(13, 5)
-print("flush    ", one_suit, "of", comb(52, 5), "=", round(one_suit / comb(52, 5), 5))`;
+# gold, silver and bronze: the order matters
+podiums = list(permutations(runners, 3))
+print("podiums:", len(podiums), "listed,", 8 * 7 * 6, "by the formula")
 
-const outCount = `medals   listed 336  formula 336
-teams    listed 56  formula 56
-LEVEL    listed 30  formula 30
-flush     5148 of 2598960 = 0.00198`;
+# a team of three: the order doesn't matter
+teams = list(combinations(runners, 3))
+print("teams:  ", len(teams), "listed,", math.comb(8, 3), "by the formula")
+
+# the letters of LEVEL. A set drops the arrangements that look the same.
+words = set(permutations("LEVEL"))
+print("LEVEL:  ", len(words), "listed,", 120 // (2 * 2), "by the formula")
+
+# a flush: choose the suit, then 5 of its 13 cards
+flushes = 4 * math.comb(13, 5)
+hands = math.comb(52, 5)
+print("flush:  ", flushes, "of", hands, "hands, a chance of", round(flushes / hands, 5))`;
+
+const outCount = `podiums: 336 listed, 336 by the formula
+teams:   56 listed, 56 by the formula
+LEVEL:   30 listed, 30 by the formula
+flush:   5148 of 2598960 hands, a chance of 0.00198`;

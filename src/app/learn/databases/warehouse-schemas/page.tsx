@@ -175,10 +175,28 @@ export default function WarehousePage() {
             a normal day. How many rows is that? Which share of the possible ones?</>}
           read={<>First all combinations, then the ones that happen.</>}
           plan={<>The key is (day, shop, product), so count combinations.</>}
-          steps={[
-            { math: r`365 \cdot 200 \cdot 3000 = 219{,}000{,}000`, why: <>Each combination can appear once.</> },
-            { math: r`365 \cdot 200 \cdot 400 = 29{,}200{,}000`, why: <>Only the products that were sold.</> },
-            { math: r`\tfrac{400}{3000} = \tfrac2{15}`, why: <>Days and shops cancel. About 13%.</> },
+          parts={[
+            {
+              title: <>The most rows</>,
+              steps: [
+                { do: <>The key is day, shop and product together. Each combination can appear once.</>, math: r`365 \cdot 200 \cdot 3000 = 219\,000\,000` },
+              ],
+              so: <>219 million</>,
+            },
+            {
+              title: <>A normal year</>,
+              steps: [
+                { do: <>Now a shop sells only 400 different products on a day.</>, math: r`365 \cdot 200 \cdot 400 = 29\,200\,000` },
+              ],
+              so: <>29.2 million</>,
+            },
+            {
+              title: <>The share</>,
+              steps: [
+                { do: <>Divide the second by the first. The days and the shops cancel.</>, math: r`\frac{400}{3000} = \frac{2}{15} \approx 13\%` },
+              ],
+              so: <><M>{r`\tfrac{2}{15}`}</M></>,
+            },
           ]}
           answer={<>219 million at most, 29.2 million in fact, <M>{r`\tfrac2{15}`}</M> of them.</>}
           check={<>All three dimension tables together have <M>{r`365 + 200 + 3000 = 3565`}</M> rows. So almost everything is facts, and it doesn&rsquo;t matter much how tidy the dimensions are.</>}
@@ -194,11 +212,27 @@ export default function WarehousePage() {
           given={<>One shop had 20 customers with the mean 30 and the standard deviation 3. Another had 80 customers with the mean 40 and the standard deviation 3. What are the mean and the standard deviation of all 100? (Divide by <M>n</M>.)</>}
           read={<>The answer isn&rsquo;t 35 and 3.</>}
           plan={<>The standard deviation is algebraic. Turn each report into count, sum and sum of squares. Those you may add.</>}
-          steps={[
-            { math: r`\text{sums:}\quad 20 \cdot 30 = 600, \qquad 80 \cdot 40 = 3200, \qquad \text{together } 3800`, why: <>So the mean is <M>{r`3800/100 = 38`}</M>.</> },
-            { math: r`\sum x^2 = n(\text{mean}^2 + s^2)`, why: <>The formula for the variance, solved for the squares.</> },
-            { math: r`20 \cdot 909 = 18{,}180, \qquad 80 \cdot 1609 = 128{,}720, \qquad \text{together } 146{,}900`, why: <>Now these can be added as well.</> },
-            { math: r`s^2 = 1469 - 38^2 = 1469 - 1444 = 25`, why: <>And back again, for the whole.</> },
+          parts={[
+            {
+              title: <>The mean of all 100</>,
+              steps: [
+                { do: <>You can’t average the two means, because the shops have different sizes. Go back to the sums: number times mean.</>, math: r`\begin{aligned}\text{first shop:}\quad 20 \cdot 30 &= 600\\ \text{second shop:}\quad 80 \cdot 40 &= 3200\end{aligned}` },
+                { do: <>Add them, and divide by all 100 customers.</>, math: r`\frac{600 + 3200}{100} = \frac{3800}{100} = 38` },
+              ],
+              so: <>38</>,
+            },
+            {
+              title: <>The standard deviation of all 100</>,
+              steps: [
+                { do: <>Again you need something that can be added: the sum of the squares. The variance is the mean of the squares minus the square of the mean.</>, math: r`s^2 = \frac{\sum x^2}{n} - \text{mean}^2` },
+                { do: <>Solve that for the sum of the squares.</>, math: r`\sum x^2 = n\,(\text{mean}^2 + s^2)` },
+                { do: <>Put in both shops.</>, math: r`\begin{aligned}20 \cdot (30^2 + 3^2) &= 20 \cdot 909 = 18\,180\\ 80 \cdot (40^2 + 3^2) &= 80 \cdot 1609 = 128\,720\end{aligned}` },
+                { do: <>Add them.</>, math: r`18\,180 + 128\,720 = 146\,900` },
+                { do: <>Now use the first formula for all 100.</>, math: r`s^2 = \frac{146\,900}{100} - 38^2 = 1469 - 1444 = 25` },
+                { do: <>Take the root.</>, math: r`s = \sqrt{25} = 5` },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>Mean 38, standard deviation 5.</>}
           check={<>Inside the shops the variance is 9. The two means add <M>{r`\tfrac15 \cdot 8^2 + \tfrac45 \cdot 2^2 = 16`}</M>, since they lie 8 and 2 away from 38. And <M>{r`9 + 16 = 25`}</M>.</>}
@@ -215,10 +249,32 @@ export default function WarehousePage() {
             <code>Category</code> holds number, name and department number, and <code>Department</code> holds number and name. How many bytes do these columns take in each plan? And how many joins does &ldquo;revenue for each department&rdquo; need?</>}
           read={<>Room against joins.</>}
           plan={<>Only count what differs. All other columns are the same in both plans.</>}
-          steps={[
-            { math: r`\text{star:}\quad 50{,}000 \cdot 40 = 2{,}000{,}000`, why: <>Both names stand in every row.</> },
-            { math: r`\text{snowflake:}\quad 50{,}000 \cdot 4 + 400 \cdot 28 + 10 \cdot 24 = 200{,}000 + 11{,}200 + 240`, why: <>A category row has 4 + 20 + 4 bytes, a department row 4 + 20.</> },
-            { why: <>Star: <code>Sales</code> with <code>Product</code>, 1 join. Snowflake: then <code>Category</code>, then <code>Department</code>, so 3.</> },
+          parts={[
+            {
+              title: <>The bytes in the star</>,
+              steps: [
+                { do: <>Each of the 50,000 products has both names in its row.</>, math: r`50\,000 \cdot (20 + 20) = 2\,000\,000` },
+              ],
+              so: <>2,000,000 bytes</>,
+            },
+            {
+              title: <>The bytes in the snowflake</>,
+              steps: [
+                { do: <>A product now holds only a number of 4 bytes.</>, math: r`50\,000 \cdot 4 = 200\,000` },
+                { do: <>A category has its number, its name and the number of its department.</>, math: r`400 \cdot (4 + 20 + 4) = 11\,200` },
+                { do: <>A department has its number and its name.</>, math: r`10 \cdot (4 + 20) = 240` },
+                { do: <>Add the three.</>, math: r`200\,000 + 11\,200 + 240 = 211\,440` },
+              ],
+              so: <>211,440 bytes</>,
+            },
+            {
+              title: <>The joins</>,
+              steps: [
+                { do: <>You want the revenue (in Sales) for each department. In the star, the department stands in Product: 1 join.</> },
+                { do: <>In the snowflake you go from Sales to Product, from there to Category, and from there to Department: 3 joins.</> },
+              ],
+              so: <>1 and 3</>,
+            },
           ]}
           answer={<>2,000,000 and 211,440 bytes. 1 join against 3.</>}
           check={<>The snowflake saves about 1.8 MB. A fact table with 100 million rows of 40 bytes has 4,000 MB. So it saves less than a thousandth, and pays with two joins in every query.</>}
@@ -235,11 +291,29 @@ export default function WarehousePage() {
             <RowTable name="Stock" cols="day* shop* stock" rows="Mon A 10 | Mon B 5 | Tue A 8 | Tue B 7 | Wed A 12 | Wed B 9" /></>}
           read={<>A semi-additive measure, with one question for each direction.</>}
           plan={<>Always add over the shops first. Then average over the days.</>}
-          steps={[
-            { math: r`12 + 9 = 21`, why: <>On one day, the two shops hold different pieces. So they may be added.</> },
-            { math: r`10 + 5 = 15, \qquad 8 + 7 = 15, \qquad 21`, why: <>The same for each day.</> },
-            { math: r`\frac{15 + 15 + 21}3 = 17`, why: <>Over time, the average makes sense.</> },
-            { math: r`15 + 15 + 21 = 51`, why: <>This counts a piece that stayed three days three times.</> },
+          parts={[
+            {
+              title: <>Wednesday</>,
+              steps: [
+                { do: <>On one day, the two shops hold different pieces. So you may add them.</>, math: r`12 + 9 = 21` },
+              ],
+              so: <>21</>,
+            },
+            {
+              title: <>The average over the three days</>,
+              steps: [
+                { do: <>First add over the shops, for each day.</>, math: r`\begin{aligned}\text{Monday:}\quad 10 + 5 &= 15\\ \text{Tuesday:}\quad 8 + 7 &= 15\\ \text{Wednesday:}\quad 12 + 9 &= 21\end{aligned}` },
+                { do: <>Then average over the days.</>, math: r`\frac{15 + 15 + 21}{3} = \frac{51}{3} = 17` },
+              ],
+              so: <>17</>,
+            },
+            {
+              title: <>SUM without GROUP BY</>,
+              steps: [
+                { do: <>It adds up all six numbers.</>, math: r`15 + 15 + 21 = 51`, why: <>A piece that lay there for three days is counted three times. So this number doesn’t describe anything.</> },
+              ],
+              so: <>51</>,
+            },
           ]}
           answer={<>21 on Wednesday, 17 on average, and 51, a number that describes nothing.</>}
           check={<>The database doesn&rsquo;t complain about the 51. It can&rsquo;t know that the column is semi-additive. You have to.</>}
@@ -288,24 +362,51 @@ export default function WarehousePage() {
 const codeStar = `sql("""
 CREATE TABLE Shop    (id INTEGER PRIMARY KEY, city TEXT);
 CREATE TABLE Product (id INTEGER PRIMARY KEY, name TEXT, category TEXT);
-CREATE TABLE Sales   (day INTEGER, product INTEGER REFERENCES Product, shop INTEGER REFERENCES Shop,
-                      units INTEGER, revenue INTEGER, PRIMARY KEY (day, product, shop));
+CREATE TABLE Sales   (
+    day      INTEGER,
+    product  INTEGER REFERENCES Product,
+    shop     INTEGER REFERENCES Shop,
+    units    INTEGER,
+    revenue  INTEGER,
+    PRIMARY KEY (day, product, shop)
+);
 INSERT INTO Shop    VALUES (1, 'Pune'), (2, 'Pune'), (3, 'Goa');
-INSERT INTO Product VALUES (1, 'green tea', 'tea'), (2, 'black tea', 'tea'), (3, 'espresso', 'coffee');
-INSERT INTO Sales   VALUES (1, 1, 1, 3, 30), (1, 3, 1, 5, 100), (1, 2, 2, 2, 20), (2, 3, 2, 1, 50),
-                           (1, 1, 3, 15, 150), (2, 2, 3, 1, 10);
+INSERT INTO Product VALUES (1, 'green tea', 'tea'),
+                           (2, 'black tea', 'tea'),
+                           (3, 'espresso', 'coffee');
+INSERT INTO Sales   VALUES (1, 1, 1, 3, 30),
+                           (1, 3, 1, 5, 100),
+                           (1, 2, 2, 2, 20),
+                           (2, 3, 2, 1, 50),
+                           (1, 1, 3, 15, 150),
+                           (2, 2, 3, 1, 10);
 """)
 
 print("revenue by category and city")
-sql("""SELECT category, city, SUM(units) AS units, SUM(revenue) AS revenue
-       FROM Sales JOIN Product ON Sales.product = Product.id JOIN Shop ON Sales.shop = Shop.id
-       GROUP BY category, city ORDER BY category, city""")
+sql("""
+SELECT category, city, SUM(units) AS units, SUM(revenue) AS revenue
+FROM Sales
+JOIN Product ON Sales.product = Product.id
+JOIN Shop    ON Sales.shop = Shop.id
+GROUP BY category, city
+ORDER BY category, city
+""")
 
-print("average of the city averages, then the true average")
-sql("""SELECT AVG(a) AS wrong FROM
-       (SELECT AVG(revenue) AS a FROM Sales JOIN Shop ON Sales.shop = Shop.id GROUP BY city)""")
-sql("""SELECT SUM(total) * 1.0 / SUM(n) AS from_parts FROM
-       (SELECT SUM(revenue) AS total, COUNT(*) AS n FROM Sales JOIN Shop ON Sales.shop = Shop.id GROUP BY city)""")`;
+print("the average of the city averages")
+sql("""
+SELECT AVG(city_average) AS wrong
+FROM (SELECT AVG(revenue) AS city_average
+      FROM Sales JOIN Shop ON Sales.shop = Shop.id
+      GROUP BY city)
+""")
+
+print("add up the sums and the counts, and divide at the end")
+sql("""
+SELECT SUM(total) * 1.0 / SUM(how_many) AS from_parts
+FROM (SELECT SUM(revenue) AS total, COUNT(*) AS how_many
+      FROM Sales JOIN Shop ON Sales.shop = Shop.id
+      GROUP BY city)
+""")`;
 
 const outStar = `revenue by category and city
 category   city   units   revenue
@@ -314,11 +415,12 @@ coffee     Pune   6       150
 tea        Goa    16      160
 tea        Pune   5       50
 
-average of the city averages, then the true average
+the average of the city averages
 wrong
 -----
 65.0
 
+add up the sums and the counts, and divide at the end
 from_parts
 ----------
 60.0`;

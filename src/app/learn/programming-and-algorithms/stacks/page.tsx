@@ -150,11 +150,24 @@ export default function StacksPage() {
             first one, what&rsquo;s the most wagons in the siding at any time?</>}
           read={<>Two separate jobs. The first is a yes or no for each order. The second needs the run itself.</>}
           plan={<>Hunt for &ldquo;big, small, middle&rdquo; in each order. Then act out the first one and write down the pile.</>}
-          steps={[
-            { why: <>3 1 4 2 5 has 3 … 1 … 2: big, small, middle. Impossible. The other two have no such triple, so 2 orders are possible.</> },
-            { why: <>Run 2 4 3 1 5. Push 1 and 2, pop 2. The pile is 1.</> },
-            { why: <>Push 3 and 4. The pile is 1 3 4, three wagons. Pop 4, pop 3, pop 1.</> },
-            { why: <>Push 5, pop 5. The pile never went above 3.</> },
+          parts={[
+            {
+              title: <>Which orders are possible?</>,
+              steps: [
+                { do: <>When a wagon leaves, all smaller ones that are still inside lie below it. So they can only leave in falling order. An order is impossible if a large number is followed by a small one, and then by one in between.</> },
+                { do: <><strong>2 4 3 1 5.</strong> After the 4 come 3 and 1, in falling order. After the 2 comes the 1. That’s fine.</> },
+                { do: <><strong>3 1 4 2 5.</strong> After the 3 come 1 and then 2. That’s rising: impossible.</> },
+                { do: <><strong>4 3 2 1 5.</strong> After the 4 come 3, 2 and 1, falling. That’s fine.</> },
+              ],
+              so: <>2 orders</>,
+            },
+            {
+              title: <>How full does the siding get?</>,
+              steps: [
+                { do: <>Act out the first order, and write down what’s inside.</>, why: <><Snippet>{"in 1, in 2      inside: 1 2\nout 2           inside: 1\nin 3, in 4      inside: 1 3 4\nout 4, out 3    inside: 1\nout 1           inside: nothing\nin 5, out 5     inside: nothing"}</Snippet></> },
+              ],
+              so: <>3 wagons</>,
+            },
           ]}
           answer={<>2 orders are possible, and the first needs room for 3.</>}
           check={<>For 2 4 3 1 5, just before 4 leaves, the wagons that have arrived and not left are 1, 3 and 4. That&rsquo;s the pile, without running
@@ -171,10 +184,12 @@ export default function StacksPage() {
           read={<>Postfix, so there&rsquo;s nothing to decide about order. Only the pile matters.</>}
           plan={<>Write the pile after every symbol. For each minus, the value underneath comes first.</>}
           steps={[
-            { math: r`8 \;\to\; 8\ 3 \;\to\; 8\ 3\ 1`, why: <>Three numbers, three pushes.</> },
-            { math: r`3 - 1 = 2:\quad 8\ 2`, why: <>1 comes off first, so it&rsquo;s on the right of the minus.</> },
-            { math: r`8 - 2 = 6:\quad 6`, why: <>The same again.</> },
-            { math: r`6\ 2 \;\to\; 6 \times 2 = 12`, why: <>Push the 2, then multiply.</> },
+            { do: <>Numbers go on the pile. An operator takes the top two off, and puts the result back. The lower one stands on the left.</> },
+            { do: <>Read 8, 3 and 1.</>, why: <><Snippet>{"8 3 1"}</Snippet></> },
+            { do: <>Read the first minus. It takes off 1 and 3. The 3 was below, so it’s <M>{r`3 - 1 = 2`}</M>.</>, why: <><Snippet>{"8 2"}</Snippet></> },
+            { do: <>Read the second minus. It takes off 2 and 8. The 8 was below, so it’s <M>{r`8 - 2 = 6`}</M>.</>, why: <><Snippet>{"6"}</Snippet></> },
+            { do: <>Read the 2.</>, why: <><Snippet>{"6 2"}</Snippet></> },
+            { do: <>Read the times: <M>{r`6 \cdot 2 = 12`}</M>.</>, why: <><Snippet>{"12"}</Snippet></> },
           ]}
           answer={<>12.</>}
           check={<>With brackets it&rsquo;s <M>{r`(8 - (3 - 1)) \times 2`}</M>. The pile ends with one value, as it must.</>}
@@ -190,10 +205,13 @@ export default function StacksPage() {
           read={<>Each new number swallows everything on top that isn&rsquo;t bigger than it, and grows as it does.</>}
           plan={<>One line per item. Keep checking the <code>while</code> with the <em>new</em> value of <code>x</code>, not the one that arrived.</>}
           steps={[
-            { why: <>4 is pushed: [4]. Then 1: [4, 1].</> },
-            { why: <>2 swallows 1 and becomes 3. It can&rsquo;t swallow 4: [4, 3].</> },
-            { why: <>6 swallows 3 and becomes 9, then swallows 4 and becomes 13: [13].</> },
-            { why: <>3 is pushed: [13, 3]. The last 3 swallows it, because equal counts, and becomes 6: [13, 6].</> },
+            { do: <>Every new number <code>x</code> takes numbers off the top as long as they’re no larger than <code>x</code>, and adds them to itself. Then it goes on the pile.</> },
+            { do: <><strong>4 comes.</strong> Nothing is there.</>, why: <><Snippet>{"pile: 4"}</Snippet></> },
+            { do: <><strong>1 comes.</strong> The 4 is larger, so it stays.</>, why: <><Snippet>{"pile: 4 1"}</Snippet></> },
+            { do: <><strong>2 comes.</strong> The 1 on top isn’t larger, so <code>x</code> becomes <M>{r`2 + 1 = 3`}</M>. The 4 is larger, so stop.</>, why: <><Snippet>{"pile: 4 3"}</Snippet></> },
+            { do: <><strong>6 comes.</strong> The 3 isn’t larger: <code>x</code> becomes <M>{r`6 + 3 = 9`}</M>. The 4 isn’t larger than 9 either: <code>x</code> becomes <M>{r`9 + 4 = 13`}</M>.</>, why: <><Snippet>{"pile: 13"}</Snippet></> },
+            { do: <><strong>3 comes.</strong> The 13 is larger.</>, why: <><Snippet>{"pile: 13 3"}</Snippet></> },
+            { do: <><strong>The last 3 comes.</strong> The 3 on top isn’t larger, because equal counts too. <code>x</code> becomes <M>{r`3 + 3 = 6`}</M>. The 13 is larger.</>, why: <><Snippet>{"pile: 13 6"}</Snippet></> },
           ]}
           answer={<>13 and 6.</>}
           check={<>Nothing is ever lost, only merged. The list adds up to 19, and so does <M>{r`13 + 6`}</M>.</>}
@@ -209,11 +227,22 @@ export default function StacksPage() {
             operator stack at once, counting an open bracket as a symbol?</>}
           read={<>The value is easy to get either way. The height of the stack needs the real procedure.</>}
           plan={<>Three columns in your head: the symbol, the waiting stack, the output so far.</>}
-          steps={[
-            { math: r`\begin{array}{l|l|l} \text{read} & \text{waiting} & \text{output} \\ \hline 2\;+\;3\;* & +\;* & 2\;3 \\ (\;7\;-\;4 & +\;*\;(\;- & 2\;3\;7\;4 \\ ) & +\;* & 2\;3\;7\;4\;- \\ - & - & 2\;3\;7\;4\;-\;*\;+ \\ 6\;/\;2 & -\;/ & 2\;3\;7\;4\;-\;*\;+\;6\;2 \end{array}`, why: <>The second minus is weaker than <code>*</code> and equal to <code>+</code>, so both
-              leave before it&rsquo;s pushed.</> },
-            { why: <>At the end, pop what&rsquo;s left: <code>2 3 7 4 - * + 6 2 / -</code>.</> },
-            { math: r`2 + 3 \times 3 - 3 = 8`, why: <>The value. The stack was tallest just after the first minus went in: <code>+ * ( -</code>, four symbols.</> },
+          parts={[
+            {
+              title: <>The postfix form</>,
+              steps: [
+                { do: <>Numbers go straight to the output. An operator waits on the stack until one comes that isn’t stronger. A bracket waits until it’s closed.</>, math: r`\begin{array}{l|l|l} \text{read} & \text{waiting} & \text{output so far} \\ \hline 2 \;+\; 3 \;* & + \;* & 2\;3 \\ ( \;7\; - \;4 & + \;* \;( \;- & 2\;3\;7\;4 \\ ) & + \;* & 2\;3\;7\;4\;- \\ - & - & 2\;3\;7\;4\;-\;*\;+ \\ 6 \;/\; 2 & - \;/ & 2\;3\;7\;4\;-\;*\;+\;6\;2 \end{array}`, why: <>In the fourth row a minus comes. The <code>*</code> is stronger and the <code>+</code> is equally strong, so both leave before it.</> },
+                { do: <>At the end, the rest leaves from the top: first <code>/</code>, then <code>-</code>.</>, why: <><Snippet>{"2 3 7 4 - * + 6 2 / -"}</Snippet></> },
+              ],
+              so: <>The stack was tallest in the second row, with 4 symbols.</>,
+            },
+            {
+              title: <>The value</>,
+              steps: [
+                { do: <>Work out the ordinary form.</>, math: r`2 + 3 \cdot (7 - 4) - 6 : 2 = 2 + 9 - 3 = 8` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>8, with 4 on the stack at most.</>}
           check={<>Five operators and six numbers, one more number than operators. That&rsquo;s always so, because each operator turns two values into one.</>}

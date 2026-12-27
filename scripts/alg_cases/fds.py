@@ -175,7 +175,7 @@ def page():
     f = D.fds(PAGE, 'verify="4, 5"')
     n, letters, C = covers(f[0])
     out["f-w3"] = [only(n), only(letters)]
-    assert C == [S(f[1])] and S(routine(f[0])) == S(f[1]) and sum(len(b) for _, b in f[0]) == 6 and reach("ABCDE", f[1], "A") == S("ABCDE")
+    assert C == [S(f[-1])] and S(routine(f[0])) == S(f[-1]) and len(f[1]) == sum(len(b) for _, b in f[0]) == 6 and covers(f[1])[2] == C and reach("ABCDE", f[-1], "A") == S("ABCDE")
     F = D.fds(PAGE, 'verify="35, 16"')[0]
     out["f-w4"] = list(map(N, count("ABC", F, 1)))
     miss = {X: sum(not follows("ABC", F, X, Y) for Y in D.subsets("ABC", 1)) for X in D.subsets("ABC", 1)}

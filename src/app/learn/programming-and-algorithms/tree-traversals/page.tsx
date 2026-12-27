@@ -143,10 +143,25 @@ export default function TraversalsPage() {
           given={<>Write the preorder, then the postorder. <TreeDraw t={tW1} label="4 at the root; 7 and 1 below; 2 and 9 under 7; 5 on the left of 9; 8 on the right of 1; 3 on the left of 8" /></>}
           read={<>Two lists of eight. The left side has 5 nodes, the right side 3.</>}
           plan={<>Don&rsquo;t trace the walk. Split by sides, and only ever look at one small tree at a time.</>}
-          steps={[
-            { why: <>Preorder: 4, then the left side, 7 2 9 5, then the right side, 1 8 3.</> },
-            { why: <>Inside the left side, 7 is first, then 2, then the block under 9: 9 5.</> },
-            { why: <>Postorder: the left side is 2, then 9&rsquo;s block, which is now 5 9, then 7. The right side is 3 8 1. Then 4.</> },
+          parts={[
+            {
+              title: <>Preorder: node, left side, right side</>,
+              steps: [
+                { do: <>The root 4 comes first. Then everything under 7, then everything under 1.</> },
+                { do: <>Under 7: first 7 itself, then its left child 2, then the part under 9. That’s 9, and then 5 on its left.</>, math: r`7 \; 2 \; 9 \; 5` },
+                { do: <>Under 1: first 1 itself. It has only a right child, 8, and that has 3 on its left.</>, math: r`1 \; 8 \; 3` },
+              ],
+              so: <>4 7 2 9 5 1 8 3</>,
+            },
+            {
+              title: <>Postorder: left side, right side, node</>,
+              steps: [
+                { do: <>Now every node comes after everything below it. Under 7: first 2, then the part under 9, which is 5 and then 9. At the end comes 7.</>, math: r`2 \; 5 \; 9 \; 7` },
+                { do: <>Under 1: first the part under 8, which is 3 and then 8. At the end comes 1.</>, math: r`3 \; 8 \; 1` },
+                { do: <>The root comes last.</> },
+              ],
+              so: <>2 5 9 7 3 8 1 4</>,
+            },
           ]}
           answer={<>Preorder 4 7 2 9 5 1 8 3. Postorder 2 5 9 7 3 8 1 4.</>}
           check={<>Every child comes after its parent in the first list and before it in the second. And 2 comes before 9 in both, because left comes before right
@@ -163,12 +178,11 @@ export default function TraversalsPage() {
           read={<>It doesn&rsquo;t ask for a tree. It asks how many there are, which hints that the pair isn&rsquo;t enough.</>}
           plan={<>Work out who is whose child, which the pair does settle. Then count the only children.</>}
           steps={[
-            { why: <>The root is 1. The next in preorder, 2, is a child of 1. In the postorder everything up to 2 is its block: 4 3 2. So 2, 3, 4 form one
-              side.</> },
-            { why: <>That leaves 5 and 6. The postorder ends 6 5 1, so 5 is the other child of 1, with 6 below it.</> },
-            { why: <>Inside 2, 3, 4: preorder goes down 2, 3, 4 and postorder comes back up 4, 3, 2. A line. So 3 is 2&rsquo;s only child and 4 is
-              3&rsquo;s.</> },
-            { math: r`2 \times 2 \times 2 = 8`, why: <>The only children are 3, 4 and 6. Each could be a left or a right child.</> },
+            { do: <>The first number in preorder is the root: 1. The next one, 2, is a child of it.</> },
+            { do: <>What’s below 2? In postorder, a node comes after everything below it. So everything up to the 2 belongs to it: 4, 3 and 2.</> },
+            { do: <>The rest is 5 and 6. In postorder 6 comes before 5, so 6 is below 5, and 5 is the other child of 1.</> },
+            { do: <>Look at 2, 3 and 4 again. Preorder says 2 3 4, and postorder says 4 3 2. So 3 is below 2, and 4 is below 3: a line.</> },
+            { do: <>Now every node has its parent. What isn’t settled? A child without a brother or sister may stand on the left or on the right. That’s 3, 4 and 6.</>, math: r`2 \cdot 2 \cdot 2 = 8`, why: <>2 and 5 are both children of 1. 2 comes first, so it’s on the left. There’s no choice.</> },
           ]}
           answer={<>8. Here is one of them, with the three only children shaded. <TreeDraw t={tW2} label="1 at the root; 2 and 5 below; 3 on the left of 2; 4 on the left of 3; 6 on the left of 5" tone={(v) => (["3", "4", "6"].includes(v) ? "soft" : undefined)} /></>}
           check={<>Node 1 has two children, 2 and 5, and their order is fixed, since swapping them would change both lists.</>}
@@ -184,8 +198,9 @@ export default function TraversalsPage() {
           read={<>The work sits between the two calls, but the <em>right</em> side is walked first.</>}
           plan={<>That&rsquo;s inorder in a mirror. So find the inorder, read it backwards, and keep a running total.</>}
           steps={[
-            { why: <>Inorder, left to right: 1 2 3 5 8 9. Visited right to left: 9 8 5 3 2 1.</> },
-            { math: r`9,\ 17,\ 22,\ 25,\ 27,\ 28`, why: <>Each one adds the next value to the total so far.</> },
+            { do: <>The function first goes to <code>t[2]</code>, the right side. Then it adds the value and prints. Then it goes to <code>t[1]</code>, the left side.</>, why: <>So it visits the tree from right to left.</> },
+            { do: <>Read the tree from left to right first: 1, 2, 3, 5, 8, 9. Turn that round.</>, math: r`9, \; 8, \; 5, \; 3, \; 2, \; 1` },
+            { do: <>Each time it prints the total so far.</>, math: r`\begin{aligned}9 &= 9\\ 9 + 8 &= 17\\ 17 + 5 &= 22\\ 22 + 3 &= 25\\ 25 + 2 &= 27\\ 27 + 1 &= 28\end{aligned}` },
           ]}
           answer={<>9 17 22 25 27 28.</>}
           check={<>The last total must be the sum of all the values: <M>{r`1 + 2 + 3 + 5 + 8 + 9 = 28`}</M>.</>}
@@ -201,10 +216,13 @@ export default function TraversalsPage() {
           read={<>Rebuild the tree, then read it. Inorder is one of the pair, so there&rsquo;s exactly one tree.</>}
           plan={<>Take the root from the end of the postorder and look it up in the inorder. Repeat on each side.</>}
           steps={[
-            { why: <>Root 1. Left of it in the inorder: 4 2 7 5. Right of it: 6 3.</> },
-            { why: <>The first four of the postorder, 4 7 5 2, belong to the left side, so its root is 2. The inorder puts 4 on its left and 7 5 on its right.</> },
-            { why: <>For 7 and 5 the postorder is 7 5, so 5 is on top, with 7 on its left.</> },
-            { why: <>For 6 and 3 the postorder is 6 3, so 3 is on top, with 6 on its left.</> },
+            { do: <>In postorder the root comes last. So the root is 1.</> },
+            { do: <>Find the 1 in the inorder. On its left stands the left side of the tree, and on its right the right side.</>, math: r`\underbrace{4 \; 2 \; 7 \; 5}_{\text{left side}} \quad 1 \quad \underbrace{6 \; 3}_{\text{right side}}` },
+            { do: <><strong>The left side</strong> has 4 nodes. In postorder they’re the first four: 4 7 5 2. The last of these is its root, 2.</> },
+            { do: <>In the inorder 4 2 7 5, the 4 stands on the left of 2, and 7 and 5 on the right.</> },
+            { do: <>For 7 and 5 the postorder says 7 5, so 5 is on top. In the inorder 7 stands before 5, so 7 is its left child.</> },
+            { do: <><strong>The right side</strong> has 6 and 3. The postorder says 6 3, so 3 is on top. In the inorder 6 stands before 3, so 6 is its left child.</> },
+            { do: <>Now read the tree in preorder: the root 1, then the left side 2 4 5 7, then the right side 3 6.</> },
           ]}
           answer={<>1 2 4 5 7 3 6. <TreeDraw t={tW4} label="1 at the root; 2 and 3 below; 4 and 5 under 2; 6 on the left of 3; 7 on the left of 5" /></>}
           check={<>Drop the nodes of the picture straight down: 4 2 7 5 1 6 3, the inorder you were given. And the preorder keeps 2&rsquo;s four nodes together, as it

@@ -130,7 +130,11 @@ while lo < hi:
           read={<>The numbers it <em>looks at</em>, not the positions.</>}
           plan={<>There are 11 numbers, so <code>lo = 0</code> and <code>hi = 10</code>. Keep the table and always round the middle down.</>}
           steps={[
-            { math: r`\begin{array}{ccc|c} lo & hi & mid & a[mid] \\ \hline 0 & 10 & 5 & 27 \\ 6 & 10 & 8 & 42 \\ 6 & 7 & 6 & 31 \\ 7 & 7 & 7 & 37 \end{array}`, why: <>27 is too small, 42 is too large, 31 is too small, and 37 is found.</> },
+            { do: <>The list has 11 numbers, so the positions run from 0 to 10. Look at the middle one, and keep the half where 37 must be.</> },
+            { do: <><strong>First look.</strong> Middle of 0 to 10: position 5, with the number 27. Too small, so go on with 6 to 10.</>, math: r`\frac{0 + 10}{2} = 5` },
+            { do: <><strong>Second look.</strong> Middle of 6 to 10: position 8, with 42. Too large, so go on with 6 to 7.</>, math: r`\frac{6 + 10}{2} = 8` },
+            { do: <><strong>Third look.</strong> Middle of 6 to 7: that’s 6.5, rounded down to 6, with 31. Too small, so go on with 7 to 7.</> },
+            { do: <><strong>Fourth look.</strong> Only position 7 is left, with 37. Found.</> },
           ]}
           answer={<>27, 42, 31, 37.</>}
           check={<>The numbers close in from both sides: 27 &lt; 31 &lt; <strong>37</strong> &lt; 42. A number that breaks this pattern would mean a slip.</>}
@@ -146,8 +150,9 @@ while lo < hi:
           read={<>The worst case, for two sizes that differ by one.</>}
           plan={<>&ldquo;<M>{r`\log_2 64 = 6`}</M>, so six&rdquo; is what most people write. Use the count of places instead.</>}
           steps={[
-            { math: r`2^6 - 1 = 63`, why: <>Six looks cover exactly 63 places. So 63 numbers need 6.</> },
-            { math: r`64 > 63`, why: <>One more number than six looks can handle. So 64 numbers need 7.</> },
+            { do: <>How many numbers can you handle with a given number of looks? With one look, 1. Every further look leaves two halves of that size, and the middle on top.</>, math: r`1, \quad 3, \quad 7, \quad 15, \quad 31, \quad 63`, why: <>With <M>{r`k`}</M> looks it’s <M>{r`2^k - 1`}</M>.</> },
+            { do: <><strong>63 numbers.</strong> The sixth entry is exactly 63.</>, why: <>6 looks are enough.</> },
+            { do: <><strong>64 numbers.</strong> That’s one more than six looks can handle.</>, why: <>You need 7.</> },
           ]}
           answer={<>6 and 7.</>}
           check={<>One number needs 1 look, and <M>{r`\log_2 1 = 0`}</M>. So the <M>{r`+1`}</M> has to be there.</>}
@@ -163,9 +168,11 @@ while lo < hi:
           read={<>No test for <code>==</code>, <code>hi</code> starts after the end, and <code>hi = mid</code> keeps the middle. This is &ldquo;the first place that isn&rsquo;t below x&rdquo;.</>}
           plan={<>Trust that sentence and read the answers off the list.</>}
           steps={[
-            { why: <>First place not below 5: index 1, the first of the three 5s.</> },
-            { why: <>First place not below 6: index 4, where the 8s start.</> },
-            { why: <>Nothing is 12 or more, so it returns 7, the place after the end.</> },
+            { do: <>What does the loop look for? When it stops, everything in front of <code>lo</code> is smaller than <code>x</code>, and everything from <code>lo</code> on isn’t. So it returns the first position whose number is at least <code>x</code>.</> },
+            { do: <>Write the positions above the list.</>, math: r`\begin{array}{c|ccccccc} \text{position} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline \text{number} & 2 & 5 & 5 & 5 & 8 & 8 & 11 \end{array}` },
+            { do: <><code>first(a, 5)</code>: the first number that’s at least 5 is the first of the 5s.</>, why: <><strong>1</strong></> },
+            { do: <><code>first(a, 6)</code>: there’s no 6. The first number that’s at least 6 is an 8.</>, why: <><strong>4</strong></> },
+            { do: <><code>first(a, 12)</code>: no number is that large. So it returns the place behind the end.</>, why: <><strong>7</strong></> },
           ]}
           answer={<>1 4 7</>}
           check={<>5 appears <M>{r`4 - 1 = 3`}</M> times. That&rsquo;s the counting trick, and it&rsquo;s right.</>}
@@ -181,10 +188,23 @@ while lo < hi:
             tests are always enough?</>}
           read={<>Finding the time directly is awkward because of the rounding. <em>Checking</em> a time is easy.</>}
           plan={<>&ldquo;Are 100 pages done after <M>t</M> seconds?&rdquo; is no, no, …, and then yes from some moment on. So halve the range. 300 is certainly enough, since the first printer alone manages it.</>}
-          steps={[
-            { math: r`\lfloor t/3 \rfloor + \lfloor t/5 \rfloor \ge 100`, why: <>The test. Each printer has finished only its whole pages.</> },
-            { math: r`t = 188:\ 62 + 37 = 99, \qquad t = 189:\ 63 + 37 = 100`, why: <>The answer flips between these two.</> },
-            { math: r`2^8 = 256 < 300 \le 512 = 2^9`, why: <>Every test halves the 300 candidates, so 9 tests are enough.</> },
+          parts={[
+            {
+              title: <>The time</>,
+              steps: [
+                { do: <>After <M>{r`t`}</M> seconds, the first printer has finished <M>{r`t : 3`}</M> pages and the second <M>{r`t : 5`}</M>, both rounded down, because half a page doesn’t count.</>, math: r`\lfloor t/3 \rfloor + \lfloor t/5 \rfloor \ge 100` },
+                { do: <>To guess where to look, leave out the rounding.</>, math: r`\frac t3 + \frac t5 = \frac{8t}{15} = 100 \;\Rightarrow\; t = 187.5` },
+                { do: <>Test the whole numbers from there on.</>, math: r`\begin{aligned}t = 188:&\quad 62 + 37 = 99\\ t = 189:&\quad 63 + 37 = 100\end{aligned}` },
+              ],
+              so: <>189 seconds</>,
+            },
+            {
+              title: <>The number of tests</>,
+              steps: [
+                { do: <>Each test halves the 300 candidates. How often until one is left?</>, math: r`2^8 = 256 < 300 \le 512 = 2^9` },
+              ],
+              so: <>9 tests</>,
+            },
           ]}
           answer={<>189 seconds, with 9 tests.</>}
           check={<>Without rounding, <M>{r`t\left(\tfrac13 + \tfrac15\right) = 100`}</M> gives 187.5. A little more is right, because unfinished pages don&rsquo;t count.</>}

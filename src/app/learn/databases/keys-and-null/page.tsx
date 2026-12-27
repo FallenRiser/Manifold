@@ -12,6 +12,7 @@ import { OnDeleteLab } from "@/components/labs/OnDeleteLab";
 import { DATABASE_SETUP } from "@/lib/runtimeSetup";
 import { KEY_PROBLEMS } from "@/content/databases/keys";
 
+const r = String.raw;
 export const metadata = {
   title: "Keys, foreign keys and NULL — Manifold",
   description:
@@ -137,11 +138,26 @@ export default function KeysPage() {
           }
           read={<>A set is out as soon as two rows agree on it.</>}
           plan={<>Single columns first. For pairs, leave out any column that&rsquo;s a key alone, since such a pair could be shortened.</>}
-          steps={[
-            { why: <>A repeats 1, B repeats x, and C repeats 5. D has five different values. So one column: D.</> },
-            { why: <>Pairs without D: <code>AB</code> gives 1x, 1y, 2x, 2y, 3x, all different. <code>AC</code> gives 15, 16, 26, 25, 35, all different.</> },
-            { why: <><code>BC</code> gives x5, y6, x6, y5, and then x5 again. Out.</> },
-            { why: <>That&rsquo;s <code>AB</code> and <code>AC</code>, so 2 pairs.</> },
+          parts={[
+            {
+              title: <>Single columns</>,
+              steps: [
+                { do: <>A column can only be a key if no value in it repeats. Go through the four columns.</> },
+                { do: <>A has 1 twice. B has x several times. C has 5 more than once. All three are out.</> },
+                { do: <>D has five different values in its five rows.</> },
+              ],
+              so: <>1 column: D</>,
+            },
+            {
+              title: <>Pairs of columns</>,
+              steps: [
+                { do: <>A pair with D in it, like AD, is no candidate key. D alone is enough, so the pair isn’t as short as possible. That leaves AB, AC and BC.</> },
+                { do: <>Write down the values of AB, row by row.</>, math: r`1x, \quad 1y, \quad 2x, \quad 2y, \quad 3x`, why: <>All different, so AB could be a key.</> },
+                { do: <>Now AC.</>, math: r`15, \quad 16, \quad 26, \quad 25, \quad 35`, why: <>All different as well.</> },
+                { do: <>And BC.</>, math: r`x5, \quad y6, \quad x6, \quad y5, \quad x5`, why: <>The first and the last row agree. BC is out.</> },
+              ],
+              so: <>2 pairs: AB and AC</>,
+            },
           ]}
           answer={<>1 and 2.</>}
           check={<>Take the 5th row away and <code>BC</code> would pass as well. More rows can only cross out more.</>}
@@ -157,11 +173,26 @@ export default function KeysPage() {
           given={<>A table has the five columns A, B, C, D and E. How many superkeys does it have if A is the only candidate key? If A and the pair BC are the candidate keys?</>}
           read={<>Count all sets of columns that contain at least one candidate key.</>}
           plan={<>Fix the key, let the other columns be free, and correct for double counting.</>}
-          steps={[
-            { why: <>Contains A: the other 4 are free, 2 to the power 4, so 16.</> },
-            { why: <>Contains B and C: 3 are free, so 8.</> },
-            { why: <>Contains A, B and C: 2 are free, so 4. These were counted twice.</> },
-            { why: <><code>16 + 8 − 4 = 20</code>.</> },
+          parts={[
+            {
+              title: <>Only A is a candidate key</>,
+              steps: [
+                { do: <>A superkey is any set of columns with A in it. So A is fixed.</> },
+                { do: <>For each of the other four columns, B, C, D and E, you can say yes or no.</>, math: r`2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16` },
+              ],
+              so: <>16</>,
+            },
+            {
+              title: <>A and BC are the candidate keys</>,
+              steps: [
+                { do: <>Now a set counts if it has A in it, or B and C. Count the two kinds.</> },
+                { do: <>With A: the other four are free.</>, math: r`2^4 = 16` },
+                { do: <>With B and C: the other three (A, D and E) are free.</>, math: r`2^3 = 8` },
+                { do: <>Some sets are of both kinds, and you’ve counted them twice. They have A, B and C, and only D and E are free.</>, math: r`2^2 = 4` },
+                { do: <>Add the two, and take the double ones away once.</>, math: r`16 + 8 - 4 = 20` },
+              ],
+              so: <>20</>,
+            },
           ]}
           answer={<>16 and 20.</>}
           check={<>From the other side: a set that isn&rsquo;t a superkey has no A and not both B and C. That&rsquo;s <code>3 × 4 = 12</code>, and <code>32 − 12 = 20</code>.</>}
@@ -186,10 +217,26 @@ export default function KeysPage() {
           }
           read={<>A cascade reaches the children, and their children.</>}
           plan={<>Go down level by level and count.</>}
-          steps={[
-            { why: <>1 customer. Then orders 10 and 11. Then lines 1, 2 and 3.</> },
-            { why: <>With CASCADE twice: <code>1 + 2 + 3 = 6</code> rows.</> },
-            { why: <>With RESTRICT in Line, order 10 can&rsquo;t go. So the whole delete is refused: 0.</> },
+          parts={[
+            {
+              title: <>CASCADE in both places</>,
+              steps: [
+                { do: <>Start with the customer. That’s 1 row.</> },
+                { do: <>Customer 1 has the orders 10 and 11. They’d point at nobody, so they go too. That’s 2 rows.</> },
+                { do: <>Which lines belong to these orders? Lines 1 and 2 belong to order 10, and line 3 to order 11. That’s 3 rows.</> },
+                { do: <>Add them up.</>, math: r`1 + 2 + 3 = 6` },
+              ],
+              so: <>6 rows</>,
+            },
+            {
+              title: <>RESTRICT in Line</>,
+              steps: [
+                { do: <>The delete starts in the same way: customer 1 should go, and the orders 10 and 11 with them.</> },
+                { do: <>But lines point at order 10. RESTRICT says that an order with lines can’t be deleted.</> },
+                { do: <>A statement happens completely or not at all. Order 10 can’t go, so nothing goes.</> },
+              ],
+              so: <>0 rows</>,
+            },
           ]}
           answer={<>6 and 0.</>}
           check={<>2 orders and lines can&rsquo;t be left without a parent. After the first delete, what&rsquo;s left is customer 2, order 12 and line 4, a complete little chain.</>}
@@ -207,10 +254,12 @@ export default function KeysPage() {
           read={<>Two rules, and each has its own way with NULL.</>}
           plan={<>Take them in order, because UNIQUE looks at what&rsquo;s there already.</>}
           steps={[
-            { why: <>5: the check is false. Refused.</> },
-            { why: <>12 gets in. NULL: the check is unknown, not false, so it gets in.</> },
-            { why: <>12 again: not unique. Refused.</> },
-            { why: <>NULL again: not equal to the first NULL, so it gets in. 20 gets in.</> },
+            { do: <><strong>5.</strong> The check asks for a size above 10. It’s false, so the row is refused.</> },
+            { do: <><strong>12.</strong> Above 10, and not there yet. Accepted. That’s 1.</> },
+            { do: <><strong>NULL.</strong> Is an unknown size above 10? That’s unknown, and a check only refuses what’s <em>false</em>. Accepted. That’s 2.</> },
+            { do: <><strong>12 again.</strong> It’s there already, and UNIQUE refuses it.</> },
+            { do: <><strong>NULL again.</strong> Is it equal to the first NULL? Two unknown values don’t count as equal, so UNIQUE doesn’t mind. Accepted. That’s 3.</> },
+            { do: <><strong>20.</strong> Above 10, and new. Accepted. That’s 4.</> },
           ]}
           answer={<>4.</>}
           check={<>With NOT NULL added it would be 2: only 12 and 20.</>}

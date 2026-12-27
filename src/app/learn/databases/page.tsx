@@ -5,12 +5,14 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { ErDraw } from "@/components/dbDraw";
 import { LinkRulesLab } from "@/components/labs/LinkRulesLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { ENTITY_PROBLEMS } from "@/content/databases/entities";
 
+const r = String.raw;
 export const metadata = {
   title: "Entities and relationships — Manifold",
   description:
@@ -138,8 +140,14 @@ export default function EntitiesPage() {
           <li>Can one person be both? Then it&rsquo;s <strong>overlapping</strong>, otherwise <strong>disjoint</strong>.</li>
           <li>Must every person be at least one of them? Then it&rsquo;s <strong>total</strong>, otherwise <strong>partial</strong>.</li>
         </ul>
+        <p>
+          A relationship is a set of pairs. So you can check its labels by counting: how many orders does each customer have, and how many customers each order?
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeEr} />
         <CodeOutput>{outEr}</CodeOutput>
+        <p>
+          One new pair is enough to break a rule. That’s what a label is for: the database refuses such a pair.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -153,10 +161,29 @@ export default function EntitiesPage() {
             customer? One-to-one?</>}
           read={<>The label limits how often each thing may be used.</>}
           plan={<>Many-to-many limits nothing. Otherwise, count from the side that has &ldquo;at most one&rdquo;.</>}
-          steps={[
-            { why: <>Many-to-many: every pair may be linked, <code>5 × 8 = 40</code>.</> },
-            { why: <>One-to-many: each of the 8 products has at most one link, so 8.</> },
-            { why: <>One-to-one: each product at most one <em>and</em> each customer at most one, so the smaller number, 5.</> },
+          parts={[
+            {
+              title: <>Many-to-many</>,
+              steps: [
+                { do: <>Nothing is limited. So each of the 5 customers may be linked to each of the 8 products.</>, math: r`5 \cdot 8 = 40` },
+              ],
+              so: <>40</>,
+            },
+            {
+              title: <>One-to-many</>,
+              steps: [
+                { do: <>Now each product may belong to one customer at most. Go through the products: each of the 8 brings one link, and no more.</>, math: r`8 \cdot 1 = 8`, why: <>The customers set no limit. One of them may hold all 8 products.</> },
+              ],
+              so: <>8</>,
+            },
+            {
+              title: <>One-to-one</>,
+              steps: [
+                { do: <>Both sides are limited now. Counted from the products there are at most 8 links, and counted from the customers at most 5.</> },
+                { do: <>Both must hold, so the smaller number decides.</> },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>40, 8 and 5.</>}
           check={<>Every extra rule can only lower the count, and it does: 40, then 8, then 5.</>}
@@ -174,9 +201,11 @@ export default function EntitiesPage() {
           read={<><code>(1, 1)</code> on one side and <code>(4, 10)</code> on the other.</>}
           plan={<>The number of links is the same whichever side you count from.</>}
           steps={[
-            { why: <>From the employees: 60 links, exactly one each.</> },
-            { why: <>From <code>d</code> departments: between <code>4d</code> and <code>10d</code> links.</> },
-            { why: <>So <code>4d ≤ 60 ≤ 10d</code>, which gives <code>6 ≤ d ≤ 15</code>.</> },
+            { do: <>Call the number of departments <M>{r`d`}</M>. Count the links between employees and departments, once from each side.</> },
+            { do: <>From the employees: each works in exactly one department.</>, math: r`60 \cdot 1 = 60 \text{ links}` },
+            { do: <>From the departments: each has at least 4 and at most 10 employees.</>, math: r`4d \le 60 \le 10d` },
+            { do: <>The left half says how many departments there can be at most.</>, math: r`4d \le 60 \;\Rightarrow\; d \le 15` },
+            { do: <>The right half says how many you need at least.</>, math: r`60 \le 10d \;\Rightarrow\; d \ge 6` },
           ]}
           answer={<>From 6 to 15.</>}
           check={<>6 departments with 10 each, or 15 with 4 each. Both use all 60.</>}
@@ -193,10 +222,29 @@ export default function EntitiesPage() {
             does the key of a room have?</>}
           read={<>Rooms are weak, and buildings own them.</>}
           plan={<>Compare the number of rooms with the number of values that the number alone can take.</>}
-          steps={[
-            { why: <><code>3 × 20 = 60</code> rooms.</> },
-            { why: <>Only 20 different numbers, so each stands for three rooms. The number isn&rsquo;t a key.</> },
-            { why: <>Building and number together: <code>3 × 20 = 60</code> pairs, one for each room. Two attributes.</> },
+          parts={[
+            {
+              title: <>The rooms</>,
+              steps: [
+                { do: <>There are 3 buildings with 20 rooms each.</>, math: r`3 \cdot 20 = 60` },
+              ],
+              so: <>60 rooms</>,
+            },
+            {
+              title: <>The room numbers</>,
+              steps: [
+                { do: <>Every building uses the numbers 1 to 20 again.</> },
+              ],
+              so: <>20 different numbers</>,
+            },
+            {
+              title: <>The key</>,
+              steps: [
+                { do: <>Is the number a key? Room 7 exists in each of the 3 buildings. So “room 7” doesn’t tell you which room is meant, and the number alone isn’t a key.</> },
+                { do: <>Add the building. “Building B, room 7” is a single room, and there are as many such pairs as rooms.</>, math: r`3 \cdot 20 = 60` },
+              ],
+              so: <>Building and number together: 2 attributes</>,
+            },
           ]}
           answer={<>60, 20 and 2.</>}
           check={<>A key needs at least as many values as there are entities. 20 is too few, and 60 is enough.</>}
@@ -213,9 +261,22 @@ export default function EntitiesPage() {
             part, part with project, supplier with project)?</>}
           read={<>In both cases no label limits anything.</>}
           plan={<>A ternary link is a triple. A binary one is a pair.</>}
-          steps={[
-            { why: <>Triples: <code>3 × 4 × 6 = 72</code>.</> },
-            { why: <>Pairs: <code>3 × 4 + 4 × 6 + 3 × 6 = 12 + 24 + 18 = 54</code>.</> },
+          parts={[
+            {
+              title: <>One ternary relationship</>,
+              steps: [
+                { do: <>A link is a triple: one supplier, one part and one project. Choose each of them freely.</>, math: r`3 \cdot 4 \cdot 6 = 72` },
+              ],
+              so: <>72</>,
+            },
+            {
+              title: <>Three binary relationships</>,
+              steps: [
+                { do: <>Now a link is a pair. Count each relationship by itself.</>, math: r`\begin{aligned}\text{supplier with part:}\quad 3 \cdot 4 &= 12\\ \text{part with project:}\quad 4 \cdot 6 &= 24\\ \text{supplier with project:}\quad 3 \cdot 6 &= 18\end{aligned}` },
+                { do: <>Add them up.</>, math: r`12 + 24 + 18 = 54` },
+              ],
+              so: <>54</>,
+            },
           ]}
           answer={<>72 and 54.</>}
           check={<>With 54 yes-or-no facts you can describe at most 2 to the power 54 situations, and there are 2 to the power 72 sets of triples. So pairs can&rsquo;t tell all of them
@@ -257,22 +318,46 @@ export default function EntitiesPage() {
   );
 }
 
-const codeEr = `customers, orders = ["Ana", "Ben", "Cem"], [10, 11, 12, 13]
-links = {("Ana", 10), ("Ana", 11), ("Ben", 12), ("Cem", 13)}
+const codeEr = `customers = ["Ana", "Ben", "Cem"]
+orders = [10, 11, 12, 13]
+links = [("Ana", 10), ("Ana", 11), ("Ben", 12), ("Cem", 13)]
 
-per_customer = [sum(c == name for name, _ in links) for c in customers]
-per_order = [sum(o == number for _, number in links) for o in orders]
-print("orders per customer", per_customer, "  customers per order", per_order)
+def orders_of(customer):
+    return [o for (c, o) in links if c == customer]
 
-print("an order has at most one customer :", max(per_order) <= 1)
-print("a customer has at most one order  :", max(per_customer) <= 1)
-print("every order takes part            :", min(per_order) >= 1)
+def customers_of(order):
+    return [c for (c, o) in links if o == order]
 
-links.add(("Ben", 13))                       # one new link is enough to break a rule
-print("after adding Ben and 13           :", max(sum(o == number for _, number in links) for o in orders) <= 1)`;
+for customer in customers:
+    print(customer, "has the orders", orders_of(customer))
+for order in orders:
+    print("order", order, "belongs to", customers_of(order))
 
-const outEr = `orders per customer [2, 1, 1]   customers per order [1, 1, 1, 1]
-an order has at most one customer : True
-a customer has at most one order  : False
-every order takes part            : True
-after adding Ben and 13           : False`;
+def check():
+    one_customer = all(len(customers_of(order)) <= 1 for order in orders)
+    one_order = all(len(orders_of(customer)) <= 1 for customer in customers)
+    takes_part = all(len(customers_of(order)) >= 1 for order in orders)
+    print("an order has at most one customer:", one_customer)
+    print("a customer has at most one order: ", one_order)
+    print("every order takes part:           ", takes_part)
+
+check()
+
+links.append(("Ben", 13))
+print("now Ben gets order 13 as well")
+check()`;
+
+const outEr = `Ana has the orders [10, 11]
+Ben has the orders [12]
+Cem has the orders [13]
+order 10 belongs to ['Ana']
+order 11 belongs to ['Ana']
+order 12 belongs to ['Ben']
+order 13 belongs to ['Cem']
+an order has at most one customer: True
+a customer has at most one order:  False
+every order takes part:            True
+now Ben gets order 13 as well
+an order has at most one customer: False
+a customer has at most one order:  False
+every order takes part:            True`;

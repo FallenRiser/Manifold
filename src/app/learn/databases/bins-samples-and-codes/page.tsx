@@ -159,6 +159,9 @@ export default function ReductionPage() {
           </p>
         </Callout>
 
+        <p>
+          How many bits does a column of 1,000 rows need? The program tries the three codes from this page, first on the sorted column and then on the same rows in another order.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeReduce} />
         <CodeOutput>{outReduce}</CodeOutput>
         <p>
@@ -176,11 +179,24 @@ export default function ReductionPage() {
           given={<>Put 2, 4, 6, 7, 8, 12, 13, 15 and 32 into 3 bins. How many rows does each bin of equal width hold? And what are the means of the 3 bins of equal depth?</>}
           read={<>Three counts, then three means.</>}
           plan={<>For the width, take the two ends. For the depth, count off the sorted values in threes.</>}
-          steps={[
-            { math: r`\frac{32 - 2}3 = 10, \qquad \text{edges } 2,\ 12,\ 22,\ 32`, why: <>Start at the smallest value, not at 0.</> },
-            { math: r`2, 4, 6, 7, 8 \;\mid\; 12, 13, 15 \;\mid\; 32`, why: <>12 stands on an edge, so it goes into the upper bin. The last edge, 32, belongs to the last bin.</> },
-            { math: r`2, 4, 6 \;\mid\; 7, 8, 12 \;\mid\; 13, 15, 32`, why: <>Nine rows, three each.</> },
-            { math: r`\tfrac{12}3 = 4, \qquad \tfrac{27}3 = 9, \qquad \tfrac{60}3 = 20`, why: <>The last mean, 20, isn&rsquo;t near any of its three values.</> },
+          parts={[
+            {
+              title: <>Equal width</>,
+              steps: [
+                { do: <>Take the distance from the smallest to the largest value, and divide it by 3.</>, math: r`\frac{32 - 2}{3} = 10` },
+                { do: <>Start at the smallest value, 2, and go up in steps of 10.</>, math: r`2, \quad 12, \quad 22, \quad 32` },
+                { do: <>Sort the values in. A value on an edge, like 12, belongs to the upper bin.</>, math: r`2, 4, 6, 7, 8 \;\mid\; 12, 13, 15 \;\mid\; 32` },
+              ],
+              so: <>5, 3 and 1 rows</>,
+            },
+            {
+              title: <>Equal depth</>,
+              steps: [
+                { do: <>Now every bin gets the same number of rows: <M>{r`9 : 3 = 3`}</M>. Count them off in order.</>, math: r`2, 4, 6 \;\mid\; 7, 8, 12 \;\mid\; 13, 15, 32` },
+                { do: <>Find the mean of each.</>, math: r`\begin{aligned}(2 + 4 + 6) : 3 &= 4\\ (7 + 8 + 12) : 3 &= 9\\ (13 + 15 + 32) : 3 &= 20\end{aligned}` },
+              ],
+              so: <>4, 9 and 20</>,
+            },
           ]}
           answer={<>5, 3 and 1 rows. The means are 4, 9 and 20.</>}
           check={<>The counts add up to 9. And the means have the average 11, which is the mean of all nine: <M>{r`99/9`}</M>.</>}
@@ -197,11 +213,25 @@ export default function ReductionPage() {
             <M>{r`H(\tfrac16) = 0.650`}</M>, <M>{r`H(\tfrac38) = 0.954`}</M>, <M>{r`H(\tfrac13) = 0.918`}</M>, <M>{r`H(\tfrac15) = 0.722`}</M>.)</>}
           read={<>Three places are worth trying: between 24 and 28, between 28 and 31, and between 31 and 40.</>}
           plan={<>For each, take both sides, their entropy, and their share of the eight rows.</>}
-          steps={[
-            { math: r`\text{after } 24:\quad \tfrac28 \cdot 0 + \tfrac68 \cdot 0.650 = 0.488`, why: <>Two times no on the left. On the right, one no in six.</> },
-            { math: r`\text{after } 28:\quad \tfrac38 \cdot 0.918 + \tfrac58 \cdot 0.722 = 0.796`, why: <>This cut puts a yes among the no&rsquo;s, and leaves a no among the yes&rsquo;s.</> },
-            { math: r`\text{after } 31:\quad \tfrac48 \cdot 0.811 + \tfrac48 \cdot 0 = 0.406`, why: <>One yes in four on the left, and only yes on the right.</> },
-            { math: r`0.9544 - 0.4056 = 0.5488`, why: <>Before the cut there are 3 no in 8. The difference is called the <em>information gain</em>. (One digit more, so that the rounding is right.)</> },
+          parts={[
+            {
+              title: <>Compare the three cuts</>,
+              steps: [
+                { do: <>For each cut, take the entropy of both sides, and weight each by its share of the 8 rows.</> },
+                { do: <><strong>After 24.</strong> On the left are 2 rows, both no: entropy 0. On the right are 6 rows with a single no: <M>{r`H(\tfrac16) = 0.650`}</M>.</>, math: r`\tfrac28 \cdot 0 + \tfrac68 \cdot 0.650 = 0.4875` },
+                { do: <><strong>After 28.</strong> On the left are 3 rows with one yes: <M>{r`H(\tfrac13) = 0.918`}</M>. On the right are 5 rows with one no: <M>{r`H(\tfrac15) = 0.722`}</M>.</>, math: r`\tfrac38 \cdot 0.918 + \tfrac58 \cdot 0.722 = 0.7955` },
+                { do: <><strong>After 31.</strong> On the left are 4 rows with one yes: <M>{r`H(\tfrac14) = 0.811`}</M>. On the right are 4 rows, all yes: entropy 0.</>, math: r`\tfrac48 \cdot 0.811 + \tfrac48 \cdot 0 = 0.4055`, why: <>The last one is the smallest.</> },
+              ],
+              so: <>Cut between 31 and 40. The weighted entropy is 0.406.</>,
+            },
+            {
+              title: <>What it saves</>,
+              steps: [
+                { do: <>Before the cut, 3 of the 8 say no: <M>{r`H(\tfrac38) = 0.954`}</M>.</> },
+                { do: <>Take the new entropy away from the old one. (With one digit more, so that the rounding comes out right.)</>, math: r`0.9544 - 0.4056 = 0.5488` },
+              ],
+              so: <>0.549 bits. This is called the <strong>information gain</strong>.</>,
+            },
           ]}
           answer={<>Cut between 31 and 40, usually halfway, at 35.5. The weighted entropy is 0.406, and it saves 0.549 bits.</>}
           check={<>A cut inside the run of yes, say after 45, only moves pure rows to the mixed side. That can&rsquo;t help.</>}
@@ -218,10 +248,30 @@ export default function ReductionPage() {
             estimate for the whole school? And what would you get from 20 students of each course if you forgot the weights?</>}
           read={<>First sizes, then a mean of means.</>}
           plan={<>60 of 600 is one in ten. For the mean, each course counts by its size in the school.</>}
-          steps={[
-            { math: r`300 \cdot \tfrac1{10} = 30, \qquad 200 \cdot \tfrac1{10} = 20, \qquad 100 \cdot \tfrac1{10} = 10`, why: <>The same share everywhere.</> },
-            { math: r`\tfrac{300}{600} \cdot 60 + \tfrac{200}{600} \cdot 75 + \tfrac{100}{600} \cdot 90 = 30 + 25 + 15 = 70`, why: <>With equal shares, that&rsquo;s the same as the plain mean of all 60 students.</> },
-            { math: r`\frac{60 + 75 + 90}3 = 75`, why: <>With 20 from each course, the plain mean treats music as if it were as large as biology.</> },
+          parts={[
+            {
+              title: <>How many from each course?</>,
+              steps: [
+                { do: <>The school has <M>{r`300 + 200 + 100 = 600`}</M> students, and you draw 60.</>, math: r`\frac{60}{600} = \frac{1}{10}` },
+                { do: <>Take a tenth of each course.</>, math: r`\frac{300}{10} = 30, \qquad \frac{200}{10} = 20, \qquad \frac{100}{10} = 10` },
+              ],
+              so: <>30, 20 and 10</>,
+            },
+            {
+              title: <>The estimate for the school</>,
+              steps: [
+                { do: <>Each course counts by its share of the school.</>, math: r`\tfrac{300}{600} \cdot 60 + \tfrac{200}{600} \cdot 75 + \tfrac{100}{600} \cdot 90` },
+                { do: <>Work out the three terms, and add.</>, math: r`30 + 25 + 15 = 70` },
+              ],
+              so: <>70 minutes</>,
+            },
+            {
+              title: <>Without the weights</>,
+              steps: [
+                { do: <>With 20 students from each course, the plain mean treats all courses as equally large.</>, math: r`\frac{60 + 75 + 90}{3} = \frac{225}{3} = 75` },
+              ],
+              so: <>75 minutes. That’s too much, because the small course with the long homework counts too much.</>,
+            },
           ]}
           answer={<>30, 20 and 10. The estimate is 70 minutes, and without weights it would be 75.</>}
           check={<>Biology has the most students and the shortest time, so the right answer has to lie below the middle of the three.</>}
@@ -237,11 +287,32 @@ export default function ReductionPage() {
           given={<>In a column of 50 rows, five colours appear 3, 5, 6, 12 and 24 times. How many bits does the Huffman code take? How many with a code of fixed length? And how many bits does a row take on average with Huffman?</>}
           read={<>Only the totals are wanted, so you don&rsquo;t need to write down a single code word.</>}
           plan={<>Keep the weights in order, merge, and collect the sums.</>}
-          steps={[
-            { math: r`3 + 5 = 8 \qquad\rightarrow\qquad 6, 8, 12, 24`, why: <>Put the new weight back into the list, in its place.</> },
-            { math: r`6 + 8 = 14 \qquad\rightarrow\qquad 12, 14, 24`, why: <>The two lightest are now a letter and a merged tree. That&rsquo;s fine.</> },
-            { math: r`12 + 14 = 26 \qquad\rightarrow\qquad 24, 26`, why: <>24 is heavier than both, so it waits.</> },
-            { math: r`24 + 26 = 50, \qquad 8 + 14 + 26 + 50 = 98`, why: <>Every merged node counts once.</> },
+          parts={[
+            {
+              title: <>The bits with Huffman</>,
+              steps: [
+                { do: <>Write down the counts in order: 3, 5, 6, 12, 24. Merge the two smallest, and put the sum back into the list.</>, math: r`3 + 5 = 8 \quad\to\quad 6, 8, 12, 24` },
+                { do: <>Again the two smallest.</>, math: r`6 + 8 = 14 \quad\to\quad 12, 14, 24` },
+                { do: <>And again. The 24 is larger than both others, so it waits.</>, math: r`12 + 14 = 26 \quad\to\quad 24, 26` },
+                { do: <>One last time.</>, math: r`24 + 26 = 50` },
+                { do: <>Every merge adds one bit to all the rows in it. So the total is the sum of the merges.</>, math: r`8 + 14 + 26 + 50 = 98` },
+              ],
+              so: <>98 bits</>,
+            },
+            {
+              title: <>With a fixed length</>,
+              steps: [
+                { do: <>Five colours need 3 bits each, since 2 bits only make 4 different codes.</>, math: r`50 \cdot 3 = 150` },
+              ],
+              so: <>150 bits</>,
+            },
+            {
+              title: <>On average for a row</>,
+              steps: [
+                { do: <>Divide the bits by the 50 rows.</>, math: r`\frac{98}{50} = 1.96` },
+              ],
+              so: <>1.96 bits</>,
+            },
           ]}
           answer={<>98 bits, against 150 with 3 bits for each row. That&rsquo;s 1.96 bits for a row.</>}
           check={<>By depths: 24 has 1 bit, 12 has 2, 6 has 3, and 3 and 5 have 4. <M>{r`24 + 24 + 18 + 12 + 20 = 98`}</M>.</>}
@@ -284,36 +355,58 @@ export default function ReductionPage() {
 }
 
 const codeReduce = `import heapq
-from collections import Counter
 from math import ceil, log2
 
-def huffman_bits(counts):
-    heap, total = sorted(counts), 0
-    while len(heap) > 1:                              # merge the two lightest
-        both = heapq.heappop(heap) + heapq.heappop(heap)
-        total += both
-        heapq.heappush(heap, both)
+counts = {"walk": 520, "bike": 250, "bus": 130, "car": 80, "boat": 20}
+
+def count_runs(column):
+    "how often does the value change, plus one for the first run"
+    runs = 1
+    for i in range(1, len(column)):
+        if column[i] != column[i - 1]:
+            runs = runs + 1
+    return runs
+
+def huffman_bits(weights):
+    "merge the two lightest again and again. The merged weights add up to the length"
+    heap = sorted(weights)
+    total = 0
+    while len(heap) > 1:
+        merged = heapq.heappop(heap) + heapq.heappop(heap)
+        total = total + merged
+        heapq.heappush(heap, merged)
     return total
 
-def runs(column):
-    return 1 + sum(a != b for a, b in zip(column, column[1:]))
-
 def report(name, column):
-    n, counts = len(column), Counter(column)
-    code = ceil(log2(len(counts)))
-    print(f"{name:9} runs {runs(column):4}   run-length {runs(column) * (code + 10):6} bits"
-          f"   dictionary {n * code:5}   Huffman {huffman_bits(counts.values()):5}")
+    runs = count_runs(column)
+    bits_per_value = ceil(log2(len(counts)))              # 5 values need 3 bits
+    print(name)
+    print("   run-length:", runs, "runs,", runs * (bits_per_value + 10), "bits")
+    print("   dictionary:", len(column) * bits_per_value, "bits")
+    print("   Huffman:   ", huffman_bits(counts.values()), "bits")
 
-shares = {"walk": 520, "bike": 250, "bus": 130, "car": 80, "boat": 20}
-column = sorted(way for way, k in shares.items() for _ in range(k))
-mixed = [column[(i * 387) % 1000] for i in range(1000)]       # the same rows in another order
+in_order = []
+for value in sorted(counts):
+    in_order = in_order + [value] * counts[value]
+mixed = [in_order[(i * 387) % 1000] for i in range(1000)]     # the same rows, jumbled
 
-report("sorted", column)
-report("unsorted", mixed)
+report("sorted column", in_order)
+report("jumbled column", mixed)
 
-entropy = sum(k / 1000 * log2(1000 / k) for k in shares.values())
-print(f"entropy {entropy:.3f} bits for a row, Huffman {huffman_bits(shares.values()) / 1000:.3f}, fixed length 3")`;
+entropy = 0
+for value in counts:
+    share = counts[value] / 1000
+    entropy = entropy + share * log2(1 / share)
+print("entropy:", round(entropy, 3), "bits per row")
+print("Huffman:", huffman_bits(counts.values()) / 1000, "bits per row")`;
 
-const outReduce = `sorted    runs    5   run-length     65 bits   dictionary  3000   Huffman  1810
-unsorted  runs  867   run-length  11271 bits   dictionary  3000   Huffman  1810
-entropy 1.778 bits for a row, Huffman 1.810, fixed length 3`;
+const outReduce = `sorted column
+   run-length: 5 runs, 65 bits
+   dictionary: 3000 bits
+   Huffman:    1810 bits
+jumbled column
+   run-length: 867 runs, 11271 bits
+   dictionary: 3000 bits
+   Huffman:    1810 bits
+entropy: 1.778 bits per row
+Huffman: 1.81 bits per row`;

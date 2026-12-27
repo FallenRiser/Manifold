@@ -150,10 +150,32 @@ export default function DiscriminantsPage() {
             <M>{r`\mathbf w = (5, -2)`}</M>, where&rsquo;s the cut halfway between the projected means?</>}
           read={<>One 2 by 2 inverse, then two dot products.</>}
           plan={<>You only need the direction. So leave out the determinant until you want <M>J</M>.</>}
-          steps={[
-            { math: r`\mathbf d = (4, 1), \qquad \begin{pmatrix}3&-2\\-2&4\end{pmatrix}\begin{pmatrix}4\\1\end{pmatrix} = \begin{pmatrix}10\\-4\end{pmatrix}`, why: <>Swap the diagonal, turn the signs of the others. The direction is (5, −2), so <M>{r`a = -0.4`}</M>.</> },
-            { math: r`J = \mathbf d^\top S_W^{-1}\mathbf d = \frac{4 \cdot 10 + 1 \cdot (-4)}{8} = 4.5`, why: <>Now the determinant, 8, is needed.</> },
-            { math: r`\mathbf w \cdot \mathbf m_0 = 3, \qquad \mathbf w \cdot \mathbf m_1 = 21, \qquad \tfrac{3 + 21}2 = 12`, why: <>Project the means, and take the middle.</> },
+          parts={[
+            {
+              title: <>The direction</>,
+              steps: [
+                { do: <>Fisher’s direction is <M>{r`S_W^{-1}\mathbf d`}</M>, where <M>{r`\mathbf d`}</M> is the difference of the means.</>, math: r`\mathbf d = (5, 2) - (1, 1) = (4, 1)` },
+                { do: <>Find the inverse of <M>{r`S_W`}</M>. Swap the diagonal, turn the other two signs round, and divide by the determinant.</>, math: r`\det S_W = 4 \cdot 3 - 2 \cdot 2 = 8, \qquad S_W^{-1} = \tfrac18\begin{pmatrix}3&-2\\-2&4\end{pmatrix}` },
+                { do: <>Multiply.</>, math: r`S_W^{-1}\mathbf d = \tfrac18\begin{pmatrix}3 \cdot 4 - 2 \cdot 1\\-2 \cdot 4 + 4 \cdot 1\end{pmatrix} = \tfrac18\begin{pmatrix}10\\-4\end{pmatrix}` },
+                { do: <>Only the direction matters. Divide by the first entry.</>, math: r`(10, -4) \;\to\; (1, -0.4)` },
+              ],
+              so: <><M>{r`a = -0.4`}</M></>,
+            },
+            {
+              title: <>The largest <M>{r`J`}</M></>,
+              steps: [
+                { do: <>It’s <M>{r`\mathbf d`}</M> times what you’ve just found.</>, math: r`J = \mathbf d^\top S_W^{-1}\mathbf d = \frac{4 \cdot 10 + 1 \cdot (-4)}{8} = \frac{36}{8} = 4.5` },
+              ],
+              so: <>4.5</>,
+            },
+            {
+              title: <>The cut</>,
+              steps: [
+                { do: <>Project both means on <M>{r`\mathbf w = (5, -2)`}</M>.</>, math: r`\begin{aligned}(5, -2) \cdot (1, 1) &= 5 - 2 = 3\\ (5, -2) \cdot (5, 2) &= 25 - 4 = 21\end{aligned}` },
+                { do: <>Take the middle.</>, math: r`\frac{3 + 21}{2} = 12` },
+              ],
+              so: <>12</>,
+            },
           ]}
           answer={<><M>{r`a = -0.4`}</M>, <M>{r`J = 4.5`}</M>, and the cut at 12.</>}
           check={<>From the definition: <M>{r`(21 - 3)^2 = 324`}</M>, and <M>{r`\mathbf w^\top S_W\mathbf w = 100 - 40 + 12 = 72`}</M>. <M>{r`324/72 = 4.5`}</M>.</>}
@@ -169,11 +191,31 @@ export default function DiscriminantsPage() {
           given={<>Class A has the points (0, 0) and (4, 2), class B has (6, 3) and (8, 1). Find <M>{r`S_W`}</M> (upper left entry, the entry beside it, lower right entry). Fisher&rsquo;s direction is a multiple of <M>{r`(1, a)`}</M>. Find <M>a</M> and <M>J</M>.</>}
           read={<>The whole routine, with two points for each class.</>}
           plan={<>Means first. With two points, both are off by the same vector, once with plus and once with minus.</>}
-          steps={[
-            { math: r`\mathbf m_A = (2, 1),\ \ \pm(2, 1), \qquad \mathbf m_B = (7, 2),\ \ \pm(1, -1)`, why: <>The means, and the distances from them.</> },
-            { math: r`S_W = 2\begin{pmatrix}4&2\\2&1\end{pmatrix} + 2\begin{pmatrix}1&-1\\-1&1\end{pmatrix} = \begin{pmatrix}10&2\\2&4\end{pmatrix}`, why: <>Each vector times itself, twice.</> },
-            { math: r`\mathbf d = (5, 1), \qquad \begin{pmatrix}4&-2\\-2&10\end{pmatrix}\begin{pmatrix}5\\1\end{pmatrix} = \begin{pmatrix}18\\0\end{pmatrix}`, why: <>The second entry vanishes, so <M>{r`a = 0`}</M>. The best direction is the first feature alone.</> },
-            { math: r`J = \frac{5 \cdot 18 + 1 \cdot 0}{36} = 2.5`, why: <>The determinant is <M>{r`40 - 4 = 36`}</M>.</> },
+          parts={[
+            {
+              title: <>The scatter <M>{r`S_W`}</M></>,
+              steps: [
+                { do: <>Find the means.</>, math: r`\mathbf m_A = \tfrac12\big((0, 0) + (4, 2)\big) = (2, 1), \qquad \mathbf m_B = \tfrac12\big((6, 3) + (8, 1)\big) = (7, 2)` },
+                { do: <>How far is each point from its own mean?</>, math: r`\begin{aligned}A:&\quad (-2, -1) \text{ and } (2, 1)\\ B:&\quad (-1, 1) \text{ and } (1, -1)\end{aligned}` },
+                { do: <>For each distance <M>{r`(u, v)`}</M>, the scatter gets <M>{r`u^2`}</M> in the upper left, <M>{r`uv`}</M> beside it and <M>{r`v^2`}</M> in the lower right. Add up all four points.</>, math: r`\begin{aligned}\text{upper left:}&\quad 4 + 4 + 1 + 1 = 10\\ \text{beside it:}&\quad 2 + 2 - 1 - 1 = 2\\ \text{lower right:}&\quad 1 + 1 + 1 + 1 = 4\end{aligned}` },
+              ],
+              so: <>10, 2 and 4</>,
+            },
+            {
+              title: <>The direction</>,
+              steps: [
+                { do: <>The difference of the means is</>, math: r`\mathbf d = (7, 2) - (2, 1) = (5, 1)` },
+                { do: <>The determinant of <M>{r`S_W`}</M> is <M>{r`10 \cdot 4 - 2 \cdot 2 = 36`}</M>. So</>, math: r`S_W^{-1}\mathbf d = \tfrac{1}{36}\begin{pmatrix}4&-2\\-2&10\end{pmatrix}\begin{pmatrix}5\\1\end{pmatrix} = \tfrac{1}{36}\begin{pmatrix}18\\0\end{pmatrix}`, why: <>The second entry is 0. So the best direction is the first feature alone.</> },
+              ],
+              so: <><M>{r`a = 0`}</M></>,
+            },
+            {
+              title: <><M>{r`J`}</M></>,
+              steps: [
+                { do: <>Multiply <M>{r`\mathbf d`}</M> by that.</>, math: r`J = \frac{5 \cdot 18 + 1 \cdot 0}{36} = \frac{90}{36} = 2.5` },
+              ],
+              so: <>2.5</>,
+            },
           ]}
           answer={<><M>{r`S_W`}</M> has 10, 2 and 4, <M>{r`a = 0`}</M>, and <M>{r`J = 2.5`}</M>.</>}
           check={<>Look at the first coordinates only: 0 and 4 against 6 and 8. The means are 2 and 7, the scatter is <M>{r`8 + 2`}</M>, and <M>{r`25/10 = 2.5`}</M>.</>}
@@ -190,10 +232,29 @@ export default function DiscriminantsPage() {
             <M>{r`w_1`}</M>, <M>{r`w_2`}</M> and <M>b</M>. What are the log odds at (1, 3)?</>}
           read={<>The formula for the shared covariance, with equal shares.</>}
           plan={<>The logarithm of the shares is 0. So <M>b</M> only has to make the midpoint 0.</>}
-          steps={[
-            { math: r`\mathbf w = (\tfrac42, \tfrac21) = (2, 2)`, why: <>Divide each difference by its variance.</> },
-            { math: r`\text{midpoint } (2, 1): \qquad 2 \cdot 2 + 2 \cdot 1 + b = 0 \;\Rightarrow\; b = -6`, why: <>Both bells are equally high there.</> },
-            { math: r`2 \cdot 1 + 2 \cdot 3 - 6 = 2`, why: <>Positive, so class 1, with odds of <M>{r`e^2 \approx 7.4`}</M>.</> },
+          parts={[
+            {
+              title: <>The weights</>,
+              steps: [
+                { do: <>With a common covariance matrix, the weights are <M>{r`\Sigma^{-1}(\boldsymbol\mu_1 - \boldsymbol\mu_0)`}</M>. The matrix is diagonal, so just divide each difference by its variance.</>, math: r`w_1 = \frac{4 - 0}{2} = 2, \qquad w_2 = \frac{2 - 0}{1} = 2` },
+              ],
+              so: <>2 and 2</>,
+            },
+            {
+              title: <>The bias</>,
+              steps: [
+                { do: <>Both classes are equally frequent. So halfway between the means, both are equally likely, and the log odds are 0.</>, math: r`\text{middle:}\quad \tfrac12\big((0, 0) + (4, 2)\big) = (2, 1)` },
+                { do: <>Put that in.</>, math: r`2 \cdot 2 + 2 \cdot 1 + b = 0 \;\Rightarrow\; b = -6` },
+              ],
+              so: <>−6</>,
+            },
+            {
+              title: <>The log odds at (1, 3)</>,
+              steps: [
+                { do: <>Put the point in.</>, math: r`2 \cdot 1 + 2 \cdot 3 - 6 = 2` },
+              ],
+              so: <>2. That’s positive, so class 1 is more likely.</>,
+            },
           ]}
           answer={<><M>{r`w = (2, 2)`}</M>, <M>{r`b = -6`}</M>, log odds 2.</>}
           check={<>Directly from the exponents: <M>{r`\tfrac12\big(\tfrac{1^2}2 + 3^2\big) - \tfrac12\big(\tfrac{3^2}2 + 1^2\big) = 4.75 - 2.75 = 2`}</M>.</>}
@@ -209,10 +270,30 @@ export default function DiscriminantsPage() {
           given={<>There are 4 classes and 10 features. How many useful directions are there at most? How many numbers does LDA estimate (means, one covariance matrix, free class shares)? And how many with a covariance matrix for each class?</>}
           read={<>One count about geometry, two about estimation.</>}
           plan={<>A symmetric matrix of size <M>d</M> has <M>{r`\tfrac{d(d + 1)}2`}</M> free entries.</>}
-          steps={[
-            { math: r`\min(4 - 1, 10) = 3`, why: <>Four means span at most three dimensions.</> },
-            { math: r`4 \cdot 10 + \tfrac{10 \cdot 11}2 + 3 = 40 + 55 + 3 = 98`, why: <>The covariance matrix is counted once.</> },
-            { math: r`40 + 4 \cdot 55 + 3 = 263`, why: <>Now four times.</> },
+          parts={[
+            {
+              title: <>Useful directions</>,
+              steps: [
+                { do: <>The directions come from the differences between the means. Four means have three independent differences.</>, math: r`4 - 1 = 3` },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>Numbers for LDA</>,
+              steps: [
+                { do: <><strong>Means:</strong> 4 classes with 10 entries each.</>, math: r`4 \cdot 10 = 40` },
+                { do: <><strong>One covariance matrix:</strong> it’s symmetric, so count the diagonal and what’s above it.</>, math: r`\frac{10 \cdot 11}{2} = 55` },
+                { do: <><strong>Class shares:</strong> they add up to 1, so 3 of the 4 are free.</>, math: r`40 + 55 + 3 = 98` },
+              ],
+              so: <>98</>,
+            },
+            {
+              title: <>With a matrix for each class</>,
+              steps: [
+                { do: <>Now there are four covariance matrices.</>, math: r`40 + 4 \cdot 55 + 3 = 263` },
+              ],
+              so: <>263</>,
+            },
           ]}
           answer={<>3, 98 and 263.</>}
           check={<>A softmax regression for the same task has <M>{r`3 \cdot 11 = 33`}</M> free numbers. LDA estimates more, because it also describes what the features look like.</>}
@@ -257,31 +338,46 @@ export default function DiscriminantsPage() {
   );
 }
 
-const codeLda = `shape = np.array([[-2, -2], [2, 2], [-1, 0], [1, 0], [0, -1], [0, 1]])
-A, B = shape + [-1.5, -0.5], shape + [1.5, 0.5]
-d = B.mean(0) - A.mean(0)
-scatter = lambda P: (P - P.mean(0)).T @ (P - P.mean(0))
-S = scatter(A) + scatter(B)
+const codeLda = `# the two classes of the lab: the same shape in two places
+shape = np.array([[-2, -2], [2, 2], [-1, 0], [1, 0], [0, -1], [0, 1]])
+A = shape + np.array([-1.5, -0.5])
+B = shape + np.array([1.5, 0.5])
 
-def ratio(w):
-    a, b = A @ w, B @ w                                     # the shadows
-    return (b.mean() - a.mean()) ** 2 / (((a - a.mean()) ** 2).sum() + ((b - b.mean()) ** 2).sum())
+def scatter(P):
+    from_mean = P - P.mean(axis=0)
+    return from_mean.T @ from_mean
 
-best = np.linalg.solve(S, d)
-widest = np.linalg.svd(np.vstack([A, B]))[2][0]             # first principal component
-print("within-class scatter", S.tolist(), "  difference of the means", d.tolist())
-for name, w in (("means", d), ("largest spread", widest), ("Fisher", best)):
-    a, b = np.sort(A @ w), np.sort(B @ w)
-    print(f"{name:15} ratio {ratio(w):.3f}   classes overlap: {bool(a[0] < b[-1] and b[0] < a[-1])}")
+difference = B.mean(axis=0) - A.mean(axis=0)
+within = scatter(A) + scatter(B)
+print("within-class scatter:", within.tolist())
+print("difference of the means:", difference.tolist())
 
-X = np.column_stack([np.vstack([A, B]), np.ones(12)])
-y = np.repeat([0, 1], 6)                                    # least squares on the labels
-w = np.linalg.lstsq(X, y, rcond=None)[0]
-print("\\nsecond weight / first weight:  Fisher", round(best[1] / best[0], 4), "  least squares", round(w[1] / w[0], 4))`;
+def try_direction(name, w):
+    "project both classes on w. How well are the shadows separated?"
+    a = A @ w
+    b = B @ w
+    between = (b.mean() - a.mean())**2
+    inside = ((a - a.mean())**2).sum() + ((b - b.mean())**2).sum()
+    overlap = a.min() < b.max() and b.min() < a.max()
+    print(name, " ratio", round(between / inside, 3), "  overlap:", bool(overlap))
 
-const outLda = `within-class scatter [[20.0, 16.0], [16.0, 20.0]]   difference of the means [3.0, 1.0]
-means           ratio 0.338   classes overlap: True
-largest spread  ratio 0.274   classes overlap: True
-Fisher          ratio 0.722   classes overlap: False
+everything = np.vstack([A, B])                        # its mean is 0
+values, vectors = np.linalg.eigh(scatter(everything))
+fisher = np.linalg.solve(within, difference)
+try_direction("from mean to mean", difference)
+try_direction("largest spread   ", vectors[:, 1])
+try_direction("Fisher           ", fisher)
 
-second weight / first weight:  Fisher -0.6364   least squares -0.6364`;
+# least squares on the labels 0 and 1, with a column of ones
+X = np.column_stack([everything, np.ones(12)])
+y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+w = np.linalg.solve(X.T @ X, X.T @ y)
+print("second weight over first: Fisher", round(fisher[1] / fisher[0], 4),
+      "  least squares", round(w[1] / w[0], 4))`;
+
+const outLda = `within-class scatter: [[20.0, 16.0], [16.0, 20.0]]
+difference of the means: [3.0, 1.0]
+from mean to mean  ratio 0.338   overlap: True
+largest spread     ratio 0.274   overlap: True
+Fisher             ratio 0.722   overlap: False
+second weight over first: Fisher -0.6364   least squares -0.6364`;

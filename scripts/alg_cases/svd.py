@@ -116,7 +116,7 @@ def compute():
         assert (s[1] < 1e-9) == (i == 2) and np.isclose(s[0], s[1]) == (i == 3) and s[0] < 2.9
 
     # --- worked examples ---
-    A, G = ex(1)[:2]
+    A, G = ex(1)[0], ex(1)[3]                                  # G is what the product A^T A gives
     assert G == A.T * A and sorted(A.eigenvals()) == [4, 5] and A.det() == 20 and squares(A) == 50
     u1, u2 = A * M([1, 1]), A * M([1, -1])
     assert u1 == M([4, 8]) and u2 == M([4, -2]) and u1.dot(u2) == 0 and 5 < 2 * math.sqrt(10) < 6.33

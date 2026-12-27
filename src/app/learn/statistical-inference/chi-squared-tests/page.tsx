@@ -12,6 +12,7 @@ import SliceLab from "@/components/labs/SliceLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { CHI_PROBLEMS } from "@/content/inference/chitests";
 
+const r = String.raw;
 export const metadata = {
   title: "Chi-squared tests — Manifold",
   description:
@@ -238,18 +239,24 @@ export default function ChiSquaredTestsPage() {
           read={<>A goodness-of-fit test in which the claim fixes every expected count: 50 per tenth, nothing estimated.</>}
           plan={<>Squared deviations over 50, summed, against <M>{String.raw`\chi^2_9`}</M>. Then the same cases in two
             halves, as a z-test.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\begin{gathered} \sum_j (O_j - 50)^2 = 36 + 121 + 225 + 49 + 4 + 16 + 81 + 0 + 529 + 49 = 1110, \\ X^2 = \frac{1110}{50} = 22.2 \end{gathered}`,
-              why: <>The 73 alone gives 529, almost half.</>,
+              title: <>The test on ten tenths</>,
+              steps: [
+                { do: <>If the claim is true, you’d expect a tenth of 500 in every box: 50. Take the difference for each box, and square it.</>, math: r`\begin{array}{c|cccccccccc} \text{count} & 56 & 39 & 35 & 43 & 48 & 54 & 59 & 50 & 73 & 43 \\ \hline \text{minus } 50 & 6 & -11 & -15 & -7 & -2 & 4 & 9 & 0 & 23 & -7 \\ \text{squared} & 36 & 121 & 225 & 49 & 4 & 16 & 81 & 0 & 529 & 49 \end{array}` },
+                { do: <>Add up the squares, and divide by 50.</>, math: r`X^2 = \frac{1110}{50} = 22.2` },
+                { do: <>There are ten boxes, and their counts add up to 500. So 9 are free. The 95% point for 9 is 16.92.</>, math: r`22.2 > 16.92` },
+              ],
+              so: <>Rejected. The p-value is 0.0083.</>,
             },
             {
-              math: String.raw`22.2 > 16.92, \qquad p = P(\chi^2_9 \ge 22.2) = 0.0083`,
-              why: <>Rejected at 0.05, and at 0.01.</>,
-            },
-            {
-              math: String.raw`\text{halves } 221,\ 279{:}\quad X^2 = \frac{29^2}{250} \times 2 = 6.728 = 2.594^2`,
-              why: <>Two bins give the z-test of 279 against 250: <M>{String.raw`z = 29/\sqrt{125}`}</M>.</>,
+              title: <>In two halves</>,
+              steps: [
+                { do: <>Add up the first five counts, and the last five.</>, math: r`56 + 39 + 35 + 43 + 48 = 221, \qquad 54 + 59 + 50 + 73 + 43 = 279` },
+                { do: <>You’d expect 250 in each. Both are 29 away.</>, math: r`X^2 = \frac{29^2}{250} + \frac{29^2}{250} = 6.728` },
+                { do: <>With two boxes, that’s the square of a z-score.</>, math: r`z = \sqrt{6.728} = 2.594` },
+              ],
+              so: <><M>{r`X^2 = 6.728`}</M>, with a p-value of 0.0095. Rejected as well.</>,
             },
           ]}
           answer={<><M>{String.raw`X^2 = 22.2`}</M> on 9 df, p = 0.0083: rejected. In halves,{" "}
@@ -271,22 +278,39 @@ export default function ChiSquaredTestsPage() {
             overall 88/500.</>}
           plan={<>Expected counts from the margins and <M>{String.raw`X^2`}</M>; then the two-proportion <M>z</M> for
             comparison, and Yates&rsquo; version.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`E_{0,\text{wrong}} = \frac{243 \times 88}{500} = 42.77, \qquad E = \begin{pmatrix} 200.23 & 42.77 \\ 211.77 & 45.23 \end{pmatrix}`,
-              why: <>Every <M>{String.raw`|O - E|`}</M> is 4.232.</>,
+              title: <>The expected counts</>,
+              steps: [
+                { do: <>Write down the table with its totals.</>, math: r`\begin{array}{l|cc|c} & \text{right} & \text{wrong} & \text{all} \\ \hline \text{class 0} & 196 & 47 & 243 \\ \text{class 1} & 216 & 41 & 257 \\ \hline \text{all} & 412 & 88 & 500 \end{array}` },
+                { do: <>If the class doesn’t matter, both rows have the same error rate, 88 of 500. So in class 0 you’d expect</>, math: r`243 \cdot \frac{88}{500} = 42.77 \text{ wrong}` },
+                { do: <>The other three follow from the totals.</>, math: r`\begin{array}{l|cc} & \text{right} & \text{wrong} \\ \hline \text{class 0} & 200.23 & 42.77 \\ \text{class 1} & 211.77 & 45.23 \end{array}` },
+              ],
+              so: <>Each differs from the real count by 4.23.</>,
             },
             {
-              math: String.raw`X^2 = 4.232^2\left(\tfrac{1}{200.23} + \tfrac{1}{42.77} + \tfrac{1}{211.77} + \tfrac{1}{45.23}\right) = 17.91 \times 0.05521 = 0.989`,
-              why: <>On 1 degree of freedom: p = 0.32.</>,
+              title: <><M>{r`X^2`}</M></>,
+              steps: [
+                { do: <>For each box: the difference squared, divided by what you’d expect. The difference is the same everywhere, so put it in front.</>, math: r`X^2 = 4.232^2\left(\frac{1}{200.23} + \frac{1}{42.77} + \frac{1}{211.77} + \frac{1}{45.23}\right)` },
+                { do: <>Work out both parts.</>, math: r`X^2 = 17.91 \cdot 0.05521 = 0.989` },
+              ],
+              so: <>A 2 by 2 table has 1 degree of freedom, so p = 0.32. No difference is shown.</>,
             },
             {
-              math: String.raw`z = \frac{0.1934 - 0.1595}{\sqrt{0.176 \times 0.824\,(1/243 + 1/257)}} = \frac{0.0339}{0.03408} = 0.994, \qquad z^2 = 0.989`,
-              why: <>The same test, unsquared.</>,
+              title: <>The same as a z-test</>,
+              steps: [
+                { do: <>Compare the two error rates.</>, math: r`\frac{47}{243} = 0.1934, \qquad \frac{41}{257} = 0.1595` },
+                { do: <>The standard error uses the common rate, <M>{r`\tfrac{88}{500} = 0.176`}</M>.</>, math: r`\sqrt{0.176 \cdot 0.824\left(\frac{1}{243} + \frac{1}{257}\right)} = 0.03408` },
+                { do: <>Divide the difference by it.</>, math: r`z = \frac{0.1934 - 0.1595}{0.03408} = 0.994, \qquad z^2 = 0.989` },
+              ],
+              so: <>It’s the same test. Squared, z is <M>{r`X^2`}</M>.</>,
             },
             {
-              math: String.raw`X^2_{\text{Yates}} = (4.232 - 0.5)^2 \times 0.05521 = 0.769`,
-              why: <>p = 0.38.</>,
+              title: <>With Yates’ correction</>,
+              steps: [
+                { do: <>Make each difference smaller by one half before you square it.</>, math: r`(4.232 - 0.5)^2 \cdot 0.05521 = 0.769` },
+              ],
+              so: <>0.769, with p = 0.38</>,
             },
           ]}
           answer={<><M>{String.raw`X^2 = 0.989`}</M>, p = 0.32 (<M>{String.raw`z = 0.994`}</M>); with Yates&rsquo;
@@ -310,18 +334,24 @@ export default function ChiSquaredTestsPage() {
           read={<>Goodness of fit to a binomial whose rate is not given: it has to be estimated from the same blocks.</>}
           plan={<>Estimate <M>p</M>, build the expected counts for 0, 1, 2 and 3 or more errors, then{" "}
             <M>{String.raw`X^2`}</M> on <M>{String.raw`4 - 1 - 1`}</M> degrees of freedom.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\hat p = \frac{11 + 36 + 24 + 12 + 5}{500} = \frac{88}{500} = 0.176`,
-              why: <>The blocks&rsquo; errors add up to the test set&rsquo;s 88.</>,
+              title: <>The expected counts</>,
+              steps: [
+                { do: <>Nobody told you the error rate, so estimate it. Count all errors in the blocks.</>, math: r`11 \cdot 1 + 18 \cdot 2 + 8 \cdot 3 + 3 \cdot 4 + 1 \cdot 5 = 88` },
+                { do: <>Divide by the 500 cases.</>, math: r`\hat p = \frac{88}{500} = 0.176` },
+                { do: <>If the errors are independent, the number in a block of 10 is binomial. For a block without an error, for example:</>, math: r`0.824^{10} = 0.1444` },
+                { do: <>There are 50 blocks. Multiply, and do the same for 1, for 2, and for 3 or more errors.</>, math: r`\begin{array}{l|cccc} \text{errors} & 0 & 1 & 2 & 3+ \\ \hline \text{expected} & 7.22 & 15.41 & 14.81 & 12.56 \\ \text{seen} & 9 & 11 & 18 & 12 \end{array}`, why: <>4 or more errors would be expected in only about 4 blocks. That’s too few for a box of its own, so they join the 3s.</> },
+              ],
             },
             {
-              math: String.raw`E = 50 \times P\big(\text{Bin}(10, 0.176) = 0,\ 1,\ 2,\ 3{+}\big) = 7.22,\ 15.41,\ 14.81,\ 12.56`,
-              why: <>Four or more errors would expect only 4.1 blocks, so they join the threes.</>,
-            },
-            {
-              math: String.raw`X^2 = \frac{1.78^2}{7.22} + \frac{4.41^2}{15.41} + \frac{3.19^2}{14.81} + \frac{0.56^2}{12.56} = 2.415 < 5.991`,
-              why: <>On 2 degrees of freedom: p = 0.299.</>,
+              title: <><M>{r`X^2`}</M></>,
+              steps: [
+                { do: <>For each box: the difference squared, divided by the expected count.</>, math: r`X^2 = \frac{1.785^2}{7.22} + \frac{4.411^2}{15.41} + \frac{3.188^2}{14.81} + \frac{0.562^2}{12.56} = 2.415` },
+                { do: <>Count the degrees of freedom: 4 boxes, minus 1 for the total, minus 1 for the rate you’ve estimated.</>, math: r`4 - 1 - 1 = 2` },
+                { do: <>Compare with the 95% point.</>, math: r`2.415 < 5.991` },
+              ],
+              so: <>p = 0.30. The blocks look like independent flips.</>,
             },
           ]}
           answer={<><M>{String.raw`X^2 = 2.415`}</M> on 2 df, p = 0.30. The blocks look like independent flips.</>}
@@ -343,19 +373,30 @@ export default function ChiSquaredTestsPage() {
             model&rsquo;s verdict on a case tells you anything about the other&rsquo;s.</>}
           plan={<>The 2 &times; 2 shortcut <M>{String.raw`X^2 = n(ad - bc)^2/(R_1R_2C_1C_2)`}</M>; then swap the two
             off-diagonal counts and repeat.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`X^2 = \frac{500\,(392 \times 49 - 20 \times 39)^2}{412 \times 88 \times 431 \times 69} = \frac{500 \times 18428^2}{1.0782 \times 10^9} = 157.5`,
-              why: <>p = 4 &times; 10<sup>&minus;36</sup>: the errors are far from independent.</>,
+              title: <>The test</>,
+              steps: [
+                { do: <>Write down the table. The rows say what the model did, and the columns what the challenger did.</>, math: r`\begin{array}{l|cc|c} & \text{right} & \text{wrong} & \text{all} \\ \hline \text{model right} & 392 & 20 & 412 \\ \text{model wrong} & 39 & 49 & 88 \\ \hline \text{all} & 431 & 69 & 500 \end{array}` },
+                { do: <>For a 2 by 2 table there’s a short formula. Multiply along both diagonals, and subtract.</>, math: r`392 \cdot 49 - 20 \cdot 39 = 19\,208 - 780 = 18\,428` },
+                { do: <>Square that, times <M>{r`n`}</M>, over the product of the four totals.</>, math: r`X^2 = \frac{500 \cdot 18\,428^2}{412 \cdot 88 \cdot 431 \cdot 69} = 157.5` },
+              ],
+              so: <>That’s huge for 1 degree of freedom. The errors are strongly related.</>,
             },
             {
-              math: String.raw`\varphi = \sqrt{157.5/500} = 0.561`,
-              why: <>A strong association: a case one model finds hard, the other usually does too.</>,
+              title: <>How strongly?</>,
+              steps: [
+                { do: <>Divide by <M>{r`n`}</M>, and take the root.</>, math: r`\varphi = \sqrt{\frac{157.5}{500}} = 0.561` },
+              ],
+              so: <>0.561. What one model finds hard, the other usually finds hard too.</>,
             },
             {
-              math: String.raw`392,\ 39,\ 20,\ 49{:}\quad ad - bc = 18428 \text{ and the four totals are the same:}\quad X^2 = 157.5`,
-              why: <>Now the model would be the better one, by the same margin, and <M>{String.raw`X^2`}</M> cannot
-                tell.</>,
+              title: <>Does it say which model is better?</>,
+              steps: [
+                { do: <>Swap the 20 and the 39. Now the other model would be better by the same margin.</> },
+                { do: <>In the formula, the product <M>{r`20 \cdot 39`}</M> stays the same, and so do the four totals.</> },
+              ],
+              so: <><M>{r`X^2`}</M> is still 157.5. So it can’t tell you which one is better.</>,
             },
           ]}
           answer={<><M>{String.raw`X^2 = 157.5`}</M>, <M>{String.raw`\varphi = 0.561`}</M>: the errors are strongly

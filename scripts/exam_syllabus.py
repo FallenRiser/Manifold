@@ -258,6 +258,10 @@ Exact inference by variable elimination|-|AI14
 Approximate inference by sampling|-|AI15
 """}
 
+# Pages with problems that aren't on the calendar by themselves, and the page before which they're needed: integrals undo the
+# chain rule, and every mean is a sum sign.
+BEFORE = {"PR5": ["math-foundations/symbols-and-school-maths"], "CA7": ["math-foundations/derivatives", "math-foundations/chain-rule"]}
+
 # The study calendar: day | maths | computing | anything else. Every page above appears exactly once, after the pages
 # it leans on. exam_audit.py checks that, adds the links, and writes the result into docs/exam-plan.md.
 CALENDAR = """

@@ -133,6 +133,9 @@ export default function GraphsPage() {
           Each term is 1 when <M>w</M> is joined to both and 0 otherwise. So the entry <em>is</em> the number of two-step walks. In the same way,{" "}
           <M>{r`A^k`}</M> counts walks of exactly <M>k</M> steps.
         </p>
+        <p>
+          The small graph as a matrix <code>A</code>, with a 1 for every edge. The program multiplies it by itself, once for walks of two steps and once more for three.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeWalks} />
         <CodeOutput>{outWalks}</CodeOutput>
         <p>
@@ -171,8 +174,10 @@ export default function GraphsPage() {
           read={<>The edges are known and the nodes aren&rsquo;t. The degree sum links the two.</>}
           plan={<>Call the number of degree-2 nodes <M>x</M> and write the degree sum in two ways.</>}
           steps={[
-            { math: r`4 \times 3 + 2x = 2 \times 11`, why: <>Left: the degrees added up. Right: every edge counted at both ends.</> },
-            { math: r`x = 5`, why: <>So there are <M>{r`4 + 5`}</M> nodes.</> },
+            { do: <>Call the number of nodes with degree 2 <M>{r`x`}</M>. Add up all the degrees.</>, math: r`4 \cdot 3 + x \cdot 2 = 12 + 2x` },
+            { do: <>Every edge has two ends, so it adds 2 to that sum. With 11 edges the sum is</>, math: r`2 \cdot 11 = 22` },
+            { do: <>Put the two equal.</>, math: r`12 + 2x = 22 \;\Rightarrow\; x = 5` },
+            { do: <>Add the four nodes with degree 3.</>, math: r`4 + 5 = 9` },
           ]}
           answer={<>9.</>}
           check={<>The average degree is <M>{r`22/9 \approx 2.4`}</M>, between 2 and 3, as it has to be.</>}
@@ -188,11 +193,22 @@ export default function GraphsPage() {
             many edges are enough to be sure that it&rsquo;s connected?</>}
           read={<>&ldquo;Enough to be sure&rdquo; means that no arrangement, however unlucky, is disconnected.</>}
           plan={<>Split the nodes into two groups with no edge between them, and fill both groups completely. Choose the sizes that hold the most.</>}
-          steps={[
-            { math: r`\binom a2 + \binom{10-a}2`, why: <>The most edges when the groups have <M>a</M> and <M>{r`10 - a`}</M> nodes.</> },
-            { math: r`a = 1:\ 0 + 36, \qquad a = 2:\ 1 + 28, \qquad a = 5:\ 10 + 10`, why: <>Lopsided wins. Leaving one node out blocks only the 9 edges that would
-              reach it.</> },
-            { math: r`36 + 1 = 37`, why: <>One more edge than the worst case has to connect it.</> },
+          parts={[
+            {
+              title: <>The most edges while disconnected</>,
+              steps: [
+                { do: <>Disconnected means: two groups of nodes with no edge between them. Inside each group you may put in every edge. A group of <M>{r`a`}</M> nodes has <M>{r`\binom a2`}</M> of them.</> },
+                { do: <>Try the sizes of the two groups.</>, math: r`\begin{aligned}1 \text{ and } 9:&\quad 0 + 36 = 36\\ 2 \text{ and } 8:&\quad 1 + 28 = 29\\ 5 \text{ and } 5:&\quad 10 + 10 = 20\end{aligned}`, why: <>The more unequal, the more edges. So one node stands alone, and the other nine all know each other.</> },
+              ],
+              so: <>36</>,
+            },
+            {
+              title: <>Enough to be sure</>,
+              steps: [
+                { do: <>With 36 edges it can still be disconnected. With one more it can’t.</>, math: r`36 + 1 = 37` },
+              ],
+              so: <>37</>,
+            },
           ]}
           answer={<>36 edges at most while disconnected, so 37 are enough.</>}
           check={<>All 45 possible edges, minus the 9 to the lonely node, is 36.</>}
@@ -207,11 +223,23 @@ export default function GraphsPage() {
           given={<>What two numbers are printed? <Snippet>{w3}</Snippet></>}
           read={<>The first two loops go through every entry in every list. The third looks for a <code>w</code> that&rsquo;s joined to both ends.</>}
           plan={<>Don&rsquo;t trace. Say what each counter counts, then count that on a sketch.</>}
-          steps={[
-            { why: <>The edges are 1-2, 1-3, 2-3, 2-4 and 4-5. Five of them.</> },
-            { math: r`\texttt{looks} = 2 \times 5 = 10`, why: <>One round per list entry, and each edge is in two lists.</> },
-            { math: r`\texttt{found} = 6 \times 1 = 6`, why: <>It counts ordered triples that are all joined to each other. The only triangle is 1, 2, 3, and it can be
-              written in <M>{r`3! = 6`}</M> orders.</> },
+          parts={[
+            {
+              title: <>What does <code>looks</code> count?</>,
+              steps: [
+                { do: <>Read the edges off the dictionary: 1–2, 1–3, 2–3, 2–4 and 4–5. That’s 5.</> },
+                { do: <>It goes up once for every entry in every list. Each edge stands in two lists, once for each end.</>, math: r`2 \cdot 5 = 10` },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>What does <code>found</code> count?</>,
+              steps: [
+                { do: <><code>v</code> is a neighbour of <code>u</code>, and <code>w</code> is a neighbour of <code>v</code>. If <code>w</code> is also a neighbour of <code>u</code>, the three are all joined: a triangle.</> },
+                { do: <>The graph has one triangle: 1, 2, 3. The loops meet it in every order of its three nodes.</>, math: r`3! = 6` },
+              ],
+              so: <>6</>,
+            },
           ]}
           answer={<>10 and 6.</>}
           check={<>These are the traces of <M>{r`A^2`}</M> and <M>{r`A^3`}</M> for this graph: the round trips of two and of three steps.</>}
@@ -227,10 +255,23 @@ export default function GraphsPage() {
             <em> can&rsquo;t</em> be joined by an edge? And what&rsquo;s the largest number of edges the graph can have?</>}
           read={<>Four groups, of sizes 1, 2, 3 and 2. A pair is impossible when its groups are at least two apart.</>}
           plan={<>Count the impossible pairs group by group. Everything else is allowed, so take it away from all the pairs.</>}
-          steps={[
-            { math: r`\underbrace{1 \times 3}_{0\text{ and }2} + \underbrace{1 \times 2}_{0\text{ and }3} + \underbrace{2 \times 2}_{1\text{ and }3} = 9`, why: <>Any
-              of these edges would shorten a distance that&rsquo;s already given.</> },
-            { math: r`\binom82 - 9 = 28 - 9 = 19`, why: <>Put in all the others.</> },
+          parts={[
+            {
+              title: <>The pairs that are ruled out</>,
+              steps: [
+                { do: <>Sort the 8 nodes by their distance from S: 1 node at distance 0 (S itself), 2 at distance 1, 3 at distance 2 and 2 at distance 3.</> },
+                { do: <>An edge changes the distance by 1 at most. So two nodes can’t be joined if their distances differ by 2 or 3. Count these pairs.</>, math: r`\begin{aligned}0 \text{ and } 2:&\quad 1 \cdot 3 = 3\\ 0 \text{ and } 3:&\quad 1 \cdot 2 = 2\\ 1 \text{ and } 3:&\quad 2 \cdot 2 = 4\end{aligned}` },
+                { do: <>Add them up.</>, math: r`3 + 2 + 4 = 9` },
+              ],
+              so: <>9 pairs</>,
+            },
+            {
+              title: <>The most edges</>,
+              steps: [
+                { do: <>There are <M>{r`\binom82 = 28`}</M> pairs altogether. All but these 9 may be joined.</>, math: r`28 - 9 = 19` },
+              ],
+              so: <>19 edges</>,
+            },
           ]}
           answer={<>9 pairs are ruled out, so at most 19 edges.</>}
           check={<>With all 19 in place, every step still moves at most one group further from S, so the distances really are 1, 2 and 3.</>}
@@ -299,21 +340,32 @@ print(looks, found)`;
 
 const codeWalks = `edges = [(1, 2), (1, 3), (2, 3), (3, 4), (4, 5)]
 n = 5
-A = [[0] * n for _ in range(n)]
+
+# row u, column v is 1 if there's an edge. Node 1 is row 0.
+A = [[0] * n for row in range(n)]
 for u, v in edges:
-    A[u - 1][v - 1] = A[v - 1][u - 1] = 1
+    A[u - 1][v - 1] = 1
+    A[v - 1][u - 1] = 1
 
-def times(X, Y):
-    return [[sum(X[i][k] * Y[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+def multiply(X, Y):
+    result = [[0] * n for row in range(n)]
+    for i in range(n):
+        for j in range(n):
+            for k in range(n):                # k is the node in between
+                result[i][j] = result[i][j] + X[i][k] * Y[k][j]
+    return result
 
-A2 = times(A, A)
-A3 = times(A2, A)
+A2 = multiply(A, A)
+A3 = multiply(A2, A)
+
 print("A squared:")
-for line in A2:
-    print("  ", *line)
-print("degrees:", [sum(line) for line in A])
+for row in A2:
+    print("  ", *row)
+print("degrees:", [sum(row) for row in A])
 print("walks of 3 steps from 1 to 4:", A3[0][3])
-print("triangles:", sum(A3[i][i] for i in range(n)) // 6)`;
+
+round_trips = A3[0][0] + A3[1][1] + A3[2][2] + A3[3][3] + A3[4][4]
+print("triangles:", round_trips // 6)`;
 
 const outWalks = `A squared:
    2 1 1 1 0

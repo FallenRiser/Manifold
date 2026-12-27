@@ -167,10 +167,30 @@ export default function FoldsByHandPage() {
           given={<>At one place the true value is 10. Four training sets give the predictions 6, 9, 8 and 9. The noise in new measurements has the variance 1. What are the squared bias and the variance (dividing by 4)? What&rsquo;s the expected squared error on a new measurement?</>}
           read={<>Four predictions stand for &ldquo;many training sets&rdquo;.</>}
           plan={<>The mean of the predictions, its distance from the truth, and the scatter around it.</>}
-          steps={[
-            { math: r`\frac{6 + 9 + 8 + 9}4 = 8, \qquad (8 - 10)^2 = 4`, why: <>On average they&rsquo;re 2 too low.</> },
-            { math: r`\frac{4 + 1 + 0 + 1}4 = 1.5`, why: <>The scatter is measured from 8, not from 10.</> },
-            { math: r`4 + 1.5 + 1 = 6.5`, why: <>The noise comes on top.</> },
+          parts={[
+            {
+              title: <>The squared bias</>,
+              steps: [
+                { do: <>What does the model predict on average?</>, math: r`\frac{6 + 9 + 8 + 9}{4} = \frac{32}{4} = 8` },
+                { do: <>The truth is 10. Square the distance.</>, math: r`(8 - 10)^2 = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The variance</>,
+              steps: [
+                { do: <>Now measure how far each prediction is from their own average, 8, and square that.</>, math: r`(6 - 8)^2 = 4, \qquad (9 - 8)^2 = 1, \qquad (8 - 8)^2 = 0, \qquad (9 - 8)^2 = 1` },
+                { do: <>Take the mean.</>, math: r`\frac{4 + 1 + 0 + 1}{4} = 1.5` },
+              ],
+              so: <>1.5</>,
+            },
+            {
+              title: <>The expected squared error</>,
+              steps: [
+                { do: <>Squared bias, plus variance, plus the variance of the noise.</>, math: r`4 + 1.5 + 1 = 6.5` },
+              ],
+              so: <>6.5</>,
+            },
           ]}
           answer={<>4, 1.5 and 6.5.</>}
           check={<>The squared distances from the truth are 16, 1, 4 and 1, with the mean 5.5. That&rsquo;s <M>{r`4 + 1.5`}</M>. Then add the noise.</>}
@@ -187,10 +207,30 @@ export default function FoldsByHandPage() {
             nested folds, with 4 outer ones. How many models do they train?</>}
           read={<>Three counts. The size of the test set matters for the first one only.</>}
           plan={<>Settings times folds, plus one. Then the same for every outer fold.</>}
-          steps={[
-            { math: r`500 \cdot \tfrac45 = 400`, why: <>The test rows are out of the game, and one of five folds is out in each round.</> },
-            { math: r`12 \cdot 5 + 1 = 61`, why: <>The last one is the winner on all 500 rows.</> },
-            { math: r`4 \cdot 61 = 244`, why: <>Each outer round runs the whole recipe.</> },
+          parts={[
+            {
+              title: <>The rows for each model</>,
+              steps: [
+                { do: <>The test set is put aside.</>, math: r`600 - 100 = 500` },
+                { do: <>With 5 folds, one fold is left out each time, and the model sees the other four.</>, math: r`500 \cdot \frac45 = 400` },
+              ],
+              so: <>400</>,
+            },
+            {
+              title: <>The models in all</>,
+              steps: [
+                { do: <>Every setting is trained once for each fold.</>, math: r`12 \cdot 5 = 60` },
+                { do: <>At the end, the winner is trained once more, on all 500.</>, math: r`60 + 1 = 61` },
+              ],
+              so: <>61</>,
+            },
+            {
+              title: <>With nested folds</>,
+              steps: [
+                { do: <>For each of the 4 outer folds, the whole recipe is run again.</>, math: r`4 \cdot 61 = 244` },
+              ],
+              so: <>244</>,
+            },
           ]}
           answer={<>400 rows, 61 models, and 244 for the nested version.</>}
           check={<>The nested version gives four winners, and they may be different settings. That&rsquo;s fine. It answers &ldquo;how good is this way of choosing?&rdquo;</>}
@@ -206,10 +246,30 @@ export default function FoldsByHandPage() {
           given={<>A line with an intercept was fitted at <M>{r`x = 1, 2, 3, 4, 5`}</M>. Its residuals are 2, −1.4, −1.2, −1.4 and 2. What&rsquo;s the leverage of the first point? How large would its error be if it were left out? What&rsquo;s the mean squared error with leave-one-out?</>}
           read={<>The points themselves aren&rsquo;t given, and you don&rsquo;t need them.</>}
           plan={<>All five leverages from the places on the <M>x</M> axis. Then five divisions.</>}
-          steps={[
-            { math: r`\bar x = 3, \quad S_{xx} = 10, \qquad h = 0.2 + \tfrac{(x - 3)^2}{10} = 0.6,\ 0.3,\ 0.2,\ 0.3,\ 0.6`, why: <>They add up to 2, the number of weights.</> },
-            { math: r`\tfrac2{0.4} = 5, \quad \tfrac{-1.4}{0.7} = -2, \quad \tfrac{-1.2}{0.8} = -1.5, \quad -2, \quad 5`, why: <>The outer points grow most.</> },
-            { math: r`\tfrac15(25 + 4 + 2.25 + 4 + 25) = 12.05`, why: <>Square and average.</> },
+          parts={[
+            {
+              title: <>The leverage of the first point</>,
+              steps: [
+                { do: <>The leverage only depends on where the points stand on the <M>{r`x`}</M> axis.</>, math: r`\bar x = 3, \qquad S_{xx} = 4 + 1 + 0 + 1 + 4 = 10` },
+                { do: <>For the first point, <M>{r`x = 1`}</M>.</>, math: r`h = \frac1n + \frac{(x - \bar x)^2}{S_{xx}} = \frac15 + \frac{4}{10} = 0.6` },
+              ],
+              so: <>0.6</>,
+            },
+            {
+              title: <>Its error if it’s left out</>,
+              steps: [
+                { do: <>Divide its residual by 1 minus its leverage. That’s exact, and you don’t have to fit again.</>, math: r`\frac{2}{1 - 0.6} = \frac{2}{0.4} = 5` },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>Leave-one-out for all five</>,
+              steps: [
+                { do: <>Do the same for every point.</>, math: r`\begin{array}{c|ccccc} x & 1 & 2 & 3 & 4 & 5 \\ \hline \text{residual} & 2 & -1.4 & -1.2 & -1.4 & 2 \\ \text{leverage} & 0.6 & 0.3 & 0.2 & 0.3 & 0.6 \\ \text{error if left out} & 5 & -2 & -1.5 & -2 & 5 \end{array}` },
+                { do: <>Square the last row and take the mean.</>, math: r`\frac{25 + 4 + 2.25 + 4 + 25}{5} = \frac{60.25}{5} = 12.05` },
+              ],
+              so: <>12.05</>,
+            },
           ]}
           answer={<>0.6, then 5, and 12.05.</>}
           check={<>On the training rows it&rsquo;s <M>{r`\tfrac15(4 + 1.96 + 1.44 + 1.96 + 4) = 2.672`}</M>. With two weights for five points, the training error was far too flattering.</>}
@@ -225,10 +285,30 @@ export default function FoldsByHandPage() {
           given={<>A model has the squared bias 1 and the variance 6, and the noise is 2. What&rsquo;s its expected squared error? What is it for the average of 3 such models, trained on separate data? How many would you have to average for an error of at most 3.5?</>}
           read={<>Independent models, so the variance is divided by their number.</>}
           plan={<>Add up the three parts. For the last question, solve for the number of models.</>}
-          steps={[
-            { math: r`1 + 6 + 2 = 9`, why: <>One model.</> },
-            { math: r`1 + \tfrac63 + 2 = 5`, why: <>The bias of an average is the average of the biases, so it stays. So does the noise.</> },
-            { math: r`3 + \tfrac6m \le 3.5 \;\Rightarrow\; m \ge 12`, why: <>Only half a point is left for the variance.</> },
+          parts={[
+            {
+              title: <>One model</>,
+              steps: [
+                { do: <>Add up the three parts: squared bias, variance and noise.</>, math: r`1 + 6 + 2 = 9` },
+              ],
+              so: <>9</>,
+            },
+            {
+              title: <>The average of 3</>,
+              steps: [
+                { do: <>If the models are independent, averaging divides the variance by their number. The bias and the noise stay.</>, math: r`1 + \frac63 + 2 = 5` },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>How many for 3.5?</>,
+              steps: [
+                { do: <>Write down the error for <M>{r`m`}</M> models.</>, math: r`1 + \frac6m + 2 \le 3.5` },
+                { do: <>Take away the 3.</>, math: r`\frac6m \le 0.5` },
+                { do: <>Multiply by <M>{r`m`}</M> and divide by 0.5.</>, math: r`m \ge \frac{6}{0.5} = 12` },
+              ],
+              so: <>12</>,
+            },
           ]}
           answer={<>9, 5 and 12 models.</>}
           check={<>With endlessly many it would be 3. The first three models brought 4 points, the next nine only 1.5.</>}

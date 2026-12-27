@@ -133,10 +133,13 @@ export default function QuantifiersPage() {
           </p>
         </Callout>
 
+        <p>
+          Two programs. The first goes through all 16 grids for two people, and counts how often each order of the quantifiers is true. The second makes two sentences equal by filling in their variables.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeUnify} />
         <CodeOutput>{outUnify}</CodeOutput>
         <p>
-          The first part tries every grid for two people. The second unifies. A variable starts with a question mark, and <code>(&quot;boss&quot;, &quot;?x&quot;)</code> stands for boss(x).
+          9 grids have a mark in every row, and only 7 have a full column. Those 7 are among the 9, so one order implies the other and not the other way round. In the second part, a variable starts with a question mark, and <code>{"(\"boss\", \"?x\")"}</code> stands for boss(x). The last pair fails because <M>{r`y`}</M> would have to be its own boss.
         </p>
 
         <h2>Four worked examples</h2>
@@ -153,10 +156,10 @@ export default function QuantifiersPage() {
           read={<>Four sentences about the same relation. They differ in order, in the side, and in one extra condition.</>}
           plan={<>For each, find a choice that always wins, for you or for the opponent.</>}
           steps={[
-            { math: r`y = x`, why: <>Whatever <M>x</M> the opponent picks, you answer with the same number. Every number divides itself. True.</> },
-            { math: r`x = 1`, why: <>You start, and 1 divides everything. True.</> },
-            { math: r`y = 12\,?`, why: <>You&rsquo;d need a number that 1, 2, 3 and 4 all divide. 12 would do, but it isn&rsquo;t in this world. Pick 4, and the opponent answers with 3. False.</> },
-            { math: r`x = 3`, why: <>Now your answer must be a different number. The opponent picks 3, and the next multiple is 6. False.</> },
+            { do: <><strong><Fo>{"all x some y D(x, y)"}</Fo></strong> Whatever number somebody gives you, you have to find one that it divides. Take the same number: every number divides itself.</>, why: <>True: 1</> },
+            { do: <><strong><Fo>{"some x all y D(x, y)"}</Fo></strong> You need one number that divides all four. Take 1.</>, why: <>True: 1</> },
+            { do: <><strong><Fo>{"some y all x D(x, y)"}</Fo></strong> You need one number that all four divide. 4 is no good, because 3 doesn’t divide it. 1, 2 and 3 are no good either, because 4 doesn’t divide them. (12 would work, but it isn’t in this world.)</>, why: <>False: 0</> },
+            { do: <><strong><Fo>{"all x some y (D(x, y) & x != y)"}</Fo></strong> Now the number you find has to be a different one. For 3 the next multiple is 6, and that isn’t in this world.</>, why: <>False: 0</> },
           ]}
           answer={<>1, 1, 0 and 0.</>}
           check={<>Draw the grid: the row of 1 is full, every row has its diagonal mark, no column is full, and the row of 3 has nothing but its diagonal mark.</>}
@@ -175,11 +178,26 @@ export default function QuantifiersPage() {
           </>}
           read={<>All, then some, then none. Three quantifiers to turn round.</>}
           plan={<>Write the formula, then move the &ldquo;not&rdquo; inwards.</>}
-          steps={[
-            { math: r`\forall x\,(\text{Student}(x) \to \exists y\,(\text{Read}(x, y) \land \forall z\,(\text{Teacher}(z) \to \neg\text{Read}(z, y))))`, why: <>The sentence itself.</> },
-            { math: r`\exists x\,(\text{Student}(x) \land \neg\exists y\,(\ldots))`, why: <>&ldquo;All&rdquo; turns into &ldquo;some&rdquo;, and the arrow into an &ldquo;and&rdquo;.</> },
-            { math: r`\exists x\,(\text{Student}(x) \land \forall y\,(\text{Read}(x, y) \to \exists z\,(\text{Teacher}(z) \land \text{Read}(z, y))))`, why: <>In words: there&rsquo;s a student whose books have all been read by some teacher too.</> },
-            { why: <>Ana has book 2 for herself. Ben&rsquo;s only book, 1, has been read by Dia. So have both of Cem&rsquo;s, 3 and 4. Ben and Cem are such students.</> },
+          parts={[
+            {
+              title: <>The opposite</>,
+              steps: [
+                { do: <>Write the sentence as a formula. For every student there’s a book they’ve read, and which no teacher has read.</>, math: r`\forall x\,(\text{Student}(x) \to \exists y\,(\text{Read}(x, y) \land \forall z\,(\text{Teacher}(z) \to \neg\text{Read}(z, y))))` },
+                { do: <>Put a “not” in front, and push it in. “All” becomes “some”, and the arrow becomes “and”.</>, math: r`\exists x\,(\text{Student}(x) \land \neg\exists y\,(\dots))` },
+                { do: <>Push it on. “Some” becomes “all”, and what’s inside turns round as well.</>, math: r`\exists x\,(\text{Student}(x) \land \forall y\,(\text{Read}(x, y) \to \exists z\,(\text{Teacher}(z) \land \text{Read}(z, y))))` },
+              ],
+              so: <>In words: there’s a student whose books have all been read by a teacher too.</>,
+            },
+            {
+              title: <>Which students show it?</>,
+              steps: [
+                { do: <>Dia has read the books 1, 3 and 4. Go through the students.</> },
+                { do: <>Ana has read 1 and 2. Nobody but Ana has read 2, so Ana isn’t one.</> },
+                { do: <>Ben has read only 1. Dia has read it too. Ben is one.</> },
+                { do: <>Cem has read 3 and 4. Dia has read both. Cem is one.</> },
+              ],
+              so: <>2 students: Ben and Cem</>,
+            },
           ]}
           answer={<>2 students, Ben and Cem.</>}
           check={<>Ask Ana, Ben and Cem the original question: &ldquo;do you have a book that Dia hasn&rsquo;t read?&rdquo; Yes, no, no.</>}
@@ -195,10 +213,30 @@ export default function QuantifiersPage() {
           given={<>Two people, so a grid with 2 rows and 2 columns, and 16 ways to fill it. For how many is <Fo>{"all x some y L(x, y)"}</Fo> true? For how many <Fo>{"some y all x L(x, y)"}</Fo>? And how many grids tell the two apart?</>}
           read={<>A mark in every row, and a full column.</>}
           plan={<>The rows don&rsquo;t influence each other, so multiply. For &ldquo;some column is full&rdquo;, count the grids in which none is.</>}
-          steps={[
-            { math: r`3 \cdot 3 = 9`, why: <>A row of two has 4 fillings, and 3 of them have a mark.</> },
-            { math: r`16 - 3 \cdot 3 = 7`, why: <>No column is full if each has a gap. That&rsquo;s again 3 fillings for each of the two.</> },
-            { math: r`9 - 7 = 2`, why: <>The second implies the first, so its 7 grids are among the 9.</> },
+          parts={[
+            {
+              title: <>A mark in every row</>,
+              steps: [
+                { do: <>Take one row. It has two cells, so there are 4 ways to fill it. One of them has no mark, and 3 have at least one.</> },
+                { do: <>The two rows don’t affect each other. So multiply.</>, math: r`3 \cdot 3 = 9` },
+              ],
+              so: <>9</>,
+            },
+            {
+              title: <>A full column</>,
+              steps: [
+                { do: <>Count the opposite: no column is full. Then each column has a gap. Of its 4 fillings, 3 have one.</>, math: r`3 \cdot 3 = 9` },
+                { do: <>Take that away from all 16 grids.</>, math: r`16 - 9 = 7` },
+              ],
+              so: <>7</>,
+            },
+            {
+              title: <>Grids that tell them apart</>,
+              steps: [
+                { do: <>A full column puts a mark in every row. So the 7 are among the 9.</>, math: r`9 - 7 = 2` },
+              ],
+              so: <>2</>,
+            },
           ]}
           answer={<>9, 7 and 2.</>}
           check={<>The two grids are the diagonals: each likes only themselves, or each likes only the other one. Every row has a mark, and no column is full.</>}
@@ -215,12 +253,12 @@ export default function QuantifiersPage() {
           read={<>Two sentences that we know, and one to be proved.</>}
           plan={<>Turn each into clauses, with a Skolem constant for the old dog. Add the opposite of the goal, and look for the empty clause.</>}
           steps={[
-            { math: r`\{\neg\text{Dog}(x), \text{Barks}(x)\}`, why: <>From <Fo>{"all x (Dog(x) -> Barks(x))"}</Fo>.</> },
-            { math: r`\{\text{Dog}(c)\},\quad \{\text{Old}(c)\}`, why: <>From <Fo>{"some x (Dog(x) & Old(x))"}</Fo>. The old dog is called <M>c</M>, in both clauses.</> },
-            { math: r`\{\neg\text{Old}(z), \neg\text{Barks}(z)\}`, why: <>The opposite of <Fo>{"some x (Old(x) & Barks(x))"}</Fo>. The &ldquo;some&rdquo; became an &ldquo;all&rdquo;, so there&rsquo;s a variable here, not a constant.</> },
-            { math: r`\{\text{Barks}(c)\}`, why: <>Step 1, from the first two, with <M>c</M> for <M>x</M>.</> },
-            { math: r`\{\neg\text{Old}(c)\}`, why: <>Step 2, with the last clause and <M>c</M> for <M>z</M>.</> },
-            { math: r`\square`, why: <>Step 3, with <Fo>{"Old(c)"}</Fo>. The opposite of the goal is impossible, so the goal follows.</> },
+            { do: <>Turn both sentences into clauses. “All dogs bark” is <Fo>{"all x (Dog(x) -> Barks(x))"}</Fo>. An arrow is “not the left side, or the right side”.</>, math: r`\text{(1)}\quad \neg\text{Dog}(x) \lor \text{Barks}(x)` },
+            { do: <>“There’s an old dog” is <Fo>{"some x (Dog(x) & Old(x))"}</Fo>. Give that dog a new name, <M>{r`c`}</M>. Then two things are true of it.</>, math: r`\begin{aligned}\text{(2)}&\quad \text{Dog}(c)\\ \text{(3)}&\quad \text{Old}(c)\end{aligned}` },
+            { do: <>The goal, “something old barks”, is <Fo>{"some x (Old(x) & Barks(x))"}</Fo>. Take the opposite: everything is either not old, or doesn’t bark.</>, math: r`\text{(4)}\quad \neg\text{Old}(z) \lor \neg\text{Barks}(z)`, why: <>4 clauses</> },
+            { do: <><strong>Step 1.</strong> Put <M>{r`c`}</M> for <M>{r`x`}</M> in (1). Then Dog(c) and its opposite cancel, with (2).</>, math: r`\text{(5)}\quad \text{Barks}(c)` },
+            { do: <><strong>Step 2.</strong> Put <M>{r`c`}</M> for <M>{r`z`}</M> in (4). Then Barks(c) cancels, with (5).</>, math: r`\text{(6)}\quad \neg\text{Old}(c)` },
+            { do: <><strong>Step 3.</strong> (6) and (3) cancel, and nothing is left.</>, math: r`\square`, why: <>The opposite of the goal is impossible. So the goal follows, after 3 steps.</> },
           ]}
           answer={<>4 clauses and 3 steps.</>}
           check={<>Each step uses up one more clause. With four of them, all needed, you can&rsquo;t do it in fewer than three.</>}
@@ -257,55 +295,74 @@ export default function QuantifiersPage() {
 
 const codeUnify = `from itertools import product
 
-people = range(2)
-cells = list(product(people, repeat=2))
-rows = columns = both = 0
-for marks in product((False, True), repeat=len(cells)):
-    L = dict(zip(cells, marks))
-    every_row = all(any(L[x, y] for y in people) for x in people)          # all x, some y
-    full_column = any(all(L[x, y] for x in people) for y in people)        # some y, all x
-    rows, columns, both = rows + every_row, columns + full_column, both + (every_row and full_column)
-print("a mark in every row:", rows, " a full column:", columns, " both:", both)
+# does a love a? does a love b? does b love a? does b love b?
+every_row = 0
+full_column = 0
+both = 0
+for aa, ab, ba, bb in product([False, True], repeat=4):
+    row = (aa or ab) and (ba or bb)           # all x, some y: everybody loves somebody
+    column = (aa and ba) or (ab and bb)       # some y, all x: one is loved by all
+    every_row = every_row + row
+    full_column = full_column + column
+    both = both + (row and column)
+print("grids with a mark in every row:", every_row)
+print("grids with a full column:      ", full_column)
+print("grids with both:               ", both)
 
-is_var = lambda t: isinstance(t, str) and t[0] == "?"
+def is_variable(t):
+    return isinstance(t, str) and t.startswith("?")
 
-def put(t, found):
+def fill_in(t, found):
     "replace every variable by what we've found for it"
     if isinstance(t, tuple):
-        return tuple(put(part, found) for part in t)
-    return put(found[t], found) if t in found else t
+        return tuple(fill_in(part, found) for part in t)
+    if t in found:
+        return fill_in(found[t], found)
+    return t
 
-def inside(v, t):
-    return v == t or isinstance(t, tuple) and any(inside(v, part) for part in t)
+def appears_in(variable, t):
+    if isinstance(t, tuple):
+        return any(appears_in(variable, part) for part in t)
+    return variable == t
 
-def unify(a, b, found={}):
-    a, b = put(a, found), put(b, found)
+def unify(a, b, found):
+    "what must the variables be, so that a and b are equal? None if nothing works"
+    a = fill_in(a, found)
+    b = fill_in(b, found)
     if a == b:
         return found
-    if is_var(b) and not is_var(a):
-        a, b = b, a
-    if is_var(a):
-        return None if inside(a, b) else {**found, a: b}
+    if is_variable(b) and not is_variable(a):
+        a, b = b, a                               # put the variable first
+    if is_variable(a):
+        if appears_in(a, b):
+            return None                           # x can't be boss(x)
+        return {**found, a: b}                    # write down what it stands for
     if isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b):
-        for s, t in zip(a, b):
-            found = unify(s, t, found)
+        for part_a, part_b in zip(a, b):          # go through both, place by place
+            found = unify(part_a, part_b, found)
             if found is None:
                 return None
         return found
-    return None                                                            # two different names
+    return None                                   # two different names
 
-def show(t):
-    return t if isinstance(t, str) else t[0] + "(" + ", ".join(map(show, t[1:])) + ")"
+def write(t):
+    if isinstance(t, str):
+        return t
+    return t[0] + "(" + ", ".join(write(part) for part in t[1:]) + ")"
 
-pairs = [(("Gives", "?x", "pen", "?y"), ("Gives", "eva", "?z", ("boss", "?x"))),
-         (("Helps", "?x", "tom"), ("Helps", "?y", "?y")),
-         (("Helps", "eva", "?x"), ("Helps", "tom", "?y")),
-         (("Helps", "?x", "?x"), ("Helps", "?y", ("boss", "?y")))]
-for a, b in pairs:
-    found = unify(a, b)
-    print(show(a), "and", show(b), "->", "no way" if found is None else show(put(a, found)))`;
+def try_it(a, b):
+    found = unify(a, b, {})
+    result = "no way" if found is None else write(fill_in(a, found))
+    print(write(a), "and", write(b), "->", result)
 
-const outUnify = `a mark in every row: 9  a full column: 7  both: 7
+try_it(("Gives", "?x", "pen", "?y"), ("Gives", "eva", "?z", ("boss", "?x")))
+try_it(("Helps", "?x", "tom"), ("Helps", "?y", "?y"))
+try_it(("Helps", "eva", "?x"), ("Helps", "tom", "?y"))
+try_it(("Helps", "?x", "?x"), ("Helps", "?y", ("boss", "?y")))`;
+
+const outUnify = `grids with a mark in every row: 9
+grids with a full column:       7
+grids with both:                7
 Gives(?x, pen, ?y) and Gives(eva, ?z, boss(?x)) -> Gives(eva, pen, boss(eva))
 Helps(?x, tom) and Helps(?y, ?y) -> Helps(tom, tom)
 Helps(eva, ?x) and Helps(tom, ?y) -> no way

@@ -5,12 +5,14 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { Fds, RowTable, Tables } from "@/components/dbDraw";
 import { ClosureLab } from "@/components/labs/ClosureLab";
 import { DEPEND_SETUP } from "@/lib/runtimeSetup";
 import { DEPENDENCY_PROBLEMS } from "@/content/databases/dependencies";
 
+const r = String.raw;
 export const metadata = {
   title: "Functional dependencies — Manifold",
   description:
@@ -188,11 +190,26 @@ export default function DependenciesPage() {
           }
           read={<>A dependency holds unless some pair of rows breaks it.</>}
           plan={<>For each left side, find the values that repeat. Only those rows matter. Then use the rules above, so that you don&rsquo;t test what you know already.</>}
-          steps={[
-            { why: <>Left side A: only 1 repeats. Those two rows have x and x, but 7 and 8. So A → B holds and A → C doesn&rsquo;t.</> },
-            { why: <>Left side B: x repeats with 7 and 8, so B → C fails. y repeats with 2 and 3, so B → A fails.</> },
-            { why: <>Left side C: 7 repeats with 1 and 2, and with x and y. C → A and C → B fail. That leaves 1 of the six.</> },
-            { why: <>AC → B holds, because A → B does. BC never repeats: x7, x8, y7, y9, z9. So BC → A holds. AB repeats as 1x with 7 and 8, so AB → C fails. That&rsquo;s 2 of the three.</> },
+          parts={[
+            {
+              title: <>One column on the left</>,
+              steps: [
+                { do: <>A dependency is broken by two rows that agree on the left side and differ on the right side. So look for repeats on the left.</> },
+                { do: <><strong>A on the left.</strong> Only the value 1 repeats, in rows 1 and 2. They’re <code>1 x 7</code> and <code>1 x 8</code>. B agrees and C doesn’t.</>, why: <>A → B holds. A → C fails.</> },
+                { do: <><strong>B on the left.</strong> x repeats in rows 1 and 2, with 7 and 8 in C. So B → C fails. y repeats in rows 3 and 4, with 2 and 3 in A.</>, why: <>B → A and B → C both fail.</> },
+                { do: <><strong>C on the left.</strong> 7 repeats in rows 1 and 3. They’re <code>1 x 7</code> and <code>2 y 7</code>, so they differ in A and in B.</>, why: <>C → A and C → B both fail.</> },
+              ],
+              so: <>1 of the six</>,
+            },
+            {
+              title: <>Two columns on the left</>,
+              steps: [
+                { do: <><strong>AB → C.</strong> Rows 1 and 2 agree on 1x, and have 7 and 8. It fails.</> },
+                { do: <><strong>AC → B.</strong> You know already that A alone gives B. With C on top it still does. It holds.</> },
+                { do: <><strong>BC → A.</strong> Write down the pairs: x7, x8, y7, y9, z9. No pair repeats, so nothing can break it. It holds.</> },
+              ],
+              so: <>2 of the three</>,
+            },
           ]}
           answer={<>1 and 2.</>}
           check={<>The two pairs that work, AC and BC, have no repeat at all. So in these rows they&rsquo;re keys.</>}
@@ -213,11 +230,27 @@ export default function DependenciesPage() {
           }
           read={<>Six small tests. If the answers are 3 and 3, the sets are equivalent.</>}
           plan={<>Combining rules until they look alike is slow, and you never know when to give up. A closure ends by itself.</>}
-          steps={[
-            { why: <>Under the first set: <code>A⁺ = AB</code>, so A → B follows. <code>(AC)⁺</code>: A gives B, then BC gives D. So AC → D follows.</> },
-            { why: <><code>D⁺</code>: D gives A, and A gives B. So D → AB follows. All 3.</> },
-            { why: <>Under the second set: A → B is there, and D → AB contains D → A. Two follow.</> },
-            { why: <><code>(BC)⁺</code> under the second set: no rule starts with B, C or BC alone. It stays BC, and D isn&rsquo;t in it. So BC → D doesn&rsquo;t follow, and that makes 2.</> },
+          parts={[
+            {
+              title: <>Does the second set follow from the first?</>,
+              steps: [
+                { do: <>For each rule of the second set, take its left side, and collect everything that the <em>first</em> set gives you.</> },
+                { do: <><strong>A → B.</strong> That’s in the first set already.</> },
+                { do: <><strong>AC → D.</strong> Start with A and C. A gives B. Now you have B and C, and BC gives D.</>, why: <>D is in it, so the rule follows.</> },
+                { do: <><strong>D → AB.</strong> Start with D. D gives A, and A gives B.</>, why: <>A and B are in it, so the rule follows.</> },
+              ],
+              so: <>All 3</>,
+            },
+            {
+              title: <>Does the first set follow from the second?</>,
+              steps: [
+                { do: <>Now use the <em>second</em> set to collect.</> },
+                { do: <><strong>A → B.</strong> It’s there already.</> },
+                { do: <><strong>D → A.</strong> D gives AB, and A is part of that.</> },
+                { do: <><strong>BC → D.</strong> Start with B and C. Which rule can you use? Their left sides are A, AC and D, and you have neither A nor D. So nothing is added.</>, why: <>D isn’t in it, so this rule doesn’t follow.</> },
+              ],
+              so: <>2 of the 3</>,
+            },
           ]}
           answer={<>3 and 2, so they aren&rsquo;t equivalent. The first set says more.</>}
           check={<>Two rows that agree on B and C only: they obey the whole second set, since each of its left sides has an A or a D. And they break BC → D.</>}
@@ -239,11 +272,14 @@ export default function DependenciesPage() {
           read={<>An equivalent set with nothing to spare, and right sides of one column.</>}
           plan={<>Three passes, always in the same order. In the second use all the rules, in the third all but the one you test.</>}
           steps={[
-            { why: <>Split: A → BC becomes A → B and A → C. Six rules now.</> },
-            { why: <>Trim AB → D: <code>A⁺</code> has B, and then D. So it&rsquo;s A → D. Trim AC → E: <code>A⁺</code> has C and D, so also E. It becomes A → E.</> },
-            { why: <>CD → E stays: C gives nothing new alone, and neither does D.</> },
-            { why: <>Drop A → C: A gives B, and B gives C. Drop A → E: A gives C and D, and CD gives E.</> },
-            { why: <>None of the others can go. What&rsquo;s left: <Fds>{"A -> B, B -> C, A -> D, CD -> E"}</Fds>.</> },
+            { do: <><strong>Split the right sides.</strong> A → BC becomes two rules, A → B and A → C. Now there are six:</>, why: <><Fds block>{"A -> B, A -> C, B -> C, AB -> D, CD -> E, AC -> E"}</Fds></> },
+            { do: <><strong>Trim the left sides.</strong> Does <code>{"AB -> D"}</code> need the B? A alone gives B. So with A you have A and B, and they give D.</>, why: <>No. The rule becomes A → D.</> },
+            { do: <>Does <code>{"AC -> E"}</code> need the C? A alone gives B, C and D by now, and CD gives E.</>, why: <>No. The rule becomes A → E.</> },
+            { do: <>Does <code>{"CD -> E"}</code> need both? C alone gives nothing new, and D alone gives nothing either.</>, why: <>Yes. It stays.</> },
+            { do: <><strong>Drop what the others can do.</strong> Leave out A → C. A gives B, and B gives C. So you still get C.</>, why: <>A → C can go.</> },
+            { do: <>Leave out A → E. A gives B, C and D, and CD gives E. So you still get E.</>, why: <>A → E can go.</> },
+            { do: <>Try the others in the same way: without them, their right side is lost. So they stay.</>, why: <><Fds block>{"A -> B, B -> C, A -> D, CD -> E"}</Fds></> },
+            { do: <>Count the letters on the left.</>, math: r`1 + 1 + 1 + 2 = 5` },
           ]}
           answer={<>4 rules, and <code>1 + 1 + 1 + 2 = 5</code> letters on the left.</>}
           check={<>Under the small set <code>A⁺ = ABCDE</code>, which gives back every rule that starts with A. B → C and CD → E are still there.</>}
@@ -264,11 +300,26 @@ export default function DependenciesPage() {
           }
           read={<>For each of the 7 possible left sides, count the right sides that fit into its closure.</>}
           plan={<>Many left sides share a closure. So work out the closures first, and count each kind once.</>}
-          steps={[
-            { why: <>The 4 sets with an A have the closure ABC. B and BC have the closure BC. C has the closure C.</> },
-            { why: <>A set of 3, 2 or 1 columns has 7, 3 or 1 subsets that aren&rsquo;t empty. So <code>4 × 7 + 2 × 3 + 1 × 1 = 35</code>.</> },
-            { why: <>Trivial means that Y is part of X. Three left sides have one column, three have two, one has three: <code>3 × 1 + 3 × 3 + 1 × 7 = 19</code>.</> },
-            { why: <><code>35 − 19 = 16</code>.</> },
+          parts={[
+            {
+              title: <>All dependencies that follow</>,
+              steps: [
+                { do: <>X → Y follows exactly if Y lies in the closure of X. So find the closure of each of the 7 possible left sides.</> },
+                { do: <>A gives B, and B gives C. So everything with an A in it reaches all three columns: A, AB, AC and ABC.</> },
+                { do: <>B gives C. So B and BC reach BC. And C alone reaches only C.</> },
+                { do: <>How many choices for Y does each closure leave? A set of <M>{r`n`}</M> columns has <M>{r`2^n - 1`}</M> parts that aren’t empty.</>, math: r`2^3 - 1 = 7, \qquad 2^2 - 1 = 3, \qquad 2^1 - 1 = 1` },
+                { do: <>Multiply each by the number of left sides, and add.</>, math: r`4 \cdot 7 + 2 \cdot 3 + 1 \cdot 1 = 28 + 6 + 1 = 35` },
+              ],
+              so: <>35</>,
+            },
+            {
+              title: <>Those that aren’t trivial</>,
+              steps: [
+                { do: <>Trivial means that Y is part of X itself. Count these: 3 left sides have one column, 3 have two, and 1 has three.</>, math: r`3 \cdot 1 + 3 \cdot 3 + 1 \cdot 7 = 3 + 9 + 7 = 19` },
+                { do: <>Take them away.</>, math: r`35 - 19 = 16` },
+              ],
+              so: <>16</>,
+            },
           ]}
           answer={<>35, and 16 of them aren&rsquo;t trivial.</>}
           check={<>There are <code>7 × 7 = 49</code> candidates. The 14 that don&rsquo;t follow are 4 for B, 4 for BC and 6 for C.</>}

@@ -12,6 +12,7 @@ import SamplingLab from "@/components/labs/SamplingLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { SAMPLING_PROBLEMS } from "@/content/inference/sampling";
 
+const r = String.raw;
 export const metadata = {
   title: "Every score is a sample — Manifold",
   description:
@@ -251,15 +252,22 @@ export default function EveryScoreIsASamplePage() {
           plan={<>Plug into <M>{String.raw`\sqrt{p(1-p)/n}`}</M> with the true <M>p</M>, since it is given, then
             divide the gap by the standard error. <em>The alternative</em>, working in counts, gives the same
             answer and makes a good check: 400 cases at 0.9 is 360 right on average.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\mathrm{SE} = \sqrt{\frac{0.9 \times 0.1}{400}} = \frac{\sqrt{0.09}}{\sqrt{400}} = \frac{0.3}{20} = 0.015`,
-              why: <>Splitting the root over the fraction keeps it mental: 0.09 and 400 are both perfect squares.</>,
+              title: <>The standard error</>,
+              steps: [
+                { do: <>Put the true accuracy and the number of cases into the formula.</>, math: r`\text{SE} = \sqrt{\frac{0.9 \cdot 0.1}{400}}` },
+                { do: <>Take the root above and below.</>, math: r`\frac{\sqrt{0.09}}{\sqrt{400}} = \frac{0.3}{20} = 0.015` },
+              ],
+              so: <>0.015</>,
             },
             {
-              math: String.raw`\frac{0.93 - 0.90}{0.015} = \frac{0.03}{0.015} = 2`,
-              why: <>The gap, measured in standard errors. This number, a distance in SEs, is the currency of every
-                test in chapter 4.</>,
+              title: <>How far away is 0.93?</>,
+              steps: [
+                { do: <>Find the gap.</>, math: r`0.93 - 0.90 = 0.03` },
+                { do: <>Measure it in standard errors: divide.</>, math: r`\frac{0.03}{0.015} = 2` },
+              ],
+              so: <>2 standard errors</>,
             },
           ]}
           answer={<>The standard error is 0.015, and 0.93 sits 2 standard errors above the truth.</>}
@@ -286,16 +294,11 @@ export default function EveryScoreIsASamplePage() {
             times 0.005, so use 3.3 times the cases. That treats the standard error as if it fell like{" "}
             <M>{String.raw`1/n`}</M>. It falls like <M>{String.raw`1/\sqrt{n}`}</M>, so the factor has to be squared.</>}
           steps={[
-            {
-              math: String.raw`\frac{p(1-p)}{n} = 0.005^2 \;\Longrightarrow\; n = \frac{0.84 \times 0.16}{0.000025} = \frac{0.1344}{0.000025} = 5376`,
-              why: <>Squaring first is the whole trick: an equation in <M>{String.raw`\sqrt n`}</M> becomes one in{" "}
-                <M>n</M>.</>,
-            },
-            {
-              math: String.raw`500 \times \left(\frac{0.016395}{0.005}\right)^{2} = 500 \times 10.75 = 5376`,
-              why: <>The same answer by scaling from where you are. The standard error has to shrink by 3.28, so
-                the test set has to grow by <M>{String.raw`3.28^2 = 10.75`}</M>.</>,
-            },
+            { do: <>The standard error should be 0.005. Write that down as an equation for <M>{r`n`}</M>.</>, math: r`\sqrt{\frac{0.84 \cdot 0.16}{n}} = 0.005` },
+            { do: <>Square both sides, and the root is gone.</>, math: r`\frac{0.84 \cdot 0.16}{n} = 0.005^2 = 0.000025` },
+            { do: <>Multiply by <M>{r`n`}</M>, and divide by 0.000025.</>, math: r`n = \frac{0.1344}{0.000025} = 5376` },
+            { do: <>You can also start from where you are. The standard error has to become 3.28 times smaller.</>, math: r`\frac{0.016395}{0.005} \approx 3.28` },
+            { do: <>It falls with the <em>root</em> of <M>{r`n`}</M>. So <M>{r`n`}</M> has to grow by the square of that.</>, math: r`500 \cdot \left(\frac{0.016395}{0.005}\right)^2 = 5376`, why: <>The same number, on another way.</> },
           ]}
           answer={<>5,376 test cases, more than ten times the current 500.</>}
           check={<>Back-substitute the rounded answer: <M>{String.raw`\sqrt{0.1344/5376} = \sqrt{0.000025} = 0.005`}</M>{" "}
@@ -322,19 +325,28 @@ export default function EveryScoreIsASamplePage() {
             a test set this large because <M>{String.raw`p(1-p)`}</M> barely moves near 0.83. Then multiply by{" "}
             <M>n</M> to turn a fraction into a count of threads, which is often the more honest unit to think
             in.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\hat p = \frac{3311}{3966} = 0.83485`,
-              why: <>The score, to more digits than it deserves, so that rounding happens once, at the end.</>,
+              title: <>The standard error</>,
+              steps: [
+                { do: <>Find the score first.</>, math: r`\hat p = \frac{3311}{3966} = 0.83485` },
+                { do: <>You don’t know the true accuracy. So use the score in its place.</>, math: r`\sqrt{\frac{0.83485 \cdot 0.16515}{3966}} = 0.0059` },
+              ],
+              so: <>0.0059</>,
             },
             {
-              math: String.raw`\widehat{\mathrm{SE}} = \sqrt{\frac{0.83485 \times 0.16515}{3966}} = \sqrt{0.00003476} = 0.0059`,
-              why: <>The plug-in standard error.</>,
+              title: <>In threads</>,
+              steps: [
+                { do: <>Multiply by the number of threads. (Take the root’s exact value, 0.005896.)</>, math: r`0.005896 \cdot 3966 = 23.4`, why: <>Another random set of 3,966 threads would typically give a count about 23 away from 3,311.</> },
+              ],
+              so: <>About 23 threads</>,
             },
             {
-              math: String.raw`0.0059 \times 3966 = \sqrt{3966 \times 0.83485 \times 0.16515} = 23.4 \text{ threads}`,
-              why: <>The same spread on the count scale. A different random sample of 3,966 new threads would
-                typically give a count about 23 threads away from 3,311.</>,
+              title: <>How to report it</>,
+              steps: [
+                { do: <>The standard error already changes the third decimal. So a fourth one means nothing.</> },
+              ],
+              so: <>0.835 ± 0.006, or just “about 83.5%”</>,
             },
           ]}
           answer={<>The standard error is about 0.006, or 23 threads. Report the score as 0.835 ± 0.006, or just
@@ -363,21 +375,23 @@ export default function EveryScoreIsASamplePage() {
             <em>The slow alternative</em> is to tabulate the required <M>n</M> at <M>p</M> = 0.5, 0.6, 0.7, … and
             take the biggest. It works, but it hides the reason, and the reason is what makes the second part
             immediate.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`p(1-p) = \tfrac14 - \left(p - \tfrac12\right)^2 \;\le\; \tfrac14`,
-              why: <>Completing the square shows the product is a downward parabola with its top at{" "}
-                <M>{String.raw`p = 1/2`}</M>, where it equals 1/4. No calculus needed.</>,
+              title: <>Whatever the accuracy will be</>,
+              steps: [
+                { do: <>The formula has <M>{r`p(1 - p)`}</M> in it. Find out how large that can get. Try a few values.</>, math: r`\begin{array}{c|ccccc} p & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 \\ \hline p(1 - p) & 0.25 & 0.24 & 0.21 & 0.16 & 0.09 \end{array}`, why: <>It’s largest at one half, where it’s 0.25. The farther away, the smaller.</> },
+                { do: <>Use the worst case, and ask for a standard error of at most 0.01.</>, math: r`\sqrt{\frac{0.25}{n}} \le 0.01` },
+                { do: <>Square, and solve for <M>{r`n`}</M>.</>, math: r`n \ge \frac{0.25}{0.01^2} = 2500` },
+              ],
+              so: <>2,500 cases</>,
             },
             {
-              math: String.raw`\frac{1/4}{n} \le 0.01^2 \;\Longrightarrow\; n \ge \frac{1}{4 \times 0.0001} = 2500`,
-              why: <>Sized for the worst case, so it holds for every accuracy.</>,
-            },
-            {
-              math: String.raw`p \in [0.9, 1] \;\Rightarrow\; p(1-p) \le 0.9 \times 0.1 = 0.09, \quad n \ge \frac{0.09}{0.0001} = 900`,
-              why: <>On <M>{String.raw`[0.9, 1]`}</M> the parabola is falling, so its largest value is at the left end,
-                0.9. The form from the first step makes that visible: the further <M>p</M> is from 1/2, the smaller
-                the product.</>,
+              title: <>If it’s at least 0.9</>,
+              steps: [
+                { do: <>From 0.9 on, <M>{r`p(1 - p)`}</M> only gets smaller. So the worst case is 0.9 itself.</>, math: r`0.9 \cdot 0.1 = 0.09` },
+                { do: <>Put it in.</>, math: r`n \ge \frac{0.09}{0.01^2} = 900` },
+              ],
+              so: <>900 cases</>,
             },
           ]}
           answer={<>2,500 cases with no knowledge of the accuracy; 900 if it is known to be at least 0.9.</>}

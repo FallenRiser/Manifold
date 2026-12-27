@@ -132,6 +132,9 @@ export default function HeuristicsPage() {
           </p>
         </Callout>
 
+        <p>
+          The sliding puzzle with eight tiles. A* solves it three times, each time with another guess <code>h</code> of how many moves are still to go.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeHeur} />
         <CodeOutput>{outHeur}</CodeOutput>
         <p>The same puzzle, solved in 16 moves each time. Without a guess, A* looks at more than 8,000 positions. Counting wrong tiles brings that down to 410, and adding up distances to 76.</p>
@@ -148,11 +151,31 @@ export default function HeuristicsPage() {
             <GraphDraw g="S>A:2 S>B:5 A>C:4 A>D:3 B>D:2 C>G:3 D>G:6" at={{ S: [0, 1], A: [1, 0.1], B: [1, 1.9], C: [2.2, 0.1], D: [2.2, 1.9], G: [3.3, 1] }} noteSize={15} sub={(n) => HW[n]} above={["A", "C"]} unit={82} label="arrows S to A 2, S to B 5, A to C 4, A to D 3, B to D 2, C to G 3, D to G 6; guesses S 9, A 8, B 7, C 1, D 6, G 0" accent={PURPLE} /></>}
           read={<>Two separate checks. One looks at states, the other at steps.</>}
           plan={<>Work out <M>{r`h^*`}</M> from the goal backwards. Then go through the seven steps with <M>{r`h(n) \le c + h(n')`}</M>.</>}
-          steps={[
-            { math: r`h^*(C) = 3, \qquad h^*(D) = 6`, why: <>One step from the goal.</> },
-            { math: r`h^*(A) = \min(4 + 3,\ 3 + 6) = 7, \qquad h^*(B) = 2 + 6 = 8, \qquad h^*(S) = \min(2 + 7,\ 5 + 8) = 9`, why: <>The cheaper of all ways on.</> },
-            { why: <>Compare: S 9 of 9, A 8 of 7, B 7 of 8, C 1 of 3, D 6 of 6. Only A is too high.</> },
-            { why: <>Steps: S to A <M>{r`9 \le 10`}</M>, S to B <M>{r`9 \le 12`}</M>, A to D <M>{r`8 \le 9`}</M>, B to D <M>{r`7 \le 8`}</M>, C to G <M>{r`1 \le 3`}</M>, D to G <M>{r`6 \le 6`}</M>. But A to C: <M>{r`8 > 4 + 1`}</M>. One fails.</> },
+          parts={[
+            {
+              title: <>The true costs</>,
+              steps: [
+                { do: <>Work backwards from the goal. C and D have a single way on.</>, math: r`h^*(C) = 3, \qquad h^*(D) = 6` },
+                { do: <>From A you can go over C or over D. Take the cheaper way.</>, math: r`h^*(A) = \min(4 + 3, \; 3 + 6) = \min(7, 9) = 7` },
+                { do: <>From B only D is possible.</>, math: r`h^*(B) = 2 + 6 = 8` },
+              ],
+              so: <>7 and 8</>,
+            },
+            {
+              title: <>Where is the guess too high?</>,
+              steps: [
+                { do: <>You also need S: over A, or over B.</>, math: r`h^*(S) = \min(2 + 7, \; 5 + 8) = 9` },
+                { do: <>Compare the guess with the truth.</>, math: r`\begin{array}{c|ccccc} & S & A & B & C & D \\ \hline \text{guess } h & 9 & 8 & 7 & 1 & 6 \\ \text{truth } h^* & 9 & 7 & 8 & 3 & 6 \end{array}`, why: <>Only at A is the guess larger than the truth.</> },
+              ],
+              so: <>1 state</>,
+            },
+            {
+              title: <>Which steps aren’t consistent?</>,
+              steps: [
+                { do: <>Along a step with cost <M>{r`c`}</M>, the guess may drop by <M>{r`c`}</M> at most: <M>{r`h(n) \le c + h(n')`}</M>. Test all seven.</>, math: r`\begin{aligned}S \to A:&\quad 9 \le 2 + 8 = 10\\ S \to B:&\quad 9 \le 5 + 7 = 12\\ A \to C:&\quad 8 \le 4 + 1 = 5 \quad\text{false}\\ A \to D:&\quad 8 \le 3 + 6 = 9\\ B \to D:&\quad 7 \le 2 + 6 = 8\\ C \to G:&\quad 1 \le 3 + 0 = 3\\ D \to G:&\quad 6 \le 6 + 0 = 6\end{aligned}` },
+              ],
+              so: <>1 step: from A to C</>,
+            },
           ]}
           answer={<>7 and 8. One state too high, one step not consistent.</>}
           check={<>If all seven steps were fine, A couldn&rsquo;t be too high. So finding both faults fits together.</>}
@@ -168,10 +191,30 @@ export default function HeuristicsPage() {
           given={<><p style={{ margin: "0 0 4px" }}>The goal is 1 2 3, then 4 5 6, then 7 8 and the empty place. How many tiles are misplaced? What&rsquo;s the sum of the Manhattan distances? The shortest solution takes 2 moves more than that sum. How many?</p><Puzzle rows="4 1 3 | 7 2 6 | 5 8 _" label="puzzle with the rows 4 1 3, 7 2 6, 5 8 empty" /></>}
           read={<>The puzzle from above, with numbers.</>}
           plan={<>Go through the tiles in order, and note how far each one is from its place.</>}
-          steps={[
-            { why: <>In place: 3, 6 and 8. Misplaced: 1, 2, 4, 5 and 7, so 5.</> },
-            { math: r`1: 1, \quad 2: 1, \quad 4: 1, \quad 7: 1, \quad 5: 2`, why: <>The 5 has to go one up and one to the right.</> },
-            { math: r`1 + 1 + 1 + 1 + 2 = 6, \qquad 6 + 2 = 8`, why: <>Both guesses are below 8, as they must be.</> },
+          parts={[
+            {
+              title: <>Misplaced tiles</>,
+              steps: [
+                { do: <>Write the position and the goal side by side, and compare place by place.</>, math: r`\begin{array}{ccc} 4 & 1 & 3 \\ 7 & 2 & 6 \\ 5 & 8 & \cdot \end{array} \qquad\qquad \begin{array}{ccc} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & \cdot \end{array}` },
+                { do: <>3, 6 and 8 are in their places. The other tiles, 1, 2, 4, 5 and 7, aren’t.</> },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>Manhattan distances</>,
+              steps: [
+                { do: <>For each of these, count the rows and columns to its place.</>, math: r`\begin{aligned}1:&\quad \text{one to the left} = 1\\ 2:&\quad \text{one up} = 1\\ 4:&\quad \text{one down} = 1\\ 7:&\quad \text{one down} = 1\\ 5:&\quad \text{one up, one to the right} = 2\end{aligned}` },
+                { do: <>Add them.</>, math: r`1 + 1 + 1 + 1 + 2 = 6` },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>The shortest solution</>,
+              steps: [
+                { do: <>It takes 2 moves more than the last sum.</>, math: r`6 + 2 = 8` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>5, 6 and 8.</>}
           check={<>Every move changes the sum by 1, up or down. So the number of moves is even when the sum is even: 6, 8, 10 and so on. 7 would be impossible.</>}
@@ -187,10 +230,29 @@ export default function HeuristicsPage() {
           given={<>On a grid you may step to all 8 neighbours, and each step costs 1. There are no walls. From (0, 0) to (5, 3), what&rsquo;s the Manhattan distance? What&rsquo;s the true cost? And what&rsquo;s the square of the straight-line distance?</>}
           read={<>Three numbers, to see which guesses are too high here.</>}
           plan={<>Take as many diagonal steps as possible. Each one covers a column and a row.</>}
-          steps={[
-            { math: r`5 + 3 = 8`, why: <>Manhattan.</> },
-            { math: r`3 \text{ diagonal} + 2 \text{ straight} = 5 = \max(5, 3)`, why: <>No step gains more than one column, so 5 is also the least.</> },
-            { math: r`25 + 9 = 34 > 25`, why: <>So the straight line, about 5.8, is longer than 5 as well.</> },
+          parts={[
+            {
+              title: <>The Manhattan distance</>,
+              steps: [
+                { do: <>Columns plus rows.</>, math: r`5 + 3 = 8` },
+              ],
+              so: <>8</>,
+            },
+            {
+              title: <>The true cost</>,
+              steps: [
+                { do: <>One diagonal step covers a column and a row at once. Take 3 of them, and you’re at (3, 3). Two straight steps are left.</>, math: r`3 + 2 = 5` },
+                { do: <>It can’t be done with fewer, since no step gains more than one column, and there are 5 to go.</> },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>The straight line, squared</>,
+              steps: [
+                { do: <>With Pythagoras:</>, math: r`5^2 + 3^2 = 25 + 9 = 34`, why: <>The straight line is about 5.8 long. That’s more than the true cost of 5, so here even the straight line is too high a guess.</> },
+              ],
+              so: <>34</>,
+            },
           ]}
           answer={<>8, 5 and 34. Neither Manhattan nor the straight line is admissible here.</>}
           check={<>If a diagonal step cost <M>{r`\sqrt2`}</M>, its real length, the true cost would be <M>{r`3\sqrt2 + 2 \approx 6.2`}</M>. Then the straight line would be fine again, and Manhattan still not.</>}
@@ -206,10 +268,30 @@ export default function HeuristicsPage() {
           given={<>The cheapest way costs 40. How much can A*&rsquo;s way cost at most if no guess is too high by more than 3? How much at most if an admissible guess was multiplied by 1.5? And at which value of <M>f</M> can the goal be taken at the earliest, if its way costs 41?</>}
           read={<>Limits, without knowing the graph.</>}
           plan={<>Until the goal is taken, some state on the best way is waiting with its right <M>g</M>. How large can its <M>f</M> be?</>}
-          steps={[
-            { math: r`g + h \le g + h^* + 3 = 40 + 3 = 43`, why: <>So the search never goes beyond 43, and a dearer goal is never taken.</> },
-            { math: r`g + 1.5h \le 1.5(g + h^*) = 1.5 \cdot 40 = 60`, why: <>The same thought with a factor.</> },
-            { math: r`f(\text{goal}) = 41 + 0 = 41`, why: <>At the goal, <M>h</M> is 0, so <M>f</M> is its cost.</> },
+          parts={[
+            {
+              title: <>A guess that’s too high by 3 at most</>,
+              steps: [
+                { do: <>Until the goal is taken, there’s always a state of the best way waiting on the list. Its <M>{r`g`}</M> is the right one. How large can its <M>{r`f`}</M> be?</>, math: r`f = g + h \le g + h^* + 3` },
+                { do: <>On the best way, <M>{r`g + h^*`}</M> is the cost of the whole way: 40.</>, math: r`f \le 40 + 3 = 43` },
+                { do: <>So something with 43 or less is always waiting, and a goal that costs more is never taken before it.</> },
+              ],
+              so: <>43</>,
+            },
+            {
+              title: <>A guess multiplied by 1.5</>,
+              steps: [
+                { do: <>The same thought. An admissible guess is at most <M>{r`h^*`}</M>, so now <M>{r`h`}</M> is at most <M>{r`1.5\,h^*`}</M>.</>, math: r`f \le g + 1.5\,h^* \le 1.5\,(g + h^*) = 1.5 \cdot 40 = 60` },
+              ],
+              so: <>60</>,
+            },
+            {
+              title: <>A goal that costs 41</>,
+              steps: [
+                { do: <>At the goal the guess is 0. So its <M>{r`f`}</M> is just its cost.</>, math: r`f = 41 + 0 = 41` },
+              ],
+              so: <>41</>,
+            },
           ]}
           answer={<>43, 60 and 41.</>}
           check={<>With an admissible guess, the first limit would be 40, and a way for 41 could never be returned. With a guess that&rsquo;s 3 too high, it can.</>}
@@ -257,41 +339,74 @@ export default function HeuristicsPage() {
 
 const codeHeur = `import heapq
 
-GOAL = (1, 2, 3, 4, 5, 6, 7, 8, 0)                            # 0 is the empty place
+GOAL = (1, 2, 3, 4, 5, 6, 7, 8, 0)                # row by row. 0 is the empty place
 
-def misplaced(s):
-    return sum(tile != 0 and tile != GOAL[i] for i, tile in enumerate(s))
+def no_guess(position):
+    return 0
 
-def manhattan(s):
-    return sum(abs(i % 3 - (tile - 1) % 3) + abs(i // 3 - (tile - 1) // 3) for i, tile in enumerate(s) if tile)
+def misplaced(position):
+    "how many tiles are in the wrong place?"
+    wrong = 0
+    for place in range(9):
+        if position[place] != 0 and position[place] != GOAL[place]:
+            wrong = wrong + 1
+    return wrong
 
-def neighbours(s):
-    hole = s.index(0)
-    for place, fine in ((hole - 1, hole % 3 > 0), (hole + 1, hole % 3 < 2), (hole - 3, hole > 2), (hole + 3, hole < 6)):
-        if fine:
-            t = list(s)
-            t[hole], t[place] = t[place], 0
-            yield tuple(t)
+def manhattan(position):
+    "how far is every tile from its place, in rows plus columns?"
+    total = 0
+    for place in range(9):
+        tile = position[place]
+        if tile != 0:
+            home = tile - 1                       # tile 1 belongs to place 0
+            total = total + abs(place // 3 - home // 3) + abs(place % 3 - home % 3)
+    return total
+
+def moves(position):
+    "every position you can reach by sliding one tile into the hole"
+    hole = position.index(0)
+    row = hole // 3
+    column = hole % 3
+    places = []
+    if column > 0:
+        places.append(hole - 1)                   # the tile on the left
+    if column < 2:
+        places.append(hole + 1)
+    if row > 0:
+        places.append(hole - 3)                   # the tile above
+    if row < 2:
+        places.append(hole + 3)
+    results = []
+    for place in places:
+        new = list(position)
+        new[hole] = new[place]
+        new[place] = 0
+        results.append(tuple(new))
+    return results
 
 def a_star(start, h):
-    g, waiting, done = {start: 0}, [(h(start), start)], set()
+    cost = {start: 0}
+    waiting = [(h(start), start)]
+    taken = set()
     while waiting:
-        _, s = heapq.heappop(waiting)
-        if s in done:
+        number, position = heapq.heappop(waiting)
+        if position in taken:
             continue
-        done.add(s)
-        if s == GOAL:
-            return g[s], len(done)
-        for t in neighbours(s):
-            if g[s] + 1 < g.get(t, 99):
-                g[t] = g[s] + 1
-                heapq.heappush(waiting, (g[t] + h(t), t))
+        taken.add(position)
+        if position == GOAL:
+            return cost[position], len(taken)
+        for new in moves(position):
+            new_cost = cost[position] + 1
+            if new not in cost or new_cost < cost[new]:
+                cost[new] = new_cost
+                heapq.heappush(waiting, (new_cost + h(new), new))
 
 start = (0, 8, 3, 2, 1, 4, 7, 5, 6)
-for name, h in (("no guess", lambda s: 0), ("misplaced", misplaced), ("Manhattan", manhattan)):
-    moves, taken = a_star(start, h)
-    print(f"{name:10} first guess {h(start):2}   solved in {moves} moves   positions taken: {taken}")`;
+for h in [no_guess, misplaced, manhattan]:
+    length, taken = a_star(start, h)
+    print(h.__name__, "  first guess", h(start), "  solved in", length,
+          "moves   positions taken", taken)`;
 
-const outHeur = `no guess   first guess  0   solved in 16 moves   positions taken: 8144
-misplaced  first guess  6   solved in 16 moves   positions taken: 410
-Manhattan  first guess 10   solved in 16 moves   positions taken: 76`;
+const outHeur = `no_guess   first guess 0   solved in 16 moves   positions taken 8144
+misplaced   first guess 6   solved in 16 moves   positions taken 410
+manhattan   first guess 10   solved in 16 moves   positions taken 76`;

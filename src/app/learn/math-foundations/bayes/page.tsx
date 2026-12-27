@@ -119,6 +119,9 @@ export default function BayesPage() {
         <p>Here is the disease again: by the rule, and by inventing two million people and counting.</p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeBayes} />
         <CodeOutput>{outBayes}</CodeOutput>
+        <p>
+          One positive test takes you from 1% to 8%, a second one to 45%, and a third to 88%. The two counted lines differ a little from the rule, because two million people are still a sample.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -132,10 +135,22 @@ export default function BayesPage() {
           read={<>The first question is the bottom of the second.</>}
           plan={<>Multiply along each branch: share of parts, times fault rate. Add them for the first answer. Divide C&rsquo;s by the sum for
             the second.</>}
-          steps={[
-            { math: r`\begin{aligned} A:&\quad 0.5 \times 0.02 = 0.010 \\ B:&\quad 0.3 \times 0.03 = 0.009 \\ C:&\quad 0.2 \times 0.05 = 0.010 \end{aligned}`, why: <>How often &ldquo;from here, and faulty&rdquo; happens.</> },
-            { math: r`P(\text{faulty}) = 0.010 + 0.009 + 0.010 = 0.029`, why: <>Every faulty part came from exactly one of them.</> },
-            { math: r`P(C \mid \text{faulty}) = \frac{0.010}{0.029} = 0.3448`, why: <>C&rsquo;s share of the faults.</> },
+          parts={[
+            {
+              title: <>The share of faulty parts</>,
+              steps: [
+                { do: <>For each factory, multiply its share of the parts by its share of faults. That’s how often a part is from there <em>and</em> faulty.</>, math: r`\begin{aligned}A: \quad 0.5 \times 0.02 &= 0.010\\ B: \quad 0.3 \times 0.03 &= 0.009\\ C: \quad 0.2 \times 0.05 &= 0.010\end{aligned}` },
+                { do: <>Every faulty part comes from exactly one of the three, so add them up.</>, math: r`P(\text{faulty}) = 0.010 + 0.009 + 0.010 = 0.029` },
+              ],
+              so: <>2.9% of all parts are faulty.</>,
+            },
+            {
+              title: <>A faulty part: is it from C?</>,
+              steps: [
+                { do: <>Only the faulty parts count now. Of the 0.029, the amount 0.010 comes from C.</>, math: r`P(C \mid \text{faulty}) = \frac{0.010}{0.029} = 0.3448` },
+              ],
+              so: <>0.3448</>,
+            },
           ]}
           answer={<>2.9% of parts are faulty, and a faulty one came from C with probability 0.3448.</>}
           check={<>Out of 1,000 parts, 29 are faulty: 10 from A, 9 from B and 10 from C.</>}
@@ -153,10 +168,25 @@ export default function BayesPage() {
           read={<>The same evidence arrives twice. That&rsquo;s a job for odds.</>}
           plan={<>Start from odds of 1 to 99 and multiply by the likelihood ratio each time. Turn odds back into a probability at the
             end.</>}
-          steps={[
-            { math: r`\frac{0.90}{0.10} = 9`, why: <>A positive is 9 times as likely for a sick person.</> },
-            { math: r`\frac1{99} \times 9 = \frac{9}{99} \;\Rightarrow\; \frac{9}{9 + 99} = 0.0833`, why: <>Odds of <M>a</M> to <M>b</M> are a probability of <M>{r`a/(a+b)`}</M>.</> },
-            { math: r`\frac{9}{99} \times 9 = \frac{81}{99} \;\Rightarrow\; \frac{81}{180} = 0.45`, why: <>The second positive multiplies again.</> },
+          parts={[
+            {
+              title: <>After one positive test</>,
+              steps: [
+                { do: <>Write the starting chance as odds. Out of 100 people, 1 is sick and 99 aren’t.</>, math: r`\text{odds} = 1 : 99` },
+                { do: <>How much likelier is a positive test for a sick person than for a healthy one?</>, math: r`\frac{0.90}{0.10} = 9` },
+                { do: <>Multiply the first number of the odds by 9.</>, math: r`9 : 99` },
+                { do: <>Turn the odds back into a probability: the first number, divided by the sum of both.</>, math: r`\frac{9}{9 + 99} = \frac{9}{108} = 0.0833` },
+              ],
+              so: <>0.0833</>,
+            },
+            {
+              title: <>After two positive tests</>,
+              steps: [
+                { do: <>The second test is independent of the first, so multiply by 9 once more.</>, math: r`81 : 99` },
+                { do: <>Turn it back.</>, math: r`\frac{81}{81 + 99} = \frac{81}{180} = 0.45` },
+              ],
+              so: <>0.45</>,
+            },
           ]}
           answer={<>8.33% after one, 45% after two.</>}
           check={<>Of 10,000 people, 100 are sick and 81 of them test positive twice. 9,900 are healthy and 99 do. 81 out of 180.</>}
@@ -173,10 +203,30 @@ export default function BayesPage() {
             it, what is the chance it&rsquo;s spam (four places)?</>}
           read={<>The first two share one calculation. The third has different evidence, so the likelihoods change too.</>}
           plan={<>Two products for &ldquo;contains it&rdquo;, two more for &ldquo;doesn&rsquo;t&rdquo;.</>}
-          steps={[
-            { math: r`\frac{0.2 \times 0.6}{0.2 \times 0.6 + 0.8 \times 0.05} = \frac{0.12}{0.16} = 0.75`, why: <>Spam&rsquo;s share of the messages with the word.</> },
-            { math: r`1 - 0.75 = 0.25`, why: <>You&rsquo;re wrong when it was ordinary mail.</> },
-            { math: r`\frac{0.2 \times 0.4}{0.2 \times 0.4 + 0.8 \times 0.95} = \frac{0.08}{0.84} = 0.0952`, why: <>Now the evidence is &ldquo;no such word&rdquo;, with chances 0.4 and 0.95.</> },
+          parts={[
+            {
+              title: <>A message with the word</>,
+              steps: [
+                { do: <>Multiply along both branches. Spam with the word, and ordinary mail with the word:</>, math: r`0.2 \times 0.6 = 0.12, \qquad 0.8 \times 0.05 = 0.04` },
+                { do: <>Messages with the word are <M>{r`0.12 + 0.04 = 0.16`}</M> of all. Find spam’s share of them.</>, math: r`\frac{0.12}{0.16} = 0.75` },
+              ],
+              so: <>0.75</>,
+            },
+            {
+              title: <>The chance of being wrong</>,
+              steps: [
+                { do: <>You mark it as spam. You’re wrong if it’s ordinary mail.</>, math: r`1 - 0.75 = 0.25` },
+              ],
+              so: <>0.25</>,
+            },
+            {
+              title: <>A message without the word</>,
+              steps: [
+                { do: <>That’s a different piece of evidence, so you need the other two chances: <M>{r`1 - 0.6 = 0.4`}</M> for spam, and <M>{r`1 - 0.05 = 0.95`}</M> for ordinary mail.</>, math: r`0.2 \times 0.4 = 0.08, \qquad 0.8 \times 0.95 = 0.76` },
+                { do: <>Again, spam’s share.</>, math: r`\frac{0.08}{0.08 + 0.76} = \frac{0.08}{0.84} = 0.0952` },
+              ],
+              so: <>0.0952</>,
+            },
           ]}
           answer={<>0.75, 0.25 and 0.0952.</>}
           check={<>The two cases must average back to the prior: <M>{r`0.16 \times 0.75 + 0.84 \times 0.0952 = 0.20`}</M>.</>}
@@ -194,9 +244,23 @@ export default function BayesPage() {
             is a fan? What is the chance they click the next link?</>}
           read={<>The second question looks ahead. What you&rsquo;ve seen matters only through what it says about the type.</>}
           plan={<>Find the posterior, then use it as the weights in a total-probability sum.</>}
-          steps={[
-            { math: r`\frac{0.4 \times 0.9}{0.4 \times 0.9 + 0.6 \times 0.4} = \frac{0.36}{0.60} = 0.6`, why: <>One click raises &ldquo;fan&rdquo; from 0.4 to 0.6.</> },
-            { math: r`0.6 \times 0.9 + 0.4 \times 0.4 = 0.7`, why: <>Split on the type, with the new weights.</> },
+          parts={[
+            {
+              title: <>Is the user a fan?</>,
+              steps: [
+                { do: <>Multiply along both branches: a fan who clicks, and a visitor who clicks.</>, math: r`0.4 \times 0.9 = 0.36, \qquad 0.6 \times 0.4 = 0.24` },
+                { do: <>You saw a click, so find the fans’ share of the clicks.</>, math: r`\frac{0.36}{0.36 + 0.24} = \frac{0.36}{0.60} = 0.6` },
+              ],
+              so: <>0.6</>,
+            },
+            {
+              title: <>Will they click the next link?</>,
+              steps: [
+                { do: <>Split on the type again, but with the new chances: 0.6 for a fan, and 0.4 for a visitor.</> },
+                { do: <>A fan clicks with probability 0.9 and a visitor with 0.4.</>, math: r`0.6 \times 0.9 + 0.4 \times 0.4 = 0.54 + 0.16 = 0.7` },
+              ],
+              so: <>0.7</>,
+            },
           ]}
           answer={<>0.6, then 0.7.</>}
           check={<>Without the first click you&rsquo;d have said <M>{r`0.4 \times 0.9 + 0.6 \times 0.4 = 0.6`}</M>. Seeing a click should raise it, and
@@ -239,26 +303,31 @@ export default function BayesPage() {
   );
 }
 
-const codeBayes = `prior, catches, false_alarm = 0.01, 0.90, 0.10
+const codeBayes = `def update(chance, if_sick, if_healthy):
+    "Bayes' rule: the new chance of being sick after one more positive test"
+    sick_and_positive = chance * if_sick
+    healthy_and_positive = (1 - chance) * if_healthy
+    return sick_and_positive / (sick_and_positive + healthy_and_positive)
 
-def update(p, a, b):
-    "chance of the cause after evidence with likelihoods a (cause) and b (no cause)"
-    return p * a / (p * a + (1 - p) * b)
+chance = 0.01                          # before any test
+for test in [1, 2, 3]:
+    chance = update(chance, 0.90, 0.10)
+    print(f"by the rule, after positive test {test}:  {chance:.4f}")
 
-p = prior
-for test in (1, 2, 3):
-    p = update(p, catches, false_alarm)
-    print(f"after {test} positive{'s' if test > 1 else ' '}  {p:.4f}")
-
+# now invent two million people
 rng = np.random.default_rng(0)
-sick = rng.random(2_000_000) < prior
-rate = np.where(sick, catches, false_alarm)
-one, two = rng.random(sick.size) < rate, rng.random(sick.size) < rate
-print(f"counted, one positive   {sick[one].mean():.4f}")
-print(f"counted, two positives  {sick[one & two].mean():.4f}")`;
+people = 2_000_000
+sick = rng.random(people) < 0.01
+chance_positive = np.where(sick, 0.90, 0.10)
+first_test = rng.random(people) < chance_positive
+second_test = rng.random(people) < chance_positive
 
-const outBayes = `after 1 positive   0.0833
-after 2 positives  0.4500
-after 3 positives  0.8804
-counted, one positive   0.0832
-counted, two positives  0.4488`;
+both = first_test & second_test
+print("counted, sick among one positive:  ", round(sick[first_test].mean(), 4))
+print("counted, sick among two positives: ", round(sick[both].mean(), 4))`;
+
+const outBayes = `by the rule, after positive test 1:  0.0833
+by the rule, after positive test 2:  0.4500
+by the rule, after positive test 3:  0.8804
+counted, sick among one positive:   0.0832
+counted, sick among two positives:  0.4488`;

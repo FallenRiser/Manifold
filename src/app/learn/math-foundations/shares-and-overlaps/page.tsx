@@ -127,8 +127,14 @@ export default function SharesPage() {
           <M>{r`1/e \approx 0.368`}</M>. So the chance that nobody gets their own coat is about
           37%, for ten people or ten thousand.
         </p>
+        <p>
+          The computer lists every case, so you can check the two formulas from this page.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeShares} />
         <CodeOutput>{outShares}</CodeOutput>
+        <p>
+          All three agree. For the last one, <M>{r`734 = 500 + 333 + 200 - 166 - 100 - 66 + 33`}</M>: add the single counts, take away the pairs, add the triple back.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -141,10 +147,30 @@ export default function SharesPage() {
             the vision team must get at least 3 and the other three at least one each?</>}
           read={<>The GPUs are identical and the teams aren&rsquo;t. Only the numbers each team gets matter.</>}
           plan={<>Pay the required minimums, then share the rest with bars.</>}
-          steps={[
-            { math: r`\binom{10 + 3}{3} = \binom{13}{3} = 286`, why: <>Nothing to pay first.</> },
-            { math: r`10 - 4 = 6 \;\Rightarrow\; \binom{9}{3} = 84`, why: <>One each, then 6 left to share.</> },
-            { math: r`10 - (3 + 3) = 4 \;\Rightarrow\; \binom{7}{3} = 35`, why: <>Vision takes 3 and the others one each. Four are left, and vision can still get more.</> },
+          parts={[
+            {
+              title: <>Any team may get none</>,
+              steps: [
+                { do: <>Draw the 10 GPUs as stars. Three bars cut the row into four shares. That’s <M>{r`10 + 3 = 13`}</M> places, and you choose 3 of them for the bars.</>, math: r`\binom{13}{3} = \frac{13 \times 12 \times 11}{6} = 286` },
+              ],
+              so: <>286 ways.</>,
+            },
+            {
+              title: <>Each team gets at least one</>,
+              steps: [
+                { do: <>Hand out one GPU to each team first. That settles the minimum, and <M>{r`10 - 4 = 6`}</M> are left.</> },
+                { do: <>Share the 6 freely: 6 stars and 3 bars, so 9 places.</>, math: r`\binom{9}{3} = \frac{9 \times 8 \times 7}{6} = 84` },
+              ],
+              so: <>84 ways.</>,
+            },
+            {
+              title: <>Vision at least 3, the others at least one</>,
+              steps: [
+                { do: <>Pay the minimums first.</>, math: r`3 + 1 + 1 + 1 = 6, \qquad 10 - 6 = 4` },
+                { do: <>Share the 4 that are left freely. Vision may get more of them too. That’s 4 stars and 3 bars.</>, math: r`\binom{7}{3} = \frac{7 \times 6 \times 5}{6} = 35` },
+              ],
+              so: <>35 ways.</>,
+            },
           ]}
           answer={<>286, 84 and 35.</>}
           check={<>For the last one, vision takes 3 to 7 and the other three share the rest with at least one each:{" "}
@@ -162,10 +188,25 @@ export default function SharesPage() {
           read={<>Three overlapping sets. 30 is in all of them and mustn&rsquo;t be counted three times.</>}
           plan={<>The multiples of <M>d</M> up to 1000 number <M>{r`\lfloor 1000/d \rfloor`}</M>. Being divisible by 2 and by 3
             is being divisible by 6, so the overlaps are just as easy to count.</>}
-          steps={[
-            { math: r`500 + 333 + 200 = 1033`, why: <>Multiples of 2, 3 and 5. Too many: some are counted twice.</> },
-            { math: r`166 + 100 + 66 = 332`, why: <>Multiples of 6, 10 and 15.</> },
-            { math: r`1033 - 332 + 33 = 734, \qquad 1000 - 734 = 266`, why: <>Multiples of 30 come back in. The rest are divisible by none.</> },
+          parts={[
+            {
+              title: <>Divisible by at least one of them</>,
+              steps: [
+                { do: <>Count the multiples of 2, of 3 and of 5. Divide 1000 by each, and round down.</>, math: r`1000 / 2 = 500, \qquad \lfloor 1000/3 \rfloor = 333, \qquad 1000/5 = 200` },
+                { do: <>Add them. Some numbers are now counted more than once.</>, math: r`500 + 333 + 200 = 1033` },
+                { do: <>A number divisible by 2 <em>and</em> 3 is divisible by 6. In the same way the other pairs give 10 and 15. Count these.</>, math: r`\lfloor 1000/6 \rfloor = 166, \qquad 1000/10 = 100, \qquad \lfloor 1000/15 \rfloor = 66` },
+                { do: <>Take the pairs away.</>, math: r`1033 - (166 + 100 + 66) = 1033 - 332 = 701` },
+                { do: <>Multiples of all three, so of 30, were added three times and taken away three times. They’re gone, so put them back.</>, math: r`\lfloor 1000/30 \rfloor = 33, \qquad 701 + 33 = 734` },
+              ],
+              so: <>734 numbers.</>,
+            },
+            {
+              title: <>Divisible by none</>,
+              steps: [
+                { do: <>That’s everything else.</>, math: r`1000 - 734 = 266` },
+              ],
+              so: <>266 numbers.</>,
+            },
           ]}
           answer={<>734 have at least one of the three, 266 have none.</>}
           check={<>The share with none should be close to <M>{r`\frac12 \times \frac23 \times \frac45 = \frac{4}{15}`}</M>, or
@@ -183,10 +224,25 @@ export default function SharesPage() {
           read={<>The first is an &ldquo;at least one&rdquo;. The second looks as if it needs a long search.</>}
           plan={<>For the first, remove subsets that avoid 3, 6 and 9. For the second, find a move that flips even to odd and
             can be undone.</>}
-          steps={[
-            { math: r`2^{10} - 2^{7} = 1024 - 128 = 896`, why: <>Seven numbers aren&rsquo;t multiples of 3, and any subset of them fails.</> },
-            { math: r`S \leftrightarrow S \text{ with 1 put in or taken out}`, why: <>This changes the total by 1, so it swaps even and odd. Doing it twice gets you back.</> },
-            { math: r`\tfrac12 \times 1024 = 512`, why: <>The two kinds match up exactly, so each is half.</> },
+          parts={[
+            {
+              title: <>At least one multiple of 3</>,
+              steps: [
+                { do: <>Each of the 10 numbers is in or out, so count all subsets first.</>, math: r`2^{10} = 1024` },
+                { do: <>Now count the ones that fail. They contain none of 3, 6 and 9, so only the other 7 numbers can be in or out.</>, math: r`2^7 = 128` },
+                { do: <>The rest have at least one multiple of 3.</>, math: r`1024 - 128 = 896` },
+              ],
+              so: <>896 subsets.</>,
+            },
+            {
+              title: <>An even total</>,
+              steps: [
+                { do: <>Take any subset, and look at the number 1. If it’s in, take it out. If it’s out, put it in.</>, why: <>This changes the total by 1. So an even total becomes odd, and an odd one even.</> },
+                { do: <>Do the same thing again, and you’re back at the first subset. So this move pairs up all the subsets, one with an even total and one with an odd total in each pair.</> },
+                { do: <>That means exactly half of them have an even total.</>, math: r`\tfrac12 \times 1024 = 512` },
+              ],
+              so: <>512 subsets.</>,
+            },
           ]}
           answer={<>896 contain a multiple of 3, and 512 have an even total.</>}
           check={<>Only the 5 odd numbers affect whether the total is even, and an even number of them must be in:{" "}
@@ -207,9 +263,24 @@ export default function SharesPage() {
           read={<>A term is decided by its five exponents. <M>{r`x_2^2x_5`}</M> is <M>{r`(0, 2, 0, 0, 1)`}</M>.</>}
           plan={<>&ldquo;Degree exactly 3&rdquo; is sharing 3 between 5 exponents. &ldquo;At most 3&rdquo; needs a sixth person to
             take the leftovers.</>}
-          steps={[
-            { math: r`e_1 + \cdots + e_5 = 3 \;\Rightarrow\; \binom{3 + 4}{4} = 35`, why: <>Exactly 3.</> },
-            { math: r`e_1 + \cdots + e_5 + w = 3 \;\Rightarrow\; \binom{3 + 5}{5} = 56`, why: <>At most 3, constant included.</> },
+          parts={[
+            {
+              title: <>Degree exactly 3</>,
+              steps: [
+                { do: <>A term is fixed by its five exponents <M>{r`e_1, \dots, e_5`}</M>. For <M>{r`x_2^2x_5`}</M> they’re 0, 2, 0, 0 and 1.</> },
+                { do: <>Degree 3 means that they add up to 3. So you’re sharing 3 things between 5 exponents.</>, math: r`e_1 + e_2 + e_3 + e_4 + e_5 = 3` },
+                { do: <>That’s 3 stars and 4 bars.</>, math: r`\binom{7}{4} = \frac{7 \times 6 \times 5}{6} = 35` },
+              ],
+              so: <>35 columns.</>,
+            },
+            {
+              title: <>Degree at most 3</>,
+              steps: [
+                { do: <>Now the exponents may add up to 0, 1, 2 or 3. Give what’s missing to a sixth person <M>{r`w`}</M>.</>, math: r`e_1 + e_2 + e_3 + e_4 + e_5 + w = 3` },
+                { do: <>That’s 3 stars and 5 bars.</>, math: r`\binom{8}{5} = \binom{8}{3} = \frac{8 \times 7 \times 6}{6} = 56` },
+              ],
+              so: <>56 columns, with the constant among them.</>,
+            },
           ]}
           answer={<>56 columns, 35 of them of degree exactly 3.</>}
           check={<>By degree: 1 constant, 5 singles, 15 of degree 2, 35 of degree 3. They add to 56.</>}
@@ -251,16 +322,28 @@ export default function SharesPage() {
 
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" };
 
-const codeShares = `from itertools import product
-from math import comb
+const codeShares = `# 10 things for 4 people: try every combination of four numbers
+any_number = 0
+at_least_one = 0
+for a in range(11):
+    for b in range(11):
+        for c in range(11):
+            d = 10 - a - b - c              # the last one gets the rest
+            if d >= 0:
+                any_number = any_number + 1
+                if a >= 1 and b >= 1 and c >= 1 and d >= 1:
+                    at_least_one = at_least_one + 1
+print("ways to share:       ", any_number, "listed,", math.comb(13, 3), "by formula")
+print("at least one each:   ", at_least_one, "listed,", math.comb(9, 3), "by formula")
 
-shares = [s for s in product(range(11), repeat=4) if sum(s) == 10]
-print("sharing 10 between 4   listed", len(shares), " formula", comb(13, 3))
-print("at least one each      listed", sum(min(s) >= 1 for s in shares), "  formula", comb(9, 3))
+# whole numbers up to 1000 that 2, 3 or 5 divides
+found = 0
+for n in range(1, 1001):
+    if n % 2 == 0 or n % 3 == 0 or n % 5 == 0:
+        found = found + 1
+formula = 500 + 333 + 200 - 166 - 100 - 66 + 33
+print("divided by 2, 3 or 5:", found, "listed,", formula, "by formula")`;
 
-either = [n for n in range(1, 1001) if n % 2 == 0 or n % 3 == 0 or n % 5 == 0]
-print("2, 3 or 5 divides      listed", len(either), " formula", 500 + 333 + 200 - 166 - 100 - 66 + 33)`;
-
-const outShares = `sharing 10 between 4   listed 286  formula 286
-at least one each      listed 84   formula 84
-2, 3 or 5 divides      listed 734  formula 734`;
+const outShares = `ways to share:        286 listed, 286 by formula
+at least one each:    84 listed, 84 by formula
+divided by 2, 3 or 5: 734 listed, 734 by formula`;

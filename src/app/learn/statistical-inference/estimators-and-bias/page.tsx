@@ -12,6 +12,7 @@ import BesselLab from "@/components/labs/BesselLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { ESTIMATOR_PROBLEMS } from "@/content/inference/estimators";
 
+const r = String.raw;
 export const metadata = {
   title: "Estimators, bias and the n − 1 — Manifold",
   description:
@@ -295,19 +296,23 @@ export default function EstimatorsAndBiasPage() {
             <M>{String.raw`\hat\sigma^2`}</M> and by 4 for <M>{String.raw`s^2`}</M>, then take roots. <em>The
             alternative</em> of calling a library twice gives the same numbers and hides which divisor each used,
             which is the point at issue.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\bar x = \frac{0.84+0.86+0.83+0.87+0.85}{5} = \frac{4.25}{5} = 0.85`,
-              why: <>The centre, from the definition.</>,
+              title: <>The mean</>,
+              steps: [
+                { do: <>Add up the five scores, and divide.</>, math: r`\frac{0.84 + 0.86 + 0.83 + 0.87 + 0.85}{5} = \frac{4.25}{5} = 0.85` },
+              ],
+              so: <>0.85</>,
             },
             {
-              math: String.raw`x - \bar x:\ -0.01,\ 0.01,\ -0.02,\ 0.02,\ 0, \qquad \textstyle\sum (x - \bar x)^2 = 0.001`,
-              why: <>The distances add to zero, as distances from a mean must. Their squares are 0.0001, 0.0001,
-                0.0004, 0.0004 and 0.</>,
-            },
-            {
-              math: String.raw`\hat\sigma = \sqrt{0.001/5} = \sqrt{0.0002} = 0.0141, \qquad s = \sqrt{0.001/4} = \sqrt{0.00025} = 0.0158`,
-              why: <>The same sum under two divisors.</>,
+              title: <>The two standard deviations</>,
+              steps: [
+                { do: <>Write down the distances from the mean.</>, math: r`-0.01, \; 0.01, \; -0.02, \; 0.02, \; 0` },
+                { do: <>Square them, and add.</>, math: r`0.0001 + 0.0001 + 0.0004 + 0.0004 + 0 = 0.001` },
+                { do: <>Divide by 5, and take the root.</>, math: r`\sqrt{\frac{0.001}{5}} = \sqrt{0.0002} = 0.0141` },
+                { do: <>Divide by 4 instead, and take the root.</>, math: r`\sqrt{\frac{0.001}{4}} = \sqrt{0.00025} = 0.0158` },
+              ],
+              so: <>0.0141 and 0.0158. Report the second, since the five folds stand for many more.</>,
             },
           ]}
           answer={<>Mean 0.85; standard deviation 0.0141 dividing by <M>n</M>, 0.0158 dividing by{" "}
@@ -336,19 +341,25 @@ export default function EstimatorsAndBiasPage() {
             since <M>{String.raw`0^2 = 0`}</M> and <M>{String.raw`1^2 = 1`}</M>). So the page&rsquo;s result predicts
             the answer. Derive it directly anyway. <em>The alternative</em>, averaging over every possible test set,
             gives the same numbers and takes far longer.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\sigma^2 = p(1-p) = 0.84293 \times 0.15707 = 0.1324`,
-              why: <>A 0/1 score with mean <M>p</M> has variance <M>{String.raw`p(1-p)`}</M>.</>,
+              title: <>The true variance</>,
+              steps: [
+                { do: <>A score that’s 1 with chance <M>{r`p`}</M> and 0 otherwise has the variance <M>{r`p(1 - p)`}</M>.</>, math: r`0.84293 \cdot 0.15707 = 0.1324` },
+              ],
+              so: <>0.1324</>,
             },
             {
-              math: String.raw`\mathbb E[\hat p(1-\hat p)] = \mathbb E[\hat p] - \mathbb E[\hat p^2] = p - \Big(p^2 + \frac{p(1-p)}{n}\Big) = p(1-p)\Big(1 - \frac1n\Big)`,
-              why: <>The mean square is the variance plus the squared mean, and{" "}
-                <M>{String.raw`\operatorname{Var}\hat p = p(1-p)/n`}</M> from the first page.</>,
-            },
-            {
-              math: String.raw`n = 5:\ 0.1324 \times \tfrac45 = 0.1059, \qquad n = 500:\ 0.1324 \times \tfrac{499}{500} = 0.1321`,
-              why: <>The same <M>{String.raw`(n-1)/n`}</M>.</>,
+              title: <>The average of the estimate</>,
+              steps: [
+                { do: <>Multiply out what you want to average.</>, math: r`\hat p(1 - \hat p) = \hat p - \hat p^2` },
+                { do: <>On average, <M>{r`\hat p`}</M> is <M>{r`p`}</M>. For <M>{r`\hat p^2`}</M>, use that a mean square is the variance plus the squared mean.</>, math: r`E[\hat p^2] = \frac{p(1 - p)}{n} + p^2` },
+                { do: <>Put both in.</>, math: r`E[\hat p - \hat p^2] = p - p^2 - \frac{p(1 - p)}{n}` },
+                { do: <><M>{r`p - p^2`}</M> is <M>{r`p(1 - p)`}</M>. So take that out.</>, math: r`E[\hat p(1 - \hat p)] = p(1 - p)\left(1 - \frac1n\right)`, why: <>On average, the estimate is too small by the share <M>{r`\tfrac1n`}</M>.</> },
+                { do: <>With 5 cases:</>, math: r`0.1324 \cdot \frac45 = 0.1059` },
+                { do: <>With 500 cases:</>, math: r`0.1324 \cdot \frac{499}{500} = 0.1321` },
+              ],
+              so: <>0.1059 and 0.1321</>,
             },
           ]}
           answer={<>The true variance is 0.1324. <M>{String.raw`\hat p(1-\hat p)`}</M> averages 0.1059 on 5 cases and
@@ -377,18 +388,27 @@ export default function EstimatorsAndBiasPage() {
           plan={<>Every one of them is a weighted sum of the data plus a constant, so one rule gives every bias and
             every variance, and the mean squared error combines them. Consistency is then a question about what
             happens to both as <M>n</M> grows.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\bar x:\ \text{bias } 0,\ \text{var } \frac{\sigma^2}{n} = 0.04, \qquad x_1:\ \text{bias } 0,\ \text{var } \sigma^2 = 4`,
-              why: <>Both unbiased; one uses a hundred values and the other one.</>,
+              title: <>The mean squared errors</>,
+              steps: [
+                { do: <>For every estimator, it’s the bias squared plus the variance.</> },
+                { do: <><strong>The sample mean.</strong> On average it’s right, and its variance is <M>{r`\sigma^2 : n`}</M>.</>, math: r`0^2 + \frac{4}{100} = 0.04` },
+                { do: <><strong>The first value.</strong> On average it’s right too, but a single value has the whole variance.</>, math: r`0^2 + 4 = 4` },
+                { do: <><strong>The sum over <M>{r`n + 1`}</M>.</strong> That’s the sample mean times <M>{r`\tfrac{100}{101}`}</M>. So its average is a bit below 2.</>, math: r`\text{bias} = 2 \cdot \frac{100}{101} - 2 = -0.0198` },
+                { do: <>A factor in front goes into the variance squared.</>, math: r`\text{variance} = \left(\frac{100}{101}\right)^2 \cdot 0.04 = 0.0392` },
+                { do: <>Together:</>, math: r`0.0198^2 + 0.0392 = 0.0396` },
+                { do: <><strong>The sample mean plus <M>{r`\tfrac1n`}</M>.</strong> The bias is 0.01, and adding a constant doesn’t change the variance.</>, math: r`0.01^2 + 0.04 = 0.0401` },
+              ],
+              so: <>0.04, 4, 0.0396 and 0.0401</>,
             },
             {
-              math: String.raw`\frac{\sum x_i}{n+1} = \frac{n}{n+1}\,\bar x:\ \ \text{bias } {-\frac{\mu}{n+1}} = -0.0198,\ \ \text{var } \frac{n\sigma^2}{(n+1)^2} = 0.0392`,
-              why: <>Shrunk toward zero by about a hundredth: a small bias, and a slightly smaller variance.</>,
-            },
-            {
-              math: String.raw`\frac{\sum x_i}{n+1}:\ 0.0198^2 + 0.0392 = 0.0396, \qquad \bar x + \tfrac1n:\ 0.01^2 + 0.04 = 0.0401`,
-              why: <>Bias squared plus variance.</>,
+              title: <>Unbiased or consistent?</>,
+              steps: [
+                { do: <>Unbiased means that the bias is 0. That’s true of the first two.</> },
+                { do: <>Consistent means that the error goes to 0 as <M>{r`n`}</M> grows. For the first value it stays at 4, however large <M>{r`n`}</M> is. For the other three, bias and variance both go to 0.</> },
+              ],
+              so: <>Unbiased: the sample mean and the first value. Consistent: all but the first value.</>,
             },
           ]}
           answer={<>Mean squared errors: <M>{String.raw`\bar x`}</M> 0.04, <M>{String.raw`x_1`}</M> 4, the sum over{" "}
@@ -418,18 +438,11 @@ export default function EstimatorsAndBiasPage() {
             variance. <em>The alternative</em>, simulating normal samples, gives the same ranking with noise on
             top.</>}
           steps={[
-            {
-              math: String.raw`d = 4:\ \ 0^2 + \tfrac{8}{16} = 0.5`,
-              why: <>Unbiased, so all of its error is variance.</>,
-            },
-            {
-              math: String.raw`d = 5:\ \ \left(\tfrac45 - 1\right)^2 + \tfrac{8}{25} = 0.04 + 0.32 = 0.36`,
-              why: <>A little bias buys a lot less variance.</>,
-            },
-            {
-              math: String.raw`d = 6:\ \ \left(\tfrac46 - 1\right)^2 + \tfrac{8}{36} = 0.1111 + 0.2222 = 0.3333`,
-              why: <>More bias, less variance still, and less error overall.</>,
-            },
+            { do: <>Work in units of <M>{r`\sigma^2`}</M> and <M>{r`\sigma^4`}</M>. With <M>{r`n = 5`}</M>, <M>{r`Q`}</M> has the mean 4 and the variance <M>{r`2 \cdot 4 = 8`}</M>.</> },
+            { do: <>Divide <M>{r`Q`}</M> by some number <M>{r`d`}</M>. Then its mean is <M>{r`\tfrac4d`}</M>, and its variance is <M>{r`\tfrac{8}{d^2}`}</M>. The bias is the mean minus 1.</>, math: r`\text{error} = \left(\frac4d - 1\right)^2 + \frac{8}{d^2}` },
+            { do: <><strong>d = 4.</strong></>, math: r`0^2 + \frac{8}{16} = 0.5`, why: <>No bias, so all of it is variance.</> },
+            { do: <><strong>d = 5.</strong></>, math: r`\left(\frac45 - 1\right)^2 + \frac{8}{25} = 0.04 + 0.32 = 0.36`, why: <>A little bias, and a lot less variance.</> },
+            { do: <><strong>d = 6.</strong></>, math: r`\left(\frac46 - 1\right)^2 + \frac{8}{36} = 0.1111 + 0.2222 = 0.3333`, why: <>More bias, and still a smaller error.</> },
           ]}
           answer={<>In units of <M>{String.raw`\sigma^4`}</M>: 0.5 for <M>{String.raw`Q/4`}</M>, 0.36 for{" "}
             <M>{String.raw`Q/5`}</M>, 0.3333 for <M>{String.raw`Q/6`}</M>. The most biased of the three is the most

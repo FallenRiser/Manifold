@@ -106,6 +106,9 @@ export default function EliminationPage() {
           </p>
         </Callout>
 
+        <p>
+          The same routine, on the first three examples below. It works with exact fractions, and clears above the pivots as well as below.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeElim} />
         <CodeOutput>{outElim}</CodeOutput>
         <p>
@@ -124,9 +127,13 @@ export default function EliminationPage() {
           read={<>It&rsquo;s the system from above, so you can compare each step.</>}
           plan={<>Multipliers 2 and 1 for the first column, and −2 for the second.</>}
           steps={[
-            { math: r`R_2 - 2R_1: (0, 1, -1 \mid -1), \qquad R_3 - R_1: (0, -2, 1 \mid -1)`, why: <>Column 1 is done.</> },
-            { math: r`R_3 + 2R_2: (0, 0, -1 \mid -3)`, why: <>Column 2 is done.</> },
-            { math: r`z = 3, \qquad y = -1 + z = 2, \qquad x = 6 - y - z = 1`, why: <>From the bottom up.</> },
+            { do: <>Write the numbers in a grid. The right side stands behind the bar.</>, math: r`\left(\begin{array}{ccc|c}1&1&1&6\\2&3&1&11\\1&-1&2&5\end{array}\right)` },
+            { do: <>Clear the first column below the 1. Row 2 starts with 2, so subtract row 1 twice.</>, math: r`R_2 - 2R_1 = (0,\ 1,\ -1 \mid -1)` },
+            { do: <>Row 3 starts with 1, so subtract row 1 once.</>, math: r`R_3 - R_1 = (0,\ -2,\ 1 \mid -1)` },
+            { do: <>Clear the second column below the new 1. Row 3 has −2 there, so add row 2 twice.</>, math: r`(0,\ -2,\ 1 \mid -1) + 2\,(0,\ 1,\ -1 \mid -1) = (0,\ 0,\ -1 \mid -3)` },
+            { do: <>Now go back up. The last row says</>, math: r`-z = -3 \;\Rightarrow\; z = 3` },
+            { do: <>The second row says <M>{r`y - z = -1`}</M>.</>, math: r`y - 3 = -1 \;\Rightarrow\; y = 2` },
+            { do: <>The first row says <M>{r`x + y + z = 6`}</M>.</>, math: r`x + 2 + 3 = 6 \;\Rightarrow\; x = 1` },
           ]}
           answer={<><M>{r`(1, 2, 3)`}</M>.</>}
           check={<>Use an <em>original</em> equation: <M>{r`1 - 2 + 6 = 5`}</M>. One built during the calculation would share its mistakes.</>}
@@ -142,10 +149,25 @@ export default function EliminationPage() {
             <M>{r`x_2 = 0`}</M> and <M>{r`x_4 = 1`}</M>, find <M>{r`x_1`}</M> and <M>{r`x_3`}</M>.</>}
           read={<>With zeros on the right, you can leave that side out. It never changes.</>}
           plan={<>Echelon form, then find the columns without a pivot.</>}
-          steps={[
-            { math: r`R_2 - 2R_1 = (0, 0, 1, 2), \qquad R_3 - R_1 = (0, 0, 1, 2)`, why: <>Column 2 has nothing left below the first row, so its pivot is missing.</> },
-            { math: r`R_3 - R_2 = (0, 0, 0, 0)`, why: <>Pivots in columns 1 and 3. Free: <M>{r`x_2`}</M> and <M>{r`x_4`}</M>.</> },
-            { math: r`x_3 = -2x_4 = -2, \qquad x_1 = -2x_2 - x_3 - 3x_4 = 2 - 3 = -1`, why: <>From the bottom up.</> },
+          parts={[
+            {
+              title: <>How many unknowns are free?</>,
+              steps: [
+                { do: <>Clear the first column below the 1.</>, math: r`\begin{aligned}R_2 - 2R_1 &= (0,\ 0,\ 1,\ 2)\\ R_3 - R_1 &= (0,\ 0,\ 1,\ 2)\end{aligned}` },
+                { do: <>In column 2 only zeros are left below the first row. So that column has no pivot. Go on to column 3, where the 1 in row 2 is the next pivot. Clear below it.</>, math: r`(0,\ 0,\ 1,\ 2) - (0,\ 0,\ 1,\ 2) = (0,\ 0,\ 0,\ 0)` },
+                { do: <>The pivots stand in columns 1 and 3. The other two columns belong to free unknowns: <M>{r`x_2`}</M> and <M>{r`x_4`}</M>.</> },
+              ],
+              so: <>2 free unknowns</>,
+            },
+            {
+              title: <>The solution with 0 and 1</>,
+              steps: [
+                { do: <>Write the two rows that are left as equations.</>, math: r`\begin{cases}x_1 + 2x_2 + x_3 + 3x_4 = 0 & \quad(1)\\ x_3 + 2x_4 = 0 & \quad(2)\end{cases}` },
+                { do: <>Put <M>{r`x_4 = 1`}</M> into (2).</>, math: r`x_3 + 2 = 0 \;\Rightarrow\; x_3 = -2` },
+                { do: <>Put <M>{r`x_2 = 0`}</M>, <M>{r`x_3 = -2`}</M> and <M>{r`x_4 = 1`}</M> into (1).</>, math: r`x_1 + 0 - 2 + 3 = 0 \;\Rightarrow\; x_1 = -1` },
+              ],
+              so: <><M>{r`(-1, 0, -2, 1)`}</M></>,
+            },
           ]}
           answer={<>2 free unknowns, and <M>{r`(-1, 0, -2, 1)`}</M>.</>}
           check={<>Row 2 of the original: <M>{r`-2 + 0 - 6 + 8 = 0`}</M>.</>}
@@ -161,9 +183,12 @@ export default function EliminationPage() {
           read={<>Three systems at once, with the columns of <M>I</M> on the right.</>}
           plan={<>Down first, then up.</>}
           steps={[
-            { math: r`R_3 - R_1: (0, 1, 0 \mid -1, 0, 1), \qquad R_3 - R_2: (0, 0, -1 \mid -1, -1, 1)`, why: <>Now it&rsquo;s triangular.</> },
-            { math: r`R_3 \cdot (-1): (0, 0, 1 \mid 1, 1, -1)`, why: <>Make the pivot 1.</> },
-            { math: r`R_1 - R_3: (1, 0, 0 \mid 0, -1, 1)`, why: <>Clear above, and the first row is finished.</> },
+            { do: <>Write <M>{r`I`}</M> behind the matrix.</>, math: r`\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\0&1&1&0&1&0\\1&1&1&0&0&1\end{array}\right)` },
+            { do: <>Clear the first column: row 3 minus row 1. Do it on both sides of the bar.</>, math: r`R_3 - R_1 = (0,\ 1,\ 0 \mid -1,\ 0,\ 1)` },
+            { do: <>Clear the second column: row 3 minus row 2.</>, math: r`(0,\ 1,\ 0 \mid -1,\ 0,\ 1) - (0,\ 1,\ 1 \mid 0,\ 1,\ 0) = (0,\ 0,\ -1 \mid -1,\ -1,\ 1)` },
+            { do: <>The last pivot is −1. Multiply that row by −1 to make it 1.</>, math: r`(0,\ 0,\ 1 \mid 1,\ 1,\ -1)` },
+            { do: <>Row 1 still has a 1 in column 3. Take the new row 3 away from it.</>, math: r`(1,\ 0,\ 1 \mid 1,\ 0,\ 0) - (0,\ 0,\ 1 \mid 1,\ 1,\ -1) = (1,\ 0,\ 0 \mid 0,\ -1,\ 1)` },
+            { do: <>In front of the bar, row 1 is now the first row of <M>{r`I`}</M>. So behind it stands the first row of the inverse.</> },
           ]}
           answer={<><M>{r`(0, -1, 1)`}</M>.</>}
           check={<>Times the first column of <M>A</M>: <M>{r`0 \cdot 1 - 1 \cdot 0 + 1 \cdot 1 = 1`}</M>. Times the second: <M>{r`-1 + 1 = 0`}</M>.</>}
@@ -179,10 +204,32 @@ export default function EliminationPage() {
             first number grow, roughly, if <M>n</M> doubles and is large?</>}
           read={<>Subtractions run alongside, so counting multiplications and divisions is enough.</>}
           plan={<>For each row below the pivot: one division for the multiplier, then one multiplication for each entry to the right of the pivot.</>}
-          steps={[
-            { math: r`3 \cdot (1 + 3) + 2 \cdot (1 + 2) + 1 \cdot (1 + 1) = 12 + 6 + 2 = 20`, why: <>Column 1 has three rows below with three entries each to update, and so on.</> },
-            { math: r`1 + 2 + 3 + 4 = 10`, why: <>Back substitution: one division, then one more operation in every row.</> },
-            { math: r`2^3 = 8`, why: <>The cost grows like <M>{r`n^3`}</M>.</> },
+          parts={[
+            {
+              title: <>Making it triangular</>,
+              steps: [
+                { do: <>Take the first column. Three rows lie below the pivot. For each of them you divide once, to find the multiplier.</> },
+                { do: <>Then you multiply it with the entries of the pivot row to the right of the pivot. That’s 3 of them. So one row costs</>, math: r`1 + 3 = 4` },
+                { do: <>Three such rows:</>, math: r`3 \cdot 4 = 12` },
+                { do: <>In the second column two rows are left, with 2 entries each to update. In the third column it’s one row with 1 entry.</>, math: r`2 \cdot (1 + 2) = 6, \qquad 1 \cdot (1 + 1) = 2` },
+                { do: <>Add up.</>, math: r`12 + 6 + 2 = 20` },
+              ],
+              so: <>20</>,
+            },
+            {
+              title: <>Back substitution</>,
+              steps: [
+                { do: <>The last equation has one unknown: one division. The one above it needs one multiplication first and then a division, so 2. Then 3, then 4.</>, math: r`1 + 2 + 3 + 4 = 10` },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>If n doubles</>,
+              steps: [
+                { do: <>For large <M>{r`n`}</M> the first count is about <M>{r`\tfrac{n^3}{3}`}</M>. Put in <M>{r`2n`}</M>.</>, math: r`\frac{(2n)^3}{3} = 8 \cdot \frac{n^3}{3}` },
+              ],
+              so: <>8 times as many</>,
+            },
           ]}
           answer={<>20, 10 and 8.</>}
           check={<>The formula <M>{r`\tfrac{n(n^2 - 1)}3`}</M> gives <M>{r`\tfrac{4 \cdot 15}3 = 20`}</M>.</>}
@@ -220,46 +267,57 @@ export default function EliminationPage() {
   );
 }
 
-const codeElim = `def rref(rows):
-    "reduced echelon form with exact fractions, and the columns that got a pivot"
-    A = [[F(v) for v in row] for row in rows]
-    pivots = []
-    for col in range(len(A[0])):
-        top = len(pivots)
-        good = [i for i in range(top, len(A)) if A[i][col] != 0]
-        if not good:
+const codeElim = `def eliminate(rows):
+    "clear below and above every pivot, and return the rows and the pivot columns"
+    A = [[F(value) for value in row] for row in rows]       # exact fractions
+    pivot_columns = []
+    top = 0                                                 # where the next pivot goes
+    for column in range(len(A[0])):
+        # look for a row with something in this column, and swap it up
+        row = top
+        while row < len(A) and A[row][column] == 0:
+            row = row + 1
+        if row == len(A):
             continue                                        # no pivot in this column
-        A[top], A[good[0]] = A[good[0]], A[top]
-        A[top] = [v / A[top][col] for v in A[top]]
+        A[top], A[row] = A[row], A[top]
+        # make the pivot 1
+        pivot = A[top][column]
+        A[top] = [value / pivot for value in A[top]]
+        # clear the rest of the column
         for i in range(len(A)):
             if i != top:
-                A[i] = [a - A[i][col] * b for a, b in zip(A[i], A[top])]
-        pivots.append(col)
-        if len(pivots) == len(A):
+                times = A[i][column]
+                A[i] = [x - times * y for x, y in zip(A[i], A[top])]
+        pivot_columns.append(column + 1)
+        top = top + 1
+        if top == len(A):
             break
-    return A, pivots
+    return A, pivot_columns
 
-def show(rows):
-    A, pivots = rref(rows)
+def show(title, rows):
+    print(title)
+    A, pivot_columns = eliminate(rows)
     for row in A:
-        print("  ".join(f"{str(v):>4}" for v in row))
-    print("pivot columns", [p + 1 for p in pivots], "\\n")
+        print("  ", "  ".join(f"{str(value):>3}" for value in row))
+    print("   pivots in columns", pivot_columns)
 
-show([[1, 1, 1, 6], [2, 3, 1, 11], [1, -1, 2, 5]])          # the last column is the right side
-show([[1, 2, 1, 3], [2, 4, 3, 8], [1, 2, 2, 5]])
-show([[1, 0, 1, 1, 0, 0], [0, 1, 1, 0, 1, 0], [1, 1, 1, 0, 0, 1]])   # A and I`;
+show("a system, right side last", [[1, 1, 1, 6], [2, 3, 1, 11], [1, -1, 2, 5]])
+show("a matrix with free unknowns", [[1, 2, 1, 3], [2, 4, 3, 8], [1, 2, 2, 5]])
+show("an inverse: A, then I behind it",
+     [[1, 0, 1, 1, 0, 0], [0, 1, 1, 0, 1, 0], [1, 1, 1, 0, 0, 1]])`;
 
-const outElim = `   1     0     0     1
-   0     1     0     2
-   0     0     1     3
-pivot columns [1, 2, 3] 
-
-   1     2     0     1
-   0     0     1     2
-   0     0     0     0
-pivot columns [1, 3] 
-
-   1     0     0     0    -1     1
-   0     1     0    -1     0     1
-   0     0     1     1     1    -1
-pivot columns [1, 2, 3] `;
+const outElim = `a system, right side last
+     1    0    0    1
+     0    1    0    2
+     0    0    1    3
+   pivots in columns [1, 2, 3]
+a matrix with free unknowns
+     1    2    0    1
+     0    0    1    2
+     0    0    0    0
+   pivots in columns [1, 3]
+an inverse: A, then I behind it
+     1    0    0    0   -1    1
+     0    1    0   -1    0    1
+     0    0    1    1    1   -1
+   pivots in columns [1, 2, 3]`;

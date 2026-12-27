@@ -130,8 +130,14 @@ export default function JointPage() {
             go with every possible <M>y</M>, as in a rectangle along the axes. A triangle or a disc settles it without any calculation.
           </p>
         </Callout>
+        <p>
+          First the table with coffee and sleep: its totals, its rows turned into conditional chances, and the table you’d get if the two were independent. Then the density <M>{r`6x`}</M> on the triangle, added up on a fine grid.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeJoint} />
         <CodeOutput>{outJoint}</CodeOutput>
+        <p>
+          The more cups, the more weight on the right: the three rows differ, so the two are dependent. You can see it in the other table too, since it isn’t the one you started from.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -144,10 +150,31 @@ export default function JointPage() {
             <M>{r`P(X = 1)`}</M>, <M>{r`P(Y = 1)`}</M> and <M>{r`P(Y = 1 \mid X = 2)`}</M>. Are they independent?</>}
           read={<>Six cells. The first two answers are totals, and the third is about one row.</>}
           plan={<>Write the totals in the margin before anything else.</>}
-          steps={[
-            { math: r`P(X = 1) = 0.2 + 0.1 = 0.3, \qquad P(Y = 1) = 0.2 + 0.1 + 0.3 = 0.6`, why: <>A row, and a column.</> },
-            { math: r`P(Y = 1 \mid X = 2) = \frac{0.3}{0.1 + 0.3} = 0.75`, why: <>Only the last row is left.</> },
-            { math: r`0.3 \times 0.6 = 0.18 \ne 0.1`, why: <>The cell for <M>{r`X = 1, Y = 1`}</M> isn&rsquo;t the product, so they&rsquo;re dependent.</> },
+          parts={[
+            {
+              title: <>The totals</>,
+              steps: [
+                { do: <>The row for <M>{r`X = 1`}</M> holds 0.2 and 0.1. Add them.</>, math: r`P(X = 1) = 0.2 + 0.1 = 0.3` },
+                { do: <>The column for <M>{r`Y = 1`}</M> holds the second number of every row.</>, math: r`P(Y = 1) = 0.2 + 0.1 + 0.3 = 0.6` },
+              ],
+              so: <>0.3 and 0.6</>,
+            },
+            {
+              title: <>Y = 1, once you know X = 2</>,
+              steps: [
+                { do: <>Only the last row is left. Its total is</>, math: r`0.1 + 0.3 = 0.4` },
+                { do: <>Take the share of the cell with <M>{r`Y = 1`}</M>.</>, math: r`\frac{0.3}{0.4} = 0.75` },
+              ],
+              so: <>0.75</>,
+            },
+            {
+              title: <>Are they independent?</>,
+              steps: [
+                { do: <>If they were, every cell would be its row total times its column total. Test the cell with <M>{r`X = 1`}</M> and <M>{r`Y = 1`}</M>.</>, math: r`0.3 \times 0.6 = 0.18` },
+                { do: <>The table has 0.1 there. One cell that doesn’t fit is enough.</> },
+              ],
+              so: <>They’re dependent.</>,
+            },
           ]}
           answer={<>0.3, 0.6 and 0.75. They&rsquo;re dependent.</>}
           check={<>Independent would mean <M>{r`P(Y = 1 \mid X = 2) = P(Y = 1)`}</M>, and 0.75 isn&rsquo;t 0.6. The same verdict by another route.</>}
@@ -162,10 +189,25 @@ export default function JointPage() {
           given={<><M>{r`f(x, y) = c\,(x + 2y)`}</M> for <M>{r`0 < x < 1,\ 0 < y < 1`}</M>. Find <M>c</M> and <M>{r`P(X < \tfrac12)`}</M>.</>}
           read={<>The event is only about <M>X</M>, so the marginal will do.</>}
           plan={<>The region is a square, so all limits are plain numbers.</>}
-          steps={[
-            { math: r`\int_0^1\!\!\int_0^1 (x + 2y)\,dx\,dy = \tfrac12 + 1 = \tfrac32 \;\Rightarrow\; c = \tfrac23`, why: <>The volume must be 1.</> },
-            { math: r`f_X(x) = \tfrac23\int_0^1 (x + 2y)\,dy = \tfrac23(x + 1)`, why: <>Integrate <M>y</M> out.</> },
-            { math: r`P(X < \tfrac12) = \tfrac23\left(\tfrac18 + \tfrac12\right) = \tfrac5{12}`, why: <>An ordinary one-variable question.</> },
+          parts={[
+            {
+              title: <>Find c</>,
+              steps: [
+                { do: <>The whole volume must be 1. Integrate <M>{r`x + 2y`}</M> over the square first, without the <M>{r`c`}</M>. Begin with <M>{r`x`}</M>, and treat <M>{r`y`}</M> as a number.</>, math: r`\int_0^1 (x + 2y)\,dx = \left[\tfrac{x^2}{2} + 2yx\right]_0^1 = \tfrac12 + 2y` },
+                { do: <>Now integrate that by <M>{r`y`}</M>.</>, math: r`\int_0^1 \left(\tfrac12 + 2y\right)dy = \left[\tfrac y2 + y^2\right]_0^1 = \tfrac12 + 1 = \tfrac32` },
+                { do: <>So <M>{r`c`}</M> times <M>{r`\tfrac32`}</M> is 1.</>, math: r`c = \tfrac23` },
+              ],
+              so: <><M>{r`c = \tfrac23`}</M></>,
+            },
+            {
+              title: <>The chance that X is below one half</>,
+              steps: [
+                { do: <>The event says nothing about <M>{r`Y`}</M>. So find the density of <M>{r`X`}</M> alone, by integrating <M>{r`y`}</M> out.</>, math: r`f_X(x) = \tfrac23\int_0^1 (x + 2y)\,dy = \tfrac23\left[xy + y^2\right]_0^1 = \tfrac23(x + 1)` },
+                { do: <>Integrate it from 0 to <M>{r`\tfrac12`}</M>.</>, math: r`\tfrac23\int_0^{1/2}(x + 1)\,dx = \tfrac23\left[\tfrac{x^2}{2} + x\right]_0^{1/2}` },
+                { do: <>Put in the limits.</>, math: r`\tfrac23\left(\tfrac18 + \tfrac12\right) = \tfrac23 \cdot \tfrac58 = \tfrac{5}{12}` },
+              ],
+              so: <><M>{r`\tfrac{5}{12}`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac23`}</M> and <M>{r`\tfrac5{12}`}</M>.</>}
           check={<>The density grows with <M>x</M>, so the left half must hold less than <M>{r`\tfrac12`}</M>. And <M>{r`\int_0^1 \tfrac23(x+1)dx = 1`}</M>.</>}
@@ -181,10 +223,24 @@ export default function JointPage() {
           read={<>The first is about <M>Y</M> alone. The second starts from an exact value of <M>Y</M>, which has probability 0, so it needs the conditional
             density.</>}
           plan={<>Use the marginal <M>{r`3y^2`}</M> from above, then the slice at <M>{r`y = \tfrac12`}</M>.</>}
-          steps={[
-            { math: r`P(Y < \tfrac12) = \int_0^{1/2} 3y^2dy = \tfrac18`, why: <>From the marginal.</> },
-            { math: r`f(x \mid \tfrac12) = \frac{6x}{3/4} = 8x, \quad 0 < x < \tfrac12`, why: <>The slice, divided by <M>{r`f_Y(\tfrac12) = \tfrac34`}</M>.</> },
-            { math: r`\int_0^{1/4} 8x\,dx = 4 \cdot \tfrac1{16} = \tfrac14`, why: <>An ordinary integral on that slice.</> },
+          parts={[
+            {
+              title: <>The chance that Y is below one half</>,
+              steps: [
+                { do: <>The event is only about <M>{r`Y`}</M>, and you know its density from the text: <M>{r`f_Y(y) = 3y^2`}</M>.</>, math: r`\int_0^{1/2} 3y^2\,dy = \left[y^3\right]_0^{1/2} = \tfrac18` },
+              ],
+              so: <><M>{r`\tfrac18`}</M></>,
+            },
+            {
+              title: <>X below a quarter, given Y = one half</>,
+              steps: [
+                { do: <><M>{r`Y`}</M> has an exact value here, and that has probability 0. So you need the conditional density: the slice at <M>{r`y = \tfrac12`}</M>, divided by <M>{r`f_Y(\tfrac12)`}</M>.</>, math: r`f_Y(\tfrac12) = 3 \cdot \tfrac14 = \tfrac34` },
+                { do: <>Divide the joint density <M>{r`6x`}</M> by it.</>, math: r`f(x \mid \tfrac12) = \frac{6x}{3/4} = 8x` },
+                { do: <>In the slice, <M>{r`x`}</M> is smaller than <M>{r`y`}</M>. So <M>{r`x`}</M> runs from 0 to <M>{r`\tfrac12`}</M>, and that’s where this density lives.</> },
+                { do: <>Integrate it from 0 to <M>{r`\tfrac14`}</M>.</>, math: r`\int_0^{1/4} 8x\,dx = \left[4x^2\right]_0^{1/4} = 4 \cdot \tfrac{1}{16} = \tfrac14` },
+              ],
+              so: <><M>{r`\tfrac14`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac18`}</M> and <M>{r`\tfrac14`}</M>.</>}
           check={<>The slice&rsquo;s density must have area 1: <M>{r`\int_0^{1/2}8x\,dx = 1`}</M>.</>}
@@ -202,9 +258,28 @@ export default function JointPage() {
           read={<>A flat density on a square. Every probability is an area.</>}
           plan={<>For the friends, the ones who miss each other fill two triangles. For the product, the region under the curve{" "}
             <M>{r`y = \tfrac{1}{2x}`}</M>.</>}
-          steps={[
-            { math: r`1 - 2 \cdot \tfrac12\left(\tfrac34\right)^2 = 1 - \tfrac9{16} = \tfrac7{16}`, why: <>They miss if the times differ by more than <M>{r`\tfrac14`}</M> of the hour.</> },
-            { math: r`\tfrac12 + \int_{1/2}^1 \frac{dx}{2x} = \tfrac12 + \tfrac12\ln 2 = 0.8466`, why: <>For <M>{r`x < \tfrac12`}</M> every <M>y</M> works. Beyond, only up to <M>{r`\tfrac1{2x}`}</M>.</> },
+          parts={[
+            {
+              title: <>Do the two friends meet?</>,
+              steps: [
+                { do: <>Measure time in hours after 6. The two arrival times are a random point in a square with side 1, so a probability is an area.</> },
+                { do: <>Each one waits 15 minutes, a quarter of an hour. So they miss each other if the times differ by more than <M>{r`\tfrac14`}</M>.</> },
+                { do: <>The points where the first one is that much earlier form a triangle in a corner of the square. Its two short sides are <M>{r`1 - \tfrac14 = \tfrac34`}</M>.</>, math: r`\tfrac12 \cdot \tfrac34 \cdot \tfrac34 = \tfrac{9}{32}` },
+                { do: <>The other friend may be the early one. That’s an equal triangle in the opposite corner.</>, math: r`2 \cdot \tfrac{9}{32} = \tfrac{9}{16}` },
+                { do: <>They meet everywhere else.</>, math: r`1 - \tfrac{9}{16} = \tfrac{7}{16}` },
+              ],
+              so: <><M>{r`\tfrac{7}{16}`}</M></>,
+            },
+            {
+              title: <>The product below one half</>,
+              steps: [
+                { do: <>Again a point in a square with side 1. You need the area where <M>{r`xy < \tfrac12`}</M>, so where <M>{r`y < \tfrac{1}{2x}`}</M>.</> },
+                { do: <>For <M>{r`x`}</M> up to <M>{r`\tfrac12`}</M>, <M>{r`\tfrac{1}{2x}`}</M> is at least 1. So every <M>{r`y`}</M> works, and the area is a full half of the square.</>, math: r`\tfrac12` },
+                { do: <>For larger <M>{r`x`}</M>, only the <M>{r`y`}</M> up to <M>{r`\tfrac{1}{2x}`}</M> work. Integrate that height from <M>{r`\tfrac12`}</M> to 1.</>, math: r`\int_{1/2}^1 \frac{1}{2x}\,dx = \tfrac12\left[\ln x\right]_{1/2}^1 = \tfrac12\left(0 - \ln\tfrac12\right) = \tfrac12\ln 2` },
+                { do: <>Add the two areas.</>, math: r`\tfrac12 + \tfrac12 \times 0.693147 = 0.8466` },
+              ],
+              so: <>0.8466</>,
+            },
           ]}
           answer={<><M>{r`\tfrac7{16}`}</M> and 0.8466.</>}
           check={<>The product averages <M>{r`\tfrac14`}</M>, so being below <M>{r`\tfrac12`}</M> should be common. And if the friends waited the whole hour, the first
@@ -251,28 +326,40 @@ export default function JointPage() {
   );
 }
 
-const codeJoint = `p = np.array([[0.24, 0.04, 0.02],       # rows: cups of coffee, columns: hours of sleep lost
-              [0.20, 0.14, 0.06],
-              [0.06, 0.12, 0.12]])
-rows, cols = p.sum(axis=1), p.sum(axis=0)
-print("coffee alone:", rows.round(2), "  sleep alone:", cols.round(2))
-print("sleep lost, given 0, 1, 2 cups:")
-print((p / rows[:, None]).round(2))
+const codeJoint = `# rows: 0, 1, 2 cups of coffee.  columns: 0, 1, 2 hours of sleep lost
+table = np.array([[0.24, 0.04, 0.02],
+                  [0.20, 0.14, 0.06],
+                  [0.06, 0.12, 0.12]])
+
+coffee = table.sum(axis=1)             # add along each row
+sleep = table.sum(axis=0)              # add down each column
+print("coffee alone:", coffee.round(2))
+print("sleep alone: ", sleep.round(2))
+
+for cups in [0, 1, 2]:
+    row = table[cups] / coffee[cups]   # divide the row by its total
+    print("cups:", cups, "  sleep lost:", row.round(2))
+
 print("the table if they were independent:")
-print(np.outer(rows, cols).round(2))
+for cups in [0, 1, 2]:
+    print("  ", (coffee[cups] * sleep).round(2))
 
-s = (np.arange(2000) + 0.5) / 2000       # the density 6x on x < y, on a fine grid
-x, y = np.meshgrid(s, s)
-f = np.where(x < y, 6 * x, 0) / 2000**2
-print("volume:", round(f.sum(), 2), "  P(Y < 1/2):", round(f[y < 0.5].sum(), 3), "  (1/8 = 0.125)")`;
+# the density 6x where x < y, on a grid of 2000 by 2000 small squares
+steps = (np.arange(2000) + 0.5) / 2000
+x, y = np.meshgrid(steps, steps)
+height = np.where(x < y, 6 * x, 0)
+volume = height / 2000**2              # height times the area of a small square
+print("whole volume:", round(volume.sum(), 2))
+print("P(Y < 1/2):  ", round(volume[y < 0.5].sum(), 3), " and 1/8 is 0.125")`;
 
-const outJoint = `coffee alone: [0.3 0.4 0.3]   sleep alone: [0.5 0.3 0.2]
-sleep lost, given 0, 1, 2 cups:
-[[0.8  0.13 0.07]
- [0.5  0.35 0.15]
- [0.2  0.4  0.4 ]]
+const outJoint = `coffee alone: [0.3 0.4 0.3]
+sleep alone:  [0.5 0.3 0.2]
+cups: 0   sleep lost: [0.8  0.13 0.07]
+cups: 1   sleep lost: [0.5  0.35 0.15]
+cups: 2   sleep lost: [0.2 0.4 0.4]
 the table if they were independent:
-[[0.15 0.09 0.06]
- [0.2  0.12 0.08]
- [0.15 0.09 0.06]]
-volume: 1.0   P(Y < 1/2): 0.125   (1/8 = 0.125)`;
+   [0.15 0.09 0.06]
+   [0.2  0.12 0.08]
+   [0.15 0.09 0.06]
+whole volume: 1.0
+P(Y < 1/2):   0.125  and 1/8 is 0.125`;

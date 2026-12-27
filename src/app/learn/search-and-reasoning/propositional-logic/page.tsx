@@ -153,10 +153,13 @@ export default function PropositionalLogicPage() {
           </p>
         </Callout>
 
+        <p>
+          A truth table is two loops: one goes through the values of P, and the other through those of Q. This one writes six formulas side by side.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeTable} />
         <CodeOutput>{outTable}</CodeOutput>
         <p>
-          A formula is a small function here, and a table is a loop. The program finds the companions of the arrow by comparing columns, and then the only answer to the puzzle of the fourth example.
+          Compare the columns. <code>{"P->Q"}</code>, <code>{"~Q->~P"}</code> and <code>~P|Q</code> are the same, so these three always say the same thing. <code>{"Q->P"}</code> is a column of its own. And <code>{"~(P->Q)"}</code> equals <code>{"P&~Q"}</code>. Below the table, the second pattern never fails, and the first does. The last line is the only answer to the puzzle in the fourth example.
         </p>
 
         <h2>Four worked examples</h2>
@@ -171,11 +174,24 @@ export default function PropositionalLogicPage() {
             if there&rsquo;s rain and still a picnic? Write 1 for broken and 0 for not broken.</>}
           read={<>Two arrows in disguise, and four cases to test.</>}
           plan={<>Turn each sentence into an arrow. It&rsquo;s broken only by &ldquo;left side true, right side false&rdquo;.</>}
-          steps={[
-            { math: r`P \to W`, why: <>&ldquo;Only if&rdquo; puts the condition on the right side: no passing without practising.</> },
-            { why: <>Practising without passing: the left side is false, so not broken. Passing without practising: broken.</> },
-            { math: r`\neg R \to C`, why: <>&ldquo;Unless it rains&rdquo; is &ldquo;if it doesn&rsquo;t rain&rdquo;. <M>C</M> stands for the picnic.</> },
-            { why: <>No rain and no picnic: broken. Rain and a picnic: the left side is false, so not broken.</> },
+          parts={[
+            {
+              title: <>Passing and practising</>,
+              steps: [
+                { do: <>“You’ll pass only if you practise” says: whoever passes has practised. That’s an arrow from passing to practising.</>, math: r`P \to W` },
+                { do: <>An arrow is broken in a single case: the left side is true, and the right side is false.</> },
+                { do: <><strong>Practises and doesn’t pass.</strong> The left side, <M>{r`P`}</M>, is false. So it’s not broken.</>, why: <>0</> },
+                { do: <><strong>Passes without practising.</strong> The left side is true and the right side false. Broken.</>, why: <>1</> },
+              ],
+            },
+            {
+              title: <>The picnic</>,
+              steps: [
+                { do: <>“Unless it rains” says: if it doesn’t rain, there’s a picnic. Write <M>{r`R`}</M> for rain and <M>{r`C`}</M> for the picnic.</>, math: r`\neg R \to C` },
+                { do: <><strong>No picnic and no rain.</strong> The left side is true and the right side false. Broken.</>, why: <>1</> },
+                { do: <><strong>Rain, and still a picnic.</strong> The left side is false. So it’s not broken.</>, why: <>0</> },
+              ],
+            },
           ]}
           answer={<>0 and 1, then 1 and 0.</>}
           check={<>Each sentence has exactly one forbidden combination among its four, as every arrow must.</>}
@@ -191,10 +207,24 @@ export default function PropositionalLogicPage() {
           given={<>In how many of the four rows is <Fo>{"((P -> Q) & ~P) -> ~Q"}</Fo> false? And <Fo>{"((P -> Q) & ~Q) -> ~P"}</Fo>?</>}
           read={<>Two ways to conclude something from an arrow. If the formula is a tautology, the conclusion is safe.</>}
           plan={<>For the outer arrow to be false, the left side must be true and the right side false.</>}
-          steps={[
-            { math: r`Q = \text{T}, \quad P = \text{F}`, why: <>First formula: the right side is false if <M>Q</M> is true. The left side needs <M>P</M> false, and then the inner arrow is true. That works, so there&rsquo;s one false row.</> },
-            { math: r`P = \text{T}, \quad Q = \text{F}`, why: <>Second formula: the right side is false if <M>P</M> is true, and the left side needs <M>Q</M> false.</> },
-            { why: <>But then <Fo>{"P -> Q"}</Fo> is false, so the left side can&rsquo;t be true. No false row: a tautology.</> },
+          parts={[
+            {
+              title: <><Fo>{"((P -> Q) & ~P) -> ~Q"}</Fo></>,
+              steps: [
+                { do: <>The large arrow is false only if its left side is true and its right side false. So go backwards.</> },
+                { do: <>The right side, <Fo>{"~Q"}</Fo>, is false if <M>{r`Q`}</M> is true.</> },
+                { do: <>The left side needs <Fo>{"~P"}</Fo>, so <M>{r`P`}</M> is false. It also needs <Fo>{"P -> Q"}</Fo>. With <M>{r`P`}</M> false, that’s true.</>, math: r`P = \text{false}, \quad Q = \text{true}`, why: <>Everything fits. So there’s one row in which the formula is false.</> },
+              ],
+              so: <>1</>,
+            },
+            {
+              title: <><Fo>{"((P -> Q) & ~Q) -> ~P"}</Fo></>,
+              steps: [
+                { do: <>The right side, <Fo>{"~P"}</Fo>, is false if <M>{r`P`}</M> is true.</> },
+                { do: <>The left side needs <Fo>{"~Q"}</Fo>, so <M>{r`Q`}</M> is false. It also needs <Fo>{"P -> Q"}</Fo>. But with <M>{r`P`}</M> true and <M>{r`Q`}</M> false, that’s false.</>, why: <>It doesn’t fit. So there’s no row in which the formula is false. It’s a tautology.</> },
+              ],
+              so: <>0</>,
+            },
           ]}
           answer={<>1 and 0.</>}
           check={<>With words: &ldquo;If it&rsquo;s a dog, it has four legs. It isn&rsquo;t a dog. So it doesn&rsquo;t have four legs.&rdquo; Wrong for a cat. &ldquo;It doesn&rsquo;t have four legs. So it isn&rsquo;t a dog.&rdquo; Fine.</>}
@@ -210,11 +240,24 @@ export default function PropositionalLogicPage() {
           given={<>In how many of the 8 rows for <M>P</M>, <M>Q</M> and <M>R</M> is <Fo>{"(P -> Q) & (Q -> R)"}</Fo> true? How many models does the same formula have if a fourth letter <M>S</M> is counted as well?</>}
           read={<>Two arrows that share <M>Q</M>, so multiplying won&rsquo;t do.</>}
           plan={<>Go through the cases by the first letter that&rsquo;s true.</>}
-          steps={[
-            { why: <><M>P</M> true: then <M>Q</M> must be true, and then <M>R</M>. One row.</> },
-            { why: <><M>P</M> false, <M>Q</M> true: then <M>R</M> must be true. One row.</> },
-            { why: <><M>P</M> and <M>Q</M> false: <M>R</M> is free. Two rows.</> },
-            { math: r`1 + 1 + 2 = 4, \qquad 4 \cdot 2 = 8`, why: <><M>S</M> doesn&rsquo;t matter, so each model counts twice.</> },
+          parts={[
+            {
+              title: <>Three letters</>,
+              steps: [
+                { do: <>Both arrows have to be true. Go through the cases.</> },
+                { do: <><strong>P is true.</strong> Then <Fo>{"P -> Q"}</Fo> needs <M>{r`Q`}</M> true, and <Fo>{"Q -> R"}</Fo> needs <M>{r`R`}</M> true. That’s 1 row.</> },
+                { do: <><strong>P is false and Q is true.</strong> The first arrow is fine. The second needs <M>{r`R`}</M> true. That’s 1 row.</> },
+                { do: <><strong>P is false and Q is false.</strong> Both arrows are fine, whatever <M>{r`R`}</M> is. That’s 2 rows.</>, math: r`1 + 1 + 2 = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>With a fourth letter</>,
+              steps: [
+                { do: <><M>{r`S`}</M> doesn’t appear in the formula. So every one of the 4 rows comes twice, with <M>{r`S`}</M> true and with <M>{r`S`}</M> false.</>, math: r`4 \cdot 2 = 8` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>4, and 8 with the extra letter.</>}
           check={<>In all four rows <Fo>{"P -> R"}</Fo> is true too. The chain of two arrows implies the long one.</>}
@@ -231,9 +274,9 @@ export default function PropositionalLogicPage() {
           read={<>One sentence, and two unknowns.</>}
           plan={<>Let <M>A</M> be &ldquo;Ana tells the truth&rdquo;. Then her sentence is true exactly if <M>A</M> is.</>}
           steps={[
-            { math: r`A \leftrightarrow (\neg A \lor \neg B)`, why: <>The formula of the puzzle.</> },
-            { why: <>Suppose that Ana lies. Then &ldquo;at least one of us is a liar&rdquo; is true, and a liar would have told the truth. That can&rsquo;t be.</> },
-            { why: <>So Ana tells the truth. Then one of the two is a liar, and it isn&rsquo;t Ana.</> },
+            { do: <>There are only two possibilities for Ana. Try both.</> },
+            { do: <><strong>Suppose Ana lies.</strong> Then there’s a liar among the two, namely Ana. So the sentence “at least one of us is a liar” is true.</>, why: <>But a liar can’t say something true. So this is impossible.</> },
+            { do: <><strong>So Ana tells the truth.</strong> Then the sentence is true, and at least one of the two is a liar. It isn’t Ana.</>, why: <>So Ben is the liar.</> },
           ]}
           answer={<>1 for Ana and 0 for Ben.</>}
           check={<>Of the four rows, only <M>A</M> true with <M>B</M> false makes the formula true.</>}
@@ -276,38 +319,45 @@ export default function PropositionalLogicPage() {
   );
 }
 
-const codeTable = `from itertools import product
+const codeTable = `def implies(p, q):
+    "false in a single case: p is true and q isn't"
+    if p and not q:
+        return False
+    return True
 
-implies = lambda p, q: q or not p
-formulas = {
-    "P -> Q":       lambda p, q: implies(p, q),
-    "Q -> P":       lambda p, q: implies(q, p),
-    "~Q -> ~P":     lambda p, q: implies(not q, not p),
-    "~P | Q":       lambda p, q: not p or q,
-    "~(P -> Q)":    lambda p, q: not implies(p, q),
-    "P & ~Q":       lambda p, q: p and not q,
-}
-rows = list(product((True, False), repeat=2))
-column = {name: "".join("T" if f(*row) else "F" for row in rows) for name, f in formulas.items()}
-for name, c in column.items():
-    print(f"{name:10} {c}   same as", [n for n in column if n != name and column[n] == c])
+def letter(value):
+    return "T" if value else "F"
 
-tests = {
-    "((P -> Q) & ~P) -> ~Q": lambda p, q: implies(implies(p, q) and not p, not q),
-    "((P -> Q) & ~Q) -> ~P": lambda p, q: implies(implies(p, q) and not q, not p),
-}
-for name, f in tests.items():
-    broken = [row for row in rows if not f(*row)]
-    print(name, "tautology" if not broken else f"false for P, Q = {broken[0]}")
+print("P  Q    P->Q  Q->P  ~Q->~P  ~P|Q  ~(P->Q)  P&~Q")
+for P in [True, False]:
+    for Q in [True, False]:
+        print(letter(P), "", letter(Q), "  ",
+              letter(implies(P, Q)), "   ",
+              letter(implies(Q, P)), "   ",
+              letter(implies(not Q, not P)), "     ",
+              letter((not P) or Q), "   ",
+              letter(not implies(P, Q)), "      ",
+              letter(P and not Q))
 
-print("Ana, Ben:", [(a, b) for a, b in rows if a == (not a or not b)])`;
+# two patterns: do they hold in every row?
+for P in [True, False]:
+    for Q in [True, False]:
+        if not implies(implies(P, Q) and not P, not Q):
+            print("((P->Q) & ~P) -> ~Q fails for P =", P, "and Q =", Q)
+        if not implies(implies(P, Q) and not Q, not P):
+            print("((P->Q) & ~Q) -> ~P fails for P =", P, "and Q =", Q)
 
-const outTable = `P -> Q     TFTT   same as ['~Q -> ~P', '~P | Q']
-Q -> P     TTFT   same as []
-~Q -> ~P   TFTT   same as ['P -> Q', '~P | Q']
-~P | Q     TFTT   same as ['P -> Q', '~Q -> ~P']
-~(P -> Q)  FTFF   same as ['P & ~Q']
-P & ~Q     FTFF   same as ['~(P -> Q)']
-((P -> Q) & ~P) -> ~Q false for P, Q = (False, True)
-((P -> Q) & ~Q) -> ~P tautology
-Ana, Ben: [(True, False)]`;
+# the puzzle: Ana says "at least one of us two lies"
+for ana in [True, False]:
+    for ben in [True, False]:
+        what_she_says = (not ana) or (not ben)
+        if ana == what_she_says:              # she tells the truth, or she lies
+            print("possible: Ana tells the truth:", ana, "  Ben does:", ben)`;
+
+const outTable = `P  Q    P->Q  Q->P  ~Q->~P  ~P|Q  ~(P->Q)  P&~Q
+T  T    T     T     T       T     F        F
+T  F    F     T     F       F     T        T
+F  T    T     F     T       T     F        F
+F  F    T     T     T       T     F        F
+((P->Q) & ~P) -> ~Q fails for P = False and Q = True
+possible: Ana tells the truth: True   Ben does: False`;

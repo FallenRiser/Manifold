@@ -138,10 +138,13 @@ export default function PredicateLogicPage() {
           </p>
         </Callout>
 
+        <p>
+          To find out whether a sentence with “some” or “all” is true, you go through the things one by one. That’s a loop. The first part does it for three animals, and the second for every possible world with five things.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeWorld} />
         <CodeOutput>{outWorld}</CodeOutput>
         <p>
-          Python has both quantifiers built in: <code>all</code> and <code>any</code>. The first part checks sentences in one small world. The second goes through all worlds with five things, and counts in how many of them each formula about <M>P</M> is true. You&rsquo;ll meet these numbers again in the third example.
+          The two careless sentences give the wrong answer, just as the text says: “bird <strong>and</strong> flies” fails because of the penguin and the bat, and “some, with an arrow” is true because of any animal that isn’t a bird. In the second part, <code>P</code> is a list of five yes or no answers, and each formula is a function that goes through it. You’ll meet these numbers again in the third example.
         </p>
 
         <h2>Four worked examples</h2>
@@ -159,10 +162,10 @@ export default function PredicateLogicPage() {
           read={<>Two about &ldquo;some&rdquo;, two about &ldquo;all&rdquo;, and one of them is written carelessly.</>}
           plan={<>For &ldquo;some&rdquo;, look for a row that makes the bracket true. For &ldquo;all&rdquo;, look for one that makes it false.</>}
           steps={[
-            { why: <>A bird that doesn&rsquo;t fly: the penguin. True.</> },
-            { why: <>Every bird flies: the penguin is a counterexample. False. It&rsquo;s the opposite of the first sentence, so it had to be.</> },
-            { why: <>Everything that flies is a bird: the bat breaks it. False.</> },
-            { why: <>The arrow is true for the robin, and also for the bat, which isn&rsquo;t a bird. True, but it says very little.</> },
+            { do: <><strong><Fo>{"some x (Bird(x) & ~Flies(x))"}</Fo></strong> Look for one animal that’s a bird and doesn’t fly. The penguin is one.</>, why: <>True: 1</> },
+            { do: <><strong><Fo>{"all x (Bird(x) -> Flies(x))"}</Fo></strong> Look for an animal that breaks it: a bird that doesn’t fly. The penguin again.</>, why: <>False: 0</> },
+            { do: <><strong><Fo>{"all x (Flies(x) -> Bird(x))"}</Fo></strong> Look for something that flies and isn’t a bird. The bat.</>, why: <>False: 0</> },
+            { do: <><strong><Fo>{"some x (Bird(x) -> Flies(x))"}</Fo></strong> Look for one animal for which the arrow is true. The robin is a bird and flies, so it’s true there.</>, why: <>True: 1. (The bat would do as well, although it isn’t a bird. That’s why this sentence says so little.)</> },
           ]}
           answer={<>1, 0, 0 and 1.</>}
           check={<>The first two are each other&rsquo;s negation, so exactly one of them is true, in every world.</>}
@@ -179,9 +182,9 @@ export default function PredicateLogicPage() {
           read={<>Two everyday words that hide an arrow each.</>}
           plan={<>&ldquo;Only A are B&rdquo; is &ldquo;all B are A&rdquo;. For &ldquo;except&rdquo;, say what holds for the others and for Kim.</>}
           steps={[
-            { math: r`\forall x\,(\text{Voted}(x) \to \text{Member}(x))`, why: <>Whoever voted is a member. So nobody from outside did.</> },
-            { math: r`\forall x\,(\text{Member}(x) \to (\text{Voted}(x) \leftrightarrow x \ne \text{kim}))`, why: <>Every member voted exactly if they aren&rsquo;t Kim.</> },
-            { math: r`10 - 1 = 9`, why: <>All the others.</> },
+            { do: <><strong>“Only members voted”</strong> says: whoever voted is a member. So the voting stands on the left of the arrow.</>, math: r`\forall x\,(\text{Voted}(x) \to \text{Member}(x))`, why: <>Then nobody from outside voted: 0.</> },
+            { do: <><strong>“All members except Kim voted”</strong> says two things about a member: if it isn’t Kim, they voted, and if it is Kim, they didn’t. That’s a double arrow.</>, math: r`\forall x\,(\text{Member}(x) \to (\text{Voted}(x) \leftrightarrow x \ne \text{kim}))` },
+            { do: <>So of the 10 members, all but one voted.</>, math: r`10 - 1 = 9` },
           ]}
           answer={<>9 members, and 0 from outside.</>}
           check={<>Put Kim into the second formula: a member, and <Fo>{"kim != kim"}</Fo> is false. So <Fo>{"Voted(kim)"}</Fo> must be false as well.</>}
@@ -197,10 +200,29 @@ export default function PredicateLogicPage() {
           given={<>There are five things, and each has <M>P</M> or hasn&rsquo;t: 32 worlds. In how many is <Fo>{"some x (P(x) & all y (P(y) -> y = x))"}</Fo> true? In how many <Fo>{"all x all y ((P(x) & P(y)) -> x = y)"}</Fo>? And <Fo>{"some x some y (P(x) & P(y) & x != y)"}</Fo>?</>}
           read={<>Exactly one, at most one, at least two.</>}
           plan={<>Only the number of things with <M>P</M> matters.</>}
-          steps={[
-            { math: r`\binom51 = 5`, why: <>Exactly one.</> },
-            { math: r`\binom50 + \binom51 = 6`, why: <>At most one: also the world where nothing has it.</> },
-            { math: r`32 - 6 = 26`, why: <>At least two is the opposite of at most one.</> },
+          parts={[
+            {
+              title: <><Fo>{"some x (P(x) & all y (P(y) -> y = x))"}</Fo></>,
+              steps: [
+                { do: <>Say each formula in words first.</> },
+                { do: <>There’s a thing with <M>{r`P`}</M>, and everything with <M>{r`P`}</M> is that thing. So <em>exactly one</em> has it. Choose which.</>, math: r`\binom51 = 5` },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <><Fo>{"all x all y ((P(x) & P(y)) -> x = y)"}</Fo></>,
+              steps: [
+                { do: <>If two things have <M>{r`P`}</M>, they’re the same thing. So <em>at most one</em> has it: none, or one.</>, math: r`\binom50 + \binom51 = 1 + 5 = 6` },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <><Fo>{"some x some y (P(x) & P(y) & x != y)"}</Fo></>,
+              steps: [
+                { do: <>Two different things have <M>{r`P`}</M>. So <em>at least two</em> have it. That’s the opposite of the last one.</>, math: r`32 - 6 = 26` },
+              ],
+              so: <>26</>,
+            },
           ]}
           answer={<>5, 6 and 26.</>}
           check={<>Negate the second formula step by step: <Fo>{"some x some y (P(x) & P(y) & x != y)"}</Fo>. That&rsquo;s the third one.</>}
@@ -219,10 +241,25 @@ export default function PredicateLogicPage() {
           </>}
           read={<>Two steps in the table, joined at the person in the middle.</>}
           plan={<>For each pair, take its second person and look for them on the left side.</>}
-          steps={[
-            { math: r`\text{Ana, Ben} \to \text{Cleo, Dan}`, why: <>Ben is in the middle: Ana is a grandparent of Cleo and of Dan.</> },
-            { math: r`\text{Ben, Dan} \to \text{Eli}`, why: <>Dan is in the middle: Ben is a grandparent of Eli. Together 3.</> },
-            { why: <>Without a child: Cleo and Eli. Cleo&rsquo;s grandparent is Ana, and Eli&rsquo;s is Ben. So only Eli.</> },
+          parts={[
+            {
+              title: <>Pairs of a grandparent and a grandchild</>,
+              steps: [
+                { do: <>You need two rows of the table: the child in the first row is the parent in the second. Go through the rows.</> },
+                { do: <>Ana’s child is Ben. Ben’s children are Cleo and Dan. So Ana is a grandparent of Cleo and of Dan.</>, why: <>2 pairs</> },
+                { do: <>Ben’s child Cleo has no children. Ben’s child Dan has Eli. So Ben is a grandparent of Eli.</>, why: <>1 pair</> },
+                { do: <>Dan’s child Eli has no children.</> },
+              ],
+              so: <>3 pairs</>,
+            },
+            {
+              title: <>People without a child, and with a grandparent who isn’t Ana</>,
+              steps: [
+                { do: <>Who has no child? Cleo and Eli never stand on the left.</> },
+                { do: <>Cleo’s grandparent is Ana. That doesn’t count. Eli’s grandparent is Ben. That does.</> },
+              ],
+              so: <>1 person: Eli</>,
+            },
           ]}
           answer={<>3 pairs, and 1 person.</>}
           check={<>In a database, that&rsquo;s the table joined with itself: child on the left equals parent on the right.</>}
@@ -260,35 +297,65 @@ export default function PredicateLogicPage() {
   );
 }
 
-const codeWorld = `from itertools import product
+const codeWorld = `animals = ["robin", "penguin", "bat"]
+bird = {"robin": True, "penguin": True, "bat": False}
+flies = {"robin": True, "penguin": False, "bat": True}
 
-animals = {"robin": (True, True), "penguin": (True, False), "bat": (False, True)}      # bird?, flies?
-bird = lambda x: animals[x][0]
-flies = lambda x: animals[x][1]
-implies = lambda p, q: q or not p
+# "some bird doesn't fly": one witness is enough
+answer = False
+for x in animals:
+    if bird[x] and not flies[x]:
+        answer = True
+print("some bird doesn't fly:", answer)
 
-print("some bird doesn't fly:", any(bird(x) and not flies(x) for x in animals))
-print("all birds fly:        ", all(implies(bird(x), flies(x)) for x in animals))
-print("all are flying birds: ", all(bird(x) and flies(x) for x in animals))
-print("careless some:        ", any(implies(bird(x), flies(x)) for x in animals))
+# "all birds fly": one counterexample is enough to break it
+answer = True
+for x in animals:
+    if bird[x] and not flies[x]:
+        answer = False
+print("all birds fly:        ", answer)
 
-things = range(5)
-formulas = {
-    "at least one": lambda P: any(x in P for x in things),
-    "at least two": lambda P: any(x in P and y in P and x != y for x in things for y in things),
-    "at most one":  lambda P: all(implies(x in P and y in P, x == y) for x in things for y in things),
-    "exactly one":  lambda P: any(x in P and all(implies(y in P, y == x) for y in things) for x in things),
-}
-worlds = [{x for x, inside in zip(things, row) if inside} for row in product((True, False), repeat=5)]
-for name, f in formulas.items():
-    sizes = sorted({len(P) for P in worlds if f(P)})
-    print(f"{name:12} true in {sum(map(f, worlds)):2} of {len(worlds)} worlds, sizes {sizes}")`;
+# Python has both loops built in: any() for "some" and all() for "all"
+print("all, with an and:     ", all(bird[x] and flies[x] for x in animals))
+print("some, with an arrow:  ", any(flies[x] or not bird[x] for x in animals))
+
+# five things. P[x] says whether P is true of thing x.
+things = [0, 1, 2, 3, 4]
+
+def at_least_one(P):                      # some x: P(x)
+    return any(P[x] for x in things)
+
+def at_least_two(P):                      # some x, some y: P(x), P(y), and x isn't y
+    for x in things:
+        for y in things:
+            if P[x] and P[y] and x != y:
+                return True
+    return False
+
+def at_most_one(P):                       # all x, all y: if P(x) and P(y), then x is y
+    for x in things:
+        for y in things:
+            if P[x] and P[y] and x != y:
+                return False
+    return True
+
+def exactly_one(P):                       # both of them together
+    return at_least_one(P) and at_most_one(P)
+
+from itertools import product
+worlds = list(product([True, False], repeat=5))
+for formula in [at_least_one, at_least_two, at_most_one, exactly_one]:
+    true_in = 0
+    for P in worlds:
+        if formula(P):
+            true_in = true_in + 1
+    print(formula.__name__, "is true in", true_in, "of", len(worlds), "worlds")`;
 
 const outWorld = `some bird doesn't fly: True
 all birds fly:         False
-all are flying birds:  False
-careless some:         True
-at least one true in 31 of 32 worlds, sizes [1, 2, 3, 4, 5]
-at least two true in 26 of 32 worlds, sizes [2, 3, 4, 5]
-at most one  true in  6 of 32 worlds, sizes [0, 1]
-exactly one  true in  5 of 32 worlds, sizes [1]`;
+all, with an and:      False
+some, with an arrow:   True
+at_least_one is true in 31 of 32 worlds
+at_least_two is true in 26 of 32 worlds
+at_most_one is true in 6 of 32 worlds
+exactly_one is true in 5 of 32 worlds`;

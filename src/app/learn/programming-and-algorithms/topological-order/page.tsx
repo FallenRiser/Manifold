@@ -130,10 +130,13 @@ export default function TopologicalOrderPage() {
           read={<>The rule &ldquo;smallest that&rsquo;s ready&rdquo; only breaks ties. A task that still waits doesn&rsquo;t count, however small its number is.</>}
           plan={<>Write the arrows coming in: 1 has 1, 2 has 2, 3 has 0, 4 has 1, 5 has 1, 6 has 2. Then keep a ready list.</>}
           steps={[
-            { why: <>Only 3 is ready. Take it. That frees 1 and 5.</> },
-            { why: <>Ready: 1, 5. Take 1. Task 2 drops from 2 to 1, so it still waits.</> },
-            { why: <>Ready: 5. Take it. Now 2 and 4 are both free.</> },
-            { why: <>Take 2, then 4, and only then 6.</> },
+            { do: <>For each task, count the arrows that come in. A task is ready when none is left.</>, math: r`\begin{array}{c|cccccc} \text{task} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline \text{arrows in} & 1 & 2 & 0 & 1 & 1 & 2 \end{array}` },
+            { do: <><strong>Take 3</strong>, the only one with 0. Its arrows go to 1 and 5. Now both have 0.</>, why: <>Ready: 1 and 5</> },
+            { do: <><strong>Take 1</strong>, the smaller one. Its arrow goes to 2, which still has 1 left.</>, why: <>Ready: 5</> },
+            { do: <><strong>Take 5.</strong> Its arrows go to 2 and 4. Now both have 0.</>, why: <>Ready: 2 and 4</> },
+            { do: <><strong>Take 2.</strong> Its arrow goes to 6, which still has 1 left.</>, why: <>Ready: 4</> },
+            { do: <><strong>Take 4.</strong> Its arrow goes to 6. Now 6 has 0.</> },
+            { do: <><strong>Take 6.</strong></> },
           ]}
           answer={<>3, 1, 5, 2, 4, 6.</>}
           check={<>Go through the arrows one at a time and see that each points to the right in the list: 3→1, 3→5, 5→2, 1→2, 2→6, 5→4, 4→6. All seven do.</>}
@@ -151,9 +154,11 @@ export default function TopologicalOrderPage() {
             the next one starts.</>}
           plan={<>Task 4 has only one condition: after 2. So line up 1, 2, 3, 5 first and slot 4 in afterwards.</>}
           steps={[
-            { math: r`1\,2\,3\,5 \qquad\text{or}\qquad 2\,1\,3\,5`, why: <>3 needs both 1 and 2, and 5 needs 3. The only freedom is which of 1 and 2 goes first.</> },
-            { math: r`1\,2\,\_\,3\,\_\,5\,\_ \;\to\; 3 \qquad 2\,\_\,1\,\_\,3\,\_\,5\,\_ \;\to\; 4`, why: <>Count the gaps to the right of 2.</> },
-            { math: r`3 + 4 = 7`, why: <>The two cases have nothing in common, so add.</> },
+            { do: <>First leave out task 4. 3 needs 1 and 2, and 5 needs 3. So only 1 and 2 can change places.</>, math: r`1\;2\;3\;5 \qquad\text{or}\qquad 2\;1\;3\;5` },
+            { do: <>Now put 4 in. Its only condition is that it comes after 2.</> },
+            { do: <><strong>In 1 2 3 5</strong> there are 3 places after the 2: before the 3, before the 5, and at the end.</> },
+            { do: <><strong>In 2 1 3 5</strong> there are 4 places after the 2: before the 1, before the 3, before the 5, and at the end.</> },
+            { do: <>Add them up.</>, math: r`3 + 4 = 7` },
           ]}
           answer={<>7.</>}
           check={<>By first task: starting with 1, the next is 2, and then 3, 4, 5 have to keep 3 before 5: 3 ways. Starting with 2 leaves 1, 3, 4, 5 with 1, 3, 5 in
@@ -170,9 +175,10 @@ export default function TopologicalOrderPage() {
           read={<>It&rsquo;s a depth-first search that notes each number when it <em>finishes</em>. The last line prints the list in reverse.</>}
           plan={<>Follow the search and write down only the finishes. Then turn the list around.</>}
           steps={[
-            { why: <>Start at 1. It goes to 3, which goes to 5. Nothing follows 5, so the finishes are 5, 3, 1.</> },
-            { why: <>Next start is 2. Its first neighbour, 1, is done. Its second, 4, isn&rsquo;t. From 4, task 3 is already done, so 4 finishes, then 2.</> },
-            { why: <>Finishes: 5, 3, 1, 4, 2. Backwards: 2, 4, 1, 3, 5.</> },
+            { do: <><code>visit(u)</code> first visits everything that <code>u</code> points to. Only then it writes <code>u</code> down. So the list <code>done</code> is in the order of finishing.</> },
+            { do: <><strong>Start at 1.</strong> It points to 3, and 3 points to 5. 5 points nowhere, so it’s done first. Then 3, then 1.</>, why: <><Snippet>{"done: 5 3 1"}</Snippet></> },
+            { do: <><strong>Start at 2.</strong> It points to 1, which is done, and to 4. 4 points to 3, which is done as well. So 4 is done, and then 2.</>, why: <><Snippet>{"done: 5 3 1 4 2"}</Snippet></> },
+            { do: <>3, 4 and 5 are done already. <code>[::-1]</code> prints the list backwards.</>, why: <><Snippet>{"2 4 1 3 5"}</Snippet></> },
           ]}
           answer={<>2, 4, 1, 3, 5.</>}
           check={<>Every arrow points forward: 2→1, 2→4, 4→3, 1→3, 3→5. The search began at 1, yet 1 is third in the order, and that&rsquo;s fine.</>}
@@ -190,11 +196,23 @@ export default function TopologicalOrderPage() {
               sub={(v) => `${[3, 5, 4, 2, 3, 4][Number(v) - 1]} days`} /></>}
           read={<>The first part is the longest chain, counting days. The second is about the gap between the chain through task 3 and the longest one.</>}
           plan={<>Work out the earliest finish in the order 1, 2, 3, 4, 5, 6. Then see how late 5 may end, and step back to 3.</>}
-          steps={[
-            { math: r`f(1) = 3,\quad f(2) = 5,\quad f(3) = 3 + 4 = 7`, why: <>Tasks 1 and 2 wait for nothing. Task 3 waits for 1.</> },
-            { math: r`f(4) = \max(3, 5) + 2 = 7`, why: <>It waits for both 1 and 2, so the later one counts.</> },
-            { math: r`f(5) = \max(7, 7) + 3 = 10, \qquad f(6) = 7 + 4 = 11`, why: <>The end is the largest finish: 11.</> },
-            { math: r`11 - 10 = 1`, why: <>Task 5 may end one day later, and the only thing waiting for task 3 is task 5. So task 3 has one spare day.</> },
+          parts={[
+            {
+              title: <>The whole job</>,
+              steps: [
+                { do: <>For every task, work out when it’s done at the earliest. It can start when the last task it waits for is done.</>, math: r`\begin{aligned}\text{task 1:}&\quad 3\\ \text{task 2:}&\quad 5\\ \text{task 3 (after 1):}&\quad 3 + 4 = 7\\ \text{task 4 (after 1 and 2):}&\quad \max(3, 5) + 2 = 7\\ \text{task 5 (after 3 and 4):}&\quad \max(7, 7) + 3 = 10\\ \text{task 6 (after 4):}&\quad 7 + 4 = 11\end{aligned}` },
+                { do: <>The job is over when the last task is.</> },
+              ],
+              so: <>11 days</>,
+            },
+            {
+              title: <>The spare time of task 3</>,
+              steps: [
+                { do: <>Only task 5 waits for task 3. Task 5 is done on day 10, and the job ends on day 11. So task 5 may be 1 day late.</>, math: r`11 - 10 = 1` },
+                { do: <>Then task 3 may be 1 day late too.</> },
+              ],
+              so: <>1 day</>,
+            },
           ]}
           answer={<>11 days. Task 3 can be 1 day late.</>}
           check={<>The longest chain is 2, 4, 6: <M>{r`5 + 2 + 4 = 11`}</M>. The longest one through task 3 is 1, 3, 5: <M>{r`3 + 4 + 3 = 10`}</M>. The spare time is the

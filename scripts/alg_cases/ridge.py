@@ -89,7 +89,8 @@ def compute():
     A = M([[1, -1], [1, 0], [1, 1]])
     H = A * (A.T * A).inv() * A.T
     out["r-w4"] = [H[0, 0], H[1, 1], H.trace(), (H * M([1, 4, 7]))[1]]
-    assert (H * M([12, 0, 0]))[0] == 10 and (H * M([12, 0, 0]))[1] == 4 and [m for m in mc.mats(PAGE, "n={4}")[:2]] == [sp.ones(3), 2 * (H - sp.ones(3) / 3)]
+    assert (H * M([12, 0, 0]))[0] == 10 and (H * M([12, 0, 0]))[1] == 4
+    assert [H[i, i] for i in range(3)] == [sp.Rational(1, 3) + sp.Rational(v * v, 2) for v in (-1, 0, 1)]          # the formula in the fourth example
 
     # --- band 1 ---
     solve = lambda G, b, l=0: list((G + l * I(2)).LUsolve(M(b)))

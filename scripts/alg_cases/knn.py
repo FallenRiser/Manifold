@@ -62,8 +62,8 @@ def compute():
                 assert all(near(rest, g, 1, strict=False)[0][1] == pts[r[0][1]][1] or r[0][0] == r[1][0] for g, r in own.items())
                 done += 1
     assert done > 20
-    code = dict(re.findall(r"\((\d+\.\d+), \"([AB])\"\)", re.search(r"flowers = \[(.*?)\]\n", page, re.S)[1]))
-    rows = [((F(x),), l) for x, l in code.items()]
+    inside = lambda name: re.search(name + r" = \[(.*?)\]\n", page, re.S)[1]
+    rows = [((F(x),), l) for x, l in zip(re.findall(r"[\d.]+", inside("lengths")), re.findall(r"[AB]", inside("species")), strict=True)]
     e = [loo(rows, k) for k in (1, 3, 5, 7, 9)]
     assert len(rows) == 13 and min(e) == e[1] < e[0] and e[4] > e[1]
 

@@ -6,11 +6,13 @@ import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Snippet } from "@/components/Snippet";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { TraceLab } from "@/components/labs/TraceLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { COLLECTION_PROBLEMS } from "@/content/algorithms/collections";
 
+const r = String.raw;
 export const metadata = {
   title: "Lists, sets and dictionaries — Manifold",
   description:
@@ -134,10 +136,11 @@ export default function CollectionsPage() {
           read={<>Three calls that look alike. The last line reads positions, so the exact list matters.</>}
           plan={<>One line, one list. Watch for a list ending up inside the list.</>}
           steps={[
-            { why: <><code>extend([1, 2])</code> adds two items: <code>[5, 1, 2]</code>.</> },
-            { why: <><code>append([3, 4])</code> adds one item, which is a list: <code>[5, 1, 2, [3, 4]]</code>.</> },
-            { why: <><code>insert(1, 7)</code> pushes the rest along: <code>[5, 7, 1, 2, [3, 4]]</code>.</> },
-            { why: <>Length 5. Position 1 is 7. The last item is <code>[3, 4]</code> and its first entry is 3. The value 2 sits at position 3.</> },
+            { do: <>Write down the list after every line.</>, why: <><Snippet>{"a = [5]              # [5]\na.extend([1, 2])     # [5, 1, 2]              two items come in\na.append([3, 4])     # [5, 1, 2, [3, 4]]      one item comes in, and it's a list\na.insert(1, 7)       # [5, 7, 1, 2, [3, 4]]   the others move along"}</Snippet></> },
+            { do: <><code>len(a)</code>: there are five items. The inner list counts as one.</> },
+            { do: <><code>a[1]</code> is 7. Positions start at 0.</> },
+            { do: <><code>a[-1]</code> is the last item, <code>[3, 4]</code>. Its item at position 0 is 3.</> },
+            { do: <><code>a.index(2)</code> asks where the 2 stands. That’s position 3.</> },
           ]}
           answer={<>5, 7, 3 and 3.</>}
           check={<>Items added: 2, then 1, then 1, to a list that started with 1. That makes 5.</>}
@@ -153,9 +156,8 @@ export default function CollectionsPage() {
           read={<>Even numbers are skipped. The loop stops at the first odd number whose square passes 50.</>}
           plan={<>Only odd values matter, so list those, with their squares.</>}
           steps={[
-            { why: <>1, 3, 5 and 7 have squares 1, 9, 25 and 49. None is over 50, so all are added: 16.</> },
-            { why: <>8 is skipped. 9 has square 81, so the loop breaks before adding it.</> },
-            { why: <>After the loop, <code>i</code> is still 9.</> },
+            { do: <>Go through the values of <code>i</code>. Even ones are skipped, so look only at the odd ones.</>, why: <><Snippet>{"i = 1     1 * 1 = 1,   not over 50     total = 1\ni = 3     3 * 3 = 9,   not over 50     total = 4\ni = 5     5 * 5 = 25,  not over 50     total = 9\ni = 7     7 * 7 = 49,  not over 50     total = 16\ni = 9     9 * 9 = 81,  over 50         break"}</Snippet></> },
+            { do: <>The <code>break</code> ends the loop before 9 is added. So <code>i</code> is still 9, and <code>total</code> is 16.</> },
           ]}
           answer={<>9 and 16.</>}
           check={<>The first four odd numbers add to <code>4² = 16</code>.</>}
@@ -171,9 +173,10 @@ export default function CollectionsPage() {
           read={<>The first two numbers are words and <em>different</em> words.</>}
           plan={<>Fill in the dictionary by hand, then read everything off it.</>}
           steps={[
-            { why: <>Six words: to, be, or, not, to, be.</> },
-            { why: <>Counts: to 2, be 2, or 1, not 1. Four keys.</> },
-            { why: <>Seen more than once: to and be. The largest count is 2.</> },
+            { do: <><code>split()</code> cuts the sentence at the blanks: to, be, or, not, to, be.</> },
+            { do: <>The loop counts them. <code>count.get(w, 0)</code> is the count so far, or 0 for a new word.</>, why: <><Snippet>{"{\"to\": 2, \"be\": 2, \"or\": 1, \"not\": 1}"}</Snippet></> },
+            { do: <><code>again</code> holds the words with a count above 1: to and be.</> },
+            { do: <>Now read off the answers: 6 words, 4 different ones, 2 that come again, and 2 as the largest count.</> },
           ]}
           answer={<>6, 4, 2 and 2.</>}
           check={<>The counts must add up to the number of words: <code>2 + 2 + 1 + 1 = 6</code>.</>}
@@ -189,9 +192,11 @@ export default function CollectionsPage() {
           read={<>It looks for two numbers that add to 16, starting from both ends of a sorted list.</>}
           plan={<>One row per round: <code>i</code>, <code>j</code>, the sum, and which end moves.</>}
           steps={[
-            { why: <>Round 1: 2 + 15 = 17, too big, so <code>j</code> goes to 3.</> },
-            { why: <>Round 2: 2 + 11 = 13, too small, so <code>i</code> goes to 1.</> },
-            { why: <>Round 3: 5 + 11 = 16. Found, and the loop breaks.</> },
+            { do: <>One pointer starts at each end: <code>i = 0</code> on the 2, and <code>j = 4</code> on the 15.</> },
+            { do: <><strong>Round 1.</strong> The sum is <M>{r`2 + 15 = 17`}</M>. That’s too large. A smaller sum needs a smaller number, so the right end moves in: <code>j = 3</code>.</> },
+            { do: <><strong>Round 2.</strong> The sum is <M>{r`2 + 11 = 13`}</M>. That’s too small, so the left end moves in: <code>i = 1</code>.</> },
+            { do: <><strong>Round 3.</strong> The sum is <M>{r`5 + 11 = 16`}</M>. Found, and the loop ends.</> },
+            { do: <>It prints <code>i</code>, <code>j</code> and the number of rounds: 1, 3 and 3.</> },
           ]}
           answer={<>1, 3 and 3.</>}
           check={<>5 and 11 are the only pair in the list that adds to 16, and they&rsquo;re at positions 1 and 3.</>}

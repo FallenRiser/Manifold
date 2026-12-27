@@ -107,6 +107,9 @@ export default function LuPage() {
             positive, you can also split <M>D</M> between the two sides. That&rsquo;s the <em>Cholesky</em> decomposition.
           </li>
         </ul>
+        <p>
+          The program eliminates and writes down each multiplier. Then it solves for two right sides with the same <M>{r`L`}</M> and <M>{r`U`}</M>.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeLu} />
         <CodeOutput>{outLu}</CodeOutput>
 
@@ -121,9 +124,11 @@ export default function LuPage() {
           read={<>Eliminate as usual, and write down the multipliers.</>}
           plan={<>Column 1 gives two of them. Column 2 gives the third, <em>after</em> the first column is done.</>}
           steps={[
-            { math: r`l_{21} = \tfrac42 = 2: (0, 1, 1), \qquad l_{31} = \tfrac82 = 4: (0, 3, 5)`, why: <>First column.</> },
-            { math: r`l_{32} = \tfrac31 = 3: (0, 0, 2)`, why: <>Second column, from the updated rows.</> },
-            { math: r`L = \begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}, \qquad U = \begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}`, why: <>Diary and result.</> },
+            { do: <>Clear the first column. The pivot is 2. Row 2 starts with 4, and row 3 with 8.</>, math: r`l_{21} = \tfrac42 = 2, \qquad l_{31} = \tfrac82 = 4` },
+            { do: <>Subtract row 1 that many times from each.</>, math: r`\begin{aligned}(4, 3, 3) - 2\,(2, 1, 1) &= (0, 1, 1)\\ (8, 7, 9) - 4\,(2, 1, 1) &= (0, 3, 5)\end{aligned}` },
+            { do: <>Clear the second column. The pivot is now the 1 in the <em>new</em> row 2, and below it stands a 3.</>, math: r`l_{32} = \tfrac31 = 3` },
+            { do: <>Subtract.</>, math: r`(0, 3, 5) - 3\,(0, 1, 1) = (0, 0, 2)` },
+            { do: <>Write the multipliers into <M>{r`L`}</M>, each at the place that it cleared. The three final rows are <M>{r`U`}</M>.</>, math: r`L = \begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}, \qquad U = \begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}` },
           ]}
           answer={<>2, 4 and 3.</>}
           check={<>Last row of <M>L</M> times last column of <M>U</M>: <M>{r`4 + 3 + 2 = 9`}</M>.</>}
@@ -138,9 +143,26 @@ export default function LuPage() {
           given={<>With this <M>L</M> and <M>U</M>, solve <M>{r`A\mathbf x = (3, 7, 13)`}</M>. Give <M>{r`\mathbf y`}</M> and then <M>{r`\mathbf x`}</M>.</>}
           read={<>You don&rsquo;t need <M>A</M> any more.</>}
           plan={<><M>{r`L\mathbf y = \mathbf b`}</M> first, and then <M>{r`U\mathbf x = \mathbf y`}</M>.</>}
-          steps={[
-            { math: r`y_1 = 3, \quad y_2 = 7 - 2 \cdot 3 = 1, \quad y_3 = 13 - 4 \cdot 3 - 3 \cdot 1 = -2`, why: <>From the top down.</> },
-            { math: r`x_3 = \tfrac{-2}2 = -1, \quad x_2 = 1 - x_3 = 2, \quad x_1 = \tfrac{3 - 2 + 1}2 = 1`, why: <>From the bottom up.</> },
+          parts={[
+            {
+              title: <>First, find y from the top down</>,
+              steps: [
+                { do: <>Write <M>{r`L\mathbf y = (3, 7, 13)`}</M> as equations.</>, math: r`\begin{cases}y_1 = 3 & \quad(1)\\ 2y_1 + y_2 = 7 & \quad(2)\\ 4y_1 + 3y_2 + y_3 = 13 & \quad(3)\end{cases}` },
+                { do: <>(1) gives <M>{r`y_1 = 3`}</M>. Put it into (2).</>, math: r`6 + y_2 = 7 \;\Rightarrow\; y_2 = 1` },
+                { do: <>Put both into (3).</>, math: r`12 + 3 + y_3 = 13 \;\Rightarrow\; y_3 = -2` },
+              ],
+              so: <><M>{r`\mathbf y = (3, 1, -2)`}</M></>,
+            },
+            {
+              title: <>Then, find x from the bottom up</>,
+              steps: [
+                { do: <>Write <M>{r`U\mathbf x = \mathbf y`}</M> as equations.</>, math: r`\begin{cases}2x_1 + x_2 + x_3 = 3 & \quad(1)\\ x_2 + x_3 = 1 & \quad(2)\\ 2x_3 = -2 & \quad(3)\end{cases}` },
+                { do: <>Start with (3).</>, math: r`x_3 = -1` },
+                { do: <>Put it into (2).</>, math: r`x_2 - 1 = 1 \;\Rightarrow\; x_2 = 2` },
+                { do: <>Put both into (1).</>, math: r`2x_1 + 2 - 1 = 3 \;\Rightarrow\; 2x_1 = 2 \;\Rightarrow\; x_1 = 1` },
+              ],
+              so: <><M>{r`\mathbf x = (1, 2, -1)`}</M></>,
+            },
           ]}
           answer={<><M>{r`\mathbf y = (3, 1, -2)`}</M> and <M>{r`\mathbf x = (1, 2, -1)`}</M>.</>}
           check={<>Last row of <M>A</M>: <M>{r`8 + 14 - 9 = 13`}</M>.</>}
@@ -157,9 +179,11 @@ export default function LuPage() {
           read={<>There&rsquo;s no <M>{r`LU`}</M> without a swap, because the first pivot would be 0.</>}
           plan={<>Eliminate <M>{r`PA`}</M>, and correct the sign at the end.</>}
           steps={[
-            { math: r`PA = \begin{pmatrix}1&1&1\\0&1&2\\2&1&3\end{pmatrix}`, why: <>One swap.</> },
-            { math: r`R_3 - 2R_1 = (0, -1, 1), \qquad R_3 + R_2 = (0, 0, 3)`, why: <>Pivots 1, 1 and 3.</> },
-            { math: r`\det A = -(1 \cdot 1 \cdot 3) = -3`, why: <>One swap, one minus sign.</> },
+            { do: <>The upper left entry is 0, so it can’t be a pivot. Swap rows 1 and 2.</>, math: r`PA = \begin{pmatrix}1&1&1\\0&1&2\\2&1&3\end{pmatrix}` },
+            { do: <>Clear the first column. Row 2 has a 0 there already. Row 3 starts with 2.</>, math: r`(2, 1, 3) - 2\,(1, 1, 1) = (0, -1, 1)` },
+            { do: <>Clear the second column. Row 3 has −1 there, so add row 2.</>, math: r`(0, -1, 1) + (0, 1, 2) = (0, 0, 3)` },
+            { do: <>The pivots are what’s left on the diagonal: 1, 1 and 3.</> },
+            { do: <>Their product is the determinant of <M>{r`PA`}</M>. You swapped once, so <M>{r`\det A`}</M> has the other sign.</>, math: r`\det A = -(1 \cdot 1 \cdot 3) = -3` },
           ]}
           answer={<>1, 1, 3, and the determinant is −3.</>}
           check={<>Along the first row: <M>{r`-1(3 - 2) + 2(1 - 2) = -3`}</M>.</>}
@@ -175,10 +199,28 @@ export default function LuPage() {
             million do you need in all? How many if you repeat the elimination for each right side?</>}
           read={<>The same left side each time.</>}
           plan={<>One factorisation plus 100 solutions, against 100 of each.</>}
-          steps={[
-            { math: r`\tfrac{300^3}3 = 9 \text{ million}, \qquad 300^2 = 0.09 \text{ million}`, why: <>The two prices.</> },
-            { math: r`9 + 100 \cdot 0.09 = 18`, why: <>Factor once.</> },
-            { math: r`100 \cdot (9 + 0.09) = 909`, why: <>Factor each time.</> },
+          parts={[
+            {
+              title: <>What the two jobs cost</>,
+              steps: [
+                { do: <>Finding <M>{r`L`}</M> and <M>{r`U`}</M>, with <M>{r`n = 300`}</M>:</>, math: r`\frac{300^3}{3} = \frac{27\,000\,000}{3} = 9\,000\,000` },
+                { do: <>Solving for one right side:</>, math: r`300^2 = 90\,000` },
+              ],
+            },
+            {
+              title: <>Factor once, then solve 100 times</>,
+              steps: [
+                { do: <>Add one factorisation and 100 solutions.</>, math: r`9\,000\,000 + 100 \cdot 90\,000 = 18\,000\,000` },
+              ],
+              so: <>18 million</>,
+            },
+            {
+              title: <>Start again for every right side</>,
+              steps: [
+                { do: <>Now both jobs come 100 times.</>, math: r`100 \cdot (9\,000\,000 + 90\,000) = 909\,000\,000` },
+              ],
+              so: <>909 million</>,
+            },
           ]}
           answer={<>18 million and 909 million.</>}
           check={<>With 100 right sides, the solutions together cost as much as the one factorisation. So you&rsquo;re close to 50 times faster.</>}
@@ -218,35 +260,47 @@ export default function LuPage() {
   );
 }
 
-const codeLu = `def lu(rows):
-    "L and U with exact fractions, without row swaps"
-    n = len(rows)
-    U = [[F(v) for v in row] for row in rows]
-    L = [[F(int(i == j)) for j in range(n)] for i in range(n)]
-    for p in range(n):
-        for i in range(p + 1, n):
-            L[i][p] = U[i][p] / U[p][p]                     # the multiplier, written where it clears
-            U[i] = [a - L[i][p] * b for a, b in zip(U[i], U[p])]
+const codeLu = `def split(A):
+    "L and U of a 3 by 3 matrix, without row swaps"
+    U = np.array(A, float)
+    L = np.eye(3)
+    for column in range(3):
+        for row in range(column + 1, 3):
+            multiplier = U[row, column] / U[column, column]
+            U[row] = U[row] - multiplier * U[column]
+            L[row, column] = multiplier            # into the place that it cleared
     return L, U
 
 def solve(L, U, b):
-    n, y, x = len(b), [], [0] * len(b)
-    for i in range(n):                                      # down
-        y.append(b[i] - sum(L[i][j] * y[j] for j in range(i)))
-    for i in reversed(range(n)):                            # up
-        x[i] = (y[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]
-    return x
+    # down with L
+    y1 = b[0]
+    y2 = b[1] - L[1, 0] * y1
+    y3 = b[2] - L[2, 0] * y1 - L[2, 1] * y2
+    # up with U
+    x3 = y3 / U[2, 2]
+    x2 = (y2 - U[1, 2] * x3) / U[1, 1]
+    x1 = (y1 - U[0, 1] * x2 - U[0, 2] * x3) / U[0, 0]
+    return [float(x1), float(x2), float(x3)]
 
-L, U = lu([[2, 1, 1], [4, 3, 3], [8, 7, 9]])
-for l, u in zip(L, U):
-    print(" ".join(f"{str(v):>3}" for v in l), "   ", " ".join(f"{str(v):>3}" for v in u))
-print("determinant", U[0][0] * U[1][1] * U[2][2])
-for b in ([3, 7, 13], [4, 10, 24]):                         # the same L and U for both
-    print("b =", b, " x =", [str(v) for v in solve(L, U, b)])`;
+L, U = split([[2, 1, 1], [4, 3, 3], [8, 7, 9]])
+print("L =")
+print(L)
+print("U =")
+print(U)
+print("determinant:", U[0, 0] * U[1, 1] * U[2, 2])
 
-const outLu = `  1   0   0       2   1   1
-  2   1   0       0   1   1
-  4   3   1       0   0   2
-determinant 4
-b = [3, 7, 13]  x = ['1', '2', '-1']
-b = [4, 10, 24]  x = ['1', '1', '1']`;
+# two right sides, and the elimination was done only once
+print("b = (3, 7, 13)   x =", solve(L, U, [3, 7, 13]))
+print("b = (4, 10, 24)  x =", solve(L, U, [4, 10, 24]))`;
+
+const outLu = `L =
+[[1. 0. 0.]
+ [2. 1. 0.]
+ [4. 3. 1.]]
+U =
+[[2. 1. 1.]
+ [0. 1. 1.]
+ [0. 0. 2.]]
+determinant: 4.0
+b = (3, 7, 13)   x = [1.0, 2.0, -1.0]
+b = (4, 10, 24)  x = [1.0, 1.0, 1.0]`;

@@ -108,6 +108,9 @@ export default function DensitiesPage() {
         </p>
         <MathBlock>{r`f_Y(y) = \frac{f_X(x)}{|g'(x)|} \quad\text{at the } x \text{ with } g(x) = y.`}</MathBlock>
         <p>If several values of <M>x</M> give the same <M>y</M>, add one such term for each.</p>
+        <p>
+          Two experiments. The first shrinks a window around 0.5 on the hill from the lab, and divides the chance by the width. The second takes a million values spread evenly over 0 to 1, squares them, and looks where they land.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeDensity} />
         <CodeOutput>{outDensity}</CodeOutput>
         <p>Half of the even spread ends up below 0.25 after squaring. That&rsquo;s <M>{r`F_Y(\tfrac14) = \tfrac12`}</M>, and it&rsquo;s why the density of{" "}
@@ -124,10 +127,32 @@ export default function DensitiesPage() {
             <M>{r`P(\tfrac12 < X < 1)`}</M>.</>}
           read={<>A hill between 0 and 2 whose area has to be 1.</>}
           plan={<>One integral for <M>c</M>. The hill is symmetric about 1, so the second answer is free.</>}
-          steps={[
-            { math: r`\int_0^2 (2x - x^2)\,dx = 4 - \tfrac83 = \tfrac43 \;\Rightarrow\; c = \tfrac34`, why: <>The area must be 1.</> },
-            { math: r`P(X > 1) = \tfrac12`, why: <>Replace <M>x</M> by <M>{r`2 - x`}</M> and nothing changes.</> },
-            { math: r`\tfrac34\left[x^2 - \tfrac{x^3}{3}\right]_{1/2}^{1} = \tfrac34\left(\tfrac23 - \tfrac{5}{24}\right) = \tfrac34 \cdot \tfrac{11}{24} = \tfrac{11}{32}`, why: <><M>{r`\tfrac14 - \tfrac1{24} = \tfrac5{24}`}</M> at the lower end.</> },
+          parts={[
+            {
+              title: <>Find c</>,
+              steps: [
+                { do: <>The total area must be 1. Work out the area without the <M>{r`c`}</M> first. Multiply out: <M>{r`x(2 - x) = 2x - x^2`}</M>.</>, math: r`\int_0^2 (2x - x^2)\,dx = \left[x^2 - \tfrac{x^3}{3}\right]_0^2 = 4 - \tfrac83 = \tfrac43` },
+                { do: <>So <M>{r`c`}</M> times <M>{r`\tfrac43`}</M> is 1.</>, math: r`c = \tfrac34` },
+              ],
+              so: <><M>{r`c = \tfrac34`}</M></>,
+            },
+            {
+              title: <>The chance that X is above 1</>,
+              steps: [
+                { do: <>The hill looks the same from both sides of 1: swap <M>{r`x`}</M> for <M>{r`2 - x`}</M>, and <M>{r`x(2 - x)`}</M> doesn’t change. So half of the area lies to the right of 1.</> },
+              ],
+              so: <><M>{r`\tfrac12`}</M></>,
+            },
+            {
+              title: <>The chance that X lies between a half and 1</>,
+              steps: [
+                { do: <>Integrate the density between these two limits.</>, math: r`\tfrac34\left[x^2 - \tfrac{x^3}{3}\right]_{1/2}^{1}` },
+                { do: <>Put in the upper limit.</>, math: r`1 - \tfrac13 = \tfrac23` },
+                { do: <>Put in the lower limit.</>, math: r`\tfrac14 - \tfrac{1}{24} = \tfrac{5}{24}` },
+                { do: <>Subtract, and multiply by <M>{r`\tfrac34`}</M>.</>, math: r`\tfrac34\left(\tfrac{16}{24} - \tfrac{5}{24}\right) = \tfrac34 \cdot \tfrac{11}{24} = \tfrac{11}{32}` },
+              ],
+              so: <><M>{r`\tfrac{11}{32}`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac34`}</M>, <M>{r`\tfrac12`}</M> and <M>{r`\tfrac{11}{32}`}</M>.</>}
           check={<>The strip from <M>{r`\tfrac12`}</M> to 1 has width a half and heights from 0.56 to 0.75. So its area is between 0.28 and 0.375, and
@@ -144,10 +169,32 @@ export default function DensitiesPage() {
             mean.</>}
           read={<>The integral has been done already. Only the mean needs the density.</>}
           plan={<>Use <M>F</M> for the first two. Then <M>{r`f = F'`}</M>.</>}
-          steps={[
-            { math: r`F(4) - F(2) = \tfrac{15}{16} - \tfrac34 = \tfrac3{16}`, why: <>A subtraction.</> },
-            { math: r`1 - \tfrac1{m^2} = \tfrac12 \;\Rightarrow\; m = \sqrt2`, why: <>The negative root is outside the range.</> },
-            { math: r`f(x) = \tfrac{2}{x^3}, \qquad E[X] = \int_1^\infty \tfrac{2}{x^2}\,dx = 2`, why: <>An endless region with a finite area.</> },
+          parts={[
+            {
+              title: <>The chance between 2 and 4</>,
+              steps: [
+                { do: <>The CDF gives you everything up to a point. So subtract.</>, math: r`F(4) = 1 - \tfrac{1}{16} = \tfrac{15}{16}, \qquad F(2) = 1 - \tfrac14 = \tfrac34` },
+                { do: <>The difference is</>, math: r`\tfrac{15}{16} - \tfrac{12}{16} = \tfrac{3}{16}` },
+              ],
+              so: <><M>{r`\tfrac{3}{16}`}</M></>,
+            },
+            {
+              title: <>The median</>,
+              steps: [
+                { do: <>Half of the probability lies below the median <M>{r`m`}</M>.</>, math: r`1 - \frac{1}{m^2} = \frac12` },
+                { do: <>Solve for <M>{r`m`}</M>.</>, math: r`\frac{1}{m^2} = \frac12 \;\Rightarrow\; m^2 = 2 \;\Rightarrow\; m = \sqrt2`, why: <><M>{r`-\sqrt2`}</M> solves the equation too, but <M>{r`X`}</M> is never below 1.</> },
+              ],
+              so: <><M>{r`\sqrt2`}</M></>,
+            },
+            {
+              title: <>The mean</>,
+              steps: [
+                { do: <>For the mean you need the density. It’s the slope of <M>{r`F`}</M>. Write <M>{r`F(x) = 1 - x^{-2}`}</M>.</>, math: r`f(x) = 2x^{-3} = \frac{2}{x^3}` },
+                { do: <>Multiply by <M>{r`x`}</M>, and integrate over all possible values.</>, math: r`E[X] = \int_1^\infty x \cdot \frac{2}{x^3}\,dx = \int_1^\infty \frac{2}{x^2}\,dx` },
+                { do: <>An antiderivative of <M>{r`\tfrac{2}{x^2}`}</M> is <M>{r`-\tfrac2x`}</M>.</>, math: r`\left[-\tfrac2x\right]_1^\infty = 0 + 2 = 2` },
+              ],
+              so: <>2</>,
+            },
           ]}
           answer={<><M>{r`\tfrac3{16}`}</M>, <M>{r`\sqrt2`}</M> and 2.</>}
           check={<>The mean, 2, is well above the median, 1.41. A long tail to the right does that. By the tail formula:{" "}
@@ -164,10 +211,30 @@ export default function DensitiesPage() {
           given={<>The density of <M>X</M> is <M>{r`2x`}</M> on 0 to 1. Find its mean, its variance, and its median to four decimal places.</>}
           read={<>The curve rises, so all three should sit in the right half.</>}
           plan={<><M>{r`E[X]`}</M> and <M>{r`E[X^2]`}</M> by integration, and the median from <M>{r`F(x) = x^2`}</M>.</>}
-          steps={[
-            { math: r`E[X] = \int_0^1 2x^2dx = \tfrac23, \qquad E[X^2] = \int_0^1 2x^3dx = \tfrac12`, why: <>Multiply the density by <M>x</M>, then by <M>{r`x^2`}</M>.</> },
-            { math: r`\operatorname{Var}(X) = \tfrac12 - \tfrac49 = \tfrac1{18}`, why: <>The same rule as before.</> },
-            { math: r`m^2 = \tfrac12 \;\Rightarrow\; m = 0.7071`, why: <>Half the area on each side.</> },
+          parts={[
+            {
+              title: <>The mean</>,
+              steps: [
+                { do: <>Multiply the density by <M>{r`x`}</M>, and integrate.</>, math: r`E[X] = \int_0^1 x \cdot 2x\,dx = \int_0^1 2x^2\,dx = \left[\tfrac{2x^3}{3}\right]_0^1 = \tfrac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
+            {
+              title: <>The variance</>,
+              steps: [
+                { do: <>You need the mean of the square. Multiply the density by <M>{r`x^2`}</M> this time.</>, math: r`E[X^2] = \int_0^1 x^2 \cdot 2x\,dx = \int_0^1 2x^3\,dx = \left[\tfrac{x^4}{2}\right]_0^1 = \tfrac12` },
+                { do: <>Subtract the square of the mean.</>, math: r`\tfrac12 - \left(\tfrac23\right)^2 = \tfrac12 - \tfrac49 = \tfrac{1}{18}` },
+              ],
+              so: <><M>{r`\tfrac{1}{18}`}</M></>,
+            },
+            {
+              title: <>The median</>,
+              steps: [
+                { do: <>The CDF is the area up to <M>{r`x`}</M>.</>, math: r`F(x) = \int_0^x 2t\,dt = x^2` },
+                { do: <>Set it equal to one half.</>, math: r`m^2 = \tfrac12 \;\Rightarrow\; m = 0.7071` },
+              ],
+              so: <>0.7071</>,
+            },
           ]}
           answer={<><M>{r`\tfrac23`}</M>, <M>{r`\tfrac1{18}`}</M> and 0.7071.</>}
           check={<>The density is a triangle, and a triangle balances two thirds of the way along. Mean below median this time, because the tail is on the
@@ -184,10 +251,30 @@ export default function DensitiesPage() {
             <M>{r`y = \tfrac14`}</M> and at <M>{r`y = \tfrac94`}</M>.</>}
           read={<>For small <M>y</M>, two values of <M>X</M> lead there. Beyond 1, only the positive one does.</>}
           plan={<>The density of <M>X</M> is <M>{r`\tfrac13`}</M>. Split at <M>{r`y = 1`}</M>, and add one term for each <M>x</M>.</>}
-          steps={[
-            { math: r`P(Y \le 1) = P(-1 \le X \le 1) = \tfrac23`, why: <>Two thirds of the length.</> },
-            { math: r`y < 1: \quad f_Y(y) = 2 \cdot \frac{1/3}{2\sqrt y} = \frac{1}{3\sqrt y}, \qquad f_Y(\tfrac14) = \tfrac23`, why: <>From <M>{r`x = \tfrac12`}</M> and from <M>{r`x = -\tfrac12`}</M>.</> },
-            { math: r`1 < y < 4: \quad f_Y(y) = \frac{1/3}{2\sqrt y} = \frac{1}{6\sqrt y}, \qquad f_Y(\tfrac94) = \tfrac19`, why: <>Only <M>{r`x = \tfrac32`}</M>.</> },
+          parts={[
+            {
+              title: <>The chance that Y is at most 1</>,
+              steps: [
+                { do: <><M>{r`X^2 \le 1`}</M> means that <M>{r`X`}</M> lies between −1 and 1. That’s a length of 2, out of the whole length 3.</>, math: r`P(Y \le 1) = \tfrac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
+            {
+              title: <>The density at a quarter</>,
+              steps: [
+                { do: <>Which <M>{r`x`}</M> give <M>{r`x^2 = \tfrac14`}</M>? Both <M>{r`\tfrac12`}</M> and <M>{r`-\tfrac12`}</M>, and both lie between −1 and 2.</> },
+                { do: <>Each of them brings the old height, divided by the slope of <M>{r`x^2`}</M> there. The old height is <M>{r`\tfrac13`}</M>, and the slope is <M>{r`2x`}</M>, so 1 in size.</>, math: r`\frac{1/3}{1} + \frac{1/3}{1} = \frac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
+            {
+              title: <>The density at nine quarters</>,
+              steps: [
+                { do: <>Now <M>{r`x^2 = \tfrac94`}</M> gives <M>{r`\tfrac32`}</M> and <M>{r`-\tfrac32`}</M>. The second one lies outside, because <M>{r`X`}</M> is never below −1. So there’s only one term.</> },
+                { do: <>At <M>{r`x = \tfrac32`}</M> the slope <M>{r`2x`}</M> is 3.</>, math: r`\frac{1/3}{3} = \frac19` },
+              ],
+              so: <><M>{r`\tfrac19`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac23`}</M>, <M>{r`\tfrac23`}</M> and <M>{r`\tfrac19`}</M>.</>}
           check={<>The areas: <M>{r`\int_0^1 \tfrac{dy}{3\sqrt y} = \tfrac23`}</M> and <M>{r`\int_1^4 \tfrac{dy}{6\sqrt y} = \tfrac13`}</M>. Together, 1.</>}
@@ -233,25 +320,29 @@ export default function DensitiesPage() {
   );
 }
 
-const codeDensity = `f = lambda x: 6 * x * (1 - x)             # a hill on 0 to 1
-F = lambda x: 3 * x**2 - 2 * x**3         # the area up to x
-print("window around 0.5     chance   chance / width")
-for w in (0.4, 0.1, 0.01):
-    chance = F(0.5 + w / 2) - F(0.5 - w / 2)
-    print(f"{0.5 - w / 2:.3f} to {0.5 + w / 2:.3f}     {chance:.4f}   {chance / w:.4f}")
-print("height of the density at 0.5:", f(0.5))
+const codeDensity = `# 1. the hill 6x(1 - x). Its area up to x is 3x^2 - 2x^3.
+def area_up_to(x):
+    return 3 * x**2 - 2 * x**3
 
-x = (np.arange(1_000_000) + 0.5) / 1_000_000      # a million values spread evenly over 0 to 1
+for width in [0.4, 0.1, 0.01]:
+    chance = area_up_to(0.5 + width / 2) - area_up_to(0.5 - width / 2)
+    print("width", width, "  chance", round(chance, 4),
+          "  chance / width", round(chance / width, 4))
+print("height of the hill at 0.5:", 6 * 0.5 * (1 - 0.5))
+
+# 2. a million values, evenly spread, and their squares
+x = (np.arange(1_000_000) + 0.5) / 1_000_000
 y = x**2
 print("share of y below 0.25:", np.mean(y < 0.25))
-print("share of y between 0.25 and 0.26, per unit:", round(np.mean((y > 0.25) & (y < 0.26)) / 0.01, 3))
-print("1 / (2 sqrt y) in the middle of that:      ", round(1 / (2 * math.sqrt(0.255)), 3))`;
 
-const outDensity = `window around 0.5     chance   chance / width
-0.300 to 0.700     0.5680   1.4200
-0.450 to 0.550     0.1495   1.4950
-0.495 to 0.505     0.0150   1.4999
-height of the density at 0.5: 1.5
+in_window = np.mean((y > 0.25) & (y < 0.26))
+print("density of y near 0.255, counted:   ", round(in_window / 0.01, 3))
+print("density of y near 0.255, by formula:", round(1 / (2 * math.sqrt(0.255)), 3))`;
+
+const outDensity = `width 0.4   chance 0.568   chance / width 1.42
+width 0.1   chance 0.1495   chance / width 1.495
+width 0.01   chance 0.015   chance / width 1.4999
+height of the hill at 0.5: 1.5
 share of y below 0.25: 0.5
-share of y between 0.25 and 0.26, per unit: 0.99
-1 / (2 sqrt y) in the middle of that:       0.99`;
+density of y near 0.255, counted:    0.99
+density of y near 0.255, by formula: 0.99`;

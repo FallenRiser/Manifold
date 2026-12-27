@@ -148,10 +148,23 @@ export default function SearchTreesPage() {
             search for 8 look at?</>}
           read={<>Two questions about paths. The height is the longest one, and 8 isn&rsquo;t in the tree.</>}
           plan={<>Insert one at a time, always starting from the root. Then walk for 8 and count.</>}
-          steps={[
-            { why: <>9 is the root. 4 goes left, 12 right. 6 goes left of 9 and right of 4. 2 goes left of 4.</> },
-            { why: <>7: left of 9, right of 4, right of 6. 15: right of 9, right of 12. The deepest is 7, at depth 3.</> },
-            { why: <>For 8: 9, 4, 6, 7, then right of 7 there&rsquo;s nothing. Four looks.</> },
+          parts={[
+            {
+              title: <>The height</>,
+              steps: [
+                { do: <>Start at the root for every key. Go left if it’s smaller, and right if it’s larger, until a place is free.</>, why: <><Snippet>{"9    the root\n4    left of 9\n12   right of 9\n6    left of 9, right of 4\n2    left of 9, left of 4\n7    left of 9, right of 4, right of 6\n15   right of 9, right of 12"}</Snippet></> },
+                { do: <>The height is the longest way down. That’s the one to 7, with 3 steps.</> },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>The search for 8</>,
+              steps: [
+                { do: <>Go down in the same way, and count the keys you look at. 8 is smaller than 9: go left. It’s larger than 4: go right. Larger than 6: go right. Larger than 7: go right.</> },
+                { do: <>There’s nothing on the right of 7. So 8 isn’t in the tree.</>, why: <>You looked at 9, 4, 6 and 7.</> },
+              ],
+              so: <>4 looks</>,
+            },
           ]}
           answer={<>Height 3, and 4 looks. <TreeDraw t={tW1} label="9 at the root; 4 and 12 below; 2 and 6 under 4; 15 on the right of 12; 7 on the right of 6" /></>}
           check={<>From left to right it reads 2 4 6 7 9 12 15. And 8 belongs between 7 and 9, so a search for it must meet both. It did.</>}
@@ -168,9 +181,10 @@ export default function SearchTreesPage() {
           read={<>Each node&rsquo;s children look fine on their own. The rule is about whole sides.</>}
           plan={<>Read it left to right. If that isn&rsquo;t sorted, use the window at the odd one out.</>}
           steps={[
-            { why: <>Left to right: 1 3 10 8 9 14 15. The 10 breaks the order.</> },
-            { why: <>The path to that place: left of 8, so below 8. Right of 3, so above 3.</> },
-            { math: r`3 < x < 8`, why: <>The whole numbers in between are 4, 5, 6 and 7.</> },
+            { do: <>Read the tree from left to right: left side, node, right side. In a search tree the numbers must come out sorted.</>, math: r`1, \; 3, \; 10, \; 8, \; 9, \; 14, \; 15`, why: <>10 stands before 8. That’s where it goes wrong.</> },
+            { do: <>Which numbers would fit in that place? Follow the path to it from the top.</> },
+            { do: <>At 8 the path goes left, so the number must be below 8. At 3 it goes right, so it must be above 3.</>, math: r`3 < x < 8` },
+            { do: <>The whole numbers in between are 4, 5, 6 and 7.</> },
           ]}
           answer={<>It isn&rsquo;t one. The 10 is wrong, and anything from 4 to 7 would do.</>}
           check={<>With 5 there, it reads 1 3 5 8 9 14 15. Sorted.</>}
@@ -185,9 +199,31 @@ export default function SearchTreesPage() {
           given={<>What two numbers are printed? Each node is written as (key, left, right). <Snippet>{w3}</Snippet><TreeDraw t={tW3} label="The tree in the code: 9 at the root; 4 and 15 below; 2 and 7 under 4; 12 and 20 under 15" /></>}
           read={<>A search that remembers something on the way. <code>best</code> changes only when the key is at most <code>x</code>.</>}
           plan={<>Follow one call, watching <code>best</code>. Then say in words what comes out.</>}
-          steps={[
-            { why: <><code>f(t, 14)</code>: 9 is at most 14, so save 9 and go right. 15 is too large, go left. 12 is at most 14, save 12, go right. Nothing there: 12.</> },
-            { why: <><code>f(t, 11)</code>: save 9, go right. 15 is too large, go left. 12 is too large, go left. Nothing: 9.</> },
+          parts={[
+            {
+              title: <>f(t, 14)</>,
+              steps: [
+                { do: <>Start at 9. It’s at most 14, so remember it and go right.</> },
+                { do: <>15 is larger than 14. Go left, and remember nothing.</> },
+                { do: <>12 is at most 14. Remember it, and go right. There’s nothing there, so the loop ends.</> },
+              ],
+              so: <>12</>,
+            },
+            {
+              title: <>f(t, 11)</>,
+              steps: [
+                { do: <>Start at 9. It’s at most 11, so remember it and go right.</> },
+                { do: <>15 is too large. Go left. 12 is too large as well. Go left. There’s nothing there.</> },
+              ],
+              so: <>9</>,
+            },
+            {
+              title: <>What does it do?</>,
+              steps: [
+                { do: <>It only remembers keys that are at most <code>x</code>, and after each it looks for a larger one.</> },
+              ],
+              so: <>It finds the largest key that isn’t above <code>x</code>.</>,
+            },
           ]}
           answer={<>12 and 9. It returns the largest key that isn&rsquo;t above <code>x</code>.</>}
           check={<>In the sorted list 2 4 7 9 12 15 20, the last key up to 14 is 12 and the last key up to 11 is 9.</>}
@@ -204,9 +240,11 @@ export default function SearchTreesPage() {
           read={<>A parent has to arrive before its children. Everything else is free.</>}
           plan={<>Count the orders of each side alone. Then count the ways to mix the two sides, which never affect each other.</>}
           steps={[
-            { why: <>4 must come first.</> },
-            { math: r`\text{left: } 2,\ \text{then } 1, 3 \text{ either way}: 2 \qquad \text{right: } 6, 5: 1`, why: <>Orders inside each side.</> },
-            { math: r`\binom{5}{3} \times 2 \times 1 = 20`, why: <>Five places after the root. Choose which 3 go to the left side, then fill them in.</> },
+            { do: <>The root is the first key to arrive. So 4 comes first, and five keys are left: 1, 2 and 3 go to the left side, and 5 and 6 to the right side.</> },
+            { do: <><strong>The left side.</strong> 2 must come before 1 and 3, because it’s above them. Then 1 and 3 may come in either order.</>, math: r`2\,1\,3 \quad\text{or}\quad 2\,3\,1 \quad\Rightarrow\quad 2 \text{ orders}` },
+            { do: <><strong>The right side.</strong> 6 must come before 5.</>, math: r`6\,5 \quad\Rightarrow\quad 1 \text{ order}` },
+            { do: <><strong>Mix the two sides.</strong> They don’t affect each other. So choose which 3 of the 5 places belong to the left side.</>, math: r`\binom53 = 10` },
+            { do: <>Multiply.</>, math: r`10 \cdot 2 \cdot 1 = 20` },
           ]}
           answer={<>20.</>}
           check={<>Another way: in a random order, each node must be first among the nodes of its own subtree. The sizes are 6, 3, 2, 1, 1, 1, so{" "}

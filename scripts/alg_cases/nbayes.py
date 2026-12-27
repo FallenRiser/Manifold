@@ -44,7 +44,7 @@ def compute():
     miss, both = scores(parcels, ("snow", None)), [scores(parcels, ("snow", w)) for w in ("heavy", "light")]
     assert miss == {"late": F(3, 10), "on_time": F(1, 10)} and all(miss[c] == both[0][c] + both[1][c] for c in miss)
     assert free([2]) + 2 * free([2] * 10) == 21 and free([2]) + 2 * free([2 ** 10]) == 2047
-    cell = re.findall(r'\("(\w+)", "(\w+)", "([\w ]+)"\)', re.search(r"rows = \[(.*?)\]\nvalues", page, re.S)[1])
+    cell = re.findall(r'\("(\w+)", "(\w+)", "([\w ]+)"\)', re.search(r"rows = \[(.*?)\]\n\ndef score", page, re.S)[1])
     assert sorted((a, b, c.replace(" ", "_")) for a, b, c in cell) == sorted(map(tuple, parcels))
     # the lab: its counts, and what the insight and the problems say about it
     src = (mc.ROOT / "src/components/labs/NaiveScoreLab.tsx").read_text(encoding="utf-8")

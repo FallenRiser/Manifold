@@ -64,12 +64,12 @@ export default function GradientsPage() {
           Differentiate the gradient again and you get the <strong>Hessian</strong>, the matrix of second
           derivatives — the local <em>curvature</em>. When the Hessian is <Link href="/learn/math-foundations/spd-matrices" style={link}>positive
           semidefinite</Link> everywhere, the function is <Link href="/learn/math-foundations/convexity" style={link}>convex</Link>:
-          one bowl, one minimum. Newton&rsquo;s method and second-order optimisers use it to take smarter steps.
+          it has no second-best valleys. Newton&rsquo;s method and second-order optimisers use it to take smarter steps.
         </Callout>
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/integrals", label: "Integrals you need for probability" }}
-          next={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
+          next={{ href: "/learn/math-foundations/convexity", label: "Convex sets & convex functions" }}
         />
       </div>
     </article>

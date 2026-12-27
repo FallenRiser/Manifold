@@ -79,7 +79,7 @@ export default function SubgradientsPage() {
               q: <>A convex function is one where…</>,
               options: ["the chord between any two points never dips below the curve", "the derivative is always positive", "there are many local minima"],
               answer: 0,
-              explain: <>Chord-above-curve is the definition; it guarantees a single global minimum, so descent can&rsquo;t get trapped.</>,
+              explain: <>Chord-above-curve is the definition; it guarantees that every valley is a lowest one, so descent can&rsquo;t get trapped.</>,
             },
             {
               q: <>In gradient descent, a learning rate that&rsquo;s too large causes…</>,

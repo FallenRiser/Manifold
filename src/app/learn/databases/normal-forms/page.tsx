@@ -11,6 +11,7 @@ import { NormalLadderLab } from "@/components/labs/NormalLadderLab";
 import { DEPEND_SETUP } from "@/lib/runtimeSetup";
 import { NORMAL_FORM_PROBLEMS } from "@/content/databases/normalForms";
 
+const r = String.raw;
 export const metadata = {
   title: "Normal forms — Manifold",
   description:
@@ -178,10 +179,24 @@ export default function NormalFormsPage() {
           }
           read={<>Find out how far up the ladder the table gets, and which rule stops it.</>}
           plan={<>All keys first. Without them you can&rsquo;t tell what a part of a key is, or what&rsquo;s prime.</>}
-          steps={[
-            { why: <>No rule gives room or day, so both are in every key. Together they give the guest, and the guest gives the city. So <code>{"{room, day}"}</code> is the only key. Prime: room and day.</> },
-            { why: <>Boyce-Codd and third: <Fds>{"guest -> city"}</Fds> has no superkey on the left, and city isn&rsquo;t prime. Both fail.</> },
-            { why: <>Second: the parts of the key are room and day. Neither gives anything alone. It holds.</> },
+          parts={[
+            {
+              title: <>The keys</>,
+              steps: [
+                { do: <>No rule gives room or day. So both are in every key.</> },
+                { do: <>Together they give the guest, and the guest gives the city. That’s everything.</> },
+              ],
+              so: <>1 key: room and day together</>,
+            },
+            {
+              title: <>The normal form</>,
+              steps: [
+                { do: <>Look at <code>{"guest -> city"}</code>. The guest isn’t a superkey, because a guest may have many bookings. So Boyce-Codd fails.</> },
+                { do: <>Third normal form would still allow it if city were part of a key. It isn’t. So third fails too.</> },
+                { do: <>Second forbids that a <em>part</em> of the key gives an ordinary column. The parts are room alone and day alone, and neither gives anything. So second holds.</> },
+              ],
+              so: <>2</>,
+            },
           ]}
           answer={<>1 key, and second normal form.</>}
           check={<>A guest who stays three nights has three rows, and each repeats the city. That&rsquo;s the harm that third normal form would forbid.</>}
@@ -203,12 +218,27 @@ export default function NormalFormsPage() {
           }
           read={<>The same question. But here testing the three given rules gives the wrong answer.</>}
           plan={<>Test the given rules for third. For second, don&rsquo;t look at the rules. Look at what each part of a key can reach.</>}
-          steps={[
-            { why: <>Nothing gives A, so it&rsquo;s in every key. A alone gives nothing. <code>AB</code> gives C and D. <code>AC</code> gives B and D. <code>AD</code> gives nothing more. The keys are <code>AB</code> and{" "}
-              <code>AC</code>, and D is the only ordinary column.</> },
-            { why: <>Third fails: <code>BC</code> isn&rsquo;t a superkey, and D isn&rsquo;t prime.</> },
-            { why: <>For second, the given rules look fine. C gives B, which is prime. And <code>BC</code> gives D, but <code>BC</code> isn&rsquo;t a part of any key.</> },
-            { why: <>Now the parts. C is a part of the key <code>AC</code>. Its closure: C gives B, and then <code>BC</code> gives D. So <Fds>{"C -> D"}</Fds> holds, and it&rsquo;s a partial dependency.</> },
+          parts={[
+            {
+              title: <>The keys</>,
+              steps: [
+                { do: <>Nothing gives A, so it’s in every key. Alone it gives nothing more.</> },
+                { do: <>AB gives C, and then BC gives D. That’s everything: a key.</> },
+                { do: <>AC: C gives B, and then BC gives D. That’s everything: a key.</> },
+                { do: <>AD gives nothing more. So it’s no key.</> },
+              ],
+              so: <>2 keys: AB and AC. The only ordinary column is D.</>,
+            },
+            {
+              title: <>The normal form</>,
+              steps: [
+                { do: <><strong>Third?</strong> <code>{"BC -> D"}</code>: BC isn’t a superkey, since it doesn’t give A. And D is ordinary. Third fails.</> },
+                { do: <><strong>Second?</strong> Now ask what each <em>part</em> of a key gives. The parts are A, B and C.</> },
+                { do: <>A gives nothing, and B gives nothing. But C gives B, and then B and C give D.</>, why: <>So C → D holds, although nobody wrote it down. C is a part of the key AC, and D is an ordinary column.</> },
+                { do: <>That’s exactly what second normal form forbids. It fails, and only the first is left.</> },
+              ],
+              so: <>1</>,
+            },
           ]}
           answer={<>2 keys, and only first normal form.</>}
           check={<>The rows <code>a1 b1 c1 d1</code> and <code>a2 b1 c1 d1</code> obey all three rules. They share C, only a part of a key, and so D is written twice.</>}
@@ -231,11 +261,12 @@ export default function NormalFormsPage() {
           read={<>Not the form of the table this time, but the harm that each rule does.</>}
           plan={<>Keys and prime columns once, then two questions for each rule.</>}
           steps={[
-            { why: <>A is in every key, since nothing gives it. It gives D and E, but not B or C. With B you get C, and with C you get B. The keys are <code>AB</code> and <code>AC</code>. Prime: A, B and C.</> },
-            { why: <><Fds>{"AB -> C"}</Fds>: the left side is a key. It breaks nothing: 0.</> },
-            { why: <><Fds>{"C -> B"}</Fds>: C isn&rsquo;t a superkey, but B is prime. Second and third let that pass, Boyce-Codd doesn&rsquo;t: 4.</> },
-            { why: <><Fds>{"A -> D"}</Fds>: a part of a key gives an ordinary column: 2.</> },
-            { why: <><Fds>{"D -> E"}</Fds>: D is no part of a key and no superkey, and E is ordinary: 3.</> },
+            { do: <>Find the keys first. Nothing gives A, so it’s in every key. A alone reaches D and E.</> },
+            { do: <>AB gives C on top, and AC gives B on top. So both are keys. Prime columns: A, B and C. Ordinary: D and E.</> },
+            { do: <><strong>AB → C.</strong> The left side is a key. That’s always fine.</>, why: <>0</> },
+            { do: <><strong>C → B.</strong> C isn’t a superkey, so Boyce-Codd is broken. Third allows it, because B is prime.</>, why: <>4</> },
+            { do: <><strong>A → D.</strong> A is a part of the key AB, and D is ordinary. That breaks second already.</>, why: <>2</> },
+            { do: <><strong>D → E.</strong> D is no part of a key, so second doesn’t mind. But D isn’t a superkey, and E is ordinary. That breaks third.</>, why: <>3</> },
           ]}
           answer={<>0, 4, 2, 3.</>}
           check={<>The table as a whole is as weak as its worst rule: only first normal form.</>}
@@ -257,11 +288,25 @@ export default function NormalFormsPage() {
           }
           read={<><code>teacher ↠ instrument</code> must hold. So for each teacher, all pairs of an instrument and a language must be there.</>}
           plan={<>Collect the two lists for each teacher, multiply, and compare with the rows you have. For the split, add instead.</>}
-          steps={[
-            { why: <>Okafor: cello, viola and bass, and English, French and Igbo. That makes <code>3 × 3 = 9</code> rows.</> },
-            { why: <>Lind: flute and oboe, and English and Swedish. That&rsquo;s <code>2 × 2 = 4</code>.</> },
-            { why: <><code>9 + 4 = 13</code> rows are needed and 6 are there, so 7 are missing.</> },
-            { why: <>Split: <code>3 + 2 = 5</code> rows of instruments, <code>3 + 2 = 5</code> rows of languages.</> },
+          parts={[
+            {
+              title: <>The missing rows</>,
+              steps: [
+                { do: <>Each teacher needs a row for every pair of an instrument and a language. Collect the two lists from the table.</> },
+                { do: <>Okafor has the instruments cello, viola and bass, and the languages English, French and Igbo.</>, math: r`3 \cdot 3 = 9 \text{ rows}` },
+                { do: <>Lind has flute and oboe, and English and Swedish.</>, math: r`2 \cdot 2 = 4 \text{ rows}` },
+                { do: <>Together that’s 13, and the table has 6.</>, math: r`13 - 6 = 7` },
+              ],
+              so: <>7 rows are missing</>,
+            },
+            {
+              title: <>After the split</>,
+              steps: [
+                { do: <>Now each list stands by itself, so you add instead of multiplying.</>, math: r`\begin{aligned}\text{instruments:}\quad 3 + 2 &= 5\\ \text{languages:}\quad 3 + 2 &= 5\end{aligned}` },
+                { do: <>Add the two tables.</>, math: r`5 + 5 = 10` },
+              ],
+              so: <>10 rows</>,
+            },
           ]}
           answer={<>7 and 10.</>}
           check={<>If Okafor learns a fourth language, the big table needs 3 more rows and the small one needs 1.</>}

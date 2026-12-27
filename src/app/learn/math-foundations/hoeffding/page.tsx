@@ -54,9 +54,15 @@ export default function HoeffdingPage() {
         </p>
         <MathBlock>{String.raw`P\big(|\text{test accuracy} - \text{true accuracy}| \ge \varepsilon\big) \le 2e^{-2n\varepsilon^2}.`}</MathBlock>
         <p>
-          So a test set of a few thousand points pins the true accuracy to within a percent or two with overwhelming
-          confidence — the formal reason a held-out score means something. Invert it and you get the sample size
-          needed for a target confidence, the basis of A/B-test and evaluation-set sizing.
+          Put in 3,000 test cases. The chance of being off by 3 points or more is at most{" "}
+          <M>{String.raw`2e^{-5.4} = 0.009`}</M>, under one in a hundred. That&rsquo;s the formal reason why a held-out score
+          means something. But for 2 points the limit is already 0.18. And for 1 point the formula gives more than 1, so it
+          tells you nothing.
+        </p>
+        <p>
+          Turn it round to find how many cases you need. To be within 1 point with 95% certainty, solve{" "}
+          <M>{String.raw`2e^{-2n(0.01)^2} = 0.05`}</M>, and you get 18,445 cases. The bound is cautious, because it has to hold
+          for every distribution. With a real test set the error is usually smaller than it promises.
         </p>
 
         <Callout color={LIME} title={<>The one caveat, and the fix</>}>

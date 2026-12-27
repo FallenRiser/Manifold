@@ -151,11 +151,24 @@ export default function MetricsByHandPage() {
           given={<>A filter checks 200 messages. It throws 50 into the spam folder, and 30 of them really are spam. It leaves 150 in the inbox, and 10 of those are spam. Find its accuracy, precision, recall, specificity and <M>{r`F_1`}</M>.</>}
           read={<>The rows are given by what the filter did, not by the truth.</>}
           plan={<>Fill in the four counts first. Then ask the questions.</>}
-          steps={[
-            { math: r`TP = 30, \quad FP = 20, \quad FN = 10, \quad TN = 140`, why: <>Positive means spam.</> },
-            { math: r`\frac{170}{200} = 0.85, \qquad \frac{30}{50} = 0.6`, why: <>Accuracy, over all messages. Precision, over the spam folder.</> },
-            { math: r`\frac{30}{40} = 0.75, \qquad \frac{140}{160} = 0.875`, why: <>Recall, over all real spam. Specificity, over all good messages.</> },
-            { math: r`F_1 = \frac{60}{60 + 20 + 10} = \frac23`, why: <>From the counts, without the detour over precision and recall.</> },
+          parts={[
+            {
+              title: <>The four counts</>,
+              steps: [
+                { do: <>“Positive” means: called spam. Sort the 200 messages.</>, math: r`\begin{aligned}\text{called spam, and spam:}\quad TP &= 30\\ \text{called spam, but good:}\quad FP &= 50 - 30 = 20\\ \text{in the inbox, but spam:}\quad FN &= 10\\ \text{in the inbox, and good:}\quad TN &= 150 - 10 = 140\end{aligned}` },
+              ],
+            },
+            {
+              title: <>The five numbers</>,
+              steps: [
+                { do: <><strong>Accuracy:</strong> what’s right, out of everything.</>, math: r`\frac{30 + 140}{200} = 0.85` },
+                { do: <><strong>Precision:</strong> what’s really spam, out of what was <em>called</em> spam.</>, math: r`\frac{30}{30 + 20} = 0.6` },
+                { do: <><strong>Recall:</strong> what was found, out of all <em>real</em> spam.</>, math: r`\frac{30}{30 + 10} = 0.75` },
+                { do: <><strong>Specificity:</strong> what was let through, out of all good messages.</>, math: r`\frac{140}{140 + 20} = 0.875` },
+                { do: <><strong><M>{r`F_1`}</M>:</strong> twice the <M>{r`TP`}</M>, over twice the <M>{r`TP`}</M> plus both kinds of mistakes.</>, math: r`\frac{2 \cdot 30}{2 \cdot 30 + 20 + 10} = \frac{60}{90} = \frac23` },
+              ],
+              so: <>0.85, 0.6, 0.75, 0.875 and <M>{r`\tfrac23`}</M></>,
+            },
           ]}
           answer={<>0.85, 0.6, 0.75, 0.875 and <M>{r`\tfrac23`}</M>.</>}
           check={<>The other way: <M>{r`\frac{2 \cdot 0.6 \cdot 0.75}{1.35} = \frac{0.9}{1.35} = \tfrac23`}</M>. And it lies between 0.6 and 0.75.</>}
@@ -171,11 +184,25 @@ export default function MetricsByHandPage() {
           given={<>A test finds 90% of the sick and gives 90% of the healthy an all-clear. At a clinic, 10% of the visitors are sick. What&rsquo;s the precision there? In the city, 1% of the people are sick. What&rsquo;s the precision if you test everybody?</>}
           read={<>Recall and specificity are fixed. The share of the sick changes.</>}
           plan={<>Take 1,000 people, and count them into the boxes.</>}
-          steps={[
-            { math: r`100 \text{ sick} \to 90 \text{ alarms}, \qquad 900 \text{ healthy} \to 90 \text{ alarms}`, why: <>The clinic. 10% of the healthy get a false alarm.</> },
-            { math: r`\frac{90}{90 + 90} = \frac12`, why: <>Every second alarm is right.</> },
-            { math: r`10 \text{ sick} \to 9 \text{ alarms}, \qquad 990 \text{ healthy} \to 99 \text{ alarms}`, why: <>The city.</> },
-            { math: r`\frac9{9 + 99} = \frac1{12}`, why: <>Eleven of twelve alarms are false.</> },
+          parts={[
+            {
+              title: <>At the clinic</>,
+              steps: [
+                { do: <>Imagine 1,000 visitors. 10% are sick.</>, math: r`100 \text{ sick}, \qquad 900 \text{ healthy}` },
+                { do: <>The test finds 90% of the sick. And 10% of the healthy get a false alarm.</>, math: r`100 \cdot 0.9 = 90, \qquad 900 \cdot 0.1 = 90` },
+                { do: <>Precision: how many of the alarms are right?</>, math: r`\frac{90}{90 + 90} = \frac12` },
+              ],
+              so: <><M>{r`\tfrac12`}</M></>,
+            },
+            {
+              title: <>In the city</>,
+              steps: [
+                { do: <>Again 1,000 people. Now 1% are sick.</>, math: r`10 \text{ sick}, \qquad 990 \text{ healthy}` },
+                { do: <>The same test.</>, math: r`10 \cdot 0.9 = 9, \qquad 990 \cdot 0.1 = 99` },
+                { do: <>How many of the alarms are right?</>, math: r`\frac{9}{9 + 99} = \frac{9}{108} = \frac{1}{12}` },
+              ],
+              so: <><M>{r`\tfrac{1}{12}`}</M>. The test is the same, but the sick are rarer.</>,
+            },
           ]}
           answer={<><M>{r`\tfrac12`}</M> and <M>{r`\tfrac1{12}`}</M>.</>}
           check={<>In odds: each alarm multiplies the odds by <M>{r`\tfrac{0.9}{0.1} = 9`}</M>. From 1 to 9 it gets to 1 to 1, and from 1 to 99 to 1 to 11.</>}
@@ -191,10 +218,23 @@ export default function MetricsByHandPage() {
           given={<>Eight cases, from the highest score to the lowest: + + − + − + − −. You call the first four positive. Which recall and which false positive rate do you get? And what&rsquo;s the area under the ROC curve?</>}
           read={<>Four positive and four negative cases, in order. No ties.</>}
           plan={<>The point is a count. For the area, go through the positive cases, and count the negative ones behind each.</>}
-          steps={[
-            { math: r`\text{recall} = \frac34, \qquad \text{false positive rate} = \frac14`, why: <>Among the first four there are three plus and one minus.</> },
-            { math: r`4 + 4 + 3 + 2 = 13`, why: <>The first two have all four negative cases behind them, the next one three, the last one two.</> },
-            { math: r`\frac{13}{4 \cdot 4} = \frac{13}{16}`, why: <>Out of 16 pairs.</> },
+          parts={[
+            {
+              title: <>The point on the curve</>,
+              steps: [
+                { do: <>The first four are + + − +. So 3 of the 4 positive cases have been found, and 1 of the 4 negative ones was called positive.</>, math: r`\text{recall} = \frac34, \qquad \text{false positive rate} = \frac14` },
+              ],
+              so: <><M>{r`\tfrac34`}</M> and <M>{r`\tfrac14`}</M></>,
+            },
+            {
+              title: <>The area</>,
+              steps: [
+                { do: <>The area is the share of pairs, one positive and one negative, in which the positive one stands in front. So for each plus, count the minuses behind it.</>, math: r`\begin{array}{c|cccccccc} \text{place} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline & + & + & - & + & - & + & - & - \\ \text{minuses behind} & 4 & 4 & & 3 & & 2 & & \end{array}` },
+                { do: <>Add them up.</>, math: r`4 + 4 + 3 + 2 = 13` },
+                { do: <>There are <M>{r`4 \cdot 4 = 16`}</M> pairs in all.</> },
+              ],
+              so: <><M>{r`\tfrac{13}{16} \approx 0.81`}</M></>,
+            },
           ]}
           answer={<>The point <M>{r`(\tfrac14, \tfrac34)`}</M> and the area <M>{r`\tfrac{13}{16} \approx 0.81`}</M>.</>}
           check={<>Count the wrong pairs: the third case stands above two positive ones, the fifth above one. That&rsquo;s 3, and <M>{r`16 - 3 = 13`}</M>.</>}
@@ -213,10 +253,30 @@ export default function MetricsByHandPage() {
           </>}
           read={<>40 cases: 10, 20 and 10 of the three classes.</>}
           plan={<>The diagonal holds what&rsquo;s right. Divide by the row sum for recall, by the column sum for precision.</>}
-          steps={[
-            { math: r`\frac8{10}, \quad \frac{16}{20}, \quad \frac5{10} \;\Rightarrow\; \frac{0.8 + 0.8 + 0.5}3 = 0.7`, why: <>Each class gets one vote.</> },
-            { math: r`\frac{8 + 16 + 5}{40} = 0.725`, why: <>Each case gets one vote. That&rsquo;s also the micro average.</> },
-            { math: r`\frac8{8 + 2 + 2} = \frac23`, why: <>Twelve cases were called A.</> },
+          parts={[
+            {
+              title: <>The macro-averaged recall</>,
+              steps: [
+                { do: <>The recall of a class is the number on the diagonal, divided by its row. The rows have the sums 10, 20 and 10.</>, math: r`A: \; \frac{8}{10} = 0.8, \qquad B: \; \frac{16}{20} = 0.8, \qquad C: \; \frac{5}{10} = 0.5` },
+                { do: <>Macro means: take the plain average of the three.</>, math: r`\frac{0.8 + 0.8 + 0.5}{3} = \frac{2.1}{3} = 0.7` },
+              ],
+              so: <>0.7</>,
+            },
+            {
+              title: <>The accuracy</>,
+              steps: [
+                { do: <>Everything on the diagonal is right. Divide by all 40 cases.</>, math: r`\frac{8 + 16 + 5}{40} = \frac{29}{40} = 0.725` },
+              ],
+              so: <>0.725</>,
+            },
+            {
+              title: <>The precision of A</>,
+              steps: [
+                { do: <>Now look down the <em>column</em> of A: these cases were called A.</>, math: r`8 + 2 + 2 = 12` },
+                { do: <>8 of them really are A.</>, math: r`\frac{8}{12} = \frac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
           ]}
           answer={<>0.7, 0.725 and <M>{r`\tfrac23`}</M>.</>}
           check={<>There are 11 mistakes. Each one stands in the wrong place of a row and of a column, so it&rsquo;s a miss and a false alarm. Micro precision is <M>{r`\tfrac{29}{29 + 11}`}</M>, the same 0.725.</>}
@@ -259,34 +319,47 @@ export default function MetricsByHandPage() {
 }
 
 const codeMetrics = `scores = [0.95, 0.90, 0.80, 0.70, 0.65, 0.50, 0.40, 0.30, 0.20, 0.10]
-truth =  [1,    0,    1,    1,    0,    1,    0,    0,    1,    0]
-P, N = truth.count(1), truth.count(0)
+truth  = [1,    0,    1,    1,    0,    1,    0,    0,    1,    0]
+positives = 5
+negatives = 5
 
-def counts(threshold):
-    said = [s >= threshold for s in scores]
-    tp = sum(a and t for a, t in zip(said, truth))
-    return tp, sum(said) - tp
+# lower the threshold one score at a time, so that one more row gets called
+tp = 0
+fp = 0
+area = 0
+print("called  precision   recall      F1   false positive rate")
+for label in truth:
+    if label == 1:
+        tp = tp + 1
+    else:
+        fp = fp + 1
+        area = area + (1 / negatives) * (tp / positives)    # one step to the right
+    precision = tp / (tp + fp)
+    recall = tp / positives
+    f1 = 2 * precision * recall / (precision + recall)
+    false_rate = fp / negatives
+    called = tp + fp
+    print(f"{called:4}{precision:12.2f}{recall:11.2f}{f1:8.2f}{false_rate:13.2f}")
+print("area under the curve:", round(area, 2))
 
-points = [(0, 0)]
-print("called  precision  recall    F1   false positive rate")
-for threshold in scores:
-    tp, fp = counts(threshold)
-    points.append((fp / N, tp / P))
-    print(f"{tp + fp:6}  {tp / (tp + fp):9.2f}  {tp / P:6.2f}  {2 * tp / (tp + fp + P):4.2f}  {fp / N:20.2f}")
+# the same number by counting pairs: does the positive have the higher score?
+right = 0
+for i in range(10):
+    for j in range(10):
+        if truth[i] == 1 and truth[j] == 0 and scores[i] > scores[j]:
+            right = right + 1
+print("pairs in the right order:", right, "of 25 =", right / 25)`;
 
-area = sum((x2 - x1) * (y1 + y2) / 2 for (x1, y1), (x2, y2) in zip(points, points[1:]))
-pairs = [(s, u) for s, t in zip(scores, truth) if t for u, v in zip(scores, truth) if not v]
-print("area", round(area, 4), " pairs", sum(s > u for s, u in pairs), "of", len(pairs), "=", sum(s > u for s, u in pairs) / len(pairs))`;
-
-const outMetrics = `called  precision  recall    F1   false positive rate
-     1       1.00    0.20  0.33                  0.00
-     2       0.50    0.20  0.29                  0.20
-     3       0.67    0.40  0.50                  0.20
-     4       0.75    0.60  0.67                  0.20
-     5       0.60    0.60  0.60                  0.40
-     6       0.67    0.80  0.73                  0.40
-     7       0.57    0.80  0.67                  0.60
-     8       0.50    0.80  0.62                  0.80
-     9       0.56    1.00  0.71                  0.80
-    10       0.50    1.00  0.67                  1.00
-area 0.68  pairs 17 of 25 = 0.68`;
+const outMetrics = `called  precision   recall      F1   false positive rate
+   1        1.00       0.20    0.33         0.00
+   2        0.50       0.20    0.29         0.20
+   3        0.67       0.40    0.50         0.20
+   4        0.75       0.60    0.67         0.20
+   5        0.60       0.60    0.60         0.40
+   6        0.67       0.80    0.73         0.40
+   7        0.57       0.80    0.67         0.60
+   8        0.50       0.80    0.62         0.80
+   9        0.56       1.00    0.71         0.80
+  10        0.50       1.00    0.67         1.00
+area under the curve: 0.68
+pairs in the right order: 17 of 25 = 0.68`;

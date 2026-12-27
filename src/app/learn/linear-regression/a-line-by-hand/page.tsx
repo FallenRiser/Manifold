@@ -138,11 +138,30 @@ export default function LineByHandPage() {
           given={<><p style={{ margin: "0 0 8px" }}>Find the slope, the intercept and <M>{r`R^2`}</M> of the least squares line.</p><RowTable cols="x y" rows="1 2 | 2 3 | 3 5 | 4 4 | 5 6" accent={BLUE} /></>}
           read={<>The full routine, once.</>}
           plan={<>Means first. Then write the distances in two rows, one below the other, so that you can multiply in pairs.</>}
-          steps={[
-            { math: r`\bar x = 3, \qquad \bar y = \tfrac{20}5 = 4`, why: <>With 1 to 5, the middle is the mean.</> },
-            { math: r`x - \bar x:\ -2, -1, 0, 1, 2 \qquad y - \bar y:\ -2, -1, 1, 0, 2`, why: <>Each row must add up to 0. That&rsquo;s a check for free.</> },
-            { math: r`S_{xy} = 4 + 1 + 0 + 0 + 4 = 9, \qquad S_{xx} = 10, \qquad S_{yy} = 10`, why: <>Products in pairs, then the squares.</> },
-            { math: r`w = 0.9, \qquad b = 4 - 0.9 \cdot 3 = 1.3, \qquad R^2 = \frac{9^2}{10 \cdot 10} = 0.81`, why: <><M>{r`R^2 = r^2 = S_{xy}^2/(S_{xx}S_{yy})`}</M>, so you don&rsquo;t need a single residual.</> },
+          parts={[
+            {
+              title: <>The slope</>,
+              steps: [
+                { do: <>Find the two means.</>, math: r`\bar x = \frac{1 + 2 + 3 + 4 + 5}{5} = 3, \qquad \bar y = \frac{2 + 3 + 5 + 4 + 6}{5} = 4` },
+                { do: <>For every point, write down how far it is from the means. Then multiply the two, and square each.</>, math: r`\begin{array}{c|ccccc|c} & & & & & & \text{sum} \\ \hline x - \bar x & -2 & -1 & 0 & 1 & 2 & 0 \\ y - \bar y & -2 & -1 & 1 & 0 & 2 & 0 \\ \hline \text{product} & 4 & 1 & 0 & 0 & 4 & 9 \\ (x - \bar x)^2 & 4 & 1 & 0 & 1 & 4 & 10 \\ (y - \bar y)^2 & 4 & 1 & 1 & 0 & 4 & 10 \end{array}`, why: <>The first two rows must add up to 0. That’s a free check.</> },
+                { do: <>The slope is the sum of the products, divided by the sum of the squares of <M>{r`x`}</M>.</>, math: r`w = \frac{S_{xy}}{S_{xx}} = \frac{9}{10} = 0.9` },
+              ],
+              so: <>0.9</>,
+            },
+            {
+              title: <>The intercept</>,
+              steps: [
+                { do: <>The line goes through the point of the means, (3, 4).</>, math: r`4 = b + 0.9 \cdot 3 \;\Rightarrow\; b = 4 - 2.7 = 1.3` },
+              ],
+              so: <>1.3</>,
+            },
+            {
+              title: <><M>{r`R^2`}</M></>,
+              steps: [
+                { do: <>For a line, it’s the square of the correlation.</>, math: r`R^2 = \frac{S_{xy}^2}{S_{xx} \cdot S_{yy}} = \frac{81}{10 \cdot 10} = 0.81` },
+              ],
+              so: <>0.81</>,
+            },
           ]}
           answer={<><M>{r`\hat y = 1.3 + 0.9x`}</M>, with <M>{r`R^2 = 0.81`}</M>.</>}
           check={<>The predictions are 2.2, 3.1, 4, 4.9, 5.8, the squared residuals 0.04, 0.01, 1, 0.81, 0.04. That&rsquo;s 1.9, and <M>{r`1 - 1.9/10 = 0.81`}</M>.</>}
@@ -159,10 +178,35 @@ export default function LineByHandPage() {
             What does it predict for 12 hours? What&rsquo;s <M>{r`R^2`}</M>?</>}
           read={<>Five numbers are enough. The 200 points aren&rsquo;t needed.</>}
           plan={<>Use <M>{r`w = r\,s_y/s_x`}</M>, then the point of averages.</>}
-          steps={[
-            { math: r`w = 0.75 \cdot \tfrac82 = 3`, why: <>The unit of <M>w</M> is points for each hour, so points go on top.</> },
-            { math: r`b = 50 - 3 \cdot 10 = 20`, why: <>The line goes through (10, 50).</> },
-            { math: r`20 + 3 \cdot 12 = 56, \qquad R^2 = 0.75^2 = 0.5625`, why: <>One standard deviation more in hours gives 0.75 standard deviations more in points: 6.</> },
+          parts={[
+            {
+              title: <>The slope</>,
+              steps: [
+                { do: <>You have no points, but the slope can be written with the correlation and the two standard deviations. Points are predicted, so theirs goes on top.</>, math: r`w = r \cdot \frac{s_y}{s_x} = 0.75 \cdot \frac82 = 3` },
+              ],
+              so: <>3 points for each hour</>,
+            },
+            {
+              title: <>The intercept</>,
+              steps: [
+                { do: <>The line goes through the means: 10 hours and 50 points.</>, math: r`50 = b + 3 \cdot 10 \;\Rightarrow\; b = 20` },
+              ],
+              so: <>20</>,
+            },
+            {
+              title: <>The prediction for 12 hours</>,
+              steps: [
+                { do: <>Put 12 into the line.</>, math: r`20 + 3 \cdot 12 = 56` },
+              ],
+              so: <>56 points</>,
+            },
+            {
+              title: <><M>{r`R^2`}</M></>,
+              steps: [
+                { do: <>It’s the square of the correlation.</>, math: r`0.75^2 = 0.5625` },
+              ],
+              so: <>0.5625</>,
+            },
           ]}
           answer={<>Slope 3, intercept 20, 56 points, <M>{r`R^2 = 0.5625`}</M>.</>}
           check={<>If the correlation were 1, the prediction would be 58, a full standard deviation above. It&rsquo;s less, because other things matter too.</>}
@@ -178,11 +222,31 @@ export default function LineByHandPage() {
           given={<>The points are (1, 3), (2, 4), (3, 5) and (4, 6). Fit <M>{r`\hat y = b + wx`}</M>, and give <M>w</M> and <M>b</M>. Then fit <M>{r`\hat y = wx`}</M>. What&rsquo;s its slope, and what do its residuals add up to?</>}
           read={<>The same points, two models.</>}
           plan={<>Look before you calculate: each step to the right goes up by 1. So all four lie on a line.</>}
-          steps={[
-            { math: r`\hat y = 2 + x`, why: <>All residuals are 0. No other line can beat that.</> },
-            { math: r`\sum xy = 3 + 8 + 15 + 24 = 50, \qquad \sum x^2 = 1 + 4 + 9 + 16 = 30`, why: <>For the second model, nothing is taken away first.</> },
-            { math: r`w = \tfrac{50}{30} = \tfrac53`, why: <>Steeper than 1, because the line must start at 0 and still reach the points.</> },
-            { math: r`\tfrac43 + \tfrac23 + 0 - \tfrac23 = \tfrac43`, why: <>The residuals, from <M>{r`3 - \tfrac53`}</M> to <M>{r`6 - \tfrac{20}3`}</M>. They don&rsquo;t balance.</> },
+          parts={[
+            {
+              title: <>With an intercept</>,
+              steps: [
+                { do: <>Look at the points first. Each step of 1 to the right goes up by 1. So all four lie on one line.</>, math: r`w = \frac{4 - 3}{2 - 1} = 1` },
+                { do: <>Put in the first point to find <M>{r`b`}</M>.</>, math: r`3 = b + 1 \cdot 1 \;\Rightarrow\; b = 2`, why: <>All residuals are 0, and no line can do better.</> },
+              ],
+              so: <><M>{r`w = 1`}</M> and <M>{r`b = 2`}</M></>,
+            },
+            {
+              title: <>Through the origin</>,
+              steps: [
+                { do: <>Without an intercept, no means are taken away. The slope is the sum of <M>{r`xy`}</M>, divided by the sum of <M>{r`x^2`}</M>.</>, math: r`\begin{aligned}\sum xy &= 1 \cdot 3 + 2 \cdot 4 + 3 \cdot 5 + 4 \cdot 6 = 50\\ \sum x^2 &= 1 + 4 + 9 + 16 = 30\end{aligned}` },
+                { do: <>Now divide.</>, math: r`w = \frac{50}{30} = \frac53` },
+              ],
+              so: <><M>{r`\tfrac53`}</M></>,
+            },
+            {
+              title: <>Its residuals</>,
+              steps: [
+                { do: <>A residual is the true value minus the prediction <M>{r`\tfrac53x`}</M>.</>, math: r`\begin{aligned}3 - \tfrac53 &= \tfrac43\\ 4 - \tfrac{10}{3} &= \tfrac23\\ 5 - \tfrac{15}{3} &= 0\\ 6 - \tfrac{20}{3} &= -\tfrac23\end{aligned}` },
+                { do: <>Add them up.</>, math: r`\tfrac43 + \tfrac23 + 0 - \tfrac23 = \tfrac43`, why: <>Without an intercept, the residuals don’t have to balance.</> },
+              ],
+              so: <><M>{r`\tfrac43`}</M></>,
+            },
           ]}
           answer={<><M>{r`w = 1`}</M> and <M>{r`b = 2`}</M>. Through the origin, <M>{r`w = \tfrac53`}</M>, and the residuals add up to <M>{r`\tfrac43`}</M>.</>}
           check={<>Times <M>x</M>: <M>{r`\tfrac43 + \tfrac43 + 0 - \tfrac83 = 0`}</M>. That condition still holds.</>}
@@ -198,11 +262,27 @@ export default function LineByHandPage() {
           given={<>The points are (1, 2), (2, <M>a</M>), (3, 5) and (4, 7). The least squares line has the slope 1.6. Find <M>a</M>, and the intercept.</>}
           read={<>The recipe backwards, with an unknown among the data.</>}
           plan={<><M>{r`\bar y`}</M> contains <M>a</M> too, and that looks messy. But <M>{r`S_{xy} = \sum(x - \bar x)\,y`}</M> does the same without <M>{r`\bar y`}</M>, because the distances of <M>x</M> add up to 0.</>}
-          steps={[
-            { math: r`x - \bar x:\ -1.5, -0.5, 0.5, 1.5, \qquad S_{xx} = 5`, why: <>The mean of <M>x</M> is 2.5.</> },
-            { math: r`S_{xy} = -1.5 \cdot 2 - 0.5a + 0.5 \cdot 5 + 1.5 \cdot 7 = 10 - 0.5a`, why: <>Use <M>y</M> itself, not its distance from the mean.</> },
-            { math: r`\frac{10 - 0.5a}5 = 1.6 \qquad\Rightarrow\qquad a = 4`, why: <>One equation, one unknown.</> },
-            { math: r`\bar y = \tfrac{18}4 = 4.5, \qquad b = 4.5 - 1.6 \cdot 2.5 = 0.5`, why: <>Now the mean of <M>y</M> is known.</> },
+          parts={[
+            {
+              title: <>The lost value</>,
+              steps: [
+                { do: <>Start with <M>{r`x`}</M>, where everything is known.</>, math: r`\bar x = \frac{1 + 2 + 3 + 4}{4} = 2.5` },
+                { do: <>Write down the distances from it, and add their squares.</>, math: r`-1.5, \; -0.5, \; 0.5, \; 1.5, \qquad S_{xx} = 2.25 + 0.25 + 0.25 + 2.25 = 5` },
+                { do: <>For <M>{r`S_{xy}`}</M>, multiply each distance by <M>{r`y`}</M> itself. You don’t need the mean of <M>{r`y`}</M>, because the distances of <M>{r`x`}</M> add up to 0.</>, math: r`S_{xy} = -1.5 \cdot 2 - 0.5 \cdot a + 0.5 \cdot 5 + 1.5 \cdot 7` },
+                { do: <>Add up the plain numbers.</>, math: r`S_{xy} = -3 + 2.5 + 10.5 - 0.5a = 10 - 0.5a` },
+                { do: <>The slope is <M>{r`S_{xy} : S_{xx}`}</M>, and it’s 1.6.</>, math: r`\frac{10 - 0.5a}{5} = 1.6` },
+                { do: <>Multiply by 5, and solve for <M>{r`a`}</M>.</>, math: r`10 - 0.5a = 8 \;\Rightarrow\; 0.5a = 2 \;\Rightarrow\; a = 4` },
+              ],
+              so: <><M>{r`a = 4`}</M></>,
+            },
+            {
+              title: <>The intercept</>,
+              steps: [
+                { do: <>Now the mean of <M>{r`y`}</M> is known.</>, math: r`\bar y = \frac{2 + 4 + 5 + 7}{4} = 4.5` },
+                { do: <>The line goes through the means.</>, math: r`b = 4.5 - 1.6 \cdot 2.5 = 0.5` },
+              ],
+              so: <>0.5</>,
+            },
           ]}
           answer={<><M>{r`a = 4`}</M> and <M>{r`b = 0.5`}</M>.</>}
           check={<>The residuals are −0.1, 0.3, −0.3 and 0.1. They add up to 0.</>}

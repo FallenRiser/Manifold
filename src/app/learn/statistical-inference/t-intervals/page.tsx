@@ -12,6 +12,7 @@ import TIntervalLab from "@/components/labs/TIntervalLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { T_INTERVAL_PROBLEMS } from "@/content/inference/tintervals";
 
+const r = String.raw;
 export const metadata = {
   title: "Intervals when σ is unknown — Manifold",
   description:
@@ -258,18 +259,12 @@ export default function TIntervalsPage() {
           plan={<>Mean, <M>s</M> with <M>{String.raw`n-1`}</M>, standard error <M>{String.raw`s/\sqrt5`}</M>, then 2.776
             standard errors each way.</>}
           steps={[
-            {
-              math: String.raw`\bar x = \frac{4.15}{5} = 0.8300`,
-              why: <>The mean of the fold scores.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} s^2 = \frac{0.035^2 + 0.0175^2 + 0.0075^2 + 0.025^2 + 0^2}{4} = 0.000553, \\ s = 0.0235 \end{gathered}`,
-              why: <>Deviations from 0.83, squared, divided by <M>{String.raw`n-1 = 4`}</M>.</>,
-            },
-            {
-              math: String.raw`0.8300 \pm 2.776 \times \frac{0.0235}{\sqrt5} = 0.8300 \pm 0.0292`,
-              why: <>The standard error is 0.0105.</>,
-            },
+            { do: <>Find the mean.</>, math: r`\bar x = \frac{0.865 + 0.8125 + 0.8375 + 0.805 + 0.83}{5} = \frac{4.15}{5} = 0.83` },
+            { do: <>The distances from it:</>, math: r`0.035, \; -0.0175, \; 0.0075, \; -0.025, \; 0` },
+            { do: <>Square, add, and divide by 4.</>, math: r`s^2 = \frac{0.0022125}{4} = 0.000553, \qquad s = 0.02352` },
+            { do: <>The standard error of the mean:</>, math: r`\frac{0.02352}{\sqrt5} = 0.01052` },
+            { do: <>Multiply by 2.776, for 4 degrees of freedom.</>, math: r`2.776 \cdot 0.01052 = 0.0292` },
+            { do: <>Take it away from the mean, and add it.</>, math: r`0.83 - 0.0292 = 0.8008, \qquad 0.83 + 0.0292 = 0.8592` },
           ]}
           answer={<>0.8008 to 0.8592, with 95% confidence.</>}
           check={<>The cell printed the same interval, and the world&rsquo;s truth, 0.84293, is inside it. Over 200 fresh
@@ -290,18 +285,29 @@ export default function TIntervalsPage() {
             scores share the second.</>}
           plan={<>The t-interval as usual; then <M>{String.raw`\bar x \pm 1.96\sqrt{\bar x(1-\bar x)/500}`}</M>, the last
             page&rsquo;s interval, applied to the mean score.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\bar x = 0.8656, \qquad s = 0.0052`,
-              why: <>Mean and spread of the five scores.</>,
+              title: <>The t-interval from the five scores</>,
+              steps: [
+                { do: <>The mean of the five is 0.8656, and their standard deviation 0.00518.</>, math: r`2.776 \cdot \frac{0.00518}{\sqrt5} = 0.0064` },
+                { do: <>Take it away, and add it.</>, math: r`0.8656 - 0.0064 = 0.8592, \qquad 0.8656 + 0.0064 = 0.8720` },
+              ],
+              so: <>From 0.8592 to 0.8720</>,
             },
             {
-              math: String.raw`0.8656 \pm 2.776 \times \frac{0.0052}{\sqrt5} = 0.8656 \pm 0.0064`,
-              why: <>The t-interval: 0.8592 to 0.8720.</>,
+              title: <>What the test set allows</>,
+              steps: [
+                { do: <>All five were scored on the same 500 cases. Another 500 would have moved all of them together. That noise is</>, math: r`1.96\sqrt{\frac{0.8656 \cdot 0.1344}{500}} = 0.0299` },
+                { do: <>Take it away, and add it.</>, math: r`0.8656 - 0.0299 = 0.8357, \qquad 0.8656 + 0.0299 = 0.8955` },
+              ],
+              so: <>From 0.8357 to 0.8955</>,
             },
             {
-              math: String.raw`0.8656 \pm 1.96\sqrt{\frac{0.8656 \times 0.1344}{500}} = 0.8656 \pm 0.0299`,
-              why: <>The test set&rsquo;s interval: 0.8357 to 0.8955.</>,
+              title: <>Which one is about the forest’s accuracy?</>,
+              steps: [
+                { do: <>The first one only knows how much the seeds differ on <em>these</em> 500 cases. It doesn’t know that the cases are a sample.</>, math: r`\frac{0.0299}{0.0064} \approx 4.7` },
+              ],
+              so: <>The second one, and it’s 4.7 times as wide.</>,
             },
           ]}
           answer={<>The t-interval is 0.8592 to 0.8720; the test set allows 0.8357 to 0.8955, 4.7 times as wide. Only the
@@ -324,14 +330,22 @@ export default function TIntervalsPage() {
           plan={<>The normal rule solves <M>{String.raw`1.96 \times 0.02/\sqrt n \le 0.01`}</M> directly. With t, find
             the smallest <M>n</M> with <M>{String.raw`t_{n-1}/\sqrt n \le 0.5`}</M>, trying values near the normal
             answer.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`n \ge \left(\frac{1.96 \times 0.02}{0.01}\right)^2 = 15.4 \to 16`,
-              why: <>The normal rule.</>,
+              title: <>By the normal rule</>,
+              steps: [
+                { do: <>The half-width has to be at most 0.01.</>, math: r`1.96 \cdot \frac{0.02}{\sqrt n} \le 0.01` },
+                { do: <>Solve for <M>{r`n`}</M>.</>, math: r`n \ge \left(\frac{1.96 \cdot 0.02}{0.01}\right)^2 = 3.92^2 = 15.4` },
+              ],
+              so: <>16 runs</>,
             },
             {
-              math: String.raw`\frac{t_{15}}{\sqrt{16}} = \frac{2.131}{4} = 0.533, \qquad \frac{t_{16}}{\sqrt{17}} = \frac{2.120}{4.123} = 0.514, \qquad \frac{t_{17}}{\sqrt{18}} = \frac{2.110}{4.243} = 0.497`,
-              why: <>The first value at or below 0.5 is at <M>{String.raw`n = 18`}</M>.</>,
+              title: <>By t</>,
+              steps: [
+                { do: <>Now the multiplier depends on <M>{r`n`}</M> too, so you can’t solve for it. Divide the condition by 0.02, and try numbers from 16 on.</>, math: r`\frac{t_{n-1}}{\sqrt n} \le 0.5` },
+                { do: <>Look up the multipliers.</>, math: r`\begin{aligned}n = 16:&\quad \frac{2.131}{4} = 0.533\\ n = 17:&\quad \frac{2.120}{4.123} = 0.514\\ n = 18:&\quad \frac{2.110}{4.243} = 0.497\end{aligned}` },
+              ],
+              so: <>18 runs</>,
             },
           ]}
           answer={<>16 runs by the normal rule, 18 by t.</>}
@@ -354,14 +368,11 @@ export default function TIntervalsPage() {
           plan={<>The accuracy is 0.83, the mean of the equal-sized folds; use the last page&rsquo;s interval with{" "}
             <M>{String.raw`n = 2000`}</M>.</>}
           steps={[
-            {
-              math: String.raw`\text{SE} = \sqrt{\frac{0.83 \times 0.17}{2000}} = 0.0084`,
-              why: <>The binomial standard error on 2,000 cases.</>,
-            },
-            {
-              math: String.raw`0.83 \pm 1.96 \times 0.0084 = 0.83 \pm 0.0165`,
-              why: <>The pooled interval: 0.8135 to 0.8465.</>,
-            },
+            { do: <>Every row was predicted once, by a model that hadn’t seen it. So treat the 2,000 predictions as one test set. The accuracy is</>, math: r`\frac{1660}{2000} = 0.83` },
+            { do: <>Its standard error:</>, math: r`\sqrt{\frac{0.83 \cdot 0.17}{2000}} = 0.0084` },
+            { do: <>Multiply by 1.96.</>, math: r`1.96 \cdot 0.0084 = 0.0165` },
+            { do: <>Take it away, and add it.</>, math: r`0.83 - 0.0165 = 0.8135, \qquad 0.83 + 0.0165 = 0.8465` },
+            { do: <>Compare with the half-width from the five fold scores, 0.0292.</>, math: r`1 - \frac{0.01646}{0.0292} = 0.436`, why: <>It’s 44% narrower.</> },
           ]}
           answer={<>0.8135 to 0.8465, against 0.8008 to 0.8592 from the fold scores: 44% narrower.</>}
           check={<>It contains the truth, 0.84293. It is narrower because it uses 1.96 and a spread estimated from 2,000

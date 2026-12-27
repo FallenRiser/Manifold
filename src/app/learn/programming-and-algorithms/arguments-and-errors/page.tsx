@@ -128,9 +128,9 @@ finally:                 # always, whatever happened
           read={<>Three calls of one function, with one, two and four values.</>}
           plan={<>For each call write down a, b and c. Then work out the line.</>}
           steps={[
-            { math: r`a = 1,\ b = 2,\ c = () \;\to\; 1 + 20 + 0 = 21`, why: <><code>b</code> takes its default, and nothing is left for <code>c</code>.</> },
-            { math: r`a = 1,\ b = 3,\ c = () \;\to\; 31`, why: <>The default isn&rsquo;t needed.</> },
-            { math: r`a = 1,\ b = 3,\ c = (5, 7) \;\to\; 1 + 30 + 200 = 231`, why: <>The extra two are collected. Only their number counts here.</> },
+            { do: <><strong><code>f(1)</code></strong> fills only <code>a</code>. So <code>b</code> takes its default 2, and nothing is left over for <code>c</code>.</>, math: r`1 + 10 \cdot 2 + 100 \cdot 0 = 21` },
+            { do: <><strong><code>f(1, 3)</code></strong> fills <code>a</code> and <code>b</code>. Again nothing is left for <code>c</code>.</>, math: r`1 + 10 \cdot 3 + 100 \cdot 0 = 31` },
+            { do: <><strong><code>f(1, 3, 5, 7)</code></strong> has two values left over. The star collects them: <code>c = (5, 7)</code>. The function only asks how many there are.</>, math: r`1 + 10 \cdot 3 + 100 \cdot 2 = 231` },
           ]}
           answer={<>21, 31 and 231.</>}
           check={<>The hundreds digit is the number of extras: 0, 0, 2.</>}
@@ -146,8 +146,8 @@ finally:                 # always, whatever happened
           read={<>Look at where the <code>return -1</code> stands. It&rsquo;s inside the loop.</>}
           plan={<>Follow the first round only. Is there any way to reach a second one?</>}
           steps={[
-            { why: <>In the first call, 3 is odd, so the <code>else</code> returns <M>{r`-1`}</M> at once. The 4 is never seen.</> },
-            { why: <>In the second, 4 is even and is returned at once.</> },
+            { do: <><strong><code>f([3, 4, 6])</code></strong> starts with x = 3. That’s odd, so Python goes into the <code>else</code>.</>, why: <><Snippet>{"for x in v:            # x = 3\n    if x % 2 == 0:     # 3 is odd: no\n    else:\n        return -1      # the function ends here"}</Snippet>A return leaves the function at once. The 4 is never looked at.</> },
+            { do: <><strong><code>f([4, 3])</code></strong> starts with x = 4. That’s even, so 4 is returned at once.</> },
           ]}
           answer={<><M>{r`-1`}</M> and 4.</>}
           check={<>Both branches return, so this loop can never make a second round. It only ever tests the first item.</>}
@@ -162,9 +162,25 @@ finally:                 # always, whatever happened
           given={<>What seven numbers are printed, in order? <Snippet>{w3}</Snippet></>}
           read={<>One call that goes well and one that doesn&rsquo;t.</>}
           plan={<>Decide first whether the line with <code>{"//"}</code> fails. Then the path is fixed.</>}
-          steps={[
-            { why: <><code>f(2)</code>: nothing fails. The whole <code>try</code>, then <code>else</code>, then <code>finally</code>: 1 2 4 5.</> },
-            { why: <><code>f(0)</code>: the division fails after 1 was printed. The rest of the <code>try</code> is skipped. Then <code>except</code> and <code>finally</code>: 1 3 5.</> },
+          parts={[
+            {
+              title: <>f(2)</>,
+              steps: [
+                { do: <>The <code>try</code> starts and prints 1. Then <code>10 // 2</code> works, so it goes on and prints 2.</> },
+                { do: <>Nothing failed. So the <code>except</code> is skipped, and the <code>else</code> prints 4.</> },
+                { do: <>The <code>finally</code> runs in any case, and prints 5.</> },
+              ],
+              so: <>1 2 4 5</>,
+            },
+            {
+              title: <>f(0)</>,
+              steps: [
+                { do: <>The <code>try</code> prints 1. Then <code>10 // 0</code> fails. The rest of the <code>try</code> is skipped, so there’s no 2.</> },
+                { do: <>The error is a ZeroDivisionError, and the <code>except</code> waits for exactly that. It prints 3.</> },
+                { do: <>The <code>else</code> only runs if nothing failed. So it’s skipped. The <code>finally</code> prints 5.</> },
+              ],
+              so: <>1 3 5</>,
+            },
           ]}
           answer={<>1 2 4 5 1 3 5.</>}
           check={<>3 and 4 never appear in the same call. One of <code>except</code> and <code>else</code> runs, not both.</>}
@@ -180,10 +196,13 @@ finally:                 # always, whatever happened
           read={<>Both calls of <code>f</code> are finished before the outer <code>print</code> prints its two results.</>}
           plan={<>Follow <code>f(5)</code>, then <code>f(0)</code>. Remember that <code>finally</code> prints on the way out.</>}
           steps={[
-            { why: <><code>f(5)</code>: <code>h</code> gives 2, <code>g</code> gives 3. On the way out, <code>finally</code> prints 5.</> },
-            { why: <><code>f(0)</code>: <code>h</code> fails. It has no <code>try</code>, so it&rsquo;s left. <code>g</code> waits only for a <code>KeyError</code>, so it&rsquo;s left too.</> },
-            { why: <>In <code>f</code> the <code>except</code> fits, so it returns <M>{r`-1`}</M>, after <code>finally</code> has printed 0.</> },
-            { why: <>Now the outer <code>print</code> shows 3 and <M>{r`-1`}</M>.</> },
+            { do: <>The outer <code>print</code> needs both results first. So it calls <code>f(5)</code>, then <code>f(0)</code>, and only then prints them.</> },
+            { do: <><strong><code>f(5)</code></strong> calls <code>g(5)</code>, and that calls <code>h(5)</code>. Nothing fails.</>, math: r`h(5) = 10 \mathbin{//} 5 = 2, \qquad g(5) = 2 + 1 = 3` },
+            { do: <><code>f</code> returns 3. But before it leaves, the <code>finally</code> prints 5.</>, why: <>Printed so far: 5</> },
+            { do: <><strong><code>f(0)</code></strong> calls <code>g(0)</code>, and that calls <code>h(0)</code>. The division fails there, and <code>h</code> has no <code>try</code>. So the error goes back to <code>g</code>.</> },
+            { do: <><code>g</code> has a <code>try</code>, but it only waits for a KeyError. This is another kind, so the error goes on to <code>f</code>.</> },
+            { do: <><code>f</code> waits for a ZeroDivisionError. That fits, and it returns −1. Before it leaves, the <code>finally</code> prints 0.</>, why: <>Printed so far: 5 0</> },
+            { do: <>Now the outer <code>print</code> shows the two results: 3 and −1.</> },
           ]}
           answer={<>5 0 3 <M>{r`-1`}</M>.</>}
           check={<>The <code>+ 1</code> in <code>g</code> doesn&rsquo;t reach the <M>{r`-1`}</M>, because <code>g</code> never finished.</>}

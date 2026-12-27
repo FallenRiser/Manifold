@@ -70,23 +70,22 @@ export function pieces(tex: string): string[] {
 
 // Display (centered block) math, styled to match the old mathBlock panel. Side-by-side equations go onto lines of their
 // own when there isn't room (.math-row in globals.css), so nothing hides off the edge of a phone.
-export function MathBlock({ children }: { children: string }) {
-  const parts = pieces(children);
+export function MathBlock({ children, tight = false }: { children: string; /** less air, for the steps of an example */ tight?: boolean }) {
+  const parts = pieces(children), air: React.CSSProperties = tight ? { padding: "3px 16px", margin: "6px 0 4px", borderRadius: 11 } : { padding: "14px 18px", margin: "0.9rem 0 1.3rem", borderRadius: 14 };
   if (parts.length > 1) {
     return (
-      <div className="math-row" style={{ background: "var(--canvas)", border: "1px solid var(--border)", borderRadius: 14, padding: "14px 18px", margin: "0.9rem 0 1.3rem", overflowX: "auto", color: "var(--ink)" }}>
+      <div className={`math-row${tight ? " math-tight" : ""}`} style={{ background: "var(--canvas)", border: "1px solid var(--border)", ...air, overflowX: "auto", color: "var(--ink)" }}>
         {parts.map((p, i) => <div key={i} dangerouslySetInnerHTML={{ __html: render(p, true) }} />)}
       </div>
     );
   }
   return (
     <div
+      className={tight ? "math-tight" : undefined}
       style={{
         background: "var(--canvas)",
         border: "1px solid var(--border)",
-        borderRadius: 14,
-        padding: "14px 18px",
-        margin: "0.9rem 0 1.3rem",
+        ...air,
         overflowX: "auto",
         color: "var(--ink)",
       }}

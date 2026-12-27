@@ -150,6 +150,9 @@ export default function SvdPage() {
           are 36,020 numbers instead of 800,000.
         </p>
 
+        <p>
+          The recipe on a small picture, 7 by 7 pixels. The program finds the layers, and then rebuilds the picture from the first one, two and four of them.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeSvd} />
         <CodeOutput>{outSvd}</CodeOutput>
         <p>
@@ -192,11 +195,25 @@ export default function SvdPage() {
             <M>{r`\sqrt5\,\mathbf u_2`}</M>, both with a positive first entry.</>}
           read={<>Everything, in the order of the recipe.</>}
           plan={<>The eigenvalues 4 and 5 stand on the diagonal of <M>A</M>, and they&rsquo;re no help at all. You need those of <M>{r`A^\top A`}</M>.</>}
-          steps={[
-            { math: r`A^\top A = \begin{pmatrix}25&15\\15&25\end{pmatrix}, \qquad \lambda = 25 \pm 15 = 40,\ 10`, why: <>Equal numbers on the diagonal: the eigenvectors are <M>{r`(1, 1)`}</M> and <M>{r`(1, -1)`}</M>.</> },
-            { math: r`\sigma_1 = 2\sqrt{10}, \qquad \sigma_2 = \sqrt{10}, \qquad V = \tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}`, why: <>Take the roots, and give the eigenvectors length 1.</> },
-            { math: r`A(1, 1) = (4, 8), \qquad A(1, -1) = (4, -2)`, why: <>These are the directions of <M>{r`\mathbf u_1`}</M> and <M>{r`\mathbf u_2`}</M>. They&rsquo;re perpendicular, as promised: <M>{r`16 - 16 = 0`}</M>.</> },
-            { math: r`\mathbf u_1 = \tfrac1{\sqrt5}(1, 2), \qquad \mathbf u_2 = \tfrac1{\sqrt5}(2, -1)`, why: <>For the direction alone, you can skip dividing by <M>{r`\sigma`}</M>. Only make the length 1.</> },
+          parts={[
+            {
+              title: <>The singular values and V</>,
+              steps: [
+                { do: <>Multiply <M>{r`A^\top`}</M> by <M>{r`A`}</M>.</>, math: r`\begin{pmatrix}4&3\\0&5\end{pmatrix}\begin{pmatrix}4&0\\3&5\end{pmatrix} = \begin{pmatrix}25&15\\15&25\end{pmatrix}` },
+                { do: <>Both numbers on the diagonal are equal. Then the eigenvectors are <M>{r`(1, 1)`}</M> and <M>{r`(1, -1)`}</M>. Check them.</>, math: r`\begin{aligned}\begin{pmatrix}25&15\\15&25\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix} &= \begin{pmatrix}40\\40\end{pmatrix} = 40\,\begin{pmatrix}1\\1\end{pmatrix}\\ \begin{pmatrix}25&15\\15&25\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix} &= \begin{pmatrix}10\\-10\end{pmatrix} = 10\,\begin{pmatrix}1\\-1\end{pmatrix}\end{aligned}` },
+                { do: <>So the eigenvalues are 40 and 10. These are the squared singular values.</>, math: r`\sigma_1^2 = 40, \qquad \sigma_2^2 = 10` },
+                { do: <>Give the eigenvectors the length 1. Both have the length <M>{r`\sqrt2`}</M>.</>, math: r`\mathbf v_1 = \tfrac{1}{\sqrt2}(1, 1), \qquad \mathbf v_2 = \tfrac{1}{\sqrt2}(1, -1)` },
+              ],
+            },
+            {
+              title: <>The columns of U</>,
+              steps: [
+                { do: <><M>{r`\mathbf u_1`}</M> points where <M>{r`A`}</M> sends <M>{r`\mathbf v_1`}</M>. For the direction alone, use <M>{r`(1, 1)`}</M>.</>, math: r`\begin{pmatrix}4&0\\3&5\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}4\\8\end{pmatrix}` },
+                { do: <>That’s 4 times <M>{r`(1, 2)`}</M>, and <M>{r`(1, 2)`}</M> has the length <M>{r`\sqrt5`}</M>.</>, math: r`\mathbf u_1 = \tfrac{1}{\sqrt5}(1, 2)` },
+                { do: <>Do the same with <M>{r`(1, -1)`}</M>.</>, math: r`\begin{pmatrix}4&0\\3&5\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix} = \begin{pmatrix}4\\-2\end{pmatrix}` },
+                { do: <>That’s 2 times <M>{r`(2, -1)`}</M>, and this has the length <M>{r`\sqrt5`}</M> as well.</>, math: r`\mathbf u_2 = \tfrac{1}{\sqrt5}(2, -1)` },
+              ],
+            },
           ]}
           answer={<><M>{r`\sigma^2 = 40`}</M> and 10, <M>{r`\sqrt5\,\mathbf u_1 = (1, 2)`}</M> and <M>{r`\sqrt5\,\mathbf u_2 = (2, -1)`}</M>.</>}
           check={<>The product of the singular values is <M>{r`2 \cdot 10 = 20 = \det A`}</M>, and the squares of the entries add up to <M>{r`16 + 9 + 25 = 50 = 40 + 10`}</M>.</>}
@@ -212,11 +229,25 @@ export default function SvdPage() {
             and <M>b</M>.</>}
           read={<><M>{r`A^\top A`}</M> would be 3 by 3, with a cubic equation. Its third eigenvalue is 0 anyway, because the rank is at most 2.</>}
           plan={<>Take <M>{r`AA^\top`}</M>. It has the same positive eigenvalues. The third column of <M>V</M> spans the null space.</>}
-          steps={[
-            { math: r`AA^\top = \begin{pmatrix}6&3\\3&6\end{pmatrix}, \qquad \lambda = 9,\ 3`, why: <>The entries are the dot products of the rows.</> },
-            { math: r`\mathbf u_1 = \tfrac1{\sqrt2}(1, 1), \qquad A^\top(1, 1) = (3, 3, 0)`, why: <>So <M>{r`\mathbf v_1`}</M> points along <M>{r`(1, 1, 0)`}</M>: the sum of the two rows.</> },
-            { math: r`\mathbf u_2 = \tfrac1{\sqrt2}(1, -1), \qquad A^\top(1, -1) = (-1, 1, 2)`, why: <>The difference of the rows gives <M>{r`\mathbf v_2`}</M>.</> },
-            { math: r`1 + a = 0, \qquad -1 + a + 2b = 0`, why: <><M>{r`\mathbf v_3`}</M> is perpendicular to both.</> },
+          parts={[
+            {
+              title: <>The singular values</>,
+              steps: [
+                { do: <><M>{r`A`}</M> has 2 rows and 3 columns. <M>{r`AA^\top`}</M> is only 2 by 2, and it has the same positive eigenvalues as <M>{r`A^\top A`}</M>. Its entries are the dot products of the rows.</>, math: r`\begin{aligned}(1, 2, 1) \cdot (1, 2, 1): \quad 1 + 4 + 1 &= 6\\ (1, 2, 1) \cdot (2, 1, -1): \quad 2 + 2 - 1 &= 3\\ (2, 1, -1) \cdot (2, 1, -1): \quad 4 + 1 + 1 &= 6\end{aligned}` },
+                { do: <>So the matrix is</>, math: r`AA^\top = \begin{pmatrix}6&3\\3&6\end{pmatrix}` },
+                { do: <>Again both numbers on the diagonal are equal. The eigenvalues are the sum and the difference.</>, math: r`6 + 3 = 9, \qquad 6 - 3 = 3` },
+              ],
+              so: <><M>{r`\sigma_1^2 = 9`}</M> and <M>{r`\sigma_2^2 = 3`}</M></>,
+            },
+            {
+              title: <>The third column of V</>,
+              steps: [
+                { do: <>The third singular value is 0. So the third column of <M>{r`V`}</M> is a vector that <M>{r`A`}</M> sends to <M>{r`\mathbf 0`}</M>. Put in <M>{r`(1, a, b)`}</M>.</>, math: r`\begin{cases}1 + 2a + b = 0 & \quad(1)\\ 2 + a - b = 0 & \quad(2)\end{cases}` },
+                { do: <>Add (1) and (2). The <M>{r`b`}</M> cancels.</>, math: r`3 + 3a = 0 \;\Rightarrow\; a = -1` },
+                { do: <>Put it into (2).</>, math: r`2 - 1 - b = 0 \;\Rightarrow\; b = 1` },
+              ],
+              so: <><M>{r`a = -1`}</M> and <M>{r`b = 1`}</M></>,
+            },
           ]}
           answer={<>9 and 3, <M>{r`a = -1`}</M> and <M>{r`b = 1`}</M>.</>}
           check={<><M>{r`A(1, -1, 1) = (1 - 2 + 1,\ 2 - 1 - 1) = (0, 0)`}</M>.</>}
@@ -232,10 +263,25 @@ export default function SvdPage() {
             sum for <M>A</M> itself.</>}
           read={<>The first layer from the first example, and what&rsquo;s lost.</>}
           plan={<>Use <M>{r`B = A\mathbf v_1\mathbf v_1^\top`}</M>, so that no roots appear.</>}
-          steps={[
-            { math: r`\mathbf v_1\mathbf v_1^\top = \tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}`, why: <>The projection onto the direction <M>{r`(1, 1)`}</M>.</> },
-            { math: r`B = \begin{pmatrix}4&0\\3&5\end{pmatrix} \cdot \tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix} = \begin{pmatrix}2&2\\4&4\end{pmatrix}`, why: <>Each row is replaced by its average.</> },
-            { math: r`\sigma_2^2 = 10, \qquad \tfrac{10}{50} = \tfrac15`, why: <>The squares you lose are those of the dropped singular values.</> },
+          parts={[
+            {
+              title: <>The closest matrix of rank 1</>,
+              steps: [
+                { do: <>It’s the first layer. You can write it as <M>{r`A\mathbf v_1\mathbf v_1^\top`}</M>, and then you need no roots.</> },
+                { do: <>From the first example you know <M>{r`\mathbf v_1 = \tfrac{1}{\sqrt2}(1, 1)`}</M>. Multiply the column by the row. The two roots make <M>{r`\tfrac12`}</M>.</>, math: r`\mathbf v_1\mathbf v_1^\top = \tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}` },
+                { do: <>Multiply <M>{r`A`}</M> by it.</>, math: r`B = \tfrac12\begin{pmatrix}4&0\\3&5\end{pmatrix}\begin{pmatrix}1&1\\1&1\end{pmatrix} = \tfrac12\begin{pmatrix}4&4\\8&8\end{pmatrix} = \begin{pmatrix}2&2\\4&4\end{pmatrix}` },
+              ],
+              so: <><M>{r`B`}</M> has the rows <M>{r`(2, 2)`}</M> and <M>{r`(4, 4)`}</M>.</>,
+            },
+            {
+              title: <>What’s lost</>,
+              steps: [
+                { do: <>The squares you lose are those of the layer you dropped.</>, math: r`\sigma_2^2 = 10` },
+                { do: <>The squares of all entries of <M>{r`A`}</M> add up to</>, math: r`4^2 + 0^2 + 3^2 + 5^2 = 16 + 9 + 25 = 50` },
+                { do: <>So the share is</>, math: r`\frac{10}{50} = \frac15` },
+              ],
+              so: <>10, and <M>{r`\tfrac15`}</M></>,
+            },
           ]}
           answer={<><M>{r`B = \begin{pmatrix}2&2\\4&4\end{pmatrix}`}</M>, the error is 10, and that&rsquo;s <M>{r`\tfrac15`}</M> of the total.</>}
           check={<><M>{r`A - B = \begin{pmatrix}2&-2\\-1&1\end{pmatrix}`}</M>, with the squares <M>{r`4 + 4 + 1 + 1 = 10`}</M>. It has rank 1 itself: it&rsquo;s the second layer.</>}
@@ -251,9 +297,14 @@ export default function SvdPage() {
           read={<>The second and third equation contradict each other, so there&rsquo;s no solution. And the columns are dependent, so there are many best ones. You want the shortest of those.</>}
           plan={<>The rank is 1, so <M>A</M> is a single layer <M>{r`\mathbf p\mathbf q^\top`}</M>. Write it with lengths taken out, and invert the one singular value.</>}
           steps={[
-            { math: r`A = \begin{pmatrix}1\\2\\2\end{pmatrix}\begin{pmatrix}1&2\end{pmatrix}, \qquad |\mathbf p| = 3, \qquad |\mathbf q| = \sqrt5`, why: <>So <M>{r`\sigma_1 = 3\sqrt5`}</M>, with <M>{r`\mathbf u_1 = \mathbf p/3`}</M> and <M>{r`\mathbf v_1 = \mathbf q/\sqrt5`}</M>.</> },
-            { math: r`A^+ = \frac{1}{\sigma_1}\mathbf v_1\mathbf u_1^\top = \frac{\mathbf q\mathbf p^\top}{45}`, why: <>All the lengths together: <M>{r`3\sqrt5 \cdot 3 \cdot \sqrt5 = 45`}</M>.</> },
-            { math: r`\mathbf p \cdot \mathbf b = 3 + 12 + 30 = 45, \qquad A^+\mathbf b = \mathbf q = (1, 2)`, why: <>First the dot product, then the direction.</> },
+            { do: <>The second column is twice the first. So <M>{r`A`}</M> has rank 1, and you can write it as a column times a row.</>, math: r`A = \begin{pmatrix}1\\2\\2\end{pmatrix}(1\;\;2) = \mathbf p\,\mathbf q^\top` },
+            { do: <>Find the two lengths.</>, math: r`|\mathbf p| = \sqrt{1 + 4 + 4} = 3, \qquad |\mathbf q| = \sqrt{1 + 4} = \sqrt5` },
+            { do: <>Take the lengths out, and you have the only layer: a unit column, a unit row, and the singular value in front.</>, math: r`\sigma_1 = 3\sqrt5, \qquad \mathbf u_1 = \tfrac13\mathbf p, \qquad \mathbf v_1 = \tfrac{1}{\sqrt5}\mathbf q` },
+            { do: <>The pseudo-inverse turns the layer round, and takes one over the singular value.</>, math: r`A^+ = \frac{1}{\sigma_1}\mathbf v_1\mathbf u_1^\top = \frac{1}{3\sqrt5} \cdot \frac{1}{\sqrt5} \cdot \frac13\,\mathbf q\,\mathbf p^\top` },
+            { do: <>Multiply the numbers below: <M>{r`3\sqrt5 \cdot \sqrt5 \cdot 3 = 45`}</M>.</>, math: r`A^+ = \tfrac{1}{45}\,\mathbf q\,\mathbf p^\top` },
+            { do: <>Apply it to <M>{r`\mathbf b = (3, 6, 15)`}</M>. First comes the dot product with <M>{r`\mathbf p`}</M>.</>, math: r`1 \cdot 3 + 2 \cdot 6 + 2 \cdot 15 = 3 + 12 + 30 = 45` },
+            { do: <>So the answer is <M>{r`\mathbf q`}</M> itself.</>, math: r`A^+\mathbf b = \tfrac{45}{45}\,\mathbf q = (1, 2)` },
+            { do: <>Its squared length is</>, math: r`1^2 + 2^2 = 5` },
           ]}
           answer={<><M>{r`(1, 2)`}</M>, with the squared length 5.</>}
           check={<><M>{r`A(1, 2) = (5, 10, 10)`}</M>, and the error <M>{r`(-2, -4, 5)`}</M> is perpendicular to <M>{r`\mathbf p`}</M>: <M>{r`-2 - 8 + 10 = 0`}</M>. <M>{r`(5, 0)`}</M> has the same image, but it&rsquo;s
@@ -337,51 +388,62 @@ export default function SvdPage() {
   );
 }
 
-const codeSvd = `def svd(A):                                       # the recipe, for the positive singular values
-    values, V = np.linalg.eigh(A.T @ A)           # symmetric: real eigenvalues, perpendicular vectors
-    keep = [i for i in np.argsort(-values) if values[i] > 1e-9]
-    s, V = np.sqrt(values[keep]), V[:, keep]
-    return A @ V / s, s, V
+const codeSvd = `picture = ["#######",
+           "#.....#",
+           "#..#..#",
+           "#.###.#",
+           "#..#..#",
+           "#.....#",
+           "#######"]
+A = np.zeros((7, 7))
+for i in range(7):
+    for j in range(7):
+        if picture[i][j] == "#":
+            A[i, j] = 1
 
-picture = """
-#######
-#.....#
-#..#..#
-#.###.#
-#..#..#
-#.....#
-#######"""
-A = np.array([[c == "#" for c in row] for row in picture.split()], float)
+# the recipe: eigenvalues and eigenvectors of A^T A, the largest first
+values, V = np.linalg.eigh(A.T @ A)
+order = np.argsort(values)[::-1][:4]              # its rank is 4
+sigma = np.sqrt(values[order])
+V = V[:, order]
+U = A @ V / sigma
+print("singular values:          ", sigma.round(4))
+print("squares of all entries:   ", A.sum())
+print("squares of the sigmas:    ", round((sigma**2).sum(), 4))
 
-U, s, V = svd(A)
-print("by the recipe:", s.round(4))
-print("NumPy:        ", np.linalg.svd(A)[1][:len(s)].round(4), " rank", np.linalg.matrix_rank(A))
-print("squares of all entries:", int((A ** 2).sum()), " squares of the singular values:", round((s ** 2).sum(), 6))
+def show(M):
+    "dark pixels as #, half-dark ones as + and :"
+    for row in M[:4]:                             # the lower half mirrors the upper one
+        line = ""
+        for value in row:
+            level = int(np.clip(round(value * 4), 0, 4))
+            line = line + " .:+#"[level]
+        print("   ", line)
 
-for k in (1, 2, 4):
-    Ak = (U[:, :k] * s[:k]) @ V[:, :k].T
-    print(f"\\n{k} layer{'s' * (k > 1)}: error {((A - Ak) ** 2).sum():.4f}, dropped squares {(s[k:] ** 2).sum():.4f}")
-    for row in Ak[:4]:                            # the lower half mirrors the upper one
-        print("  ", "".join(" .:+#"[int(np.clip(round(v * 4), 0, 4))] for v in row))`;
+for layers in [1, 2, 4]:
+    rebuilt = np.zeros((7, 7))
+    for i in range(layers):
+        rebuilt = rebuilt + sigma[i] * np.outer(U[:, i], V[:, i])
+    error = ((A - rebuilt)**2).sum()
+    print(layers, "layers, squared error", round(error, 4),
+          "  squares left out", round((sigma[layers:]**2).sum(), 4))
+    show(rebuilt)`;
 
-const outSvd = `by the recipe: [4.8284 2.     1.     0.8284]
-NumPy:         [4.8284 2.     1.     0.8284]  rank 4
-squares of all entries: 29  squares of the singular values: 29.0
-
-1 layer: error 5.6863, dropped squares 5.6863
-   #:+#+:#
-   :..:..:
-   +.:+:.+
-   #:+#+:#
-
-2 layers: error 1.6863, dropped squares 1.6863
-   #+###+#
-   +  :  +
-   #  +  #
-   #:+#+:#
-
-4 layers: error 0.0000, dropped squares 0.0000
-   #######
-   #     #
-   #  #  #
-   # ### #`;
+const outSvd = `singular values:           [4.8284 2.     1.     0.8284]
+squares of all entries:    29.0
+squares of the sigmas:     29.0
+1 layers, squared error 5.6863   squares left out 5.6863
+    #:+#+:#
+    :..:..:
+    +.:+:.+
+    #:+#+:#
+2 layers, squared error 1.6863   squares left out 1.6863
+    #+###+#
+    +  :  +
+    #  +  #
+    #:+#+:#
+4 layers, squared error 0.0   squares left out 0.0
+    #######
+    #     #
+    #  #  #
+    # ### #`;

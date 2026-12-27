@@ -111,9 +111,14 @@ export default function ContinuityPage() {
           The last one turns facts about slopes into facts about values. A slope that&rsquo;s 0 everywhere means a constant. A positive slope means rising. And if the slope never passes{" "}
           <M>L</M> in size, the value can&rsquo;t change by more than <M>{r`L\,|b - a|`}</M>.
         </p>
+        <p>
+          Is there a slope at 0? Measure it from the left and from the right, with smaller and smaller steps, and see whether the two agree.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeCont} />
         <CodeOutput>{outCont}</CodeOutput>
-        <p>The first function has a corner, the second a cusp, and the third is smooth although it&rsquo;s made of two pieces. The code can&rsquo;t prove any of it. It shows you what to prove.</p>
+        <p>
+          For <M>{r`|x|`}</M> the two sides settle on −1 and 1. That’s a corner. For <M>{r`x^{2/3}`}</M> they run off in opposite directions, and that’s a cusp. For <M>{r`x\,|x|`}</M> both go to 0, so it’s smooth, although it’s made of two pieces. The program can’t prove any of it. It shows you what to prove.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -126,9 +131,25 @@ export default function ContinuityPage() {
             <M>{r`x^2 + m`}</M> for <M>{r`x \ge 2`}</M>. Which <M>k</M> and <M>m</M> make them continuous?</>}
           read={<>One hole and one seam.</>}
           plan={<>For the hole, find the limit. For the seam, put 2 into both pieces.</>}
-          steps={[
-            { math: r`\frac{(x-3)(x+3)}{x-3} \to 6 \;\Rightarrow\; k = 6`, why: <>The value has to be the limit.</> },
-            { math: r`2m + 1 = 4 + m \;\Rightarrow\; m = 3`, why: <>Left and right must meet at 2.</> },
+          parts={[
+            {
+              title: <>The hole</>,
+              steps: [
+                { do: <><M>{r`f`}</M> is continuous at 3 if its value there equals its limit. So find the limit. Factor the top.</>, math: r`\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3` },
+                { do: <>Let <M>{r`x`}</M> go to 3.</>, math: r`x + 3 \to 6` },
+                { do: <>So the value has to be 6.</> },
+              ],
+              so: <><M>{r`k = 6`}</M></>,
+            },
+            {
+              title: <>The seam</>,
+              steps: [
+                { do: <>The two pieces meet at 2. Put 2 into the left piece.</>, math: r`m \cdot 2 + 1 = 2m + 1` },
+                { do: <>Put 2 into the right piece.</>, math: r`2^2 + m = 4 + m` },
+                { do: <>Without a jump, the two are equal.</>, math: r`2m + 1 = 4 + m \;\Rightarrow\; m = 3` },
+              ],
+              so: <><M>{r`m = 3`}</M></>,
+            },
           ]}
           answer={<><M>{r`k = 6`}</M> and <M>{r`m = 3`}</M>.</>}
           check={<>With <M>{r`m = 3`}</M> both pieces give 7 at 2.</>}
@@ -145,8 +166,10 @@ export default function ContinuityPage() {
           read={<>Only the point 2 can cause trouble.</>}
           plan={<>Slopes give <M>a</M> directly. Values then give <M>b</M>.</>}
           steps={[
-            { math: r`2x \text{ at } 2 = a \;\Rightarrow\; a = 4`, why: <>The slopes agree.</> },
-            { math: r`5 = 2a + b \;\Rightarrow\; b = -3`, why: <>The values agree.</> },
+            { do: <>Away from 2 each piece is smooth. So only 2 matters, and there you need two things: the same value, and the same slope.</> },
+            { do: <><strong>The slopes.</strong> On the left the slope of <M>{r`x^2 + 1`}</M> is <M>{r`2x`}</M>, and at 2 that’s 4. On the right the slope of <M>{r`ax + b`}</M> is <M>{r`a`}</M>.</>, math: r`a = 4` },
+            { do: <><strong>The values.</strong> On the left you get <M>{r`2^2 + 1 = 5`}</M>, and on the right <M>{r`2a + b`}</M>.</>, math: r`5 = 2a + b` },
+            { do: <>Put in <M>{r`a = 4`}</M>.</>, math: r`5 = 8 + b \;\Rightarrow\; b = -3` },
           ]}
           answer={<><M>{r`a = 4`}</M>, <M>{r`b = -3`}</M>.</>}
           check={<>The line <M>{r`4x - 3`}</M> is the tangent of <M>{r`x^2 + 1`}</M> at 2. A smooth joint with a line always is.</>}
@@ -162,10 +185,32 @@ export default function ContinuityPage() {
             <M>{r`|x^2 - 4|`}</M> not differentiable?</>}
           read={<>The product rule needs a derivative of <M>{r`\sin\tfrac1x`}</M> at 0, and there isn&rsquo;t one.</>}
           plan={<>Write <M>{r`\tfrac{f(h) - f(0)}h`}</M> and look at it. For the last, find where the inside changes sign.</>}
-          steps={[
-            { math: r`\frac{h^2\sin(1/h)}{h} = h\sin\tfrac1h \to 0`, why: <>Squeezed.</> },
-            { math: r`\frac{h|h|}{h} = |h| \to 0`, why: <>From both sides.</> },
-            { math: r`x^2 - 4 \text{ crosses } 0 \text{ with slope } \pm4 \text{ at } x = \pm2`, why: <>Folding it up turns the slope over, so there are two corners.</> },
+          parts={[
+            {
+              title: <>The slope of the first function at 0</>,
+              steps: [
+                { do: <>Write down the quotient from the definition. <M>{r`f(0)`}</M> is 0.</>, math: r`\frac{f(h) - f(0)}{h} = \frac{h^2\sin\frac1h}{h} = h\sin\tfrac1h` },
+                { do: <>A sine lies between −1 and 1. So this lies between <M>{r`-|h|`}</M> and <M>{r`|h|`}</M>, and both of these go to 0.</>, math: r`h\sin\tfrac1h \to 0` },
+              ],
+              so: <><M>{r`f'(0) = 0`}</M></>,
+            },
+            {
+              title: <>The slope of the second function at 0</>,
+              steps: [
+                { do: <>Again the quotient. <M>{r`g(0)`}</M> is 0.</>, math: r`\frac{h\,|h|}{h} = |h|` },
+                { do: <>That goes to 0 from both sides.</> },
+              ],
+              so: <><M>{r`g'(0) = 0`}</M></>,
+            },
+            {
+              title: <>Corners of the third function</>,
+              steps: [
+                { do: <>Bars can only make a corner where the inside is 0.</>, math: r`x^2 - 4 = 0 \;\Rightarrow\; x = 2 \text{ or } x = -2` },
+                { do: <>Look at the slope of the inside there. It’s <M>{r`2x`}</M>, so 4 and −4. The inside goes <em>through</em> 0, and doesn’t only touch it.</> },
+                { do: <>To the left and to the right of such a place the bars turn the sign round on one side. The slope jumps from −4 to 4, and that’s a corner.</> },
+              ],
+              so: <>2 points</>,
+            },
           ]}
           answer={<>0, 0, and 2 points.</>}
           check={<><M>{r`x|x|`}</M> is <M>{r`x^2`}</M> on the right and <M>{r`-x^2`}</M> on the left. Both have slope 0 at 0.</>}
@@ -182,10 +227,25 @@ export default function ContinuityPage() {
             <M>{r`x^3 + x = 1`}</M> have?</>}
           read={<>The first asks for a place. The second only for a count.</>}
           plan={<>Set the slope equal to the average slope. For the count, use a sign change, and then the slope.</>}
-          steps={[
-            { math: r`\frac{6 - 0}{2} = 3 = 3c^2 - 1 \;\Rightarrow\; c = \sqrt{\tfrac43} = 1.1547`, why: <>The negative root lies outside.</> },
-            { math: r`g(x) = x^3 + x - 1: \quad g(0) = -1,\ g(1) = 1`, why: <>So there&rsquo;s a zero between 0 and 1.</> },
-            { math: r`g'(x) = 3x^2 + 1 > 0`, why: <>It only rises, so it can&rsquo;t come back for a second.</> },
+          parts={[
+            {
+              title: <>The point c</>,
+              steps: [
+                { do: <>Find the average slope between 0 and 2. The values at the ends are <M>{r`f(0) = 0`}</M> and <M>{r`f(2) = 8 - 2 = 6`}</M>.</>, math: r`\frac{6 - 0}{2 - 0} = 3` },
+                { do: <>The slope at <M>{r`c`}</M> is <M>{r`3c^2 - 1`}</M>. Set it equal to the average slope.</>, math: r`3c^2 - 1 = 3 \;\Rightarrow\; c^2 = \tfrac43` },
+                { do: <>Take the root. The negative one lies outside 0 to 2.</>, math: r`c = \sqrt{\tfrac43} = 1.1547` },
+              ],
+              so: <>1.1547</>,
+            },
+            {
+              title: <>The number of solutions</>,
+              steps: [
+                { do: <>Bring everything to one side, so that solutions become zeros.</>, math: r`g(x) = x^3 + x - 1` },
+                { do: <><strong>Is there one at all?</strong> Try two easy places.</>, math: r`g(0) = -1, \qquad g(1) = 1`, why: <>The sign changes, and <M>{r`g`}</M> has no jumps. So there’s a zero between 0 and 1.</> },
+                { do: <><strong>Can there be a second one?</strong> Look at the slope.</>, math: r`g'(x) = 3x^2 + 1 > 0`, why: <><M>{r`g`}</M> only rises. Once it’s above 0, it never comes back.</> },
+              ],
+              so: <>Exactly 1</>,
+            },
           ]}
           answer={<>1.1547, and exactly 1 solution.</>}
           check={<>Two zeros of <M>g</M> would force a zero of <M>{r`g'`}</M> between them, and <M>{r`g'`}</M> has none.</>}
@@ -217,7 +277,7 @@ export default function ContinuityPage() {
         <Practice accent={LIME} problems={CONTINUITY_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/math-foundations/derivatives", label: "Derivatives: the rate of change" }}
+          prev={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
           next={{ href: "/learn/math-foundations/taylor-series", label: "Series and Taylor expansion" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
@@ -229,20 +289,39 @@ export default function ContinuityPage() {
   );
 }
 
-const codeCont = `functions = {
-    "|x|      ": lambda x: abs(x),
-    "x^(2/3)  ": lambda x: abs(x) ** (2 / 3),
-    "x |x|    ": lambda x: x * abs(x),
-}
-print("slope at 0      from the left                 from the right")
-print("step h        0.1     0.01    0.001       0.1     0.01    0.001")
-for name, f in functions.items():
-    left = [(f(-h) - f(0)) / -h for h in (0.1, 0.01, 0.001)]
-    right = [(f(h) - f(0)) / h for h in (0.1, 0.01, 0.001)]
-    print(name, *[f"{v:8.3f}" for v in left], " ", *[f"{v:8.3f}" for v in right])`;
+const codeCont = `def corner(x):
+    return abs(x)
 
-const outCont = `slope at 0      from the left                 from the right
-step h        0.1     0.01    0.001       0.1     0.01    0.001
-|x|         -1.000   -1.000   -1.000      1.000    1.000    1.000
-x^(2/3)     -2.154   -4.642  -10.000      2.154    4.642   10.000
-x |x|        0.100    0.010    0.001      0.100    0.010    0.001`;
+def cusp(x):
+    return abs(x) ** (2 / 3)
+
+def smooth(x):
+    return x * abs(x)
+
+def slope_from_left(f, step):
+    return (f(0) - f(-step)) / step
+
+def slope_from_right(f, step):
+    return (f(step) - f(0)) / step
+
+for step in [0.1, 0.01, 0.001]:
+    print("step", step)
+    print("   |x|      left", round(slope_from_left(corner, step), 3),
+          "  right", round(slope_from_right(corner, step), 3))
+    print("   x^(2/3)  left", round(slope_from_left(cusp, step), 3),
+          "  right", round(slope_from_right(cusp, step), 3))
+    print("   x |x|    left", round(slope_from_left(smooth, step), 3),
+          "  right", round(slope_from_right(smooth, step), 3))`;
+
+const outCont = `step 0.1
+   |x|      left -1.0   right 1.0
+   x^(2/3)  left -2.154   right 2.154
+   x |x|    left 0.1   right 0.1
+step 0.01
+   |x|      left -1.0   right 1.0
+   x^(2/3)  left -4.642   right 4.642
+   x |x|    left 0.01   right 0.01
+step 0.001
+   |x|      left -1.0   right 1.0
+   x^(2/3)  left -10.0   right 10.0
+   x |x|    left 0.001   right 0.001`;

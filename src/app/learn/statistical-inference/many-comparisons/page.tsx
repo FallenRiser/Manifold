@@ -12,6 +12,7 @@ import SelectionLab from "@/components/labs/SelectionLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { UNION_PROBLEMS } from "@/content/inference/union";
 
+const r = String.raw;
 export const metadata = {
   title: "Many comparisons — Manifold",
   description:
@@ -206,18 +207,30 @@ export default function ManyComparisonsPage() {
             probability is a product.</>}
           plan={<>Compute <M>{String.raw`1 - (1 - a)^{20}`}</M> for each level, then solve{" "}
             <M>{String.raw`1 - (1 - a)^{20} = 0.05`}</M> for <M>a</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`1 - 0.95^{20} = 1 - 0.3585 = 0.6415`,
-              why: <>Nearly two families in three contain a false finding.</>,
+              title: <>Each test at 0.05</>,
+              steps: [
+                { do: <>All claims are true, so every rejection is a false one. A single test stays quiet with chance 0.95. All twenty stay quiet with</>, math: r`0.95^{20} = 0.3585` },
+                { do: <>Otherwise there’s at least one false rejection.</>, math: r`1 - 0.3585 = 0.6415` },
+              ],
+              so: <>0.6415</>,
             },
             {
-              math: String.raw`1 - 0.9975^{20} = 0.0488`,
-              why: <>Bonferroni lands just under 0.05: the union bound is nearly tight for small levels.</>,
+              title: <>With Bonferroni</>,
+              steps: [
+                { do: <>Now each test is run at <M>{r`\tfrac{0.05}{20} = 0.0025`}</M>.</>, math: r`1 - 0.9975^{20} = 0.0488` },
+              ],
+              so: <>0.0488, just below 0.05</>,
             },
             {
-              math: String.raw`a = 1 - 0.95^{1/20} = 0.002561`,
-              why: <>Šidák&rsquo;s level, exact for independent tests only.</>,
+              title: <>The level that gives exactly 0.05</>,
+              steps: [
+                { do: <>Call it <M>{r`a`}</M>, and write down the equation.</>, math: r`1 - (1 - a)^{20} = 0.05` },
+                { do: <>Bring the power to one side.</>, math: r`(1 - a)^{20} = 0.95` },
+                { do: <>Take the 20th root.</>, math: r`a = 1 - 0.95^{1/20} = 0.002561` },
+              ],
+              so: <>0.002561</>,
             },
           ]}
           answer={<>0.6415 uncorrected; 0.0488 with Bonferroni; an exact per-test level of 0.002561.</>}
@@ -238,18 +251,27 @@ export default function ManyComparisonsPage() {
           read={<>Bonferroni uses one threshold, <M>{String.raw`0.05/5`}</M>. Holm uses <M>{String.raw`0.05/5, 0.05/4, 0.05/3, \dots`}</M>{" "}
             in order, stopping at the first failure.</>}
           plan={<>Walk the sorted list. The adjusted value is the running maximum of <M>{String.raw`(m - i + 1)p_{(i)}`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{Bonferroni: } 0.003, 0.009 \le 0.01;\ \ 0.012 > 0.01`,
-              why: <>Two rejections.</>,
+              title: <>Bonferroni</>,
+              steps: [
+                { do: <>With five tests, every p-value has to be at most <M>{r`\tfrac{0.05}{5} = 0.01`}</M>.</>, math: r`0.003 \le 0.01, \qquad 0.009 \le 0.01, \qquad 0.012 > 0.01` },
+              ],
+              so: <>2 rejections</>,
             },
             {
-              math: String.raw`\begin{gathered} 0.003 \le 0.0100,\quad 0.009 \le 0.0125,\quad 0.012 \le 0.0167, \\ 0.04 > 0.025 \ \text{stop} \end{gathered}`,
-              why: <>Holm rejects three.</>,
+              title: <>Holm</>,
+              steps: [
+                { do: <>Go up from the smallest p-value. The threshold gets looser with every step: divide by 5, then by 4, then by 3, and so on. Stop at the first one that fails.</>, math: r`\begin{aligned}0.003 &\le \tfrac{0.05}{5} = 0.0100 \quad\text{rejected}\\ 0.009 &\le \tfrac{0.05}{4} = 0.0125 \quad\text{rejected}\\ 0.012 &\le \tfrac{0.05}{3} = 0.0167 \quad\text{rejected}\\ 0.04 &> \tfrac{0.05}{2} = 0.0250 \quad\text{stop}\end{aligned}` },
+              ],
+              so: <>3 rejections</>,
             },
             {
-              math: String.raw`\tilde p_{(3)} = \max(5 \times 0.003,\ 4 \times 0.009,\ 3 \times 0.012) = 0.036`,
-              why: <>Below 0.05, so the third hypothesis falls, as the walk found.</>,
+              title: <>The adjusted p-value for the third</>,
+              steps: [
+                { do: <>Multiply each p-value by its own number instead of dividing the 0.05. Take the largest up to the third, since Holm has to pass all of them first.</>, math: r`\max(5 \cdot 0.003, \; 4 \cdot 0.009, \; 3 \cdot 0.012) = \max(0.015, \; 0.036, \; 0.036) = 0.036` },
+              ],
+              so: <>0.036</>,
             },
           ]}
           answer={<>Bonferroni 2, Holm 3; Holm&rsquo;s adjusted p-value for the third is 0.036.</>}
@@ -272,18 +294,28 @@ export default function ManyComparisonsPage() {
             <M>{String.raw`0.908 + \sigma \max X_i`}</M>.</>}
           plan={<>For correlated scores write <M>{String.raw`X_i = \sqrt\rho\, Z_0 + \sqrt{1 - \rho}\, Z_i`}</M>; the maximum
             is <M>{String.raw`\sqrt\rho\, Z_0 + \sqrt{1 - \rho}\max Z_i`}</M>, and <M>{String.raw`Z_0`}</M> has mean 0.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\sigma = \sqrt{\frac{0.908 \times 0.092}{500}} = 0.01293`,
-              why: <>The binomial standard error of one score.</>,
+              title: <>The standard error of one score</>,
+              steps: [
+                { do: <>Each score is a share of 500 cases.</>, math: r`\sqrt{\frac{0.908 \cdot 0.092}{500}} = 0.01293` },
+              ],
+              so: <>0.01293, so about 1.29 points</>,
             },
             {
-              math: String.raw`1.8675 \times 1.293 = 2.414 \text{ points}`,
-              why: <>Independent test sets.</>,
+              title: <>With separate test sets</>,
+              steps: [
+                { do: <>The best of 20 standard normals lies 1.8675 above the mean, on average. One standard error is 1.293 points.</>, math: r`1.8675 \cdot 1.293 = 2.41` },
+              ],
+              so: <>2.41 points too good</>,
             },
             {
-              math: String.raw`\sqrt{1 - 0.88} \times 2.414 = 0.346 \times 2.414 = 0.836 \text{ points}`,
-              why: <>One shared test set.</>,
+              title: <>With one shared test set</>,
+              steps: [
+                { do: <>Now a part of the noise is the same for all twenty, and it doesn’t help anybody win. With the correlation 0.88, only this part of the spread is each forest’s own:</>, math: r`\sqrt{1 - 0.88} = 0.346` },
+                { do: <>So the advantage of the winner shrinks by that factor.</>, math: r`0.346 \cdot 2.414 = 0.836` },
+              ],
+              so: <>0.84 points too good</>,
             },
           ]}
           answer={<><M>{String.raw`\sigma = 0.0129`}</M>; the winner overstates by 2.41 points on separate test sets and 0.84
@@ -306,18 +338,28 @@ export default function ManyComparisonsPage() {
           read={<>The plain interval is a promise about one forest named in advance, not about the best of twenty.</>}
           plan={<>If all twenty Bonferroni intervals cover together with probability at least 95%, the winner&rsquo;s
             interval covers at least that often, whatever rule picked it.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\sqrt{\frac{0.918 \times 0.082}{500}} = 0.01227, \qquad 1.96 \times 0.01227 = 0.0240`,
-              why: <>The interval for a forest chosen before the test.</>,
+              title: <>The plain half-width</>,
+              steps: [
+                { do: <>Find the standard error first.</>, math: r`\sqrt{\frac{0.918 \cdot 0.082}{500}} = 0.01227` },
+                { do: <>Multiply by 1.96.</>, math: r`1.96 \cdot 0.01227 = 0.0240` },
+              ],
+              so: <>0.0240. It would be right for a forest that you chose before the test.</>,
             },
             {
-              math: String.raw`3.023 \times 0.01227 = 0.0371`,
-              why: <>3.023 cuts off 0.05/20/2 in each tail of the normal.</>,
+              title: <>The half-width with Bonferroni</>,
+              steps: [
+                { do: <>Multiply by 3.023 instead.</>, math: r`3.023 \cdot 0.01227 = 0.0371` },
+              ],
+              so: <>0.0371</>,
             },
             {
-              math: String.raw`0.918 \pm 0.0371 = 0.8809 \text{ to } 0.9551`,
-              why: <>It contains seed 14&rsquo;s world accuracy, 0.9080.</>,
+              title: <>The interval</>,
+              steps: [
+                { do: <>Take it away from the score, and add it.</>, math: r`0.918 - 0.0371 = 0.8809, \qquad 0.918 + 0.0371 = 0.9551` },
+              ],
+              so: <>From 0.8809 to 0.9551</>,
             },
           ]}
           answer={<>Half-widths 0.0240 and 0.0371; the Bonferroni interval runs from 0.8809 to 0.9551.</>}

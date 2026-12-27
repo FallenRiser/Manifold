@@ -152,7 +152,7 @@ export const CHI_PROBLEMS: Problem[] = [
     verify: "0.19, 4.04, 0.404, 0.525",
     solution: (
       <>
-        <MathBlock>{String.raw`\begin{gathered} \hat p = \frac{30 + 30 + 12 + 4}{400} = 0.19, \\ 80 \times \text{Bin}(5, 0.19) = 27.89,\ 32.72,\ 15.35,\ 4.04 \ (0, 1, 2, 3{+}), \\ \text{merge } 2{+}{:}\ O = 30,\ 30,\ 20, \quad E = 27.89,\ 32.72,\ 19.39, \\ X^2 = \frac{2.11^2}{27.89} + \frac{2.72^2}{32.72} + \frac{0.61^2}{19.39} = 0.404. \end{gathered}`}</MathBlock>
+        <MathBlock>{String.raw`\begin{gathered} \hat p = \frac{30 + 30 + 12 + 4}{400} = 0.19, \\ 80 \times \text{Bin}(5, 0.19) = 27.89,\ 32.72,\ 15.35,\ 4.04 \ (0, 1, 2, 3{+}), \\ \text{merge } 2{+}{:}\ O = 30,\ 30,\ 20, \quad E = 27.89,\ 32.72,\ 19.39, \\ X^2 = \frac{2.106^2}{27.89} + \frac{2.716^2}{32.72} + \frac{0.610^2}{19.39} = 0.404. \end{gathered}`}</MathBlock>
         <p>
           Three categories, less one for the total and one for the estimated rate: 1 degree of freedom, p = 0.525. The
           batches look like independent cases.

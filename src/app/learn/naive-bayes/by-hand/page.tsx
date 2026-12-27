@@ -122,7 +122,9 @@ export default function NaiveBayesByHandPage() {
 
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeBayes} />
         <CodeOutput>{outBayes}</CodeOutput>
-        <p>A few lines, and it&rsquo;s trained. The fractions are exact, so you can compare each one with your own. The last line has no weight, and its factor is left out.</p>
+        <p>
+          That’s the whole method: counting, and multiplying shares. The fractions are exact, so you can compare each one with your own. In the last line the weight is missing, and its factor is left out.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -135,11 +137,37 @@ export default function NaiveBayesByHandPage() {
           given={<>Use the table at the top of this page. For a heavy parcel in the snow, find the score of late, the score of on time, and the probability of late. What&rsquo;s the probability if you don&rsquo;t know the weight?</>}
           read={<>The introduction, with fractions and with a missing value.</>}
           plan={<>Go through the table class by class. Never count over all ten rows, except for the shares of the classes.</>}
-          steps={[
-            { math: r`\tfrac25 \cdot \tfrac34 \cdot \tfrac12 = \tfrac3{20} = 0.15`, why: <>4 of 10 are late. Of those 4, 3 with snow and 2 heavy.</> },
-            { math: r`\tfrac35 \cdot \tfrac16 \cdot \tfrac13 = \tfrac1{30}`, why: <>6 of 10 on time. Of those 6, 1 with snow and 2 heavy.</> },
-            { math: r`\frac{3/20}{3/20 + 1/30} = \frac{9/60}{11/60} = \frac9{11}`, why: <>Same denominator first, then the sixtieths cancel.</> },
-            { math: r`\tfrac25 \cdot \tfrac34 = 0.3, \qquad \tfrac35 \cdot \tfrac16 = 0.1, \qquad \tfrac{0.3}{0.4} = 0.75`, why: <>Without the weight, two factors each.</> },
+          parts={[
+            {
+              title: <>The score of late</>,
+              steps: [
+                { do: <>Look only at the 4 parcels that were late. That’s 4 of 10. Of these 4, 3 came with snow and 2 were heavy.</>, math: r`\frac{4}{10} \cdot \frac34 \cdot \frac24 = \frac{3}{20} = 0.15` },
+              ],
+              so: <>0.15</>,
+            },
+            {
+              title: <>The score of on time</>,
+              steps: [
+                { do: <>Now look at the 6 that were on time. Of these, 1 came with snow and 2 were heavy.</>, math: r`\frac{6}{10} \cdot \frac16 \cdot \frac26 = \frac{1}{30}` },
+              ],
+              so: <><M>{r`\tfrac{1}{30}`}</M></>,
+            },
+            {
+              title: <>The probability of late</>,
+              steps: [
+                { do: <>Divide the score of late by both scores together. First give them the same denominator.</>, math: r`\frac{3}{20} = \frac{9}{60}, \qquad \frac{1}{30} = \frac{2}{60}` },
+                { do: <>Now divide.</>, math: r`\frac{9}{9 + 2} = \frac{9}{11} \approx 0.82` },
+              ],
+              so: <><M>{r`\tfrac{9}{11}`}</M></>,
+            },
+            {
+              title: <>Without the weight</>,
+              steps: [
+                { do: <>Leave out the factor for the weight.</>, math: r`\begin{aligned}\text{late:}\quad \tfrac{4}{10} \cdot \tfrac34 &= 0.3\\ \text{on time:}\quad \tfrac{6}{10} \cdot \tfrac16 &= 0.1\end{aligned}` },
+                { do: <>Now divide.</>, math: r`\frac{0.3}{0.3 + 0.1} = 0.75` },
+              ],
+              so: <>0.75</>,
+            },
           ]}
           answer={<>0.15, <M>{r`\tfrac1{30}`}</M>, then <M>{r`\tfrac9{11} \approx 0.82`}</M>, and 0.75 without the weight.</>}
           check={<>With only the snow, you can count directly: of the 4 parcels in the snow, 3 were late. That&rsquo;s 0.75 too. With one feature there&rsquo;s nothing naive about it.</>}
@@ -156,10 +184,22 @@ export default function NaiveBayesByHandPage() {
             blue item?</>}
           read={<>One feature with three values, and a zero.</>}
           plan={<>The shares of the classes aren&rsquo;t smoothed here: <M>{r`\tfrac5{14}`}</M> and <M>{r`\tfrac9{14}`}</M>.</>}
-          steps={[
-            { math: r`\frac{0 + 1}{5 + 3} = \frac18, \qquad \frac{4 + 1}{9 + 3} = \frac5{12}`, why: <>Three values, so 3 below.</> },
-            { math: r`\tfrac5{14} \cdot \tfrac18 = \tfrac5{112}, \qquad \tfrac9{14} \cdot \tfrac5{12} = \tfrac{15}{56} = \tfrac{30}{112}`, why: <>The two scores.</> },
-            { math: r`\frac{5}{5 + 30} = \frac17`, why: <>The common denominator cancels.</> },
+          parts={[
+            {
+              title: <>The share of blue</>,
+              steps: [
+                { do: <>Add 1 to the count of blue. There are three colours, and each gets a 1. So the number below grows by 3.</>, math: r`\begin{aligned}\text{in } A:\quad \frac{0 + 1}{5 + 3} &= \frac18\\ \text{in } B:\quad \frac{4 + 1}{9 + 3} &= \frac{5}{12}\end{aligned}` },
+              ],
+              so: <><M>{r`\tfrac18`}</M> and <M>{r`\tfrac{5}{12}`}</M></>,
+            },
+            {
+              title: <>The probability of A for a blue item</>,
+              steps: [
+                { do: <>The shares of the classes are <M>{r`\tfrac{5}{14}`}</M> and <M>{r`\tfrac{9}{14}`}</M>. Multiply each by the share of blue.</>, math: r`\begin{aligned}A:\quad \tfrac{5}{14} \cdot \tfrac18 &= \tfrac{5}{112}\\ B:\quad \tfrac{9}{14} \cdot \tfrac{5}{12} &= \tfrac{45}{168} = \tfrac{30}{112}\end{aligned}` },
+                { do: <>Divide the first by both together. The 112 cancels.</>, math: r`\frac{5}{5 + 30} = \frac17` },
+              ],
+              so: <><M>{r`\tfrac17`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac18`}</M>, <M>{r`\tfrac5{12}`}</M>, and <M>{r`\tfrac17`}</M>.</>}
           check={<>The smoothed shares in A are <M>{r`\tfrac48, \tfrac38, \tfrac18`}</M>, and they add up to 1. Without smoothing, the answer would have been 0: after five items, never a blue one, for ever.</>}
@@ -176,11 +216,32 @@ export default function NaiveBayesByHandPage() {
             what&rsquo;s the probability of A at <M>{r`x = 4`}</M> in that second case?</>}
           read={<>The equation &ldquo;score of A = score of B&rdquo;, with equal variances.</>}
           plan={<>The factors in front are equal and cancel. Take logarithms of the rest.</>}
-          steps={[
-            { math: r`(x - 2)^2 = (x - 6)^2 \qquad\Rightarrow\qquad x = 4`, why: <>Equally frequent: halfway between the means.</> },
-            { math: r`\ln 3 - \frac{(x - 2)^2}8 = -\frac{(x - 6)^2}8`, why: <>A has the extra factor 3. Below stands <M>{r`2s^2 = 8`}</M>.</> },
-            { math: r`(x - 2)^2 - (x - 6)^2 = 8x - 32 = 8\ln 3 \qquad\Rightarrow\qquad x = 4 + \ln 3`, why: <>The squares cancel, and only a linear term is left.</> },
-            { math: r`\text{at } x = 4:\quad \tfrac34`, why: <>Both bells have the same height there. So only the shares of the classes count.</> },
+          parts={[
+            {
+              title: <>Equally frequent</>,
+              steps: [
+                { do: <>Both bells have the same width. So the one whose mean is nearer is higher, and the boundary is halfway.</>, math: r`\frac{2 + 6}{2} = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>A three times as frequent</>,
+              steps: [
+                { do: <>The score of a class is its share times the height of its bell. Both bells have the same factor in front, so leave it out. <M>{r`2s^2`}</M> is <M>{r`2 \cdot 4 = 8`}</M>.</>, math: r`3 \cdot e^{-(x - 2)^2/8} = 1 \cdot e^{-(x - 6)^2/8}` },
+                { do: <>Take the logarithm of both sides.</>, math: r`\ln 3 - \frac{(x - 2)^2}{8} = -\frac{(x - 6)^2}{8}` },
+                { do: <>Multiply by 8, and bring the squares to one side.</>, math: r`8\ln 3 = (x - 2)^2 - (x - 6)^2` },
+                { do: <>Multiply out the right side. The <M>{r`x^2`}</M> cancels.</>, math: r`(x^2 - 4x + 4) - (x^2 - 12x + 36) = 8x - 32` },
+                { do: <>Solve for <M>{r`x`}</M>.</>, math: r`8x - 32 = 8\ln 3 \;\Rightarrow\; x = 4 + \ln 3 \approx 5.099` },
+              ],
+              so: <><M>{r`4 + \ln 3`}</M>. The boundary moves towards the rarer class.</>,
+            },
+            {
+              title: <>The probability of A at <M>{r`x = 4`}</M></>,
+              steps: [
+                { do: <>4 is halfway between the means, so both bells are equally high there. Then only the shares count: 3 to 1.</>, math: r`\frac{3}{3 + 1} = 0.75` },
+              ],
+              so: <>0.75</>,
+            },
           ]}
           answer={<>4, then <M>{r`4 + \ln 3 \approx 5.099`}</M>, and 0.75.</>}
           check={<>The boundary moves towards the rarer class, away from the frequent one. A gets more room, as it should.</>}
@@ -196,10 +257,24 @@ export default function NaiveBayesByHandPage() {
           given={<>There are 3 classes, and three features with 2, 3 and 4 possible values. How many free probabilities does naive Bayes estimate? And how many are there without the assumption?</>}
           read={<>Counting, class by class.</>}
           plan={<>A list of <M>v</M> shares that add up to 1 has <M>{r`v - 1`}</M> free ones.</>}
-          steps={[
-            { math: r`3 - 1 = 2`, why: <>The shares of the classes.</> },
-            { math: r`3 \cdot (1 + 2 + 3) = 18, \qquad 2 + 18 = 20`, why: <>In each class, one short list for each feature.</> },
-            { math: r`2 \cdot 3 \cdot 4 = 24, \qquad 2 + 3 \cdot 23 = 71`, why: <>In each class, one long list with all combinations.</> },
+          parts={[
+            {
+              title: <>With naive Bayes</>,
+              steps: [
+                { do: <>Shares that add up to 1 have one free number less than there are values. For the 3 classes:</>, math: r`3 - 1 = 2` },
+                { do: <>In each class, every feature has its own list of shares, with 2, 3 and 4 values.</>, math: r`(2 - 1) + (3 - 1) + (4 - 1) = 1 + 2 + 3 = 6` },
+                { do: <>There are 3 classes.</>, math: r`2 + 3 \cdot 6 = 20` },
+              ],
+              so: <>20</>,
+            },
+            {
+              title: <>Without the assumption</>,
+              steps: [
+                { do: <>Now each class has one long list, with a share for every combination of values.</>, math: r`2 \cdot 3 \cdot 4 = 24, \qquad 24 - 1 = 23 \text{ free ones}` },
+                { do: <>Again 3 classes, and the 2 numbers for their shares.</>, math: r`2 + 3 \cdot 23 = 71` },
+              ],
+              so: <>71</>,
+            },
           ]}
           answer={<>20 and 71.</>}
           check={<>With one feature only, both ways must give the same: <M>{r`2 + 3 \cdot 1 = 5`}</M>. They do.</>}
@@ -247,30 +322,48 @@ export default function NaiveBayesByHandPage() {
   );
 }
 
-const codeBayes = `from fractions import Fraction as F
+const codeBayes = `from fractions import Fraction
 
-rows = [("snow", "heavy", "late"), ("snow", "heavy", "late"), ("snow", "light", "late"), ("dry", "light", "late"),
-        ("snow", "light", "on time"), ("dry", "heavy", "on time"), ("dry", "heavy", "on time"),
-        ("dry", "light", "on time"), ("dry", "light", "on time"), ("dry", "light", "on time")]
-values = [sorted({r[j] for r in rows}) for j in range(2)]
+rows = [("snow", "heavy", "late"), ("snow", "heavy", "late"),
+        ("snow", "light", "late"), ("dry", "light", "late"),
+        ("snow", "light", "on time"), ("dry", "heavy", "on time"),
+        ("dry", "heavy", "on time"), ("dry", "light", "on time"),
+        ("dry", "light", "on time"), ("dry", "light", "on time")]
 
-def scores(new, alpha=0):
-    out = {}
-    for c in ("late", "on time"):
-        mine = [r for r in rows if r[2] == c]
-        s = F(len(mine), len(rows))                                    # the share of the class
-        for j, v in enumerate(new):
-            if v is not None:                                          # a missing value: no factor
-                s *= F(sum(r[j] == v for r in mine) + alpha, len(mine) + alpha * len(values[j]))
-        out[c] = s
-    return out
+def score(label, weather, weight, added):
+    "share of the class, times the share of each value inside the class"
+    mine = [row for row in rows if row[2] == label]
+    result = Fraction(len(mine), len(rows))
+    if weather is not None:
+        same = sum(1 for row in mine if row[0] == weather)
+        result = result * Fraction(same + added, len(mine) + 2 * added)   # 2 values
+    if weight is not None:
+        same = sum(1 for row in mine if row[1] == weight)
+        result = result * Fraction(same + added, len(mine) + 2 * added)
+    return result
 
-for new, alpha in ((("snow", "heavy"), 0), (("snow", "heavy"), 1), (("dry", "heavy"), 0), (("snow", None), 0)):
-    s = scores(new, alpha)
-    p = s["late"] / sum(s.values())
-    print(f"{str(new):19} added {alpha}:  late {str(s['late']):5}  on time {str(s['on time']):6}  P(late) = {str(p):6} = {float(p):.3f}")`;
+def show(weather, weight, added):
+    late = score("late", weather, weight, added)
+    on_time = score("on time", weather, weight, added)
+    chance = late / (late + on_time)
+    print("weather:", weather, "  weight:", weight, "  added:", added)
+    print("   late", late, "  on time", on_time)
+    print("   chance of late:", chance, "=", round(float(chance), 3))
 
-const outBayes = `('snow', 'heavy')   added 0:  late 3/20   on time 1/30    P(late) = 9/11   = 0.818
-('snow', 'heavy')   added 1:  late 2/15   on time 9/160   P(late) = 64/91  = 0.703
-('dry', 'heavy')    added 0:  late 1/20   on time 1/6     P(late) = 3/13   = 0.231
-('snow', None)      added 0:  late 3/10   on time 1/10    P(late) = 3/4    = 0.750`;
+show("snow", "heavy", 0)
+show("snow", "heavy", 1)
+show("dry", "heavy", 0)
+show("snow", None, 0)`;
+
+const outBayes = `weather: snow   weight: heavy   added: 0
+   late 3/20   on time 1/30
+   chance of late: 9/11 = 0.818
+weather: snow   weight: heavy   added: 1
+   late 2/15   on time 9/160
+   chance of late: 64/91 = 0.703
+weather: dry   weight: heavy   added: 0
+   late 1/20   on time 1/6
+   chance of late: 3/13 = 0.231
+weather: snow   weight: None   added: 0
+   late 3/10   on time 1/10
+   chance of late: 3/4 = 0.75`;

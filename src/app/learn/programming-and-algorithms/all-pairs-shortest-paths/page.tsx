@@ -129,10 +129,29 @@ export default function AllPairsPage() {
           )}
           read={<>Only three of the twelve numbers are wanted, so the whole table isn&rsquo;t needed.</>}
           plan={<>The arrows leave little choice. Follow them, and watch for two ways to the same place.</>}
-          steps={[
-            { math: r`4 \to 1 \to 2 \to 3:\ 2 + 3 + 2 = 7`, why: <>Going from 1 straight to 3 would make it 10.</> },
-            { math: r`3 \to 4 \to 1 \to 2:\ 1 + 2 + 3 = 6`, why: <>The only way.</> },
-            { math: r`2 \to 3 \to 4 \to 1:\ 2 + 1 + 2 = 5`, why: <>The direct road from 2 to 4 costs 7, against 3 by way of 3.</> },
+          parts={[
+            {
+              title: <>From 4 to 3</>,
+              steps: [
+                { do: <>The only arrow out of 4 goes to 1. That costs 2. From 1 there are two ways on to 3.</>, math: r`\begin{aligned}4 \to 1 \to 3:&\quad 2 + 8 = 10\\ 4 \to 1 \to 2 \to 3:&\quad 2 + 3 + 2 = 7\end{aligned}` },
+              ],
+              so: <>7</>,
+            },
+            {
+              title: <>From 3 to 2</>,
+              steps: [
+                { do: <>The only arrow out of 3 goes to 4, and the only one out of 4 goes to 1. So there’s no choice until you reach 1.</>, math: r`3 \to 4 \to 1 \to 2:\quad 1 + 2 + 3 = 6` },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>From 2 to 1</>,
+              steps: [
+                { do: <>Only 4 has an arrow to 1. So get to 4 first. From 2 there are two ways.</>, math: r`\begin{aligned}2 \to 4:&\quad 7\\ 2 \to 3 \to 4:&\quad 2 + 1 = 3\end{aligned}` },
+                { do: <>Take the cheaper one, and go on to 1.</>, math: r`3 + 2 = 5` },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>7, 6 and 5.</>}
           check={<>The triangle inequality: <M>{r`d(4, 3) \le d(4, 2) + d(2, 3) = 5 + 2`}</M>. Exactly equal, since 2 is on the way.</>}
@@ -147,9 +166,22 @@ export default function AllPairsPage() {
           given={<>In the graph from example 1, what does the table say for 1 to 4 after the rounds for stops 1 and 2? And at the end?</>}
           read={<>The first number is the best route that stops nowhere except at 1 or 2.</>}
           plan={<>List the routes from 1 to 4 and cross out those that use a stop that isn&rsquo;t allowed yet.</>}
-          steps={[
-            { math: r`1 \to 2 \to 4:\ 3 + 7 = 10`, why: <>Stops at 2 only. Allowed.</> },
-            { math: r`1 \to 3 \to 4:\ 8 + 1 = 9, \qquad 1 \to 2 \to 3 \to 4:\ 3 + 2 + 1 = 6`, why: <>Both stop at 3, so they have to wait for round 3.</> },
+          parts={[
+            {
+              title: <>After the rounds for 1 and 2</>,
+              steps: [
+                { do: <>By now a route may stop at 1 and 2, and nowhere else. List all routes from 1 to 4, with their stops.</>, math: r`\begin{aligned}1 \to 2 \to 4:&\quad 3 + 7 = 10 \quad(\text{stops at } 2)\\ 1 \to 3 \to 4:&\quad 8 + 1 = 9 \quad(\text{stops at } 3)\\ 1 \to 2 \to 3 \to 4:&\quad 3 + 2 + 1 = 6 \quad(\text{stops at } 2 \text{ and } 3)\end{aligned}` },
+                { do: <>The last two stop at 3, which isn’t allowed yet. Only the first is left.</> },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>At the end</>,
+              steps: [
+                { do: <>Now every stop is allowed, so all three count. Take the smallest.</>, math: r`\min(10, 9, 6) = 6` },
+              ],
+              so: <>6</>,
+            },
           ]}
           answer={<>10 halfway, 6 at the end.</>}
           check={<>Round 3 works it out from two numbers in the table: 1 to 3 is 5 by then, and 3 to 4 is 1.</>}
@@ -165,10 +197,11 @@ export default function AllPairsPage() {
           read={<>Four places, 0 to 3, and 99 stands for &ldquo;no road&rdquo;. After each round it prints the entry from 0 to 3.</>}
           plan={<>The roads are 0→1 (4), 1→2 (1), 2→3 (2) and 0→3 (10). Go through the stops 0, 1, 2, 3.</>}
           steps={[
-            { why: <>Stop 0: it&rsquo;s the start itself, so nothing new. 10.</> },
-            { why: <>Stop 1: 0 to 2 becomes 5. For 0 to 3 you&rsquo;d need 1 to 3, which is still 99. 10.</> },
-            { why: <>Stop 2: <M>{r`5 + 2 = 7`}</M>. Better.</> },
-            { why: <>Stop 3 is the goal itself. 7.</> },
+            { do: <>Read the roads off the table: 0 to 1 costs 4, 1 to 2 costs 1, 2 to 3 costs 2, and 0 to 3 costs 10.</> },
+            { do: <><strong>Round 0</strong> allows a stop at 0. But every route from 0 starts there anyway, so nothing changes.</>, why: <>It prints 10.</> },
+            { do: <><strong>Round 1</strong> allows a stop at 1. Now 0 to 2 costs <M>{r`4 + 1 = 5`}</M>. From 1 to 3 there’s still no road, so 0 to 3 stays.</>, why: <>It prints 10.</> },
+            { do: <><strong>Round 2</strong> allows a stop at 2. From 0 to 2 costs 5 by now, and from 2 to 3 costs 2.</>, math: r`\min(10,\; 5 + 2) = 7`, why: <>It prints 7.</> },
+            { do: <><strong>Round 3</strong> allows a stop at 3. That’s the goal itself, so nothing changes.</>, why: <>It prints 7.</> },
           ]}
           answer={<>10 10 7 7.</>}
           check={<>The best route, 0, 1, 2, 3, stops at 1 and 2. So it can&rsquo;t appear before round 2, and that&rsquo;s when it does.</>}
@@ -189,8 +222,11 @@ export default function AllPairsPage() {
           read={<>The first is the centre, the third is the diameter. Both can be read off the table.</>}
           plan={<>Fill in the table. It&rsquo;s symmetric, so ten numbers are enough. Then take the maximum of each row.</>}
           steps={[
-            { math: r`\begin{array}{c|ccccc|c} & 1 & 2 & 3 & 4 & 5 & \text{worst} \\ \hline 1 & 0 & 3 & 7 & 9 & 9 & 9 \\ 2 & 3 & 0 & 4 & 6 & 6 & \mathbf 6 \\ 3 & 7 & 4 & 0 & 2 & 7 & 7 \\ 4 & 9 & 6 & 2 & 0 & 5 & 9 \\ 5 & 9 & 6 & 7 & 5 & 0 & 9 \end{array}`, why: <>From 3 to
-              5 it&rsquo;s <M>{r`2 + 5 = 7`}</M>, not <M>{r`4 + 6 = 10`}</M>.</> },
+            { do: <>Work out the distance between every two places. For most pairs there’s a single sensible route, like 1 to 3 by way of 2.</>, math: r`1 \to 2 \to 3:\quad 3 + 4 = 7` },
+            { do: <>Watch out from 3 to 5, where there are two.</>, math: r`\begin{aligned}3 \to 2 \to 5:&\quad 4 + 6 = 10\\ 3 \to 4 \to 5:&\quad 2 + 5 = 7\end{aligned}` },
+            { do: <>Write everything into a table. The last column is the largest number of the row: how far away is the farthest place?</>, math: r`\begin{array}{c|ccccc|c} & 1 & 2 & 3 & 4 & 5 & \text{farthest} \\ \hline 1 & 0 & 3 & 7 & 9 & 9 & 9 \\ 2 & 3 & 0 & 4 & 6 & 6 & 6 \\ 3 & 7 & 4 & 0 & 2 & 7 & 7 \\ 4 & 9 & 6 & 2 & 0 & 5 & 9 \\ 5 & 9 & 6 & 7 & 5 & 0 & 9 \end{array}` },
+            { do: <>The depot goes where the last column is smallest. That’s place 2, with 6.</> },
+            { do: <>The largest distance of all is the largest number in the table: 9.</> },
           ]}
           answer={<>In place 2, at most 6 away. The largest distance is 9.</>}
           check={<>The diameter can&rsquo;t be more than twice the centre&rsquo;s worst, because you can always go by way of the centre: <M>{r`9 \le 12`}</M>.</>}

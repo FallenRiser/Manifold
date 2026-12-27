@@ -159,11 +159,27 @@ export default function TreesByHandPage() {
           given={<>16 rows, 8 yes and 8 no. Question P gives two groups with 6 yes and 2 no, and 2 yes and 6 no. Question Q gives 4 yes and 0 no, and 4 yes and 8 no. What are the two information gains? (<M>{r`H(\tfrac14) = 0.811`}</M> and <M>{r`H(\tfrac13) = 0.918`}</M>.)</>}
           read={<>Two splits of the same group. Before, the entropy is 1.</>}
           plan={<>The entropy of each group, times its share of the 16 rows, and subtract from 1.</>}
-          steps={[
-            { math: r`P:\ \tfrac12 \cdot 0.811 + \tfrac12 \cdot 0.811 = 0.811`, why: <>Both groups are 3 to 1, one way or the other. The entropy doesn&rsquo;t care which class is ahead.</> },
-            { math: r`1 - 0.811 = 0.189`, why: <>The gain of P.</> },
-            { math: r`Q:\ \tfrac4{16} \cdot 0 + \tfrac{12}{16} \cdot 0.918 = 0.6885`, why: <>The first group is pure. The second is 1 to 2.</> },
-            { math: r`1 - 0.6885 = 0.3115`, why: <>The gain of Q.</> },
+          parts={[
+            {
+              title: <>Question P</>,
+              steps: [
+                { do: <>Before the question, half of the 16 rows are yes. So the entropy is 1.</> },
+                { do: <>Both groups have 8 rows. In one, 2 of 8 are no, and in the other, 2 of 8 are yes. The entropy is the same for both.</>, math: r`H(\tfrac14) = 0.811` },
+                { do: <>Weigh each group with its share of the rows.</>, math: r`\tfrac{8}{16} \cdot 0.811 + \tfrac{8}{16} \cdot 0.811 = 0.811` },
+                { do: <>The gain is the entropy before minus the entropy after.</>, math: r`1 - 0.811 = 0.189` },
+              ],
+              so: <>0.189</>,
+            },
+            {
+              title: <>Question Q</>,
+              steps: [
+                { do: <>The first group has 4 rows, all yes. Its entropy is 0.</> },
+                { do: <>The second has 12 rows, and 4 of them are yes. That’s a third.</>, math: r`H(\tfrac13) = 0.918` },
+                { do: <>Weigh both.</>, math: r`\tfrac{4}{16} \cdot 0 + \tfrac{12}{16} \cdot 0.918 = 0.6885` },
+                { do: <>The gain:</>, math: r`1 - 0.6885 = 0.3115` },
+              ],
+              so: <>0.3115</>,
+            },
           ]}
           answer={<>0.189 for P and 0.3115 for Q.</>}
           check={<>A vote gets 4 rows wrong after P, and also 4 after Q. The error can&rsquo;t tell them apart. Gini agrees with entropy: <M>{r`\tfrac38`}</M> against <M>{r`\tfrac34 \cdot \tfrac49 = \tfrac13`}</M>, so Q is better.</>}
@@ -179,11 +195,25 @@ export default function TreesByHandPage() {
           given={<>Eight rows with one feature: 2 no, 3 no, 5 yes, 6 yes, 8 no, 9 yes, 11 yes, 12 yes. How many cuts are worth trying? Which one has the smallest weighted Gini impurity, and how large is that?</>}
           read={<>One feature, already sorted. A cut halfway between neighbours.</>}
           plan={<>Mark where the label changes, and count both sides only there.</>}
-          steps={[
-            { why: <>The label changes between 3 and 5, between 6 and 8, and between 8 and 9. So the cuts are 4, 7 and 8.5, and that&rsquo;s 3.</> },
-            { math: r`4:\ \ \tfrac28 \cdot 0 + \tfrac68 \cdot 2 \cdot \tfrac56 \cdot \tfrac16 = \tfrac68 \cdot \tfrac5{18} = \tfrac5{24}`, why: <>Left two no. Right five yes and one no.</> },
-            { math: r`7:\ \ \tfrac48 \cdot \tfrac12 + \tfrac48 \cdot \tfrac38 = \tfrac7{16}`, why: <>Left 2 and 2, right 3 and 1.</> },
-            { math: r`8.5:\ \ \tfrac58 \cdot \tfrac{12}{25} + 0 = \tfrac3{10}`, why: <>Left two yes and three no, right three yes.</> },
+          parts={[
+            {
+              title: <>The cuts worth trying</>,
+              steps: [
+                { do: <>A cut between two rows with the same label is never the best. So look where the label changes.</>, math: r`2\,\text{no} \quad 3\,\text{no} \;\big|\; 5\,\text{yes} \quad 6\,\text{yes} \;\big|\; 8\,\text{no} \;\big|\; 9\,\text{yes} \quad 11\,\text{yes} \quad 12\,\text{yes}` },
+                { do: <>Cut halfway between the neighbours: at 4, at 7 and at 8.5.</> },
+              ],
+              so: <>3 cuts</>,
+            },
+            {
+              title: <>The best of them</>,
+              steps: [
+                { do: <>The Gini impurity of a group is <M>{r`2p(1 - p)`}</M>, where <M>{r`p`}</M> is the share of yes. Weigh both sides with their number of rows.</> },
+                { do: <><strong>At 4.</strong> Left are 2 rows, all no: 0. Right are 6 rows with 5 yes.</>, math: r`\tfrac28 \cdot 0 + \tfrac68 \cdot 2 \cdot \tfrac56 \cdot \tfrac16 = \tfrac{5}{24} \approx 0.208` },
+                { do: <><strong>At 7.</strong> Left are 4 rows with 2 yes. Right are 4 rows with 3 yes.</>, math: r`\tfrac48 \cdot 2 \cdot \tfrac12 \cdot \tfrac12 + \tfrac48 \cdot 2 \cdot \tfrac34 \cdot \tfrac14 = \tfrac{7}{16} \approx 0.438` },
+                { do: <><strong>At 8.5.</strong> Left are 5 rows with 2 yes. Right are 3 rows, all yes: 0.</>, math: r`\tfrac58 \cdot 2 \cdot \tfrac25 \cdot \tfrac35 + \tfrac38 \cdot 0 = \tfrac{3}{10}` },
+              ],
+              so: <>The cut at 4, with <M>{r`\tfrac{5}{24}`}</M></>,
+            },
           ]}
           answer={<>3 cuts. The best is at 4, with <M>{r`\tfrac5{24} \approx 0.21`}</M>.</>}
           check={<>Before the cut it&rsquo;s <M>{r`2 \cdot \tfrac58 \cdot \tfrac38 = \tfrac{15}{32} \approx 0.47`}</M>. A cut that&rsquo;s left out, such as 2.5, gives <M>{r`\tfrac78 \cdot \tfrac{20}{49} \approx 0.36`}</M>, worse than its neighbour at 4.</>}
@@ -199,10 +229,24 @@ export default function TreesByHandPage() {
           given={<>Eight rows, 4 yes and 4 no. The customer number is different in every row. A real feature has two values: 3 rows, all yes, and 5 rows with 1 yes and 4 no. What are the gain ratios of the two? (<M>{r`H(\tfrac15) = 0.722`}</M> and <M>{r`H(\tfrac38) = 0.954`}</M>. Round to three decimals.)</>}
           read={<>Two gains, and two entropies of sizes.</>}
           plan={<>Gain first. Then forget the labels, and look only at how many rows each branch has.</>}
-          steps={[
-            { math: r`\text{number:}\ \ \frac{1 - 0}{\log_2 8} = \frac13`, why: <>Every branch is pure, so the gain is the whole 1. Eight equal branches have an entropy of 3.</> },
-            { math: r`\text{feature:}\ \ 1 - \tfrac58 \cdot 0.722 = 0.549`, why: <>The first branch is pure and adds nothing.</> },
-            { math: r`\frac{0.549}{0.954} = 0.575`, why: <>The branches have <M>{r`\tfrac38`}</M> and <M>{r`\tfrac58`}</M> of the rows.</> },
+          parts={[
+            {
+              title: <>The customer number</>,
+              steps: [
+                { do: <>Before the split, half of the rows are yes: the entropy is 1. After it, every row stands alone, so every group is pure: 0.</>, math: r`\text{gain} = 1 - 0 = 1` },
+                { do: <>For the ratio, divide by the entropy of the group sizes. There are 8 groups of the same size.</>, math: r`\log_2 8 = 3` },
+                { do: <>Divide.</>, math: r`\frac13 \approx 0.333` },
+              ],
+              so: <><M>{r`\tfrac13`}</M></>,
+            },
+            {
+              title: <>The real feature</>,
+              steps: [
+                { do: <>The group of 3 is pure. The group of 5 has 1 yes, so its entropy is <M>{r`H(\tfrac15) = 0.722`}</M>.</>, math: r`\text{gain} = 1 - \tfrac58 \cdot 0.722 = 1 - 0.451 = 0.549` },
+                { do: <>The sizes are 3 and 5 of 8. Their entropy is <M>{r`H(\tfrac38) = 0.954`}</M>.</>, math: r`\frac{0.549}{0.954} \approx 0.575` },
+              ],
+              so: <>0.575. By the ratio, the real feature wins.</>,
+            },
           ]}
           answer={<><M>{r`\tfrac13`}</M> for the number and 0.575 for the feature.</>}
           check={<>By gain alone, the number would have won, 1 against 0.549. The ratio puts them in the right order.</>}
@@ -222,11 +266,32 @@ export default function TreesByHandPage() {
           </>}
           read={<>Three subtrees and the root, and for each one a price at which it&rsquo;s no longer worth it.</>}
           plan={<>For each inner node: extra mistakes, divided by the leaves saved. Cut the smallest, and work it out again.</>}
-          steps={[
-            { math: r`c:\ \tfrac{3 - 2}1 = 1, \qquad a:\ \tfrac{4 - 2}1 = 2, \qquad b:\ \tfrac{7 - 3}2 = 2, \qquad R:\ \tfrac{15 - 5}4 = 2.5`, why: <>The subtree at b has three leaves with 3 mistakes. So c goes first, at 1.</> },
-            { math: r`a:\ 2, \qquad b:\ \tfrac{7 - 4}1 = 3, \qquad R:\ \tfrac{15 - 6}3 = 3`, why: <>Now c is a leaf with 3 mistakes. Next goes a, at 2.</> },
-            { math: r`b:\ 3, \qquad R:\ \tfrac{15 - 8}2 = 3.5`, why: <>The leaves are a, 3 and c, with <M>{r`4 + 1 + 3 = 8`}</M> mistakes. That&rsquo;s the best tree from 2 to 3. Then b goes.</> },
-            { math: r`R:\ \tfrac{15 - 11}1 = 4`, why: <>Two leaves, a and b, with 11 mistakes. At 4 they go too.</> },
+          parts={[
+            {
+              title: <>The first cut</>,
+              steps: [
+                { do: <>For every inner node, ask: how many more mistakes would you make if the tree stopped there, for each leaf that you save? That’s the price at which the subtree goes.</> },
+                { do: <>Every leaf of the full tree makes 1 mistake.</>, math: r`\begin{aligned}c:&\quad \text{as a leaf } 3, \text{ below it } 2 \text{ leaves with } 2 \;\Rightarrow\; \frac{3 - 2}{2 - 1} = 1\\ a:&\quad \text{as a leaf } 4, \text{ below it } 2 \text{ leaves with } 2 \;\Rightarrow\; \frac{4 - 2}{2 - 1} = 2\\ b:&\quad \text{as a leaf } 7, \text{ below it } 3 \text{ leaves with } 3 \;\Rightarrow\; \frac{7 - 3}{3 - 1} = 2\\ R:&\quad \text{as a leaf } 15, \text{ below it } 5 \text{ leaves with } 5 \;\Rightarrow\; \frac{15 - 5}{5 - 1} = 2.5\end{aligned}` },
+                { do: <>The smallest price is that of c.</> },
+              ],
+              so: <><M>{r`\alpha = 1`}</M></>,
+            },
+            {
+              title: <>The best tree at 2.5</>,
+              steps: [
+                { do: <>c is a leaf now, with 3 mistakes. So the tree has 4 leaves with <M>{r`1 + 1 + 1 + 3 = 6`}</M> mistakes. Work out the prices again.</>, math: r`\begin{aligned}a:&\quad \frac{4 - 2}{2 - 1} = 2\\ b:&\quad \frac{7 - 4}{2 - 1} = 3\\ R:&\quad \frac{15 - 6}{4 - 1} = 3\end{aligned}` },
+                { do: <>The next one is a, at 2. Then a is a leaf with 4 mistakes. The leaves are a, 3 and c.</>, math: r`4 + 1 + 3 = 8` },
+                { do: <>Its next price would be</>, math: r`b: \; \frac{7 - 4}{1} = 3, \qquad R: \; \frac{15 - 8}{2} = 3.5`, why: <>So this tree is the best one from 2 to 3, and 2.5 lies in between.</> },
+              ],
+              so: <>3 leaves with 8 mistakes</>,
+            },
+            {
+              title: <>Only the root is left</>,
+              steps: [
+                { do: <>At 3, b goes too. The leaves are a and b, with <M>{r`4 + 7 = 11`}</M> mistakes.</>, math: r`R: \; \frac{15 - 11}{2 - 1} = 4` },
+              ],
+              so: <>From <M>{r`\alpha = 4`}</M> on</>,
+            },
           ]}
           answer={<>The first cut is at 1. At 2.5 there are 3 leaves with 8 mistakes, and from 4 on only the root is left.</>}
           check={<>Compare the costs at 2.5: five leaves <M>{r`5 + 12.5 = 17.5`}</M>, four <M>{r`6 + 10 = 16`}</M>, three <M>{r`8 + 7.5 = 15.5`}</M>, two <M>{r`11 + 5 = 16`}</M>, one 17.5. Three is cheapest.</>}
@@ -275,46 +340,73 @@ export default function TreesByHandPage() {
 
 const codeTree = `from math import log2
 
-names = ["sky", "day", "music", "number"]
-rows = [("sun", "work", "yes", 1, "no"), ("sun", "work", "no", 2, "no"), ("sun", "free", "no", 3, "yes"), ("rain", "free", "no", 4, "yes"),
-        ("rain", "free", "yes", 5, "yes"), ("rain", "work", "no", 6, "no"), ("sun", "free", "no", 7, "yes"), ("rain", "work", "yes", 8, "yes")]
+columns = ["sky", "day", "music", "number"]
+rows = [("sun",  "work", "yes", 1, "no"),             # the last entry is the label
+        ("sun",  "work", "no",  2, "no"),
+        ("sun",  "free", "no",  3, "yes"),
+        ("rain", "free", "no",  4, "yes"),
+        ("rain", "free", "yes", 5, "yes"),
+        ("rain", "work", "no",  6, "no"),
+        ("sun",  "free", "no",  7, "yes"),
+        ("rain", "work", "yes", 8, "yes")]
 
 def entropy(values):
-    shares = [values.count(v) / len(values) for v in set(values)]
-    return sum(p * log2(1 / p) for p in shares)
+    total = 0
+    for v in set(values):
+        share = values.count(v) / len(values)
+        total = total + share * log2(1 / share)
+    return total
 
-def ask(rows, j):
-    groups = {v: [r for r in rows if r[j] == v] for v in sorted({r[j] for r in rows})}
-    left = sum(len(g) / len(rows) * entropy([r[-1] for r in g]) for g in groups.values())
-    gain, sizes = entropy([r[-1] for r in rows]) - left, entropy([r[j] for r in rows])
-    return gain, gain / sizes if sizes else 0, groups
+def split(rows, column):
+    "one group of rows for each value in the column"
+    groups = {}
+    for row in rows:
+        groups.setdefault(row[column], []).append(row)
+    return groups
 
-for j, name in enumerate(names):
-    gain, ratio, _ = ask(rows, j)
-    print(f"{name:7} gain {gain:.3f}   ratio {ratio:.3f}")
+def gain(rows, column):
+    "entropy before the question, minus the average entropy after it"
+    before = entropy([row[-1] for row in rows])
+    after = 0
+    for group in split(rows, column).values():
+        share = len(group) / len(rows)
+        after = after + share * entropy([row[-1] for row in group])
+    return before - after
 
-def grow(rows, columns, depth=0):
-    labels = [r[-1] for r in rows]
-    if len(set(labels)) == 1 or not columns:
-        return print("   " * depth + "->", max(sorted(set(labels)), key=labels.count), len(rows))
-    best = max(columns, key=lambda j: ask(rows, j)[0])
-    for value, group in ask(rows, best)[2].items():
-        print("   " * depth + f"{names[best]} = {value}")
-        grow(group, [j for j in columns if j != best], depth + 1)
+for column in range(4):
+    size = entropy([row[column] for row in rows])     # large for many small groups
+    g = gain(rows, column)
+    print(columns[column], "  gain", round(g, 3), "  ratio", round(g / size, 3))
 
-grow(rows, [0, 1, 2])`;
+def grow(rows, allowed, depth):
+    labels = [row[-1] for row in rows]
+    if len(set(labels)) == 1 or not allowed:
+        winner = max(sorted(labels), key=labels.count)
+        print("   " * depth + "->", winner, "for", len(rows))
+        return
+    best = allowed[0]
+    for column in allowed:
+        if gain(rows, column) > gain(rows, best):
+            best = column
+    others = [column for column in allowed if column != best]
+    groups = split(rows, best)
+    for value in sorted(groups):
+        print("   " * depth + columns[best], "=", value)
+        grow(groups[value], others, depth + 1)
 
-const outTree = `sky     gain 0.049   ratio 0.049
-day     gain 0.549   ratio 0.549
+grow(rows, [0, 1, 2], 0)`;
+
+const outTree = `sky   gain 0.049   ratio 0.049
+day   gain 0.549   ratio 0.549
 music   gain 0.003   ratio 0.003
-number  gain 0.954   ratio 0.318
+number   gain 0.954   ratio 0.318
 day = free
-   -> yes 4
+   -> yes for 4
 day = work
    sky = rain
       music = no
-         -> no 1
+         -> no for 1
       music = yes
-         -> yes 1
+         -> yes for 1
    sky = sun
-      -> no 2`;
+      -> no for 2`;

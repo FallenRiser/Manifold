@@ -671,6 +671,7 @@ button { transition: background-color var(--t-2), border-color var(--t-2), color
 .ask-q { display: flex; gap: 10px; font-size: 15.5px; font-weight: 500; line-height: 1.55; margin-bottom: 11px; }
 .ask-n { flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-display); background: var(--surface); }
 .ask-predict .ask-q { display: block; }
+.math-tight .katex-display { margin: 0.5em 0; }
 .ask-options { display: flex; flex-direction: column; gap: 8px; }
 .option { display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 10px 13px; border-radius: 12px; border: 1.5px solid transparent; background: var(--surface); color: var(--ink); text-align: left; font-size: 14.5px; line-height: 1.5; cursor: pointer; }
 .option:not(:disabled):hover { border-color: var(--ask); }

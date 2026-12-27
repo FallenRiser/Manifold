@@ -127,11 +127,32 @@ export default function ComponentsByHandPage() {
           given={<>The rows are (7, 4), (6, 5), (4, 1) and (3, 2). Find the covariance matrix, dividing by 4: both variances are equal, so give one of them, and the covariance. Then find the variances along the components, and the share that the first one keeps.</>}
           read={<>The whole recipe, with four rows.</>}
           plan={<>Means, differences, products. Then two eigenvalues from their sum and their product.</>}
-          steps={[
-            { math: r`\mathbf m = (5, 3): \qquad (2, 1),\ (1, 2),\ (-1, -2),\ (-2, -1)`, why: <>The centred rows. Each column adds up to 0.</> },
-            { math: r`\tfrac{4 + 1 + 1 + 4}4 = 2.5, \qquad \tfrac{2 + 2 + 2 + 2}4 = 2`, why: <>Both variances are 2.5, and the covariance is 2.</> },
-            { math: r`\lambda^2 - 5\lambda + 2.25 = 0 \;\Rightarrow\; \lambda = 4.5,\ 0.5`, why: <>The trace is 5, and the determinant <M>{r`6.25 - 4 = 2.25`}</M>.</> },
-            { math: r`\tfrac{4.5}5 = 0.9`, why: <>The first component points along (1, 1), because the diagonal is equal.</> },
+          parts={[
+            {
+              title: <>The covariance matrix</>,
+              steps: [
+                { do: <>Find the mean of each column.</>, math: r`\frac{7 + 6 + 4 + 3}{4} = 5, \qquad \frac{4 + 5 + 1 + 2}{4} = 3` },
+                { do: <>Take it away from every row.</>, math: r`(2, 1), \quad (1, 2), \quad (-1, -2), \quad (-2, -1)` },
+                { do: <>The variance is the mean of the squares. For the first column:</>, math: r`\frac{4 + 1 + 1 + 4}{4} = 2.5`, why: <>The second column has the same squares in another order, so 2.5 too.</> },
+                { do: <>The covariance is the mean of the products.</>, math: r`\frac{2 \cdot 1 + 1 \cdot 2 + (-1)(-2) + (-2)(-1)}{4} = \frac84 = 2` },
+              ],
+              so: <>2.5 and 2</>,
+            },
+            {
+              title: <>The variances along the components</>,
+              steps: [
+                { do: <>These are the eigenvalues of</>, math: r`\begin{pmatrix}2.5&2\\2&2.5\end{pmatrix}` },
+                { do: <>Both numbers on the diagonal are equal. Then the eigenvalues are the sum and the difference.</>, math: r`2.5 + 2 = 4.5, \qquad 2.5 - 2 = 0.5` },
+              ],
+              so: <>4.5 and 0.5</>,
+            },
+            {
+              title: <>The share of the first component</>,
+              steps: [
+                { do: <>Divide by the sum of both.</>, math: r`\frac{4.5}{4.5 + 0.5} = 0.9` },
+              ],
+              so: <>0.9</>,
+            },
           ]}
           answer={<>2.5 and 2, then 4.5 and 0.5, and 0.9.</>}
           check={<>Along (1, 1), the four rows have the scores <M>{r`\tfrac3{\sqrt2}, \tfrac3{\sqrt2}, -\tfrac3{\sqrt2}, -\tfrac3{\sqrt2}`}</M>. The mean of their squares is <M>{r`\tfrac92 = 4.5`}</M>.</>}
@@ -147,11 +168,31 @@ export default function ComponentsByHandPage() {
           given={<>The covariance matrix is <M>{r`\begin{pmatrix}6&2\\2&3\end{pmatrix}`}</M>. What are the variances along the components? A centred row is (3, 4). Which centred point do you get if you keep only its first score, and how large is the squared error?</>}
           read={<>Eigenvalues, one eigenvector, one projection.</>}
           plan={<>You don&rsquo;t need a vector of length 1: divide by the squared length in the projection.</>}
-          steps={[
-            { math: r`\lambda_1 + \lambda_2 = 9, \quad \lambda_1\lambda_2 = 14 \;\Rightarrow\; 7,\ 2`, why: <>Two numbers with this sum and this product.</> },
-            { math: r`\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\mathbf v = \mathbf 0 \;\Rightarrow\; \mathbf v = (2, 1)`, why: <>Take away 7 on the diagonal.</> },
-            { math: r`\frac{(3, 4) \cdot (2, 1)}{5}(2, 1) = \frac{10}5(2, 1) = (4, 2)`, why: <>The shadow of the row on the first component.</> },
-            { math: r`(3, 4) - (4, 2) = (-1, 2), \qquad 1 + 4 = 5`, why: <>What&rsquo;s lost lies along (1, −2), the second component.</> },
+          parts={[
+            {
+              title: <>The variances</>,
+              steps: [
+                { do: <>The eigenvalues add up to the trace, and multiply to the determinant.</>, math: r`6 + 3 = 9, \qquad 6 \cdot 3 - 2 \cdot 2 = 14` },
+                { do: <>Which two numbers have the sum 9 and the product 14?</> },
+              ],
+              so: <>7 and 2</>,
+            },
+            {
+              title: <>The rebuilt point</>,
+              steps: [
+                { do: <>Find the direction of the first component, for the eigenvalue 7. Take 7 off the diagonal.</>, math: r`\begin{pmatrix}6 - 7&2\\2&3 - 7\end{pmatrix} = \begin{pmatrix}-1&2\\2&-4\end{pmatrix}` },
+                { do: <>The first row says <M>{r`-x + 2y = 0`}</M>, so <M>{r`x = 2y`}</M>. Take <M>{r`\mathbf v = (2, 1)`}</M>.</> },
+                { do: <>Drop the row (3, 4) on this direction: dot product over squared length, times the direction.</>, math: r`\frac{3 \cdot 2 + 4 \cdot 1}{2^2 + 1^2} = \frac{10}{5} = 2, \qquad 2\,(2, 1) = (4, 2)` },
+              ],
+              so: <>(4, 2)</>,
+            },
+            {
+              title: <>The squared error</>,
+              steps: [
+                { do: <>Take the difference, and add up its squares.</>, math: r`(3, 4) - (4, 2) = (-1, 2), \qquad 1 + 4 = 5` },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>7 and 2, the point (4, 2), and 5.</>}
           check={<><M>{r`|(3, 4)|^2 = 25 = 20 + 5`}</M>, by Pythagoras. This row is unlucky: on average, the squared error is only 2.</>}
@@ -167,10 +208,30 @@ export default function ComponentsByHandPage() {
           given={<>The covariance matrix of two features is <M>{r`\begin{pmatrix}100&12\\12&4\end{pmatrix}`}</M>. What&rsquo;s their correlation? You scale both features to the standard deviation 1. What are the variances along the components now, and which share does the first one keep?</>}
           read={<>The standard deviations are 10 and 2.</>}
           plan={<>Divide the covariance by both standard deviations. The rest is <M>{r`1 \pm \rho`}</M>.</>}
-          steps={[
-            { math: r`\rho = \frac{12}{10 \cdot 2} = 0.6`, why: <>The covariance of the scaled features.</> },
-            { math: r`1 + 0.6 = 1.6, \qquad 1 - 0.6 = 0.4`, why: <>Equal numbers on the diagonal, so sum and difference.</> },
-            { math: r`\tfrac{1.6}2 = 0.8`, why: <>The total is 2, one for each feature.</> },
+          parts={[
+            {
+              title: <>The correlation</>,
+              steps: [
+                { do: <>The variances are 100 and 4. So the standard deviations are 10 and 2.</> },
+                { do: <>Divide the covariance by both.</>, math: r`\rho = \frac{12}{10 \cdot 2} = 0.6` },
+              ],
+              so: <>0.6</>,
+            },
+            {
+              title: <>After scaling</>,
+              steps: [
+                { do: <>Now both variances are 1, and the covariance is the correlation.</>, math: r`\begin{pmatrix}1&0.6\\0.6&1\end{pmatrix}` },
+                { do: <>Equal numbers on the diagonal: the eigenvalues are the sum and the difference.</>, math: r`1 + 0.6 = 1.6, \qquad 1 - 0.6 = 0.4` },
+              ],
+              so: <>1.6 and 0.4</>,
+            },
+            {
+              title: <>The share of the first component</>,
+              steps: [
+                { do: <>Divide by the sum of both.</>, math: r`\frac{1.6}{1.6 + 0.4} = 0.8` },
+              ],
+              so: <>0.8</>,
+            },
           ]}
           answer={<>0.6, then 1.6 and 0.4, and 0.8.</>}
           check={<>Without scaling, the variances would be about 101.5 and 2.5, and the share about 98%. It looks better and isn&rsquo;t: the first component is then almost the first feature alone, because its numbers are large.</>}
@@ -186,10 +247,29 @@ export default function ComponentsByHandPage() {
           given={<>A centred table has 9 rows and three features, and its singular values are 6, 3 and 2. What&rsquo;s the variance along the first component, dividing by 9? Which share does the first component keep? What&rsquo;s the mean squared error if you rebuild the rows from two components?</>}
           read={<>No covariance matrix is needed.</>}
           plan={<><M>{r`\lambda = \sigma^2/n`}</M>, for each of the three.</>}
-          steps={[
-            { math: r`\lambda = \tfrac{36}9,\ \tfrac99,\ \tfrac49 = 4,\ 1,\ \tfrac49`, why: <>Square and divide by the number of rows.</> },
-            { math: r`\frac{36}{36 + 9 + 4} = \frac{36}{49}`, why: <>For shares, the 9 cancels. The squares are enough.</> },
-            { math: r`\lambda_3 = \tfrac49`, why: <>The error is the variance along the dropped component.</> },
+          parts={[
+            {
+              title: <>The variance along the first component</>,
+              steps: [
+                { do: <>Square the singular value, and divide by the number of rows.</>, math: r`\frac{6^2}{9} = \frac{36}{9} = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The share of the first component</>,
+              steps: [
+                { do: <>Do the same for the other two.</>, math: r`\frac{3^2}{9} = 1, \qquad \frac{2^2}{9} = \frac49` },
+                { do: <>Divide the first by the sum. The 9 cancels, so you may use the squares.</>, math: r`\frac{36}{36 + 9 + 4} = \frac{36}{49} \approx 0.73` },
+              ],
+              so: <><M>{r`\tfrac{36}{49}`}</M></>,
+            },
+            {
+              title: <>The error with two components</>,
+              steps: [
+                { do: <>You lose exactly the variance along the one you dropped.</> },
+              ],
+              so: <><M>{r`\tfrac49`}</M></>,
+            },
           ]}
           answer={<>4, <M>{r`\tfrac{36}{49} \approx 0.73`}</M>, and <M>{r`\tfrac49`}</M>.</>}
           check={<>The squares of all entries of the table add up to <M>{r`36 + 9 + 4 = 49`}</M>. After rebuilding, the squared errors of all 9 rows add up to 4, and that&rsquo;s <M>{r`9 \cdot \tfrac49`}</M>.</>}

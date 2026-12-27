@@ -154,10 +154,12 @@ export default function NetworksByHandPage() {
           read={<>A trace. Score each point, and update only if the sign is wrong.</>}
           plan={<>Keep <M>{r`(w_1, w_2)`}</M> and <M>b</M> on one line. Stop after a full round without a mistake.</>}
           steps={[
-            { math: r`(2, 1):\ \ 0 \;\Rightarrow\; \mathbf w = (2, 1),\ b = 1`, why: <>Everything is 0, so the score is 0, and that counts as wrong. Add the point.</> },
-            { math: r`(1, 2):\ \ 2 + 2 + 1 = 5 \;\Rightarrow\; \mathbf w = (1, -1),\ b = 0`, why: <>Positive, but the label is −1. Take the point away.</> },
-            { math: r`(-1, -2):\ \ -1 + 2 = 1`, why: <>Positive, and it should be. No change.</> },
-            { math: r`(2, 1):\ 1, \qquad (1, 2):\ -1, \qquad (-1, -2):\ 1`, why: <>The second round has no mistake. It stops.</> },
+            { do: <>The score of a point is <M>{r`w_1x_1 + w_2x_2 + b`}</M>. If its sign fits the label, nothing happens. If not, add label times point to <M>{r`\mathbf w`}</M>, and the label to <M>{r`b`}</M>.</> },
+            { do: <><strong>(2, 1), label +1.</strong> All numbers are 0, so the score is 0. That counts as wrong. Add the point.</>, math: r`\mathbf w = (0, 0) + (2, 1) = (2, 1), \qquad b = 0 + 1 = 1`, why: <>1 mistake</> },
+            { do: <><strong>(1, 2), label −1.</strong> The score is positive, but it should be negative.</>, math: r`2 \cdot 1 + 1 \cdot 2 + 1 = 5` },
+            { do: <>So take the point away.</>, math: r`\mathbf w = (2, 1) - (1, 2) = (1, -1), \qquad b = 1 - 1 = 0`, why: <>2 mistakes</> },
+            { do: <><strong>(−1, −2), label +1.</strong> The score is positive, as it should be. Nothing happens.</>, math: r`1 \cdot (-1) + (-1) \cdot (-2) + 0 = 1` },
+            { do: <><strong>The second round.</strong> Test all three again, with <M>{r`\mathbf w = (1, -1)`}</M> and <M>{r`b = 0`}</M>.</>, math: r`\begin{aligned}(2, 1):&\quad 2 - 1 = 1 \quad\text{positive, fits}\\ (1, 2):&\quad 1 - 2 = -1 \quad\text{negative, fits}\\ (-1, -2):&\quad -1 + 2 = 1 \quad\text{positive, fits}\end{aligned}`, why: <>A whole round without a mistake, so it stops.</> },
           ]}
           answer={<><M>{r`\mathbf w = (1, -1)`}</M>, <M>{r`b = 0`}</M>, after 2 mistakes.</>}
           check={<>The first mistake added (2, 1), the second took (1, 2) away: <M>{r`(2, 1) - (1, 2) = (1, -1)`}</M>. The weights are always a sum over the mistakes.</>}
@@ -173,11 +175,31 @@ export default function NetworksByHandPage() {
           given={<>Two inputs, two hidden ReLU units and a linear output: <M>{r`h_1 = \operatorname{ReLU}(x_1 - x_2)`}</M>, <M>{r`h_2 = \operatorname{ReLU}(x_2 - x_1)`}</M>, and <M>{r`y = h_1 + h_2`}</M>. What&rsquo;s the output for (3, 5), and for (4, 1)? How many numbers does a network of this shape learn, with a bias for every unit?</>}
           read={<>A pass forwards, twice. Then a count.</>}
           plan={<>At most one of the two hidden units can be on, because their sums are opposite numbers.</>}
-          steps={[
-            { math: r`(3, 5):\ \ h_1 = 0,\ h_2 = 2, \qquad y = 2`, why: <>The first sum is −2, so the unit is silent.</> },
-            { math: r`(4, 1):\ \ h_1 = 3,\ h_2 = 0, \qquad y = 3`, why: <>Now it&rsquo;s the other way round.</> },
-            { math: r`y = |x_1 - x_2|`, why: <>One unit for each sign. For inputs 0 and 1, that&rsquo;s &ldquo;exactly one of the two&rdquo;, the gate that a single neuron can&rsquo;t do.</> },
-            { math: r`2 \cdot 3 + 1 \cdot 3 = 9`, why: <>Each of the three units has two inputs and a bias.</> },
+          parts={[
+            {
+              title: <>The output for (3, 5)</>,
+              steps: [
+                { do: <>ReLU keeps positive numbers, and turns negative ones into 0.</>, math: r`\begin{aligned}h_1 &= \operatorname{ReLU}(3 - 5) = \operatorname{ReLU}(-2) = 0\\ h_2 &= \operatorname{ReLU}(5 - 3) = \operatorname{ReLU}(2) = 2\end{aligned}` },
+                { do: <>Add them.</>, math: r`y = 0 + 2 = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The output for (4, 1)</>,
+              steps: [
+                { do: <>The same again. Now the first unit is on.</>, math: r`h_1 = \operatorname{ReLU}(4 - 1) = 3, \qquad h_2 = \operatorname{ReLU}(1 - 4) = 0` },
+                { do: <>Add.</>, math: r`y = 3 + 0 = 3`, why: <>In both cases it’s the distance between the two inputs, <M>{r`|x_1 - x_2|`}</M>.</> },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>The numbers it learns</>,
+              steps: [
+                { do: <>Each hidden unit has 2 weights and a bias. There are 2 of them.</>, math: r`2 \cdot 3 = 6` },
+                { do: <>The output also has 2 weights and a bias.</>, math: r`6 + 3 = 9` },
+              ],
+              so: <>9</>,
+            },
           ]}
           answer={<>2 and 3, and 9 numbers.</>}
           check={<>The bend is essential. Without it, <M>{r`y = (x_1 - x_2) + (x_2 - x_1) = 0`}</M> for every input.</>}
@@ -197,12 +219,31 @@ export default function NetworksByHandPage() {
           </>}
           read={<>Ten numbers, but only three blames. Everything else is a multiplication.</>}
           plan={<>Forwards first, and write the values down. Then the blame at the output, then at the hidden units, then the weights.</>}
-          steps={[
-            { math: r`h_1 = 2 - 2 + 1 = 1, \qquad h_2 = 1 + 2 = 3, \qquad \hat y = 3 - 3 + 2 = 2`, why: <>Both hidden units are on, so both have the slope 1.</> },
-            { math: r`\hat y - y = -2`, why: <>The blame at the output. Negative, because the output is too low.</> },
-            { math: r`-2 \cdot 1 = -2, \qquad -2 \cdot 3 = -6, \qquad -2`, why: <>The two weights and the bias of the output: what came in, times −2.</> },
-            { math: r`h_1:\ -2 \cdot 3 = -6, \qquad h_2:\ -2 \cdot (-1) = 2`, why: <>The blame goes back through the weights 3 and −1.</> },
-            { math: r`-6 \cdot (1, 2, 1) = (-6, -12, -6), \qquad 2 \cdot (1, 2, 1) = (2, 4, 2)`, why: <>The inputs 1 and 2 came in, and 1 for the bias.</> },
+          parts={[
+            {
+              title: <>Forwards</>,
+              steps: [
+                { do: <>Each hidden unit: weights times inputs, plus the bias, and then ReLU.</>, math: r`\begin{aligned}h_1 &= \operatorname{ReLU}(2 \cdot 1 + (-1) \cdot 2 + 1) = \operatorname{ReLU}(1) = 1\\ h_2 &= \operatorname{ReLU}(1 \cdot 1 + 1 \cdot 2 + 0) = \operatorname{ReLU}(3) = 3\end{aligned}` },
+                { do: <>The output is linear.</>, math: r`\hat y = 3 \cdot 1 + (-1) \cdot 3 + 2 = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The derivatives at the output</>,
+              steps: [
+                { do: <>The loss is <M>{r`\tfrac12(\hat y - y)^2`}</M>. Its derivative with respect to the output is the difference. Call that the blame of the output.</>, math: r`\hat y - y = 2 - 4 = -2` },
+                { do: <>The derivative for a weight is what came in through it, times the blame. For the bias, a 1 came in.</>, math: r`\begin{aligned}\text{weight from } h_1:\quad 1 \cdot (-2) &= -2\\ \text{weight from } h_2:\quad 3 \cdot (-2) &= -6\\ \text{bias:}\quad 1 \cdot (-2) &= -2\end{aligned}` },
+              ],
+              so: <>−2, −6 and −2</>,
+            },
+            {
+              title: <>The derivatives at the hidden units</>,
+              steps: [
+                { do: <>The blame goes back through the weight that leads to the output. ReLU multiplies it by 1, since both units are on.</>, math: r`\begin{aligned}\text{blame of } h_1:\quad -2 \cdot 3 &= -6\\ \text{blame of } h_2:\quad -2 \cdot (-1) &= 2\end{aligned}` },
+                { do: <>Again: what came in, times the blame. The inputs are 1 and 2, and 1 for the bias.</>, math: r`\begin{aligned}h_1:&\quad 1 \cdot (-6) = -6, \quad 2 \cdot (-6) = -12, \quad 1 \cdot (-6) = -6\\ h_2:&\quad 1 \cdot 2 = 2, \quad 2 \cdot 2 = 4, \quad 1 \cdot 2 = 2\end{aligned}` },
+              ],
+              so: <>−6, −12 and −6 for <M>{r`h_1`}</M>, and 2, 4 and 2 for <M>{r`h_2`}</M></>,
+            },
           ]}
           answer={<>The output is 2. The derivatives are −2, −6 and −2, then −6, −12 and −6, then 2, 4 and 2.</>}
           check={<>Take a step with <M>{r`\eta = 0.01`}</M>. The output rises from 2 to about 3.42, and the loss falls from 2 to about 0.17. With <M>{r`\eta = 0.1`}</M> the output would jump to about 16. The direction is right, but it&rsquo;s only right nearby.</>}
@@ -219,10 +260,29 @@ export default function NetworksByHandPage() {
             third one?</>}
           read={<>The end of a forward pass and the beginning of a backward one.</>}
           plan={<>Exponentiate and divide by the sum. Then subtract 1 for the right class, and nothing for the others.</>}
-          steps={[
-            { math: r`e^0 = 1, \quad e^{\ln 3} = 3, \quad e^{\ln 4} = 4 \;\Rightarrow\; \tfrac18,\ \tfrac38,\ \tfrac48`, why: <>The sum is 8.</> },
-            { math: r`\tfrac18, \qquad \tfrac38, \qquad \tfrac12 - 1 = -\tfrac12`, why: <>Predicted minus true.</> },
-            { math: r`2 \cdot \left(-\tfrac12\right) = -1`, why: <>What came in, times the blame of the unit it leads to.</> },
+          parts={[
+            {
+              title: <>The probabilities</>,
+              steps: [
+                { do: <>Take <M>{r`e`}</M> to the power of each score.</>, math: r`e^0 = 1, \qquad e^{\ln 3} = 3, \qquad e^{\ln 4} = 4` },
+                { do: <>Divide each by the sum, <M>{r`1 + 3 + 4 = 8`}</M>.</>, math: r`\frac18, \qquad \frac38, \qquad \frac48 = \frac12` },
+              ],
+              so: <><M>{r`\tfrac18`}</M>, <M>{r`\tfrac38`}</M> and <M>{r`\tfrac12`}</M></>,
+            },
+            {
+              title: <>The derivatives for the scores</>,
+              steps: [
+                { do: <>With softmax and cross-entropy, it’s the predicted probability minus the true one. The third class is right, so the true ones are 0, 0 and 1.</>, math: r`\frac18 - 0 = \frac18, \qquad \frac38 - 0 = \frac38, \qquad \frac12 - 1 = -\frac12` },
+              ],
+              so: <><M>{r`\tfrac18`}</M>, <M>{r`\tfrac38`}</M> and <M>{r`-\tfrac12`}</M></>,
+            },
+            {
+              title: <>The weight into the third score</>,
+              steps: [
+                { do: <>What came in, times the blame of the score it leads to.</>, math: r`2 \cdot \left(-\tfrac12\right) = -1` },
+              ],
+              so: <>−1</>,
+            },
           ]}
           answer={<><M>{r`\tfrac18, \tfrac38, \tfrac12`}</M>, then <M>{r`\tfrac18, \tfrac38, -\tfrac12`}</M>, and −1.</>}
           check={<>The three blames add up to 0. What the right class gains, the others lose.</>}
@@ -269,39 +329,61 @@ export default function NetworksByHandPage() {
   );
 }
 
-const codeNet = `points = [((0, 0), -1), ((0, 1), -1), ((1, 0), -1), ((1, 1), 1)]                # "and"
-w, b, mistakes, clean = [0, 0], 0, 0, False
-while not clean:
-    clean = True
-    for x, y in points:
-        if y * (w[0] * x[0] + w[1] * x[1] + b) <= 0:                             # wrong, or on the line
-            w, b = [w[0] + y * x[0], w[1] + y * x[1]], b + y
-            mistakes, clean = mistakes + 1, False
-print("and: w =", w, " b =", b, " after", mistakes, "mistakes")
+const codeNet = `# 1. a perceptron learns "and". Labels are 1 and -1.
+points = [(0, 0, -1), (0, 1, -1), (1, 0, -1), (1, 1, 1)]
+w1 = w2 = b = 0
+mistakes = 0
+all_right = False
+while not all_right:
+    all_right = True
+    for x1, x2, label in points:
+        if label * (w1 * x1 + w2 * x2 + b) <= 0:       # wrong, or on the line
+            w1 = w1 + label * x1
+            w2 = w2 + label * x2
+            b = b + label
+            mistakes = mistakes + 1
+            all_right = False
+print("and: w =", [w1, w2], " b =", b, " after", mistakes, "mistakes")
 
-relu = lambda z: max(0, z)
+# 2. a small network: two inputs, two ReLU units, one output
+x1, x2 = 1, 2
+target = 4
 
-def forward(W, B, v, c, x):
-    z = [sum(wi * xi for wi, xi in zip(row, x)) + bi for row, bi in zip(W, B)]
-    h = [relu(a) for a in z]
-    return z, h, sum(vi * hi for vi, hi in zip(v, h)) + c
+def network(a, b, c, d):
+    "a and b go into the first unit, c and d into the second"
+    z1 = a * x1 + b * x2 + 1
+    z2 = c * x1 + d * x2 + 0
+    output = 3 * max(0, z1) - 1 * max(0, z2) + 2
+    return z1, z2, output
 
-W, B, v, c, x, y = [[2, -1], [1, 1]], [1, 0], [3, -1], 2, [1, 2], 4
-z, h, out = forward(W, B, v, c, x)
-blame = out - y
-hidden = [blame * vi * (zi > 0) for vi, zi in zip(v, z)]                         # through the weight, times the slope
-print("output", out, " blames", blame, hidden)
+z1, z2, output = network(2, -1, 1, 1)
+blame = output - target
+slope1 = 1 if z1 > 0 else 0                    # of the ReLU: 1 if it's on, else 0
+slope2 = 1 if z2 > 0 else 0
+blame1 = blame * 3 * slope1                    # back through the weight and the ReLU
+blame2 = blame * -1 * slope2
+print("output", output, " blame", blame)
+print("blame of unit 1:", blame1, "  of unit 2:", blame2)
 
-loss = lambda W, B, v, c: (forward(W, B, v, c, x)[2] - y) ** 2 / 2
-nudge = lambda i, j: loss([[w + 1e-6 * ((i, j) == (r, s)) for s, w in enumerate(row)] for r, row in enumerate(W)], B, v, c)
-for i in range(2):
-    for j in range(2):
-        by_rule, by_nudge = hidden[i] * x[j], (nudge(i, j) - loss(W, B, v, c)) / 1e-6
-        print(f"x{j + 1} to h{i + 1}:  rule {by_rule:4}   nudge {by_nudge:8.3f}")`;
+# 3. compare each slope with a nudge
+def loss(a, b, c, d):
+    z1, z2, output = network(a, b, c, d)
+    return (output - target)**2 / 2
+
+h = 0.000001                                   # a tiny change of one weight
+def compare(name, by_rule, nudged):
+    by_nudge = (nudged - loss(2, -1, 1, 1)) / h
+    print(name, " rule", by_rule, "  nudge", round(by_nudge, 3))
+
+compare("x1 to unit 1:", blame1 * x1, loss(2 + h, -1, 1, 1))
+compare("x2 to unit 1:", blame1 * x2, loss(2, -1 + h, 1, 1))
+compare("x1 to unit 2:", blame2 * x1, loss(2, -1, 1 + h, 1))
+compare("x2 to unit 2:", blame2 * x2, loss(2, -1, 1, 1 + h))`;
 
 const outNet = `and: w = [3, 2]  b = -4  after 18 mistakes
-output 2  blames -2 [-6, 2]
-x1 to h1:  rule   -6   nudge   -6.000
-x2 to h1:  rule  -12   nudge  -12.000
-x1 to h2:  rule    2   nudge    2.000
-x2 to h2:  rule    4   nudge    4.000`;
+output 2  blame -2
+blame of unit 1: -6   of unit 2: 2
+x1 to unit 1:  rule -6   nudge -6.0
+x2 to unit 1:  rule -12   nudge -12.0
+x1 to unit 2:  rule 2   nudge 2.0
+x2 to unit 2:  rule 4   nudge 4.0`;

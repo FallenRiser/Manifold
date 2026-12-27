@@ -124,8 +124,9 @@ export default function RecursionPage() {
           read={<>One call per step, so it unrolls into a sum. The base case catches everything at or below 0.</>}
           plan={<>List the arguments until the base case, then add up what each call contributes.</>}
           steps={[
-            { why: <>Arguments: 7, 5, 3, 1, −1. That&rsquo;s five calls.</> },
-            { math: r`7 + 5 + 3 + 1 + 3 = 19`, why: <>The last 3 is the base case&rsquo;s own value.</> },
+            { do: <>Write down what each call returns, until you reach one that answers by itself.</>, why: <><Snippet>{"f(7)  = 7 + f(5)\nf(5)  = 5 + f(3)\nf(3)  = 3 + f(1)\nf(1)  = 1 + f(-1)\nf(-1) = 3              # n <= 0, so the base case"}</Snippet></> },
+            { do: <>Now go back up.</>, why: <><Snippet>{"f(1) = 1 + 3  = 4\nf(3) = 3 + 4  = 7\nf(5) = 5 + 7  = 12\nf(7) = 7 + 12 = 19"}</Snippet></> },
+            { do: <>Five calls were made: with 7, 5, 3, 1 and −1.</> },
           ]}
           answer={<>19, with 5 calls.</>}
           check={<>For an even start, <code>f(6)</code> is <M>{r`6 + 4 + 2 + 3 = 15`}</M>. Both stop, because the test is <code>&lt;= 0</code> and not <code>== 0</code>.</>}
@@ -141,10 +142,10 @@ export default function RecursionPage() {
           read={<>It splits a list and joins the parts back, with the second part first.</>}
           plan={<>Guess what it returns, and check the guess with the three questions. That&rsquo;s much quicker than tracing.</>}
           steps={[
-            { why: <>Guess: it returns the list reversed.</> },
-            { why: <>Base case: a list of 0 or 1 items is its own reverse. True.</> },
-            { why: <>Step: if both halves come back reversed, then the reversed back half followed by the reversed front half is the whole list
-              reversed. True.</> },
+            { do: <>Follow the first call. The list has 5 items, so <code>m</code> is 2. The back part comes first in the result.</>, why: <><Snippet>{"f([1, 2, 3, 4, 5]) = f([3, 4, 5]) + f([1, 2])"}</Snippet></> },
+            { do: <>Work out the short one. With two items, <code>m</code> is 1.</>, why: <><Snippet>{"f([1, 2]) = f([2]) + f([1]) = [2, 1]"}</Snippet></> },
+            { do: <>And the longer one. With three items, <code>m</code> is 1 too.</>, why: <><Snippet>{"f([3, 4, 5]) = f([4, 5]) + f([3]) = [5, 4] + [3] = [5, 4, 3]"}</Snippet></> },
+            { do: <>Put them together.</>, why: <><Snippet>{"[5, 4, 3] + [2, 1] = [5, 4, 3, 2, 1]"}</Snippet>It turns the list round.</> },
           ]}
           answer={<>5, 4, 3, 2, 1.</>}
           check={<>Try the smallest real case: <code>[1, 2]</code> splits into <code>[1]</code> and <code>[2]</code>, and comes back as <code>[2, 1]</code>.</>}
@@ -159,9 +160,22 @@ export default function RecursionPage() {
           given={<>What number is printed, and how many calls of <code>f</code> are made? <Snippet>{w3}</Snippet></>}
           read={<>Two calls per step. The tree has 25 circles, so don&rsquo;t draw it.</>}
           plan={<>Fill in both rows from <M>{r`n = 0`}</M> up. The value adds the two before it. The count does too, plus one.</>}
-          steps={[
-            { math: r`1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13`, why: <>Values for <M>{r`n = 0`}</M> to 6.</> },
-            { math: r`1,\ 1,\ 3,\ 5,\ 9,\ 15,\ 25`, why: <>Calls: <M>{r`C(6) = 1 + 15 + 9 = 25`}</M>.</> },
+          parts={[
+            {
+              title: <>The value</>,
+              steps: [
+                { do: <>Start with the small ones, which answer by themselves: <code>f(0)</code> and <code>f(1)</code> are 1. Every other value is the sum of the two before it.</>, math: r`\begin{array}{c|ccccccc} n & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline f(n) & 1 & 1 & 2 & 3 & 5 & 8 & 13 \end{array}` },
+              ],
+              so: <>13</>,
+            },
+            {
+              title: <>The number of calls</>,
+              steps: [
+                { do: <>For <code>n = 0</code> and <code>n = 1</code> there’s a single call. Otherwise it’s this call, plus all the calls made by its two inner ones.</>, math: r`\text{calls}(n) = 1 + \text{calls}(n - 1) + \text{calls}(n - 2)` },
+                { do: <>Fill in the row from the left.</>, math: r`\begin{array}{c|ccccccc} n & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline \text{calls} & 1 & 1 & 3 & 5 & 9 & 15 & 25 \end{array}`, why: <>For example <M>{r`1 + 15 + 9 = 25`}</M>.</> },
+              ],
+              so: <>25</>,
+            },
           ]}
           answer={<>13, with 25 calls.</>}
           check={<>Every leaf returns 1, so the value 13 counts the leaves. A tree with 13 leaves where each split makes two has 12 inner nodes, and{" "}
@@ -178,9 +192,10 @@ export default function RecursionPage() {
           read={<>Everything the first inner call prints, then <code>n</code>, then everything the second prints.</>}
           plan={<>Build the output for <code>t(1)</code>, then <code>t(2)</code>, then <code>t(3)</code>, pasting as you go.</>}
           steps={[
-            { why: <><code>t(1)</code> prints: 1.</> },
-            { why: <><code>t(2)</code> prints <em>t(1)</em>, 2, <em>t(1)</em>: 1 2 1.</> },
-            { why: <><code>t(3)</code> prints <em>t(2)</em>, 3, <em>t(2)</em>: 1 2 1 3 1 2 1.</> },
+            { do: <><code>t(n)</code> does three things: all of <code>t(n - 1)</code>, then it prints <code>n</code>, then all of <code>t(n - 1)</code> again. And <code>t(0)</code> prints nothing.</> },
+            { do: <>So start with the smallest.</>, why: <><Snippet>{"t(1)   prints   (nothing) 1 (nothing)   =   1"}</Snippet></> },
+            { do: <>Put that on both sides of a 2.</>, why: <><Snippet>{"t(2)   prints   1  2  1"}</Snippet></> },
+            { do: <>And put that on both sides of a 3.</>, why: <><Snippet>{"t(3)   prints   1 2 1  3  1 2 1"}</Snippet></> },
           ]}
           answer={<>1 2 1 3 1 2 1.</>}
           check={<>The length follows <M>{r`L(n) = 2L(n-1) + 1`}</M>: 1, 3, 7. And 3 is printed exactly once.</>}

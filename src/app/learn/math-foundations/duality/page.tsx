@@ -46,7 +46,7 @@ export default function DualityPage() {
         <ul style={{ margin: "0 0 12px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 }}>
           <li><strong>The kernel trick.</strong> The dual of an SVM depends on the data only through <em>dot products</em> between examples. Swap each dot product for a <Link href="/learn/kernel-ridge-regression" style={link}>kernel</Link> and you get a nonlinear classifier for free — impossible to see in the primal.</li>
           <li><strong>Sparsity of support vectors.</strong> The dual variables are the multipliers; most are zero (inactive constraints), leaving only the support vectors — a direct read-off from duality.</li>
-          <li><strong>Constraint ⇄ penalty.</strong> Ridge&rsquo;s &ldquo;minimise error subject to <M>{String.raw`\lVert\mathbf w\rVert\le t`}</M>&rdquo; and &ldquo;minimise error <M>{String.raw`+\lambda\lVert\mathbf w\rVert^2`}</M>&rdquo; are a primal/dual pair — same solution path, indexed by <M>t</M> or <M>{String.raw`\lambda`}</M>.</li>
+          <li><strong>Constraint ⇄ penalty.</strong> Ridge&rsquo;s &ldquo;minimise error subject to <M>{String.raw`\lVert\mathbf w\rVert\le t`}</M>&rdquo; and &ldquo;minimise error <M>{String.raw`+\lambda\lVert\mathbf w\rVert^2`}</M>&rdquo; are two forms of one problem. For every limit <M>t</M> that bites there&rsquo;s a <M>{String.raw`\lambda`}</M> that gives the same weights, and that <M>{String.raw`\lambda`}</M> is the multiplier of the limit. Neither form is the other&rsquo;s dual.</li>
         </ul>
 
         <Callout color={LIME} title={<>The one idea to keep</>}>

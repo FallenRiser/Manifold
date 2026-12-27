@@ -121,6 +121,9 @@ export default function AStarPage() {
           </ul>
         </Callout>
 
+        <p>
+          The three searches differ in one place only: which number decides who’s next. So the program has one search, and a function <code>rank</code> with three cases.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeStar} />
         <CodeOutput>{outStar}</CodeOutput>
         <p>One function, three searches. Only the number that orders the list is different. The graph is the one from the first example below.</p>
@@ -136,12 +139,30 @@ export default function AStarPage() {
           given={<><p style={{ margin: "0 0 8px" }}>The numbers beside the states are <M>h</M>. What does greedy search&rsquo;s way from S to G cost, and how many states does it take, G included? The same two numbers for A*?</p><Map1 /></>}
           read={<>Two traces on one graph.</>}
           plan={<>For A*, write <M>{r`g + h`}</M> beside each waiting state, and correct it when a cheaper way turns up.</>}
-          steps={[
-            { why: <><strong>Greedy.</strong> From S: A 10, B 9, C 6. Take C, then E (4), then G (0). The way S, C, E, G costs <M>{r`6 + 5 + 4 = 15`}</M>, and 4 states were taken.</> },
-            { why: <><strong>A*.</strong> From S: A <M>{r`1 + 10 = 11`}</M>, B <M>{r`4 + 9 = 13`}</M>, C <M>{r`6 + 6 = 12`}</M>.</> },
-            { why: <>Take A (11): D <M>{r`8 + 7 = 15`}</M>. Take C (12): E <M>{r`11 + 4 = 15`}</M>.</> },
-            { why: <>Take B (13): over B, E costs only 9, so <M>{r`9 + 4 = 13`}</M>. D would cost 10, more than its 8, so it stays.</> },
-            { why: <>Take E (13): G <M>{r`13 + 0 = 13`}</M>. Take G. The way is S, B, E, G.</> },
+          parts={[
+            {
+              title: <>Greedy search</>,
+              steps: [
+                { do: <>It only looks at <M>{r`h`}</M>, and always takes the smallest. From S you can go to A (10), B (9) or C (6). Take C.</> },
+                { do: <>From C you get to E (4). That’s the smallest on the list. Take E.</> },
+                { do: <>From E you get to G (0). Take G.</> },
+                { do: <>Add up the costs on the way S, C, E, G.</>, math: r`6 + 5 + 4 = 15` },
+              ],
+              so: <>Cost 15, with 4 states taken</>,
+            },
+            {
+              title: <>A*</>,
+              steps: [
+                { do: <>It looks at <M>{r`f = g + h`}</M>: what the way has cost so far, plus the guess.</> },
+                { do: <><strong>Take S.</strong> List: A <M>{r`1 + 10 = 11`}</M>, B <M>{r`4 + 9 = 13`}</M>, C <M>{r`6 + 6 = 12`}</M>.</> },
+                { do: <><strong>Take A (11).</strong> It leads to D, with <M>{r`g = 1 + 7 = 8`}</M>. List: C 12, B 13, D <M>{r`8 + 7 = 15`}</M>.</> },
+                { do: <><strong>Take C (12).</strong> It leads to E, with <M>{r`g = 6 + 5 = 11`}</M>. List: B 13, D 15, E <M>{r`11 + 4 = 15`}</M>.</> },
+                { do: <><strong>Take B (13).</strong> It leads to D with <M>{r`4 + 6 = 10`}</M>, worse than 8, so nothing changes. And it leads to E with <M>{r`4 + 5 = 9`}</M>, better than 11. List: E <M>{r`9 + 4 = 13`}</M>, D 15.</> },
+                { do: <><strong>Take E (13).</strong> It leads to G, with <M>{r`g = 9 + 4 = 13`}</M>. List: G <M>{r`13 + 0 = 13`}</M>, D 15.</> },
+                { do: <><strong>Take G (13).</strong> Done. The way is S, B, E, G.</> },
+              ],
+              so: <>Cost 13, with 6 states taken</>,
+            },
           ]}
           answer={<>Greedy: 15, with 4 states. A*: 13, with 6 states.</>}
           check={<>All ways: over A and D 15, over B and D 17, over B and E 13, over C and E 15. So 13 is right.</>}
@@ -158,10 +179,28 @@ export default function AStarPage() {
             first and with the second guess?</>}
           read={<>No graph, only counts. What does each search have to look at?</>}
           plan={<>Uniform cost search takes everything with <M>{r`g < 40`}</M>, A* everything with <M>{r`f < 40`}</M>, and then the goal.</>}
-          steps={[
-            { math: r`80 + 1 = 81`, why: <>All states cheaper than the goal, and the goal.</> },
-            { math: r`45 + 1 = 46`, why: <>The others have <M>f</M> above 40, so their turn never comes.</> },
-            { math: r`30 + 1 = 31`, why: <>A larger guess that&rsquo;s still not too high pushes more states above 40.</> },
+          parts={[
+            {
+              title: <>Uniform cost search</>,
+              steps: [
+                { do: <>It takes the states in the order of their cost <M>{r`g`}</M>. So before the goal come all states cheaper than 40.</>, math: r`80 + 1 = 81` },
+              ],
+              so: <>81</>,
+            },
+            {
+              title: <>A* with the first guess</>,
+              steps: [
+                { do: <>It takes the states in the order of <M>{r`f = g + h`}</M>. At the goal <M>{r`h`}</M> is 0, so the goal has <M>{r`f = 40`}</M>. Before it come the states with <M>{r`f`}</M> below 40.</>, math: r`45 + 1 = 46` },
+              ],
+              so: <>46</>,
+            },
+            {
+              title: <>A* with the better guess</>,
+              steps: [
+                { do: <>A larger guess makes <M>{r`f`}</M> larger. Now only 30 states stay below 40.</>, math: r`30 + 1 = 31` },
+              ],
+              so: <>31</>,
+            },
           ]}
           answer={<>81, 46 and 31.</>}
           check={<>All three find a way of cost 40. A guess changes the work, not the answer, as long as it doesn&rsquo;t guess too high.</>}
@@ -179,10 +218,11 @@ export default function AStarPage() {
           read={<>The guess never overestimates: from A it&rsquo;s really 5, from B 4. But something still goes wrong.</>}
           plan={<>Follow the list, and watch the moment when B is taken.</>}
           steps={[
-            { why: <>From S: A <M>{r`1 + 4 = 5`}</M>, B <M>{r`3 + 1 = 4`}</M>. Take B, with <M>{r`g = 3`}</M>. G is listed with 7.</> },
-            { why: <>Take A (5). Over A, B costs only <M>{r`1 + 1 = 2`}</M>. But B has been taken already.</> },
-            { why: <><strong>Never again:</strong> take G with 7.</> },
-            { why: <><strong>Open again:</strong> B <M>{r`2 + 1 = 3`}</M> goes back on the list and is taken. Now G costs <M>{r`2 + 4 = 6`}</M>.</> },
+            { do: <><strong>Take S.</strong> List: A <M>{r`1 + 4 = 5`}</M>, B <M>{r`3 + 1 = 4`}</M>.</> },
+            { do: <><strong>Take B (4)</strong>, with <M>{r`g = 3`}</M>. It leads to G, with <M>{r`g = 3 + 4 = 7`}</M>. List: A 5, G 7.</> },
+            { do: <><strong>Take A (5)</strong>, with <M>{r`g = 1`}</M>. Over A, B costs only <M>{r`1 + 1 = 2`}</M>. But B has been taken already, with 3. What now?</> },
+            { do: <><strong>If you never look at B again,</strong> only G is on the list, with 7.</>, why: <>The way costs 7.</> },
+            { do: <><strong>If you open B again,</strong> it goes back on the list with <M>{r`2 + 1 = 3`}</M>. Take it. Now G costs <M>{r`2 + 4 = 6`}</M>, and that’s better than 7.</>, why: <>The way costs 6.</> },
           ]}
           answer={<>7 without opening again, 6 with it.</>}
           check={<>The step from A to B costs 1, but the guess falls from 4 to 1. It fell faster than you paid. That&rsquo;s the warning sign.</>}
@@ -199,9 +239,11 @@ export default function AStarPage() {
           read={<>Depth-first searches that stop at a value of <M>f</M>.</>}
           plan={<>The first limit is <M>{r`h(S) = 11`}</M>. In each round, note every <M>f</M> that was too large.</>}
           steps={[
-            { why: <><strong>Limit 11.</strong> S (11), A (11). Too large: D 15, B 13, C 12. That&rsquo;s 2 states. The smallest is 12.</> },
-            { why: <><strong>Limit 12.</strong> S, A, C. Too large: D 15, B 13, and E over C 15. That&rsquo;s 3 states. The smallest is 13.</> },
-            { why: <><strong>Limit 13.</strong> S, A, then B (13). Under B, D has <M>{r`10 + 7 = 17`}</M>, too large. E has <M>{r`9 + 4 = 13`}</M>, and then G <M>{r`13`}</M>. Found, after S, A, B, E, G: 5 states.</> },
+            { do: <>Every round is a depth-first search that turns back when <M>{r`f`}</M> is above the limit. The smallest <M>{r`f`}</M> that was too large is the next limit. The first limit is <M>{r`h(S) = 11`}</M>.</> },
+            { do: <><strong>Limit 11.</strong> S has 11 and A has 11. Behind A, D has <M>{r`8 + 7 = 15`}</M>: too large. B has 13 and C has 12: too large.</>, why: <>2 states taken. The smallest one above was 12.</> },
+            { do: <><strong>Limit 12.</strong> S, A, and now C too. Behind C, E has <M>{r`11 + 4 = 15`}</M>: too large. B still has 13.</>, why: <>3 states taken. The smallest one above was 13.</> },
+            { do: <><strong>Limit 13.</strong> S, A, and now B. Behind B, D has <M>{r`10 + 7 = 17`}</M>: too large. E has <M>{r`9 + 4 = 13`}</M>. Behind E, G has 13. That’s the goal.</>, why: <>5 states taken: S, A, B, E and G</> },
+            { do: <>Add up the three rounds.</>, math: r`2 + 3 + 5 = 10` },
           ]}
           answer={<>11, 12 and 13, and <M>{r`2 + 3 + 5 = 10`}</M> states.</>}
           check={<>A* took 6. The price for the memory is 4 states taken again.</>}
@@ -247,27 +289,47 @@ export default function AStarPage() {
 
 const codeStar = `import heapq
 
-edges = {"S": {"A": 1, "B": 4, "C": 6}, "A": {"D": 7}, "B": {"D": 6, "E": 5}, "C": {"E": 5}, "D": {"G": 7}, "E": {"G": 4}, "G": {}}
+edges = {"S": {"A": 1, "B": 4, "C": 6},
+         "A": {"D": 7},
+         "B": {"D": 6, "E": 5},
+         "C": {"E": 5},
+         "D": {"G": 7},
+         "E": {"G": 4},
+         "G": {}}
 h = {"S": 11, "A": 10, "B": 9, "C": 6, "D": 7, "E": 4, "G": 0}
 
-def best_first(rank):
-    g, waiting, taken = {"S": 0}, [(rank("S", 0), "S", "S")], []
+def rank(method, state, cost):
+    if method == "uniform cost":
+        return cost                               # what it has cost so far
+    if method == "greedy":
+        return h[state]                           # what's still to come, estimated
+    return cost + h[state]                        # A*: both together
+
+def search(method):
+    cost = {"S": 0}
+    waiting = [(rank(method, "S", 0), "S", "S")]  # rank, state, the way there
+    taken = []
     while waiting:
-        _, state, path = heapq.heappop(waiting)               # smallest rank first, ties by the alphabet
+        number, state, way = heapq.heappop(waiting)          # the smallest rank
         if state in taken:
-            continue                                          # an old, dearer entry
+            continue                                         # an old, dearer entry
         taken.append(state)
         if state == "G":
-            return path, g["G"], taken
-        for new, step in edges[state].items():
-            if new not in taken and g[state] + step < g.get(new, float("inf")):
-                g[new] = g[state] + step
-                heapq.heappush(waiting, (rank(new, g[new]), new, path + new))
+            return way, cost["G"], taken
+        for new in edges[state]:
+            new_cost = cost[state] + edges[state][new]
+            if new not in cost or new_cost < cost[new]:
+                cost[new] = new_cost
+                heapq.heappush(waiting, (rank(method, new, new_cost), new, way + new))
 
-for name, rank in (("uniform cost", lambda n, cost: cost), ("greedy", lambda n, cost: h[n]), ("A*", lambda n, cost: cost + h[n])):
-    path, cost, taken = best_first(rank)
-    print(f"{name:13} way {path}  cost {cost}  taken {len(taken)}: {' '.join(taken)}")`;
+for method in ["uniform cost", "greedy", "A*"]:
+    way, total, taken = search(method)
+    print(method)
+    print("   way", way, "  cost", total, "  taken:", " ".join(taken))`;
 
-const outStar = `uniform cost  way SBEG  cost 13  taken 7: S A B C D E G
-greedy        way SCEG  cost 15  taken 4: S C E G
-A*            way SBEG  cost 13  taken 6: S A C B E G`;
+const outStar = `uniform cost
+   way SBEG   cost 13   taken: S A B C D E G
+greedy
+   way SCEG   cost 15   taken: S C E G
+A*
+   way SBEG   cost 13   taken: S A C B E G`;

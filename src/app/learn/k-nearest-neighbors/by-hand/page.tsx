@@ -142,10 +142,29 @@ export default function NeighboursByHandPage() {
             same order.</>}
           read={<>Six small numbers.</>}
           plan={<>The differences are the coordinates themselves, because the query is the origin.</>}
-          steps={[
-            { math: r`\text{Manhattan:}\quad 5,\ 6,\ 4`, why: <>Add. Point 3 is nearest.</> },
-            { math: r`\text{Euclid, squared:}\quad 25,\ 18,\ 16`, why: <>Square and add. Again point 3, but point 2 has moved up to second place.</> },
-            { math: r`\text{largest:}\quad 5,\ 3,\ 4`, why: <>Now point 2 is nearest. It lies on the diagonal, and its two equal differences count only once.</> },
+          parts={[
+            {
+              title: <>Manhattan</>,
+              steps: [
+                { do: <>The query is the origin. So the differences are simply the coordinates of the points.</> },
+                { do: <>Add the two differences.</>, math: r`\begin{aligned}\text{point 1:}&\quad 0 + 5 = 5\\ \text{point 2:}&\quad 3 + 3 = 6\\ \text{point 3:}&\quad 4 + 0 = 4\end{aligned}` },
+              ],
+              so: <>6 for point 2. Point 3 is nearest.</>,
+            },
+            {
+              title: <>Euclid, squared</>,
+              steps: [
+                { do: <>Square them first, then add.</>, math: r`\begin{aligned}\text{point 1:}&\quad 0 + 25 = 25\\ \text{point 2:}&\quad 9 + 9 = 18\\ \text{point 3:}&\quad 16 + 0 = 16\end{aligned}` },
+              ],
+              so: <>18 for point 2. Point 3 is nearest.</>,
+            },
+            {
+              title: <>The largest difference</>,
+              steps: [
+                { do: <>Take the larger of the two.</>, math: r`\begin{aligned}\text{point 1:}&\quad \max(0, 5) = 5\\ \text{point 2:}&\quad \max(3, 3) = 3\\ \text{point 3:}&\quad \max(4, 0) = 4\end{aligned}` },
+              ],
+              so: <>3 for point 2. Now point 2 is nearest.</>,
+            },
           ]}
           answer={<>6, 18 and 3. The nearest are point 3, point 3 and point 2.</>}
           check={<><M>{r`\sqrt{18} \approx 4.24`}</M> lies between 3 and 6, as it must.</>}
@@ -161,9 +180,22 @@ export default function NeighboursByHandPage() {
           given={<>With <M>{r`k = 4`}</M>, the neighbours are an orange one at distance 1, and blue ones at the distances 2, 2 and 4. How many votes do orange and blue get in a plain vote? What are their totals with the weights <M>{r`1/d^2`}</M>?</>}
           read={<>The same neighbours, counted in two ways.</>}
           plan={<>First count, then weigh.</>}
-          steps={[
-            { why: <>Plain: 1 for orange, 3 for blue. Blue wins.</> },
-            { math: r`\text{orange: } \tfrac11 = 1, \qquad \text{blue: } \tfrac14 + \tfrac14 + \tfrac1{16} = 0.5625`, why: <>Twice as far counts a quarter, four times as far a sixteenth.</> },
+          parts={[
+            {
+              title: <>The plain vote</>,
+              steps: [
+                { do: <>Every neighbour has one vote. There’s 1 orange one, and there are 3 blue ones.</> },
+              ],
+              so: <>1 and 3. Blue wins.</>,
+            },
+            {
+              title: <>With weights</>,
+              steps: [
+                { do: <>Each neighbour now counts <M>{r`\tfrac{1}{d^2}`}</M>, where <M>{r`d`}</M> is its distance. Orange has one, at distance 1.</>, math: r`\frac{1}{1^2} = 1` },
+                { do: <>Blue has two at distance 2 and one at distance 4.</>, math: r`\frac{1}{2^2} + \frac{1}{2^2} + \frac{1}{4^2} = 0.25 + 0.25 + 0.0625 = 0.5625` },
+              ],
+              so: <>1 and 0.5625. Now orange wins.</>,
+            },
           ]}
           answer={<>1 and 3 votes, then 1 and 0.5625. With weights, orange wins.</>}
           check={<>With <M>{r`1/d`}</M> it&rsquo;s 1 against <M>{r`\tfrac12 + \tfrac12 + \tfrac14 = 1.25`}</M>, and blue wins again. So the kind of weight matters too.</>}
@@ -180,11 +212,33 @@ export default function NeighboursByHandPage() {
             <M>{r`2x + y`}</M>, and what colour does it get?</>}
           read={<>The perpendicular line through the middle.</>}
           plan={<>Use <M>{r`2(\mathbf b - \mathbf a) \cdot \mathbf x = |\mathbf b|^2 - |\mathbf a|^2`}</M>, and simplify.</>}
-          steps={[
-            { math: r`\tfrac12\big((1, 1) + (5, 3)\big) = (3, 2)`, why: <>The midpoint.</> },
-            { math: r`2\,(4, 2) \cdot (x, y) = 34 - 2 = 32 \qquad\Rightarrow\qquad 2x + y = 8`, why: <>Divide by 4.</> },
-            { math: r`y = 0:\ x = 4, \qquad x = 0:\ y = 8`, why: <>The two axes.</> },
-            { math: r`2 \cdot 4 + 1 = 9 > 8`, why: <>Blue&rsquo;s own point gives <M>{r`2 \cdot 5 + 3 = 13`}</M>, also more than 8. So the query is on blue&rsquo;s side.</> },
+          parts={[
+            {
+              title: <>Where the border crosses the connection</>,
+              steps: [
+                { do: <>With <M>{r`k = 1`}</M>, the border is where both points are equally far away. On the connection that’s the midpoint.</>, math: r`\tfrac12\big((1, 1) + (5, 3)\big) = (3, 2)` },
+              ],
+              so: <>(3, 2)</>,
+            },
+            {
+              title: <>The equation of the border</>,
+              steps: [
+                { do: <>Write down that a point <M>{r`(x, y)`}</M> is equally far from both.</>, math: r`(x - 1)^2 + (y - 1)^2 = (x - 5)^2 + (y - 3)^2` },
+                { do: <>Multiply out. The <M>{r`x^2`}</M> and <M>{r`y^2`}</M> cancel.</>, math: r`-2x + 1 - 2y + 1 = -10x + 25 - 6y + 9` },
+                { do: <>Bring <M>{r`x`}</M> and <M>{r`y`}</M> to the left, and divide by 4.</>, math: r`8x + 4y = 32 \;\Rightarrow\; 2x + y = 8` },
+                { do: <>On the <M>{r`x`}</M> axis, <M>{r`y`}</M> is 0.</>, math: r`2x = 8 \;\Rightarrow\; x = 4` },
+                { do: <>On the <M>{r`y`}</M> axis, <M>{r`x`}</M> is 0.</>, math: r`y = 8` },
+              ],
+              so: <>4 and 8</>,
+            },
+            {
+              title: <>The query (4, 1)</>,
+              steps: [
+                { do: <>Put it in.</>, math: r`2 \cdot 4 + 1 = 9` },
+                { do: <>That’s more than 8. On which side is blue? Its own point (5, 3) gives <M>{r`2 \cdot 5 + 3 = 13`}</M>, also more than 8. So the query is on blue’s side.</> },
+              ],
+              so: <>9, and blue</>,
+            },
           ]}
           answer={<>(3, 2), then 4 and 8 on the axes. The query gives 9, and it&rsquo;s blue.</>}
           check={<>Directly: from (4, 1) to orange it&rsquo;s <M>{r`3^2 + 0^2 = 9`}</M>, to blue <M>{r`1^2 + 2^2 = 5`}</M>. Blue is closer.</>}
@@ -200,10 +254,31 @@ export default function NeighboursByHandPage() {
           given={<><p style={{ margin: "0 0 8px" }}>Seven rows with one feature. How many errors does leaving one out give for <M>{r`k = 1`}</M>, <M>{r`k = 3`}</M> and <M>{r`k = 5`}</M>?</p><RowTable cols="x label" rows="1 A | 3 A | 4 B | 6 A | 12 B | 13 B | 17 B" accent={PINK} /></>}
           read={<>Seven small tests for each <M>k</M>.</>}
           plan={<>The rows are sorted, so the neighbours are always a stretch around the row that&rsquo;s left out.</>}
-          steps={[
-            { why: <><strong>k = 1.</strong> Row 3 finds 4 (B), row 4 finds 3 (A), row 6 finds 4 (B): three errors. The other four find their own label.</> },
-            { why: <><strong>k = 3.</strong> Row 3 now asks 4, 1 and 6, and gets A. Row 6 asks 4, 3 and 1, and gets A. Only row 4 is outvoted by 3, 6 and 1. One error.</> },
-            { why: <><strong>k = 5.</strong> Now every row but one votes. When an A is left out, only two A are left, so all three A are called B. Row 4 asks 3, 6, 1, 12 and 13, and gets A. The other three B are right. Four errors.</> },
+          parts={[
+            {
+              title: <>k = 1</>,
+              steps: [
+                { do: <>Leave out each row in turn, and let its nearest neighbours vote. An error is a vote that differs from the row’s own label. Rows are named by their <M>{r`x`}</M>.</> },
+                { do: <>One neighbour decides.</>, math: r`\begin{array}{c|ccccccc} \text{row} & 1 & 3 & 4 & 6 & 12 & 13 & 17 \\ \hline \text{label} & A & A & B & A & B & B & B \\ \text{nearest} & 3 & 4 & 3 & 4 & 13 & 12 & 13 \\ \text{its label} & A & B & A & B & B & B & B \end{array}`, why: <>Rows 3, 4 and 6 are wrong.</> },
+              ],
+              so: <>3 errors</>,
+            },
+            {
+              title: <>k = 3</>,
+              steps: [
+                { do: <>Three neighbours vote. Here’s one line for each row.</>, math: r`\begin{array}{c|c|c|c} \text{row} & \text{label} & \text{nearest three} & \text{vote} \\ \hline 1 & A & 3, 4, 6 & A \\ 3 & A & 4, 1, 6 & A \\ 4 & B & 3, 6, 1 & A \\ 6 & A & 4, 3, 1 & A \\ 12 & B & 13, 17, 6 & B \\ 13 & B & 12, 17, 6 & B \\ 17 & B & 13, 12, 6 & B \end{array}`, why: <>Only row 4 is wrong.</> },
+              ],
+              so: <>1 error</>,
+            },
+            {
+              title: <>k = 5</>,
+              steps: [
+                { do: <>Now five of the other six vote. If the row left out is an A, only two A are left, against at least three B. So all three A are called B.</> },
+                { do: <>Row 4 is a B. Its five nearest are 3, 6, 1, 12 and 13: three A and two B. Wrong as well.</> },
+                { do: <>For 12, 13 and 17, the five nearest have three B and two A. These are right.</> },
+              ],
+              so: <>4 errors</>,
+            },
           ]}
           answer={<>3, 1 and 4. Take <M>{r`k = 3`}</M>.</>}
           check={<>Row 4 is wrong each time. It&rsquo;s a B among A&rsquo;s, and no <M>k</M> can repair that.</>}
@@ -249,37 +324,55 @@ export default function NeighboursByHandPage() {
   );
 }
 
-const codeKnn = `from collections import Counter
+const codeKnn = `def manhattan(a, b):
+    return sum(abs(x - y) for x, y in zip(a, b))
 
-rulers = {"Manhattan": lambda d: sum(d), "Euclid": lambda d: sum(v * v for v in d) ** 0.5, "largest": lambda d: max(d)}
+def euclid(a, b):
+    return sum((x - y)**2 for x, y in zip(a, b)) ** 0.5
 
-def neighbours(rows, query, k, ruler):
-    gaps = [(rulers[ruler]([abs(a - b) for a, b in zip(x, query)]), label) for x, label in rows]
-    return sorted(gaps)[:k]                                    # distance to every row, then the k smallest
+def largest(a, b):
+    return max(abs(x - y) for x, y in zip(a, b))
 
-def predict(rows, query, k, ruler="Euclid"):
-    return Counter(label for _, label in neighbours(rows, query, k, ruler)).most_common(1)[0][0]
+def neighbours(rows, query, k, distance):
+    "measure the distance to every row, and keep the k smallest"
+    measured = []
+    for point, label in rows:
+        measured.append((round(distance(point, query), 2), label))
+    measured.sort()
+    return measured[:k]
 
-rows = [((9, 8), "no"), ((1, 1), "no"), ((7, 10), "yes"), ((5, 0), "yes"), ((6, 10), "yes"), ((7, 5), "no")]
-for ruler in rulers:
-    near = neighbours(rows, (5, 5), 3, ruler)
-    print(f"{ruler:10}", [(round(d, 2), label) for d, label in near], "->", predict(rows, (5, 5), 3, ruler))
+def vote(near):
+    labels = [label for d, label in near]
+    return max(labels, key=labels.count)
 
-flowers = [(1.02, "A"), (1.31, "A"), (1.93, "B"), (2.47, "A"), (3.08, "A"), (3.71, "A"), (4.56, "A"),
-           (5.42, "B"), (6.19, "B"), (7.23, "B"), (8.04, "A"), (9.17, "B"), (10.36, "B")]
-data = [((x,), label) for x, label in flowers]
-print("\\nleaving one out, 13 rows")
-for k in (1, 3, 5, 7, 9):
-    wrong = sum(predict(data[:i] + data[i + 1:], x, k) != label for i, (x, label) in enumerate(data))
-    print(f"k = {k:2}: {wrong} errors", "#" * wrong)`;
+# one query, three rulers
+rows = [((9, 8), "no"), ((1, 1), "no"), ((7, 10), "yes"),
+        ((5, 0), "yes"), ((6, 10), "yes"), ((7, 5), "no")]
+for distance in [manhattan, euclid, largest]:
+    near = neighbours(rows, (5, 5), 3, distance)
+    print(distance.__name__, near, "->", vote(near))
 
-const outKnn = `Manhattan  [(2, 'no'), (5, 'yes'), (6, 'yes')] -> yes
-Euclid     [(2.0, 'no'), (5.0, 'no'), (5.0, 'yes')] -> no
-largest    [(2, 'no'), (4, 'no'), (4, 'no')] -> no
+# one feature, 13 rows. Leave each row out once, and predict it from the others.
+lengths = [1.02, 1.31, 1.93, 2.47, 3.08, 3.71, 4.56,
+           5.42, 6.19, 7.23, 8.04, 9.17, 10.36]
+species = ["A", "A", "B", "A", "A", "A", "A", "B", "B", "B", "A", "B", "B"]
+flowers = [((length,), name) for length, name in zip(lengths, species)]
+print("leaving one out")
+for k in [1, 3, 5, 7, 9]:
+    errors = 0
+    for i in range(len(flowers)):
+        point, label = flowers[i]
+        others = flowers[:i] + flowers[i + 1:]
+        if vote(neighbours(others, point, k, euclid)) != label:
+            errors = errors + 1
+    print("k =", k, " errors:", errors, "#" * errors)`;
 
-leaving one out, 13 rows
-k =  1: 5 errors #####
-k =  3: 3 errors ###
-k =  5: 4 errors ####
-k =  7: 5 errors #####
-k =  9: 7 errors #######`;
+const outKnn = `manhattan [(2, 'no'), (5, 'yes'), (6, 'yes')] -> yes
+euclid [(2.0, 'no'), (5.0, 'no'), (5.0, 'yes')] -> no
+largest [(2, 'no'), (4, 'no'), (4, 'no')] -> no
+leaving one out
+k = 1  errors: 5 #####
+k = 3  errors: 3 ###
+k = 5  errors: 4 ####
+k = 7  errors: 5 #####
+k = 9  errors: 7 #######`;

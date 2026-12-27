@@ -122,10 +122,13 @@ export default function ResolutionPage() {
           </p>
         </Callout>
 
+        <p>
+          First resolution: keep combining clauses until the empty one appears, or until nothing new comes out. Then a set of facts and rules, used forwards and backwards.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeResolve} />
         <CodeOutput>{outResolve}</CodeOutput>
         <p>
-          A clause is a set of strings, and a step is one line. The first two calls ask whether something follows. The second one runs dry: from &ldquo;<M>P</M> or <M>Q</M>&rdquo; alone, neither follows. Then come the facts and rules.
+          A clause is a set of letters, some with a ~ in front, and <code>resolve</code> strikes out one pair. The first question ends in the empty clause, so R follows. The second one runs dry: from “P or Q” alone, Q doesn’t follow. Forwards, the rules find everything they can. Backwards, you only look at what E needs.
         </p>
 
         <h2>Four worked examples</h2>
@@ -139,11 +142,23 @@ export default function ResolutionPage() {
           given={<>Write <Fo>{"(P -> Q) -> R"}</Fo> in CNF. How many clauses are there, and how many literals in all? And how many clauses does <Fo>{"P <-> Q"}</Fo> have?</>}
           read={<>An arrow on the left side of another arrow. That&rsquo;s where the &ldquo;not&rdquo; will do some work.</>}
           plan={<>Remove the outer arrow first, then the inner one.</>}
-          steps={[
-            { math: r`\neg(\neg P \lor Q) \lor R`, why: <>Both arrows are gone.</> },
-            { math: r`(P \land \neg Q) \lor R`, why: <>De Morgan, and the double &ldquo;not&rdquo; cancels.</> },
-            { math: r`(P \lor R) \land (\neg Q \lor R)`, why: <>Distribute. Two clauses with two literals each.</> },
-            { math: r`(\neg P \lor Q) \land (P \lor \neg Q)`, why: <>The double arrow is two arrows, one clause for each.</> },
+          parts={[
+            {
+              title: <><Fo>{"(P -> Q) -> R"}</Fo></>,
+              steps: [
+                { do: <>An arrow <Fo>{"A -> B"}</Fo> is the same as “not A, or B”. Replace the inner arrow first, then the outer one.</>, math: r`(\neg P \lor Q) \to R \;=\; \neg(\neg P \lor Q) \lor R` },
+                { do: <>Push the “not” inwards. An “or” becomes an “and”, and both parts get turned round.</>, math: r`(P \land \neg Q) \lor R` },
+                { do: <>In a CNF the “and” has to stand outside. So put the <M>{r`R`}</M> to both parts.</>, math: r`(P \lor R) \land (\neg Q \lor R)` },
+              ],
+              so: <>2 clauses, with 4 literals in all</>,
+            },
+            {
+              title: <><Fo>{"P <-> Q"}</Fo></>,
+              steps: [
+                { do: <>That’s two arrows: one there and one back. Each becomes one clause.</>, math: r`(\neg P \lor Q) \land (P \lor \neg Q)` },
+              ],
+              so: <>2 clauses</>,
+            },
           ]}
           answer={<>2 clauses with 4 literals, and 2 clauses.</>}
           check={<>Test the first with <M>R</M> true: both clauses are true, and so is the original. With <M>R</M> false, you need <M>P</M> true and <M>Q</M> false, and that&rsquo;s when the inner arrow is broken.</>}
@@ -160,10 +175,10 @@ export default function ResolutionPage() {
           read={<>The rule of cases, for a machine.</>}
           plan={<>Write the clauses. Then look for a chain that ends in two single letters.</>}
           steps={[
-            { math: r`1{:}\ P \lor Q, \quad 2{:}\ \neg P \lor R, \quad 3{:}\ \neg Q \lor R, \quad 4{:}\ \neg R`, why: <>Three from the knowledge base, and the negated goal.</> },
-            { math: r`1, 2 \;\Rightarrow\; 5{:}\ Q \lor R`, why: <>On <M>P</M>.</> },
-            { math: r`5, 3 \;\Rightarrow\; 6{:}\ R`, why: <>On <M>Q</M>. The <M>R</M> stands in both, so it&rsquo;s written once.</> },
-            { math: r`6, 4 \;\Rightarrow\; \square`, why: <>A contradiction. So <M>R</M> follows.</> },
+            { do: <>Write everything as clauses, and add the opposite of what you want to prove.</>, math: r`\begin{aligned}\text{(1)}&\quad P \lor Q\\ \text{(2)}&\quad \neg P \lor R\\ \text{(3)}&\quad \neg Q \lor R\\ \text{(4)}&\quad \neg R \quad\text{(the opposite of the goal)}\end{aligned}`, why: <>4 clauses</> },
+            { do: <><strong>Step 1.</strong> (1) has <M>{r`P`}</M> and (2) has <M>{r`\neg P`}</M>. Strike out both, and join the rest.</>, math: r`\text{(5)}\quad Q \lor R` },
+            { do: <><strong>Step 2.</strong> (5) has <M>{r`Q`}</M> and (3) has <M>{r`\neg Q`}</M>. Strike out both. <M>{r`R`}</M> is left twice, so write it once.</>, math: r`\text{(6)}\quad R` },
+            { do: <><strong>Step 3.</strong> (6) is <M>{r`R`}</M> and (4) is <M>{r`\neg R`}</M>. Strike out both, and nothing is left: the empty clause.</>, math: r`\square`, why: <>That’s a contradiction. So the opposite of the goal is impossible, and <M>{r`R`}</M> follows. 3 steps.</> },
           ]}
           answer={<>4 clauses and 3 steps.</>}
           check={<>Could two steps be enough? The last one needs a letter and its negation. <Fo>{"~R"}</Fo> is there, but to get <M>R</M> alone, both <M>P</M> and <M>Q</M> have to go, and that takes two steps.</>}
@@ -180,9 +195,13 @@ export default function ResolutionPage() {
           read={<>All clauses are Horn clauses, facts and rules.</>}
           plan={<>Go round and round, and tick off each rule once it has fired.</>}
           steps={[
-            { math: r`A,\ B \;\Rightarrow\; C`, why: <>The first rule has to wait. The second one fires.</> },
-            { math: r`C \;\Rightarrow\; D, \qquad C,\ D \;\Rightarrow\; E`, why: <>Now the third, and then the first.</> },
-            { why: <>The last rule needs <M>F</M>, and no rule ends in <M>F</M>. It never fires.</> },
+            { do: <>You know <M>{r`A`}</M> and <M>{r`B`}</M>. Go through the rules, and use each one as soon as you have everything on its left side.</> },
+            { do: <><Fo>{"(C & D) -> E"}</Fo> needs <M>{r`C`}</M> and <M>{r`D`}</M>. Not yet.</> },
+            { do: <><Fo>{"(A & B) -> C"}</Fo> needs <M>{r`A`}</M> and <M>{r`B`}</M>. You have both.</>, why: <>New: <M>{r`C`}</M></> },
+            { do: <><Fo>{"C -> D"}</Fo> needs <M>{r`C`}</M>.</>, why: <>New: <M>{r`D`}</M></> },
+            { do: <><Fo>{"(F & A) -> G"}</Fo> needs <M>{r`F`}</M>. Nobody gives it to you.</> },
+            { do: <>Go round again. Now you have <M>{r`C`}</M> and <M>{r`D`}</M>, so the first rule can be used.</>, why: <>New: <M>{r`E`}</M></> },
+            { do: <>Another round brings nothing new. So there are 3 new letters. <M>{r`E`}</M> follows, and <M>{r`G`}</M> doesn’t.</> },
           ]}
           answer={<>3 new letters. <M>E</M> follows, and <M>G</M> doesn&rsquo;t.</>}
           check={<>The world with <M>A</M> to <M>E</M> true and <M>F</M> and <M>G</M> false satisfies everything. So <M>G</M> really can&rsquo;t follow.</>}
@@ -198,10 +217,28 @@ export default function ResolutionPage() {
           given={<>&ldquo;Exactly one of <M>P</M>, <M>Q</M> and <M>R</M> is true.&rdquo; How many terms does the DNF have that you read off the truth table? How many clauses does the CNF have that you read off? And with how many clauses can you say the same if you think about it?</>}
           read={<>Eight rows, and three of them are true.</>}
           plan={<>Count rows. Then look for clauses that rule out several rows at once.</>}
-          steps={[
-            { math: r`(P \land \neg Q \land \neg R) \lor (\neg P \land Q \land \neg R) \lor (\neg P \land \neg Q \land R)`, why: <>One term for each true row: 3.</> },
-            { math: r`8 - 3 = 5`, why: <>One clause for each false row. The row with <M>P</M>, <M>Q</M> true and <M>R</M> false, for instance, gives <Fo>{"~P | ~Q | R"}</Fo>.</> },
-            { math: r`(P \lor Q \lor R) \land (\neg P \lor \neg Q) \land (\neg P \lor \neg R) \land (\neg Q \lor \neg R)`, why: <>At least one, and no two together: 4.</> },
+          parts={[
+            {
+              title: <>The DNF from the table</>,
+              steps: [
+                { do: <>The table has 8 rows, and the sentence is true in three of them: only <M>{r`P`}</M>, only <M>{r`Q`}</M>, only <M>{r`R`}</M>. Each of these gives one term.</>, math: r`(P \land \neg Q \land \neg R) \lor (\neg P \land Q \land \neg R) \lor (\neg P \land \neg Q \land R)` },
+              ],
+              so: <>3 terms</>,
+            },
+            {
+              title: <>The CNF from the table</>,
+              steps: [
+                { do: <>Now each <em>false</em> row gives one clause, which rules that row out. For the row “P and Q true, R false” that’s <Fo>{"~P | ~Q | R"}</Fo>.</>, math: r`8 - 3 = 5` },
+              ],
+              so: <>5 clauses</>,
+            },
+            {
+              title: <>Shorter, with some thought</>,
+              steps: [
+                { do: <>“Exactly one” means: at least one, and no two together. There are three pairs.</>, math: r`(P \lor Q \lor R) \land (\neg P \lor \neg Q) \land (\neg P \lor \neg R) \land (\neg Q \lor \neg R)` },
+              ],
+              so: <>4 clauses</>,
+            },
           ]}
           answer={<>3 terms, 5 clauses, and 4 clauses.</>}
           check={<>The clause <Fo>{"~P | ~Q"}</Fo> rules out two rows, those with <M>R</M> true and with <M>R</M> false. The two clauses from the table for these rows give it in one resolution step, on <M>R</M>.</>}
@@ -247,55 +284,82 @@ export default function ResolutionPage() {
   );
 }
 
-const codeResolve = `from itertools import combinations
+const codeResolve = `def opposite(letter):
+    if letter.startswith("~"):
+        return letter[1:]
+    return "~" + letter
 
-flip = lambda l: l[1:] if l[0] == "~" else "~" + l
+def resolve(a, b):
+    "all clauses you get by striking out one letter in a and its opposite in b"
+    results = []
+    for letter in a:
+        if opposite(letter) in b:
+            results.append((a - {letter}) | (b - {opposite(letter)}))
+    return results
 
-def steps(a, b):
-    return [(a - {l}) | (b - {flip(l)}) for l in a if flip(l) in b]
+def always_true(clause):
+    "a clause with P and ~P in it says nothing"
+    return any(opposite(letter) in clause for letter in clause)
 
-def follows(knowledge, negated_goal):
-    clauses = {frozenset(c.split()) for c in knowledge + negated_goal}
+def follows(clauses):
+    "clauses: what you know, and the opposite of what you want to prove"
+    known = {frozenset(c.split()) for c in clauses}
     while True:
-        new = {r for a, b in combinations(clauses, 2) for r in steps(a, b) if not any(flip(l) in r for l in r)} - clauses
+        new = set()
+        for a in known:
+            for b in known:
+                for result in resolve(a, b):
+                    if result not in known and not always_true(result):
+                        new.add(result)
         if frozenset() in new:
-            return f"follows, {len(clauses | new)} clauses seen"
+            return f"follows ({len(known | new)} clauses seen)"
         if not new:
-            return f"doesn't follow, nothing new after {len(clauses)} clauses"
-        clauses |= new
+            return f"doesn't follow (nothing new after {len(known)} clauses)"
+        known = known | new
 
-print("R from P or Q, P -> R, Q -> R:", follows(["P Q", "~P R", "~Q R"], ["~R"]))
-print("Q from P or Q:                ", follows(["P Q"], ["~Q"]))
+print("R from P or Q, P -> R, Q -> R:", follows(["P Q", "~P R", "~Q R", "~R"]))
+print("Q from P or Q:                ", follows(["P Q", "~Q"]))
 
-rules = [({"C", "D"}, "E"), ({"A", "B"}, "C"), ({"C"}, "D"), ({"F", "A"}, "G")]
-known, order, grown = {"A", "B"}, [], True
-while grown:
-    grown = False
+facts = ["A", "B"]
+rules = [(["C", "D"], "E"), (["A", "B"], "C"), (["C"], "D"), (["A", "F"], "G")]
+
+# forwards: use every rule whose conditions you have, until nothing changes
+known = list(facts)
+changed = True
+while changed:
+    changed = False
     for conditions, conclusion in rules:
-        if conditions <= known and conclusion not in known:
-            known.add(conclusion)
-            order.append(conclusion)
-            grown = True
-print("forwards: ", order)
+        if conclusion not in known and all(c in known for c in conditions):
+            known.append(conclusion)
+            changed = True
+print("forwards:", known)
 
-def ask(goal, facts, depth=0, asking=()):
-    print("   " * depth + goal, "(a fact)" if goal in facts else "")
-    return goal in facts or any(all(ask(c, facts, depth + 1, asking + (goal,)) for c in sorted(conditions))
-                                for conditions, conclusion in rules if conclusion == goal and not conditions & set(asking))
+# backwards: to prove the goal, prove the conditions of a rule that ends in it
+def prove(goal, depth, asking):
+    if goal in facts:
+        print("   " * depth + goal + " (a fact)")
+        return True
+    print("   " * depth + goal)
+    for conditions, conclusion in rules:
+        if conclusion != goal or any(c in asking for c in conditions):
+            continue                              # wrong rule, or it leads in a circle
+        if all(prove(c, depth + 1, asking + [goal]) for c in conditions):
+            return True
+    return False
 
 print("backwards from E:")
-print(ask("E", {"A", "B"}))`;
+print(prove("E", 0, []))`;
 
-const outResolve = `R from P or Q, P -> R, Q -> R: follows, 12 clauses seen
-Q from P or Q:                 doesn't follow, nothing new after 3 clauses
-forwards:  ['C', 'D', 'E']
+const outResolve = `R from P or Q, P -> R, Q -> R: follows (12 clauses seen)
+Q from P or Q:                 doesn't follow (nothing new after 3 clauses)
+forwards: ['A', 'B', 'C', 'D', 'E']
 backwards from E:
-E 
-   C 
+E
+   C
       A (a fact)
       B (a fact)
-   D 
-      C 
+   D
+      C
          A (a fact)
          B (a fact)
 True`;

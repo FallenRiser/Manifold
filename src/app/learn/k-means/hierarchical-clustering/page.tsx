@@ -6,6 +6,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { Snippet } from "@/components/Snippet";
 import { Practice } from "@/components/Practice";
 import { Dendro } from "@/components/dendro";
 import { GraphDraw } from "@/components/drawings";
@@ -127,9 +128,14 @@ export default function HierarchicalPage() {
           </p>
         </Callout>
 
+        <p>
+          The program starts with every number as its own group, and joins the two nearest groups until one is left. “Nearest” is the only thing that changes between the three runs.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeLink} />
         <CodeOutput>{outLink}</CodeOutput>
-        <p>The same five numbers, three times. Only the line that says how far apart two groups are is different.</p>
+        <p>
+          The same five numbers, three times. Only the function that says how far apart two groups are is different.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -145,10 +151,29 @@ export default function HierarchicalPage() {
           </>}
           read={<>Two groups of two are left, and four distances between them.</>}
           plan={<>First make sure that the second join is right for all three. Then smallest, largest, mean.</>}
-          steps={[
-            { math: r`\{P, Q\} \text{ to } R:\ 5,\ 7 \text{ or } 6, \qquad \{P, Q\} \text{ to } S:\ 8,\ 9 \text{ or } 8.5`, why: <>After the first join. All of these are more than the 4 between R and S.</> },
-            { math: r`PR = 7, \quad PS = 9, \quad QR = 5, \quad QS = 8`, why: <>The four distances between the two groups.</> },
-            { math: r`5, \qquad 9, \qquad \tfrac{29}4 = 7.25`, why: <>Smallest, largest and mean.</> },
+          parts={[
+            {
+              title: <>Single linkage</>,
+              steps: [
+                { do: <>After the first two joins, two groups are left: P with Q, and R with S. Look up the four distances between them.</>, math: r`PR = 7, \qquad PS = 9, \qquad QR = 5, \qquad QS = 8` },
+                { do: <>The distance of two groups is the smallest of them.</>, math: r`\min(7, 9, 5, 8) = 5` },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>Complete linkage</>,
+              steps: [
+                { do: <>Now it’s the largest.</>, math: r`\max(7, 9, 5, 8) = 9` },
+              ],
+              so: <>9</>,
+            },
+            {
+              title: <>Average linkage</>,
+              steps: [
+                { do: <>Now it’s the mean.</>, math: r`\frac{7 + 9 + 5 + 8}{4} = \frac{29}{4} = 7.25` },
+              ],
+              so: <>7.25</>,
+            },
           ]}
           answer={<>5, 9 and 7.25.</>}
           check={<>By the update rule, the average is <M>{r`\tfrac{6 + 8.5}2 = 7.25`}</M>, from the numbers in the first step.</>}
@@ -164,10 +189,30 @@ export default function HierarchicalPage() {
           given={<>The groups are {"{2, 4}"}, {"{9}"} and {"{12, 14}"}. By how much does the sum of squared distances grow if you join {"{2, 4}"} with {"{9}"}? And {"{9}"} with {"{12, 14}"}? After the cheaper of the two, how large is the whole sum?</>}
           read={<>Three groups with the means 3, 9 and 13.</>}
           plan={<>The formula for the growth, twice. Then add it to what&rsquo;s already there.</>}
-          steps={[
-            { math: r`\frac{2 \cdot 1}{3}(9 - 3)^2 = 24`, why: <>Sizes 2 and 1, and the means are 6 apart.</> },
-            { math: r`\frac{1 \cdot 2}{3}(13 - 9)^2 = \frac{32}3`, why: <>Now they&rsquo;re only 4 apart. This one is cheaper.</> },
-            { math: r`2 + 0 + 2 + \frac{32}3 = \frac{44}3`, why: <>{"{2, 4}"} and {"{12, 14}"} each had a sum of 2 already.</> },
+          parts={[
+            {
+              title: <>Join <M>{r`\{2, 4\}`}</M> with <M>{r`\{9\}`}</M></>,
+              steps: [
+                { do: <>When two groups with <M>{r`n_1`}</M> and <M>{r`n_2`}</M> objects join, the sum of the squares grows by</>, math: r`\frac{n_1 n_2}{n_1 + n_2}(m_1 - m_2)^2` },
+                { do: <>The means are 3 and 9, and the sizes 2 and 1.</>, math: r`\frac{2 \cdot 1}{2 + 1}(9 - 3)^2 = \frac23 \cdot 36 = 24` },
+              ],
+              so: <>24</>,
+            },
+            {
+              title: <>Join <M>{r`\{9\}`}</M> with <M>{r`\{12, 14\}`}</M></>,
+              steps: [
+                { do: <>The means are 9 and 13, and the sizes 1 and 2.</>, math: r`\frac{1 \cdot 2}{1 + 2}(13 - 9)^2 = \frac23 \cdot 16 = \frac{32}{3}` },
+              ],
+              so: <><M>{r`\tfrac{32}{3}`}</M>. That’s cheaper.</>,
+            },
+            {
+              title: <>The whole sum afterwards</>,
+              steps: [
+                { do: <>Before the join, 2 and 4 are 1 away from their mean each, and so are 12 and 14.</>, math: r`(1 + 1) + 0 + (1 + 1) = 4` },
+                { do: <>Add the growth.</>, math: r`4 + \frac{32}{3} = \frac{44}{3} \approx 14.7` },
+              ],
+              so: <><M>{r`\tfrac{44}{3}`}</M></>,
+            },
           ]}
           answer={<>24, <M>{r`\tfrac{32}3`}</M>, and <M>{r`\tfrac{44}3 \approx 14.7`}</M>.</>}
           check={<>Directly: 9, 12 and 14 have the mean <M>{r`\tfrac{35}3`}</M>, and <M>{r`421 - \tfrac{1225}3 = \tfrac{38}3`}</M>. With the 2 of the other group that&rsquo;s <M>{r`\tfrac{44}3`}</M>.</>}
@@ -186,10 +231,24 @@ export default function HierarchicalPage() {
           </>}
           read={<>Six objects, and five joins at 1, 2, 3, 4 and 9.</>}
           plan={<>Count the joins above each cut. For pairs, climb from both until the lines meet.</>}
-          steps={[
-            { math: r`\text{above } 3.5:\ 4 \text{ and } 9 \;\Rightarrow\; 3 \text{ groups}`, why: <>A, B, C together, D with E, and F alone.</> },
-            { math: r`\text{above } 5:\ 9 \;\Rightarrow\; 2 \text{ groups}`, why: <>A, B, C and D, E, F.</> },
-            { math: r`A \text{ and } F:\ 9, \qquad A \text{ and } C:\ 3`, why: <>A and F only have the root in common. C has joined the group of A at 3.</> },
+          parts={[
+            {
+              title: <>The groups at a height</>,
+              steps: [
+                { do: <>At the bottom there are 6 groups. Every join below the cut makes one less.</> },
+                { do: <><strong>At 3.5:</strong> the joins at 1, 2 and 3 have happened.</>, math: r`6 - 3 = 3`, why: <>A, B and C together, D with E, and F alone.</> },
+                { do: <><strong>At 5:</strong> the join at 4 has happened as well.</>, math: r`6 - 4 = 2` },
+              ],
+              so: <>3 and 2 groups</>,
+            },
+            {
+              title: <>Where two objects meet</>,
+              steps: [
+                { do: <>Go up from both until you’re in the same group. A is in the left half and F in the right one. The halves only meet at the top.</> },
+                { do: <>C joins the group of A at the height 3.</> },
+              ],
+              so: <>A and C: 3</>,
+            },
           ]}
           answer={<>3 and 2 groups, then 9 and 3.</>}
           check={<>Between 4 and 9 nothing happens. That long stretch is the best place to cut, so two groups are the natural answer here.</>}
@@ -208,11 +267,21 @@ export default function HierarchicalPage() {
           </>}
           read={<>Six objects, so five joins.</>}
           plan={<>Go through the edges from short to long. Skip an edge if its ends are together already.</>}
-          steps={[
-            { math: r`1:\ DE, \qquad 2:\ AB, \qquad 3:\ BC`, why: <>Each of them joins two groups.</> },
-            { math: r`4:\ AC \text{ is skipped}, \qquad 5:\ EF, \qquad 6:\ DF \text{ is skipped}`, why: <>A and C are together over B, and D and F over E.</> },
-            { math: r`7:\ CD`, why: <>The last join. Now everything is connected.</> },
-            { why: <>With three groups left, the joins at 1, 2 and 3 have happened. The groups are A, B, C, then D, E, and F alone. So the largest has 3.</> },
+          parts={[
+            {
+              title: <>The heights</>,
+              steps: [
+                { do: <>Single linkage always joins along the shortest distance that’s left. So go through the edges from short to long. If both ends are in the same group already, skip the edge.</>, why: <><Snippet>{"1  D-E    join\n2  A-B    join\n3  B-C    join\n4  A-C    skip: both are with B\n5  E-F    join\n6  D-F    skip: both are with E\n7  C-D    join, and everything is connected"}</Snippet></> },
+              ],
+              so: <>1, 2, 3, 5 and 7</>,
+            },
+            {
+              title: <>The largest group when three are left</>,
+              steps: [
+                { do: <>Start with 6 groups. After three joins there are 3. These are the joins at 1, 2 and 3.</>, why: <>The groups are A, B, C, then D, E, and F alone.</> },
+              ],
+              so: <>3 objects</>,
+            },
           ]}
           answer={<>1, 2, 3, 5 and 7, and the largest group has 3 objects.</>}
           check={<>The five edges form a tree on six places. For three groups, take away its two longest edges, 7 and 5: that gives A, B, C and D, E and F again.</>}
@@ -257,38 +326,57 @@ export default function HierarchicalPage() {
   );
 }
 
-const codeLink = `linkages = {
-    "single":   lambda a, b: min(abs(x - y) for x in a for y in b),
-    "complete": lambda a, b: max(abs(x - y) for x in a for y in b),
-    "average":  lambda a, b: sum(abs(x - y) for x in a for y in b) / (len(a) * len(b)),
-}
+const codeLink = `def all_distances(a, b):
+    "from every number in a to every number in b"
+    distances = []
+    for x in a:
+        for y in b:
+            distances.append(abs(x - y))
+    return distances
+
+def single(a, b):
+    return min(all_distances(a, b))
+
+def complete(a, b):
+    return max(all_distances(a, b))
+
+def average(a, b):
+    distances = all_distances(a, b)
+    return sum(distances) / len(distances)
 
 def cluster(numbers, apart):
-    groups, steps = [[x] for x in numbers], []
+    groups = [[x] for x in numbers]
     while len(groups) > 1:
-        pairs = [(apart(a, b), i, j) for i, a in enumerate(groups) for j, b in enumerate(groups) if i < j]
-        height, i, j = min(pairs)
-        steps.append((round(height, 2), sorted(groups[i] + groups[j])))
-        groups = [g for k, g in enumerate(groups) if k not in (i, j)] + [groups[i] + groups[j]]
-    return steps
+        # look for the two groups that are nearest
+        best = None
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                height = apart(groups[i], groups[j])
+                if best is None or height < best[0]:
+                    best = (height, i, j)
+        height, i, j = best
+        # join them
+        joined = sorted(groups[i] + groups[j])
+        print("    height", height, joined)
+        groups = [g for k, g in enumerate(groups) if k != i and k != j]
+        groups.append(joined)
 
-for name, apart in linkages.items():
-    print(name)
-    for height, group in cluster([1, 3, 6, 10, 18], apart):
-        print("   ", height, group)`;
+for apart in [single, complete, average]:
+    print(apart.__name__)
+    cluster([1, 3, 6, 10, 18], apart)`;
 
 const outLink = `single
-    2 [1, 3]
-    3 [1, 3, 6]
-    4 [1, 3, 6, 10]
-    8 [1, 3, 6, 10, 18]
+    height 2 [1, 3]
+    height 3 [1, 3, 6]
+    height 4 [1, 3, 6, 10]
+    height 8 [1, 3, 6, 10, 18]
 complete
-    2 [1, 3]
-    4 [6, 10]
-    9 [1, 3, 6, 10]
-    17 [1, 3, 6, 10, 18]
+    height 2 [1, 3]
+    height 4 [6, 10]
+    height 9 [1, 3, 6, 10]
+    height 17 [1, 3, 6, 10, 18]
 average
-    2.0 [1, 3]
-    4.0 [6, 10]
-    6.0 [1, 3, 6, 10]
-    13.0 [1, 3, 6, 10, 18]`;
+    height 2.0 [1, 3]
+    height 4.0 [6, 10]
+    height 6.0 [1, 3, 6, 10]
+    height 13.0 [1, 3, 6, 10, 18]`;

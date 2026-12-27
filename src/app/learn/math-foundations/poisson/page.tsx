@@ -113,6 +113,9 @@ export default function PoissonPage() {
             most. If <M>p</M> is close to 1, count the failures.
           </p>
         </Callout>
+        <p>
+          Cut the hour into 6, 60 and 3,600 slots. For each cut, this program works out the chance of 0, 1, 2, 3 and 4 calls with the binomial, and then with the Poisson formula. The last lines try the chips from the note above.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codePoisson} />
         <CodeOutput>{outPoisson}</CodeOutput>
 
@@ -128,10 +131,30 @@ export default function PoissonPage() {
           read={<>Two windows, so two different rates.</>}
           plan={<>For the hour, <M>{r`\lambda = 3`}</M>. &ldquo;At least 2&rdquo; never ends, so subtract 0 and 1. For 20 minutes,{" "}
             <M>{r`\lambda = 1`}</M>.</>}
-          steps={[
-            { math: r`P(X = 2) = e^{-3}\,\frac{3^2}{2} = 4.5\,e^{-3} = 0.2240`, why: <><M>{r`e^{-3} = 0.049787`}</M>.</> },
-            { math: r`P(X \ge 2) = 1 - e^{-3}(1 + 3) = 1 - 0.1991 = 0.8009`, why: <>Take away none and one.</> },
-            { math: r`\lambda = 3 \times \tfrac13 = 1, \qquad P(\text{none}) = e^{-1} = 0.3679`, why: <>A third of the hour, a third of the rate.</> },
+          parts={[
+            {
+              title: <>Exactly 2 calls in an hour</>,
+              steps: [
+                { do: <>The window is one hour, so <M>{r`\lambda = 3`}</M>. Put <M>{r`k = 2`}</M> into the formula.</>, math: r`P(X = 2) = e^{-3} \cdot \frac{3^2}{2!} = 0.049787 \times 4.5 = 0.2240` },
+              ],
+              so: <>0.2240</>,
+            },
+            {
+              title: <>At least 2 calls in an hour</>,
+              steps: [
+                { do: <>“At least 2” has no end: 2, 3, 4 and so on. Its opposite is short: 0 calls or 1 call.</>, math: r`P(X = 0) = e^{-3} \cdot \frac{3^0}{0!} = 0.0498, \qquad P(X = 1) = e^{-3} \cdot \frac{3^1}{1!} = 0.1494` },
+                { do: <>Take both away from 1.</>, math: r`1 - 0.0498 - 0.1494 = 0.8009` },
+              ],
+              so: <>0.8009</>,
+            },
+            {
+              title: <>No call in the next 20 minutes</>,
+              steps: [
+                { do: <>This is a different window. 20 minutes are a third of an hour, so the rate is a third too.</>, math: r`\lambda = 3 \times \tfrac13 = 1` },
+                { do: <>Put <M>{r`k = 0`}</M> into the formula.</>, math: r`e^{-1} \cdot \frac{1^0}{0!} = e^{-1} = 0.3679` },
+              ],
+              so: <>0.3679</>,
+            },
           ]}
           answer={<>0.2240, 0.8009 and 0.3679.</>}
           check={<>Three quiet stretches of 20 minutes make a quiet hour: <M>{r`0.3679^3 = 0.0498 = e^{-3}`}</M>.</>}
@@ -147,9 +170,23 @@ export default function PoissonPage() {
             exactly one?</>}
           read={<>Nothing about time. A page is the window.</>}
           plan={<>Half a typo per page, so <M>{r`\lambda = 0.5`}</M> for one page and 1.5 for three.</>}
-          steps={[
-            { math: r`P(\text{clean page}) = e^{-0.5} = 0.6065`, why: <><M>{r`k = 0`}</M> leaves only the exponential.</> },
-            { math: r`P(\text{one in 3 pages}) = 1.5\,e^{-1.5} = 0.3347`, why: <>One window of three pages. No cases needed.</> },
+          parts={[
+            {
+              title: <>A page without typos</>,
+              steps: [
+                { do: <>The window is one page. Find its average.</>, math: r`\lambda = \frac{150}{300} = 0.5` },
+                { do: <>No typos means <M>{r`k = 0`}</M>.</>, math: r`e^{-0.5} \cdot \frac{0.5^0}{0!} = e^{-0.5} = 0.6065` },
+              ],
+              so: <>0.6065</>,
+            },
+            {
+              title: <>Three pages with exactly one typo</>,
+              steps: [
+                { do: <>Now the window is three pages.</>, math: r`\lambda = 3 \times 0.5 = 1.5` },
+                { do: <>Exactly one means <M>{r`k = 1`}</M>.</>, math: r`e^{-1.5} \cdot \frac{1.5^1}{1!} = 1.5\,e^{-1.5} = 1.5 \times 0.22313 = 0.3347` },
+              ],
+              so: <>0.3347</>,
+            },
           ]}
           answer={<>0.6065 and 0.3347.</>}
           check={<>Exactly, each typo misses a given page with chance <M>{r`\tfrac{299}{300}`}</M>, and{" "}
@@ -167,9 +204,25 @@ export default function PoissonPage() {
             exactly 5 mails came in an hour, what is the chance that exactly one was real?</>}
           read={<>The first part doesn&rsquo;t care about the kind. The second starts from a known total.</>}
           plan={<>Join for the first. For the second, the times and rates drop out and only the share <M>{r`\tfrac26`}</M> matters.</>}
-          steps={[
-            { math: r`(4 + 2) \times \tfrac12 = 3, \qquad e^{-3} = 0.0498`, why: <>One stream at 6 an hour, for half an hour.</> },
-            { math: r`\binom51 \left(\tfrac13\right)\left(\tfrac23\right)^4 = \frac{80}{243} \approx 0.329`, why: <>Five mails, each real with chance <M>{r`\tfrac13`}</M>.</> },
+          parts={[
+            {
+              title: <>Nothing arrives in half an hour</>,
+              steps: [
+                { do: <>The kind of mail doesn’t matter here. Join the two streams by adding their rates.</>, math: r`4 + 2 = 6 \text{ an hour}` },
+                { do: <>For half an hour that’s</>, math: r`\lambda = 6 \times \tfrac12 = 3` },
+                { do: <>Nothing at all means <M>{r`k = 0`}</M>.</>, math: r`e^{-3} = 0.0498` },
+              ],
+              so: <>0.0498</>,
+            },
+            {
+              title: <>Exactly one of the 5 mails was real</>,
+              steps: [
+                { do: <>You already know that 5 came in. Each of them is real with the share that real mail has in the joined stream.</>, math: r`\frac{2}{4 + 2} = \frac13` },
+                { do: <>So it’s a binomial with 5 tries and <M>{r`p = \tfrac13`}</M>. You want exactly one success.</>, math: r`\binom51 \cdot \frac13 \cdot \left(\frac23\right)^4` },
+                { do: <>Work it out.</>, math: r`5 \cdot \frac13 \cdot \frac{16}{81} = \frac{80}{243} \approx 0.329` },
+              ],
+              so: <><M>{r`\tfrac{80}{243}`}</M></>,
+            },
           ]}
           answer={<>0.0498 and <M>{r`\tfrac{80}{243}`}</M>.</>}
           check={<>The long way: <M>{r`\frac{P(1 \text{ real}) P(4 \text{ spam})}{P(5 \text{ in all})} = \frac{2e^{-2} \cdot \frac{256}{24}e^{-4}}{\frac{7776}{120}e^{-6}} = \frac{21.33}{64.8} = 0.329`}</M>.</>}
@@ -186,11 +239,29 @@ export default function PoissonPage() {
             <M>X</M>, and <M>{r`E[X^2]`}</M>.</>}
           read={<>One equation about two bars. It must give the rate.</>}
           plan={<>Use <M>{r`P(3) = P(2) \cdot \tfrac\lambda3`}</M>.</>}
-          steps={[
-            { math: r`\frac{\lambda}{3} = 2 \;\Rightarrow\; \lambda = 6`, why: <>No exponentials anywhere.</> },
-            { math: r`P(6) = P(5) \cdot \tfrac66`, why: <>A whole <M>{r`\lambda`}</M> gives a tie between <M>{r`\lambda - 1`}</M> and{" "}
-              <M>{r`\lambda`}</M>.</> },
-            { math: r`E[X^2] = \operatorname{Var}(X) + E[X]^2 = 6 + 36 = 42`, why: <>Mean and variance are both 6.</> },
+          parts={[
+            {
+              title: <>Find the rate</>,
+              steps: [
+                { do: <>Each bar is the one before it, times <M>{r`\tfrac{\lambda}{k}`}</M>. For <M>{r`k = 3`}</M> that says</>, math: r`P(X = 3) = P(X = 2) \cdot \frac{\lambda}{3}` },
+                { do: <>You know that the third bar is twice the second. So the factor is 2.</>, math: r`\frac{\lambda}{3} = 2 \;\Rightarrow\; \lambda = 6` },
+              ],
+              so: <><M>{r`\lambda = 6`}</M></>,
+            },
+            {
+              title: <>The most likely values</>,
+              steps: [
+                { do: <>The bars grow as long as the factor <M>{r`\tfrac6k`}</M> is above 1. From 5 to 6 the factor is exactly 1.</>, math: r`P(X = 6) = P(X = 5) \cdot \frac66` },
+              ],
+              so: <>5 and 6 are equally likely</>,
+            },
+            {
+              title: <>The mean of the square</>,
+              steps: [
+                { do: <>For a Poisson variable, mean and variance are both <M>{r`\lambda = 6`}</M>. And the variance is <M>{r`E[X^2] - E[X]^2`}</M>, so turn that round.</>, math: r`E[X^2] = \operatorname{Var}(X) + E[X]^2 = 6 + 6^2 = 42` },
+              ],
+              so: <>42</>,
+            },
           ]}
           answer={<><M>{r`\lambda = 6`}</M>, with the peak at 5 and 6, and <M>{r`E[X^2] = 42`}</M>.</>}
           check={<><M>{r`\tfrac{6^3}{3!} = 36`}</M> and <M>{r`\tfrac{6^2}{2!} = 18`}</M>. Twice as much, as asked.</>}
@@ -235,23 +306,28 @@ export default function PoissonPage() {
   );
 }
 
-const codePoisson = `def binom(n, p, k):
+const codePoisson = `def binomial(n, p, k):
+    "chance of exactly k successes in n tries"
     return math.comb(n, k) * p**k * (1 - p)**(n - k)
 
 def poisson(rate, k):
+    "chance of exactly k events when the average is rate"
     return math.exp(-rate) * rate**k / math.factorial(k)
 
-print("calls in the hour ", *[f"{k:7}" for k in range(5)])
-for slots in (6, 60, 3600):
-    print(f"{slots:5} slots       ", *[f"{binom(slots, 3 / slots, k):7.4f}" for k in range(5)])
-print("Poisson, rate 3   ", *[f"{poisson(3, k):7.4f}" for k in range(5)])
+for slots in [6, 60, 3600]:
+    chances = [round(binomial(slots, 3 / slots, k), 4) for k in range(5)]
+    print(slots, "slots:", chances)
 
-exact, quick = (sum(f(k) for k in (0, 1)) for f in (lambda k: binom(250, 0.004, k), lambda k: poisson(1, k)))
-print(f"at most one faulty chip in 250:  exact {exact:.4f}   Poisson {quick:.4f}")`;
+chances = [round(poisson(3, k), 4) for k in range(5)]
+print("Poisson: ", chances)
 
-const outPoisson = `calls in the hour        0       1       2       3       4
-    6 slots         0.0156  0.0938  0.2344  0.3125  0.2344
-   60 slots         0.0461  0.1455  0.2259  0.2298  0.1724
- 3600 slots         0.0497  0.1493  0.2241  0.2241  0.1681
-Poisson, rate 3     0.0498  0.1494  0.2240  0.2240  0.1680
-at most one faulty chip in 250:  exact 0.7358   Poisson 0.7358`;
+# at most one faulty chip among 250: none, or exactly one
+exact = binomial(250, 0.004, 0) + binomial(250, 0.004, 1)
+quick = poisson(1, 0) + poisson(1, 1)
+print("at most one faulty chip: exact", round(exact, 4), " Poisson", round(quick, 4))`;
+
+const outPoisson = `6 slots: [0.0156, 0.0938, 0.2344, 0.3125, 0.2344]
+60 slots: [0.0461, 0.1455, 0.2259, 0.2298, 0.1724]
+3600 slots: [0.0497, 0.1493, 0.2241, 0.2241, 0.1681]
+Poisson:  [0.0498, 0.1494, 0.224, 0.224, 0.168]
+at most one faulty chip: exact 0.7358  Poisson 0.7358`;

@@ -36,12 +36,12 @@ function load(file) {
 const draw = (e) => (e == null || typeof e === "boolean" ? "" : Array.isArray(e) ? e.map(draw).join("") : typeof e !== "object" ? String(e)
   : typeof e.t === "function" ? draw(e.t(e.p || {})) : draw(e.p && e.p.children) + (["div", "p", "button", "td", "text", "label", "span"].includes(e.t) ? " " : ""));
 const file = (n) => path.join(ROOT, "src/components/labs", n + ".tsx");
-const lab = (n, state = {}) => { over = state; at = 0; return draw(load(file(n))[n]({})).replace(/\s+/g, " ").replace(/−/g, "-"); };
+const lab = (n, state = {}, props = {}) => { over = state; at = 0; return draw(load(file(n))[n](props)).replace(/\s+/g, " ").replace(/−/g, "-"); };
 const all = (n) => load(file(n)).__all, lib = (n) => load(path.join(ROOT, "src/lib", n + ".ts"));
 
 let bad = 0, count = 0;
 /** the lab, in this state, shows this text */
-const shows = (n, state, want) => { count++; const t = lab(n, state); if (!(want instanceof RegExp ? want.test(t) : t.includes(want))) { bad++; console.log(`${n} ${JSON.stringify(state)}: no longer shows ${want}\n    ${t.slice(0, 400)}`); } };
+const shows = (n, state, want, props) => { count++; const t = lab(n, state, props); if (!(want instanceof RegExp ? want.test(t) : t.includes(want))) { bad++; console.log(`${n} ${JSON.stringify(state)}: no longer shows ${want}\n    ${t.slice(0, 400)}`); } };
 const near = (what, got, want, by = 0.006) => { count++; if (!(Math.abs(got - want) <= by)) { bad++; console.log(`${what}: ${got}, the page says ${want}`); } };
 const yes = (what, ok) => { count++; if (!ok) { bad++; console.log(`${what}: no longer true`); } };
 
@@ -107,6 +107,56 @@ shows("SVRTubeLab", { 0: 0.02 }, /13 of 22 slope of this line 0\.39 least-square
 for (let v = 10; v <= 85; v += 5) { const m = lab("NuSvrLab", { 0: true, 1: v / 100 }).match(/support-vector fraction (\S+) error fraction \(out of tube\) (\S+) ε it solved for (\S+)/); yes(`ν-SVR: the promise at ${v / 100}`, +m[2] <= v / 100 + 0.006 && v / 100 <= +m[1] + 0.006); }
 // the solver must have finished, for every setting the three SVR labs can reach
 { const { fitSvr } = lib("svr"), d = all("SVRKnobsLab").DATA; let worst = 0; for (const C of [0.05, 1, 100]) for (const g of [4, 12, 30, 80]) for (let e = 0; e <= 24; e++) worst = Math.max(worst, fitSvr(d.map((p) => d.map((q) => Math.exp(-g * (p.x - q.x) ** 2) + 1)), d.map((p) => p.y), C, e / 100).gap); yes(`SVR solver: largest duality gap ${worst.toExponential(1)}`, worst < 1e-3); }
+
+// ---- math foundations: the sheet of two vectors
+{ const g = all("SpanPlaneLab"), see = (t) => g.eyeOf(t, g.TILT).see;
+  // the narrow side of 200 mixes on the screen, in pixels
+  const thin = (k, t) => { const P = g.AMOUNTS.map(([a, b]) => see(t)(g.mix(g.VS[k], a, b))), m = [0, 1].map((i) => P.reduce((s, p) => s + p[i], 0) / P.length); let a = 0, b = 0, c = 0; for (const [x, y] of P) { a += (x - m[0]) ** 2; b += (x - m[0]) * (y - m[1]); c += (y - m[1]) ** 2; } return Math.sqrt(Math.max(0, (a + c) / 2 - Math.hypot((a - c) / 2, b)) / P.length); };
+  const turns = Array.from({ length: 72 }, (_, i) => i * 5);
+  for (const k of ["own", "inside"]) yes(`sheet: ${k} is one thin line at 120 and 330 only`, turns.filter((t) => thin(k, t) < 0.5).join() === "120,330");
+  yes("sheet: v on the line of u stays a line from every side", turns.every((t) => thin("line", t) < 0.5));
+  const n = g.cross(g.U, g.VS.own); yes("sheet: (1, -1, 0) gives the same sheet", g.cross(n, g.cross(g.U, g.VS.inside)).every((x) => Math.abs(x) < 1e-9));
+  yes("sheet: x + y - z is 0 for every mix", g.AMOUNTS.every(([a, b]) => { const [x, y, z] = g.mix(g.VS.own, a, b); return Math.abs(x + y - z) < 1e-9; }));
+  shows("SpanPlaneLab", {}, "= (1, 1, 2)");
+  // the normal: 0 with every mix, 90 degrees on the screen when you look along the plane, and the angles to the axes
+  const axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], want = { sheet: "55,55,125", leaning: "58,37,74", floor: "90,90,0" };
+  for (const [k, [u, v, m]] of Object.entries(g.PLANES)) {
+    yes(`normal: ${k} has dot product 0 with every mix`, g.AMOUNTS.every(([a, b]) => Math.abs(g.dot(m, g.mix(v, a, b, u))) < 1e-9));
+    yes(`normal: ${k} makes ${want[k]} degrees with the axes`, axes.map((e) => g.angle(m, e)).join() === want[k]);
+    // the outline: every corner on the plane and on the box, and nothing of the plane left outside it
+    { const ring = g.cut(m), side = (p, q, r) => g.dot(m, g.cross(q.map((x, i) => x - p[i]), r.map((x, i) => x - p[i])));
+      yes(`normal: ${k} outline lies on the plane and the box`, ring.every((p) => Math.abs(g.dot(p, m)) < 1e-9 && Math.abs(Math.max(...p.map(Math.abs)) - 3) < 1e-9));
+      const ways = Array.from({ length: 72 }, (_, i) => { const t = (i * Math.PI) / 36, q = g.mix(v, Math.cos(t), Math.sin(t), u), f = 3 / Math.max(...q.map(Math.abs)); return q.map((x) => x * f); });
+      yes(`normal: ${k} outline holds the whole plane`, ways.every((r) => { const s = ring.map((p, i) => side(p, ring[(i + 1) % ring.length], r)); return s.every((x) => x > -1e-6) || s.every((x) => x < 1e-6); })); }
+    const there = g.along(m);
+    for (const t of there.turns.length ? there.turns : [25, 200]) {
+      const eye = g.eyeOf(t, there.tilt).see, [x0, y0] = eye([0, 0, 0]), way = (q) => { const [x, y] = eye(q); return Math.atan2(y - y0, x - x0); };
+      const flat = g.AMOUNTS.map(([a, b]) => g.mix(v, a, b, u)).filter((q) => Math.hypot(eye(q)[0] - x0, eye(q)[1] - y0) > 25);
+      yes(`normal: ${k} seen along the plane at ${t} is at 90 degrees on the screen`, flat.length > 50 && flat.every((q) => Math.abs(Math.cos(way(q) - way(m))) < 0.02));
+    }
+    // every name stays clear of the others, all the way round
+    let worst = 99;
+    for (let t = 0; t < 360; t += 5) for (const tilt of [5, 20, 45]) for (const [a, b] of [[1, 1], [-1, 1], [0, 0], [1, -0.5], [0.5, 1]]) {
+      const names = g.placeNames(g.eyeOf(t, tilt).see, v, g.mix(v, a, b, u), u, m);
+      names.forEach(([, p], i) => names.slice(i + 1).forEach(([, q]) => { worst = Math.min(worst, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+    }
+    yes(`normal: ${k} names at least 15 apart (${worst.toFixed(1)})`, worst >= 15);
+  }
+  shows("SpanPlaneLab", {}, "1·1 + 1·1 - 1·2 = 0, so the angle is 90°", { normal: true }); }
+
+// the slope graph: sin gives cos, e^x gives itself, |x| jumps from -1 to 1, and a step of 1 draws the curve half a step too far left
+{ const g = all("SlopeTraceLab"), xs = Array.from({ length: 121 }, (_, i) => -3 + i * 0.05), far = (f, h, want) => Math.max(...xs.map((x) => Math.abs(g.rate(f, x, h) - want(x))));
+  yes("slopes of sin draw cos", far(Math.sin, 0.001, Math.cos) < 0.001); yes("slopes of e^x draw e^x", far(Math.exp, 0.001, Math.exp) < 0.02);
+  yes("slopes of |x| are -1 and 1", g.rate(Math.abs, -0.5, 0.001) === -1 || Math.abs(g.rate(Math.abs, -0.5, 0.001) + 1) < 1e-9); yes("and jump at 0", Math.abs(g.rate(Math.abs, 0, 0.001) - 1) < 1e-9);
+  const off = (d) => far(Math.sin, 1, (x) => Math.cos(x + d)); yes("a step of 1 shifts the curve by a half", off(0.5) < 0.05 && off(0.5) < off(0.4) && off(0.5) < off(0.6)); }
+// sin(3x): 3 times nearly 1 at 0, 3 times nearly 0 near 0.52, and the two stretches always multiply to the third
+{ const g = all("NudgeChainLab"), p = g.PAIRS[0], len = (q, x, d) => g.pass(q, x, d).map(([a, b]) => b - a);
+  const [a, b, c] = len(p, 0, 0.01); near("sin(3x) at 0, first step", b / a, 3, 1e-6); near("sin(3x) at 0, second step", c / b, 1, 0.001);
+  const [d, e, f] = len(p, Math.PI / 6, 0.01); near("sin(3x) near 0.52, first step", e / d, 3, 1e-6); near("sin(3x) near 0.52, both", f / d, 0, 0.001);
+  yes("the stretches multiply", g.PAIRS.every((q) => [0.4, 0.1, 0.01].every((n) => { const [u, v, w] = len(q, q.start + 0.3, n); return Math.abs((v / u) * (w / v) - w / u) < 1e-9; }))); }
+// the sum sign: 1, 4, 9, 16 for the odd numbers, half of n by n + 1 for the staircase, and 3 once in every step
+{ const g = all("SumSignLab"); yes("odd sums are the squares", [1, 2, 3, 4, 5, 6, 7, 8].every((n) => g.sumOf("odd", 1, n) === n * n));
+  yes("the staircase is half of n by n + 1", [1, 2, 3, 4, 5, 6, 7, 8].every((n) => g.sumOf("i", 1, n) === (n * (n + 1)) / 2)); yes("ten 3s make 30", g.sumOf("3", 1, 10) === 30); }
 
 console.log(bad ? `${bad} of ${count} checks failed` : `clean: ${count} numbers in the labs' lines still hold`);
 process.exit(bad ? 1 : 0);

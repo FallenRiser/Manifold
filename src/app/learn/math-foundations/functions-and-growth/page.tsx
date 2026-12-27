@@ -112,6 +112,9 @@ export default function FunctionsPage() {
             <M>f</M> is <M>{r`1/(2x)`}</M>. And you can&rsquo;t undo <M>{r`x^2`}</M> on all numbers, since 3 and −3 both give 9. Keep only <M>{r`x \ge 0`}</M> and you can.
           </p>
         </Callout>
+        <p>
+          When does <M>{r`2^x`}</M> overtake a power of <M>{r`x`}</M> for good? The program starts at 10 and walks up until it does. Then it does the same for a tiny power against the log.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeRace} />
         <CodeOutput>{outRace}</CodeOutput>
         <p>The last line sets a log against a tiny power. The power does win, but only at a number with 282 digits. &ldquo;In the long run&rdquo; can be very
@@ -128,10 +131,25 @@ export default function FunctionsPage() {
             there?</>}
           read={<>One even root and one log. Each has a single condition.</>}
           plan={<>Under the root: at least 0. Inside the log: above 0. Factor to see the signs.</>}
-          steps={[
-            { math: r`9 - x^2 \ge 0 \iff -3 \le x \le 3`, why: <>The ends are allowed, since <M>{r`\sqrt0 = 0`}</M>.</> },
-            { math: r`(x - 1)(x - 3) > 0 \iff x < 1 \text{ or } x > 3`, why: <>Positive when both brackets have the same sign.</> },
-            { math: r`0,\ 4,\ 5 \quad\Rightarrow\quad 3 \text{ of them}`, why: <>1 and 3 are out, because a log of 0 doesn&rsquo;t exist.</> },
+          parts={[
+            {
+              title: <>Where the root is defined</>,
+              steps: [
+                { do: <>Under a square root you need at least 0.</>, math: r`9 - x^2 \ge 0` },
+                { do: <>Move the <M>{r`x^2`}</M> to the other side.</>, math: r`x^2 \le 9 \;\Rightarrow\; -3 \le x \le 3`, why: <>Both ends are allowed, because <M>{r`\sqrt0 = 0`}</M> exists.</> },
+              ],
+              so: <>From −3 to 3</>,
+            },
+            {
+              title: <>Where the log is defined</>,
+              steps: [
+                { do: <>A log needs something above 0.</>, math: r`x^2 - 4x + 3 > 0` },
+                { do: <>Factor it. Which two numbers have the sum 4 and the product 3? That’s 1 and 3.</>, math: r`(x - 1)(x - 3) > 0` },
+                { do: <>A product is positive when both brackets have the same sign. Both are positive for <M>{r`x > 3`}</M>, and both are negative for <M>{r`x < 1`}</M>.</> },
+                { do: <>Go through the whole numbers from 0 to 5. 0 is below 1, so it’s in. 1 and 3 make it exactly 0, so they’re out. 2 lies between them, so it’s out. 4 and 5 are above 3, so they’re in.</> },
+              ],
+              so: <>Three of them: 0, 4 and 5</>,
+            },
           ]}
           answer={<>−3 and 3, and three whole numbers: 0, 4 and 5.</>}
           check={<>At <M>{r`x = 2`}</M> the inside is <M>{r`4 - 8 + 3 = -1`}</M>, so 2 really is out.</>}
@@ -147,8 +165,13 @@ export default function FunctionsPage() {
           read={<>The second question is about the range, and the inverse will show it.</>}
           plan={<>Get every <M>x</M> on one side.</>}
           steps={[
-            { math: r`y(x - 1) = 2x + 3 \;\Rightarrow\; x(y - 2) = y + 3`, why: <>Multiply out and collect <M>x</M>.</> },
-            { math: r`f^{-1}(y) = \frac{y + 3}{y - 2}, \qquad f^{-1}(4) = \frac72`, why: <>Works for every <M>y</M> except 2.</> },
+            { do: <>Call the output <M>{r`y`}</M>, and solve for <M>{r`x`}</M>.</>, math: r`y = \frac{2x + 3}{x - 1}` },
+            { do: <>Multiply both sides by <M>{r`x - 1`}</M>.</>, math: r`y(x - 1) = 2x + 3` },
+            { do: <>Multiply out.</>, math: r`yx - y = 2x + 3` },
+            { do: <>Bring everything with <M>{r`x`}</M> to the left, and the rest to the right.</>, math: r`yx - 2x = y + 3` },
+            { do: <>Take out the <M>{r`x`}</M>, and divide.</>, math: r`x(y - 2) = y + 3 \;\Rightarrow\; x = \frac{y + 3}{y - 2}` },
+            { do: <>That’s the inverse. Put in <M>{r`y = 4`}</M>.</>, math: r`f^{-1}(4) = \frac{4 + 3}{4 - 2} = \frac72` },
+            { do: <>For which <M>{r`y`}</M> does it fail? When you’d divide by 0, so for <M>{r`y = 2`}</M>. No <M>{r`x`}</M> leads there.</> },
           ]}
           answer={<><M>{r`\tfrac72`}</M>, and <M>f</M> never gives 2.</>}
           check={<><M>{r`f(3.5) = 10/2.5 = 4`}</M>. And for huge <M>x</M> the function creeps up to <M>{r`2x/x = 2`}</M> without reaching it.</>}
@@ -163,9 +186,23 @@ export default function FunctionsPage() {
           given={<>A quantity grows by 8% a year. After how many years has it doubled (three decimal places)? After how many is it ten times as large (two decimal places)?</>}
           read={<>The unknown is in the exponent.</>}
           plan={<>Take logs on both sides of <M>{r`1.08^t = 2`}</M>.</>}
-          steps={[
-            { math: r`t \ln 1.08 = \ln 2 \;\Rightarrow\; t = \frac{0.69315}{0.07696} = 9.006`, why: <>The starting amount cancels.</> },
-            { math: r`t = \frac{\ln 10}{\ln 1.08} = \frac{2.30259}{0.07696} = 29.92`, why: <>The same with 10.</> },
+          parts={[
+            {
+              title: <>Until it has doubled</>,
+              steps: [
+                { do: <>After <M>{r`t`}</M> years the starting amount has been multiplied by <M>{r`1.08^t`}</M>. You want that to be 2.</>, math: r`1.08^t = 2` },
+                { do: <>The unknown is in the exponent. Take the log, and it comes down.</>, math: r`t\ln 1.08 = \ln 2` },
+                { do: <>Divide.</>, math: r`t = \frac{\ln 2}{\ln 1.08} = \frac{0.693147}{0.076961} = 9.006` },
+              ],
+              so: <>9.006 years</>,
+            },
+            {
+              title: <>Until it’s ten times as large</>,
+              steps: [
+                { do: <>The same, with 10 in place of 2.</>, math: r`t = \frac{\ln 10}{\ln 1.08} = \frac{2.302585}{0.076961} = 29.92` },
+              ],
+              so: <>29.92 years</>,
+            },
           ]}
           answer={<>9.006 years and 29.92 years.</>}
           check={<>Three doublings make 8 times and four make 16, so ten times lies between 27 and 36 years.</>}
@@ -181,10 +218,25 @@ export default function FunctionsPage() {
             <M>{r`p(2) = -3`}</M>. Find <M>{r`p(-2)`}</M>.</>}
           read={<>You can&rsquo;t find <M>{r`a, b, c`}</M>, and you don&rsquo;t need to.</>}
           plan={<>Look at which parts change sign when <M>x</M> does.</>}
-          steps={[
-            { math: r`g(-3) = -4 \;\Rightarrow\; h(-3) = 16 - 4 = 12`, why: <>The square forgets the sign.</> },
-            { math: r`p(2) = O + 5 = -3 \;\Rightarrow\; O = -8`, why: <><M>O</M> is the odd part at 2.</> },
-            { math: r`p(-2) = -O + 5 = 13`, why: <>Only the 5 stays as it was.</> },
+          parts={[
+            {
+              title: <>h at −3</>,
+              steps: [
+                { do: <><M>{r`g`}</M> is odd, so the other side has the same value with a minus.</>, math: r`g(-3) = -g(3) = -4` },
+                { do: <>Put it into <M>{r`h(x) = g(x)^2 + g(x)`}</M>.</>, math: r`h(-3) = (-4)^2 + (-4) = 16 - 4 = 12` },
+              ],
+              so: <>12</>,
+            },
+            {
+              title: <>p at −2</>,
+              steps: [
+                { do: <>Split <M>{r`p`}</M> into the part with odd powers and the rest. The rest is only the 5.</>, math: r`p(x) = \underbrace{ax^5 + bx^3 + cx}_{O(x)} + 5` },
+                { do: <>Use what you know at 2.</>, math: r`O(2) + 5 = -3 \;\Rightarrow\; O(2) = -8` },
+                { do: <><M>{r`O`}</M> has only odd powers, so it changes its sign when <M>{r`x`}</M> does.</>, math: r`O(-2) = 8` },
+                { do: <>The 5 stays as it is.</>, math: r`p(-2) = 8 + 5 = 13` },
+              ],
+              so: <>13</>,
+            },
           ]}
           answer={<>12 and 13.</>}
           check={<><M>{r`p(2) + p(-2) = 10`}</M>, twice the even part.</>}
@@ -225,23 +277,26 @@ export default function FunctionsPage() {
   );
 }
 
-const codeRace = `def first_lead(k, start=10):
-    "the first whole x from start on where 2^x is ahead of x^k"
-    x = start
-    while 2**x <= x**k:
-        x += 1
+const codeRace = `def overtakes_at(power):
+    "the first whole x from 10 on where 2^x is ahead of x^power"
+    x = 10
+    while 2**x <= x**power:
+        x = x + 1
     return x
 
-for k in (3, 10, 20, 100):
-    print(f"2^x passes x^{k:<3} at x =", first_lead(k))
+for power in [3, 10, 20, 100]:
+    print("2^x passes x to the power", power, "at x =", overtakes_at(power))
 
-t = 100.0                                 # t stands for ln x, so that the numbers stay small
-while math.exp(0.01 * t) < t:             # x^0.01 is e^(0.01 t), and ln x is t
-    t += 0.1
-print("x^0.01 passes ln x at about x = 10^" + str(round(t / math.log(10))))`;
+# x^0.01 against ln x. The x gets far too large to write down,
+# so go up in t = ln x instead. Then x^0.01 is e^(0.01 t).
+t = 100
+while math.exp(0.01 * t) < t:
+    t = t + 0.1
+digits = t / math.log(10)
+print("x^0.01 passes ln x at about x = 10 to the power", round(digits))`;
 
-const outRace = `2^x passes x^3   at x = 10
-2^x passes x^10  at x = 59
-2^x passes x^20  at x = 144
-2^x passes x^100 at x = 997
-x^0.01 passes ln x at about x = 10^281`;
+const outRace = `2^x passes x to the power 3 at x = 10
+2^x passes x to the power 10 at x = 59
+2^x passes x to the power 20 at x = 144
+2^x passes x to the power 100 at x = 997
+x^0.01 passes ln x at about x = 10 to the power 281`;

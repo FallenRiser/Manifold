@@ -134,9 +134,10 @@ export default function HeapsPage() {
           read={<>One new item at the end, then swaps up a single path.</>}
           plan={<>Write 4 at index 7. The path up is 7, 3, 1, 0. Compare with each parent and stop at the first one that isn&rsquo;t larger.</>}
           steps={[
-            { why: <>Index 7 against index 3: 4 is smaller than 12, so swap.</> },
-            { why: <>Index 3 against index 1: 4 is smaller than 8, so swap.</> },
-            { why: <>Index 1 against index 0: 4 isn&rsquo;t smaller than 3. Stop.</> },
+            { do: <>Write the 4 at the end. That’s index 7.</>, why: <><Snippet>{"[3, 8, 5, 12, 10, 9, 6, 4]"}</Snippet></> },
+            { do: <>The parent of index <M>{r`i`}</M> is <M>{r`(i - 1) \mathbin{//} 2`}</M>. For 7 that’s index 3, with a 12. 4 is smaller, so the two change places.</>, why: <><Snippet>{"[3, 8, 5, 4, 10, 9, 6, 12]"}</Snippet></> },
+            { do: <>Now 4 is at index 3. Its parent is index 1, with an 8. 4 is smaller, so they change places.</>, why: <><Snippet>{"[3, 4, 5, 8, 10, 9, 6, 12]"}</Snippet></> },
+            { do: <>Now 4 is at index 1. Its parent is index 0, with a 3. 4 isn’t smaller, so it stays.</> },
           ]}
           answer={<><code>[3, 4, 5, 8, 10, 9, 6, 12]</code></>}
           check={<>Only indices 1, 3 and 7 changed, which is exactly the path. The right side, <code>5, 9, 6</code>, can&rsquo;t have been touched.</>}
@@ -152,9 +153,11 @@ export default function HeapsPage() {
           read={<>2 leaves. The tempting move is to pull a child up into the gap, but that leaves a hole somewhere below.</>}
           plan={<>The shape has to lose its <em>last</em> place. So move the last item, 11, to the top and let it sink.</>}
           steps={[
-            { why: <>11 is over 7 and 4. Swap with the smaller one, 4.</> },
-            { why: <>Now it&rsquo;s over 10 and 5. Swap with 5.</> },
-            { why: <>No children there. Done.</> },
+            { do: <>Read the tree as a list, row by row.</>, why: <><Snippet>{"[2, 7, 4, 9, 8, 10, 5, 12, 11]"}</Snippet></> },
+            { do: <>Take out the 2, and move the last item to the top.</>, why: <><Snippet>{"[11, 7, 4, 9, 8, 10, 5, 12]"}</Snippet></> },
+            { do: <>The children of 11 are 7 and 4. Swap it with the smaller one, 4.</>, why: <><Snippet>{"[4, 7, 11, 9, 8, 10, 5, 12]"}</Snippet></> },
+            { do: <>Now the children of 11 are 10 and 5. Swap it with 5.</>, why: <><Snippet>{"[4, 7, 5, 9, 8, 10, 11, 12]"}</Snippet></> },
+            { do: <>11 has no children there. Done.</> },
           ]}
           answer={<><code>[4, 7, 5, 9, 8, 10, 11, 12]</code></>}
           check={<>The top is 4, which was the second smallest and a child of the old top. The left side only lost its last leaf, 11.</>}
@@ -170,9 +173,11 @@ export default function HeapsPage() {
           read={<><code>down</code> sinks the item at index <code>i</code> and returns the number of swaps. The loop runs it for indices 2, 1, 0.</>}
           plan={<>Draw the seven numbers as a tree and repair it from the lowest parents up. Each repair finds two finished heaps below it.</>}
           steps={[
-            { why: <>Index 2: 7 over 2 and 8. Swap with 2. One swap.</> },
-            { why: <>Index 1: 6 over 3 and 5. Swap with 3. One swap.</> },
-            { why: <>Index 0: 9 over 3 and 2. Swap with 2. Now 9 is over 7 and 8. Swap with 7. Two swaps.</> },
+            { do: <>The loop goes through the indices 2, 1 and 0. For each, <code>down</code> lets the item sink until no child is smaller. Start with</>, why: <><Snippet>{"[9, 6, 7, 3, 5, 2, 8]"}</Snippet></> },
+            { do: <><strong>Index 2</strong> holds 7. Its children are 2 and 8. Swap with the smaller one, 2.</>, why: <><Snippet>{"[9, 6, 2, 3, 5, 7, 8]     # 1 swap"}</Snippet></> },
+            { do: <><strong>Index 1</strong> holds 6. Its children are 3 and 5. Swap with 3.</>, why: <><Snippet>{"[9, 3, 2, 6, 5, 7, 8]     # 2 swaps"}</Snippet></> },
+            { do: <><strong>Index 0</strong> holds 9. Its children are 3 and 2. Swap with 2.</>, why: <><Snippet>{"[2, 3, 9, 6, 5, 7, 8]     # 3 swaps"}</Snippet></> },
+            { do: <>The 9 can sink further. Its children are now 7 and 8. Swap with 7.</>, why: <><Snippet>{"[2, 3, 7, 6, 5, 9, 8]     # 4 swaps"}</Snippet></> },
           ]}
           answer={<>4 swaps, and the list is <code>[2, 3, 7, 6, 5, 9, 8]</code>.</>}
           check={<>Seven items have heights 2, 1, 1, 0, 0, 0, 0, which add to 4. So this is the most swaps that building with seven items can take.</>}
@@ -187,11 +192,24 @@ export default function HeapsPage() {
           given={<>A min-heap holds 15 different numbers, so four full levels. In how many places could the third smallest be? And the largest?</>}
           read={<>It isn&rsquo;t about one heap. It asks which places are possible across all of them.</>}
           plan={<>A number has only smaller ones above it. So the third smallest can have at most two above, and the largest can have none below.</>}
-          steps={[
-            { math: r`\text{one level down: } 2, \qquad \text{two levels down: } 4`, why: <>Not the top, since the smallest is there. Three levels down would need three
-              smaller numbers.</> },
-            { math: r`2 + 4 = 6`, why: <>And each of these really happens. Put the two smaller numbers above it, or one above and one beside.</> },
-            { math: r`\text{the largest: } 8 \text{ places}`, why: <>Every item without children, the whole bottom level.</> },
+          parts={[
+            {
+              title: <>The third smallest</>,
+              steps: [
+                { do: <>Every number above it is smaller. There are only two smaller numbers, so at most two may stand above it.</> },
+                { do: <>It can’t be at the top, since the smallest is there. One step down there are 2 places, with one number above. Two steps down there are 4 places, with two numbers above.</> },
+                { do: <>Three steps down, three numbers would stand above it. That’s too many.</>, math: r`2 + 4 = 6` },
+              ],
+              so: <>6 places</>,
+            },
+            {
+              title: <>The largest</>,
+              steps: [
+                { do: <>Below it there can’t be anything, because everything below is larger. So it’s in a place without children.</> },
+                { do: <>With four full levels, these are the places of the last level.</>, math: r`2^3 = 8` },
+              ],
+              so: <>8 places</>,
+            },
           ]}
           answer={<>6 places for the third smallest, 8 for the largest.</>}
           check={<>Try the second smallest: at most one above it, so 2 places. The top&rsquo;s two children, as expected.</>}

@@ -4,20 +4,24 @@ import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { LabFrame } from "@/components/LabFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
-import { GradientTangentLab } from "@/components/labs/GradientTangentLab";
+import { FastRoute } from "@/components/FastRoute";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Quiz } from "@/components/Quiz";
 import { Worked } from "@/components/Worked";
 import { Practice } from "@/components/Practice";
+import { SlopeTraceLab } from "@/components/labs/SlopeTraceLab";
 import { CALCULUS_SETUP } from "@/lib/runtimeSetup";
 import { DERIVATIVE_PROBLEMS } from "@/content/math/derivatives";
 
 export const metadata = {
   title: "Derivatives: the rate of change — Manifold",
   description:
-    "The derivative is the slope of a function at a point, and it is the only signal a learning algorithm ever follows. This page builds it from the difference quotient, watches the limit converge numerically, shows what the sign and a zero actually mean (and what a zero does not mean), and takes it to the one place it is going: setting a derivative to zero to find a best fit. Four worked examples in full, then thirteen problems with complete solutions, in three bands.",
+    "How fast is something changing right now? The slope as a limit, every slope worth knowing by heart, the sum, product and quotient rules with their reasons, and tangent lines. A lab that draws the slopes of a curve, four worked examples and a graded problem set.",
 };
 
 const LIME = "var(--c-fundamentals)";
 const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
+const r = String.raw;
 
 export default function DerivativesPage() {
   return (
@@ -25,508 +29,382 @@ export default function DerivativesPage() {
       <LessonHeader
         chips={["Calculus & optimisation", "Core idea"]}
         title={<>Derivatives: the rate of change</>}
-        intro={<>Training a model means improving it a little at a time, and to know <em>which way</em> is better you
-          need the slope of the error — how it changes when you nudge one parameter. That slope is the derivative. It
-          is the compass every learning algorithm on this site steers by, it is the reason &ldquo;set the derivative to
-          zero&rdquo; finds a line of best fit, and it is worth being able to compute rather than merely recognise.</>}
+        intro={<>Your car says 72 km/h right now. But speed is distance divided by time, and &ldquo;right now&rdquo; takes no time at all. So what does that number mean?</>}
       />
 
       <div className="lesson">
-        <h2>Rise over run, with the run shrinking</h2>
+        <h2>Speed at one moment</h2>
         <p>
-          Start with something you can already do. Between two points on a curve, the average rate of change is the
-          rise divided by the run — the slope of the straight line joining them, called a <strong>secant</strong>. If
-          one point is at <M>x</M> and the other is <M>h</M> further along, that is
-        </p>
-        <MathBlock>{String.raw`\frac{f(x+h) - f(x)}{h}.`}</MathBlock>
-        <p>
-          This is an honest answer to &ldquo;how fast is <M>f</M> changing?&rdquo;, but it is an answer about an{" "}
-          <em>interval</em>, not about a point. Over a wide interval it can be badly wrong about what is happening at
-          either end. The fix is the obvious one: shrink the run. Push <M>h</M> toward zero and ask what the quotient
-          settles on. That limit, when it exists, is the <strong>derivative</strong>:
-        </p>
-        <MathBlock>{String.raw`f'(x) \;=\; \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.`}</MathBlock>
-        <p>
-          The care in that sentence is not decoration. You cannot simply put <M>{String.raw`h = 0`}</M> — the
-          expression becomes <M>{String.raw`0/0`}</M>, which is not a number. The whole craft of computing a
-          derivative from the definition is rearranging the quotient until the <M>h</M> in the denominator
-          cancels against an <M>h</M> in the numerator, and only <em>then</em> letting <M>h</M> go. Every worked
-          example below does that one thing.
-        </p>
-
-        <h2>Watch it converge</h2>
-        <p>
-          A limit is a claim about what happens eventually, which is exactly the kind of claim worth checking
-          numerically before trusting. Take <M>{String.raw`f(x) = 3x^2 - 5x + 2`}</M> at{" "}
-          <M>{String.raw`x = 2`}</M> — the first worked example below — and shrink <M>h</M> by powers of ten. Beside
-          it, run the same quotient on <M>{String.raw`|x-2|`}</M>, which has a corner at exactly that point.
-        </p>
-
-        <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeLimit} />
-        <CodeOutput>{outLimit}</CodeOutput>
-
-        <p>
-          The left column closes in on <strong>7</strong> from above and from below, and it does so at a steady rate —
-          halve <M>h</M> and the error halves. That is the derivative existing, in front of you. The right column does
-          nothing of the kind: it is <M>{String.raw`+1`}</M> from the right and <M>{String.raw`-1`}</M> from the left,
-          forever, no matter how small <M>h</M> gets. There is no single number for the quotient to settle on, so{" "}
-          <M>{String.raw`|x-2|`}</M> has no derivative at 2. Hold on to that column; it comes back three times on this
-          page and it is the reason the{" "}
-          <Link href="/learn/math-foundations/subgradients" style={link}>subgradient</Link> page exists at all.
-        </p>
-
-        <LabFrame
-          accent={LIME}
-          tryThis={<>Drag the ball along the curve and read the slope of the tangent. Where is the slope zero? Where is
-            it steepest? Then use &ldquo;step downhill&rdquo; to walk toward the bottom.</>}
-          insight={<>The tangent&rsquo;s slope <em>is</em> the derivative — steep where the curve turns hard, zero at
-            the valley floor. Stepping in the downhill (negative-slope) direction is one-dimensional gradient descent:
-            the entire idea of training, in miniature.</>}
-        >
-          <GradientTangentLab />
-        </LabFrame>
-
-        <h2>What the number tells you</h2>
-        <p>
-          A derivative is a signed quantity and both halves of it carry information.{" "}
-          <strong>Positive</strong> means the function is climbing as <M>x</M> increases;{" "}
-          <strong>negative</strong> means it is falling; and the <em>size</em> says how steeply. That is already
-          enough to train a model: if the loss has positive slope in a parameter, the parameter is too big, so move it
-          down. Take a step against the slope, repeat. That is gradient descent, and nothing else is going on in it.
-        </p>
-        <p>
-          <strong>Zero</strong> is the interesting case, and it is where most of the mistakes live. A zero derivative
-          means the function is momentarily flat — the tangent is horizontal. That happens at the bottom of a valley,
-          which is what you usually want, and it also happens at the top of a hill, and on a plateau that is neither.
-          A point where <M>{String.raw`f'(x) = 0`}</M> is called a <strong>stationary point</strong>, and stationary
-          is all it promises.
-        </p>
-        <Callout color={LIME} title="Zero slope is a shortlist, not an answer">
-          <p>
-            &ldquo;Set the derivative to zero and solve&rdquo; is the single most-used move in this subject, and what
-            it actually produces is a <em>shortlist of candidates</em>. Every interior minimum of a differentiable
-            function is on that list. Not everything on the list is a minimum — <M>{String.raw`f(x)=x^3`}</M> has{" "}
-            <M>{String.raw`f'(0)=0`}</M> and 0 is neither a peak nor a valley — and if the function has a corner, or
-            you are on the boundary of the region you are allowed to search, the minimum may not be on the list at
-            all. Problem 12 in the practice set is a minimum that the equation <M>{String.raw`f'(x)=0`}</M> cannot
-            find, because at the minimum the derivative does not exist.
-          </p>
-          <p style={{ marginBottom: 0 }}>
-            So the honest recipe has three steps: find the stationary points, add the corners and the boundary, and
-            then decide which of the candidates is actually lowest. For the convex losses most of this site uses,
-            steps two and three are free —{" "}
-            <Link href="/learn/math-foundations/convexity" style={link}>convexity</Link> is precisely the property
-            that makes a stationary point automatically the global minimum, which is why it is worth a page of its
-            own.
-          </p>
-        </Callout>
-
-        <h2>The rules, and why they are the rules</h2>
-        <p>
-          Nobody computes derivatives from the definition in practice; they use half a dozen rules, each of which was
-          proved once from the definition and then never again. The four worth knowing cold:
+          A ball rolls down a ramp. After <M>x</M> seconds it has gone <M>{r`x^2`}</M> metres. Between second 3 and second 4 it goes from 9 to 16 metres. That&rsquo;s 7 metres in one second, so its
+          average speed is 7. But it kept getting faster. To find its speed <em>at</em> second 3, look at a shorter stretch, and then at a shorter one still:
         </p>
         <div style={{ overflowX: "auto", margin: "1.2rem 0" }}>
-          <table style={{ borderCollapse: "collapse", fontSize: 14, minWidth: 560 }}>
-            <thead>
-              <tr style={{ borderBottom: "2px solid var(--border-strong)" }}>
-                <th style={th}>Rule</th><th style={th}>Statement</th><th style={th}>Where you meet it</th>
-              </tr>
-            </thead>
+          <table style={{ borderCollapse: "collapse", fontSize: 15.5 }}>
+            <thead><tr>{["from 3 to", "metres", "seconds", "average speed"].map((t) => <th key={t} style={{ ...cell, color: "var(--muted)", fontWeight: 500 }}>{t}</th>)}</tr></thead>
             <tbody>
-              {RULES.map((r, i) => (
-                <tr key={r[0]} style={{ borderBottom: i < RULES.length - 1 ? "1px solid var(--border)" : undefined }}>
-                  <td style={td}>{r[0]}</td>
-                  <td style={{ ...td, fontFamily: "ui-monospace, monospace", fontSize: 12.5 }}><M>{r[1]}</M></td>
-                  <td style={{ ...td, color: "var(--muted)" }}>{r[2]}</td>
-                </tr>
+              {[["4", "7", "1", "7"], ["3.1", "0.61", "0.1", "6.1"], ["3.01", "0.0601", "0.01", "6.01"], ["3.001", "0.006001", "0.001", "6.001"]].map((t) => (
+                <tr key={t[0]} style={line}>{t.map((v, i) => <td key={i} style={{ ...cell, fontVariantNumeric: "tabular-nums", fontWeight: i === 3 ? 700 : undefined }}>{v}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p>The numbers settle on 6. A line of algebra shows why. Call the length of the stretch <M>h</M>:</p>
+        <MathBlock>{r`\frac{(3 + h)^2 - 3^2}{h} = \frac{6h + h^2}{h} = 6 + h.`}</MathBlock>
         <p>
-          Two of those are worth a warning. The <strong>product rule is not</strong>{" "}
-          <M>{String.raw`u'v'`}</M> — the sum rule distributes over its operation and the product rule does not, and
-          assuming otherwise is the most common error in this chapter. And the <strong>power rule</strong> is not a
-          separate fact about each exponent; it is one statement proved once for all <M>n</M>, which the derivation at
-          the bottom of this page does from the definition.
+          As <M>h</M> shrinks, only the 6 is left. That&rsquo;s the speed at second 3. Note the order: divide first, and only then let <M>h</M> go to 0. If you put in{" "}
+          <M>{r`h = 0`}</M> at the start, you get <M>{r`\tfrac00`}</M>, and that says nothing.
         </p>
+        <p>The same steps work for any function <M>f</M> at any place <M>x</M>. The result is its <strong>derivative</strong>:</p>
+        <MathBlock>{r`f'(x) = \lim_{h \to 0}\frac{f(x + h) - f(x)}{h}.`}</MathBlock>
         <p>
-          <M>{String.raw`e^x`}</M> deserves its line. It is the function that is its own derivative, which is why it
-          survives every differentiation you do to it, and that is the reason it turns up in the{" "}
-          <Link href="/learn/logistic-regression/the-sigmoid" style={link}>sigmoid</Link>, in the Gaussian, and in
-          every place on this site where an exponential meets a gradient.
+          In a picture it&rsquo;s the <strong>slope</strong> of the curve: how far it rises for each step to the right, measured over a step so short that the curve looks straight. You&rsquo;ll also
+          see it written as <M>{r`\tfrac{dy}{dx}`}</M> or <M>{r`\tfrac{d}{dx}f(x)`}</M>. All three mean the same.
         </p>
 
-        <h2>Four worked examples</h2>
+        <PredictPrompt
+          accent={LIME}
+          prompt={<>You measure the slope of <M>{r`\sin x`}</M> at every place, and draw the slopes as a curve of their own. Which curve is it?</>}
+          options={["sin x again", "cos x", "−sin x", "A straight line"]}
+          nudge="Locked in. The lab opens on sin x. Slide to the right and look at the lower graph."
+        />
+
+        <LabFrame
+          accent={LIME}
+          tryThis={<>Slide from left to right, and let the lower graph mark the slope at every place. Which curve does it draw for <M>{r`\sin x`}</M>? For <M>{r`e^x`}</M>? For <M>{r`|x|`}</M>? Then set the step
+            to 1, and trace <M>{r`\sin x`}</M> once more.</>}
+          insight={<>The slopes of <M>{r`\sin x`}</M> draw <M>{r`\cos x`}</M>. Those of <M>{r`e^x`}</M> draw <M>{r`e^x`}</M> again. Those of <M>{r`|x|`}</M> jump from −1 to 1, so at 0 there&rsquo;s no slope. And with a
+            step of 1 the curve comes out half a step too far left, because an average belongs to the middle of its stretch.</>}
+        >
+          <SlopeTraceLab />
+        </LabFrame>
+
+        <h2>What the number tells you</h2>
+        <ul>
+          <li><strong>Its sign</strong> says which way the curve goes: plus is up, minus is down (always read from left to right).</li>
+          <li><strong>Its size</strong> says how steep it is. With slope 6, a step of 0.01 changes the height by about 0.06.</li>
+          <li><strong>Zero</strong> means level. That may be a hilltop, a valley, or a ledge in between. How to tell is the subject of <Link href="/learn/math-foundations/maxima-and-minima" style={link}>maxima and minima</Link>.</li>
+        </ul>
         <p>
-          Each of these is done in full, and each one has the same shape: what the problem is asking, which technique
-          to reach for <em>and why that one</em>, the steps, and then an independent way to believe the answer. The
-          plan and the check are the parts worth reading twice. Try each one before opening it — thirty seconds of
-          your own attempt changes what you get from the solution.
+          Close to a place <M>a</M>, the curve nearly is a straight line: the <strong>tangent</strong>. It starts at the height <M>{r`f(a)`}</M> and climbs with the slope{" "}
+          <M>{r`f'(a)`}</M>:
         </p>
+        <MathBlock>{r`f(x) \approx f(a) + f'(a)\,(x - a).`}</MathBlock>
+        <p>
+          That lets you do roots in your head. The slope of <M>{r`\sqrt x`}</M> at 4 is <M>{r`\tfrac14`}</M> (the table below says why). So <M>{r`\sqrt{4.1}`}</M> is about{" "}
+          <M>{r`2 + \tfrac14 \cdot 0.1 = 2.025`}</M>. The calculator says 2.0248.
+        </p>
+
+        <Quiz
+          quick accent={LIME}
+          questions={[
+            { q: <>You know that <M>{r`f(2) = 10`}</M> and <M>{r`f'(2) = -3`}</M>. About how large is <M>{r`f(2.1)`}</M>?</>, options: ["7", "9.7", "10.3", "−0.3"], answer: 1, explain: <>A step of 0.1 times the slope −3 is −0.3. So the height goes from 10 to about 9.7.</> },
+          ]}
+        />
+
+        <h2>The slopes to know by heart</h2>
+        <div style={{ overflowX: "auto", margin: "1.2rem 0" }}>
+          <table style={{ borderCollapse: "collapse", width: "100%", maxWidth: 560, fontSize: 15.5 }}>
+            <thead><tr>{["function", "slope", "for example"].map((t) => <th key={t} style={{ ...cell, color: "var(--muted)", fontWeight: 500 }}>{t}</th>)}</tr></thead>
+            <tbody>
+              {SLOPES.map(([f, d, e]) => <tr key={f} style={line}><td style={cell}><M>{f}</M></td><td style={cell}><M>{d}</M></td><td style={{ ...cell, color: "var(--muted)" }}>{e}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>
+            <strong>Roots and fractions are powers.</strong> <M>{r`\sqrt x = x^{1/2}`}</M> and <M>{r`\tfrac1x = x^{-1}`}</M>. So the first rule gives you both, and you never have to learn them separately.
+          </li>
+          <li>
+            <strong>The power goes down by one,</strong> also when it&rsquo;s negative: from <M>{r`x^{-1}`}</M> to <M>{r`x^{-2}`}</M>.
+          </li>
+          <li>
+            <strong><M>{r`x^2`}</M> and <M>{r`2^x`}</M> are different things.</strong> In the first, <M>x</M> is the base, and the rule for powers works. In the second it&rsquo;s the exponent, and the slope is the
+            function itself times a number.
+          </li>
+          <li>
+            <strong>Angles are in radians.</strong> With degrees, every slope of a sine would come with a factor <M>{r`\tfrac{\pi}{180}`}</M>.
+          </li>
+        </ul>
+
+        <h2>Sums: one term at a time</h2>
+        <p>If two things grow together, their speeds add. And three times as much grows three times as fast:</p>
+        <MathBlock>{r`(u + v)' = u' + v', \qquad (c\,u)' = c\,u'.`}</MathBlock>
+        <p>
+          So <M>{r`(5x^3 + 2\ln x - 4)' = 15x^2 + \tfrac2x`}</M>. The −4 disappears, because moving a graph up or down doesn&rsquo;t tilt it.
+        </p>
+
+        <h2>Products: each part gets its turn</h2>
+        <p>
+          A rectangle has the sides <M>u</M> and <M>v</M>, so its area is <M>{r`uv`}</M>. Now both sides grow a little. The area gains a strip on the right and a strip on top. The small corner is a tiny amount times
+          a tiny amount, and it doesn&rsquo;t matter in the limit:
+        </p>
+        <Strips />
+        <MathBlock>{r`(uv)' = u'v + uv'.`}</MathBlock>
+        <p>
+          For example, <M>{r`(x\sin x)' = 1 \cdot \sin x + x\cos x`}</M>. It&rsquo;s tempting to multiply the two slopes instead. Test that on something you know:{" "}
+          <M>{r`x^2 \cdot x^3 = x^5`}</M> has the slope <M>{r`5x^4`}</M>. The rule gives <M>{r`2x \cdot x^3 + x^2 \cdot 3x^2 = 5x^4`}</M>. Multiplying the slopes gives <M>{r`6x^3`}</M>, and that&rsquo;s wrong.
+        </p>
+
+        <h2>Quotients: top first, then a minus</h2>
+        <MathBlock>{r`\left(\frac uv\right)' = \frac{u'v - uv'}{v^2}.`}</MathBlock>
+        <p>
+          A growing top makes a fraction larger, and a growing bottom makes it smaller. That&rsquo;s why the second part has the minus. With it you get the last line of the table:
+        </p>
+        <MathBlock>{r`(\tan x)' = \left(\frac{\sin x}{\cos x}\right)' = \frac{\cos x \cdot \cos x + \sin x \cdot \sin x}{\cos^2x} = \frac{1}{\cos^2x}.`}</MathBlock>
+        <p>
+          If there&rsquo;s only one term below, don&rsquo;t use the rule at all. Divide: <M>{r`\tfrac{x^3 + 5}{x} = x^2 + 5x^{-1}`}</M>, and the slope is <M>{r`2x - 5x^{-2}`}</M>.
+        </p>
+
+        <Quiz
+          quick accent={LIME}
+          questions={[
+            { q: <>What is the slope of <M>{r`x^3e^x`}</M>?</>, options: [<M key="a">{r`3x^2e^x`}</M>, <M key="b">{r`3x^2e^x + x^3e^x`}</M>, <M key="c">{r`3x^2 + e^x`}</M>], answer: 1, explain: <>Each part gets its turn, and the other one stays. The first answer lets only <M>{r`x^3`}</M> have a turn.</> },
+            { q: <>And of <M>{r`\dfrac{x}{e^x}`}</M>?</>, options: [<M key="a">{r`\dfrac{1}{e^x}`}</M>, <M key="b">{r`\dfrac{x - 1}{e^x}`}</M>, <M key="c">{r`\dfrac{1 - x}{e^x}`}</M>], answer: 2, explain: <><M>{r`\tfrac{1 \cdot e^x - x \cdot e^x}{e^{2x}} = \tfrac{1 - x}{e^x}`}</M>. The second answer starts with the bottom, and that turns the sign round.</> },
+          ]}
+        />
+
+        <Callout color={LIME} title="A curve can refuse to have a slope">
+          <p style={{ marginBottom: 0 }}>
+            At a corner, like that of <M>{r`|x|`}</M> at 0, the slope is −1 from the left and 1 from the right. The limit needs one number, so there&rsquo;s no derivative there. Machine learning is full of
+            such corners. The most used activation of neural networks, <M>{r`\max(0, x)`}</M>, has one. What to do about them is on{" "}
+            <Link href="/learn/math-foundations/continuity-and-differentiability" style={link}>continuity and differentiability</Link>.
+          </p>
+        </Callout>
+
+        <p>
+          Never sure of a rule? Measure it. This program takes a tiny step to the left and to the right of 2, and compares the slope it finds with what the rule says.
+        </p>
+        <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeSlopes} />
+        <CodeOutput>{outSlopes}</CodeOutput>
+        <p>
+          That&rsquo;s how you check any derivative you&rsquo;re unsure of: measure it. Going a little to the left <em>and</em> a little to the right is more exact than going one way, for the reason you saw in the lab.
+        </p>
+
+        <FastRoute
+          accent={LIME}
+          moves={[
+            [<>A root, or <M>x</M> below a fraction line</>, <>Write it as a power first: <M>{r`\tfrac{1}{\sqrt x} = x^{-1/2}`}</M>.</>],
+            [<>One single term below</>, <>Divide every term by it. No quotient rule.</>],
+            [<>A long product, and the slope at one of its zeros</>, <>Differentiate only the factor that&rsquo;s 0 there. Every other term still contains it, so they all vanish.</>],
+            [<>A limit like <M>{r`\tfrac{g(a + h) - g(a)}{h}`}</M></>, <>That <em>is</em> <M>{r`g'(a)`}</M>. Take the slope and don&rsquo;t expand anything.</>],
+            [<>&ldquo;The tangent at <M>a</M>&rdquo;</>, <><M>{r`y = f(a) + f'(a)(x - a)`}</M>. If it has to pass through a point that isn&rsquo;t on the curve, make <M>a</M> the unknown.</>],
+          ]}
+          heart={[
+            <span key="ln"><M>{r`(\ln x)' = \tfrac1x`}</M>, <M>{r`(\sin x)' = \cos x`}</M>, <M>{r`(\cos x)' = -\sin x`}</M></span>,
+            <span key="rt"><M>{r`(\sqrt x)' = \tfrac{1}{2\sqrt x}`}</M>, <M>{r`(\tfrac1x)' = -\tfrac1{x^2}`}</M></span>,
+            <span key="pr"><M>{r`(uv)' = u'v + uv'`}</M>, <M>{r`(\tfrac uv)' = \tfrac{u'v - uv'}{v^2}`}</M></span>,
+          ]}
+          careful={[
+            <span key="p"><M>{r`(uv)'`}</M> isn&rsquo;t <M>{r`u'v'`}</M>.</span>,
+            <span key="e"><M>{r`(e^x)'`}</M> isn&rsquo;t <M>{r`x\,e^{x-1}`}</M>. The power rule needs <M>x</M> in the base.</span>,
+            <span key="c">The minus in <M>{r`(\cos x)' = -\sin x`}</M>, and the order in the quotient rule.</span>,
+          ]}
+          sheet={{ href: "/learn/revision/calculus", label: "calculus" }}
+        />
+
+        <h2>Four worked examples</h2>
 
         <Worked
           n={1}
           verify="6*x - 5, 7"
-          title="Straight from the definition"
-          technique="expand, cancel the h, and only then take the limit"
-          given={<>Use the limit definition to find <M>{String.raw`f'(x)`}</M> for{" "}
-            <M>{String.raw`f(x) = 3x^2 - 5x + 2`}</M>, and then the slope at <M>{String.raw`x = 2`}</M>.</>}
-          read={<>&ldquo;Using the definition&rdquo; is an instruction, not a suggestion — the power rule would give
-            the answer in four seconds and would not answer the question that was asked. The point of the exercise is
-            the cancellation.</>}
-          plan={<>Write the difference quotient, expand <M>{String.raw`f(x+h)`}</M> fully, and subtract{" "}
-            <M>{String.raw`f(x)`}</M>. Everything that survives the subtraction must contain a factor of <M>h</M> —
-            if it does not, an algebra slip has happened — so the division by <M>h</M> is exact and the limit becomes
-            a substitution. <em>The alternative</em>, applying the power rule term by term, gives{" "}
-            <M>{String.raw`6x - 5`}</M> immediately and is what you would do in practice; keep it as the check rather
-            than the method.</>}
+          title="From the definition"
+          technique="expand, cancel the h, and then take the limit"
+          given={<>Use the definition to find the slope of <M>{r`f(x) = 3x^2 - 5x + 2`}</M> at any <M>x</M>, and then at 2.</>}
+          read={<>&ldquo;Use the definition&rdquo; is an order. The rules give the answer at once, and they aren&rsquo;t what&rsquo;s asked for.</>}
+          plan={<>Work out <M>{r`f(x + h) - f(x)`}</M>. Everything without an <M>h</M> has to cancel. Then you can divide by <M>h</M>.</>}
           steps={[
-            {
-              math: String.raw`\begin{aligned} f(x+h) &= 3(x+h)^2 - 5(x+h) + 2 \ &= 3x^2 + 6xh + 3h^2 - 5x - 5h + 2\end{aligned}`,
-              why: <>Expand completely, including the <M>{String.raw`h^2`}</M> term. Dropping it as
-                &ldquo;small&rdquo; is exactly the sort of shortcut that produces a wrong answer with a right-looking
-                shape.</>,
-            },
-            {
-              math: String.raw`f(x+h) - f(x) = \big(6xh + 3h^2 - 5h\big)`,
-              why: <>Every term without an <M>h</M> cancels against <M>{String.raw`f(x)`}</M>. That is the structural
-                fact: what is left <em>always</em> has <M>h</M> as a common factor.</>,
-            },
-            {
-              math: String.raw`\frac{f(x+h)-f(x)}{h} = \frac{h\,(6x + 3h - 5)}{h} = 6x + 3h - 5`,
-              why: <>The cancellation is legal because <M>{String.raw`h \neq 0`}</M> — a limit as{" "}
-                <M>{String.raw`h \to 0`}</M> never evaluates anything <em>at</em> zero, it only looks at what happens
-                nearby.</>,
-            },
-            {
-              math: String.raw`f'(x) = \lim_{h\to 0}\,(6x + 3h - 5) = 6x - 5`,
-              why: <>Now that nothing is being divided by <M>h</M>, the limit is a substitution. The{" "}
-                <M>{String.raw`3h`}</M> term vanishes and <M>{String.raw`6x-5`}</M> remains.</>,
-            },
+            { do: <>Put <M>{r`x + h`}</M> in for <M>x</M>, and multiply out.</>, math: r`\begin{aligned}f(x + h) &= 3(x + h)^2 - 5(x + h) + 2\\ &= 3x^2 + 6xh + 3h^2 - 5x - 5h + 2\end{aligned}` },
+            { do: <>Take away <M>{r`f(x) = 3x^2 - 5x + 2`}</M>.</>, math: r`f(x + h) - f(x) = 6xh + 3h^2 - 5h`, why: <>Every term without an <M>h</M> has cancelled. If one is left, there&rsquo;s a slip before it.</> },
+            { do: <>Divide by <M>h</M>.</>, math: r`\frac{6xh + 3h^2 - 5h}{h} = 6x + 3h - 5`, why: <>That&rsquo;s allowed, because <M>h</M> gets small and is never 0.</> },
+            { do: <>Now let <M>h</M> go to 0. Nothing is divided by it any more.</>, math: r`6x + 3h - 5 \;\to\; 6x - 5` },
+            { do: <>Put in <M>{r`x = 2`}</M>.</>, math: r`6 \cdot 2 - 5 = 7` },
           ]}
-          answer={<><M>{String.raw`f'(x) = 6x - 5`}</M>, and <M>{String.raw`f'(2) = 12 - 5 = 7`}</M>.</>}
-          check={<>The numeric table at the top of this page is the check: at <M>{String.raw`x=2`}</M> the quotient
-            reads 7.003 at <M>{String.raw`h = 10^{-3}`}</M> and 6.997 at <M>{String.raw`h = -10^{-3}`}</M>, closing on
-            7 from both sides. Second check, free: <M>{String.raw`6x-5`}</M> is zero at{" "}
-            <M>{String.raw`x = 5/6`}</M>, and the vertex of <M>{String.raw`3x^2-5x+2`}</M> is at{" "}
-            <M>{String.raw`-b/2a = 5/6`}</M>. Two routes, one number.</>}
-          trap={<>Substituting <M>{String.raw`h=0`}</M> before cancelling, and concluding that the derivative is{" "}
-            <M>{String.raw`0/0`}</M> or that it does not exist. The quotient is undefined <em>at</em>{" "}
-            <M>{String.raw`h=0`}</M> for every function that ever had a derivative; that is why the definition is a
-            limit and not an evaluation.</>}
+          answer={<><M>{r`f'(x) = 6x - 5`}</M>, and the slope at 2 is 7.</>}
+          check={<>The slope is 0 at <M>{r`\tfrac56`}</M>, and that&rsquo;s where this parabola has its lowest point: at <M>{r`-\tfrac{b}{2a}`}</M>.</>}
+          trap={<>Putting in <M>{r`h = 0`}</M> too early, and concluding that there&rsquo;s no answer because <M>{r`\tfrac00`}</M> came out.</>}
         />
 
         <Worked
           n={2}
-          verify="3*x**2 - 3, 1, -1, -2, 2"
-          title="What a zero derivative is actually telling you"
-          technique="solve f'=0 for a shortlist, then classify each candidate — never assume"
-          given={<>Find every stationary point of <M>{String.raw`f(x) = x^3 - 3x`}</M> and classify each one as a
-            local minimum, a local maximum, or neither.</>}
-          read={<>Two questions, and the second is the real one. Finding where <M>{String.raw`f'=0`}</M> is
-            mechanical; deciding <em>what happens there</em> is the part that has to be argued.</>}
-          plan={<>Differentiate, solve for zero, and then classify with the sign of{" "}
-            <M>{String.raw`f''`}</M> — positive means the slope is increasing through the point, so the curve is
-            bending upward and you are in a valley. <em>The alternative</em> is a sign table for{" "}
-            <M>{String.raw`f'`}</M> either side of each point, which is slower but never fails, and is what you fall
-            back on when <M>{String.raw`f''`}</M> is also zero.</>}
-          steps={[
+          verify="3*exp(1), -3/25, 1"
+          title="One product, one quotient"
+          technique="name the two parts, and write down four small pieces"
+          given={<>What is the slope of <M>{r`x^2\ln x`}</M> at <M>{r`x = e`}</M>? What is the slope of <M>{r`\dfrac{x}{x^2 + 1}`}</M> at 2, and at which positive <M>x</M> is it 0?</>}
+          read={<>Two different rules. The last question asks for a place and not for a slope.</>}
+          plan={<>Write <M>u</M>, <M>v</M>, <M>{r`u'`}</M> and <M>{r`v'`}</M> down separately, then put them together. Most mistakes happen when you try to do it in one go.</>}
+          parts={[
             {
-              math: String.raw`f'(x) = 3x^2 - 3 = 3(x-1)(x+1)`,
-              why: <>Factorise rather than reaching for the quadratic formula. The factored form hands you the roots
-                and the sign pattern at once.</>,
+              title: <>The slope of <M>{r`x^2\ln x`}</M> at <M>e</M></>,
+              steps: [
+                { do: <>Name the two parts, and find the slope of each.</>, math: r`\begin{aligned}u &= x^2 & u' &= 2x\\ v &= \ln x & v' &= \tfrac1x\end{aligned}` },
+                { do: <>Put the four pieces into <M>{r`u'v + uv'`}</M>.</>, math: r`2x \cdot \ln x + x^2 \cdot \tfrac1x = 2x\ln x + x` },
+                { do: <>Put in <M>{r`x = e`}</M>, and use <M>{r`\ln e = 1`}</M>.</>, math: r`2e \cdot 1 + e = 3e \approx 8.15` },
+              ],
+              so: <>The slope is <M>{r`3e`}</M>.</>,
             },
             {
-              math: String.raw`f'(x) = 0 \iff x = 1 \ \text{ or } \ x = -1`,
-              why: <>The shortlist. Nothing has yet been decided about either point.</>,
-            },
-            {
-              math: String.raw`f''(x) = 6x \;\Rightarrow\; f''(1) = 6 > 0, \quad f''(-1) = -6 < 0`,
-              why: <>Positive curvature at <M>{String.raw`x=1`}</M> means a local minimum; negative at{" "}
-                <M>{String.raw`x=-1`}</M> means a local maximum.</>,
-            },
-            {
-              math: String.raw`f(1) = -2, \qquad f(-1) = 2`,
-              why: <>The values. Note the local maximum sits <em>above</em> the local minimum but neither is global —{" "}
-                <M>{String.raw`x^3`}</M> runs off to <M>{String.raw`\pm\infty`}</M>, so this function has no smallest
-                or largest value at all.</>,
+              title: <>The slope of <M>{r`\dfrac{x}{x^2 + 1}`}</M> at 2, and where it&rsquo;s 0</>,
+              steps: [
+                { do: <>Again the four pieces first.</>, math: r`\begin{aligned}u &= x & u' &= 1\\ v &= x^2 + 1 & v' &= 2x\end{aligned}` },
+                { do: <>Put them into <M>{r`\tfrac{u'v - uv'}{v^2}`}</M>.</>, math: r`\frac{1 \cdot (x^2 + 1) - x \cdot 2x}{(x^2 + 1)^2}` },
+                { do: <>Tidy up the top before you do anything else.</>, math: r`x^2 + 1 - 2x^2 = 1 - x^2 \;\Rightarrow\; \frac{1 - x^2}{(x^2 + 1)^2}` },
+                { do: <>Put in <M>{r`x = 2`}</M>.</>, math: r`\frac{1 - 4}{(4 + 1)^2} = -\frac{3}{25}` },
+                { do: <>A fraction is 0 when its top is 0.</>, math: r`1 - x^2 = 0 \;\Rightarrow\; x = 1 \text{ or } x = -1`, why: <>The question asks for the positive one.</> },
+              ],
+              so: <>The slope at 2 is <M>{r`-\tfrac{3}{25}`}</M>, and it&rsquo;s 0 at 1.</>,
             },
           ]}
-          answer={<>A local minimum at <M>{String.raw`x = 1`}</M> with <M>{String.raw`f(1) = -2`}</M>, and a local
-            maximum at <M>{String.raw`x = -1`}</M> with <M>{String.raw`f(-1) = 2`}</M>. Neither is a global
-            extremum.</>}
-          check={<>Evaluate slightly outside each point. <M>{String.raw`f(1.1) = -1.969 > -2`}</M> and{" "}
-            <M>{String.raw`f(0.9) = -1.971 > -2`}</M>, so <M>{String.raw`x=1`}</M> really is a low point of its
-            neighbourhood; <M>{String.raw`f(-1.1) = 1.969 < 2`}</M> and <M>{String.raw`f(-0.9) = 1.971 < 2`}</M>{" "}
-            confirm the other. And <M>{String.raw`f(3) = 18`}</M>, which is far above the &ldquo;maximum&rdquo; — the
-            word <em>local</em> is doing real work.</>}
-          trap={<>Reporting <M>{String.raw`x=1`}</M> as &ldquo;the minimum&rdquo;. It is a minimum of its
-            neighbourhood only. And the deeper version of the same trap: assuming a stationary point must be one or
-            the other. Run this method on <M>{String.raw`g(x) = x^3`}</M> and you get{" "}
-            <M>{String.raw`g'(0) = 0`}</M> and <M>{String.raw`g''(0) = 0`}</M> — the test is silent, and the answer is
-            that 0 is neither, since <M>{String.raw`x^3`}</M> is increasing on both sides of it.</>}
+          answer={<><M>{r`3e`}</M>, then <M>{r`-\tfrac3{25}`}</M>, and 1.</>}
+          check={<>The quotient is 0.5 at 1 and 0.4 at 2. So it goes down after 1, as the minus says.</>}
+          trap={<>Differentiating top and bottom separately. That would give <M>{r`\tfrac1{2x}`}</M>, which is never 0.</>}
         />
 
         <Worked
           n={3}
-          verify="33/14, 3/14"
-          title="The reason this page exists: fitting a line"
-          technique="write the loss as a function of the parameter, differentiate with respect to that parameter, set to zero"
-          given={<>Three measurements come back: <M>{String.raw`(1, 2)`}</M>, <M>{String.raw`(2, 5)`}</M>,{" "}
-            <M>{String.raw`(3, 7)`}</M>. Fit the best line through the origin,{" "}
-            <M>{String.raw`\hat{y} = wx`}</M>, where &ldquo;best&rdquo; means the smallest total squared error{" "}
-            <M>{String.raw`L(w) = \sum_i (y_i - w x_i)^2`}</M>. Find <M>{String.raw`w^\star`}</M> and the loss
-            there.</>}
-          read={<>The variable is <M>w</M>, not <M>x</M>. Six of the numbers in this problem are data and are
-            constants; the one unknown is the slope of the line you are choosing. Getting that the wrong way round is
-            the single most common confusion when calculus first meets machine learning.</>}
-          plan={<>Expand <M>{String.raw`L(w)`}</M> into a polynomial in <M>w</M>. It will be a quadratic with a
-            positive <M>{String.raw`w^2`}</M> coefficient — an upward parabola — so it has exactly one stationary
-            point and that point is the global minimum, no classification needed. Differentiate, set to zero, solve.{" "}
-            <em>The alternative</em> is to differentiate each squared term with the chain rule without expanding;
-            same answer, and worth doing once you trust the chain rule.</>}
+          verify="13/16"
+          title="Rewrite before you differentiate"
+          technique="divide first, and only powers are left"
+          given={<>Find the slope of <M>{r`\dfrac{x^2 + 3\sqrt x}{x}`}</M> at 4.</>}
+          read={<>It looks like a job for the quotient rule.</>}
+          plan={<>There&rsquo;s a single term below. Divide by it, and the quotient is gone. The rule would give the same, after a root inside a fraction inside a fraction.</>}
           steps={[
-            {
-              math: String.raw`L(w) = (2-w)^2 + (5-2w)^2 + (7-3w)^2`,
-              why: <>Just substitution: each residual is <M>{String.raw`y_i - w x_i`}</M> with the numbers put in.</>,
-            },
-            {
-              math: String.raw`\begin{aligned} L(w) &= \big(4 - 4w + w^2\big) \ &\;+ \big(25 - 20w + 4w^2\big) \ &\;+ \big(49 - 42w + 9w^2\big) \ &= 78 - 66w + 14w^2\end{aligned}`,
-              why: <>Expanded and collected. The <M>{String.raw`14 = 1 + 4 + 9`}</M> is{" "}
-                <M>{String.raw`\sum x_i^2`}</M> and the <M>{String.raw`66 = 2(2 + 10 + 21)`}</M> is{" "}
-                <M>{String.raw`2\sum x_i y_i`}</M> — the general formula is already visible in the arithmetic.</>,
-            },
-            {
-              math: String.raw`L'(w) = -66 + 28w`,
-              why: <>Differentiating with respect to <M>w</M>. The constant 78 vanishes, which is the mathematical
-                statement that the size of the errors you cannot avoid has no bearing on which line is best.</>,
-            },
-            {
-              math: String.raw`-66 + 28w = 0 \;\Longrightarrow\; w^\star = \frac{66}{28} = \frac{33}{14} \approx 2.357`,
-              why: <>And <M>{String.raw`L''(w) = 28 > 0`}</M>, so this is a minimum — the only one.</>,
-            },
-            {
-              math: String.raw`L(w^\star) = 78 - 66\cdot\tfrac{33}{14} + 14\cdot\tfrac{33^2}{14^2} = 78 - \frac{1089}{14} = \frac{3}{14} \approx 0.214`,
-              why: <>The leftover error. It is not zero, and it should not be: three points do not sit on one line
-                through the origin, and the fit is the best compromise, not a solution.</>,
-            },
+            { do: <>Write the root as a power, and divide each term above by the <M>x</M> below.</>, math: r`\frac{x^2 + 3x^{1/2}}{x} = \frac{x^2}{x} + \frac{3x^{1/2}}{x}` },
+            { do: <>Dividing subtracts the exponents.</>, math: r`= x + 3x^{1/2 - 1} = x + 3x^{-1/2}` },
+            { do: <>Now use the power rule on each term. The exponent comes down to the front, and goes down by one.</>, math: r`1 + 3 \cdot \left(-\tfrac12\right)x^{-1/2 - 1} = 1 - \tfrac32x^{-3/2}` },
+            { do: <>Work out the power at 4. The minus means one over, the 2 below means a root, and the 3 means cubed.</>, math: r`4^{-3/2} = \frac{1}{(\sqrt4)^3} = \frac{1}{2^3} = \frac18` },
+            { do: <>Put it in.</>, math: r`1 - \tfrac32 \cdot \tfrac18 = 1 - \tfrac{3}{16} = \tfrac{13}{16}` },
           ]}
-          answer={<><M>{String.raw`w^\star = \tfrac{33}{14} \approx 2.357`}</M>, with a minimum loss of{" "}
-            <M>{String.raw`\tfrac{3}{14} \approx 0.214`}</M>.</>}
-          check={<>The closed form for a line through the origin is{" "}
-            <M>{String.raw`w^\star = \sum x_i y_i / \sum x_i^2`}</M>, which here is{" "}
-            <M>{String.raw`(2 + 10 + 21)/(1 + 4 + 9) = 33/14`}</M> — and you have just derived that formula rather
-            than looked it up. Sanity check on the value too: the three individual slopes{" "}
-            <M>{String.raw`y_i/x_i`}</M> are 2, 2.5 and 2.333, so any sensible compromise lands near 2.3. It
-            does.</>}
-          trap={<>Differentiating with respect to <M>x</M>. It is the letter the last two examples used, the data are
-            full of it, and it is not the variable here. If a derivative in an ML problem comes out depending on which
-            data point you looked at, this is usually why.</>}
+          answer={<><M>{r`\tfrac{13}{16}`}</M>.</>}
+          check={<>At 4 the function is 5.5, and at 4.1 it&rsquo;s about 5.5816. That&rsquo;s 0.816 for each unit, and <M>{r`\tfrac{13}{16} = 0.8125`}</M>.</>}
+          trap={<>Going from <M>{r`-\tfrac12`}</M> to <M>{r`+\tfrac12`}</M>. One less than <M>{r`-\tfrac12`}</M> is <M>{r`-\tfrac32`}</M>.</>}
         />
 
         <Worked
           n={4}
-          verify="1, -1"
-          title="A function with no derivative at a point"
-          technique="when a limit is suspect, take it separately from each side and compare"
-          given={<>Show that <M>{String.raw`f(x) = |x - 2|`}</M> has no derivative at{" "}
-            <M>{String.raw`x = 2`}</M>, even though it is perfectly continuous there.</>}
-          read={<>&ldquo;Show it does not exist&rdquo; needs an argument that a limit <em>fails</em>, and there is
-            essentially one way to do that: produce two ways of approaching which give different answers.</>}
-          plan={<>Compute the one-sided limits of the difference quotient at <M>{String.raw`x=2`}</M> — one with{" "}
-            <M>{String.raw`h > 0`}</M>, one with <M>{String.raw`h < 0`}</M>. A two-sided limit exists only if both
-            one-sided limits exist <em>and agree</em>, so exhibiting a disagreement is a complete proof.{" "}
-            <em>The alternative</em> — sketching the graph and pointing at the corner — is the right intuition and is
-            not an argument.</>}
+          verify="33/14, 3/14"
+          title="A line that fits three points"
+          technique="write the miss as a function of the unknown, and set its slope to 0"
+          given={<>You measured <M>{r`(1, 2)`}</M>, <M>{r`(2, 5)`}</M> and <M>{r`(3, 7)`}</M>, and look for a line <M>{r`y = wx`}</M>. Which <M>w</M> makes the sum of the squared misses smallest, and how large is that sum?</>}
+          read={<>The unknown is <M>w</M>. The <M>x</M>s and <M>y</M>s are measured numbers, so they&rsquo;re constants here.</>}
+          plan={<>Write down the sum, multiply it out, and find where its slope in <M>w</M> is 0. It&rsquo;s a parabola that opens upwards, so that place is the lowest one.</>}
           steps={[
-            {
-              math: String.raw`\frac{f(2+h) - f(2)}{h} = \frac{|h| - 0}{h} = \frac{|h|}{h}`,
-              why: <>Because <M>{String.raw`f(2) = 0`}</M> and <M>{String.raw`f(2+h) = |h|`}</M>. The whole problem
-                has collapsed to the sign function.</>,
-            },
-            {
-              math: String.raw`h > 0: \quad \frac{|h|}{h} = \frac{h}{h} = 1 \;\Longrightarrow\; \lim_{h\to 0^+} = 1`,
-              why: <>To the right of the corner the graph is the line <M>{String.raw`y = x-2`}</M>, slope{" "}
-                <M>{String.raw`+1`}</M>, and the quotient is exactly 1 for every positive <M>h</M> — not
-                approximately, exactly.</>,
-            },
-            {
-              math: String.raw`h < 0: \quad \frac{|h|}{h} = \frac{-h}{h} = -1 \;\Longrightarrow\; \lim_{h\to 0^-} = -1`,
-              why: <>To the left the graph is <M>{String.raw`y = 2-x`}</M>, slope <M>{String.raw`-1`}</M>.</>,
-            },
-            {
-              math: String.raw`1 \neq -1 \;\Longrightarrow\; \lim_{h\to 0}\frac{f(2+h)-f(2)}{h} \ \text{does not exist}`,
-              why: <>The two-sided limit requires agreement. It does not have it, so there is no derivative at{" "}
-                <M>{String.raw`x=2`}</M> — and note the failure is not that the function is wild, but that it is too
-                sharp.</>,
-            },
+            { do: <>At each point, the miss is the measured <M>y</M> minus the predicted <M>{r`wx`}</M>.</>, math: r`2 - 1w, \qquad 5 - 2w, \qquad 7 - 3w` },
+            { do: <>Square the three misses, and add them up.</>, math: r`L(w) = (2 - w)^2 + (5 - 2w)^2 + (7 - 3w)^2` },
+            { do: <>Multiply out each square.</>, math: r`\begin{aligned}(2 - w)^2 &= 4 - 4w + w^2\\ (5 - 2w)^2 &= 25 - 20w + 4w^2\\ (7 - 3w)^2 &= 49 - 42w + 9w^2\end{aligned}` },
+            { do: <>Add the three lines, column by column.</>, math: r`L(w) = 78 - 66w + 14w^2` },
+            { do: <>Differentiate by <M>w</M>. The 78 has no <M>w</M> in it, so it plays no part.</>, math: r`L'(w) = -66 + 28w` },
+            { do: <>At the lowest point the slope is 0.</>, math: r`-66 + 28w = 0 \;\Rightarrow\; w = \tfrac{66}{28} = \tfrac{33}{14} \approx 2.36` },
+            { do: <>Put it back in to see how large the miss is.</>, math: r`78 - 66 \cdot \tfrac{33}{14} + 14 \cdot \left(\tfrac{33}{14}\right)^2 = 78 - \tfrac{1089}{14} = \tfrac{3}{14}` },
           ]}
-          answer={<>The one-sided slopes are <M>{String.raw`+1`}</M> and <M>{String.raw`-1`}</M>. They disagree, so{" "}
-            <M>{String.raw`f'(2)`}</M> does not exist — though <M>{String.raw`f'(x)`}</M> exists for every other{" "}
-            <M>x</M>.</>}
-          check={<>The right-hand column of the numeric table at the top of this page: the quotient sits at{" "}
-            <M>{String.raw`+1.0`}</M> for every positive <M>h</M> down to <M>{String.raw`10^{-6}`}</M> and at{" "}
-            <M>{String.raw`-1.0`}</M> for every negative one. It is not converging slowly — it is not converging.</>}
-          trap={<>Believing that continuity implies differentiability. It does not, and this is the standard
-            counterexample; the implication runs the other way only (that direction is proved at the bottom of this
-            page). This is not a curiosity: <M>{String.raw`\mathrm{ReLU}(x) = \max(0, x)`}</M> is this exact shape,
-            and it is the activation function in most neural networks ever trained.</>}
+          answer={<><M>{r`w = \tfrac{33}{14}`}</M>, and the sum is <M>{r`\tfrac3{14} \approx 0.21`}</M>.</>}
+          check={<>Taken alone, the three points ask for 2, 2.5 and 2.33. The answer lies between them.</>}
+          trap={<>Differentiating by <M>x</M>, out of habit. The letter you may change is the one you differentiate by.</>}
         />
-
-        <Practice
-          problems={DERIVATIVE_PROBLEMS}
-          accent={LIME}
-          intro={<>Thirteen, in three bands. Work the first band until it is boring, because the second and third
-            assume it is. Every problem has a complete solution — not an answer key — and the third band has
-            progressive hints: the first names the region to look in, the second names the technique. Take the first
-            hint early and the second one late, because finding the structure is the whole skill being drilled.</>}
-        />
-
-        <h2>What the third band is testing</h2>
         <p>
-          The last four problems are a different kind of question, and it is worth being explicit about how, because
-          the difference is not that the algebra is heavier. In each one <strong>the direct route exists and is a
-          trap</strong>. You can expand the degree-ten product in problem 10; you can binomially expand{" "}
-          <M>{String.raw`(2+h)^{10}`}</M> in problem 11; you can split problem 12 into four cases. Each of those takes
-          twenty minutes and most attempts will make an arithmetic slip along the way. Each problem was built so that
-          noticing one structural fact collapses it to a line.
-        </p>
-        <p>The structural facts, gathered — these are worth recognising on sight:</p>
-        <ul style={{ lineHeight: 1.75 }}>
-          <li>
-            <strong>A derivative of a product, evaluated at one of its own roots.</strong> Every product-rule term
-            that still contains the vanishing factor dies; exactly one survives. Ten terms become one.
-          </li>
-          <li>
-            <strong>A limit that is a difference quotient in disguise.</strong> Anything of the form{" "}
-            <M>{String.raw`\lim_{h\to0}\frac{g(a+h)-g(a)}{h}`}</M> or{" "}
-            <M>{String.raw`\lim_{x\to a}\frac{g(x)-g(a)}{x-a}`}</M> is <M>{String.raw`g'(a)`}</M>, read backwards. The
-            disguise is cheap to write and the expansion is expensive to do, which is precisely why the question gets
-            asked this way.
-          </li>
-          <li>
-            <strong>A sum of absolute values.</strong> Its slope is a tally of which side of each corner you are on,
-            so it can only take a few values and it changes only at the corners. The minimum is at the median, and it
-            is a point where the derivative does not exist.
-          </li>
-          <li>
-            <strong>A functional equation instead of a formula.</strong> When you are told a property of <M>f</M>{" "}
-            rather than given <M>f</M>, go back to the limit definition and substitute the property into{" "}
-            <M>{String.raw`f(x+h)`}</M>. A factor of <M>{String.raw`f(x)`}</M> comes out of the limit and what is left
-            is <M>{String.raw`f'(0)`}</M>.
-          </li>
-        </ul>
-        <p>
-          The habit underneath all four is the same one, and it is the habit these problems exist to build:{" "}
-          <strong>before computing, look at the structure of what you were handed and ask what the question is
-          shaped like.</strong> A problem that can be brute-forced in twenty minutes was rarely written to be
-          brute-forced. That instinct transfers directly — it is the same one that notices a matrix is rank-one
-          before inverting anything, or that a sum is an expectation of an indicator before summing it.
+          The last example is how a model learns. It has one weight and three points, and a real model has millions of both. But the plan is the same: write down how wrong you are, and follow the slope down.
         </p>
 
-        <Proof title="the power rule, from the definition, for every n at once">
+        <Proof title="where the table comes from" color={LIME}>
           <p>
-            Every rule in the table was proved once from the difference quotient. Here is the one you use most, so
-            that it stops being a fact to remember and becomes a thing you have seen made.
+            <strong>Powers.</strong> Expand <M>{r`(x + h)^n = x^n + n\,x^{n-1}h + (\text{terms with } h^2 \text{ or more})`}</M>. Subtract <M>{r`x^n`}</M> and divide by <M>h</M>. The first term left is{" "}
+            <M>{r`n\,x^{n-1}`}</M>, and all the others still contain an <M>h</M>, so they go to 0. That&rsquo;s for whole <M>n</M>. For any other power use <M>{r`x^a = e^{a\ln x}`}</M> and the{" "}
+            <Link href="/learn/math-foundations/chain-rule" style={link}>chain rule</Link>: the slope is <M>{r`x^a \cdot \tfrac ax = a\,x^{a-1}`}</M>.
           </p>
           <p>
-            Take <M>{String.raw`f(x) = x^n`}</M> for a positive integer <M>n</M>. The difference quotient needs{" "}
-            <M>{String.raw`(x+h)^n`}</M>, and the binomial theorem gives it exactly:
+            <strong>The other three</strong> each come from one of the <Link href="/learn/math-foundations/limits" style={link}>standard limits</Link>:
           </p>
-          <MathBlock>{String.raw`(x+h)^n = x^n + n x^{n-1} h + \binom{n}{2} x^{n-2} h^2 + \cdots + h^n`}</MathBlock>
-          <p>Subtract <M>{String.raw`x^n`}</M> — the first term cancels, and every surviving term carries an <M>h</M>:</p>
-          <MathBlock>{String.raw`\begin{aligned}\frac{(x+h)^n - x^n}{h} &= \frac{n x^{n-1} h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n}{h} \\ &= n x^{n-1} + \underbrace{\binom{n}{2}x^{n-2}h + \cdots + h^{n-1}}_{\text{every term has an } h}\end{aligned}`}</MathBlock>
+          <MathBlock>{r`\frac{e^{x+h} - e^x}{h} = e^x \cdot \frac{e^h - 1}{h} \;\to\; e^x \cdot 1,`}</MathBlock>
+          <MathBlock>{r`\frac{\ln(x + h) - \ln x}{h} = \frac1x \cdot \frac{\ln(1 + \frac hx)}{\frac hx} \;\to\; \frac1x \cdot 1,`}</MathBlock>
+          <MathBlock>{r`\frac{\sin(x + h) - \sin x}{h} = \cos x \cdot \frac{\sin h}{h} - \sin x \cdot \frac{1 - \cos h}{h} \;\to\; \cos x.`}</MathBlock>
           <p>
-            Let <M>{String.raw`h \to 0`}</M>. The braced group is a finite sum of terms each containing at least one
-            factor of <M>h</M>, so it vanishes, and
+            In the last line, <M>{r`\tfrac{1 - \cos h}{h} = h \cdot \tfrac{1 - \cos h}{h^2} \to 0 \cdot \tfrac12`}</M>. The cosine works in the same way.
           </p>
-          <MathBlock>{String.raw`\frac{d}{dx}x^n = n x^{n-1}.`}</MathBlock>
           <p>
-            Notice what did the work: <strong>only the second binomial term ever mattered</strong>. Everything past it
-            was quadratic or worse in <M>h</M> and died. That is the same observation that makes problem 11 a one-line
-            problem, and it is the general shape of differentiation — a derivative is the coefficient of the linear
-            term in how a function responds to a small nudge, and every higher-order response is irrelevant in the
-            limit. That sentence is the whole content of Taylor expansion, which is where this leads.
+            <strong>Products.</strong> Add and subtract <M>{r`u(x)\,v(x + h)`}</M>, and the change of the product splits into the two strips:
           </p>
-          <p style={{ marginBottom: 0 }}>
-            <strong>And the converse of worked example 4.</strong> Differentiability implies continuity, though not
-            the reverse. If <M>{String.raw`f'(a)`}</M> exists then
-          </p>
-          <MathBlock>{String.raw`\lim_{h\to0}\big(f(a+h) - f(a)\big) = \lim_{h\to0}\left(\frac{f(a+h)-f(a)}{h}\cdot h\right) = f'(a)\cdot 0 = 0,`}</MathBlock>
-          <p style={{ marginBottom: 0 }}>
-            which says exactly that <M>{String.raw`f(a+h) \to f(a)`}</M>: no jump. So every differentiable function is
-            continuous, and <M>{String.raw`|x-2|`}</M> shows the implication cannot be turned around.
+          <MathBlock>{r`\frac{u(x+h)v(x+h) - u(x)v(x)}{h} = \frac{u(x+h) - u(x)}{h}\,v(x+h) + u(x)\,\frac{v(x+h) - v(x)}{h}.`}</MathBlock>
+          <p>
+            In the limit that&rsquo;s <M>{r`u'v + uv'`}</M>. For the quotient <M>{r`q = \tfrac uv`}</M>, use the product rule on <M>{r`u = qv`}</M>. It says <M>{r`u' = q'v + qv'`}</M>, and you solve for{" "}
+            <M>{r`q'`}</M>.
           </p>
         </Proof>
 
-        <Callout color={LIME} title="Where this goes next">
-          <p>
-            Every model on this site with a differentiable loss is trained the same way: compute the derivative of the
-            loss with respect to each parameter, and step each parameter against its slope. Worked example 3 is that
-            procedure with one parameter and three data points, done exactly rather than iteratively. Real models have
-            millions of parameters, so the next three pages generalise the one piece that has to change —{" "}
-            <Link href="/learn/math-foundations/gradients" style={link}>the gradient</Link> bundles one derivative per
-            parameter into a vector,{" "}
-            <Link href="/learn/math-foundations/chain-rule" style={link}>the chain rule</Link> lets you differentiate
-            a composition, which is what a network is, and{" "}
-            <Link href="/learn/math-foundations/gradient-descent" style={link}>gradient descent</Link> makes the
-            stepping formal. The corner in worked example 4 gets its own treatment in{" "}
-            <Link href="/learn/math-foundations/subgradients" style={link}>subgradients</Link>.
-          </p>
-        </Callout>
+        <h2>What the third band is testing</h2>
+        <p>
+          Looking before calculating. A place where most terms vanish, a limit you already know under another name, a place that should be the unknown. If you&rsquo;re multiplying out ten brackets, stop.
+        </p>
+        <Practice accent={LIME} problems={DERIVATIVE_PROBLEMS} />
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/limits", label: "Limits" }}
-          next={{ href: "/learn/math-foundations/continuity-and-differentiability", label: "Continuity and differentiability" }}
+          next={{ href: "/learn/math-foundations/chain-rule", label: "The chain rule" }}
         />
+        <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
+          Where this leads: to train a model you need the slope of its error for every weight. For one weight, that&rsquo;s{" "}
+          <Link href="/learn/linear-regression/what-is-a-gradient" style={link}>what a gradient is</Link>.
+        </p>
       </div>
     </article>
   );
 }
 
-const RULES: [string, string, string][] = [
-  ["Powers", String.raw`\frac{d}{dx}x^n = n x^{n-1}`, "squared error differentiates to something linear — the reason least squares has a closed form"],
-  ["Sums & constants", String.raw`(u + v)' = u' + v', \quad c' = 0`, "a loss over a million rows is differentiated one row at a time"],
-  ["Products", String.raw`(uv)' = u'v + uv'`, "anywhere a weight multiplies an activation"],
-  ["Quotients", String.raw`\left(\tfrac{u}{v}\right)' = \tfrac{u'v - uv'}{v^2}`, "the sigmoid, softmax, and every normalised score"],
-  ["The exponential", String.raw`\frac{d}{dx}e^x = e^x`, "it is its own derivative — why it survives everywhere in probability"],
+const cell: React.CSSProperties = { textAlign: "left", padding: "8px 22px 8px 0", verticalAlign: "top" };
+const line: React.CSSProperties = { borderTop: "1px solid var(--border)" };
+const SLOPES: [string, string, React.ReactNode][] = [
+  [r`x^n`, r`n\,x^{n-1}`, <><M>{r`x^3`}</M> at 2: slope 12</>],
+  [r`\sqrt x`, r`\tfrac{1}{2\sqrt x}`, <>at 4: <M>{r`\tfrac14`}</M></>],
+  [r`\tfrac1x`, r`-\tfrac{1}{x^2}`, <>at 3: <M>{r`-\tfrac19`}</M></>],
+  [r`e^x`, r`e^x`, <>at 0: 1</>],
+  [r`a^x`, r`a^x\ln a`, <><M>{r`2^x`}</M> at 0: <M>{r`\ln 2 \approx 0.693`}</M></>],
+  [r`\ln x`, r`\tfrac1x`, <>at 2: <M>{r`\tfrac12`}</M></>],
+  [r`\sin x`, r`\cos x`, <>at 0: 1</>],
+  [r`\cos x`, r`-\sin x`, <>at 0: 0</>],
+  [r`\tan x`, r`\tfrac{1}{\cos^2x}`, <>at 0: 1</>],
 ];
 
-const th: React.CSSProperties = { textAlign: "left", padding: "7px 14px 7px 0", fontWeight: 500, color: "var(--muted)", fontSize: 12.5 };
-const td: React.CSSProperties = { padding: "8px 14px 8px 0", color: "var(--ink)", verticalAlign: "top", fontSize: 13.5 };
+/** A rectangle u by v whose sides both grow a little: the product rule as two strips. */
+function Strips() {
+  const word = { fontSize: 17, fontWeight: 700, textAnchor: "middle" as const, fill: "var(--ink)" };
+  return (
+    <svg viewBox="0 0 380 224" role="img" aria-label="A rectangle with sides u and v. Growing u adds a strip on the right, growing v adds a strip on top, and a tiny corner is left over." style={{ width: "100%", maxWidth: 400, height: "auto", display: "block", margin: "14px auto" }}>
+      <rect x={46} y={56} width={220} height={130} fill="color-mix(in srgb, var(--mark-fundamentals) 26%, var(--surface))" stroke="var(--ink)" strokeWidth={1.6} />
+      <rect x={266} y={56} width={44} height={130} fill="var(--mark-regression)" />
+      <rect x={46} y={24} width={220} height={32} fill="var(--mark-neural)" />
+      <rect x={266} y={24} width={44} height={32} fill="var(--border-strong)" />
+      <text x={156} y={127} {...word}>uv</text>
+      <text x={156} y={46} {...word} fill="var(--surface)">u · change of v</text>
+      <text x={318} y={127} {...word} textAnchor="start" fontSize={15}>change</text>
+      <text x={318} y={146} {...word} textAnchor="start" fontSize={15}>of u · v</text>
+      <text x={156} y={210} {...word}>u</text>
+      <text x={28} y={127} {...word}>v</text>
+    </svg>
+  );
+}
 
-const codeLimit = `# The definition is a limit, so watch it BE one. Shrink h and read the difference quotient.
-f      = lambda x: 3*x**2 - 5*x + 2          # worked example 1
-corner = lambda x: abs(x - 2)                # worked example 4
+const codeSlopes = `def slope(f, x):
+    "how steep f is at x, measured with a tiny step to both sides"
+    h = 0.00001
+    return (f(x + h) - f(x - h)) / (2 * h)
 
-print(f"  {'h':>10}{'at x=2: (f(2+h)-f(2))/h':>26}{'corner, same quotient':>24}")
-for h in (1.0, 0.1, 0.01, 1e-3, 1e-6):
-    q  = (f(2 + h) - f(2)) / h
-    qc = (corner(2 + h) - corner(2)) / h
-    print(f"  {h:10.6f}{q:26.6f}{qc:24.1f}")
-print()
-for h in (-1.0, -0.1, -0.01, -1e-3, -1e-6):
-    q  = (f(2 + h) - f(2)) / h
-    qc = (corner(2 + h) - corner(2)) / h
-    print(f"  {h:10.6f}{q:26.6f}{qc:24.1f}")
-print()
-print("  f'(2) = 6(2) - 5 = 7, and the quotient closes on it from both sides.")
-print("  The corner's quotient does not: +1 from the right, -1 from the left, forever.")`;
+# four functions
+def cube(x):      return x**3
+def one_over(x):  return 1 / x
+def product(x):   return x * math.sin(x)
+def quotient(x):  return x / math.exp(x)
 
-const outLimit = `           h   at x=2: (f(2+h)-f(2))/h   corner, same quotient
-    1.000000                 10.000000                     1.0
-    0.100000                  7.300000                     1.0
-    0.010000                  7.030000                     1.0
-    0.001000                  7.003000                     1.0
-    0.000001                  7.000003                     1.0
+def compare(name, f, by_rule):
+    print(f"{name}   measured {slope(f, 2):9.6f}   by the rule {by_rule:9.6f}")
 
-   -1.000000                  4.000000                    -1.0
-   -0.100000                  6.700000                    -1.0
-   -0.010000                  6.970000                    -1.0
-   -0.001000                  6.997000                    -1.0
-   -0.000001                  6.999997                    -1.0
+compare("x^3    ", cube, 3 * 2**2)
+compare("1/x    ", one_over, -1 / 2**2)
+compare("ln x   ", math.log, 1 / 2)
+compare("cos x  ", math.cos, -math.sin(2))
+compare("x sin x", product, math.sin(2) + 2 * math.cos(2))
+compare("x / e^x", quotient, (1 - 2) / math.exp(2))`;
 
-  f'(2) = 6(2) - 5 = 7, and the quotient closes on it from both sides.
-  The corner's quotient does not: +1 from the right, -1 from the left, forever.`;
+const outSlopes = `x^3       measured 12.000000   by the rule 12.000000
+1/x       measured -0.250000   by the rule -0.250000
+ln x      measured  0.500000   by the rule  0.500000
+cos x     measured -0.909297   by the rule -0.909297
+x sin x   measured  0.077004   by the rule  0.077004
+x / e^x   measured -0.135335   by the rule -0.135335`;

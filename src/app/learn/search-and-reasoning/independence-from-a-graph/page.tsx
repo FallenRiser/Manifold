@@ -131,10 +131,13 @@ export default function IndependencePage() {
           </p>
         </Callout>
 
+        <p>
+          The network from above, with the two rules for a middle variable as a function. The program tries every way between two variables. If none is open, it lists the pair as independent.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeWays} />
         <CodeOutput>{outWays}</CodeOutput>
         <p>
-          <code>connected</code> walks through the graph and checks each middle variable by the two rules above. It never sees a probability. Compare the first line with the third. Seeing J cuts L off from all others, which makes four pairs independent. And it connects the four pairs that were independent before.
+          <code>lets_through</code> holds the two rules, and <code>is_open</code> walks through the graph with them. Neither ever sees a probability. Compare the first line with the third. Seeing J cuts L off from all others, which makes four pairs independent. And it connects the four pairs that were independent before.
         </p>
 
         <h2>Four worked examples</h2>
@@ -148,10 +151,25 @@ export default function IndependencePage() {
           given={<>In the network with rain and the jam: are the umbrellas (<M>U</M>) and being late (<M>L</M>) independent, if nothing is seen? If the rain is seen? If the jam is seen? And are <M>U</M> and the road works (<M>W</M>) independent, if <M>L</M> is seen? Write 1 for independent and 0 for not.</>}
           read={<>Between <M>U</M> and <M>L</M> there&rsquo;s one way: <M>{r`U \leftarrow R \to J \to L`}</M>. Between <M>U</M> and <M>W</M> too: <M>{r`U \leftarrow R \to J \leftarrow W`}</M>.</>}
           plan={<>For each way, name the pattern at every middle variable. Then go through the four cases.</>}
-          steps={[
-            { why: <>First way: at <M>R</M> it&rsquo;s a fork, at <M>J</M> a chain. Both let things through as long as they aren&rsquo;t seen. With nothing seen, the way is open: 0.</> },
-            { why: <>If <M>R</M> is seen, the fork blocks: 1. If <M>J</M> is seen, the chain blocks: 1.</> },
-            { why: <>Second way: at <M>R</M> a fork, at <M>J</M> a <em>collider</em>. The fork is unseen and open. The collider opens because <M>L</M>, below it, is seen. So the way is open: 0.</> },
+          parts={[
+            {
+              title: <>Umbrellas and being late</>,
+              steps: [
+                { do: <>There’s a single way between them.</>, math: r`U \leftarrow R \to J \to L` },
+                { do: <>Look at the two variables in the middle. At <M>{r`R`}</M> both arrows go out: a fork. At <M>{r`J`}</M> one comes in and one goes out: a chain. Both are open as long as they haven’t been seen, and closed once they have.</> },
+                { do: <><strong>Nothing seen.</strong> Both are open, so the way is open.</>, why: <>Not independent: 0</> },
+                { do: <><strong>The rain is seen.</strong> The fork is closed.</>, why: <>Independent: 1</> },
+                { do: <><strong>The jam is seen.</strong> The chain is closed.</>, why: <>Independent: 1</> },
+              ],
+            },
+            {
+              title: <>Umbrellas and road works, with <M>{r`L`}</M> seen</>,
+              steps: [
+                { do: <>Here’s the way between these two.</>, math: r`U \leftarrow R \to J \leftarrow W` },
+                { do: <><M>{r`R`}</M> is a fork, and it hasn’t been seen. So it’s open.</> },
+                { do: <>At <M>{r`J`}</M> two arrows meet: a collider. It’s closed, unless it or something below it has been seen. <M>{r`L`}</M> is below it, and <M>{r`L`}</M> has been seen. So it’s open.</>, why: <>Not independent: 0</> },
+              ],
+            },
           ]}
           answer={<>0, 1, 1 and 0.</>}
           check={<>With the tables: the chance of road works is 34.8% if you&rsquo;re late, and falls to 29.0% if the umbrellas are wet as well. It does change.</>}
@@ -171,9 +189,10 @@ export default function IndependencePage() {
           read={<>Between <M>T</M> and <M>V</M> there are two ways, one over <M>S</M> and one over <M>X</M>. Both must be blocked.</>}
           plan={<>Use the second method, once for each question.</>}
           steps={[
-            { why: <>Given <M>S</M>: keep <M>T</M>, <M>V</M> and <M>S</M>. <M>X</M> isn&rsquo;t above any of them, so it goes, and no common child is left. Remove <M>S</M>: <M>T</M> and <M>V</M> stand alone. Independent.</> },
-            { why: <>Given <M>S</M> and <M>Y</M>: now everything stays, because <M>X</M> is above <M>Y</M>. <M>T</M> and <M>V</M> have the common child <M>X</M>, so they get joined. A direct line can&rsquo;t be cut. Connected.</> },
-            { why: <><M>S</M> and <M>X</M> given <M>T</M>: keep all but <M>Y</M>. Remove <M>T</M>, and there&rsquo;s still the walk <M>S</M>, <M>V</M>, <M>X</M>. Connected.</> },
+            { do: <>Use the second method: keep only the variables you ask about and everything above them. Join parents with a common child, and forget the arrows. Then remove what’s been seen, and look whether the two are still connected.</> },
+            { do: <><strong>T and V, given S.</strong> Keep T, V and S. X and Y aren’t above any of them, so they go. Now T and V have no common child. Remove S: T and V stand alone.</>, why: <>Independent: 1</> },
+            { do: <><strong>T and V, given S and Y.</strong> Y must be kept now, and X is above Y, so X stays too. T and V are both parents of X, so they get joined by a line. Remove S and Y: the line is still there.</>, why: <>Not independent: 0</> },
+            { do: <><strong>S and X, given T.</strong> Keep S, T, V and X. Join T and V. Remove T: you can still walk from S over V to X.</>, why: <>Not independent: 0</> },
           ]}
           answer={<>1, 0 and 0.</>}
           check={<>With ways: over <M>S</M> it&rsquo;s a fork, closed as soon as <M>S</M> is seen. Over <M>X</M> it&rsquo;s a collider, opened by <M>Y</M>. The same verdict.</>}
@@ -193,11 +212,25 @@ export default function IndependencePage() {
           </>}
           read={<>In machine learning, that&rsquo;s feature selection: which columns can go without losing anything?</>}
           plan={<>Parents, children, and the other parents of the children.</>}
-          steps={[
-            { why: <>Parent: smoking. Children: fever and cough.</> },
-            { why: <>The cough has another parent, the allergy. That&rsquo;s the fourth.</> },
-            { why: <>Yellow fingers only speak about smoking, sweating only about the fever, the doctor only about the cough. All three are known already.</> },
-            { why: <>And the allergy alone? Its only way to the illness leads over the cough, a collider. As long as the cough and the doctor aren&rsquo;t seen, it&rsquo;s blocked.</> },
+          parts={[
+            {
+              title: <>How many do you need?</>,
+              steps: [
+                { do: <>You need the blanket of the illness: its parents, its children, and the other parents of its children.</> },
+                { do: <>Its parent is smoking. Its children are fever and cough. That’s 3.</> },
+                { do: <>Fever has no other parent. The cough has one: the allergy. That’s 4.</> },
+                { do: <>Check that the rest is useless. The doctor only speaks about the cough, sweating only about the fever, and the fingers only about smoking. You know all three already.</> },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>Does the allergy help by itself?</>,
+              steps: [
+                { do: <>The only way from the allergy to the illness goes over the cough, where two arrows meet.</> },
+                { do: <>As long as neither the cough nor the doctor has been seen, that place is closed.</> },
+              ],
+              so: <>0</>,
+            },
           ]}
           answer={<>4, and 0: by itself, the allergy says nothing.</>}
           check={<>Once you know about the cough, the allergy matters a lot. It explains the cough, and makes the illness less likely.</>}
@@ -213,10 +246,24 @@ export default function IndependencePage() {
           given={<>Four variables stand in a row, and three lines join each to the next: <M>A</M>, <M>B</M>, <M>C</M>, <M>D</M>. Each line can get its arrow in two directions. How many of the 8 graphs promise the same as <M>{r`A \to B \to C \to D`}</M>? And how many the same as <M>{r`A \to B \leftarrow C \to D`}</M>?</>}
           read={<>All 8 have the same lines. So only the colliders count.</>}
           plan={<>Sort the graphs by the places where two arrows meet: at <M>B</M>, at <M>C</M>, or nowhere.</>}
-          steps={[
-            { why: <>No collider: once an arrow points to the right, all further ones must too. So there&rsquo;s one variable from which everything runs outwards. It can be any of the four: 4 graphs.</> },
-            { why: <>A collider at <M>B</M>: the first arrow points right and the second left. The third is free: 2 graphs.</> },
-            { why: <>A collider at <M>C</M>: 2 graphs in the same way.</> },
+          parts={[
+            {
+              title: <>The same as <M>{r`A \to B \to C \to D`}</M></>,
+              steps: [
+                { do: <>Two graphs with the same lines promise the same if they have the same colliders: places where two arrows meet. So sort the 8 graphs by their colliders.</> },
+                { do: <>This graph has no collider. Which others have none? Once an arrow points to the right, the next one can’t point left, or they’d meet.</> },
+                { do: <>So there’s one variable from which all arrows run outwards. It can be <M>{r`A`}</M>, <M>{r`B`}</M>, <M>{r`C`}</M> or <M>{r`D`}</M>.</> },
+              ],
+              so: <>4 graphs</>,
+            },
+            {
+              title: <>The same as <M>{r`A \to B \leftarrow C \to D`}</M></>,
+              steps: [
+                { do: <>This one has a collider at <M>{r`B`}</M>. For that, the first arrow must point right and the second left.</> },
+                { do: <>The third arrow, between <M>{r`C`}</M> and <M>{r`D`}</M>, may point either way. It never makes a collider at <M>{r`C`}</M>, since the second arrow leaves <M>{r`C`}</M>.</> },
+              ],
+              so: <>2 graphs</>,
+            },
           ]}
           answer={<>4 and 2.</>}
           check={<><M>{r`4 + 2 + 2 = 8`}</M>. Every graph is in exactly one group, because <M>B</M> and <M>C</M> can&rsquo;t both be colliders.</>}
@@ -264,44 +311,61 @@ export default function IndependencePage() {
 
 const codeWays = `from itertools import combinations
 
-parents = {"R": "", "W": "", "J": "RW", "L": "J", "U": "R", "N": "W"}
-children = {v: [c for c in parents if v in parents[c]] for v in parents}
+parents = {"R": [], "W": [], "J": ["R", "W"], "L": ["J"], "U": ["R"], "N": ["W"]}
+children = {"R": ["J", "U"], "W": ["J", "N"], "J": ["L"], "L": [], "U": [], "N": []}
 
-def below(v):
-    return {v}.union(*(below(c) for c in children[v]))
-
-def connected(a, b, seen):
-    def walk(way):
-        here = way[-1]
-        if here == b:
+def seen_here_or_below(v, seen):
+    if v in seen:
+        return True
+    for child in children[v]:
+        if seen_here_or_below(child, seen):
             return True
-        for nxt in [*parents[here], *children[here]]:
-            if nxt in way:
-                continue
-            if len(way) > 1:                                   # here is a middle variable
-                meet = way[-2] in parents[here] and nxt in parents[here]
-                if meet and not below(here) & set(seen):       # a collider that nobody has seen
-                    continue
-                if not meet and here in seen:                  # a chain or a fork that has been seen
-                    continue
-            if walk(way + nxt):
-                return True
-        return False
-    return walk(a)
+    return False
 
-for seen in ["", "R", "J", "L", "JR"]:
-    rest = [v for v in parents if v not in seen]
-    free = [a + b for a, b in combinations(rest, 2) if not connected(a, b, seen)]
-    print(f"seen {seen or '-':3} independent:", *free)
+def lets_through(before, middle, after, seen):
+    "the two rules for the variable in the middle"
+    if before in parents[middle] and after in parents[middle]:
+        return seen_here_or_below(middle, seen)       # two arrows meet: open once seen
+    return middle not in seen                         # chain or fork: closed once seen
 
-def blanket(v):
-    return sorted(({*parents[v], *children[v]} | {p for c in children[v] for p in parents[c]}) - {v})
+def is_open(way, goal, seen):
+    "can you get from the end of this way to the goal?"
+    here = way[-1]
+    if here == goal:
+        return True
+    for after in parents[here] + children[here]:
+        if after in way:
+            continue
+        if len(way) > 1 and not lets_through(way[-2], here, after, seen):
+            continue
+        if is_open(way + [after], goal, seen):
+            return True
+    return False
 
-print("blankets:", {v: "".join(blanket(v)) for v in parents})`;
+for seen in [[], ["R"], ["J"], ["L"], ["J", "R"]]:
+    others = [v for v in "RWJLUN" if v not in seen]
+    independent = []
+    for a, b in combinations(others, 2):
+        if not is_open([a], b, seen):
+            independent.append(a + b)
+    print("seen", seen, "  independent:", *independent)
 
-const outWays = `seen -   independent: RW RN WU UN
-seen R   independent: WU JU LU UN
-seen J   independent: RL WL LU LN
-seen L   independent:
-seen JR  independent: WL WU LU LN UN
-blankets: {'R': 'JUW', 'W': 'JNR', 'J': 'LRW', 'L': 'J', 'U': 'R', 'N': 'W'}`;
+# the blanket: parents, children, and the children's other parents
+for v in "RWJLUN":
+    blanket = set(parents[v] + children[v])
+    for child in children[v]:
+        blanket.update(parents[child])
+    blanket.discard(v)
+    print("blanket of", v, "=", sorted(blanket))`;
+
+const outWays = `seen []   independent: RW RN WU UN
+seen ['R']   independent: WU JU LU UN
+seen ['J']   independent: RL WL LU LN
+seen ['L']   independent:
+seen ['J', 'R']   independent: WL WU LU LN UN
+blanket of R = ['J', 'U', 'W']
+blanket of W = ['J', 'N', 'R']
+blanket of J = ['L', 'R', 'W']
+blanket of L = ['J']
+blanket of U = ['R']
+blanket of N = ['W']`;

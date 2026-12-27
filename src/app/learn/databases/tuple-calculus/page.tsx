@@ -12,6 +12,7 @@ import { QuantifierLab } from "@/components/labs/QuantifierLab";
 import { KITCHEN_ROWS_SETUP } from "@/lib/runtimeSetup";
 import { CALCULUS_PROBLEMS } from "@/content/databases/calculus";
 
+const r = String.raw;
 export const metadata = {
   title: "Tuple calculus — Manifold",
   description:
@@ -137,9 +138,14 @@ export default function TupleCalculusPage() {
           Neither can count, unless you add something for it. And neither can follow a chain of unknown length, such as &ldquo;all the people above me, however many levels&rdquo;. There&rsquo;s also a{" "}
           <strong>domain calculus</strong>, in which a variable stands for a single value and not for a row. It has the same power too.
         </p>
+        <p>
+          Two questions about every cook, one with “some” and one with “all”. The program first collects the stars of that cook, and then asks.
+        </p>
         <CodeBlock setup={KITCHEN_ROWS_SETUP} fromScratch={codeCalc} />
         <CodeOutput>{outCalc}</CodeOutput>
-        <p>Python writes ∃ as <code>any</code> and ∀ as <code>all</code>. &ldquo;Implies&rdquo; becomes &ldquo;not, or&rdquo;.</p>
+        <p>
+          Python writes ∃ as <code>any</code> and ∀ as <code>all</code>. Dia makes nothing, so her list is empty. There’s no dish that breaks the rule, and <code>all</code> says yes. That’s why she’s in the second answer and not in the first.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -158,10 +164,25 @@ export default function TupleCalculusPage() {
           }
           read={<>At least one good dish, and only good dishes.</>}
           plan={<>For ∃ find one good dish for each cook. For ∀ find one bad dish.</>}
-          steps={[
-            { why: <>∃: Ana has a 5, Ben a 4, Cem a 5, and Dia nothing. So 3.</> },
-            { why: <>∀: Ana has a 3 and Ben a 2, and those break the rule.</> },
-            { why: <>Cem&rsquo;s only dish has 5. Dia has none, so nothing breaks the rule. So 2: Cem and Dia.</> },
+          parts={[
+            {
+              title: <>With ∃</>,
+              steps: [
+                { do: <>Write down the stars of each cook’s dishes.</>, why: <><RowTable cols="cook stars" rows="Ana 5,_3,_4 | Ben 4,_2 | Cem 5 | Dia none" /></> },
+                { do: <>∃ asks for one dish above 3. Ana has one (5), Ben has one (4), and Cem has one (5). Dia has no dish at all.</> },
+              ],
+              so: <>3 names</>,
+            },
+            {
+              title: <>With ∀</>,
+              steps: [
+                { do: <>∀ asks that <em>no</em> dish breaks the rule. So look for a dish with 3 stars or fewer.</> },
+                { do: <>Ana has a 3, and Ben has a 2. Both are out.</> },
+                { do: <>Cem’s only dish has 5. Nothing breaks the rule.</> },
+                { do: <>Dia has no dish. So there’s nothing that could break the rule either, and she’s in.</> },
+              ],
+              so: <>2 names: Cem and Dia</>,
+            },
           ]}
           answer={<>3 and 2.</>}
           check={<>The second isn&rsquo;t a part of the first. Dia is only in the second.</>}
@@ -183,9 +204,23 @@ export default function TupleCalculusPage() {
           }
           read={<>Two rows of the same table, with two different names.</>}
           plan={<>Say each formula in words.</>}
-          steps={[
-            { why: <>&ldquo;There&rsquo;s no dish with a higher price&rdquo;: that&rsquo;s the most expensive one, 9.</> },
-            { why: <>&ldquo;Each dish costs at least as much&rdquo;: that&rsquo;s the cheapest one, 4.</> },
+          parts={[
+            {
+              title: <>The first query</>,
+              steps: [
+                { do: <>Say it in words: the dishes <code>d</code> for which there’s no dish <code>e</code> with a higher price.</> },
+                { do: <>Test the four prices 4, 9, 7 and 6. For 4, 6 and 7 there’s a higher one. For 9 there isn’t.</> },
+              ],
+              so: <>9, the highest price</>,
+            },
+            {
+              title: <>The second query</>,
+              steps: [
+                { do: <>In words: the dishes <code>d</code> such that every dish <code>e</code> costs at least as much.</> },
+                { do: <>Is every price at least 9? No, 4 isn’t. Is every price at least 4? Yes.</> },
+              ],
+              so: <>4, the lowest price</>,
+            },
           ]}
           answer={<>9 and 4.</>}
           check={<>With ∀ you need ≥ and not &gt;, since <code>e</code> also runs over <code>d</code> itself. A strict &gt; would give nothing.</>}
@@ -211,9 +246,24 @@ export default function TupleCalculusPage() {
           }
           read={<>The first is ∀ and then ∃, the second ∃ and then ∀.</>}
           plan={<>In the first, the film may depend on the person. In the second, it can&rsquo;t.</>}
-          steps={[
-            { why: <>First: Ada has Alien, Bob has Brazil, Cy has both. True.</> },
-            { why: <>Second: Bob doesn&rsquo;t like Alien, and Ada doesn&rsquo;t like Brazil. No film is left. False.</> },
+          parts={[
+            {
+              title: <>For each person there’s a film</>,
+              steps: [
+                { do: <>Go through the people, and find a film for each. It may be a different one each time.</> },
+                { do: <>Ada likes Alien. Bob likes Brazil. Cy likes both.</>, why: <>Everybody has one, so the sentence is true.</> },
+              ],
+              so: <>1</>,
+            },
+            {
+              title: <>There’s a film for everybody</>,
+              steps: [
+                { do: <>Now go through the films. One and the same film has to fit all three people.</> },
+                { do: <>Alien: Bob doesn’t like it. Out.</> },
+                { do: <>Brazil: Ada doesn’t like it. Out.</>, why: <>No film is left, so the sentence is false.</> },
+              ],
+              so: <>0</>,
+            },
           ]}
           answer={<>1 and 0.</>}
           check={<>If the second were true, that one film would do for everybody in the first.</>}
@@ -234,10 +284,23 @@ export default function TupleCalculusPage() {
           }
           read={<>Both <code>c</code> and <code>d</code> are free, so the result holds pairs.</>}
           plan={<>All pairs first, and then take away those that exist.</>}
-          steps={[
-            { why: <>Dishes above 6: pasta and curry. With 4 cooks: <code>4 × 2 = 8</code> pairs.</> },
-            { why: <>In Makes there are Ana with pasta, Cem with pasta, Ana with curry and Ben with curry.</> },
-            { why: <>So <code>8 − 4 = 4</code> pairs are missing: Ben with pasta, Cem with curry, and Dia with both.</> },
+          parts={[
+            {
+              title: <>Without the last part</>,
+              steps: [
+                { do: <>The query wants pairs of a cook and a dish above 6. Two dishes cost more than 6: pasta (9) and curry (7).</> },
+                { do: <>Every cook goes with each of them.</>, math: r`4 \cdot 2 = 8` },
+              ],
+              so: <>8 rows</>,
+            },
+            {
+              title: <>With the last part</>,
+              steps: [
+                { do: <>It throws out the pairs that are in Makes. Look for the rows about pasta or curry.</>, why: <><RowTable cols="cook dish" rows="Ana pasta | Cem pasta | Ana curry | Ben curry" /></> },
+                { do: <>That’s 4 pairs.</>, math: r`8 - 4 = 4`, why: <>Left are Ben with pasta, Cem with curry, and Dia with both.</> },
+              ],
+              so: <>4 rows</>,
+            },
           ]}
           answer={<>8 and 4.</>}
           check={<>In algebra that&rsquo;s step 2 of a division: all pairs, minus the ones that are there.</>}
@@ -278,21 +341,39 @@ export default function TupleCalculusPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "8px 18px 8px 0", verticalAlign: "top" };
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
-const codeCalc = `some = {name for cook, name, _ in Cook if any(c == cook and stars > 3 for c, _, stars in Makes)}
-every = {name for cook, name, _ in Cook if all(not c == cook or stars > 3 for c, _, stars in Makes)}
-print("some dish above 3 :", sorted(some))
+const codeCalc = `some = []
+every = []
+every_again = []
+for (cook, name, town) in Cook:
+    stars_of_this_cook = [stars for (c, dish, stars) in Makes if c == cook]
+    if any(stars > 3 for stars in stars_of_this_cook):
+        some.append(name)
+    if all(stars > 3 for stars in stars_of_this_cook):
+        every.append(name)
+    # the same "all", as "there is none that isn't"
+    if not any(stars <= 3 for stars in stars_of_this_cook):
+        every_again.append(name)
+print("some dish above 3: ", sorted(some))
 print("all dishes above 3:", sorted(every))
+print("both ways agree:   ", every == every_again)
 
-# the same "all", as "there is none that isn't"
-print("the two agree     :", every == {name for cook, name, _ in Cook if not any(c == cook and not stars > 3 for c, _, stars in Makes)})
+# who makes all of soup, pasta and curry?
+menu = ["s", "p", "c"]
+for (cook, name, town) in sorted(Cook):
+    dishes_of_this_cook = [dish for (c, dish, stars) in Makes if c == cook]
+    if all(dish in dishes_of_this_cook for dish in menu):
+        print("makes all three:   ", name)
 
-pairs = {(c, d) for c, d, _ in Makes}
-menu = {d for d, _, price in Dish if price != 6}                     # without the tart
-print("makes all of", sorted(menu), ":", {name for cook, name, _ in Cook if all((cook, d) in pairs for d in menu)})
-print("some dish that all cooks make:", any(all((cook, d) in pairs for cook, _, _ in Cook) for d in menu))`;
+# the other order: is there one dish that all cooks make?
+for dish in menu:
+    cooks_of_this_dish = [c for (c, d, stars) in Makes if d == dish]
+    everybody = all(cook in cooks_of_this_dish for (cook, name, town) in Cook)
+    print("dish", dish, "is made by everybody:", everybody)`;
 
-const outCalc = `some dish above 3 : ['Ana', 'Ben', 'Cem']
+const outCalc = `some dish above 3:  ['Ana', 'Ben', 'Cem']
 all dishes above 3: ['Cem', 'Dia']
-the two agree     : True
-makes all of ['c', 'p', 's'] : {'Ana'}
-some dish that all cooks make: False`;
+both ways agree:    True
+makes all three:    Ana
+dish s is made by everybody: False
+dish p is made by everybody: False
+dish c is made by everybody: False`;

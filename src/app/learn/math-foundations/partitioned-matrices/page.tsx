@@ -179,8 +179,14 @@ export default function PartitionedPage() {
             <M>{r`k\left(\tfrac nk\right)^3 = \tfrac{n^3}{k^2}`}</M>. With ten blocks that&rsquo;s a hundredth of the work.
           </li>
         </ul>
+        <p>
+          Two things to try. First, <M>{r`X^\top X`}</M> with only three rows in memory at a time. Then the determinant of the 4 by 4 matrix from the second example below, through its blocks.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeBlocks} />
         <CodeOutput>{outBlocks}</CodeOutput>
+        <p>
+          The batches add up to exactly the same matrix. The Schur complement gives the right determinant, −1. And treating the blocks like four plain numbers gives 6, which is wrong.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -194,8 +200,10 @@ export default function PartitionedPage() {
           read={<>One 2 by 2 block of a 4 by 4 product.</>}
           plan={<>First block row times second block column: <M>{r`A \cdot B + B \cdot D`}</M>.</>}
           steps={[
-            { math: r`AB = \begin{pmatrix}3&1\\1&1\end{pmatrix}, \qquad BD = \begin{pmatrix}0&2\\1&1\end{pmatrix}`, why: <><M>D</M> on the right swaps the two columns of <M>B</M>.</> },
-            { math: r`AB + BD = \begin{pmatrix}3&3\\2&2\end{pmatrix}`, why: <>Add.</> },
+            { do: <>Treat the blocks like numbers, but keep the order. The upper right block of <M>{r`M \cdot M`}</M> is the first block row times the second block column.</>, math: r`A \cdot B + B \cdot D` },
+            { do: <>Work out <M>{r`AB`}</M>.</>, math: r`\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}2&0\\1&1\end{pmatrix} = \begin{pmatrix}2 + 1&0 + 1\\1&1\end{pmatrix} = \begin{pmatrix}3&1\\1&1\end{pmatrix}` },
+            { do: <>Work out <M>{r`BD`}</M>.</>, math: r`\begin{pmatrix}2&0\\1&1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix} = \begin{pmatrix}0&2\\1&1\end{pmatrix}` },
+            { do: <>Add the two.</>, math: r`\begin{pmatrix}3&1\\1&1\end{pmatrix} + \begin{pmatrix}0&2\\1&1\end{pmatrix} = \begin{pmatrix}3&3\\2&2\end{pmatrix}` },
           ]}
           answer={<>3, 3, 2, 2.</>}
           check={<>One entry the long way: row 1 of <M>M</M> is <M>{r`(1, 1, 2, 0)`}</M> and column 3 is <M>{r`(2, 1, 0, 1)`}</M>. Their product is <M>{r`2 + 1 + 0 + 0 = 3`}</M>.</>}
@@ -210,11 +218,31 @@ export default function PartitionedPage() {
           given={<>Cut <M>{r`M = \begin{pmatrix}2&1&1&0\\1&1&2&1\\0&1&3&1\\1&1&1&2\end{pmatrix}`}</M> into 2 by 2 blocks. Find <M>{r`S = D - CA^{-1}B`}</M>, row by row, and then <M>{r`\det M`}</M>.</>}
           read={<>None of the blocks is 0, so nothing splits yet.</>}
           plan={<>The upper left block has determinant 1, so its inverse has whole numbers. The formula <M>{r`\det A\det D - \det B\det C`}</M> would give <M>{r`5 + 1 = 6`}</M>. Don&rsquo;t trust it.</>}
-          steps={[
-            { math: r`A^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}, \qquad CA^{-1} = \begin{pmatrix}0&1\\1&1\end{pmatrix}A^{-1} = \begin{pmatrix}-1&2\\0&1\end{pmatrix}`, why: <>From left to right. This is the block of multipliers.</> },
-            { math: r`CA^{-1}B = \begin{pmatrix}-1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix} = \begin{pmatrix}3&2\\2&1\end{pmatrix}`, why: <>Times <M>B</M>.</> },
-            { math: r`S = \begin{pmatrix}3&1\\1&2\end{pmatrix} - \begin{pmatrix}3&2\\2&1\end{pmatrix} = \begin{pmatrix}0&-1\\-1&1\end{pmatrix}`, why: <>What&rsquo;s left of <M>D</M>.</> },
-            { math: r`\det M = \det A\,\det S = 1 \cdot (0 - 1) = -1`, why: <>Now the matrix is block triangular.</> },
+          parts={[
+            {
+              title: <>The four blocks</>,
+              steps: [
+                { do: <>Cut after row 2 and column 2.</>, math: r`A = \begin{pmatrix}2&1\\1&1\end{pmatrix}, \qquad B = \begin{pmatrix}1&0\\2&1\end{pmatrix}, \qquad C = \begin{pmatrix}0&1\\1&1\end{pmatrix}, \qquad D = \begin{pmatrix}3&1\\1&2\end{pmatrix}` },
+              ],
+            },
+            {
+              title: <>The Schur complement</>,
+              steps: [
+                { do: <>You need <M>{r`S = D - CA^{-1}B`}</M>. Start with the inverse of <M>{r`A`}</M>. Its determinant is <M>{r`2 - 1 = 1`}</M>.</>, math: r`A^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}` },
+                { do: <>Multiply from left to right. First <M>{r`CA^{-1}`}</M>.</>, math: r`\begin{pmatrix}0&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmatrix} = \begin{pmatrix}-1&2\\0&1\end{pmatrix}` },
+                { do: <>Then times <M>{r`B`}</M>.</>, math: r`\begin{pmatrix}-1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix} = \begin{pmatrix}3&2\\2&1\end{pmatrix}` },
+                { do: <>Take that away from <M>{r`D`}</M>.</>, math: r`S = \begin{pmatrix}3&1\\1&2\end{pmatrix} - \begin{pmatrix}3&2\\2&1\end{pmatrix} = \begin{pmatrix}0&-1\\-1&1\end{pmatrix}` },
+              ],
+              so: <>0, −1, −1, 1</>,
+            },
+            {
+              title: <>The determinant</>,
+              steps: [
+                { do: <>Multiply the determinants of <M>{r`A`}</M> and of <M>{r`S`}</M>.</>, math: r`\det S = 0 \cdot 1 - (-1)(-1) = -1` },
+                { do: <>So</>, math: r`\det M = 1 \cdot (-1) = -1` },
+              ],
+              so: <>−1</>,
+            },
           ]}
           answer={<><M>{r`S = \begin{pmatrix}0&-1\\-1&1\end{pmatrix}`}</M> and <M>{r`\det M = -1`}</M>.</>}
           check={<>Without blocks: use row 2, which starts with a 1, to clear the rest of column 1. The 3 by 3 determinant that remains is 1. Row 2, column 1 has a minus sign in the pattern, so{" "}
@@ -231,9 +259,12 @@ export default function PartitionedPage() {
           read={<>Cut after row 2 and column 2. Then <M>{r`D = (2)`}</M> is a number, and below <M>A</M> there are zeros.</>}
           plan={<>The last column holds <M>{r`-A^{-1}BD^{-1}`}</M> on top and <M>{r`D^{-1}`}</M> below. Nothing else is needed.</>}
           steps={[
-            { math: r`A^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}`, why: <>The determinant is 1.</> },
-            { math: r`A^{-1}B = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}\begin{pmatrix}1\\3\end{pmatrix} = \begin{pmatrix}-2\\5\end{pmatrix}`, why: <><M>B</M> is the column above the 2.</> },
-            { math: r`-A^{-1}BD^{-1} = \begin{pmatrix}1\\-\frac52\end{pmatrix}, \qquad D^{-1} = \tfrac12`, why: <>Divide by 2 and turn the signs round.</> },
+            { do: <>Cut after row 2 and column 2. Below <M>{r`A`}</M> there are only zeros, and <M>{r`D`}</M> is a single number.</>, math: r`A = \begin{pmatrix}2&1\\1&1\end{pmatrix}, \qquad B = \begin{pmatrix}1\\3\end{pmatrix}, \qquad D = 2` },
+            { do: <>In the inverse, the last column holds <M>{r`-A^{-1}BD^{-1}`}</M> above, and <M>{r`D^{-1}`}</M> below.</> },
+            { do: <>Find the inverse of <M>{r`A`}</M>. Its determinant is <M>{r`2 - 1 = 1`}</M>.</>, math: r`A^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}` },
+            { do: <>Multiply it by <M>{r`B`}</M>.</>, math: r`\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\begin{pmatrix}1\\3\end{pmatrix} = \begin{pmatrix}-2\\5\end{pmatrix}` },
+            { do: <>Divide by <M>{r`D = 2`}</M>, and turn the signs round.</>, math: r`-\tfrac12\begin{pmatrix}-2\\5\end{pmatrix} = \begin{pmatrix}1\\-\tfrac52\end{pmatrix}` },
+            { do: <>Below stands one over <M>{r`D`}</M>.</>, math: r`D^{-1} = \tfrac12` },
           ]}
           answer={<><M>{r`(1, -\tfrac52, \tfrac12)`}</M>.</>}
           check={<>Row 1 times this column: <M>{r`2 - \tfrac52 + \tfrac12 = 0`}</M>. Row 2: <M>{r`1 - \tfrac52 + \tfrac32 = 0`}</M>.</>}
@@ -249,11 +280,33 @@ export default function PartitionedPage() {
             the new upper left entry of the inverse? And by how much would the entry have to change to destroy the inverse?</>}
           read={<>A change <M>t</M> in row 1, column 2 adds <M>{r`t\,\mathbf e_1\mathbf e_2^\top`}</M>, where <M>{r`\mathbf e_1, \mathbf e_2`}</M> are unit vectors along the axes.</>}
           plan={<>Take <M>{r`\mathbf u = t\mathbf e_1`}</M> and <M>{r`\mathbf v = \mathbf e_2`}</M> in the correction formula. Products with unit vectors only pick out columns, rows and entries.</>}
-          steps={[
-            { math: r`1 + \mathbf v^\top A^{-1}\mathbf u = 1 + t\,(A^{-1})_{21} = 1 + t`, why: <>Row 2, column 1 of the inverse is 1. Note that the two places are turned round. For <M>{r`t = 2`}</M> the factor is 3.</> },
-            { math: r`A^{-1}\mathbf u = 2\begin{pmatrix}2\\1\\0\end{pmatrix}, \qquad \mathbf v^\top A^{-1} = (1, 2, 0)`, why: <>Column 1 and row 2 of the inverse.</> },
-            { math: r`2 - \frac{4 \cdot 1}{3} = \frac23`, why: <>Old entry minus first entry of the column times first entry of the row, divided by 3.</> },
-            { math: r`1 + t = 0: \quad t = -1`, why: <>Then the determinant is 0.</> },
+          parts={[
+            {
+              title: <>The factor of the determinant</>,
+              steps: [
+                { do: <>Adding <M>{r`t`}</M> to the entry in row 1, column 2 is the same as adding <M>{r`t`}</M> times a matrix with a single 1 at that place. That’s a column times a row.</>, math: r`\mathbf u\mathbf v^\top \quad\text{with}\quad \mathbf u = \begin{pmatrix}t\\0\\0\end{pmatrix}, \qquad \mathbf v^\top = (0,\ 1,\ 0)` },
+                { do: <>The determinant changes by the factor <M>{r`1 + \mathbf v^\top A^{-1}\mathbf u`}</M>. The <M>{r`\mathbf v^\top`}</M> picks row 2 of the inverse, and the <M>{r`\mathbf u`}</M> picks column 1. So you need the entry of <M>{r`A^{-1}`}</M> in row 2, column 1. That’s 1.</>, math: r`1 + t \cdot 1 = 1 + t` },
+                { do: <>Here <M>{r`t = 2`}</M>.</>, math: r`1 + 2 = 3` },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>The new upper left entry</>,
+              steps: [
+                { do: <>The correction needs <M>{r`A^{-1}\mathbf u`}</M>. That’s twice column 1 of the inverse.</>, math: r`2\,(2, 1, 0) = (4, 2, 0)` },
+                { do: <>And it needs <M>{r`\mathbf v^\top A^{-1}`}</M>. That’s row 2 of the inverse.</>, math: r`(1,\ 2,\ 0)` },
+                { do: <>For the upper left entry, multiply the first entries of the two. Then divide by the factor 3.</>, math: r`\frac{4 \cdot 1}{3} = \frac43` },
+                { do: <>Take it away from the old entry, which was 2.</>, math: r`2 - \frac43 = \frac23` },
+              ],
+              so: <><M>{r`\tfrac23`}</M></>,
+            },
+            {
+              title: <>The change that destroys the inverse</>,
+              steps: [
+                { do: <>Without an inverse, the determinant is 0. So the factor must be 0.</>, math: r`1 + t = 0 \;\Rightarrow\; t = -1` },
+              ],
+              so: <>−1</>,
+            },
           ]}
           answer={<>3, <M>{r`\tfrac23`}</M> and −1.</>}
           check={<>Here <M>{r`A = \begin{pmatrix}2&-3&0\\-1&2&0\\1&-2&1\end{pmatrix}`}</M>, with determinant 1. With −1 in place of −3, the determinant is <M>{r`4 - 1 = 3`}</M>. With −4, the
@@ -307,31 +360,35 @@ export default function PartitionedPage() {
   );
 }
 
-const codeBlocks = `def batches(X, size):
-    "X^T X, with only a few rows in memory at a time"
-    total = np.zeros((X.shape[1], X.shape[1]), dtype=int)
-    for i in range(0, len(X), size):
-        part = X[i:i + size]
-        total += part.T @ part
-    return total
+const codeBlocks = `X = np.array([[0, 1, 2], [3, 4, 5], [6, 0, 1], [2, 3, 4],
+              [5, 6, 0], [1, 2, 3], [4, 5, 6], [0, 1, 2]])
 
-X = np.arange(24).reshape(8, 3) % 7                         # 8 rows, 3 features
-print("X^T X in batches of 3 rows:", batches(X, 3).tolist())
-print("X^T X all at once:         ", (X.T @ X).tolist())
+total = np.zeros((3, 3), dtype=int)
+for start in [0, 3, 6]:
+    batch = X[start:start + 3]              # the next three rows
+    total = total + batch.T @ batch
+print("in batches: ", total.tolist())
+print("all at once:", (X.T @ X).tolist())
 
-det = lambda M: round(float(np.linalg.det(M)))
-A, B = np.array([[2, 1], [1, 1]]), np.array([[1, 0], [2, 1]])
-C, D = np.array([[0, 1], [1, 1]]), np.array([[3, 1], [1, 2]])
-Ainv = np.array([[1, -1], [-1, 2]])                         # A Ainv = I
-S = D - C @ Ainv @ B
-print("Schur complement:", S.tolist())
-print("det M           ", det(np.block([[A, B], [C, D]])))
-print("det A det S     ", det(A) * det(S))
-print("the wrong idea  ", det(A) * det(D) - det(B) * det(C))`;
+A = np.array([[2, 1], [1, 1]])
+B = np.array([[1, 0], [2, 1]])
+C = np.array([[0, 1], [1, 1]])
+D = np.array([[3, 1], [1, 2]])
 
-const outBlocks = `X^T X in batches of 3 rows: [[91, 70, 56], [70, 92, 72], [56, 72, 95]]
-X^T X all at once:          [[91, 70, 56], [70, 92, 72], [56, 72, 95]]
-Schur complement: [[0, -1], [-1, 1]]
-det M            -1
-det A det S      -1
-the wrong idea   6`;
+def det(M):
+    return round(np.linalg.det(M))
+
+A_inverse = np.array([[1, -1], [-1, 2]])
+S = D - C @ A_inverse @ B
+M = np.block([[A, B], [C, D]])
+print("Schur complement S:", S.tolist())
+print("det M:             ", det(M))
+print("det A times det S: ", det(A) * det(S))
+print("a tempting mistake:", det(A) * det(D) - det(B) * det(C))`;
+
+const outBlocks = `in batches:  [[91, 70, 56], [70, 92, 72], [56, 72, 95]]
+all at once: [[91, 70, 56], [70, 92, 72], [56, 72, 95]]
+Schur complement S: [[0, -1], [-1, 1]]
+det M:              -1
+det A times det S:  -1
+a tempting mistake: 6`;

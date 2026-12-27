@@ -135,6 +135,9 @@ export default function SamplingPage() {
           </p>
         </Callout>
 
+        <p>
+          You’re late. What’s the chance that it rains? The exact answer is 0.5488. The program estimates it in the three ways from this page, each with 20,000 draws.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeDraw} />
         <CodeOutput>{outDraw}</CodeOutput>
         <p>
@@ -152,11 +155,21 @@ export default function SamplingPage() {
           given={<>The random numbers for <M>R</M>, <M>W</M>, <M>J</M>, <M>L</M> and <M>U</M> are 0.24, 0.55, 0.71, 0.04 and 0.93. Which morning comes out? Write 1 for yes and 0 for no. And how likely is it that a draw gives exactly this morning?</>}
           read={<>Five rolls, one for each variable. &ldquo;Yes&rdquo; if the number is below the chance in the table.</>}
           plan={<>Go through them in order, and note which row of the table counts.</>}
-          steps={[
-            { why: <><M>R</M>: 0.24 is below 0.3. Rain. <M>W</M>: 0.55 isn&rsquo;t below 0.2. No road works.</> },
-            { why: <><M>J</M> with rain and without road works: 0.6. And 0.71 isn&rsquo;t below. No jam.</> },
-            { why: <><M>L</M> without a jam: 0.1. And 0.04 is below. Late all the same. <M>U</M> with rain: 0.9, and 0.93 isn&rsquo;t below. Dry.</> },
-            { math: r`0.3 \cdot 0.8 \cdot 0.4 \cdot 0.1 \cdot 0.1 = 0.00096`, why: <>The chance of the morning is the product of the five rolls.</> },
+          parts={[
+            {
+              title: <>Which morning?</>,
+              steps: [
+                { do: <>Go through the variables in order. The answer is yes if the random number is below the chance in the table.</>, math: r`\begin{aligned}R:&\quad 0.24 < 0.3 \quad\text{yes, rain}\\ W:&\quad 0.55 < 0.2 \quad\text{no road works}\\ J:&\quad 0.71 < 0.6 \quad\text{no jam (the row with rain and no road works)}\\ L:&\quad 0.04 < 0.1 \quad\text{yes, late (the row without a jam)}\\ U:&\quad 0.93 < 0.9 \quad\text{no, dry (the row with rain)}\end{aligned}` },
+              ],
+              so: <>1, 0, 0, 1, 0</>,
+            },
+            {
+              title: <>How likely is it?</>,
+              steps: [
+                { do: <>Multiply the chances of what happened. For a no, that’s 1 minus the number in the table.</>, math: r`0.3 \cdot 0.8 \cdot 0.4 \cdot 0.1 \cdot 0.1 = 0.00096` },
+              ],
+              so: <>0.00096, about one morning in a thousand</>,
+            },
           ]}
           answer={<>Rain, no road works, no jam, late, dry umbrellas: 1, 0, 0, 1, 0. That&rsquo;s about one morning in a thousand.</>}
           check={<>It&rsquo;s the same product as in the joint table of the network. That&rsquo;s the reason why counting draws works.</>}
@@ -172,10 +185,29 @@ export default function SamplingPage() {
           given={<>What you&rsquo;ve seen happens on 4% of mornings. You draw 10,000 and throw away what doesn&rsquo;t fit. How many are left, on average? If the chance you&rsquo;re after is about one half, what&rsquo;s the standard error? And how many draws do you need in total for a standard error of 0.01?</>}
           read={<>The error formula needs the number of <em>kept</em> draws.</>}
           plan={<>First the kept ones. Then the formula forwards, and once backwards.</>}
-          steps={[
-            { math: r`10{,}000 \cdot 0.04 = 400`, why: <>The rest is thrown away.</> },
-            { math: r`\sqrt{\frac{0.5 \cdot 0.5}{400}} = \frac{0.5}{20} = 0.025`, why: <>With <M>N</M> as the kept number.</> },
-            { math: r`\frac{0.25}{0.01^2} = 2500, \qquad \frac{2500}{0.04} = 62{,}500`, why: <>Turn the formula round to get the kept number. Then undo the 4%.</> },
+          parts={[
+            {
+              title: <>What’s left</>,
+              steps: [
+                { do: <>Only 4% of the draws fit what you’ve seen.</>, math: r`10\,000 \cdot 0.04 = 400` },
+              ],
+              so: <>400</>,
+            },
+            {
+              title: <>The standard error</>,
+              steps: [
+                { do: <>Use the number of draws that were <em>kept</em>.</>, math: r`\sqrt{\frac{p(1 - p)}{n}} = \sqrt{\frac{0.5 \cdot 0.5}{400}} = \frac{0.5}{20} = 0.025` },
+              ],
+              so: <>0.025</>,
+            },
+            {
+              title: <>Draws for an error of 0.01</>,
+              steps: [
+                { do: <>Turn the formula round to find <M>{r`n`}</M>.</>, math: r`n = \frac{p(1 - p)}{0.01^2} = \frac{0.25}{0.0001} = 2500` },
+                { do: <>That’s how many you have to keep. Only 4% are kept, so you need</>, math: r`\frac{2500}{0.04} = 62\,500` },
+              ],
+              so: <>62,500</>,
+            },
           ]}
           answer={<>400, 0.025 and 62,500.</>}
           check={<>The error is to shrink by 2.5, so the draws must grow by <M>{r`2.5^2 = 6.25`}</M>. And <M>{r`6.25 \cdot 10{,}000 = 62{,}500`}</M>.</>}
@@ -194,10 +226,31 @@ export default function SamplingPage() {
           </>}
           read={<><M>L</M> and <M>U</M> are seen, so they aren&rsquo;t rolled. They only make the weight.</>}
           plan={<>For each draw: &ldquo;late given <M>J</M>&rdquo; times &ldquo;dry given <M>R</M>&rdquo;.</>}
-          steps={[
-            { math: r`w_3 = 0.8 \cdot 0.8 = 0.64`, why: <>A jam, so late has 0.8. No rain, so dry has <M>{r`1 - 0.2 = 0.8`}</M>.</> },
-            { math: r`w_1 = w_4 = 0.1 \cdot 0.8 = 0.08, \qquad w_2 = w_5 = 0.8 \cdot 0.1 = 0.08`, why: <>Two mornings without a jam, and two with rain, on which dry umbrellas are unlikely.</> },
-            { math: r`P(R) \approx \frac{0.08 + 0.08}{0.96} = \frac16, \qquad P(W) \approx \frac{0.64 + 0.08}{0.96} = \frac34`, why: <>Weights with a yes, over all weights.</> },
+          parts={[
+            {
+              title: <>The weight of the third draw</>,
+              steps: [
+                { do: <>You’ve seen “late” and “dry”. Each draw weighs as much as these two would be likely on that morning.</> },
+                { do: <>In the third draw there’s a jam, so late has the chance 0.8. There’s no rain, so dry has <M>{r`1 - 0.2 = 0.8`}</M>.</>, math: r`0.8 \cdot 0.8 = 0.64` },
+              ],
+              so: <>0.64</>,
+            },
+            {
+              title: <>The other weights</>,
+              steps: [
+                { do: <>Draws 1 and 4 have no jam (late: 0.1) and no rain (dry: 0.8).</>, math: r`0.1 \cdot 0.8 = 0.08` },
+                { do: <>Draws 2 and 5 have a jam (late: 0.8) and rain (dry: 0.1).</>, math: r`0.8 \cdot 0.1 = 0.08` },
+                { do: <>Add all five.</>, math: r`0.08 + 0.08 + 0.64 + 0.08 + 0.08 = 0.96` },
+              ],
+            },
+            {
+              title: <>Rain and road works</>,
+              steps: [
+                { do: <>It rains in draws 2 and 5. Take their weight, divided by the whole weight.</>, math: r`\frac{0.08 + 0.08}{0.96} = \frac16` },
+                { do: <>There are road works in draws 3 and 5.</>, math: r`\frac{0.64 + 0.08}{0.96} = \frac34` },
+              ],
+              so: <>About 17% for rain, and 75% for road works</>,
+            },
           ]}
           answer={<>0.64, about 17% for rain and 75% for road works.</>}
           check={<>The exact chances are 13% and 43%. Five draws are few, and one of them carries two thirds of the weight. Together they&rsquo;re worth only <M>{r`0.96^2 / (0.64^2 + 4 \cdot 0.08^2) \approx 2.1`}</M> draws.</>}
@@ -216,10 +269,26 @@ export default function SamplingPage() {
           </>}
           read={<>One variable is rolled again, all others stay. Everything in the weight that doesn&rsquo;t involve this dot is the same for both colours, and cancels.</>}
           plan={<>Work out the weight for black and for white, from the four neighbours and the noisy dot.</>}
-          steps={[
-            { math: r`\text{black: } 3^3 = 27, \qquad \text{white: } 3^1 \cdot 4 = 12`, why: <>Black agrees with three neighbours. White agrees with one neighbour and with the noisy version.</> },
-            { math: r`\frac{27}{27 + 12} = \frac{9}{13} \approx 0.69`, why: <>Divide by the sum.</> },
-            { math: r`\text{black: } 3^4 \cdot 4 = 324, \qquad \text{white: } 1, \qquad \frac{324}{325} \approx 0.997`, why: <>With everything speaking for black.</> },
+          parts={[
+            {
+              title: <>Three black neighbours, one white, and noisy white</>,
+              steps: [
+                { do: <>Give each colour its weight. A factor 3 for every neighbour with the same colour, and a factor 4 if it agrees with the noisy picture.</> },
+                { do: <><strong>Black</strong> agrees with three neighbours, and not with the noisy picture.</>, math: r`3 \cdot 3 \cdot 3 = 27` },
+                { do: <><strong>White</strong> agrees with one neighbour, and with the noisy picture.</>, math: r`3 \cdot 4 = 12` },
+                { do: <>The chance of black is its share of the two.</>, math: r`\frac{27}{27 + 12} = \frac{27}{39} = \frac{9}{13}` },
+              ],
+              so: <><M>{r`\tfrac{9}{13} \approx 0.69`}</M></>,
+            },
+            {
+              title: <>Everything black</>,
+              steps: [
+                { do: <>Black agrees with all four neighbours and the noisy picture.</>, math: r`3^4 \cdot 4 = 324` },
+                { do: <>White agrees with nobody, so no factor is left.</>, math: r`1` },
+                { do: <>Again the share.</>, math: r`\frac{324}{324 + 1} = \frac{324}{325}` },
+              ],
+              so: <><M>{r`\tfrac{324}{325} \approx 0.997`}</M></>,
+            },
           ]}
           answer={<>9/13 and 324/325.</>}
           check={<>The neighbours outvote the noisy dot, three to one. With a factor of 10 instead of 4 for agreeing with the noisy version, white would win.</>}
@@ -266,58 +335,93 @@ export default function SamplingPage() {
 
 const codeDraw = `import random
 
-net = {"R": ("", {(): .3}), "W": ("", {(): .2}), "J": ("RW", {(1, 1): .9, (1, 0): .6, (0, 1): .5, (0, 0): .05}),
-       "L": ("J", {(1,): .8, (0,): .1}), "U": ("R", {(1,): .9, (0,): .2})}
-yes = lambda v, day: net[v][1][tuple(day[p] for p in net[v][0])]
+def chance(v, day):
+    "the network: how likely is it that v is 1, given its parents?"
+    if v == "R":
+        return 0.3
+    if v == "W":
+        return 0.2
+    if v == "J":
+        if day["R"] and day["W"]:
+            return 0.9
+        if day["R"]:
+            return 0.6
+        if day["W"]:
+            return 0.5
+        return 0.05
+    if v == "L":
+        return 0.8 if day["J"] else 0.1
+    if v == "U":
+        return 0.9 if day["R"] else 0.2
 
-def draw(seen={}):                               # parents first. What's seen is set, and makes the weight
-    day, weight = {}, 1
-    for v in net:
-        p = yes(v, day)
+def draw(seen):
+    "one morning. What's been seen is set, and its chance goes into the weight"
+    day = {}
+    weight = 1
+    for v in ["R", "W", "J", "L", "U"]:           # parents come first
+        p = chance(v, day)
         if v in seen:
             day[v] = seen[v]
-            weight *= p if seen[v] else 1 - p
+            weight = weight * (p if seen[v] == 1 else 1 - p)
         else:
-            day[v] = int(random.random() < p)
+            day[v] = 1 if random.random() < p else 0
     return day, weight
 
-def reject(seen, n):
-    days = [draw()[0] for _ in range(n)]
-    kept = [d for d in days if all(d[v] == b for v, b in seen.items())]
-    return sum(d["R"] for d in kept) / len(kept), len(kept)
+def throw_away(seen, n):
+    "draw freely, and keep only the mornings that fit"
+    kept = 0
+    rain = 0
+    for i in range(n):
+        day, weight = draw({})
+        if all(day[v] == seen[v] for v in seen):
+            kept = kept + 1
+            rain = rain + day["R"]
+    return rain / kept, kept
 
 def weigh(seen, n):
-    days = [draw(seen) for _ in range(n)]
-    total = sum(w for _, w in days)
-    return sum(w for d, w in days if d["R"]) / total, total ** 2 / sum(w * w for _, w in days)
+    "every morning fits, and counts by its weight"
+    total = 0
+    rain = 0
+    squares = 0
+    for i in range(n):
+        day, weight = draw(seen)
+        total = total + weight
+        squares = squares + weight**2
+        rain = rain + weight * day["R"]
+    return rain / total, total**2 / squares       # and what the draws were worth
 
-def gibbs(seen, n):
-    day, _ = draw(seen)
-    free, rain = [v for v in net if v not in seen], 0
+def walk(seen, n):
+    "start anywhere, and draw one variable again at every step"
+    day, weight = draw(seen)
+    free = [v for v in ["R", "W", "J", "L", "U"] if v not in seen]
+    rain = 0
     for step in range(n):
         v = free[step % len(free)]
-        w = []
-        for day[v] in (1, 0):                    # try both values: only v's table and its children's count
-            t = 1
-            for x in net:
-                if x == v or v in net[x][0]:
-                    t *= yes(x, day) if day[x] else 1 - yes(x, day)
-            w.append(t)
-        day[v] = int(random.random() < w[0] / (w[0] + w[1]))
-        rain += day["R"]
+        how_likely = {}
+        for value in [1, 0]:                  # how likely is the day with each value?
+            day[v] = value
+            product = 1
+            for x in day:
+                p = chance(x, day)
+                product = product * (p if day[x] == 1 else 1 - p)
+            how_likely[value] = product
+        share = how_likely[1] / (how_likely[1] + how_likely[0])
+        day[v] = 1 if random.random() < share else 0
+        rain = rain + day["R"]
     return rain / n
 
 random.seed(4)
-print("exact, if late: 0.5488")
-share, kept = reject({"L": 1}, 20000)
+late = {"L": 1}
+share, kept = throw_away(late, 20000)
 print("throw away:", round(share, 3), "from", kept, "mornings")
-share, worth = weigh({"L": 1}, 20000)
+share, worth = weigh(late, 20000)
 print("weigh:     ", round(share, 3), "worth", round(worth), "mornings")
-print("walk:      ", round(gibbs({"L": 1}, 20000), 3))
-print("late, dry, road works: throwing away keeps", reject({"L": 1, "U": 0, "W": 1}, 20000)[1], "of 20000")`;
+print("walk:      ", round(walk(late, 20000), 3))
 
-const outDraw = `exact, if late: 0.5488
-throw away: 0.557 from 6122 mornings
+share, kept = throw_away({"L": 1, "U": 0, "W": 1}, 20000)
+print("late, dry, road works: throwing away keeps", kept, "of 20000")`;
+
+const outDraw = `throw away: 0.557 from 6122 mornings
 weigh:      0.544 worth 9567 mornings
 walk:       0.545
 late, dry, road works: throwing away keeps 1096 of 20000`;

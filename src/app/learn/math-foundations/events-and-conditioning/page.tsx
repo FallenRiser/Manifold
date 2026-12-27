@@ -126,9 +126,7 @@ export default function EventsPage() {
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeEvents} />
         <CodeOutput>{outEvents}</CodeOutput>
         <p>
-          The second total is independent of the first die and the first isn&rsquo;t. The last line is a caution. &ldquo;First is
-          even&rdquo;, &ldquo;second is even&rdquo; and &ldquo;total is even&rdquo; are independent in every pair (<strong>pairwise
-          independent</strong>), but not all together: any two of them settle the third. For three or more events, check the whole product, not only the pairs.
+          A total of 10 or more goes from 6 in 36 up to 3 in 6. So knowing the first die changes it, and the two events are dependent. A total of 7 goes from 6 in 36 to 1 in 6, and that’s the same share: independent. The last part is a caution. “First is even”, “second is even” and “total is even” are independent in every pair (<strong>pairwise independent</strong>), but not all together, because any two of them settle the third. For three or more events, check the whole product, not only the pairs.
         </p>
 
         <h2>Four worked examples</h2>
@@ -142,10 +140,27 @@ export default function EventsPage() {
             is 6&rdquo;. Find <M>{r`P(A)`}</M>, <M>{r`P(A \mid B)`}</M> and <M>{r`P(B \mid A)`}</M>.</>}
           read={<>The last two use the same overlap, divided by different things.</>}
           plan={<>List <M>A</M>, mark the outcomes that are also in <M>B</M>, and read off the three fractions.</>}
-          steps={[
-            { math: r`A = \{46, 55, 56, 64, 65, 66\}, \quad P(A) = \tfrac{6}{36} = \tfrac16`, why: <>Written as first die, second die.</> },
-            { math: r`A \cap B = \{64, 65, 66\}, \quad P(A \mid B) = \tfrac{3}{6} = \tfrac12`, why: <><M>B</M> has six outcomes, and three of them are in <M>A</M>.</> },
-            { math: r`P(B \mid A) = \tfrac36 = \tfrac12`, why: <>Now <M>A</M> is the world. It also has six outcomes.</> },
+          parts={[
+            {
+              title: <>The chance of A</>,
+              steps: [
+                { do: <>List the pairs with a total of 10 or more. The first number is the first die.</>, math: r`(4,6),\ (5,5),\ (5,6),\ (6,4),\ (6,5),\ (6,6)` },
+                { do: <>That’s 6 of the 36 pairs.</>, math: r`P(A) = \tfrac{6}{36} = \tfrac16` },
+              ],
+            },
+            {
+              title: <>The chance of A once you know B</>,
+              steps: [
+                { do: <><M>{r`B`}</M> says that the first die is a 6. So only these 6 pairs are left: (6,1), (6,2), (6,3), (6,4), (6,5) and (6,6).</> },
+                { do: <>Three of them are in <M>{r`A`}</M>: (6,4), (6,5) and (6,6).</>, math: r`P(A \mid B) = \tfrac36 = \tfrac12` },
+              ],
+            },
+            {
+              title: <>The chance of B once you know A</>,
+              steps: [
+                { do: <>Now only the six pairs of <M>{r`A`}</M> are left. In three of them the first die is a 6.</>, math: r`P(B \mid A) = \tfrac36 = \tfrac12` },
+              ],
+            },
           ]}
           answer={<><M>{r`\frac16`}</M>, <M>{r`\frac12`}</M> and <M>{r`\frac12`}</M>.</>}
           check={<>Given a 6 first, you need 4, 5 or 6 second. That&rsquo;s half the faces.</>}
@@ -163,10 +178,26 @@ export default function EventsPage() {
             (to four places)? How many servers would you need before that chance passes one half?</>}
           read={<>&ldquo;At least one of many&rdquo; is the opposite of &ldquo;none at all&rdquo;.</>}
           plan={<>&ldquo;None&rdquo; is a single product. For the second part, find when that product drops below a half.</>}
-          steps={[
-            { math: r`P(\text{none fail}) = 0.98^5 = 0.9039`, why: <>Independent, so multiply.</> },
-            { math: r`P(\text{at least one}) = 1 - 0.9039 = 0.0961`, why: <>The opposite.</> },
-            { math: r`0.98^n < 0.5 \;\Rightarrow\; n > \frac{\ln 0.5}{\ln 0.98} = 34.3`, why: <>Dividing by <M>{r`\ln 0.98`}</M>, which is negative, flips the sign. The first whole number is 35.</> },
+          parts={[
+            {
+              title: <>At least one failure among five</>,
+              steps: [
+                { do: <>One server holds with probability <M>{r`1 - 0.02 = 0.98`}</M>.</> },
+                { do: <>They’re independent, so the chance that all five hold is a product.</>, math: r`0.98^5 = 0.9039` },
+                { do: <>“At least one fails” is the opposite of “all five hold”.</>, math: r`1 - 0.9039 = 0.0961` },
+              ],
+              so: <>0.0961</>,
+            },
+            {
+              title: <>How many servers until it passes one half?</>,
+              steps: [
+                { do: <>With <M>{r`n`}</M> servers the chance of at least one failure is <M>{r`1 - 0.98^n`}</M>. You want that to be above 0.5.</>, math: r`1 - 0.98^n > 0.5 \;\Rightarrow\; 0.98^n < 0.5` },
+                { do: <>The unknown is in the exponent, so take the log of both sides.</>, math: r`n\ln 0.98 < \ln 0.5` },
+                { do: <>Divide by <M>{r`\ln 0.98`}</M>. That number is negative, so the sign turns round.</>, math: r`n > \frac{\ln 0.5}{\ln 0.98} = \frac{-0.69315}{-0.020203} = 34.3` },
+                { do: <>The first whole number above 34.3 is 35.</> },
+              ],
+              so: <>35 servers.</>,
+            },
           ]}
           answer={<>0.0961, and 35 servers.</>}
           check={<><M>{r`0.98^{34} = 0.503`}</M> and <M>{r`0.98^{35} = 0.493`}</M>, so 35 is the first to pass.</>}
@@ -184,9 +215,11 @@ export default function EventsPage() {
           read={<>Independence isn&rsquo;t given. It has to be tested, and the test needs the overlap.</>}
           plan={<>Rearrange the union rule for the overlap. The rest follows.</>}
           steps={[
-            { math: r`P(A \cap B) = 0.5 + 0.4 - 0.7 = 0.2`, why: <>The union rule, turned round.</> },
-            { math: r`P(A \mid B) = \frac{0.2}{0.4} = 0.5`, why: <>The same as <M>{r`P(A)`}</M>, so learning <M>B</M> changed nothing: independent.</> },
-            { math: r`P(\text{neither}) = 1 - 0.7 = 0.3`, why: <>The opposite of the union.</> },
+            { do: <>Start with the union rule, and put in what you know.</>, math: r`\begin{aligned}P(A \cup B) &= P(A) + P(B) - P(A \cap B)\\ 0.7 &= 0.5 + 0.4 - P(A \cap B)\end{aligned}` },
+            { do: <>Solve for the overlap.</>, math: r`P(A \cap B) = 0.9 - 0.7 = 0.2` },
+            { do: <>Divide it by <M>{r`P(B)`}</M> to get the conditional probability.</>, math: r`P(A \mid B) = \frac{0.2}{0.4} = 0.5` },
+            { do: <>Compare that with <M>{r`P(A) = 0.5`}</M>. They’re the same, so knowing <M>{r`B`}</M> changed nothing. The two are independent.</> },
+            { do: <>“Neither happens” is the opposite of “at least one happens”.</>, math: r`1 - P(A \cup B) = 1 - 0.7 = 0.3` },
           ]}
           answer={<>0.2, 0.5 and 0.3. They&rsquo;re independent.</>}
           check={<><M>{r`P(A)P(B) = 0.5 \times 0.4 = 0.2`}</M> matches the overlap, and{" "}
@@ -205,11 +238,28 @@ export default function EventsPage() {
           read={<>X and Y both contain model 3, so they aren&rsquo;t independent, and you can&rsquo;t multiply.</>}
           plan={<>Split on model 3. Once you know whether it&rsquo;s right, X depends only on 1 and 2, and Y only on 4 and 5.
             Those <em>are</em> independent, so inside each case you may multiply.</>}
-          steps={[
-            { math: r`P(X) = 0.8^3 + 3 \times 0.8^2 \times 0.2 = 0.512 + 0.384 = 0.896`, why: <>All three right, or exactly two.</> },
-            { math: r`\text{3 right:}\quad 1 - 0.2^2 = 0.96 \text{ each, so } 0.96^2 = 0.9216`, why: <>Each side needs at least one of its other two.</> },
-            { math: r`\text{3 wrong:}\quad 0.8^2 = 0.64 \text{ each, so } 0.64^2 = 0.4096`, why: <>Each side now needs both.</> },
-            { math: r`0.8 \times 0.9216 + 0.2 \times 0.4096 = 0.8192`, why: <>Weigh the two cases by how often they happen.</> },
+          parts={[
+            {
+              title: <>X is right</>,
+              steps: [
+                { do: <>X takes the majority of three models. So it’s right if all three are, or exactly two.</> },
+                { do: <>All three are right:</>, math: r`0.8^3 = 0.512` },
+                { do: <>Exactly two are right. There are 3 choices for the one that’s wrong.</>, math: r`3 \times 0.8^2 \times 0.2 = 0.384` },
+                { do: <>Add the two cases.</>, math: r`0.512 + 0.384 = 0.896` },
+              ],
+              so: <>0.896</>,
+            },
+            {
+              title: <>Both are right</>,
+              steps: [
+                { do: <>X and Y share model 3. So split on whether model 3 is right.</> },
+                { do: <><strong>Model 3 is right</strong> (probability 0.8). Then X needs at least one of models 1 and 2. That fails only if both are wrong.</>, math: r`1 - 0.2^2 = 0.96` },
+                { do: <>Y needs at least one of models 4 and 5, which has the same chance. Now that model 3 is settled, X and Y have nothing in common any more, so multiply.</>, math: r`0.96 \times 0.96 = 0.9216` },
+                { do: <><strong>Model 3 is wrong</strong> (probability 0.2). Then X needs both of its others, and so does Y.</>, math: r`0.8^2 = 0.64, \qquad 0.64 \times 0.64 = 0.4096` },
+                { do: <>Weigh the two cases by how often they happen.</>, math: r`0.8 \times 0.9216 + 0.2 \times 0.4096 = 0.7373 + 0.0819 = 0.8192` },
+              ],
+              so: <>0.8192</>,
+            },
           ]}
           answer={<>X is right 89.6% of the time, and both are 81.92% of the time.</>}
           check={<>Splitting must give back the first answer: <M>{r`0.8 \times 0.96 + 0.2 \times 0.64 = 0.896`}</M>. It does.</>}
@@ -256,22 +306,37 @@ export default function EventsPage() {
   );
 }
 
-const codeEvents = `from fractions import Fraction
-from itertools import product
+const codeEvents = `# every pair that two dice can show
+pairs = []
+for first in range(1, 7):
+    for second in range(1, 7):
+        pairs.append((first, second))
 
-world = list(product(range(1, 7), repeat=2))
-def P(event, given=lambda a, b: True):
-    kept = [w for w in world if given(*w)]
-    return Fraction(sum(event(*w) for w in kept), len(kept))
+first_is_6 = [pair for pair in pairs if pair[0] == 6]
 
-first6 = lambda a, b: a == 6
-for name, A in [("total is 10 or more", lambda a, b: a + b >= 10),
-                ("total is 7         ", lambda a, b: a + b == 7)]:
-    print(name, " before", P(A), "  given the first is 6:", P(A, given=first6))
+# does it matter for a total of 10 or more that the first die is a 6?
+in_all = sum(1 for a, b in pairs if a + b >= 10)
+in_rest = sum(1 for a, b in first_is_6 if a + b >= 10)
+print("total 10 or more:", in_all, "of", len(pairs), "pairs")
+print("  once you know the first is a 6:", in_rest, "of", len(first_is_6))
 
-e1, e2, e3 = (lambda a, b: a % 2 == 0), (lambda a, b: b % 2 == 0), (lambda a, b: (a + b) % 2 == 0)
-print("all three even:", P(lambda a, b: e1(a, b) and e2(a, b) and e3(a, b)), " but the product is", P(e1) * P(e2) * P(e3))`;
+# and for a total of 7?
+in_all = sum(1 for a, b in pairs if a + b == 7)
+in_rest = sum(1 for a, b in first_is_6 if a + b == 7)
+print("total 7:", in_all, "of", len(pairs), "pairs")
+print("  once you know the first is a 6:", in_rest, "of", len(first_is_6))
 
-const outEvents = `total is 10 or more  before 1/6   given the first is 6: 1/2
-total is 7           before 1/6   given the first is 6: 1/6
-all three even: 1/4  but the product is 1/8`;
+# three events: first is even, second is even, total is even
+all_three = 0
+for a, b in pairs:
+    if a % 2 == 0 and b % 2 == 0 and (a + b) % 2 == 0:
+        all_three = all_three + 1
+print("all three even:", all_three, "of 36, which is", all_three / 36)
+print("the product of their chances:", 1/2 * 1/2 * 1/2)`;
+
+const outEvents = `total 10 or more: 6 of 36 pairs
+  once you know the first is a 6: 3 of 6
+total 7: 6 of 36 pairs
+  once you know the first is a 6: 1 of 6
+all three even: 9 of 36, which is 0.25
+the product of their chances: 0.125`;

@@ -153,11 +153,31 @@ export default function SimpleSortsPage() {
           given={<>Start from 7 4 9 2 8 3. Write the list after two passes of selection sort, of bubble sort and of insertion sort.</>}
           read={<>Three separate runs, each from the same starting list.</>}
           plan={<>Selection: two swaps. Bubble: carry the largest along, twice. Insertion: sort the first three and copy the rest.</>}
-          steps={[
-            { math: r`\text{selection: } 7\,4\,9\,2\,8\,3 \to \mathbf{2}\,4\,9\,7\,8\,3 \to \mathbf{2\,3}\,9\,7\,8\,4`, why: <>2 changes places with 7, then 3 with 4.</> },
-            { math: r`\text{bubble: } 7\,4\,9\,2\,8\,3 \to 4\,7\,2\,8\,3\,\mathbf{9} \to 4\,2\,7\,3\,\mathbf{8\,9}`, why: <>First pass: carry 7 past 4, drop it at 9, carry 9 to the end. Second: carry 4 to
-              7, carry 7 past 2, drop it at 8, carry 8 past 3.</> },
-            { math: r`\text{insertion: } 7\,4\,9\,2\,8\,3 \to \underline{4\,7}\,9\,2\,8\,3 \to \underline{4\,7\,9}\,2\,8\,3`, why: <>4 slides past 7. Then 9 is already bigger than 7 and stays.</> },
+          parts={[
+            {
+              title: <>Selection sort</>,
+              steps: [
+                { do: <>Each pass finds the smallest number that’s left, and swaps it to the front.</>, math: r`\begin{aligned}7\;4\;9\;2\;8\;3 &\to 2\;4\;9\;7\;8\;3 \quad(\text{2 changes places with 7})\\ 2\;4\;9\;7\;8\;3 &\to 2\;3\;9\;7\;8\;4 \quad(\text{3 changes places with 4})\end{aligned}` },
+              ],
+              so: <>2 3 9 7 8 4</>,
+            },
+            {
+              title: <>Bubble sort</>,
+              steps: [
+                { do: <>Each pass compares neighbours from left to right, and swaps them if the larger one stands first. So the largest number ends up at the back.</> },
+                { do: <><strong>First pass.</strong> 7 and 4 swap. 7 and 9 are fine. 9 swaps with 2, with 8 and with 3.</>, math: r`7\;4\;9\;2\;8\;3 \to 4\;7\;2\;8\;3\;9` },
+                { do: <><strong>Second pass.</strong> 4 and 7 are fine. 7 and 2 swap. 7 and 8 are fine. 8 and 3 swap.</>, math: r`4\;7\;2\;8\;3\;9 \to 4\;2\;7\;3\;8\;9` },
+              ],
+              so: <>4 2 7 3 8 9</>,
+            },
+            {
+              title: <>Insertion sort</>,
+              steps: [
+                { do: <>Each pass takes the next number, and lets it slide left to its place.</> },
+                { do: <><strong>First pass.</strong> 4 slides past 7. <strong>Second pass.</strong> 9 is larger than 7, so it stays.</>, math: r`7\;4\;9\;2\;8\;3 \to 4\;7\;9\;2\;8\;3 \to 4\;7\;9\;2\;8\;3` },
+              ],
+              so: <>4 7 9 2 8 3</>,
+            },
           ]}
           answer={<>Selection 2 3 9 7 8 4, bubble 4 2 7 3 8 9, insertion 4 7 9 2 8 3.</>}
           check={<>Fingerprints: the two smallest at the front, the two largest at the back, the first three in order with the tail untouched. All three fit.</>}
@@ -173,11 +193,23 @@ export default function SimpleSortsPage() {
           read={<>Exact counts for this list. The formula <M>{r`n(n-1)/2 = 15`}</M> is only the worst case.</>}
           plan={<>For each item from the second on, count the bigger items before it. That&rsquo;s its swaps. Add one comparison unless it goes all the way to the
             front.</>}
-          steps={[
-            { math: r`\begin{array}{c|ccccc} \text{item} & 1 & 5 & 2 & 4 & 3 \\ \hline \text{bigger before it} & 1 & 1 & 2 & 2 & 3 \\ \text{stopped by} & - & 1 & 1 & 2 & 2 \end{array}`, why: <>Only 1 reaches the front. The other
-              four are each stopped by a smaller item.</> },
-            { math: r`\text{swaps} = 1 + 1 + 2 + 2 + 3 = 9`, why: <>One for each inverted pair.</> },
-            { math: r`\text{comparisons} = 9 + 4 = 13`, why: <>Four items pay one extra to find out where to stop.</> },
+          parts={[
+            {
+              title: <>The swaps</>,
+              steps: [
+                { do: <>Every number slides left past the larger ones in front of it. That’s one swap for each. So count them.</>, math: r`\begin{array}{c|ccccc} \text{number} & 1 & 5 & 2 & 4 & 3 \\ \hline \text{larger ones before it} & 1 & 1 & 2 & 2 & 3 \end{array}`, why: <>For the 3 at the end that’s 6, 5 and 4.</> },
+                { do: <>Add them up.</>, math: r`1 + 1 + 2 + 2 + 3 = 9` },
+              ],
+              so: <>9 swaps</>,
+            },
+            {
+              title: <>The comparisons</>,
+              steps: [
+                { do: <>Every swap needs one comparison. On top, a number needs one more to find out that it has to stop, unless it has reached the front.</> },
+                { do: <>1 goes all the way to the front. The other four, 5, 2, 4 and 3, are each stopped by a smaller number.</>, math: r`9 + 4 = 13` },
+              ],
+              so: <>13 comparisons</>,
+            },
           ]}
           answer={<>13 comparisons and 9 swaps.</>}
           check={<>Count the inverted pairs the other way round, by smaller items that come later: 6 has 5, then 5 has 3, 4 has 1. That&rsquo;s 9 again.</>}
@@ -192,11 +224,23 @@ export default function SimpleSortsPage() {
           given={<>What six numbers are printed? <Snippet>{w3}</Snippet></>}
           read={<>Bubble sort with an early stop, reporting passes, comparisons and swaps. Each list has one item out of place.</>}
           plan={<>Follow the item that&rsquo;s out of place. See how far one pass can take it.</>}
-          steps={[
-            { why: <><strong>First list.</strong> The 1 has to go left, and each pass moves it exactly one place. Four passes, with{" "}
-              <M>{r`4 + 3 + 2 + 1 = 10`}</M> comparisons and one swap each. Then the range has run out.</> },
-            { why: <><strong>Second list.</strong> The 5 has to go right, and the first pass carries it all the way: 4 comparisons, 4 swaps. The second pass has 3
-              comparisons and no swaps, so it stops.</> },
+          parts={[
+            {
+              title: <>The first list: 2 3 4 5 1</>,
+              steps: [
+                { do: <>The 1 has to go to the front. In one pass, it moves only one place to the left.</>, math: r`2\;3\;4\;5\;1 \to 2\;3\;4\;1\;5 \to 2\;3\;1\;4\;5 \to 2\;1\;3\;4\;5 \to 1\;2\;3\;4\;5` },
+                { do: <>That’s 4 passes with 1 swap each. The passes get shorter, so the comparisons are</>, math: r`4 + 3 + 2 + 1 = 10` },
+              ],
+              so: <>4 10 4</>,
+            },
+            {
+              title: <>The second list: 5 1 2 3 4</>,
+              steps: [
+                { do: <>The 5 has to go to the back. The first pass carries it there in one go, with 4 comparisons and 4 swaps.</>, math: r`5\;1\;2\;3\;4 \to 1\;2\;3\;4\;5` },
+                { do: <>The second pass makes 3 comparisons and finds nothing to swap. So the program stops.</>, math: r`4 + 3 = 7` },
+              ],
+              so: <>2 7 4</>,
+            },
           ]}
           answer={<>4 10 4, then 2 7 4.</>}
           check={<>Both lists have 4 inverted pairs, so both must have 4 swaps. Only the number of passes can differ.</>}
@@ -212,9 +256,10 @@ export default function SimpleSortsPage() {
           read={<>The average number of inverted pairs over all orders.</>}
           plan={<>Listing <M>{r`20!`}</M> orders is hopeless. Look at one pair: what&rsquo;s the chance that it&rsquo;s inverted? Then add over the pairs.</>}
           steps={[
-            { math: r`\binom{20}{2} = \frac{20 \times 19}{2} = 190 \text{ pairs}`, why: <>Every pair counts once.</> },
-            { math: r`190 \times \tfrac12 = 95`, why: <>In a random order either item of a pair is equally likely to come first. Averages add up even though the
-              pairs affect each other.</> },
+            { do: <>Insertion sort makes one swap for every pair that stands the wrong way round: the larger number first. So count those pairs on average.</> },
+            { do: <>How many pairs are there in all?</>, math: r`\binom{20}{2} = \frac{20 \cdot 19}{2} = 190` },
+            { do: <>Take one pair. In a random order, it’s just as likely that the larger one comes first as that the smaller one does. So the chance is <M>{r`\tfrac12`}</M>.</> },
+            { do: <>Averages may be added, even though the pairs affect one another.</>, math: r`190 \cdot \tfrac12 = 95` },
           ]}
           answer={<>95. In general <M>{r`n(n-1)/4`}</M>.</>}
           check={<>Take any order and its reverse. A pair is inverted in exactly one of the two, so together they have 190, and the average is half of that.</>}

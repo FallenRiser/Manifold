@@ -168,8 +168,14 @@ export default function ProjectionsPage() {
           It projects on the vectors whose entries add up to 0, so its rank is <M>{r`n - 1`}</M>. And since <M>{r`H = H^\top H`}</M>, it gives you the sum of squares that you know from the variance:
         </p>
         <MathBlock>{r`\mathbf x^\top H\mathbf x = \lVert H\mathbf x\rVert^2 = \sum_i(x_i - \bar x)^2.`}</MathBlock>
+        <p>
+          A line through four points, as a projection. The program builds the matrix <M>{r`P`}</M>, and tests everything the page says about it. The second part is a matrix that gives the same result when applied twice, but doesn’t drop perpendicularly.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeProj} />
         <CodeOutput>{outProj}</CodeOutput>
+        <p>
+          <M>{r`P`}</M> passes every test, and its trace 2 is its rank. The slanted one also satisfies <M>{r`S^2 = S`}</M>. But it isn’t symmetric, and it lands farther away than it has to: 1.4142 instead of 1.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -182,9 +188,13 @@ export default function ProjectionsPage() {
           read={<>The projection <M>{r`\mathbf p`}</M>, and the length of the error.</>}
           plan={<>Find <M>{r`\hat x`}</M>. You don&rsquo;t need the 3 by 3 matrix <M>P</M> for a single point.</>}
           steps={[
-            { math: r`\hat x = \frac{4 + 4 + 10}{1 + 4 + 4} = 2`, why: <>Dot product over squared length.</> },
-            { math: r`\mathbf p = 2\mathbf a = (2, 4, 4)`, why: <>The shadow.</> },
-            { math: r`\mathbf e = \mathbf b - \mathbf p = (2, -2, 1), \qquad \lVert\mathbf e\rVert = 3`, why: <>The way from the line to <M>{r`\mathbf b`}</M>.</> },
+            { do: <>The nearest point is some multiple <M>{r`\hat x`}</M> of <M>{r`\mathbf a`}</M>. The number is the dot product of <M>{r`\mathbf a`}</M> and <M>{r`\mathbf b`}</M>, divided by the squared length of <M>{r`\mathbf a`}</M>.</> },
+            { do: <>Find the dot product.</>, math: r`1 \cdot 4 + 2 \cdot 2 + 2 \cdot 5 = 4 + 4 + 10 = 18` },
+            { do: <>Find the squared length of <M>{r`\mathbf a`}</M>.</>, math: r`1^2 + 2^2 + 2^2 = 9` },
+            { do: <>Divide.</>, math: r`\hat x = \frac{18}{9} = 2` },
+            { do: <>So the nearest point is twice <M>{r`\mathbf a`}</M>.</>, math: r`\mathbf p = 2\,(1, 2, 2) = (2, 4, 4)` },
+            { do: <>The way from there to <M>{r`\mathbf b`}</M>:</>, math: r`(4, 2, 5) - (2, 4, 4) = (2, -2, 1)` },
+            { do: <>Its length is the distance.</>, math: r`\sqrt{4 + 4 + 1} = 3` },
           ]}
           answer={<><M>{r`(2, 4, 4)`}</M>, at the distance 3.</>}
           check={<>The right angle: <M>{r`2 - 4 + 2 = 0`}</M>. And the squares fit: <M>{r`16 + 4 + 25 = 45 = 36 + 9`}</M>.</>}
@@ -199,10 +209,24 @@ export default function ProjectionsPage() {
           given={<>Project <M>{r`\mathbf b = (4, 1, 1)`}</M> on the plane <M>{r`2x - y + 2z = 0`}</M>. Then find the distance from <M>{r`\mathbf b`}</M> to the plane <M>{r`2x - y + 2z = -3`}</M>.</>}
           read={<>The first plane is a subspace, the second one isn&rsquo;t.</>}
           plan={<>The obvious route is to find two directions in the plane and compute <M>{r`A(A^\top A)^{-1}A^\top`}</M>. It&rsquo;s much shorter to subtract the part along the normal.</>}
-          steps={[
-            { math: r`\mathbf n = (2, -1, 2), \qquad \mathbf n^\top\mathbf b = 8 - 1 + 2 = 9, \qquad \mathbf n^\top\mathbf n = 9`, why: <>The normal is in the equation.</> },
-            { math: r`\mathbf p = \mathbf b - \tfrac99\mathbf n = (2, 2, -1)`, why: <>What&rsquo;s left lies in the plane.</> },
-            { math: r`\frac{|\mathbf n^\top\mathbf b - d|}{\lVert\mathbf n\rVert} = \frac{|9 + 3|}3 = 4`, why: <>The second plane, with <M>{r`d = -3`}</M>.</> },
+          parts={[
+            {
+              title: <>The projection on the first plane</>,
+              steps: [
+                { do: <>The numbers in front of <M>{r`x`}</M>, <M>{r`y`}</M> and <M>{r`z`}</M> are the normal.</>, math: r`\mathbf n = (2, -1, 2)` },
+                { do: <>How much of <M>{r`\mathbf b = (4, 1, 1)`}</M> lies along it? Dot product over squared length.</>, math: r`\frac{2 \cdot 4 - 1 \cdot 1 + 2 \cdot 1}{4 + 1 + 4} = \frac99 = 1` },
+                { do: <>Take that part away. What’s left lies in the plane.</>, math: r`(4, 1, 1) - 1 \cdot (2, -1, 2) = (2, 2, -1)` },
+              ],
+              so: <><M>{r`(2, 2, -1)`}</M></>,
+            },
+            {
+              title: <>The distance to the second plane</>,
+              steps: [
+                { do: <>It has the same normal, and <M>{r`d = -3`}</M> on the right. Use the formula for the distance.</>, math: r`\frac{|\mathbf n^\top\mathbf b - d|}{\lVert\mathbf n\rVert}` },
+                { do: <>You know that <M>{r`\mathbf n^\top\mathbf b = 9`}</M>. And the length of <M>{r`\mathbf n`}</M> is <M>{r`\sqrt9 = 3`}</M>.</>, math: r`\frac{9 - (-3)}{3} = \frac{12}{3} = 4` },
+              ],
+              so: <>4</>,
+            },
           ]}
           answer={<><M>{r`(2, 2, -1)`}</M>, and the distance 4.</>}
           check={<><M>{r`\mathbf p`}</M> satisfies the first equation: <M>{r`4 - 2 - 2 = 0`}</M>. The origin is <M>{r`\tfrac33 = 1`}</M> away from the second plane, so the two planes are 1 apart. And{" "}
@@ -219,10 +243,31 @@ export default function ProjectionsPage() {
             <M>{r`\det(I + P)`}</M>.</>}
           read={<>You don&rsquo;t know <M>A</M>, so the answers can depend on the sizes alone.</>}
           plan={<><M>P</M> projects on the span of the columns. Find out how often each eigenvalue appears.</>}
-          steps={[
-            { math: r`P^2 = A(A^\top A)^{-1}\,(A^\top A)\,(A^\top A)^{-1}A^\top = P`, why: <>The bracket in the middle cancels one of the inverses.</> },
-            { math: r`\operatorname{rank}P = 3, \qquad \operatorname{rank}(I - P) = 10 - 3 = 7`, why: <>The span has dimension 3, and what&rsquo;s left has 7. So 1 appears three times and 0 seven times.</> },
-            { math: r`\det(I + P) = 2^3 \cdot 1^7 = 8`, why: <><M>{r`I + P`}</M> has the eigenvalues <M>{r`1 + 1`}</M> and <M>{r`1 + 0`}</M>.</> },
+          parts={[
+            {
+              title: <>The rank of P</>,
+              steps: [
+                { do: <>First make sure that <M>{r`P`}</M> is a projection: applied twice, it should change nothing.</>, math: r`P^2 = A(A^\top A)^{-1}\underbrace{A^\top A\,(A^\top A)^{-1}}_{I}A^\top = P` },
+                { do: <>It projects on the span of the columns of <M>{r`A`}</M>. There are 3 independent columns, so the span has dimension 3.</> },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>The rank of what’s left</>,
+              steps: [
+                { do: <><M>{r`I - P`}</M> projects on everything perpendicular to that span. In 10 dimensions that’s</>, math: r`10 - 3 = 7` },
+              ],
+              so: <>7</>,
+            },
+            {
+              title: <>The determinant of I + P</>,
+              steps: [
+                { do: <>A projection has only the eigenvalues 1 and 0. The 1 appears as often as the rank says, so 3 times. The 0 appears the other 7 times.</> },
+                { do: <>Adding <M>{r`I`}</M> raises each of them by 1.</>, math: r`1 + 1 = 2 \text{ (3 times)}, \qquad 0 + 1 = 1 \text{ (7 times)}` },
+                { do: <>The determinant is the product of all ten.</>, math: r`2^3 \cdot 1^7 = 8` },
+              ],
+              so: <>8</>,
+            },
           ]}
           answer={<>3, 7 and 8.</>}
           check={<>Move <M>A</M> to the other end inside the trace: <M>{r`\operatorname{tr}P = \operatorname{tr}\big((A^\top A)^{-1}A^\top A\big) = 3`}</M>, the trace of a 3 by 3 matrix <M>I</M>.</>}
@@ -238,9 +283,15 @@ export default function ProjectionsPage() {
           read={<>Project <M>{r`\mathbf y = (1, 5, 3)`}</M> on the span of <M>{r`(1, 1, 1)`}</M> and <M>{r`(1, 2, 3)`}</M>.</>}
           plan={<>That span is a plane in space, so only one direction is left for the error. Find it, and take the part along it away.</>}
           steps={[
-            { math: r`\mathbf n = (1, -2, 1)`, why: <>It has dot product 0 with <M>{r`(1, 1, 1)`}</M> and with <M>{r`(1, 2, 3)`}</M>.</> },
-            { math: r`\frac{\mathbf n^\top\mathbf y}{\mathbf n^\top\mathbf n} = \frac{1 - 10 + 3}6 = -1, \qquad \mathbf e = -\mathbf n = (-1, 2, -1)`, why: <>The residuals.</> },
-            { math: r`\mathbf p = \mathbf y - \mathbf e = (2, 3, 4), \qquad 1 + 4 + 1 = 6`, why: <>The fitted values, and the sum of the squares.</> },
+            { do: <>Every line <M>{r`y = c + mx`}</M> gives three fitted values, one at each <M>{r`x`}</M>. Together they’re</>, math: r`c\,(1, 1, 1) + m\,(1, 2, 3)` },
+            { do: <>These vectors fill a plane in space. The fitted values are the point of the plane nearest to the measured <M>{r`\mathbf y = (1, 5, 3)`}</M>.</> },
+            { do: <>So find the normal of the plane. It has dot product 0 with both directions.</>, math: r`\begin{cases}n_1 + n_2 + n_3 = 0 & \quad(1)\\ n_1 + 2n_2 + 3n_3 = 0 & \quad(2)\end{cases}` },
+            { do: <>Subtract (1) from (2).</>, math: r`n_2 + 2n_3 = 0` },
+            { do: <>Choose <M>{r`n_3 = 1`}</M>. Then <M>{r`n_2 = -2`}</M>, and (1) gives <M>{r`n_1 = 1`}</M>.</>, math: r`\mathbf n = (1, -2, 1)` },
+            { do: <>How much of <M>{r`\mathbf y`}</M> lies along it?</>, math: r`\frac{1 \cdot 1 - 2 \cdot 5 + 1 \cdot 3}{1 + 4 + 1} = \frac{-6}{6} = -1` },
+            { do: <>That part is the error.</>, math: r`\mathbf e = -1 \cdot (1, -2, 1) = (-1, 2, -1)` },
+            { do: <>Take it away from <M>{r`\mathbf y`}</M>, and the fitted values are left.</>, math: r`(1, 5, 3) - (-1, 2, -1) = (2, 3, 4)` },
+            { do: <>Add up the squares of the error.</>, math: r`1 + 4 + 1 = 6` },
           ]}
           answer={<>2, 3 and 4, and 6.</>}
           check={<>The fitted values lie on the line <M>{r`y = 1 + x`}</M>. And the residuals add up to 0, as they must with a constant in the model.</>}
@@ -297,38 +348,37 @@ export default function ProjectionsPage() {
   );
 }
 
-const codeProj = `def onto(A):
-    "the matrix that drops a perpendicular on the span of the columns of A"
-    A = np.array(A, float)
-    return A @ np.linalg.solve(A.T @ A, A.T)
-
-show = lambda v: np.round(v, 4) + 0.0
-
-x = np.array([0, 1, 2, 3])
+const codeProj = `x = np.array([0, 1, 2, 3])
 y = np.array([1, 1, 3, 7])
-A = np.column_stack([np.ones(4), x])                        # c + m*x reaches the span of these two
-P = onto(A)
-fitted = P @ y
-print("fitted    ", show(fitted))
-print("residuals ", show(y - fitted), " sum", show((y - fitted).sum()))
-print("once more ", show(P @ fitted))
-print("P*P == P: ", np.allclose(P @ P, P), "  symmetric:", np.allclose(P, P.T))
-print("trace     ", show(np.trace(P)), "  eigenvalues", show(np.linalg.eigvalsh(P)))
-print("another basis, same P:", np.allclose(onto(A @ [[1, 2], [1, 3]]), P), "\\n")
 
-S, b = np.array([[1, 1], [0, 0]]), np.array([1, 1])         # idempotent, but slanted
-print("S*S == S: ", np.allclose(S @ S, S), "  symmetric:", np.allclose(S, S.T))
-print("S b =", S @ b, "  distance", show(np.linalg.norm(b - S @ b)))
-near = onto([[1], [0]]) @ b
-print("nearest =", near, " distance", show(np.linalg.norm(b - near)))`;
+# every line c + m x is a mix of these two columns
+A = np.column_stack([np.ones(4), x])
+P = A @ np.linalg.inv(A.T @ A) @ A.T
 
-const outProj = `fitted     [0. 2. 4. 6.]
-residuals  [ 1. -1. -1.  1.]  sum 0.0
-once more  [0. 2. 4. 6.]
-P*P == P:  True   symmetric: True
-trace      2.0   eigenvalues [0. 0. 1. 1.]
-another basis, same P: True 
+fitted = (P @ y).round(4) + 0           # the + 0 turns a -0 into 0
+error = y - fitted
+print("fitted:   ", fitted)
+print("error:    ", error, "  adds up to", error.sum())
+print("projected again:", (P @ fitted).round(4) + 0)
+print("P P = P:", np.allclose(P @ P, P), "  symmetric:", np.allclose(P, P.T))
+print("trace:", np.trace(P).round(4))
 
-S*S == S:  True   symmetric: False
-S b = [2 0]   distance 1.4142
-nearest = [1. 0.]  distance 1.0`;
+# a slanted one
+S = np.array([[1, 1],
+              [0, 0]])
+b = np.array([1, 1])
+print("S S = S:", np.allclose(S @ S, S), "  symmetric:", np.allclose(S, S.T))
+
+landed = S @ b
+nearest = np.array([1, 0])
+print("S drops b on", landed, "at distance", np.linalg.norm(b - landed).round(4))
+print("the nearest is", nearest, "at distance", np.linalg.norm(b - nearest).round(4))`;
+
+const outProj = `fitted:    [0. 2. 4. 6.]
+error:     [ 1. -1. -1.  1.]   adds up to 0.0
+projected again: [0. 2. 4. 6.]
+P P = P: True   symmetric: True
+trace: 2.0
+S S = S: True   symmetric: False
+S drops b on [2 0] at distance 1.4142
+the nearest is [1 0] at distance 1.0`;

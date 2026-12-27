@@ -108,11 +108,13 @@ export default function OptimisingPage() {
           The first goes downhill by a length you choose with <M>{r`\eta`}</M>. Too small is slow, and too large jumps over the valley and may run away. The second fits a parabola to the curve and
           jumps to its lowest point. It&rsquo;s much faster near the goal, but it needs <M>{r`f''`}</M>, and where the curve bends down it heads for a hilltop.
         </p>
+        <p>
+          Take <M>{r`f(x) = e^x - 3x`}</M>. Its lowest point is at <M>{r`\ln 3`}</M>, so you can watch how far each method is still away from it. All three start at 1.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeOpt} />
         <CodeOutput>{outOpt}</CodeOutput>
         <p>
-          Newton roughly doubles the number of correct digits with every step here. Gradient descent with 0.1 gets there too, a little at a time. With 0.8 every step jumps over the
-          valley and lands farther away on the other side.
+          Newton roughly doubles the number of correct digits with every step here. Gradient descent with 0.1 gets there too, a little at a time. With 0.8 every step jumps over the valley to the other side, and after six steps it&rsquo;s six times as far away as after the first.
         </p>
 
         <h2>Four worked examples</h2>
@@ -125,10 +127,25 @@ export default function OptimisingPage() {
           given={<><M>{r`f(x) = 2x^3 - 9x^2 + 12x`}</M>. Find its largest and smallest value on 0 to 3, ends included. What is its largest value on 0 to 2.4, ends included?</>}
           read={<>The function stays the same and the range changes.</>}
           plan={<>The critical points are the same for both. Only the last candidate differs.</>}
-          steps={[
-            { math: r`f'(x) = 6(x - 1)(x - 2)`, why: <>Critical at 1 and 2, inside both ranges.</> },
-            { math: r`f(0) = 0, \quad f(1) = 5, \quad f(2) = 4, \quad f(3) = 9`, why: <>So 9 and 0.</> },
-            { math: r`f(2.4) = 27.648 - 51.84 + 28.8 = 4.608`, why: <>Below 5, so now the hilltop at 1 wins.</> },
+          parts={[
+            {
+              title: <>On 0 to 3</>,
+              steps: [
+                { do: <>Find the places inside where the slope is 0.</>, math: r`f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x - 1)(x - 2)` },
+                { do: <>So 1 and 2 are candidates. Add the two ends, 0 and 3.</> },
+                { do: <>Work out <M>{r`f`}</M> at all four.</>, math: r`\begin{aligned}f(0) &= 0\\ f(1) &= 2 - 9 + 12 = 5\\ f(2) &= 16 - 36 + 24 = 4\\ f(3) &= 54 - 81 + 36 = 9\end{aligned}` },
+                { do: <>Compare.</> },
+              ],
+              so: <>The largest value is 9, and the smallest is 0.</>,
+            },
+            {
+              title: <>On 0 to 2.4</>,
+              steps: [
+                { do: <>1 and 2 still lie inside. Only the right end is new.</>, math: r`f(2.4) = 27.648 - 51.84 + 28.8 = 4.608` },
+                { do: <>Compare 0, 5, 4 and 4.608.</> },
+              ],
+              so: <>The largest value is 5.</>,
+            },
           ]}
           answer={<>9 and 0. On the shorter range, 5.</>}
           check={<><M>f</M> is back at the height 5 where <M>{r`2x^3 - 9x^2 + 12x - 5 = (x-1)^2(2x - 5)`}</M> is 0: at 2.5. So the winner changes there.</>}
@@ -145,9 +162,12 @@ export default function OptimisingPage() {
           read={<>The volume is base times height, and both depend on <M>x</M>.</>}
           plan={<>The base is <M>{r`24 - 2x`}</M> on each side. The range is 0 to 12, and at both ends the volume is 0.</>}
           steps={[
-            { math: r`V(x) = x(24 - 2x)^2`, why: <>Height times base area.</> },
-            { math: r`V'(x) = (24 - 2x)(24 - 6x) = 0 \;\Rightarrow\; x = 4 \text{ (or } 12)`, why: <>Product rule, then take out the common factor.</> },
-            { math: r`V(4) = 4 \cdot 16^2 = 1024`, why: <>The ends give 0, so this is the largest.</> },
+            { do: <>Cutting <M>{r`x`}</M> from both corners of a side leaves <M>{r`24 - 2x`}</M>. So the base of the box is a square with that side, and its height is <M>{r`x`}</M>.</>, math: r`V(x) = x(24 - 2x)^2` },
+            { do: <>Which <M>{r`x`}</M> make sense? You can’t cut less than 0, or more than half the sheet. So <M>{r`x`}</M> runs from 0 to 12.</> },
+            { do: <>Use the product rule. The bracket has the slope <M>{r`2(24 - 2x) \cdot (-2)`}</M>.</>, math: r`V'(x) = (24 - 2x)^2 + x \cdot 2(24 - 2x) \cdot (-2)` },
+            { do: <>Both terms contain <M>{r`24 - 2x`}</M>. Take it out.</>, math: r`V'(x) = (24 - 2x)\big((24 - 2x) - 4x\big) = (24 - 2x)(24 - 6x)` },
+            { do: <>A product is 0 when one of its factors is.</>, math: r`24 - 6x = 0 \;\Rightarrow\; x = 4, \qquad 24 - 2x = 0 \;\Rightarrow\; x = 12` },
+            { do: <>Compare the candidates 0, 4 and 12. At both ends the volume is 0.</>, math: r`V(4) = 4 \cdot 16^2 = 4 \cdot 256 = 1024` },
           ]}
           answer={<><M>{r`x = 4`}</M> cm, with 1024 cubic centimetres.</>}
           check={<><M>{r`V(3) = 972`}</M> and <M>{r`V(5) = 980`}</M>, both smaller.</>}
@@ -163,10 +183,25 @@ export default function OptimisingPage() {
             not pass 10?</>}
           read={<>The same function, first on an open range and then on a shorter one.</>}
           plan={<>One critical point. See whether it&rsquo;s allowed.</>}
-          steps={[
-            { math: r`2 - \frac{800}{x^2} = 0 \;\Rightarrow\; x = 20, \quad 40 + 40 + 30 = 110`, why: <><M>{r`f''(x) = \tfrac{1600}{x^3} > 0`}</M>, so it&rsquo;s convex and this is the global minimum.</> },
-            { math: r`x \le 10: \quad f \text{ is falling there, so take } x = 10`, why: <>The slope is negative below 20.</> },
-            { math: r`20 + 80 + 30 = 130`, why: <>The cheapest allowed.</> },
+          parts={[
+            {
+              title: <>Without a limit</>,
+              steps: [
+                { do: <>Find the slope of the cost. The 30 has none, and <M>{r`\tfrac{800}{x} = 800x^{-1}`}</M>.</>, math: r`f'(x) = 2 - \frac{800}{x^2}` },
+                { do: <>Set it to 0.</>, math: r`x^2 = \frac{800}{2} = 400 \;\Rightarrow\; x = 20` },
+                { do: <>Is it the lowest point? The second derivative is <M>{r`\tfrac{1600}{x^3}`}</M>, and that’s positive for every <M>{r`x > 0`}</M>. So the curve bends up everywhere, and this is the lowest point.</> },
+                { do: <>Find the cost.</>, math: r`2 \cdot 20 + \frac{800}{20} + 30 = 40 + 40 + 30 = 110` },
+              ],
+              so: <>Speed 20, cost 110</>,
+            },
+            {
+              title: <>If the speed may not pass 10</>,
+              steps: [
+                { do: <>20 isn’t allowed any more. Below 20 the slope is negative, so the cost still falls as <M>{r`x`}</M> grows. The best you can do is to go as far as you may.</>, math: r`x = 10` },
+                { do: <>Find the cost there.</>, math: r`2 \cdot 10 + \frac{800}{10} + 30 = 20 + 80 + 30 = 130` },
+              ],
+              so: <>Cost 130</>,
+            },
           ]}
           answer={<>Speed 20 with cost 110. With the limit, 130.</>}
           check={<>At the best point the two changing parts are equal, 40 and 40. That&rsquo;s typical of <M>{r`ax + \tfrac bx`}</M>.</>}
@@ -182,10 +217,28 @@ export default function OptimisingPage() {
             <M>{r`\eta = 0.1`}</M>? Give four decimal places.</>}
           read={<>The true minimum is at <M>{r`\ln 3 = 1.0986`}</M>, which gives you something to compare with.</>}
           plan={<>You need the first and the second derivative at 1.</>}
-          steps={[
-            { math: r`f'(1) = e - 3 = -0.28172, \qquad f''(1) = e = 2.71828`, why: <>Negative slope, so the minimum lies to the right.</> },
-            { math: r`1 + \frac{0.28172}{2.71828} = 1.1036`, why: <>Newton.</> },
-            { math: r`1 + 0.1 \times 0.28172 = 1.0282`, why: <>Gradient step.</> },
+          parts={[
+            {
+              title: <>What both steps need</>,
+              steps: [
+                { do: <>Differentiate twice.</>, math: r`f'(x) = e^x - 3, \qquad f''(x) = e^x` },
+                { do: <>Put in the start, <M>{r`x = 1`}</M>.</>, math: r`f'(1) = 2.71828 - 3 = -0.28172, \qquad f''(1) = 2.71828` },
+              ],
+            },
+            {
+              title: <>The Newton step</>,
+              steps: [
+                { do: <>Go from <M>{r`x`}</M> to <M>{r`x`}</M> minus slope over bend.</>, math: r`1 - \frac{-0.28172}{2.71828} = 1 + 0.10364 = 1.1036` },
+              ],
+              so: <>1.1036</>,
+            },
+            {
+              title: <>The gradient step</>,
+              steps: [
+                { do: <>Go from <M>{r`x`}</M> to <M>{r`x`}</M> minus <M>{r`\eta`}</M> times the slope.</>, math: r`1 - 0.1 \cdot (-0.28172) = 1 + 0.02817 = 1.0282` },
+              ],
+              so: <>1.0282</>,
+            },
           ]}
           answer={<>1.1036 and 1.0282.</>}
           check={<>Newton is off by 0.005 after one step, and the gradient step by 0.07.</>}
@@ -225,21 +278,29 @@ export default function OptimisingPage() {
   );
 }
 
-const codeOpt = `slope, bend = lambda x: math.exp(x) - 3, lambda x: math.exp(x)     # f(x) = e^x - 3x
-best = math.log(3)
+const codeOpt = `def slope(x):
+    return math.exp(x) - 3
 
-a = b = c = 1.0
-print("step    Newton       gradient, 0.1    gradient, 0.8    (distance from the minimum)")
+def bend(x):
+    return math.exp(x)
+
+best = math.log(3)                    # where the slope is 0
+newton = 1.0
+careful = 1.0                         # gradient steps with 0.1
+greedy = 1.0                          # gradient steps with 0.8
+
+print("step  Newton         0.1        0.8        (distance from the best x)")
 for step in range(1, 7):
-    a -= slope(a) / bend(a)
-    b -= 0.1 * slope(b)
-    c -= 0.8 * slope(c)
-    print(f"{step}    {abs(a - best):.10f}   {abs(b - best):.10f}   {abs(c - best):.10f}")`;
+    newton = newton - slope(newton) / bend(newton)
+    careful = careful - 0.1 * slope(careful)
+    greedy = greedy - 0.8 * slope(greedy)
+    misses = [abs(newton - best), abs(careful - best), abs(greedy - best)]
+    print(step, "  ", f"{misses[0]:.10f}   {misses[1]:.6f}   {misses[2]:.6f}")`;
 
-const outOpt = `step    Newton       gradient, 0.1    gradient, 0.8    (distance from the minimum)
-1    0.0050260348   0.0704404715   0.1267622486
-2    0.0000126094   0.0500354367   0.1975907983
-3    0.0000000001   0.0353941517   0.2327157171
-4    0.0000000000   0.0249616206   0.3961386594
-5    0.0000000000   0.0175658240   0.3888692197
-6    0.0000000000   0.0123420907   0.7518786131`;
+const outOpt = `step  Newton         0.1        0.8        (distance from the best x)
+1    0.0050260348   0.070440   0.126762
+2    0.0000126094   0.050035   0.197591
+3    0.0000000001   0.035394   0.232716
+4    0.0000000000   0.024962   0.396139
+5    0.0000000000   0.017566   0.388869
+6    0.0000000000   0.012342   0.751879`;

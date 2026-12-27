@@ -12,6 +12,7 @@ import ABTestLab from "@/components/labs/ABTestLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { ZTEST_PROBLEMS } from "@/content/inference/ztests";
 
+const r = String.raw;
 export const metadata = {
   title: "z-tests — Manifold",
   description:
@@ -229,14 +230,9 @@ export default function ZTestsPage() {
             <M>{String.raw`n(1-p_0) = 10`}</M> is right at the edge of the rule.</>}
           plan={<>Standard error at 0.90, then <M>z</M>, then <M>{String.raw`2\Phi(-|z|)`}</M>.</>}
           steps={[
-            {
-              math: String.raw`\text{SE} = \sqrt{\frac{0.9 \times 0.1}{100}} = 0.03`,
-              why: <>The spread the claim implies.</>,
-            },
-            {
-              math: String.raw`z = \frac{0.83 - 0.90}{0.03} = -2.333, \qquad p = 2\Phi(-2.333) = 0.0196`,
-              why: <>Past &minus;1.96: rejected at 0.05.</>,
-            },
+            { do: <>Suppose the claim is true: 0.90. Then the score on 100 cases has the standard error</>, math: r`\sqrt{\frac{0.9 \cdot 0.1}{100}} = 0.03` },
+            { do: <>How many of them is the observed 0.83 away from the claim?</>, math: r`z = \frac{0.83 - 0.90}{0.03} = -2.333` },
+            { do: <>Look up both tails.</>, math: r`p = 2\,\Phi(-2.333) = 0.0196`, why: <>That’s below 0.05. The claim is rejected.</> },
           ]}
           answer={<><M>{String.raw`z = -2.333`}</M>, p = 0.0196. The claim is rejected.</>}
           check={<>The exact test, in the cell, gives 0.0412. It also rejects, but the z-test has halved the p-value: at
@@ -256,18 +252,11 @@ export default function ZTestsPage() {
             of it uses all 20,000 users.</>}
           plan={<>Pool, compute the standard error of the difference, then <M>z</M> and the two-sided p.</>}
           steps={[
-            {
-              math: String.raw`\hat p = \frac{8430 + 8570}{20000} = 0.85`,
-              why: <>The common rate under the claim.</>,
-            },
-            {
-              math: String.raw`\text{SE} = \sqrt{0.85 \times 0.15 \times \left(\tfrac{1}{10000} + \tfrac{1}{10000}\right)} = 0.00505`,
-              why: <>The two arms&rsquo; variances add.</>,
-            },
-            {
-              math: String.raw`z = \frac{0.857 - 0.843}{0.00505} = 2.772, \qquad p = 2\Phi(-2.772) = 0.0056`,
-              why: <>Well past 1.96.</>,
-            },
+            { do: <>Find the two rates.</>, math: r`\frac{8430}{10\,000} = 0.843, \qquad \frac{8570}{10\,000} = 0.857` },
+            { do: <>If the claim is true, both versions have the same rate. The best estimate of it uses all users.</>, math: r`\hat p = \frac{8430 + 8570}{20\,000} = 0.85` },
+            { do: <>The standard error of the difference:</>, math: r`\sqrt{0.85 \cdot 0.15 \cdot \left(\frac{1}{10\,000} + \frac{1}{10\,000}\right)} = 0.00505` },
+            { do: <>Divide the difference by it.</>, math: r`z = \frac{0.857 - 0.843}{0.00505} = 2.772` },
+            { do: <>Look up both tails.</>, math: r`p = 2\,\Phi(-2.772) = 0.0056`, why: <>So few that B is very likely better.</> },
           ]}
           answer={<>z = 2.772, p = 0.0056. B&rsquo;s higher rate is unlikely to be luck.</>}
           check={<>The unpooled standard error,{" "}
@@ -288,14 +277,10 @@ export default function ZTestsPage() {
             probability.</>}
           plan={<>Standard deviation from the summed variances, then <M>z</M> and the two-sided p.</>}
           steps={[
-            {
-              math: String.raw`\text{sd}(K) = \sqrt{46.76} = 6.838`,
-              why: <>The variances of independent cases add.</>,
-            },
-            {
-              math: String.raw`z = \frac{431 - 439.86}{6.838} = -1.296, \qquad p = 2\Phi(-1.296) = 0.1951`,
-              why: <>Nine fewer right answers than its confidence promised, which is not enough to reject.</>,
-            },
+            { do: <>If the challenger is calibrated, its confidences tell you how many right answers to expect: 439.86.</> },
+            { do: <>Every case is its own coin, and has the variance <M>{r`c(1 - c)`}</M>. For independent cases the variances add up to 46.76.</>, math: r`\sqrt{46.76} = 6.838` },
+            { do: <>How far are the 431 from what you’d expect?</>, math: r`z = \frac{431 - 439.86}{6.838} = -1.296` },
+            { do: <>Look up both tails.</>, math: r`p = 2\,\Phi(-1.296) = 0.1951`, why: <>Nine fewer than promised. That happens easily by chance, so calibration isn’t rejected.</> },
           ]}
           answer={<>z = &minus;1.296, p = 0.1951. Calibration is not rejected.</>}
           check={<>The world says the challenger <em>is</em> over-confident, 0.884 promised against 0.857 delivered, and
@@ -316,14 +301,9 @@ export default function ZTestsPage() {
           read={<>The interval carries the standard error. The question is how many of them separate 0.912 from 0.90.</>}
           plan={<>Half-width divided by 1.96, then <M>z</M> and the two-sided p.</>}
           steps={[
-            {
-              math: String.raw`\text{SE} = \frac{0.930 - 0.894}{2 \times 1.96} = 0.00918`,
-              why: <>The half-width is 0.018.</>,
-            },
-            {
-              math: String.raw`z = \frac{0.912 - 0.90}{0.00918} = 1.307, \qquad p = 2\Phi(-1.307) = 0.1913`,
-              why: <>Short of 1.96.</>,
-            },
+            { do: <>The interval hides the standard error. Its whole width is twice 1.96 standard errors.</>, math: r`\text{SE} = \frac{0.930 - 0.894}{2 \cdot 1.96} = 0.00918` },
+            { do: <>How many of them is 0.912 above the baseline?</>, math: r`z = \frac{0.912 - 0.90}{0.00918} = 1.307` },
+            { do: <>Look up both tails.</>, math: r`p = 2\,\Phi(-1.307) = 0.1913`, why: <>The data don’t show that the model beats the baseline.</> },
           ]}
           answer={<>z = 1.307, p = 0.1913. The data do not show that the model beats the baseline.</>}
           check={<>0.90 lies inside the 95% interval, so the p-value had to exceed 0.05. The interval already said

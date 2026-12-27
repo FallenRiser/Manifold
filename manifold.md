@@ -132,8 +132,9 @@ Every page, in this order. Skip a step only when the topic has nothing for it.
 | Guess before a result | `PredictPrompt` | `prompt`, `options`, `nudge` |
 | Guess a number | `GuessSlider` | a range and the real answer |
 | Choose an action | `DecisionPoint` | `question`, `options` marked best, close or miss |
-| Chapter check | `Quiz` | `questions` with `answer` and `explain` |
-| Worked example | `Worked` | given, read, plan, steps, answer, check, trap |
+| Chapter check | `Quiz` | `questions` with `answer` and `explain`. `quick` makes it a single question after an idea |
+| Worked example | `Worked` | given, read, plan, `steps` or `parts`, answer, check, trap |
+| The quick way to solve it | `FastRoute` | `moves` (what you see, what to do), `heart` (know by heart), `careful` (what goes wrong), `sheet` |
 | Problem set | `Practice` | `problems` in three bands |
 | Jargon in a sentence | `Term` | `def` |
 | Links to other pages | `Backlinks` | `items` |
@@ -183,6 +184,7 @@ The `lesson` wrapper is required. Without it every heading and list loses its st
 - **Name the page's one insight in a sentence before writing it.** Everything builds to it or applies it.
 - **Headings carry the argument.** "Reason 1: it makes the sign disappear", not "Advantages".
 - **Short paragraphs, about 300 to 700 words of explanation.** ◇ Fold away what goes longer.
+- **Finish every sentence.** ★ A rule comes as a whole sentence, with its reason and a small example in numbers. Never "The union almost never is" or a bare "not". The vectors page shows how.
 - **Explain jargon on the spot.** If the page leans on a term, give it a `Term`. If the page owns it, teach it properly. Never "explained later".
 - **End with judgement, not a summary.** What to reach for, when it breaks, what to say in an interview.
 
@@ -219,6 +221,12 @@ Applies to math foundations, learning theory, model selection and statistical in
 1. **One concept per page, taught to the end.** Length doesn't matter.
 2. **Three or four worked examples**, like a teacher at a board. Each step says what was done *and why that step*.
    - Shape: Given, Read it, Plan, Steps, Answer, Check, Trap.
+   - ★ **Show where every equation comes from.** Write the question down as an equation first, then read the single equations off it. Never start with finished ones.
+   - ★ **One move per step.** `do` says in words what happens now and stands above, `math` shows it, `why` below says what to notice. Never two results in one line with the reason after them.
+   - **Number the equations** you refer to later: (1), (2), (3).
+   - ★ **A question that asks for two things gets two `parts`**, each with its own steps and its own result.
+   - For code, show the variables after every line. For tables, show the table after every step.
+   - Carry enough digits: a reader with a calculator must get the printed result from the printed numbers.
    - Plan and Check are where the teaching happens.
    - At least one plain use, one where the obvious route is wrong, and one from real machine learning.
 3. **Ten or more problems**, each with a complete solution. Three bands:
@@ -248,6 +256,7 @@ Applies to math foundations, learning theory, model selection and statistical in
 - **The study route is generated.** `python scripts/exam_audit.py --write` writes `src/data/route.json` from the calendar in `scripts/exam_syllabus.py`.
 - **The *Revision* track teaches nothing new**, so its pages have no lab, no code and no proof.
 - **Don't build on a past exam question.** Compare a finished page with the past papers. If a drill has the same shape as one of them, change the drill.
+- **The steps are worked out too.** `scripts/steps_check.py` finds every equality between numbers in the formulas, vectors and matrices included, and calculates both sides. Something that's wrong on purpose goes into its `FALSE_ON_PURPOSE`.
 - Output shown under a cell is written by `scripts/cells_regen.py`, never typed. The steps in `TraceLab` are recorded from real runs by `scripts/trace_cases.py`.
 
 ---
@@ -261,6 +270,11 @@ Applies to math foundations, learning theory, model selection and statistical in
 - **Attach the output to its code**, printed exactly as it ran.
 - **Small cells.** ★ When building something big, one piece per cell, each explained line by line before the next.
 - **The reader can edit and reset** every block.
+- ★ **Write it for somebody who has just learned Python.** The owner couldn't read our older cells ("so hard to read and understand").
+  - Functions with names that say what they do. No lambdas in tables, no comprehension inside another one, no clever unpacking.
+  - One step per line, and a blank line between steps, with a comment that says what the step is for.
+  - No line over 88 characters. A long `print` becomes two.
+  - One sentence before the cell: what question does it answer? One after its output: what do you see there?
 
 **How Run works.** Python runs in the reader's browser with Pyodide. A page gets a Run button by passing a `setup` from `src/lib/runtimeSetup.ts`, which loads the track's data.
 - Only add `setup` if every cell on the page runs cleanly under it.
@@ -446,6 +460,8 @@ The site's credibility is one broken number away from gone.
 | `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, and the shape its dots take |
 | `node scripts/palette.mjs --check` | Colour contrast, and that the palette file is current |
 | `python scripts/math_check.py` | Recomputes every maths answer |
+| `python scripts/steps_check.py` | Works out every equality between numbers in the formulas of pages and problems, 6 seconds. Add part of an address to check only that page |
+| `python scripts/cells_regen.py --check` | Runs the code cells of the exam tracks and compares them with the printed output |
 | `python scripts/sheet_facts.py` | Tries out the rules on the one-page summaries |
 | `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`, `neo_regen`) |
 | `python scripts/neo_labs.py --check` | Every number behind the asteroid capstone's labs, about 3 minutes |
@@ -687,6 +703,7 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 **Truth**
 - [ ] Every number measured, with a script behind it
 - [ ] Claims checked over several runs
+- [ ] Every step in a worked example can be followed with a calculator, and `steps_check.py` is clean
 - [ ] Code run in the browser and compared with the printed output
 - [ ] Choices explained, with the alternatives
 

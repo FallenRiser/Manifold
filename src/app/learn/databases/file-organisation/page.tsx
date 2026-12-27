@@ -5,12 +5,14 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { RowTable } from "@/components/dbDraw";
 import { BlockReadsLab } from "@/components/labs/BlockReadsLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { FILE_PROBLEMS } from "@/content/databases/files";
 
+const r = String.raw;
 export const metadata = {
   title: "How files are stored — Manifold",
   description:
@@ -195,6 +197,9 @@ export default function FilesPage() {
           neighbours is still quicker.
         </p>
 
+        <p>
+          The same 10,000 rows in three kinds of files. For each one, the program looks up 2,500 keys that are there and 500 that aren’t, and counts the blocks it reads.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeFiles} />
         <CodeOutput>{outFiles}</CodeOutput>
         <p>
@@ -214,11 +219,31 @@ export default function FilesPage() {
             does the file need?</>}
           read={<>The size of a block, then the size of the file.</>}
           plan={<>Whole rows only. So first rows per block, and only then blocks.</>}
-          steps={[
-            { why: <>4 KB is <code>4 × 1024 = 4096</code> bytes. Without the header, 4,000 are left.</> },
-            { why: <><code>4000 / 300 = 13.3</code>. Round down, since a third of a row is no use: 13.</> },
-            { why: <>13 rows take 3,900 bytes. So 100 stay empty.</> },
-            { why: <><code>26000 / 13 = 2000</code>. It comes out even, so there&rsquo;s nothing to round.</> },
+          parts={[
+            {
+              title: <>Rows in a block</>,
+              steps: [
+                { do: <>Work out how much room there is. 4 KB is <M>{r`4 \cdot 1024`}</M> bytes, and 96 of them are taken.</>, math: r`4096 - 96 = 4000` },
+                { do: <>Divide by the length of a row.</>, math: r`\frac{4000}{300} \approx 13.3` },
+                { do: <>Only whole rows are stored, so round down.</> },
+              ],
+              so: <>13 rows</>,
+            },
+            {
+              title: <>Empty bytes</>,
+              steps: [
+                { do: <>13 rows take</>, math: r`13 \cdot 300 = 3900` },
+                { do: <>The rest of the 4,000 stays empty.</>, math: r`4000 - 3900 = 100` },
+              ],
+              so: <>100 bytes</>,
+            },
+            {
+              title: <>Blocks for the file</>,
+              steps: [
+                { do: <>Divide the rows by the rows in a block.</>, math: r`\frac{26\,000}{13} = 2000` },
+              ],
+              so: <>2,000 blocks</>,
+            },
           ]}
           answer={<>13 rows, 100 bytes, 2,000 blocks.</>}
           check={<>Spanned, it would be <code>26000 × 300 / 4000 = 1950</code> blocks. A little fewer, as it should be, since nothing is wasted.</>}
@@ -235,11 +260,31 @@ export default function FilesPage() {
             does a search for the missing key 205 take? And how many with 11 buckets and <code>key mod 11</code>?</>}
           read={<>40 rows for 40 places sounds perfect. The question is whether they spread out.</>}
           plan={<>Work out the remainders for the first few keys and look for a pattern.</>}
-          steps={[
-            { why: <>Every key ends in 5 or 0. So only two of the ten buckets are used, with 20 rows each.</> },
-            { why: <>20 rows need 5 blocks: the bucket&rsquo;s own and 4 more. Twice 4 is 8 overflow blocks.</> },
-            { why: <>205 ends in 5. The whole chain of that bucket is read: 5.</> },
-            { why: <>With 11 buckets the remainders are 5, 10, 4, 9, 3, 8, 2, 7, 1, 6, 0 and then again from the start. Each bucket gets 3 or 4 rows, one block is enough, and so is 1 read.</> },
+          parts={[
+            {
+              title: <>Overflow blocks</>,
+              steps: [
+                { do: <>The bucket is the last digit of the key. All the keys are multiples of 5, so the last digit is 0 or 5.</>, why: <>Only 2 of the 10 buckets are used. Each gets 20 of the 40 rows.</> },
+                { do: <>20 rows, with 4 in a block, need</>, math: r`\frac{20}{4} = 5 \text{ blocks}` },
+                { do: <>One of them is the bucket itself, and the other 4 are overflow. That happens in both buckets.</>, math: r`2 \cdot 4 = 8` },
+              ],
+              so: <>8 overflow blocks</>,
+            },
+            {
+              title: <>The search for 205</>,
+              steps: [
+                { do: <>205 ends in 5. The key isn’t there, and you only know that once you’ve read the whole chain.</> },
+              ],
+              so: <>5 reads</>,
+            },
+            {
+              title: <>With 11 buckets</>,
+              steps: [
+                { do: <>Divide the keys by 11, and write down the remainders.</>, math: r`5, 10, 4, 9, 3, 8, 2, 7, 1, 6, 0, \quad\text{then again } 5, 10, 4, \dots` },
+                { do: <>Now all 11 buckets are used in turn. 40 rows in 11 buckets make 3 or 4 rows each, and that fits in one block.</> },
+              ],
+              so: <>1 read</>,
+            },
           ]}
           answer={<>8 overflow blocks, 5 reads, and 1 with 11 buckets.</>}
           check={<><code>40 = 3 × 11 + 7</code>. So 7 buckets get 4 rows and 4 buckets get 3, and nobody gets 5.</>}
@@ -256,10 +301,29 @@ export default function FilesPage() {
             most for a range in the sorted file whose rows stand in 25 neighbouring blocks, the last of which also holds the first row that&rsquo;s too large?</>}
           read={<>Three counts of blocks. The numbers of rows are only there to get the number of blocks.</>}
           plan={<>Find <code>b</code>, then half of it, then its logarithm.</>}
-          steps={[
-            { why: <><code>60000 / 20 = 3000</code> blocks. The average search in the heap file reads half: 1,500.</> },
-            { why: <>2<sup>11</sup> = 2,048 is less than 3,000, and 2<sup>12</sup> = 4,096 is more. So 12 reads at most.</> },
-            { why: <>For the range, those 12 end at its first block. The other 24 stand right behind it. The last one shows that the range is over. So 36.</> },
+          parts={[
+            {
+              title: <>The heap file</>,
+              steps: [
+                { do: <>Find the number of blocks.</>, math: r`\frac{60\,000}{20} = 3000` },
+                { do: <>On average you read half of them.</>, math: r`\frac{3000}{2} = 1500` },
+              ],
+              so: <>1,500 reads</>,
+            },
+            {
+              title: <>The sorted file</>,
+              steps: [
+                { do: <>Binary search halves the number of blocks with every read. How often until one is left? Look for the power of 2 that covers 3,000.</>, math: r`2^{11} = 2048 < 3000 \le 4096 = 2^{12}` },
+              ],
+              so: <>12 reads at most</>,
+            },
+            {
+              title: <>The range</>,
+              steps: [
+                { do: <>The 12 reads take you to the first of the 25 blocks. The other 24 stand right behind it.</>, math: r`12 + 24 = 36`, why: <>The last block also holds the first row that’s too large. So you see there that the range is over, and need no further read.</> },
+              ],
+              so: <>36 reads at most</>,
+            },
           ]}
           answer={<>1,500, then 12, then 36.</>}
           check={<>Each read leaves at most half: 1500, 750, 375, 187, 93, 46, 23, 11, 5, 2, 1. That&rsquo;s 11 reads, and the 12th looks at the one block that&rsquo;s left.</>}
@@ -277,10 +341,34 @@ export default function FilesPage() {
             up for every search in the sorted one, and <code>b</code> for moving rows along.)</>}
           read={<>Three totals, each made of three parts.</>}
           plan={<>Take the costs from the table on this page. Changing a block counts as 2.</>}
-          steps={[
-            { why: <>Heap: <code>200 × 2 = 400</code> for the inserts, <code>100 × 500 = 50000</code> for the searches, <code>2 × 1000 = 2000</code> for the scans. Together 52,400.</> },
-            { why: <>Sorted: log₂ of 1,000 is 10, rounded up. Each insert costs <code>10 + 1000</code>, so 202,000 for 200. The searches cost 1,000 and the scans 2,000. Together 205,000.</> },
-            { why: <>Hash: <code>400 + 100 + 2 × 1250 = 3000</code>.</> },
+          parts={[
+            {
+              title: <>The heap file</>,
+              steps: [
+                { do: <><strong>Inserts.</strong> A new row goes into the last block: read it, and write it back. That’s 2 for each insert.</> },
+                { do: <><strong>Searches.</strong> Half of the 1,000 blocks on average.</> },
+                { do: <><strong>Scans.</strong> All 1,000 blocks.</>, math: r`\begin{aligned}\text{inserts:}\quad 200 \cdot 2 &= 400\\ \text{searches:}\quad 100 \cdot 500 &= 50\,000\\ \text{scans:}\quad 2 \cdot 1000 &= 2000\end{aligned}` },
+                { do: <>Add up.</>, math: r`400 + 50\,000 + 2000 = 52\,400` },
+              ],
+              so: <>52,400</>,
+            },
+            {
+              title: <>The sorted file</>,
+              steps: [
+                { do: <>A search takes 10 reads, since <M>{r`2^{10} = 1024`}</M> covers the 1,000 blocks.</> },
+                { do: <>An insert has to find its place (10), and then move the rows behind it along (1,000).</>, math: r`\begin{aligned}\text{inserts:}\quad 200 \cdot 1010 &= 202\,000\\ \text{searches:}\quad 100 \cdot 10 &= 1000\\ \text{scans:}\quad 2 \cdot 1000 &= 2000\end{aligned}` },
+                { do: <>Add up.</>, math: r`202\,000 + 1000 + 2000 = 205\,000` },
+              ],
+              so: <>205,000</>,
+            },
+            {
+              title: <>The hash file</>,
+              steps: [
+                { do: <>An insert reads one bucket and writes it back (2). A search reads one bucket (1). A scan reads all 1,250 buckets, even those that are nearly empty.</>, math: r`\begin{aligned}\text{inserts:}\quad 200 \cdot 2 &= 400\\ \text{searches:}\quad 100 \cdot 1 &= 100\\ \text{scans:}\quad 2 \cdot 1250 &= 2500\end{aligned}` },
+                { do: <>Add up.</>, math: r`400 + 100 + 2500 = 3000` },
+              ],
+              so: <>3,000</>,
+            },
           ]}
           answer={<>Heap 52,400, sorted 205,000, hash 3,000.</>}
           check={<>Take the inserts away and the sorted file needs only 3,000 too. So it isn&rsquo;t a bad file. It&rsquo;s the wrong file for a table that keeps growing.</>}
@@ -328,44 +416,72 @@ export default function FilesPage() {
   );
 }
 
-const codeFiles = `keys = [pow(i, 5, 1_000_003) for i in range(1, 10_501)]   # well mixed, no repeats
-keys, missing = keys[:10_000], keys[10_000:]
-FIT, BUCKETS = 4, 3_000
+const codeFiles = `PER_BLOCK = 4
+BUCKETS = 3000
 
-def blocks(rows):
-    return [rows[i:i + FIT] for i in range(0, len(rows), FIT)] or [[]]
+# well mixed keys without repeats. The last 500 are not stored.
+numbers = [pow(i, 5, 1_000_003) for i in range(1, 10_501)]
+keys = numbers[:10_000]
+missing = numbers[10_000:]
 
-heap, ordered = blocks(keys), blocks(sorted(keys))
-table = [[] for _ in range(BUCKETS)]
-for k in keys:
-    table[k % BUCKETS].append(k)
+def into_blocks(rows):
+    blocks = []
+    for start in range(0, len(rows), PER_BLOCK):
+        blocks.append(rows[start:start + PER_BLOCK])
+    return blocks
 
-def from_the_front(file, k):
-    for reads, block in enumerate(file, 1):
-        if k in block:
+heap_file = into_blocks(keys)
+sorted_file = into_blocks(sorted(keys))
+buckets = [[] for b in range(BUCKETS)]
+for key in keys:
+    buckets[key % BUCKETS].append(key)
+
+def read_from_the_front(blocks, key):
+    reads = 0
+    for block in blocks:
+        reads = reads + 1
+        if key in block:
             break
-    return reads
+    return max(reads, 1)                      # even an empty bucket takes a look
 
-def by_halving(k):
-    lo, hi, reads = 0, len(ordered) - 1, 0
-    while lo <= hi:
-        mid, reads = (lo + hi) // 2, reads + 1
-        if k < ordered[mid][0]:
-            hi = mid - 1
-        elif k > ordered[mid][-1]:
-            lo = mid + 1
+def search_heap(key):
+    return read_from_the_front(heap_file, key)
+
+def search_sorted(key):
+    "look at the middle block, and go on in the half where the key must be"
+    low = 0
+    high = len(sorted_file) - 1
+    reads = 0
+    while low <= high:
+        middle = (low + high) // 2
+        block = sorted_file[middle]
+        reads = reads + 1
+        if key < block[0]:
+            high = middle - 1
+        elif key > block[-1]:
+            low = middle + 1
         else:
-            break
+            break                             # it's in this block, or nowhere
     return reads
 
-print("reads to find a key    average  worst   missing key")
-for name, find in (("heap", lambda k: from_the_front(heap, k)), ("sorted", by_halving),
-                   ("hash", lambda k: from_the_front(blocks(table[k % BUCKETS]), k))):
-    there = [find(k) for k in keys[::4]]                  # every fourth key, to save time
-    gone = [find(k) for k in missing]
-    print(f"{name:20} {sum(there) / len(there):9.1f} {max(there):6} {sum(gone) / len(gone):13.1f}")`;
+def search_hash(key):
+    return read_from_the_front(into_blocks(buckets[key % BUCKETS]), key)
 
-const outFiles = `reads to find a key    average  worst   missing key
-heap                    1250.5   2500        2500.0
-sorted                    10.4     12          10.6
-hash                       1.1      3           1.3`;
+for search in [search_heap, search_sorted, search_hash]:
+    found = [search(key) for key in keys[::4]]        # every fourth key, to save time
+    not_found = [search(key) for key in missing]
+    print(search.__name__)
+    average = round(sum(found) / len(found), 1)
+    print("   a key that's there:", average, "reads on average, at worst", max(found))
+    average = round(sum(not_found) / len(not_found), 1)
+    print("   a key that isn't:  ", average, "reads on average")`;
+
+const outFiles = `search_heap
+   a key that's there: 1250.5 reads on average, at worst 2500
+   a key that isn't:   2500.0 reads on average
+search_sorted
+   a key that's there: 10.4 reads on average, at worst 12
+   a key that isn't:   10.6 reads on average
+search_hash
+   a key that's there: 1.1 reads on average, at worst 3
+   a key that isn't:   1.3 reads on average`;

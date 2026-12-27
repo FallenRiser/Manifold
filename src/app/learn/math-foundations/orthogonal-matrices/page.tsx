@@ -186,8 +186,14 @@ export default function OrthogonalPage() {
             <M>{r`A^\top A\,\mathbf x = A^\top\mathbf b`}</M> shrinks to <M>{r`R\mathbf x = Q^\top\mathbf b`}</M>, and you only solve upwards.
           </li>
         </ul>
+        <p>
+          The matrix from the third example below. The program straightens its three columns one at a time, and writes what it took away into <M>{r`R`}</M>. After that it uses the first two columns for least squares.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeQr} />
         <CodeOutput>{outQr}</CodeOutput>
+        <p>
+          <M>{r`Q`}</M> times 3 has whole numbers, just as in the example. <M>{r`Q^\top Q`}</M> is <M>{r`I`}</M>, so the columns are orthonormal. And the last line is the answer of the fourth example.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -201,9 +207,10 @@ export default function OrthogonalPage() {
           read={<>Coordinates in a new basis. Usually that&rsquo;s a system of two equations.</>}
           plan={<>First see whether the basis is orthonormal. Then the coordinates are dot products.</>}
           steps={[
-            { math: r`\tfrac{9 + 16}{25} = 1, \qquad \tfrac{-12 + 12}{25} = 0`, why: <>Both have length 1, and they&rsquo;re perpendicular.</> },
-            { math: r`c_1 = \tfrac{15 + 40}5 = 11, \qquad c_2 = \tfrac{-20 + 30}5 = 2`, why: <>Each vector dotted with <M>{r`\mathbf x`}</M>.</> },
-            { math: r`11^2 + 2^2 = 125`, why: <>The squared length, from the new coordinates.</> },
+            { do: <>Test whether the two vectors are orthonormal. First their lengths. The squares of the entries must add up to 1.</>, math: r`\begin{aligned}\tfrac{9}{25} + \tfrac{16}{25} &= 1\\ \tfrac{16}{25} + \tfrac{9}{25} &= 1\end{aligned}` },
+            { do: <>Then the angle. The dot product must be 0.</>, math: r`\tfrac35 \cdot \left(-\tfrac45\right) + \tfrac45 \cdot \tfrac35 = -\tfrac{12}{25} + \tfrac{12}{25} = 0` },
+            { do: <>They pass. So each coordinate is one dot product with <M>{r`\mathbf x = (5, 10)`}</M>.</>, math: r`\begin{aligned}c_1 &= \tfrac35 \cdot 5 + \tfrac45 \cdot 10 = 3 + 8 = 11\\ c_2 &= -\tfrac45 \cdot 5 + \tfrac35 \cdot 10 = -4 + 6 = 2\end{aligned}` },
+            { do: <>Square the two coordinates, and add.</>, math: r`11^2 + 2^2 = 121 + 4 = 125` },
           ]}
           answer={<>11, 2 and 125.</>}
           check={<>From the old coordinates: <M>{r`5^2 + 10^2 = 125`}</M>. A turned grid measures the same length.</>}
@@ -218,10 +225,29 @@ export default function OrthogonalPage() {
           given={<><M>{r`A = \tfrac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}`}</M>. Find its determinant, the slope of the line whose points stay where they are, and the image of <M>{r`(7, 1)`}</M>.</>}
           read={<>Columns of length 1 at right angles, so it&rsquo;s a turn or a flip. Which one?</>}
           plan={<>The determinant decides. If it&rsquo;s a flip, solve <M>{r`A\mathbf x = \mathbf x`}</M> for the mirror line.</>}
-          steps={[
-            { math: r`\det A = \tfrac{-9 - 16}{25} = -1`, why: <>A flip. So the <M>{r`\tfrac35`}</M> in the corner isn&rsquo;t the cosine of a turn.</> },
-            { math: r`\tfrac35x + \tfrac45y = x \;\Rightarrow\; y = \tfrac12x`, why: <>The first row of <M>{r`A\mathbf x = \mathbf x`}</M>. The second row says the same.</> },
-            { math: r`A\begin{pmatrix}7\\1\end{pmatrix} = \tfrac15\begin{pmatrix}21 + 4\\28 - 3\end{pmatrix} = \begin{pmatrix}5\\5\end{pmatrix}`, why: <>Multiply as usual.</> },
+          parts={[
+            {
+              title: <>The determinant</>,
+              steps: [
+                { do: <>Take the factor <M>{r`\tfrac15`}</M> into the matrix. The entries are then <M>{r`\tfrac35`}</M>, <M>{r`\tfrac45`}</M>, <M>{r`\tfrac45`}</M> and <M>{r`-\tfrac35`}</M>.</>, math: r`\tfrac35 \cdot \left(-\tfrac35\right) - \tfrac45 \cdot \tfrac45 = -\tfrac{9}{25} - \tfrac{16}{25} = -1`, why: <>The columns have length 1 and stand at right angles, and the determinant is −1. So it’s a flip.</> },
+              ],
+              so: <>−1</>,
+            },
+            {
+              title: <>The line that stays</>,
+              steps: [
+                { do: <>A point stays where it is if <M>{r`A\mathbf x = \mathbf x`}</M>. Write down the first row of that.</>, math: r`\tfrac35x + \tfrac45y = x` },
+                { do: <>Multiply by 5, and solve for <M>{r`y`}</M>.</>, math: r`3x + 4y = 5x \;\Rightarrow\; 4y = 2x \;\Rightarrow\; y = \tfrac12x` },
+              ],
+              so: <>The slope is <M>{r`\tfrac12`}</M>.</>,
+            },
+            {
+              title: <>The image of the point</>,
+              steps: [
+                { do: <>Multiply.</>, math: r`\tfrac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}\begin{pmatrix}7\\1\end{pmatrix} = \tfrac15\begin{pmatrix}21 + 4\\28 - 3\end{pmatrix} = \begin{pmatrix}5\\5\end{pmatrix}` },
+              ],
+              so: <><M>{r`(5, 5)`}</M></>,
+            },
           ]}
           answer={<>−1, the slope <M>{r`\tfrac12`}</M>, and <M>{r`(5, 5)`}</M>.</>}
           check={<>Halfway between a point and its mirror image is a point of the mirror: <M>{r`\tfrac12(12, 6) = (6, 3)`}</M>, and that has the slope <M>{r`\tfrac12`}</M>.</>}
@@ -237,11 +263,37 @@ export default function OrthogonalPage() {
             along the first two directions are taken out? And what is the last column of <M>R</M> in <M>{r`A = QR`}</M>, from top to bottom?</>}
           read={<>The three entries of <M>{r`\mathbf w_3`}</M>. Then the two numbers you multiplied with, and the length of <M>{r`\mathbf w_3`}</M>.</>}
           plan={<>One vector at a time. Every length turns out to be a whole number, so divide as you go.</>}
-          steps={[
-            { math: r`\mathbf q_1 = \tfrac13(1, 2, 2), \qquad \mathbf q_1^\top\mathbf a_2 = \tfrac{3 + 6}3 = 3`, why: <><M>{r`\mathbf a_1`}</M> has the length 3.</> },
-            { math: r`\mathbf w_2 = (3, 3, 0) - 3\mathbf q_1 = (2, 1, -2), \qquad \mathbf q_2 = \tfrac13(2, 1, -2)`, why: <>Perpendicular to <M>{r`\mathbf q_1`}</M>: <M>{r`2 + 2 - 4 = 0`}</M>.</> },
-            { math: r`\mathbf q_1^\top\mathbf a_3 = \tfrac{2 + 2 + 14}3 = 6, \qquad \mathbf q_2^\top\mathbf a_3 = \tfrac{4 + 1 - 14}3 = -3`, why: <>The parts of the third vector.</> },
-            { math: r`\mathbf w_3 = (2, 1, 7) - 6\mathbf q_1 + 3\mathbf q_2 \qquad = (2, 1, 7) - (2, 4, 4) + (2, 1, -2) = (2, -2, 1)`, why: <>Its length is 3, and that&rsquo;s the last number of <M>R</M>.</> },
+          parts={[
+            {
+              title: <>The first direction</>,
+              steps: [
+                { do: <>Find the length of <M>{r`\mathbf a_1 = (1, 2, 2)`}</M>, and divide by it.</>, math: r`\sqrt{1 + 4 + 4} = 3 \;\Rightarrow\; \mathbf q_1 = \tfrac13(1, 2, 2)` },
+              ],
+            },
+            {
+              title: <>The second direction</>,
+              steps: [
+                { do: <>How much of <M>{r`\mathbf a_2 = (3, 3, 0)`}</M> lies along <M>{r`\mathbf q_1`}</M>? That’s their dot product.</>, math: r`\tfrac13(1 \cdot 3 + 2 \cdot 3 + 2 \cdot 0) = \tfrac93 = 3` },
+                { do: <>Take that part away.</>, math: r`(3, 3, 0) - 3 \cdot \tfrac13(1, 2, 2) = (2, 1, -2)` },
+                { do: <>Find the length of what’s left, and divide by it.</>, math: r`\sqrt{4 + 1 + 4} = 3 \;\Rightarrow\; \mathbf q_2 = \tfrac13(2, 1, -2)` },
+              ],
+            },
+            {
+              title: <>What’s left of the third vector</>,
+              steps: [
+                { do: <>How much of <M>{r`\mathbf a_3 = (2, 1, 7)`}</M> lies along each of the two?</>, math: r`\begin{aligned}\mathbf q_1^\top\mathbf a_3 &= \tfrac13(2 + 2 + 14) = 6\\ \mathbf q_2^\top\mathbf a_3 &= \tfrac13(4 + 1 - 14) = -3\end{aligned}` },
+                { do: <>Take away 6 times <M>{r`\mathbf q_1`}</M>.</>, math: r`(2, 1, 7) - \tfrac63(1, 2, 2) = (0, -3, 3)` },
+                { do: <>Take away −3 times <M>{r`\mathbf q_2`}</M>. That means adding it 3 times.</>, math: r`(0, -3, 3) + \tfrac33(2, 1, -2) = (2, -2, 1)` },
+              ],
+              so: <><M>{r`(2, -2, 1)`}</M></>,
+            },
+            {
+              title: <>The last column of R</>,
+              steps: [
+                { do: <>It holds the two numbers that you multiplied with, and below them the length of what was left.</>, math: r`\sqrt{4 + 4 + 1} = 3` },
+              ],
+              so: <><M>{r`(6, -3, 3)`}</M></>,
+            },
           ]}
           answer={<><M>{r`(2, -2, 1)`}</M>, and the column <M>{r`(6, -3, 3)`}</M>.</>}
           check={<>The diagonal of <M>R</M> is 3, 3, 3, so <M>{r`|\det A|`}</M> should be 27. Along the first row of <M>A</M>: <M>{r`1 \cdot 21 - 3 \cdot 12 + 2 \cdot (-6) = -27`}</M>.</>}
@@ -259,9 +311,13 @@ export default function OrthogonalPage() {
           read={<>Three equations, two unknowns, and no exact solution. It&rsquo;s least squares.</>}
           plan={<>You know <M>Q</M> and <M>R</M> from the last example. So solve <M>{r`R\mathbf x = Q^\top\mathbf b`}</M>.</>}
           steps={[
-            { math: r`R = \begin{pmatrix}3&3\\0&3\end{pmatrix}, \qquad Q^\top\mathbf b = \left(\tfrac{9 + 12 + 6}3,\ \tfrac{18 + 6 - 6}3\right) = (9, 6)`, why: <>The first two columns are the same as before.</> },
-            { math: r`3x_2 = 6, \qquad 3x_1 + 3x_2 = 9`, why: <>From the bottom up: <M>{r`x_2 = 2`}</M> and <M>{r`x_1 = 1`}</M>.</> },
-            { math: r`\mathbf b - A\mathbf x = (9, 6, 3) - (7, 8, 2) = (2, -2, 1)`, why: <>The miss. Its length is 3.</> },
+            { do: <>The two columns are the first two vectors of the last example. So you have <M>{r`\mathbf q_1`}</M>, <M>{r`\mathbf q_2`}</M> and <M>{r`R`}</M> already.</>, math: r`R = \begin{pmatrix}3&3\\0&3\end{pmatrix}` },
+            { do: <>Find <M>{r`Q^\top\mathbf b`}</M>. That’s the dot product of <M>{r`\mathbf b = (9, 6, 3)`}</M> with each of the two.</>, math: r`\begin{aligned}\tfrac13(1 \cdot 9 + 2 \cdot 6 + 2 \cdot 3) &= \tfrac{27}{3} = 9\\ \tfrac13(2 \cdot 9 + 1 \cdot 6 - 2 \cdot 3) &= \tfrac{18}{3} = 6\end{aligned}` },
+            { do: <>The best <M>{r`\mathbf x`}</M> solves <M>{r`R\mathbf x = (9, 6)`}</M>. Write that as equations.</>, math: r`\begin{cases}3x_1 + 3x_2 = 9 & \quad(1)\\ 3x_2 = 6 & \quad(2)\end{cases}` },
+            { do: <>(2) gives <M>{r`x_2 = 2`}</M>. Put it into (1).</>, math: r`3x_1 + 6 = 9 \;\Rightarrow\; x_1 = 1` },
+            { do: <>How far does it miss? Find <M>{r`A\mathbf x`}</M> first.</>, math: r`1\,(1, 2, 2) + 2\,(3, 3, 0) = (7, 8, 2)` },
+            { do: <>Take it away from <M>{r`\mathbf b`}</M>.</>, math: r`(9, 6, 3) - (7, 8, 2) = (2, -2, 1)` },
+            { do: <>The length of that is the miss.</>, math: r`\sqrt{4 + 4 + 1} = 3` },
           ]}
           answer={<><M>{r`x_1 = 1`}</M>, <M>{r`x_2 = 2`}</M>, and it misses by 3.</>}
           check={<>The part of <M>{r`\mathbf b`}</M> that <M>A</M> can reach has the squared length <M>{r`9^2 + 6^2 = 117`}</M>, and all of <M>{r`\mathbf b`}</M> has <M>{r`81 + 36 + 9 = 126`}</M>. The rest is{" "}
@@ -308,47 +364,54 @@ export default function OrthogonalPage() {
   );
 }
 
-const codeQr = `def gram_schmidt(A):
-    "A = QR: orthonormal columns, and what was taken out on the way"
-    A = np.array(A, float)
-    n = A.shape[1]
-    Q, R = np.zeros(A.shape), np.zeros((n, n))
-    for j in range(n):
-        w = A[:, j].copy()
-        for i in range(j):
-            R[i, j] = Q[:, i] @ A[:, j]                     # the part along a direction we have
-            w -= R[i, j] * Q[:, i]
-        R[j, j] = np.linalg.norm(w)                         # the length of what's left
-        Q[:, j] = w / R[j, j]
-    return Q, R
+const codeQr = `a1 = np.array([1, 2, 2])
+a2 = np.array([3, 3, 0])
+a3 = np.array([2, 1, 7])
 
-show = lambda M: print(np.round(M, 4) + 0.0, "\\n")
+def length(v):
+    return np.sqrt(v @ v)
 
-A = np.array([[1, 3, 2], [2, 3, 1], [2, 0, 7]])
-Q, R = gram_schmidt(A)
-show(3 * Q)
-show(R)
-show(Q.T @ Q)
-print("det A =", round(np.linalg.det(A), 4), "  product of R's diagonal =", round(np.prod(np.diag(R)), 4), "\\n")
+# first direction
+r11 = length(a1)
+q1 = a1 / r11
 
-# least squares with the first two columns
-Q, R = gram_schmidt(A[:, :2])
+# second: take away the part along q1
+r12 = q1 @ a2
+rest = a2 - r12 * q1
+r22 = length(rest)
+q2 = rest / r22
+
+# third: take away the parts along q1 and q2
+r13 = q1 @ a3
+r23 = q2 @ a3
+rest = a3 - r13 * q1 - r23 * q2
+r33 = length(rest)
+q3 = rest / r33
+
+Q = np.column_stack([q1, q2, q3])
+R = np.array([[r11, r12, r13], [0, r22, r23], [0, 0, r33]])
+print("3Q =")
+print(3 * Q)
+print("R =")
+print(R)
+print("Q^T Q is I:", np.allclose(Q.T @ Q, np.eye(3)))
+print("Q R is A:  ", np.allclose(Q @ R, np.column_stack([a1, a2, a3])))
+
+# least squares with the first two columns: solve R x = Q^T b from the bottom up
 b = np.array([9, 6, 3])
-x = np.linalg.solve(R, Q.T @ b)
-print("x =", x, "  miss =", round(np.linalg.norm(b - A[:, :2] @ x), 4))`;
+x2 = (q2 @ b) / r22
+x1 = (q1 @ b - r12 * x2) / r11
+miss = b - x1 * a1 - x2 * a2
+print("best x:", round(x1, 4), round(x2, 4), "  misses by", round(length(miss), 4))`;
 
-const outQr = `[[ 1.  2.  2.]
+const outQr = `3Q =
+[[ 1.  2.  2.]
  [ 2.  1. -2.]
- [ 2. -2.  1.]] 
-
+ [ 2. -2.  1.]]
+R =
 [[ 3.  3.  6.]
  [ 0.  3. -3.]
- [ 0.  0.  3.]] 
-
-[[1. 0. 0.]
- [0. 1. 0.]
- [0. 0. 1.]] 
-
-det A = -27.0   product of R's diagonal = 27.0 
-
-x = [1. 2.]   miss = 3.0`;
+ [ 0.  0.  3.]]
+Q^T Q is I: True
+Q R is A:   True
+best x: 1.0 2.0   misses by 3.0`;

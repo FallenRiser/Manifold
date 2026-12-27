@@ -123,6 +123,9 @@ export default function StatesPage() {
           waiting.
         </p>
 
+        <p>
+          Here’s the puzzle with the two jugs as a program. A state is a pair: the litres in the small jug and those in the large one. The same search runs twice, and only the order in which it takes the waiting states is different.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeStates} />
         <CodeOutput>{outStates}</CodeOutput>
         <p>
@@ -141,11 +144,24 @@ export default function StatesPage() {
             <GraphDraw g="S>A S>B S>C A>D B>D B>E C>F D>H E>G H>G F>G" at={{ S: [0, 1], A: [1, 0], B: [1, 1], C: [1, 2], D: [2, 0], E: [2, 1], F: [2, 2], H: [3, 0], G: [3.3, 1] }} unit={82} label="a directed graph with the arrows S to A, B and C, A to D, B to D and E, C to F, D to H, and E, H and F to G" accent={PURPLE} /></>}
           read={<>Two traces, four numbers.</>}
           plan={<>Keep the list as a row of letters. New ones go to the back for breadth-first, to the front for depth-first.</>}
-          steps={[
-            { why: <><strong>Breadth-first.</strong> S, then the list is A B C. Take A, add D: B C D. Take B. D is waiting already, so add only E: C D E. Take C, add F: D E F.</> },
-            { why: <>Take D, add H: E F H. Take E, add G: F H G. Then F and H add nothing new, and G is taken. In all S A B C D E F H G, 9 states.</> },
-            { why: <>G was added by E, E by B, B by S. So the path is S B E G, 3 steps.</> },
-            { why: <><strong>Depth-first.</strong> S, list A B C. Take A, put D in front: D B C. Take D: H B C. Take H: G B C. Take G. 5 states, and the path S A D H G has 4 steps.</> },
+          parts={[
+            {
+              title: <>Breadth-first search</>,
+              steps: [
+                { do: <>New states go to the <em>back</em> of the list, and you always take the first one. Write down the list after every step.</>, math: r`\begin{array}{c|l|l} \text{taken} & \text{new} & \text{list afterwards} \\ \hline S & A, B, C & A\;B\;C \\ A & D & B\;C\;D \\ B & E & C\;D\;E \\ C & F & D\;E\;F \\ D & H & E\;F\;H \\ E & G & F\;H\;G \\ F & - & H\;G \\ H & - & G \\ G & \text{the goal} & \end{array}`, why: <>B also has an arrow to D. But D is waiting already, so it isn’t added again.</> },
+                { do: <>Count the first column: 9 states.</> },
+                { do: <>For the path, ask who added each state. G was added by E, E by B, and B by S.</>, math: r`S \to B \to E \to G` },
+              ],
+              so: <>9 states and 3 steps</>,
+            },
+            {
+              title: <>Depth-first search</>,
+              steps: [
+                { do: <>Now new states go to the <em>front</em> of the list.</>, math: r`\begin{array}{c|l|l} \text{taken} & \text{new} & \text{list afterwards} \\ \hline S & A, B, C & A\;B\;C \\ A & D & D\;B\;C \\ D & H & H\;B\;C \\ H & G & G\;B\;C \\ G & \text{the goal} & \end{array}` },
+                { do: <>The path is the way you went: S, A, D, H, G.</> },
+              ],
+              so: <>5 states and 4 steps</>,
+            },
           ]}
           answer={<>9 states and 3 steps, then 5 states and 4 steps.</>}
           check={<>G has three arrows coming in, from E, F and H. The shortest ways to those have 2, 2 and 3 steps, so 3 is the best possible.</>}
@@ -161,11 +177,31 @@ export default function StatesPage() {
           given={<>A jug holds 3 litres, another one 5. You can fill, empty, or pour one into the other until one is empty or the other full. How many states (<M>x</M>, <M>y</M>) with whole litres are there? How many can you reach from (0, 0)? And how many steps do you need, at least, for 4 litres?</>}
           read={<>The puzzle from the start of the page.</>}
           plan={<>Go level by level from (0, 0), and write down only new states.</>}
-          steps={[
-            { math: r`4 \cdot 6 = 24`, why: <>0 to 3 in the first, 0 to 5 in the second.</> },
-            { why: <>Every step leaves at least one jug full or empty. So states with 1 or 2 in the first <em>and</em> 1 to 4 in the second can never appear. Those are 8, and <M>{r`24 - 8 = 16`}</M>.</> },
-            { math: r`(0,0) \to (0,5) \to (3,2) \to (0,2) \to (2,0) \to (2,5) \to (3,4)`, why: <>Fill the 5, pour, empty the 3, pour, fill the 5, pour. That&rsquo;s 6 steps.</> },
-            { why: <>Starting with the 3 instead leads to 4 litres after 8 steps. All other steps go back to states that you&rsquo;ve seen.</> },
+          parts={[
+            {
+              title: <>All states</>,
+              steps: [
+                { do: <>The first jug can hold 0, 1, 2 or 3 litres, and the second 0 to 5.</>, math: r`4 \cdot 6 = 24` },
+              ],
+              so: <>24</>,
+            },
+            {
+              title: <>The reachable ones</>,
+              steps: [
+                { do: <>Look at any step. You fill a jug, empty a jug, or pour until one is empty or the other is full. Afterwards one of the two is always full or empty.</> },
+                { do: <>So states where neither is full or empty can’t come up: 1 or 2 litres in the first, and 1, 2, 3 or 4 in the second.</>, math: r`2 \cdot 4 = 8` },
+                { do: <>Take them away.</>, math: r`24 - 8 = 16`, why: <>The two ways round, filling the large jug first or the small one first, do pass through all 16.</> },
+              ],
+              so: <>16</>,
+            },
+            {
+              title: <>The steps to 4 litres</>,
+              steps: [
+                { do: <>Fill the large jug, and pour from it into the small one. When the small one is full, empty it, and go on.</>, math: r`\begin{aligned}(0, 0) &\to (0, 5) \quad\text{fill the large one}\\ &\to (3, 2) \quad\text{pour}\\ &\to (0, 2) \quad\text{empty the small one}\\ &\to (2, 0) \quad\text{pour}\\ &\to (2, 5) \quad\text{fill the large one}\\ &\to (3, 4) \quad\text{pour}\end{aligned}` },
+                { do: <>Starting with the small jug takes 8 steps. So 6 is the least.</> },
+              ],
+              so: <>6 steps</>,
+            },
           ]}
           answer={<>24 states, 16 reachable, 6 steps.</>}
           check={<>All 16 states with a full or an empty jug do come up, on these two ways round.</>}
@@ -182,10 +218,29 @@ export default function StatesPage() {
             level when it stops?</>}
           read={<>The same tree with two moments for the test.</>}
           plan={<>Write down the sizes of the levels: 1, 3, 9, 27, 81.</>}
-          steps={[
-            { math: r`1 + 3 + 9 + 27 + 81 = 121`, why: <>The goal is the last of its level, so everything is taken before it.</> },
-            { math: r`1 + 3 + 9 + 27 = 40`, why: <>The goal is generated by its parent, and that&rsquo;s the last node at depth 3.</> },
-            { math: r`3^4 = 81`, why: <>By then, the whole last level has been generated.</> },
+          parts={[
+            {
+              title: <>Tested when they’re taken</>,
+              steps: [
+                { do: <>Every level is 3 times as large as the one above.</>, math: r`1, \quad 3, \quad 9, \quad 27, \quad 81` },
+                { do: <>The goal is the very last node of the last level. So all the others are taken before it.</>, math: r`1 + 3 + 9 + 27 + 81 = 121` },
+              ],
+              so: <>121</>,
+            },
+            {
+              title: <>Tested when they’re generated</>,
+              steps: [
+                { do: <>Now the search stops as soon as the goal is written down. Its parent does that, and the parent is the last node of the level with 27.</>, math: r`1 + 3 + 9 + 27 = 40` },
+              ],
+              so: <>40 nodes are expanded</>,
+            },
+            {
+              title: <>Nodes at the goal’s level</>,
+              steps: [
+                { do: <>The goal is the last one, so all the others of that level have been generated too.</>, math: r`3^4 = 81` },
+              ],
+              so: <>81</>,
+            },
           ]}
           answer={<>121, 40 and 81.</>}
           check={<>With the formula: <M>{r`(3^5 - 1)/2 = 121`}</M> and <M>{r`(3^4 - 1)/2 = 40`}</M>.</>}
@@ -201,9 +256,22 @@ export default function StatesPage() {
           given={<>Every node has 10 children. How many nodes are waiting in breadth-first search when it has finished depth 5 and is about to take the first node at depth 6? How many are waiting in depth-first search when it&rsquo;s about to take its first node at depth 6?</>}
           read={<>The memory that each one needs to get to depth 6.</>}
           plan={<>Breadth-first holds a whole level. For depth-first, follow the list down the first branch.</>}
-          steps={[
-            { math: r`10^6 = 1{,}000{,}000`, why: <>All nodes at depth 6 have been generated, and none has been taken.</> },
-            { math: r`1 + 6 \cdot (10 - 1) = 55`, why: <>Six expansions on the way down. Each takes 1 node off the list and adds 10.</> },
+          parts={[
+            {
+              title: <>Breadth-first search</>,
+              steps: [
+                { do: <>When depth 5 is finished, all its children have been generated, and none of them has been taken yet. That’s the whole of depth 6.</>, math: r`10^6 = 1\,000\,000` },
+              ],
+              so: <>1,000,000</>,
+            },
+            {
+              title: <>Depth-first search</>,
+              steps: [
+                { do: <>Start with 1 node in the list. Every step takes one node out and puts its 10 children in. So the list grows by 9.</> },
+                { do: <>To reach depth 6, you expand a node at depth 0, 1, 2, 3, 4 and 5. That’s 6 steps.</>, math: r`1 + 6 \cdot 9 = 55` },
+              ],
+              so: <>55</>,
+            },
           ]}
           answer={<>1,000,000 and 55.</>}
           check={<>Of the 55, 10 are at depth 6, and 9 at each of the depths 1 to 5: <M>{r`10 + 45 = 55`}</M>.</>}
@@ -251,39 +319,62 @@ export default function StatesPage() {
 
 const codeStates = `from collections import deque
 
-A, B = 3, 5                                                   # the sizes of the two jugs
+SMALL = 3                                         # the sizes of the two jugs
+LARGE = 5
 
-def neighbours(state):
-    x, y = state
-    pour_ab, pour_ba = min(x, B - y), min(y, A - x)
-    return [(x - pour_ab, y + pour_ab), (x + pour_ba, y - pour_ba), (0, y), (x, 0), (x, B), (A, y)]
+def next_states(state):
+    small, large = state
+    results = []
+    # pour the small one into the large one, until one is empty or the other full
+    amount = min(small, LARGE - large)
+    results.append((small - amount, large + amount))
+    # the other way round
+    amount = min(large, SMALL - small)
+    results.append((small + amount, large - amount))
+    results.append((0, large))                    # empty one of them
+    results.append((small, 0))
+    results.append((small, LARGE))                # fill one of them
+    results.append((SMALL, large))
+    return results
 
-def search(start, is_goal, oldest_first):
-    waiting, came_from, taken = deque([start]), {start: None}, 0
+def search(goal, oldest_first):
+    "find a state with this many litres in one of the jugs"
+    start = (0, 0)
+    waiting = deque([start])
+    came_from = {start: None}                     # every state seen, and where from
+    taken = 0
     while waiting:
-        state = waiting.popleft() if oldest_first else waiting.pop()
-        taken += 1
-        if is_goal(state):
-            path = [state]
-            while came_from[path[-1]] is not None:
-                path.append(came_from[path[-1]])
-            return path[::-1], taken
-        for new in neighbours(state):
-            if new not in came_from:                          # never add a state twice
+        if oldest_first:
+            state = waiting.popleft()
+        else:
+            state = waiting.pop()
+        taken = taken + 1
+        if goal in state:
+            way = []                              # walk back to the start
+            while state is not None:
+                way.append(state)
+                state = came_from[state]
+            way.reverse()
+            return way, taken
+        for new in next_states(state):
+            if new not in came_from:              # never add a state twice
                 came_from[new] = state
                 waiting.append(new)
     return None, taken
 
-for name, oldest in (("breadth-first", True), ("depth-first", False)):
-    path, taken = search((0, 0), lambda s: 4 in s, oldest)
-    print(f"{name}: {len(path) - 1} steps, {taken} states taken")
-    print("  ", " ".join(f"{x}|{y}" for x, y in path))
+way, taken = search(4, oldest_first=True)
+print("breadth-first:", len(way) - 1, "steps,", taken, "states taken")
+print("  ", way)
+way, taken = search(4, oldest_first=False)
+print("depth-first:  ", len(way) - 1, "steps,", taken, "states taken")
+print("  ", way)
 
-path, reachable = search((0, 0), lambda s: False, True)
-print("states you can reach:", reachable, "of", (A + 1) * (B + 1))`;
+# there are never 9 litres in a jug, so this looks at everything
+way, taken = search(9, oldest_first=True)
+print("states you can reach:", taken, "of", (SMALL + 1) * (LARGE + 1))`;
 
 const outStates = `breadth-first: 6 steps, 13 states taken
-   0|0 0|5 3|2 0|2 2|0 2|5 3|4
-depth-first: 8 steps, 10 states taken
-   0|0 3|0 0|3 3|3 1|5 1|0 0|1 3|1 0|4
+   [(0, 0), (0, 5), (3, 2), (0, 2), (2, 0), (2, 5), (3, 4)]
+depth-first:   8 steps, 10 states taken
+   [(0, 0), (3, 0), (0, 3), (3, 3), (1, 5), (1, 0), (0, 1), (3, 1), (0, 4)]
 states you can reach: 16 of 24`;

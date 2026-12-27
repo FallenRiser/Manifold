@@ -12,6 +12,7 @@ import CoverageLab from "@/components/labs/CoverageLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { INTERVAL_PROBLEMS } from "@/content/inference/intervals";
 
+const r = String.raw;
 export const metadata = {
   title: "What 95% means — Manifold",
   description:
@@ -244,18 +245,10 @@ export default function What95MeansPage() {
           plan={<>Estimate <M>p</M> by <M>{String.raw`\hat p`}</M>, plug it into the standard error, and reach 1.96
             standard errors each way.</>}
           steps={[
-            {
-              math: String.raw`\hat p = \frac{412}{500} = 0.824`,
-              why: <>The score.</>,
-            },
-            {
-              math: String.raw`\text{SE} = \sqrt{\frac{0.824 \times 0.176}{500}} = 0.0170`,
-              why: <>The plug-in standard error.</>,
-            },
-            {
-              math: String.raw`0.824 \pm 1.96 \times 0.0170 = 0.824 \pm 0.0334`,
-              why: <>The 95% multiplier.</>,
-            },
+            { do: <>Find the observed accuracy.</>, math: r`\hat p = \frac{412}{500} = 0.824` },
+            { do: <>Its standard error:</>, math: r`\text{SE} = \sqrt{\frac{0.824 \cdot 0.176}{500}} = 0.01703` },
+            { do: <>For 95%, go 1.96 standard errors to both sides.</>, math: r`1.96 \cdot 0.01703 = 0.0334` },
+            { do: <>Take it away, and add it.</>, math: r`0.824 - 0.0334 = 0.7906, \qquad 0.824 + 0.0334 = 0.8574` },
           ]}
           answer={<>The true accuracy lies between 0.7906 and 0.8574, with 95% confidence.</>}
           check={<>The cell printed the same interval. Using the true <M>{String.raw`\sigma`}</M>, which only the world
@@ -275,14 +268,22 @@ export default function What95MeansPage() {
           plan={<>Solve <M>{String.raw`1.96\sqrt{p(1-p)/n} \le 0.01`}</M> for <M>n</M>, once with{" "}
             <M>{String.raw`p = 0.84`}</M> and once with the largest possible <M>{String.raw`p(1-p)`}</M>, which is{" "}
             <M>{String.raw`\tfrac14`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`n \ge \frac{1.96^2 \times 0.84 \times 0.16}{0.01^2} = 5163.1 \to 5164`,
-              why: <>Round up: 5,163 cases would fall just short.</>,
+              title: <>If the accuracy is about 0.84</>,
+              steps: [
+                { do: <>The half-width should be at most 0.01.</>, math: r`1.96\sqrt{\frac{0.84 \cdot 0.16}{n}} \le 0.01` },
+                { do: <>Square both sides, and solve for <M>{r`n`}</M>.</>, math: r`n \ge \frac{1.96^2 \cdot 0.84 \cdot 0.16}{0.01^2} = 5163.1` },
+                { do: <>Round up.</> },
+              ],
+              so: <>5,164 cases</>,
             },
             {
-              math: String.raw`n \ge \frac{1.96^2 \times 0.25}{0.01^2} = 9604`,
-              why: <>The worst case, <M>{String.raw`p = \tfrac12`}</M>.</>,
+              title: <>Whatever the accuracy is</>,
+              steps: [
+                { do: <><M>{r`p(1 - p)`}</M> is largest at <M>{r`p = \tfrac12`}</M>, where it’s <M>{r`\tfrac14`}</M>. Use that for the worst case.</>, math: r`n \ge \frac{1.96^2 \cdot 0.25}{0.01^2} = 9604` },
+              ],
+              so: <>9,604 cases</>,
             },
           ]}
           answer={<>5,164 test cases if the accuracy is near 0.84; 9,604 guarantee ±0.01 for any accuracy.</>}
@@ -305,14 +306,27 @@ export default function What95MeansPage() {
             independent.</>}
           plan={<>The number of misses is binomial with <M>{String.raw`n = 20`}</M>, <M>{String.raw`p = 0.05`}</M>.
             &ldquo;None miss&rdquo; is all twenty covering.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\mathbb E[\text{misses}] = 20 \times 0.05 = 1`,
-              why: <>Expected count.</>,
+              title: <>The expected number of misses</>,
+              steps: [
+                { do: <>Each interval misses with chance 0.05, and there are 20.</>, math: r`20 \cdot 0.05 = 1` },
+              ],
+              so: <>1</>,
             },
             {
-              math: String.raw`P(\text{none}) = 0.95^{20} = 0.3585, \qquad P(\text{at least one}) = 1 - 0.3585 = 0.6415`,
-              why: <>All twenty must cover; the complement is at least one miss.</>,
+              title: <>None misses</>,
+              steps: [
+                { do: <>All twenty have to cover, each with chance 0.95. They’re independent, so multiply.</>, math: r`0.95^{20} = 0.3585` },
+              ],
+              so: <>0.3585</>,
+            },
+            {
+              title: <>At least one misses</>,
+              steps: [
+                { do: <>That’s the opposite.</>, math: r`1 - 0.3585 = 0.6415` },
+              ],
+              so: <>0.6415</>,
             },
           ]}
           answer={<>One miss is expected. All twenty cover with probability 0.3585, and at least one misses with
@@ -335,14 +349,22 @@ export default function What95MeansPage() {
             interval.</>}
           plan={<>Lower bound <M>{String.raw`\hat p - 1.645\,\text{SE}`}</M>. Then solve{" "}
             <M>{String.raw`1.645\sqrt{0.824 \times 0.176/n} \le 0.824 - 0.80`}</M> for <M>n</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`0.824 - 1.645 \times 0.01703 = 0.7960 < 0.80`,
-              why: <>The bound falls just short.</>,
+              title: <>Does it clear the bar?</>,
+              steps: [
+                { do: <>Only the lower side matters, so all of the 5% goes there. The multiplier is 1.645.</> },
+                { do: <>The accuracy is 0.824, and its standard error 0.01703.</>, math: r`0.824 - 1.645 \cdot 0.01703 = 0.7960` },
+              ],
+              so: <>No. 0.7960 is just below 0.80.</>,
             },
             {
-              math: String.raw`n \ge \frac{1.645^2 \times 0.824 \times 0.176}{0.024^2} = 681.3 \to 682`,
-              why: <>Round up.</>,
+              title: <>How many cases would do?</>,
+              steps: [
+                { do: <>The lower bound may be <M>{r`0.824 - 0.80 = 0.024`}</M> below the score.</>, math: r`1.645\sqrt{\frac{0.824 \cdot 0.176}{n}} \le 0.024` },
+                { do: <>Square, and solve for <M>{r`n`}</M>.</>, math: r`n \ge \frac{1.645^2 \cdot 0.824 \cdot 0.176}{0.024^2} = 681.3` },
+              ],
+              so: <>682 cases</>,
             },
           ]}
           answer={<>The lower bound is 0.7960, so the model does not clear 0.80 on 500 cases. At the same score, 682 cases

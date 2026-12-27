@@ -12,6 +12,7 @@ import ChiSquareLab from "@/components/labs/ChiSquareLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { CHISQ_PROBLEMS } from "@/content/inference/chisq";
 
+const r = String.raw;
 export const metadata = {
   title: "The chi-squared distribution — Manifold",
   description:
@@ -250,18 +251,23 @@ export default function ChiSquaredPage() {
           plan={<>Divide each error by its standard deviation, 2. Then <M>{String.raw`S/4`}</M> is a sum of three squared
             standard normals, which is <M>{String.raw`\chi^2_3`}</M>, and every question about <M>S</M> becomes one about{" "}
             <M>{String.raw`S/4`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\frac{S}{4} = \sum_{i=1}^{3}\left(\frac{e_i}{2}\right)^2 \sim \chi^2_3`,
-              why: <>Each <M>{String.raw`e_i/2`}</M> is standard normal.</>,
+              title: <>The probability</>,
+              steps: [
+                { do: <>The chi-squared table is about <em>standard</em> normals, with variance 1. These errors have the variance 4, so the standard deviation 2. Divide each by 2 before you square it.</>, math: r`\left(\frac{e_1}{2}\right)^2 + \left(\frac{e_2}{2}\right)^2 + \left(\frac{e_3}{2}\right)^2 = \frac S4` },
+                { do: <>So <M>{r`\tfrac S4`}</M> is a sum of three squared standard normals: <M>{r`\chi^2_3`}</M>. Divide the 31.26 by 4 as well.</>, math: r`P(S > 31.26) = P\left(\chi^2_3 > \frac{31.26}{4}\right) = P(\chi^2_3 > 7.815)` },
+                { do: <>7.815 is the 95% point in the table for 3 degrees of freedom.</> },
+              ],
+              so: <>0.05</>,
             },
             {
-              math: String.raw`P(S > 31.26) = P\big(\chi^2_3 > 7.815\big) = 0.05`,
-              why: <>7.815 is the table&rsquo;s 95% point for <M>{String.raw`k = 3`}</M>.</>,
-            },
-            {
-              math: String.raw`\mathbb E S = 4 \times 3 = 12, \qquad \operatorname{Var} S = 4^2 \times 2 \times 3 = 96`,
-              why: <>Scaling by 4 multiplies the mean by 4 and the variance by 16.</>,
+              title: <>Mean and variance</>,
+              steps: [
+                { do: <><M>{r`\chi^2_3`}</M> has the mean 3 and the variance <M>{r`2 \cdot 3 = 6`}</M>. And <M>{r`S`}</M> is 4 times as large.</>, math: r`4 \cdot 3 = 12` },
+                { do: <>In the variance, a factor counts squared.</>, math: r`4^2 \cdot 6 = 96` },
+              ],
+              so: <>12 and 96</>,
             },
           ]}
           answer={<><M>{String.raw`P(S > 31.26) = 0.05`}</M>; <M>S</M> has mean 12 and variance 96.</>}
@@ -285,18 +291,10 @@ export default function ChiSquaredPage() {
           plan={<>With <M>{String.raw`n = 5`}</M>, <M>{String.raw`4s^2/\sigma^2 \sim \chi^2_4`}</M>. Its 2.5% and 97.5% points
             are 0.484 and 11.143. Solve for <M>{String.raw`\sigma^2`}</M>, then take square roots, which keep the order.</>}
           steps={[
-            {
-              math: String.raw`0.484 \le \frac{4 \times 0.006^2}{\sigma^2} \le 11.143`,
-              why: <>The middle 95% of <M>{String.raw`\chi^2_4`}</M>.</>,
-            },
-            {
-              math: String.raw`\frac{4 \times 0.000036}{11.143} \le \sigma^2 \le \frac{4 \times 0.000036}{0.484}`,
-              why: <>Turn each inequality around; the larger point gives the lower end.</>,
-            },
-            {
-              math: String.raw`0.006\sqrt{\tfrac{4}{11.143}} = 0.0036 \;\le\; \sigma \;\le\; 0.006\sqrt{\tfrac{4}{0.484}} = 0.0172`,
-              why: <>Square roots.</>,
-            },
+            { do: <>With five normal values, <M>{r`\tfrac{4s^2}{\sigma^2}`}</M> follows <M>{r`\chi^2_4`}</M>. In 95% of cases it lies between the two points from the table.</>, math: r`0.484 \le \frac{4 \cdot 0.006^2}{\sigma^2} \le 11.143` },
+            { do: <>Solve the right half for <M>{r`\sigma^2`}</M>. It gives the lower end.</>, math: r`\sigma^2 \ge \frac{4 \cdot 0.006^2}{11.143}` },
+            { do: <>Take the root.</>, math: r`\sigma \ge 0.006\sqrt{\frac{4}{11.143}} = 0.0036` },
+            { do: <>Solve the left half in the same way. It gives the upper end.</>, math: r`\sigma \le 0.006\sqrt{\frac{4}{0.484}} = 0.0172`, why: <>The upper end is almost five times the lower one. Five values say very little about a spread.</> },
           ]}
           answer={<>The true seed-to-seed standard deviation is between 0.0036 and 0.0172, with 95% confidence.</>}
           check={<>The interval runs from 0.6 to 2.9 times <M>s</M>, a factor of almost five from end to end. Problem 7
@@ -321,18 +319,10 @@ export default function ChiSquaredPage() {
             <M>{String.raw`24s^2/16`}</M> is <M>{String.raw`\chi^2_{24}`}</M>. Compare it with the table, then get its
             exact upper tail.</>}
           steps={[
-            {
-              math: String.raw`\frac{(n-1)s^2}{\sigma_0^2} = \frac{24 \times 5.2^2}{4^2} = \frac{24 \times 27.04}{16} = 40.56`,
-              why: <>The statistic.</>,
-            },
-            {
-              math: String.raw`40.56 > \chi^2_{24,\,0.975} = 39.364`,
-              why: <>Beyond even the 97.5% point.</>,
-            },
-            {
-              math: String.raw`P\big(\chi^2_{24} \ge 40.56\big) = 0.0186`,
-              why: <>The exact upper tail, from a computer.</>,
-            },
+            { do: <>Suppose nothing has changed, so <M>{r`\sigma`}</M> is still 4. Then this number follows <M>{r`\chi^2`}</M> with <M>{r`25 - 1 = 24`}</M> degrees of freedom:</>, math: r`\frac{(n - 1)s^2}{\sigma^2} = \frac{24 \cdot 5.2^2}{4^2}` },
+            { do: <>Work it out.</>, math: r`\frac{24 \cdot 27.04}{16} = 40.56` },
+            { do: <>Compare it with the table. The 97.5% point is 39.364.</>, math: r`40.56 > 39.364` },
+            { do: <>The exact chance of getting this much or more:</>, math: r`P(\chi^2_{24} \ge 40.56) = 0.0186`, why: <>That’s 1.86%. Rather surprising, if nothing had changed.</> },
           ]}
           answer={<>The statistic is 40.56; a spread at least this large would occur 1.86% of the time if nothing had
             changed.</>}
@@ -355,14 +345,22 @@ export default function ChiSquaredPage() {
           plan={<><M>{String.raw`50 \cdot \text{MSE}/9 = \sum (e_i/3)^2 \sim \chi^2_{50}`}</M>: no mean is estimated, so
             all 50 degrees of freedom remain. Scale the table&rsquo;s points by <M>{String.raw`9/50`}</M>. For the
             approximation, the MSE has mean 9 and standard deviation <M>{String.raw`9\sqrt{2/50} = 1.8`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\frac{9 \times 32.357}{50} = 5.824, \qquad \frac{9 \times 71.420}{50} = 12.856`,
-              why: <>The exact middle 95%, from the <M>{String.raw`\chi^2_{50}`}</M> row.</>,
+              title: <>Exactly</>,
+              steps: [
+                { do: <>Divide each error by its standard deviation, 3, and square. The sum of 50 of these follows <M>{r`\chi^2_{50}`}</M>.</>, math: r`\frac{50 \cdot \text{MSE}}{9} \sim \chi^2_{50}`, why: <>No mean is estimated here, so all 50 are free.</> },
+                { do: <>The middle 95% of <M>{r`\chi^2_{50}`}</M> runs from 32.357 to 71.420. Multiply by 9 and divide by 50.</>, math: r`\frac{9 \cdot 32.357}{50} = 5.824, \qquad \frac{9 \cdot 71.420}{50} = 12.856` },
+              ],
+              so: <>From 5.824 to 12.856</>,
             },
             {
-              math: String.raw`9 \pm 1.96 \times 1.8 = 5.472\ \text{to}\ 12.528`,
-              why: <>The normal approximation.</>,
+              title: <>With the normal curve</>,
+              steps: [
+                { do: <>The MSE has the mean 9. Its standard deviation is</>, math: r`9\sqrt{\frac{2}{50}} = 1.8` },
+                { do: <>Go 1.96 of them to both sides.</>, math: r`9 - 1.96 \cdot 1.8 = 5.472, \qquad 9 + 1.96 \cdot 1.8 = 12.528` },
+              ],
+              so: <>From 5.472 to 12.528. Both ends are a bit too low, because the true curve leans to the right.</>,
             },
           ]}
           answer={<>The test MSE falls between 5.824 and 12.856 in 95% of test sets of 50; the normal approximation gives

@@ -134,9 +134,11 @@ export default function MergeSortPage() {
           read={<>The exact number for these two lists.</>}
           plan={<>Don&rsquo;t step through it. Find which list runs out first, and what&rsquo;s left in the other.</>}
           steps={[
-            { why: <>The largest numbers are 20 and 10. The list ending in 10 runs out first.</> },
-            { why: <>Still waiting at that moment: the items above 10, which are 11 and 20. They&rsquo;re copied for nothing.</> },
-            { math: r`4 + 5 - 2 = 7`, why: <>Each of the other seven took one comparison.</> },
+            { do: <>A join compares the two front items, and moves the smaller one out. So every comparison moves one item.</> },
+            { do: <>It stops as soon as one list is empty. The rest of the other is copied without comparing.</> },
+            { do: <>Which list runs out first? Their last items are 20 and 10. The second list is done once the 10 has moved out.</> },
+            { do: <>What’s still in the first list then? Everything above 10: 11 and 20.</> },
+            { do: <>All other items cost one comparison each.</>, math: r`(4 + 5) - 2 = 7` },
           ]}
           answer={<>7.</>}
           check={<>Step through it: 1, 3, 4, 5, 8, 9, 10 leave one by one, seven comparisons. It&rsquo;s also between the limits, 4 and 8.</>}
@@ -151,9 +153,22 @@ export default function MergeSortPage() {
           given={<>Merge sort runs on 6 items, splitting them 3 and 3, and each 3 into 1 and 2. What are the most and the fewest comparisons it can make?</>}
           read={<>Exact numbers. <M>{r`6\log_2 6 \approx 15.5`}</M> isn&rsquo;t one, and it isn&rsquo;t even close.</>}
           plan={<>Work up from the smallest pieces. A join of <M>n</M> costs <M>{r`n - 1`}</M> at most, and the shorter half at least.</>}
-          steps={[
-            { math: r`\text{three items: most } 1 + 2 = 3, \qquad \text{fewest } 1 + 1 = 2`, why: <>Joining the pair costs 1. Then a join of 1 and 2.</> },
-            { math: r`\text{six items: most } 3 + 3 + 5 = 11, \qquad \text{fewest } 2 + 2 + 3 = 7`, why: <>Both halves, and then a join of 3 and 3.</> },
+          parts={[
+            {
+              title: <>The most</>,
+              steps: [
+                { do: <>Six items are split into 3 and 3, and each 3 into 1 and 2, and the 2 into 1 and 1. Go back up from the smallest pieces.</> },
+                { do: <>Joining <M>{r`n`}</M> items takes <M>{r`n - 1`}</M> comparisons at most, since the last item has nothing left to be compared with.</>, math: r`\begin{aligned}\text{2 items:}&\quad 1\\ \text{3 items:}&\quad 1 + 2 = 3\\ \text{6 items:}&\quad 3 + 3 + 5 = 11\end{aligned}`, why: <>The last line adds both halves (3 each) and the final join (5).</> },
+              ],
+              so: <>11</>,
+            },
+            {
+              title: <>The fewest</>,
+              steps: [
+                { do: <>A join is cheapest if one list runs out at once. That takes as many comparisons as the shorter list has items.</>, math: r`\begin{aligned}\text{2 items:}&\quad 1\\ \text{3 items:}&\quad 1 + 1 = 2\\ \text{6 items:}&\quad 2 + 2 + 3 = 7\end{aligned}` },
+              ],
+              so: <>7</>,
+            },
           ]}
           answer={<>11 at most and 7 at least.</>}
           check={<>Both can happen. 1 2 3 4 5 6 takes 7. And 3 1 5 4 2 6 takes 11, because in each of its joins the two largest items come from different sides.</>}
@@ -169,10 +184,10 @@ export default function MergeSortPage() {
           read={<>It&rsquo;s merge sort, returning the sorted list and a number. Only the number is printed.</>}
           plan={<>The line <code>c += len(a)</code> runs when an item of the second half goes first. It adds how many items of the first half it overtakes.</>}
           steps={[
-            { why: <>Every overtaken item is bigger and stood in front. So <code>c</code> counts the inverted pairs, and you can count them straight from the
-              list.</> },
-            { math: r`\underbrace{3}_{4} + \underbrace{0}_{1} + \underbrace{2}_{5} + \underbrace{0}_{2} + \underbrace{1}_{6} = 6`, why: <>For each item, the smaller ones that come later: 1, 2, 3 after the 4; 2, 3 after the 5; 3
-              after the 6.</> },
+            { do: <>It’s merge sort with an extra number <code>c</code>. Look at the line that raises it.</>, why: <><Snippet>{"c += len(a)        # an item of the back half goes first"}</Snippet></> },
+            { do: <>At that moment, all items left in <code>a</code> are larger than the one that goes first, and they stood in front of it. So <code>c</code> counts pairs in which the larger number stands first.</> },
+            { do: <>Count these pairs in the list itself: for each number, how many smaller ones come later?</>, math: r`\begin{array}{c|cccccc} \text{number} & 4 & 1 & 5 & 2 & 6 & 3 \\ \hline \text{smaller ones later} & 3 & 0 & 2 & 0 & 1 & 0 \end{array}`, why: <>For the 4 that’s 1, 2 and 3. For the 5 it’s 2 and 3. For the 6 it’s 3.</> },
+            { do: <>Add them up.</>, math: r`3 + 0 + 2 + 0 + 1 + 0 = 6` },
           ]}
           answer={<>6.</>}
           check={<>By halves: 4 1 5 has one pair, 2 6 3 has one. Joining 1 4 5 with 2 3 6, the 2 overtakes two and the 3 overtakes two. That&rsquo;s{" "}
@@ -189,11 +204,23 @@ export default function MergeSortPage() {
             up with one file? What does it cost to join them in the order given, left to right?</>}
           read={<>Every join costs the size of its result.</>}
           plan={<>Rows that are joined early get copied again and again. So let the small files go first.</>}
-          steps={[
-            { math: r`15 + 25 = 40, \quad 30 + 40 = 70, \quad 40 + 60 = 100, \quad 70 + 100 = 170`, why: <>Each time the two smallest that are left. After the first join the
-              sizes are 30, 40, 40, 60.</> },
-            { math: r`40 + 70 + 100 + 170 = 380`, why: <>The total copied.</> },
-            { math: r`65 + 125 + 155 + 170 = 515`, why: <>Left to right: the running total is copied every time.</> },
+          parts={[
+            {
+              title: <>The cheapest way</>,
+              steps: [
+                { do: <>Rows that are joined early get copied again in every later join. So let the small files go first: always join the two smallest.</>, math: r`\begin{aligned}15 + 25 &= 40 \quad\text{left: } 30, 40, 40, 60\\ 30 + 40 &= 70 \quad\text{left: } 40, 60, 70\\ 40 + 60 &= 100 \quad\text{left: } 70, 100\\ 70 + 100 &= 170\end{aligned}` },
+                { do: <>Every join copies as many rows as its result has. Add the results.</>, math: r`40 + 70 + 100 + 170 = 380` },
+              ],
+              so: <>380 rows</>,
+            },
+            {
+              title: <>From left to right</>,
+              steps: [
+                { do: <>Now the first result gets copied again and again.</>, math: r`\begin{aligned}40 + 25 &= 65\\ 65 + 60 &= 125\\ 125 + 30 &= 155\\ 155 + 15 &= 170\end{aligned}` },
+                { do: <>Add the results.</>, math: r`65 + 125 + 155 + 170 = 515` },
+              ],
+              so: <>515 rows</>,
+            },
           ]}
           answer={<>380 at best, 515 left to right.</>}
           check={<>Count by file: 15 and 25 are copied three times, the others twice. <M>{r`3 \times 40 + 2 \times 130 = 380`}</M>.</>}

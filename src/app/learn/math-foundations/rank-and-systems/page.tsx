@@ -139,8 +139,14 @@ export default function SystemsPage() {
           weights fit equally well. That&rsquo;s why such weights are so unstable, and why{" "}
           <Link href="/learn/regularized-regression" style={link}>ridge regression</Link> adds something to the diagonal.
         </p>
+        <p>
+          The rank test, as a program. It compares the rank of <M>{r`A`}</M> with the rank of <M>{r`A`}</M> and <M>{r`\mathbf b`}</M> together, and with the number of unknowns.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeSys} />
         <CodeOutput>{outSys}</CodeOutput>
+        <p>
+          The first two lines are the second example below: with <M>{r`k = 1`}</M> it works, and with <M>{r`k = 3`}</M> it doesn’t. The four points don’t lie on one line, so the program finds the line that misses them by least.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -153,9 +159,11 @@ export default function SystemsPage() {
           read={<>Both lines must be the same one.</>}
           plan={<>One elimination step leaves a single row to discuss.</>}
           steps={[
-            { math: r`(0,\ a - 4 \mid b - 6)`, why: <>Second row minus twice the first.</> },
-            { math: r`a \ne 4: \text{ one solution}`, why: <>There&rsquo;s a pivot, whatever <M>b</M> is.</> },
-            { math: r`a = 4, \; b \ne 6: \text{ none}, \qquad a = 4, \; b = 6: \text{ infinitely many}`, why: <>Without the pivot, the right side decides.</> },
+            { do: <>Write the system down.</>, math: r`\begin{cases}x + 2y = 3 & \quad(1)\\ 2x + ay = b & \quad(2)\end{cases}` },
+            { do: <>Clear the <M>{r`x`}</M> from (2): subtract (1) twice.</>, math: r`\begin{aligned}(2x + ay) - 2(x + 2y) &= b - 2 \cdot 3\\ (a - 4)\,y &= b - 6\end{aligned}` },
+            { do: <><strong>If <M>{r`a`}</M> isn’t 4,</strong> you can divide by <M>{r`a - 4`}</M>. Then <M>{r`y`}</M> is fixed, and <M>{r`x`}</M> too. So there’s exactly one solution.</> },
+            { do: <><strong>If <M>{r`a`}</M> is 4,</strong> the left side is 0, and the equation says</>, math: r`0 = b - 6` },
+            { do: <>For <M>{r`b \ne 6`}</M> that’s false, so there’s no solution. For <M>{r`b = 6`}</M> it says <M>{r`0 = 0`}</M>. Then only equation (1) is left for two unknowns, and there are infinitely many solutions.</> },
           ]}
           answer={<><M>{r`a = 4`}</M> and <M>{r`b = 6`}</M>.</>}
           check={<>Then the second equation is twice the first.</>}
@@ -171,9 +179,11 @@ export default function SystemsPage() {
           read={<>The letter is only on the right, so the pivots don&rsquo;t depend on it.</>}
           plan={<>Eliminate and see which condition remains.</>}
           steps={[
-            { math: r`(0, 1, 3 \mid k - 1), \qquad (0, 3, 9 \mid k^2 - 1)`, why: <>First column cleared.</> },
-            { math: r`(0, 0, 0 \mid k^2 - 1 - 3(k - 1))`, why: <>Second column cleared. The rank of <M>A</M> is 2.</> },
-            { math: r`k^2 - 3k + 2 = (k - 1)(k - 2) = 0`, why: <>The right side must be 0 as well.</> },
+            { do: <>Write the system down.</>, math: r`\begin{cases}x + y + z = 1 & \quad(1)\\ x + 2y + 4z = k & \quad(2)\\ x + 4y + 10z = k^2 & \quad(3)\end{cases}` },
+            { do: <>Clear the <M>{r`x`}</M>: subtract (1) from (2), and from (3).</>, math: r`\begin{aligned}y + 3z &= k - 1\\ 3y + 9z &= k^2 - 1\end{aligned}` },
+            { do: <>Clear the <M>{r`y`}</M>: subtract the first of these three times from the second.</>, math: r`\begin{aligned}(3y + 9z) - 3(y + 3z) &= (k^2 - 1) - 3(k - 1)\\ 0 &= k^2 - 3k + 2\end{aligned}` },
+            { do: <>On the left nothing is left. So the right side must be 0 as well, or there’s no solution. Factor it.</>, math: r`k^2 - 3k + 2 = (k - 1)(k - 2) = 0` },
+            { do: <>That happens for two values.</>, math: r`k = 1 \qquad\text{or}\qquad k = 2` },
           ]}
           answer={<><M>{r`k = 1`}</M> and <M>{r`k = 2`}</M>, and then infinitely many.</>}
           check={<>There can&rsquo;t be a single <M>k</M> with exactly one solution: the rank is 2, with three unknowns.</>}
@@ -189,10 +199,33 @@ export default function SystemsPage() {
             <M>{r`z = 1`}</M> (its <M>x</M> and <M>y</M>).</>}
           read={<>Two equations and three unknowns: a line of solutions.</>}
           plan={<>Solve twice: once with the real right side, and once with zeros.</>}
-          steps={[
-            { math: r`y + 2z = 8, \qquad x - z = -2`, why: <>Reduced form.</> },
-            { math: r`z = 0: \; (-2, 8, 0)`, why: <>One solution.</> },
-            { math: r`y + 2z = 0, \; x - z = 0, \; z = 1: \; (1, -2, 1)`, why: <>The null vector, with zeros on the right.</> },
+          parts={[
+            {
+              title: <>One solution</>,
+              steps: [
+                { do: <>Write the system down.</>, math: r`\begin{cases}x + y + z = 6 & \quad(1)\\ x + 2y + 3z = 14 & \quad(2)\end{cases}` },
+                { do: <>Subtract (1) from (2).</>, math: r`y + 2z = 8` },
+                { do: <>The question wants the solution with <M>{r`z = 0`}</M>.</>, math: r`y + 0 = 8 \;\Rightarrow\; y = 8` },
+                { do: <>Put both into (1).</>, math: r`x + 8 + 0 = 6 \;\Rightarrow\; x = -2` },
+              ],
+              so: <><M>{r`(-2, 8, 0)`}</M></>,
+            },
+            {
+              title: <>The null vector</>,
+              steps: [
+                { do: <>Now solve the same system with zeros on the right.</>, math: r`\begin{cases}x + y + z = 0 & \quad(1)\\ x + 2y + 3z = 0 & \quad(2)\end{cases}` },
+                { do: <>Subtract (1) from (2) again.</>, math: r`y + 2z = 0` },
+                { do: <>Take <M>{r`z = 1`}</M>.</>, math: r`y + 2 = 0 \;\Rightarrow\; y = -2` },
+                { do: <>Put both into (1).</>, math: r`x - 2 + 1 = 0 \;\Rightarrow\; x = 1` },
+              ],
+              so: <><M>{r`(1, -2, 1)`}</M></>,
+            },
+            {
+              title: <>Every solution</>,
+              steps: [
+                { do: <>Start at the first point, and walk along the null vector as far as you like.</>, math: r`(-2, 8, 0) + t\,(1, -2, 1)` },
+              ],
+            },
           ]}
           answer={<><M>{r`(-2, 8, 0) + t(1, -2, 1)`}</M> for every number <M>t</M>.</>}
           check={<><M>{r`t = 3`}</M> gives <M>{r`(1, 2, 3)`}</M>, and that solves both.</>}
@@ -208,9 +241,13 @@ export default function SystemsPage() {
           read={<>One unknown out of three.</>}
           plan={<>Two determinants. In the second one, <M>{r`(7, 2, 2)`}</M> stands in the middle column.</>}
           steps={[
-            { math: r`\det A = 2(1 - 2) - 1(-1 - 1) + 1(2 + 1) = 3`, why: <>Along the first row.</> },
-            { math: r`\det A_2 = \begin{vmatrix}2&7&1\\1&2&1\\1&2&-1\end{vmatrix} = 2(-4) - 7(-2) + 0 = 6`, why: <>With <M>{r`\mathbf b`}</M> in place of the second column.</> },
-            { math: r`y = \tfrac63 = 2`, why: <>Divide.</> },
+            { do: <>Write the numbers in front of the unknowns as a matrix.</>, math: r`A = \begin{pmatrix}2&1&1\\1&-1&1\\1&2&-1\end{pmatrix}, \qquad \mathbf b = \begin{pmatrix}7\\2\\2\end{pmatrix}` },
+            { do: <>Find <M>{r`\det A`}</M>, along the first row.</>, math: r`2\,\begin{vmatrix}-1&1\\2&-1\end{vmatrix} - 1\,\begin{vmatrix}1&1\\1&-1\end{vmatrix} + 1\,\begin{vmatrix}1&-1\\1&2\end{vmatrix}` },
+            { do: <>Work out the three small determinants.</>, math: r`\begin{aligned}(-1)(-1) - 1 \cdot 2 &= -1\\ 1 \cdot (-1) - 1 \cdot 1 &= -2\\ 1 \cdot 2 - (-1) \cdot 1 &= 3\end{aligned}` },
+            { do: <>Put them in.</>, math: r`\det A = 2 \cdot (-1) - 1 \cdot (-2) + 1 \cdot 3 = -2 + 2 + 3 = 3` },
+            { do: <>For <M>{r`y`}</M>, replace the second column by <M>{r`\mathbf b`}</M>.</>, math: r`A_2 = \begin{pmatrix}2&7&1\\1&2&1\\1&2&-1\end{pmatrix}` },
+            { do: <>Find its determinant in the same way.</>, math: r`2\,\begin{vmatrix}2&1\\2&-1\end{vmatrix} - 7\,\begin{vmatrix}1&1\\1&-1\end{vmatrix} + 1\,\begin{vmatrix}1&2\\1&2\end{vmatrix} = 2 \cdot (-4) - 7 \cdot (-2) + 0 = 6` },
+            { do: <>Divide.</>, math: r`y = \frac{\det A_2}{\det A} = \frac63 = 2` },
           ]}
           answer={<>3, 6, and <M>{r`y = 2`}</M>.</>}
           check={<>The full solution is <M>{r`(1, 2, 3)`}</M>, and <M>{r`2 + 2 + 3 = 7`}</M>.</>}
@@ -252,22 +289,35 @@ export default function SystemsPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 18px 7px 0" };
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
-const codeSys = `def verdict(A, b):
-    A, b = np.array(A, float), np.array(b, float)
-    left, both, n = np.linalg.matrix_rank(A), np.linalg.matrix_rank(np.column_stack([A, b])), A.shape[1]
-    return f"rank {left} and {both}, {n} unknowns: " + ("none" if left < both else "exactly one" if left == n else "infinitely many")
+const codeSys = `def how_many_solutions(A, b):
+    A = np.array(A, float)
+    b = np.array(b, float)
+    unknowns = A.shape[1]
+    rank_A = np.linalg.matrix_rank(A)
+    rank_both = np.linalg.matrix_rank(np.column_stack([A, b]))    # b as an extra column
 
-print("k = 1   ", verdict([[1, 1, 1], [1, 2, 4], [1, 4, 10]], [1, 1, 1]))
-print("k = 3   ", verdict([[1, 1, 1], [1, 2, 4], [1, 4, 10]], [1, 3, 9]))
-print("square  ", verdict([[2, 1, 1], [1, -1, 1], [1, 2, -1]], [7, 2, 2]))
+    if rank_both > rank_A:
+        answer = "no solution"
+    elif rank_A == unknowns:
+        answer = "exactly one"
+    else:
+        answer = "infinitely many"
+    print("rank", rank_A, "  with b", rank_both, "  unknowns", unknowns, "  ->", answer)
 
-A, b = np.array([[1, 0], [1, 1], [1, 2], [1, 3]]), np.array([1, 2, 4, 4])      # four points, one line
-print("tall    ", verdict(A, b))
-x = np.linalg.solve(A.T @ A, A.T @ b)
-print("closest miss: x =", x, "  A x =", A @ x)`;
+system = [[1, 1, 1], [1, 2, 4], [1, 4, 10]]
+how_many_solutions(system, [1, 1, 1])                             # k = 1
+how_many_solutions(system, [1, 3, 9])                             # k = 3
+how_many_solutions([[2, 1, 1], [1, -1, 1], [1, 2, -1]], [7, 2, 2])
 
-const outSys = `k = 1    rank 2 and 2, 3 unknowns: infinitely many
-k = 3    rank 2 and 3, 3 unknowns: none
-square   rank 3 and 3, 3 unknowns: exactly one
-tall     rank 2 and 3, 2 unknowns: none
-closest miss: x = [1.1 1.1]   A x = [1.1 2.2 3.3 4.4]`;
+# four points, one line: four equations for two unknowns
+A = np.array([[1, 0], [1, 1], [1, 2], [1, 3]])
+b = np.array([1, 2, 4, 4])
+how_many_solutions(A, b)
+best = np.linalg.solve(A.T @ A, A.T @ b)
+print("the closest you can get: x =", best, " with A x =", A @ best)`;
+
+const outSys = `rank 2   with b 2   unknowns 3   -> infinitely many
+rank 2   with b 3   unknowns 3   -> no solution
+rank 3   with b 3   unknowns 3   -> exactly one
+rank 2   with b 3   unknowns 2   -> no solution
+the closest you can get: x = [1.1 1.1]  with A x = [1.1 2.2 3.3 4.4]`;

@@ -96,7 +96,7 @@ export const STUDENT_PROBLEMS: Problem[] = [
           With <M>{String.raw`k = 4`}</M> the constant is <M>{String.raw`\Gamma(5/2)/\big(\sqrt{4\pi}\,\Gamma(2)\big)`}</M>,
           and <M>{String.raw`\Gamma(5/2) = \tfrac34\sqrt\pi`}</M>, so it is <M>{String.raw`3/8`}</M>:
         </p>
-        <MathBlock>{String.raw`\begin{gathered} f_4(3) = \frac38\left(1 + \frac94\right)^{-5/2} = \frac38\left(\frac{4}{13}\right)^{5/2} = 0.0197, \\ \varphi(3) = \frac{e^{-4.5}}{\sqrt{2\pi}} = 0.00443, \qquad \frac{0.0197}{0.00443} = 4.44. \end{gathered}`}</MathBlock>
+        <MathBlock>{String.raw`\begin{gathered} f_4(3) = \frac38\left(1 + \frac94\right)^{-5/2} = \frac38\left(\frac{4}{13}\right)^{5/2} = 0.01969, \\ \varphi(3) = \frac{e^{-4.5}}{\sqrt{2\pi}} = 0.004432, \qquad \frac{0.01969}{0.004432} = 4.44. \end{gathered}`}</MathBlock>
         <p>
           <strong>Check:</strong> at the centre the order is reversed: <M>{String.raw`f_4(0) = 3/8 = 0.375`}</M> against{" "}
           <M>{String.raw`\varphi(0) = 0.399`}</M>. Both curves hold an area of 1, so the t curve gives up height in the

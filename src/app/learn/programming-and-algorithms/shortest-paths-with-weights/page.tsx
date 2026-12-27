@@ -145,8 +145,14 @@ export default function ShortestPathsPage() {
           read={<>The order of settling is the order of the distances. So one table answers both.</>}
           plan={<>One row per step. Settle the smallest unsettled number, then try its roads.</>}
           steps={[
-            { math: r`\begin{array}{c|cccccc} \text{settle} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline 1 & \mathbf 0 & 7 & 2 & & & \\ 3 & & 5 & \mathbf 2 & 10 & & \\ 2 & & \mathbf 5 & & 6 & 11 & \\ 4 & & & & \mathbf 6 & 9 & 15 \\ 5 & & & & & \mathbf 9 & 13 \\ 6 & & & & & & \mathbf{13} \end{array}`, why: <>Bold is settled. The others in a row are the best offers so far.</> },
-            { why: <>Place 2 goes from 7 to 5, 4 from 10 to 6, 5 from 11 to 9, and 6 from 15 to 13. Every first offer was too high.</> },
+            { do: <>Start with 0 at place 1. In every step, settle the place with the smallest number, and see whether its roads make an offer that’s better than the one you have.</> },
+            { do: <><strong>Settle 1 (0).</strong> Offers: 2 for 7, and 3 for 2.</> },
+            { do: <><strong>Settle 3 (2).</strong> Its roads cost 3 to place 2 and 8 to place 4. Place 2 now costs <M>{r`2 + 3 = 5`}</M>, better than 7. Place 4 costs <M>{r`2 + 8 = 10`}</M>.</> },
+            { do: <><strong>Settle 2 (5).</strong> Place 4 now costs <M>{r`5 + 1 = 6`}</M>, better than 10. Place 5 costs <M>{r`5 + 6 = 11`}</M>.</> },
+            { do: <><strong>Settle 4 (6).</strong> Place 5 now costs <M>{r`6 + 3 = 9`}</M>, better than 11. Place 6 costs <M>{r`6 + 9 = 15`}</M>.</> },
+            { do: <><strong>Settle 5 (9).</strong> Place 6 now costs <M>{r`9 + 4 = 13`}</M>, better than 15.</> },
+            { do: <><strong>Settle 6 (13).</strong> Done.</> },
+            { do: <>The same as a table. Each row shows the best offers after that step.</>, math: r`\begin{array}{c|cccccc} \text{settled} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline 1 & 0 & 7 & 2 & & & \\ 3 & & 5 & 2 & 10 & & \\ 2 & & 5 & & 6 & 11 & \\ 4 & & & & 6 & 9 & 15 \\ 5 & & & & & 9 & 13 \\ 6 & & & & & & 13 \end{array}` },
           ]}
           answer={<>13, settling 1, 3, 2, 4, 5, 6.</>}
           check={<>Follow the notes back from 6: it came from 5, 4, 2, 3, 1. The costs are <M>{r`2 + 3 + 1 + 3 + 4 = 13`}</M>. The route visits every place, which is
@@ -165,8 +171,9 @@ export default function ShortestPathsPage() {
           read={<>Two rankings of the same three routes: with the extra 2 per edge, and without it.</>}
           plan={<>There are only three routes from 1 to 5. Price each one both ways.</>}
           steps={[
-            { math: r`\begin{array}{l|cc} \text{route} & \text{original} & \text{with } +2 \\ \hline 1, 5 & 4 & 6 \\ 1, 4, 5 & 5 & 9 \\ 1, 2, 3, 5 & 3 & 9 \end{array}`, why: <>The extra is 2, 4 and 6: twice the number of edges.</> },
-            { why: <>With the extra, the direct road wins at 6. At original prices it costs 4, and the best was 3.</> },
+            { do: <>There are only three routes from 1 to 5. Work out what each costs at the original prices.</>, math: r`\begin{aligned}1 \to 5:&\quad 4\\ 1 \to 4 \to 5:&\quad 3 + 2 = 5\\ 1 \to 2 \to 3 \to 5:&\quad 4 - 2 + 1 = 3\end{aligned}`, why: <>The true shortest route costs 3.</> },
+            { do: <>Now add 2 to every arrow. A route with more arrows gets the 2 more often.</>, math: r`\begin{aligned}1 \to 5:&\quad 4 + 2 = 6\\ 1 \to 4 \to 5:&\quad 5 + 4 = 9\\ 1 \to 2 \to 3 \to 5:&\quad 3 + 6 = 9\end{aligned}` },
+            { do: <>With these prices, Dijkstra takes the direct arrow, for 6. At the original price that route costs 4.</> },
           ]}
           answer={<>It costs 4. The true shortest is 3.</>}
           check={<>There are no loops here, so one pass in topological order 1, 2, 3, 4, 5 is safe with the negative cost: <M>{r`d(2) = 4`}</M>,{" "}
@@ -183,9 +190,10 @@ export default function ShortestPathsPage() {
           read={<>Each round relaxes the four edges in the order of the list, and prints the best route to 4 found so far.</>}
           plan={<>Follow all three numbers <code>d[2]</code>, <code>d[3]</code> and <code>d[4]</code>. A change late in a round isn&rsquo;t seen by the edges before it.</>}
           steps={[
-            { why: <>Round 1: (3, 4) and (2, 3) start from <M>{r`\infty`}</M>, so nothing. Then <code>d[2] = 3</code> and <code>d[4] = 9</code>. Prints 9.</> },
-            { why: <>Round 2: (3, 4) still has nothing to offer. Then <code>d[3] = 3 + 2 = 5</code>. <code>d[4]</code> stays 9. Prints 9.</> },
-            { why: <>Round 3: (3, 4) offers <M>{r`5 + 1 = 6`}</M>. Prints 6.</> },
+            { do: <>Keep the three numbers <code>d[2]</code>, <code>d[3]</code> and <code>d[4]</code>. All start at infinity. In every round the edges come in this order: 3→4, 2→3, 1→2, 1→4.</> },
+            { do: <><strong>Round 1.</strong> 3→4 and 2→3 start from places that haven’t been reached yet, so they do nothing. Then 1→2 gives <code>d[2] = 3</code>, and 1→4 gives <code>d[4] = 9</code>.</>, why: <>It prints 9.</> },
+            { do: <><strong>Round 2.</strong> 3→4 still does nothing, since 3 hasn’t been reached. 2→3 gives <code>d[3] = 3 + 2 = 5</code>. The others change nothing.</>, why: <>It prints 9. The 5 came too late for the edge 3→4, which had its turn already.</> },
+            { do: <><strong>Round 3.</strong> Now 3→4 offers <M>{r`5 + 1 = 6`}</M>, and that’s less than 9.</>, why: <>It prints 6.</> },
           ]}
           answer={<>9, 9, 6.</>}
           check={<>The best route 1, 2, 3, 4 has three edges, and here each one needs its own round. That&rsquo;s the worst case,{" "}
@@ -205,9 +213,24 @@ export default function ShortestPathsPage() {
           read={<>The ticket can change which route is best. So the shortest route with its dearest road removed may not be the answer.</>}
           plan={<>If the free road joins <M>u</M> and <M>v</M>, you pay the distance from 1 to <M>u</M> plus the distance from <M>v</M> to 6. Two tables give all
             of those.</>}
-          steps={[
-            { math: r`\begin{array}{c|cccccc} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline \text{from } 1 & 0 & 4 & 3 & 7 & 14 & 12 \\ \text{from } 6 & 12 & 10 & 9 & 5 & 2 & 0 \end{array}`, why: <>Dijkstra once from each end. The normal distance is 12.</> },
-            { math: r`3\text{–}5:\ 3 + 2 = 5, \qquad 4\text{–}6:\ 7 + 0 = 7, \qquad 3\text{–}4:\ 3 + 5 = 8`, why: <>First row at one end plus second row at the other. The rest give 9 or more.</> },
+          parts={[
+            {
+              title: <>Without the ticket</>,
+              steps: [
+                { do: <>There are two sensible ways to 4, and one good way on to 6.</>, math: r`\begin{aligned}1 \to 2 \to 4:&\quad 4 + 5 = 9\\ 1 \to 3 \to 4:&\quad 3 + 4 = 7\end{aligned}` },
+                { do: <>Take the cheaper one, and go on from 4 to 6 for 5.</>, math: r`7 + 5 = 12` },
+              ],
+              so: <>12</>,
+            },
+            {
+              title: <>With the ticket</>,
+              steps: [
+                { do: <>Suppose the free road joins the places <M>{r`u`}</M> and <M>{r`v`}</M>. You pay the way from 1 to <M>{r`u`}</M>, nothing for the road, and then the way from <M>{r`v`}</M> to 6.</> },
+                { do: <>So find the distance of every place from 1, and from 6.</>, math: r`\begin{array}{c|cccccc} \text{place} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline \text{from } 1 & 0 & 4 & 3 & 7 & 14 & 12 \\ \text{from } 6 & 12 & 10 & 9 & 5 & 2 & 0 \end{array}` },
+                { do: <>Now go through the roads. For each, add the upper number at one end and the lower number at the other.</>, math: r`\begin{aligned}\text{free } 1\text{–}2:&\quad 0 + 10 = 10\\ \text{free } 1\text{–}3:&\quad 0 + 9 = 9\\ \text{free } 2\text{–}4:&\quad 4 + 5 = 9\\ \text{free } 3\text{–}4:&\quad 3 + 5 = 8\\ \text{free } 4\text{–}6:&\quad 7 + 0 = 7\\ \text{free } 3\text{–}5:&\quad 3 + 2 = 5\\ \text{free } 5\text{–}6:&\quad 14 + 0 = 14\end{aligned}`, why: <>The best is the dear road from 3 to 5. Without a ticket nobody would take it.</> },
+              ],
+              so: <>5</>,
+            },
           ]}
           answer={<>12 without the ticket, 5 with it.</>}
           check={<>Walk it: 1 to 3 costs 3, 3 to 5 is free instead of 20, 5 to 6 costs 2. That&rsquo;s 5.</>}

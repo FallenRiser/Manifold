@@ -95,7 +95,7 @@ def compute():
     walk((), full(10, 6), True, stop=(0,) * 6, watch=seen)
     assert seen[5] == 55 == 9 * 6 + 1
     page = (mc.ROOT / PAGE).read_text(encoding="utf-8")
-    way = re.search(r"\(0,0\)(?: \\to \(\d,\d\))+", page)[0]
+    way = re.search(r"\(0, 0\) &\\to \(\d, \d\).*?\\end", page, re.S)[0].replace(", ", ",")     # one state on each line
     steps = [tuple(map(int, s)) for s in re.findall(r"\((\d),(\d)\)", way)]
     assert len(steps) == 7 and all(j[b] <= j[a] + 1 for a, b in zip(steps, steps[1:])) and steps[-1] == (3, 4) and [j[s] for s in steps] == list(range(7))
     # the other way round: fill the 3 first, and never pour back

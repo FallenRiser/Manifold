@@ -12,6 +12,7 @@ import NormalLab from "@/components/labs/NormalLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { NORMAL_PROBLEMS } from "@/content/inference/normal";
 
+const r = String.raw;
 export const metadata = {
   title: "The standard normal and z-scores — Manifold",
   description:
@@ -231,23 +232,30 @@ export default function TheStandardNormalPage() {
             backwards, from a probability to a value.</>}
           plan={<>Standardise each value and read <M>{String.raw`\Phi`}</M>, turning negative <M>z</M> into positive by
             symmetry. The best 10% sit above the 90th percentile, <M>{String.raw`\mu + \sigma\,\Phi^{-1}(0.9)`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`z_{0.85} = \frac{0.85 - 0.842}{0.006} = 1.333, \qquad z_{0.835} = \frac{0.835 - 0.842}{0.006} = -1.167`,
-              why: <>Each value&rsquo;s distance from the mean, in standard deviations.</>,
+              title: <>Above 0.85</>,
+              steps: [
+                { do: <>How many standard deviations is 0.85 above the mean?</>, math: r`z = \frac{0.85 - 0.842}{0.006} = 1.333` },
+                { do: <>The table gives the area on the left. You want the right.</>, math: r`1 - \Phi(1.333) = 1 - 0.9088 = 0.0912` },
+              ],
+              so: <>9.1%</>,
             },
             {
-              math: String.raw`P(X > 0.85) = 1 - \Phi(1.333) = 1 - 0.9088 = 0.0912`,
-              why: <>An upper tail is a complement.</>,
+              title: <>Between 0.835 and 0.85</>,
+              steps: [
+                { do: <>Standardise the other end too.</>, math: r`z = \frac{0.835 - 0.842}{0.006} = -1.167` },
+                { do: <>The table has no negative numbers. Use the symmetry.</>, math: r`\Phi(-1.167) = 1 - \Phi(1.167) = 1 - 0.8783 = 0.1217` },
+                { do: <>Subtract the two areas.</>, math: r`0.9088 - 0.1217 = 0.7871` },
+              ],
+              so: <>78.7%</>,
             },
             {
-              math: String.raw`\begin{gathered} P(0.835 < X \le 0.85) = \Phi(1.333) - \Phi(-1.167) \\ = 0.9088 - (1 - 0.8783) = 0.7871 \end{gathered}`,
-              why: <>Symmetry turns <M>{String.raw`\Phi(-1.167)`}</M> into <M>{String.raw`1 - \Phi(1.167)`}</M>.</>,
-            },
-            {
-              math: String.raw`Q(0.9) = 0.842 + 1.2816 \times 0.006 = 0.8497`,
-              why: <>The standard 90th percentile, stretched by <M>{String.raw`\sigma`}</M> and shifted by{" "}
-                <M>{String.raw`\mu`}</M>.</>,
+              title: <>The best 10%</>,
+              steps: [
+                { do: <>Now go backwards. The best 10% lie above the 90th percentile, and there <M>{r`z = 1.2816`}</M>.</>, math: r`0.842 + 1.2816 \cdot 0.006 = 0.8497` },
+              ],
+              so: <>Above 0.8497</>,
             },
           ]}
           answer={<>9.1% of seeds score above 0.85, 78.7% between 0.835 and 0.85, and the best 10% score above
@@ -274,22 +282,28 @@ export default function TheStandardNormalPage() {
             <M>{String.raw`\sqrt{np(1-p)}`}</M>. &ldquo;350 or fewer&rdquo; is every bar up to and including 350, and
             that bar ends at 350.5. <em>The alternative</em>, the exact sum{" "}
             <M>{String.raw`\sum_{k \le 350}\binom{400}{k}0.9^k\,0.1^{400-k}`}</M>, has 351 terms and needs a computer.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\mu = 400 \times 0.9 = 360, \qquad \sigma = \sqrt{400 \times 0.9 \times 0.1} = 6`,
-              why: <>The binomial&rsquo;s mean and standard deviation.</>,
+              title: <>Without the half step</>,
+              steps: [
+                { do: <>Find the mean and the standard deviation of the count.</>, math: r`400 \cdot 0.9 = 360, \qquad \sqrt{400 \cdot 0.9 \cdot 0.1} = \sqrt{36} = 6` },
+                { do: <>Standardise 350.</>, math: r`\frac{350 - 360}{6} = -1.667, \qquad \Phi(-1.667) = 0.0478` },
+              ],
+              so: <>0.0478</>,
             },
             {
-              math: String.raw`\Phi\!\left(\frac{350 - 360}{6}\right) = \Phi(-1.667) = 0.0478`,
-              why: <>Standardising the count itself.</>,
+              title: <>With the half step</>,
+              steps: [
+                { do: <>The bar for 350 reaches from 349.5 to 350.5. “350 or fewer” includes the whole bar, so stop at 350.5.</>, math: r`\frac{350.5 - 360}{6} = -1.583, \qquad \Phi(-1.583) = 0.0567` },
+              ],
+              so: <>0.0567</>,
             },
             {
-              math: String.raw`\Phi\!\left(\frac{350.5 - 360}{6}\right) = \Phi(-1.583) = 0.0567`,
-              why: <>Standardising the edge of the last bar.</>,
-            },
-            {
-              math: String.raw`\sum_{k=0}^{350}\binom{400}{k}0.9^k\,0.1^{400-k} = 0.0601`,
-              why: <>The exact value, for comparison.</>,
+              title: <>Compare</>,
+              steps: [
+                { do: <>The computer adds up all 351 terms of the binomial.</> },
+              ],
+              so: <>0.0601. The half step gets closer.</>,
             },
           ]}
           answer={<>0.0478 without the half step and 0.0567 with it; the exact chance is 0.0601.</>}
@@ -314,18 +328,23 @@ export default function TheStandardNormalPage() {
             the only question is its standard deviation.</>}
           plan={<>Means add. For independent variables variances add, so the total&rsquo;s variance is{" "}
             <M>{String.raw`3^2 + 4^2`}</M>. Then standardise as usual.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`T \sim N(20 + 45,\ 3^2 + 4^2) = N(65,\ 5^2)`,
-              why: <>The total, with standard deviation <M>{String.raw`\sqrt{25} = 5`}</M>.</>,
+              title: <>How often does it time out?</>,
+              steps: [
+                { do: <>The means add.</>, math: r`20 + 45 = 65` },
+                { do: <>The variances add, and not the standard deviations.</>, math: r`3^2 + 4^2 = 25, \qquad \sqrt{25} = 5` },
+                { do: <>Standardise the 75 ms.</>, math: r`z = \frac{75 - 65}{5} = 2` },
+                { do: <>Take the area on the right.</>, math: r`1 - \Phi(2) = 0.0228` },
+              ],
+              so: <>2.28% of the time</>,
             },
             {
-              math: String.raw`P(T > 75) = 1 - \Phi\!\left(\frac{75 - 65}{5}\right) = 1 - \Phi(2) = 0.0228`,
-              why: <>The timeout rate.</>,
-            },
-            {
-              math: String.raw`Q_T(0.99) = 65 + 5 \times 2.3263 = 76.63`,
-              why: <>The 99th percentile.</>,
+              title: <>The 99th percentile</>,
+              steps: [
+                { do: <>For 99%, <M>{r`z`}</M> is 2.3263. Go that many standard deviations up from the mean.</>, math: r`65 + 2.3263 \cdot 5 = 76.63` },
+              ],
+              so: <>76.63 ms</>,
             },
           ]}
           answer={<>2.28% of requests time out, and 99% finish within 76.63 ms.</>}
@@ -350,18 +369,29 @@ export default function TheStandardNormalPage() {
           plan={<>The day&rsquo;s accuracy is approximately normal with mean 0.84293 and standard deviation{" "}
             <M>{String.raw`\sqrt{p(1-p)/1000}`}</M>. The line is its 1% quantile. Each healthy day is then an
             independent 1% chance.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\sigma = \sqrt{0.84293 \times 0.15707 / 1000} = 0.011506`,
-              why: <>The day&rsquo;s standard error.</>,
+              title: <>The line</>,
+              steps: [
+                { do: <>One day’s accuracy varies around 0.84293, with the standard error</>, math: r`\sqrt{\frac{0.84293 \cdot 0.15707}{1000}} = 0.011506` },
+                { do: <>The lowest 1% lie more than 2.3263 standard errors below the mean.</>, math: r`0.84293 - 2.3263 \cdot 0.011506 = 0.8162` },
+              ],
+              so: <>0.8162</>,
             },
             {
-              math: String.raw`0.84293 + \Phi^{-1}(0.01) \times 0.011506 = 0.84293 - 2.3263 \times 0.011506 = 0.8162`,
-              why: <><M>{String.raw`\Phi^{-1}(0.01) = -2.3263`}</M>, the mirror image of the 99th percentile.</>,
+              title: <>False alarms in a year</>,
+              steps: [
+                { do: <>Every healthy day has a chance of 1% to fall below the line.</>, math: r`365 \cdot 0.01 = 3.65` },
+              ],
+              so: <>About 3.65</>,
             },
             {
-              math: String.raw`365 \times 0.01 = 3.65, \qquad 1 - 0.99^{365} = 0.9745`,
-              why: <>The expected count, and one minus the chance of a year with none.</>,
+              title: <>At least one</>,
+              steps: [
+                { do: <>The opposite is a year without any: 365 quiet days in a row.</>, math: r`0.99^{365} = 0.0255` },
+                { do: <>Take that away from 1.</>, math: r`1 - 0.0255 = 0.9745` },
+              ],
+              so: <>0.9745</>,
             },
           ]}
           answer={<>Alert when the day&rsquo;s accuracy falls below 0.8162. A healthy model raises about 3.65 false alarms

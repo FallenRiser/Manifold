@@ -153,10 +153,24 @@ export default function LogisticByHandPage() {
           given={<>A model has <M>{r`z = -\ln 3 + x_1\ln 3 + x_2\ln 2`}</M>. What are the odds and the probability at <M>{r`x_1 = 2, x_2 = 2`}</M>? And what&rsquo;s the probability if <M>{r`x_1`}</M> is 1 lower?</>}
           read={<>The logarithms are there to be undone.</>}
           plan={<>Take <M>e</M> to both sides. Each weight becomes a factor.</>}
-          steps={[
-            { math: r`\text{odds} = \tfrac13 \cdot 3^{x_1} \cdot 2^{x_2}`, why: <><M>{r`e^{x\ln 3} = 3^x`}</M>.</> },
-            { math: r`\tfrac13 \cdot 9 \cdot 4 = 12, \qquad p = \tfrac{12}{13}`, why: <>Divide by one more.</> },
-            { math: r`x_1 = 1:\quad 12 \div 3 = 4, \qquad p = \tfrac45`, why: <>One unit less of <M>{r`x_1`}</M> divides the odds by 3. No need to start again.</> },
+          parts={[
+            {
+              title: <>Odds and probability at (2, 2)</>,
+              steps: [
+                { do: <><M>{r`z`}</M> is the logarithm of the odds. So take <M>{r`e`}</M> to the power of both sides.</>, math: r`\text{odds} = e^z = e^{-\ln 3} \cdot e^{x_1\ln 3} \cdot e^{x_2\ln 2}` },
+                { do: <><M>{r`e`}</M> and <M>{r`\ln`}</M> cancel. So <M>{r`e^{x_1\ln 3}`}</M> is just <M>{r`3^{x_1}`}</M>.</>, math: r`\text{odds} = \tfrac13 \cdot 3^{x_1} \cdot 2^{x_2}` },
+                { do: <>Put in <M>{r`x_1 = 2`}</M> and <M>{r`x_2 = 2`}</M>.</>, math: r`\tfrac13 \cdot 9 \cdot 4 = 12` },
+                { do: <>From odds to a probability: divide by one more.</>, math: r`p = \frac{12}{12 + 1} = \frac{12}{13}` },
+              ],
+              so: <>Odds 12, and <M>{r`p = \tfrac{12}{13} \approx 0.92`}</M></>,
+            },
+            {
+              title: <>With <M>{r`x_1`}</M> one lower</>,
+              steps: [
+                { do: <>There’s one factor 3 less. So divide the odds by 3.</>, math: r`\frac{12}{3} = 4, \qquad p = \frac{4}{4 + 1} = 0.8` },
+              ],
+              so: <>0.8</>,
+            },
           ]}
           answer={<>Odds 12 and <M>{r`p = \tfrac{12}{13} \approx 0.92`}</M>, then 0.8.</>}
           check={<>At <M>{r`x_1 = 1, x_2 = 0`}</M> the two parts with <M>{r`\ln 3`}</M> cancel. The odds are 1, on the boundary.</>}
@@ -172,10 +186,31 @@ export default function LogisticByHandPage() {
           given={<>A model has <M>{r`\mathbf w = (3, 4)`}</M> and <M>{r`b = -10`}</M>. What&rsquo;s <M>z</M> at the point (4, 2), and how far is that point from the boundary? Where does the boundary cross the two axes, first <M>{r`x_1`}</M>, then <M>{r`x_2`}</M>?</>}
           read={<>Geometry only. No sigmoid needed.</>}
           plan={<>Set <M>z</M> to 0 for the line. For the distance, divide <M>z</M> by the length of <M>{r`\mathbf w`}</M>.</>}
-          steps={[
-            { math: r`z = 12 + 8 - 10 = 10`, why: <>Positive, so the model says yes.</> },
-            { math: r`|\mathbf w| = \sqrt{9 + 16} = 5, \qquad \tfrac{10}5 = 2`, why: <>One step of length 1 along <M>{r`\mathbf w`}</M> raises <M>z</M> by 5.</> },
-            { math: r`3x_1 = 10 \;\Rightarrow\; x_1 = \tfrac{10}3, \qquad 4x_2 = 10 \;\Rightarrow\; x_2 = \tfrac52`, why: <>Put 0 for the other one.</> },
+          parts={[
+            {
+              title: <>The score at (4, 2)</>,
+              steps: [
+                { do: <>Multiply each weight by its coordinate, and add <M>{r`b`}</M>.</>, math: r`z = 3 \cdot 4 + 4 \cdot 2 - 10 = 10` },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>The distance from the boundary</>,
+              steps: [
+                { do: <>Find the length of <M>{r`\mathbf w`}</M>.</>, math: r`|\mathbf w| = \sqrt{3^2 + 4^2} = 5` },
+                { do: <>One step of length 1 straight away from the boundary raises <M>{r`z`}</M> by that length. So divide.</>, math: r`\frac{z}{|\mathbf w|} = \frac{10}{5} = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The two axes</>,
+              steps: [
+                { do: <>On the boundary, <M>{r`z`}</M> is 0.</>, math: r`3x_1 + 4x_2 - 10 = 0` },
+                { do: <>On the <M>{r`x_1`}</M> axis, <M>{r`x_2`}</M> is 0.</>, math: r`3x_1 = 10 \;\Rightarrow\; x_1 = \tfrac{10}{3}` },
+                { do: <>On the <M>{r`x_2`}</M> axis, <M>{r`x_1`}</M> is 0.</>, math: r`4x_2 = 10 \;\Rightarrow\; x_2 = \tfrac52` },
+              ],
+              so: <><M>{r`\tfrac{10}{3}`}</M> and <M>{r`\tfrac52`}</M></>,
+            },
           ]}
           answer={<><M>{r`z = 10`}</M>, distance 2, and the axes are crossed at <M>{r`\tfrac{10}3`}</M> and <M>{r`\tfrac52`}</M>.</>}
           check={<>Walk 2 back along <M>{r`\mathbf w/5 = (0.6, 0.8)`}</M>: <M>{r`(4 - 1.2,\ 2 - 1.6) = (2.8, 0.4)`}</M>, and <M>{r`8.4 + 1.6 - 10 = 0`}</M>.</>}
@@ -192,12 +227,24 @@ export default function LogisticByHandPage() {
             <RowTable cols="x y" rows="1 1 | 3 1 | -2 0" accent={PINK} /></>}
           read={<>One round of the routine.</>}
           plan={<>First all <M>p</M>, then all <M>{r`p - y`}</M>, then the two sums.</>}
-          steps={[
-            { math: r`z = 0 \text{ for all}, \qquad p = 0.5`, why: <>With no weights, everybody gets one half.</> },
-            { math: r`p - y:\ -0.5, -0.5, 0.5`, why: <>Too low for the two yes cases, too high for the no case.</> },
-            { math: r`\tfrac13(-0.5 \cdot 1 - 0.5 \cdot 3 + 0.5 \cdot (-2)) = -1`, why: <>The derivative for <M>w</M>, as a mean over 3 cases.</> },
-            { math: r`\tfrac13(-0.5 - 0.5 + 0.5) = -\tfrac16`, why: <>The derivative for <M>b</M>.</> },
-            { math: r`w = 0 + 0.6 \cdot 1 = 0.6, \qquad b = 0 + 0.6 \cdot \tfrac16 = 0.1`, why: <>Against the slope.</> },
+          parts={[
+            {
+              title: <>The probabilities at the start</>,
+              steps: [
+                { do: <>With <M>{r`w = 0`}</M> and <M>{r`b = 0`}</M>, the score <M>{r`z = wx + b`}</M> is 0 for every case.</>, math: r`p = \sigma(0) = \frac{1}{1 + e^0} = \frac12` },
+              ],
+              so: <>0.5 for each</>,
+            },
+            {
+              title: <>The step</>,
+              steps: [
+                { do: <>Work out <M>{r`p - y`}</M> for each case.</>, math: r`\begin{array}{c|c|c|c} x & y & p & p - y \\ \hline 1 & 1 & 0.5 & -0.5 \\ 3 & 1 & 0.5 & -0.5 \\ -2 & 0 & 0.5 & 0.5 \end{array}` },
+                { do: <>The derivative for <M>{r`w`}</M> is the mean of <M>{r`(p - y)\,x`}</M>.</>, math: r`\frac{-0.5 \cdot 1 - 0.5 \cdot 3 + 0.5 \cdot (-2)}{3} = \frac{-3}{3} = -1` },
+                { do: <>The derivative for <M>{r`b`}</M> is the mean of <M>{r`p - y`}</M>.</>, math: r`\frac{-0.5 - 0.5 + 0.5}{3} = -\frac16` },
+                { do: <>Go against the slope, with the learning rate 0.6.</>, math: r`\begin{aligned}w &= 0 - 0.6 \cdot (-1) = 0.6\\ b &= 0 - 0.6 \cdot \left(-\tfrac16\right) = 0.1\end{aligned}` },
+              ],
+              so: <><M>{r`w = 0.6`}</M> and <M>{r`b = 0.1`}</M></>,
+            },
           ]}
           answer={<>0.5 for each, then <M>{r`w = 0.6`}</M> and <M>{r`b = 0.1`}</M>.</>}
           check={<>The new <M>z</M> are 0.7, 1.9 and −1.1. All three have the right sign now.</>}
@@ -213,9 +260,23 @@ export default function LogisticByHandPage() {
           given={<>The scores of three classes are <M>{r`\ln 2`}</M>, <M>{r`\ln 3`}</M> and <M>{r`\ln 5`}</M>. What are the three probabilities? Then the third score rises by <M>{r`\ln 2`}</M>. What are the probabilities of the second and the third class now?</>}
           read={<>Softmax twice, with one change.</>}
           plan={<>Work with <M>{r`e^{z_k}`}</M>. Only one of the three numbers changes.</>}
-          steps={[
-            { math: r`2, 3, 5 \;\to\; \tfrac2{10}, \tfrac3{10}, \tfrac5{10}`, why: <>The exponentials, divided by their sum.</> },
-            { math: r`2, 3, 10 \;\to\; \tfrac2{15}, \tfrac3{15}, \tfrac{10}{15}`, why: <>Adding <M>{r`\ln 2`}</M> doubles the third number.</> },
+          parts={[
+            {
+              title: <>The first probabilities</>,
+              steps: [
+                { do: <>Softmax takes <M>{r`e`}</M> to the power of each score.</>, math: r`e^{\ln 2} = 2, \qquad e^{\ln 3} = 3, \qquad e^{\ln 5} = 5` },
+                { do: <>Divide each by the sum, <M>{r`2 + 3 + 5 = 10`}</M>.</>, math: r`\frac{2}{10} = 0.2, \qquad \frac{3}{10} = 0.3, \qquad \frac{5}{10} = 0.5` },
+              ],
+              so: <>0.2, 0.3 and 0.5</>,
+            },
+            {
+              title: <>After the third score has risen</>,
+              steps: [
+                { do: <>Adding <M>{r`\ln 2`}</M> to a score multiplies its <M>{r`e`}</M>-power by 2.</>, math: r`e^{\ln 5 + \ln 2} = 5 \cdot 2 = 10` },
+                { do: <>The new sum is <M>{r`2 + 3 + 10 = 15`}</M>.</>, math: r`\frac{3}{15} = 0.2, \qquad \frac{10}{15} = \frac23`, why: <>The second score hasn’t changed, and its probability falls all the same.</> },
+              ],
+              so: <>0.2 and <M>{r`\tfrac23`}</M></>,
+            },
           ]}
           answer={<>0.2, 0.3 and 0.5, then 0.2 and <M>{r`\tfrac23`}</M>.</>}
           check={<>The first two keep their ratio 2 to 3. Whatever the third class wins is taken from the others in proportion.</>}

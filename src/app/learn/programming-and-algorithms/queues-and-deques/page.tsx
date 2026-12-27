@@ -152,10 +152,9 @@ export default function QueuesPage() {
           read={<>Only totals matter. The order would matter only if it overflowed or ran empty on the way.</>}
           plan={<>Front has moved once per take and rear once per add. Reduce both by whole circles of 8.</>}
           steps={[
-            { math: r`\text{front} = (5 + 2) \bmod 8 = 7`, why: <>Seven takes.</> },
-            { math: r`\text{rear} = (7 + 4) \bmod 8 = 3`, why: <>Eleven adds. That&rsquo;s once round and 3 more.</> },
-            { math: r`11 - 7 = 4`, why: <>Added minus taken.</> },
-            { why: <>Did it ever overflow? The number waiting went 7, 2, 6, 4. Never above 8 and never below 0, so the totals can be trusted.</> },
+            { do: <>Make sure first that the ring never overflows or runs empty. Follow the number of items waiting.</>, math: r`0 \;\xrightarrow{+7}\; 7 \;\xrightarrow{-5}\; 2 \;\xrightarrow{+4}\; 6 \;\xrightarrow{-2}\; 4`, why: <>It stays between 0 and 8. So you may work with the totals. And 4 are waiting at the end.</> },
+            { do: <><strong>Front</strong> moves one place for every item taken. That’s <M>{r`5 + 2 = 7`}</M> places.</>, math: r`7 \bmod 8 = 7` },
+            { do: <><strong>Rear</strong> moves one place for every item added. That’s <M>{r`7 + 4 = 11`}</M> places. After 8 it’s back at slot 0.</>, math: r`11 \bmod 8 = 3` },
           ]}
           answer={<>Front 7, rear 3, and 4 waiting.</>}
           check={<>The items are in slots 7, 0, 1 and 2, which is four of them.</>}
@@ -171,10 +170,23 @@ export default function QueuesPage() {
             waiting? After 3 more are taken and then 5 added, what are front and rear?</>}
           read={<>The other meaning of rear. The count changes by one, and so does the place of a new item.</>}
           plan={<>List the slots once to be safe. Then move the two numbers.</>}
-          steps={[
-            { math: r`7,\ 8,\ 9,\ 0,\ 1,\ 2 \;\Rightarrow\; 6`, why: <>By formula: <M>{r`(2 - 7 + 1) \bmod 10 = -4 + 10 = 6`}</M>.</> },
-            { math: r`\text{front} = (7 + 3) \bmod 10 = 0`, why: <>Three takes.</> },
-            { math: r`\text{rear} = (2 + 5) \bmod 10 = 7`, why: <>Five adds. Each moves rear first and then fills it.</> },
+          parts={[
+            {
+              title: <>How many are waiting?</>,
+              steps: [
+                { do: <>The first item is in slot 7, and the last one in slot 2. Go round from 7 to 2, and count the slots.</>, math: r`7, \; 8, \; 9, \; 0, \; 1, \; 2` },
+                { do: <>With the formula: last minus first plus 1. That’s negative, so add a whole circle.</>, math: r`2 - 7 + 1 = -4, \qquad -4 + 10 = 6` },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>After taking 3 and adding 5</>,
+              steps: [
+                { do: <>Front moves 3 places on.</>, math: r`(7 + 3) \bmod 10 = 0` },
+                { do: <>Rear moves 5 places on. Each new item goes into the slot after the last one.</>, math: r`(2 + 5) \bmod 10 = 7` },
+              ],
+              so: <>Front 0 and rear 7</>,
+            },
           ]}
           answer={<>6 waiting. Then front 0 and rear 7.</>}
           check={<><M>{r`6 - 3 + 5 = 8`}</M>, and slots 0 to 7 are eight slots.</>}
@@ -190,10 +202,11 @@ export default function QueuesPage() {
           read={<>Even numbers join at the front. An odd one takes the front item, adds itself, and puts the result at the back.</>}
           plan={<>Four passes, so write four lines. Mind which end each word means.</>}
           steps={[
-            { math: r`x = 4:\quad 4\ 1\ 2\ 3`, why: <><code>appendleft</code> puts it at the front.</> },
-            { math: r`x = 5:\quad 1\ 2\ 3\ 9`, why: <>4 leaves the front, and <M>{r`4 + 5 = 9`}</M> goes to the back.</> },
-            { math: r`x = 6:\quad 6\ 1\ 2\ 3\ 9`, why: <>Front again.</> },
-            { math: r`x = 7:\quad 1\ 2\ 3\ 9\ 13`, why: <>6 leaves, and <M>{r`6 + 7 = 13`}</M> joins the back.</> },
+            { do: <>Start with the three items, and follow the loop for x = 4, 5, 6 and 7. Write down the deque after every round.</>, why: <><Snippet>{"start     1 2 3"}</Snippet></> },
+            { do: <>4 is even, so it’s added at the front (the left).</>, why: <><Snippet>{"x = 4     4 1 2 3"}</Snippet></> },
+            { do: <>5 is odd. The front item 4 comes out, and <M>{r`4 + 5 = 9`}</M> goes to the back.</>, why: <><Snippet>{"x = 5     1 2 3 9"}</Snippet></> },
+            { do: <>6 is even, so it’s added at the front.</>, why: <><Snippet>{"x = 6     6 1 2 3 9"}</Snippet></> },
+            { do: <>7 is odd. The front item 6 comes out, and <M>{r`6 + 7 = 13`}</M> goes to the back.</>, why: <><Snippet>{"x = 7     1 2 3 9 13"}</Snippet></> },
           ]}
           answer={<>1 2 3 9 13.</>}
           check={<>Nothing is lost, only moved and added. The numbers 1 to 7 add up to 28, and so do these.</>}
@@ -209,11 +222,24 @@ export default function QueuesPage() {
             were made in total, on both stacks together?</>}
           read={<>The order out is a plain queue&rsquo;s order. The cost depends on when the tipping happens.</>}
           plan={<>Don&rsquo;t simulate. Count what each item has been through by the end.</>}
-          steps={[
-            { why: <>Six items were taken, and a queue releases them in order. So the last is 6.</> },
-            { why: <>Items 1 to 6 are gone. Each was pushed, popped, pushed and popped: <M>{r`6 \times 4 = 24`}</M> moves.</> },
-            { why: <>Item 7 is still inside. When 6 was wanted, stack two was empty, so 6 and 7 were both tipped over. That&rsquo;s 3 moves for item 7: in, out, in.</> },
-            { math: r`24 + 3 = 27`, why: <>All seven items.</> },
+          parts={[
+            {
+              title: <>The last item to come out</>,
+              steps: [
+                { do: <>Two stacks or not, it’s a queue: first in, first out. <M>{r`2 + 4 = 6`}</M> items are taken, so the last is item 6.</> },
+              ],
+              so: <>6</>,
+            },
+            {
+              title: <>The pushes and pops</>,
+              steps: [
+                { do: <>What happens to one item? It’s pushed on stack one. Later it’s tipped over: popped there, and pushed on stack two. At the end it’s popped from stack two.</>, why: <>4 moves for an item that has come out.</> },
+                { do: <>Items 1 to 6 have come out.</>, math: r`6 \cdot 4 = 24` },
+                { do: <>Item 7 is still inside. When item 6 was wanted, stack two was empty, so 6 and 7 were tipped over together. Item 7 has been pushed, popped and pushed.</>, why: <>3 moves</> },
+                { do: <>Add them up.</>, math: r`24 + 3 = 27` },
+              ],
+              so: <>27</>,
+            },
           ]}
           answer={<>Item 6, and 27 moves.</>}
           check={<>By operation: the adds cost 7. The takes cost 11, 1, 1, 1, 1 and 5. Total <M>{r`7 + 20 = 27`}</M>.</>}

@@ -122,8 +122,14 @@ export default function TaylorPage() {
           Series settle the <Link href="/learn/math-foundations/limits" style={link}>limits</Link> in which everything cancels. Write out both parts until something survives:
         </p>
         <MathBlock>{r`\frac{\sin x - x}{x^3} = \frac{-\frac{x^3}6 + \frac{x^5}{120} - \cdots}{x^3} \;\to\; -\frac16.`}</MathBlock>
+        <p>
+          How good is a series when you stop early? This program adds up the first terms and compares the result with the true value.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeTaylor} />
         <CodeOutput>{outTaylor}</CodeOutput>
+        <p>
+          For the sine, more terms always help in the end, even at 5. For the log they help at 0.5. At 1.5, beyond the reach of the series, more terms make it worse and worse.
+        </p>
 
         <h2>Four worked examples</h2>
 
@@ -135,9 +141,24 @@ export default function TaylorPage() {
           given={<>Find <M>{r`\displaystyle\sum_{n=2}^\infty\left(\tfrac23\right)^n`}</M> and <M>{r`\displaystyle\sum_{n=1}^\infty\frac{n}{2^n}`}</M>.</>}
           read={<>The first starts at 2. The second has an extra <M>n</M>.</>}
           plan={<>Pull out the first term. For the second, bring it to the form <M>{r`1 + 2q + 3q^2 + \cdots`}</M>.</>}
-          steps={[
-            { math: r`\frac{(2/3)^2}{1 - 2/3} = \frac{4/9}{1/3} = \frac43`, why: <>First term over <M>{r`1 - q`}</M>.</> },
-            { math: r`\tfrac12\left(1 + 2 \cdot \tfrac12 + 3 \cdot \tfrac14 + \cdots\right) = \tfrac12 \cdot \frac{1}{(1 - 1/2)^2} = 2`, why: <>One factor <M>{r`\tfrac12`}</M> taken out.</> },
+          parts={[
+            {
+              title: <>The first sum</>,
+              steps: [
+                { do: <>Write out the start. It begins with <M>{r`n = 2`}</M>, and each term is the one before times <M>{r`\tfrac23`}</M>.</>, math: r`\left(\tfrac23\right)^2 + \left(\tfrac23\right)^3 + \cdots` },
+                { do: <>For an endless geometric sum, take the first term over <M>{r`1 - q`}</M>.</>, math: r`\frac{(2/3)^2}{1 - 2/3} = \frac{4/9}{1/3} = \frac43` },
+              ],
+              so: <><M>{r`\tfrac43`}</M></>,
+            },
+            {
+              title: <>The second sum</>,
+              steps: [
+                { do: <>Write out the start.</>, math: r`\tfrac12 + \tfrac24 + \tfrac38 + \tfrac{4}{16} + \cdots` },
+                { do: <>You know <M>{r`1 + 2q + 3q^2 + 4q^3 + \cdots = \tfrac{1}{(1-q)^2}`}</M>. Take a factor <M>{r`\tfrac12`}</M> out, and that’s what is left, with <M>{r`q = \tfrac12`}</M>.</>, math: r`\tfrac12\left(1 + 2 \cdot \tfrac12 + 3 \cdot \tfrac14 + 4 \cdot \tfrac18 + \cdots\right)` },
+                { do: <>Use the formula.</>, math: r`\tfrac12 \cdot \frac{1}{(1 - \frac12)^2} = \tfrac12 \cdot 4 = 2` },
+              ],
+              so: <>2</>,
+            },
           ]}
           answer={<><M>{r`\tfrac43`}</M> and 2.</>}
           check={<>The second is the average number of flips until the first head.</>}
@@ -153,9 +174,12 @@ export default function TaylorPage() {
           read={<>Differentiating a fraction nine times is hopeless.</>}
           plan={<>Expand <M>{r`\tfrac1{1 + x^2}`}</M> as a geometric series with <M>{r`q = -x^2`}</M>, and look for the power 9.</>}
           steps={[
-            { math: r`f(x) = x^3(1 - x^2 + x^4 - x^6 + \cdots) = x^3 - x^5 + x^7 - x^9 + \cdots`, why: <>Multiply through.</> },
-            { math: r`a_9 = -1 \;\Rightarrow\; f^{(9)}(0) = -9! = -362880`, why: <>Coefficient times factorial.</> },
-            { math: r`a_8 = 0 \;\Rightarrow\; f^{(8)}(0) = 0`, why: <>No even powers.</> },
+            { do: <>You need a series for <M>{r`\tfrac{1}{1 + x^2}`}</M>. Start from one you know.</>, math: r`\frac{1}{1 - q} = 1 + q + q^2 + q^3 + \cdots` },
+            { do: <>Put <M>{r`q = -x^2`}</M>. The minus makes the signs take turns.</>, math: r`\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \cdots` },
+            { do: <>Multiply every term by <M>{r`x^3`}</M>.</>, math: r`f(x) = x^3 - x^5 + x^7 - x^9 + \cdots` },
+            { do: <>The number in front of <M>{r`x^n`}</M> is the <M>{r`n`}</M>th derivative at 0, divided by <M>{r`n!`}</M>. So multiply it by <M>{r`n!`}</M> to get the derivative.</> },
+            { do: <>In front of <M>{r`x^9`}</M> stands −1.</>, math: r`f^{(9)}(0) = -1 \cdot 9! = -362880` },
+            { do: <>There’s no <M>{r`x^8`}</M>, so in front of it stands 0.</>, math: r`f^{(8)}(0) = 0 \cdot 8! = 0` },
           ]}
           answer={<>−362880 and 0.</>}
           check={<><M>f</M> is odd, so every even derivative at 0 has to be 0.</>}
@@ -170,9 +194,25 @@ export default function TaylorPage() {
           given={<>Find <M>{r`\displaystyle\lim_{x \to 0}\frac{e^x - e^{-x} - 2x}{x^3}`}</M> and <M>{r`\displaystyle\lim_{x \to 0}\frac{x - \sin x}{x^3}`}</M>.</>}
           read={<>Both tops start with a power higher than 1. The bottom tells you how far to expand.</>}
           plan={<>Write out the terms up to <M>{r`x^3`}</M>.</>}
-          steps={[
-            { math: r`e^x - e^{-x} = 2x + \frac{2x^3}{3!} + \cdots \;\Rightarrow\; \frac{2/6}{1} = \frac13`, why: <>Even powers cancel, and then the <M>{r`2x`}</M>.</> },
-            { math: r`x - \left(x - \frac{x^3}6 + \cdots\right) = \frac{x^3}6 - \cdots \;\Rightarrow\; \frac16`, why: <>The first term that survives decides.</> },
+          parts={[
+            {
+              title: <>The first limit</>,
+              steps: [
+                { do: <>Below stands <M>{r`x^3`}</M>. So write out both exponentials up to <M>{r`x^3`}</M>.</>, math: r`\begin{aligned}e^x &= 1 + x + \tfrac{x^2}{2} + \tfrac{x^3}{6} + \cdots\\ e^{-x} &= 1 - x + \tfrac{x^2}{2} - \tfrac{x^3}{6} + \cdots\end{aligned}` },
+                { do: <>Subtract the second from the first. The even powers cancel, and the odd ones double.</>, math: r`e^x - e^{-x} = 2x + \tfrac{x^3}{3} + \cdots` },
+                { do: <>Take away <M>{r`2x`}</M>, and divide by <M>{r`x^3`}</M>.</>, math: r`\frac{\frac{x^3}{3} + \cdots}{x^3} \to \frac13` },
+              ],
+              so: <><M>{r`\tfrac13`}</M></>,
+            },
+            {
+              title: <>The second limit</>,
+              steps: [
+                { do: <>Write out the sine up to <M>{r`x^3`}</M>.</>, math: r`\sin x = x - \tfrac{x^3}{6} + \cdots` },
+                { do: <>Take it away from <M>{r`x`}</M>.</>, math: r`x - \sin x = \tfrac{x^3}{6} - \cdots` },
+                { do: <>Divide by <M>{r`x^3`}</M>.</>, math: r`\to \frac16` },
+              ],
+              so: <><M>{r`\tfrac16`}</M></>,
+            },
           ]}
           answer={<><M>{r`\tfrac13`}</M> and <M>{r`\tfrac16`}</M>.</>}
           check={<>Three rounds of L&rsquo;Hôpital give the same, with three times the work.</>}
@@ -187,9 +227,24 @@ export default function TaylorPage() {
           given={<>Estimate <M>{r`e^{0.1}`}</M> with terms up to <M>{r`x^2`}</M>, and <M>{r`\sqrt{1.02}`}</M> with terms up to <M>{r`x^2`}</M>.</>}
           read={<>Both are close to a point where everything is known.</>}
           plan={<>For the root, use <M>{r`(1 + x)^{1/2}`}</M> with <M>{r`x = 0.02`}</M>.</>}
-          steps={[
-            { math: r`1 + 0.1 + \frac{0.01}2 = 1.105`, why: <>Left out: <M>{r`\tfrac{0.001}6 \approx 0.00017`}</M>.</> },
-            { math: r`1 + \frac{0.02}2 - \frac{0.02^2}8 = 1 + 0.01 - 0.00005 = 1.00995`, why: <><M>{r`\tfrac{a(a-1)}2 = -\tfrac18`}</M> for <M>{r`a = \tfrac12`}</M>.</> },
+          parts={[
+            {
+              title: <>The exponential</>,
+              steps: [
+                { do: <>Use the series up to <M>{r`x^2`}</M>, with <M>{r`x = 0.1`}</M>.</>, math: r`1 + x + \frac{x^2}{2} = 1 + 0.1 + \frac{0.01}{2} = 1.105` },
+                { do: <>How far off is that? About the first term you left out.</>, math: r`\frac{x^3}{6} = \frac{0.001}{6} \approx 0.00017` },
+              ],
+              so: <>1.105</>,
+            },
+            {
+              title: <>The root</>,
+              steps: [
+                { do: <>1.02 is <M>{r`1 + 0.02`}</M>. So use the series of <M>{r`(1 + x)^a`}</M> with <M>{r`a = \tfrac12`}</M> and <M>{r`x = 0.02`}</M>.</> },
+                { do: <>Find the two factors.</>, math: r`a = \tfrac12, \qquad \frac{a(a - 1)}{2} = \frac{\frac12 \cdot \left(-\frac12\right)}{2} = -\tfrac18` },
+                { do: <>Put them in.</>, math: r`1 + \tfrac12 \cdot 0.02 - \tfrac18 \cdot 0.02^2 = 1 + 0.01 - 0.00005 = 1.00995` },
+              ],
+              so: <>1.00995</>,
+            },
           ]}
           answer={<>1.105 and 1.00995.</>}
           check={<>The true values are 1.10517 and 1.0099505.</>}
@@ -233,19 +288,31 @@ export default function TaylorPage() {
   );
 }
 
-const codeTaylor = `def partial(x, terms, term):
-    return sum(term(x, n) for n in range(terms))
+const codeTaylor = `def sine_series(x, terms):
+    "x - x^3/3! + x^5/5! - ..., stopped after so many terms"
+    total = 0
+    for n in range(terms):
+        power = 2 * n + 1
+        total = total + (-1)**n * x**power / math.factorial(power)
+    return total
 
-sine = lambda x, n: (-1)**n * x**(2 * n + 1) / math.factorial(2 * n + 1)
-log1 = lambda x, n: (-1)**n * x**(n + 1) / (n + 1)
+def log_series(x, terms):
+    "x - x^2/2 + x^3/3 - ..., which should give ln(1 + x)"
+    total = 0
+    for n in range(1, terms + 1):
+        total = total - (-x)**n / n
+    return total
 
-print("error with this many terms       2          4          8         12")
-for name, x, term, true in [("sin 1      ", 1, sine, math.sin(1)), ("sin 5      ", 5, sine, math.sin(5)),
-                            ("ln(1 + 0.5)", 0.5, log1, math.log(1.5)), ("ln(1 + 1.5)", 1.5, log1, math.log(2.5))]:
-    print(name, "           ", *[f"{abs(partial(x, k, term) - true):10.5f}" for k in (2, 4, 8, 12)])`;
+print("how far off after 2, 4, 8 and 12 terms")
+for x in [1, 5]:
+    errors = [round(abs(sine_series(x, k) - math.sin(x)), 4) for k in [2, 4, 8, 12]]
+    print(f"sin {x}          {errors}")
+for x in [0.5, 1.5]:
+    errors = [round(abs(log_series(x, k) - math.log(1 + x)), 4) for k in [2, 4, 8, 12]]
+    print(f"ln(1 + {x})    {errors}")`;
 
-const outTaylor = `error with this many terms       2          4          8         12
-sin 1                      0.00814    0.00000    0.00000    0.00000
-sin 5                     14.87441    4.33373    0.00200    0.00000
-ln(1 + 0.5)                0.03047    0.00442    0.00015    0.00001
-ln(1 + 1.5)                0.54129    0.68192    1.82437    6.26817`;
+const outTaylor = `how far off after 2, 4, 8 and 12 terms
+sin 1          [0.0081, 0.0, 0.0, 0.0]
+sin 5          [14.8744, 4.3337, 0.002, 0.0]
+ln(1 + 0.5)    [0.0305, 0.0044, 0.0001, 0.0]
+ln(1 + 1.5)    [0.5413, 0.6819, 1.8244, 6.2682]`;

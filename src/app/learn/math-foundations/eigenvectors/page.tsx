@@ -220,11 +220,13 @@ export default function EigenvectorsPage() {
           second is at least 1, and never larger than the first. The next page depends on whether they&rsquo;re equal.
         </p>
 
+        <p>
+          First the three numbers of the characteristic equation, for the matrix of the second example below. Then the eigenvalues of matrices built from it.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeEigen} />
         <CodeOutput>{outEigen}</CodeOutput>
         <p>
-          The first two lines are the characteristic equation of the second worked example. Below, compare each row with the first: squared, turned into fractions, moved up by 2, unchanged. The last two rows agree
-          with each other, and with none of the others.
+          Compare each line with the first one: squared, turned into fractions, moved up by 2, unchanged. The last two lines agree with each other: <M>AB</M> and <M>BA</M> are different matrices with the same eigenvalues.
         </p>
 
         <h2>How a computer finds the largest one</h2>
@@ -256,11 +258,34 @@ export default function EigenvectorsPage() {
             1.</>}
           read={<>Two factors, and one direction for each.</>}
           plan={<>Trace and determinant give the equation. Then subtract each <M>{r`\lambda`}</M> from the diagonal and solve.</>}
-          steps={[
-            { math: r`\lambda^2 - 4\lambda + 3 = 0, \qquad \lambda = 3,\ 1`, why: <>Trace <M>{r`5 - 1 = 4`}</M>, determinant <M>{r`-5 + 8 = 3`}</M>. The numbers with sum 4 and product 3 are 3 and 1.</> },
-            { math: r`A - 3I = \begin{pmatrix}2&-2\\4&-4\end{pmatrix}, \qquad 2x - 2y = 0, \qquad (1, 1)`, why: <>The second row is a multiple of the first. It has to be, otherwise only{" "}
-              <M>{r`\mathbf 0`}</M> would solve it.</> },
-            { math: r`A - I = \begin{pmatrix}4&-2\\4&-2\end{pmatrix}, \qquad 4x - 2y = 0, \qquad (1, 2)`, why: <>The same for the other one.</> },
+          parts={[
+            {
+              title: <>The eigenvalues</>,
+              steps: [
+                { do: <>Find the trace and the determinant.</>, math: r`5 + (-1) = 4, \qquad 5 \cdot (-1) - (-2) \cdot 4 = -5 + 8 = 3` },
+                { do: <>Put them into the characteristic equation.</>, math: r`\lambda^2 - 4\lambda + 3 = 0` },
+                { do: <>Which two numbers have the sum 4 and the product 3?</>, math: r`(\lambda - 3)(\lambda - 1) = 0` },
+              ],
+              so: <>3 and 1</>,
+            },
+            {
+              title: <>The eigenvector for 3</>,
+              steps: [
+                { do: <>Subtract 3 from the diagonal.</>, math: r`A - 3I = \begin{pmatrix}2&-2\\4&-4\end{pmatrix}` },
+                { do: <>You look for <M>{r`(x, y)`}</M> that this matrix sends to <M>{r`\mathbf 0`}</M>. The first row says</>, math: r`2x - 2y = 0 \;\Rightarrow\; y = x`, why: <>The second row says the same, twice over. That’s always so. If it isn’t, the eigenvalue is wrong.</> },
+                { do: <>The vector starts with 1.</> },
+              ],
+              so: <><M>{r`(1, 1)`}</M></>,
+            },
+            {
+              title: <>The eigenvector for 1</>,
+              steps: [
+                { do: <>Subtract 1 from the diagonal.</>, math: r`A - I = \begin{pmatrix}4&-2\\4&-2\end{pmatrix}` },
+                { do: <>The first row says</>, math: r`4x - 2y = 0 \;\Rightarrow\; y = 2x` },
+                { do: <>With <M>{r`x = 1`}</M> that’s</> },
+              ],
+              so: <><M>{r`(1, 2)`}</M></>,
+            },
           ]}
           answer={<>3 with <M>{r`(1, 1)`}</M>, and 1 with <M>{r`(1, 2)`}</M>.</>}
           check={<>Multiply: <M>{r`A(1, 2) = (5 - 4,\ 4 - 2) = (1, 2)`}</M>, so this one doesn&rsquo;t move at all. And <M>{r`A(1, 1) = (3, 3)`}</M>.</>}
@@ -276,11 +301,29 @@ export default function EigenvectorsPage() {
             <M>{r`(1, y, z)`}</M> is an eigenvector for the middle one.</>}
           read={<>A cubic equation, and then one null space.</>}
           plan={<>Three numbers give the cubic without expanding <M>{r`\det(A - \lambda I)`}</M>. Guess one solution, and the trace and the determinant give the other two.</>}
-          steps={[
-            { math: r`\text{trace} = 8, \qquad m = (4 + 1) + (3 - 1) + (12 - 0) = 19, \qquad \det A = 12`, why: <>The small determinants keep rows and columns 1 and 2, then 1 and 3, then 2 and 3.</> },
-            { math: r`\lambda^3 - 8\lambda^2 + 19\lambda - 12 = 0`, why: <>Whole solutions divide 12. For <M>{r`\lambda = 1`}</M> you get <M>{r`1 - 8 + 19 - 12 = 0`}</M>.</> },
-            { math: r`\text{sum } 8 - 1 = 7, \qquad \text{product } \tfrac{12}1 = 12, \qquad 3 \text{ and } 4`, why: <>No division of polynomials needed.</> },
-            { math: r`A - 3I = \begin{pmatrix}-2&-1&1\\1&1&0\\1&1&0\end{pmatrix}, \qquad y = -x, \qquad z = 2x + y = x`, why: <>The second row gives <M>y</M>, and the first gives <M>z</M>.</> },
+          parts={[
+            {
+              title: <>The eigenvalues</>,
+              steps: [
+                { do: <>The trace is the sum of the diagonal.</>, math: r`1 + 4 + 3 = 8` },
+                { do: <>For <M>{r`m`}</M>, cross out one row and the column with the same number, and take the determinant of what’s left. Do that three times.</>, math: r`\begin{aligned}\text{without 3:}\quad \begin{vmatrix}1&-1\\1&4\end{vmatrix} &= 4 + 1 = 5\\ \text{without 2:}\quad \begin{vmatrix}1&1\\1&3\end{vmatrix} &= 3 - 1 = 2\\ \text{without 1:}\quad \begin{vmatrix}4&0\\1&3\end{vmatrix} &= 12 - 0 = 12\end{aligned}` },
+                { do: <>Add them.</>, math: r`m = 5 + 2 + 12 = 19` },
+                { do: <>Find the determinant, along the second row. It has a 0 in it.</>, math: r`-1\,\begin{vmatrix}-1&1\\1&3\end{vmatrix} + 4\,\begin{vmatrix}1&1\\1&3\end{vmatrix} = -1 \cdot (-4) + 4 \cdot 2 = 12` },
+                { do: <>Put the three numbers into the equation. The signs take turns.</>, math: r`\lambda^3 - 8\lambda^2 + 19\lambda - 12 = 0` },
+                { do: <>A whole solution has to divide 12. Try 1.</>, math: r`1 - 8 + 19 - 12 = 0`, why: <>It works, so 1 is an eigenvalue.</> },
+                { do: <>The other two add up to <M>{r`8 - 1 = 7`}</M>, and multiply to <M>{r`12 : 1 = 12`}</M>. That’s 3 and 4.</> },
+              ],
+              so: <>1, 3 and 4</>,
+            },
+            {
+              title: <>The eigenvector for 3</>,
+              steps: [
+                { do: <>Subtract 3 from the diagonal.</>, math: r`A - 3I = \begin{pmatrix}-2&-1&1\\1&1&0\\1&1&0\end{pmatrix}` },
+                { do: <>The second row says <M>{r`x + y = 0`}</M>. With <M>{r`x = 1`}</M> you get</>, math: r`1 + y = 0 \;\Rightarrow\; y = -1` },
+                { do: <>The first row says <M>{r`-2x - y + z = 0`}</M>.</>, math: r`-2 + 1 + z = 0 \;\Rightarrow\; z = 1` },
+              ],
+              so: <><M>{r`(1, -1, 1)`}</M></>,
+            },
           ]}
           answer={<>1, 3, 4, and <M>{r`(1, -1, 1)`}</M>.</>}
           check={<><M>{r`A(1, -1, 1) = (3, -3, 3)`}</M>, from three short row sums.</>}
@@ -296,10 +339,12 @@ export default function EigenvectorsPage() {
           read={<>In each column, the three entries off the diagonal are the same.</>}
           plan={<>The equation would have degree 4. Look for a number that you can subtract from the diagonal so that all the rows become equal.</>}
           steps={[
-            { math: r`A - 2I = \begin{pmatrix}1&2&3&1\\1&2&3&1\\1&2&3&1\\1&2&3&1\end{pmatrix}`, why: <>Four equal rows, so rank one: <M>{r`\mathbf u = (1, 1, 1, 1)`}</M> times{" "}
-              <M>{r`\mathbf v^\top = (1, 2, 3, 1)`}</M>.</> },
-            { math: r`\mathbf v^\top\mathbf u = 1 + 2 + 3 + 1 = 7, \qquad \text{and } 0, 0, 0`, why: <>The eigenvalues of <M>{r`A - 2I`}</M>.</> },
-            { math: r`7 + 2 = 9, \qquad 0 + 2 = 2`, why: <>Adding <M>{r`2I`}</M> back moves all of them up by 2.</> },
+            { do: <>Look at the first column: 3, 1, 1, 1. Off the diagonal it’s always the same number. The second column has a 2 there, the third a 3, and the last a 1.</> },
+            { do: <>What must you take off the diagonal so that every row becomes <M>{r`(1, 2, 3, 1)`}</M>?</>, math: r`3 - 1 = 2, \qquad 4 - 2 = 2, \qquad 5 - 3 = 2, \qquad 3 - 1 = 2` },
+            { do: <>Always 2. So subtract <M>{r`2I`}</M>.</>, math: r`A - 2I = \begin{pmatrix}1&2&3&1\\1&2&3&1\\1&2&3&1\\1&2&3&1\end{pmatrix}` },
+            { do: <>All rows are equal, so this matrix has rank 1. It has one eigenvalue that isn’t 0, and that’s its trace.</>, math: r`1 + 2 + 3 + 1 = 7` },
+            { do: <>So <M>{r`A - 2I`}</M> has the eigenvalues 7, 0, 0 and 0.</> },
+            { do: <>Add <M>{r`2I`}</M> back. That raises every eigenvalue by 2.</>, math: r`7 + 2 = 9, \qquad 0 + 2 = 2` },
           ]}
           answer={<>9, 2, 2, 2.</>}
           check={<>They add up to 15, and so does the diagonal: <M>{r`3 + 4 + 5 + 3 = 15`}</M>.</>}
@@ -315,12 +360,27 @@ export default function EigenvectorsPage() {
             then <M>{r`\det(A + 2I)`}</M>.</>}
           read={<>You know the sum of the eigenvalues, the sum of their squares, and their product.</>}
           plan={<>For the cubic only <M>m</M> is missing, the sum of the products in pairs. Squaring the sum gives it to you.</>}
-          steps={[
-            { math: r`(\lambda_1 + \lambda_2 + \lambda_3)^2 = \lambda_1^2 + \lambda_2^2 + \lambda_3^2 + 2m`, why: <>Each pair appears twice when you expand the square.</> },
-            { math: r`4 = 26 + 2m, \qquad m = -11`, why: <>Now every number in the equation is known.</> },
-            { math: r`\lambda^3 - 2\lambda^2 - 11\lambda + 12 = 0`, why: <><M>{r`\lambda = 1`}</M> works: <M>{r`1 - 2 - 11 + 12 = 0`}</M>. The others have the sum 1 and the product −12, so they&rsquo;re 4 and
-              −3.</> },
-            { math: r`\det(A + 2I) = 6 \cdot 3 \cdot (-1) = -18`, why: <><M>{r`A + 2I`}</M> has the eigenvalues <M>{r`4 + 2`}</M>, <M>{r`1 + 2`}</M> and <M>{r`-3 + 2`}</M>.</> },
+          parts={[
+            {
+              title: <>The eigenvalues</>,
+              steps: [
+                { do: <>Call them <M>{r`\lambda_1, \lambda_2, \lambda_3`}</M>. The trace is their sum, and the trace of <M>{r`A^2`}</M> is the sum of their squares.</>, math: r`\begin{aligned}\lambda_1 + \lambda_2 + \lambda_3 &= 2\\ \lambda_1^2 + \lambda_2^2 + \lambda_3^2 &= 26\end{aligned}` },
+                { do: <>For the equation you also need <M>{r`m`}</M>, the sum of their products in pairs. Square the first line. Every pair appears twice.</>, math: r`(\lambda_1 + \lambda_2 + \lambda_3)^2 = \lambda_1^2 + \lambda_2^2 + \lambda_3^2 + 2m` },
+                { do: <>Put in the numbers.</>, math: r`4 = 26 + 2m \;\Rightarrow\; m = -11` },
+                { do: <>Now you have trace 2, <M>{r`m = -11`}</M> and determinant −12. The signs in front take turns: minus, plus, minus.</>, math: r`\lambda^3 - 2\lambda^2 - 11\lambda + 12 = 0` },
+                { do: <>Try 1.</>, math: r`1 - 2 - 11 + 12 = 0` },
+                { do: <>So 1 is an eigenvalue. The other two add up to <M>{r`2 - 1 = 1`}</M> and multiply to <M>{r`-12 : 1 = -12`}</M>. That’s 4 and −3.</> },
+              ],
+              so: <>4, 1 and −3</>,
+            },
+            {
+              title: <>The determinant of A + 2I</>,
+              steps: [
+                { do: <>Adding <M>{r`2I`}</M> raises each eigenvalue by 2.</>, math: r`4 + 2 = 6, \qquad 1 + 2 = 3, \qquad -3 + 2 = -1` },
+                { do: <>The determinant is their product.</>, math: r`6 \cdot 3 \cdot (-1) = -18` },
+              ],
+              so: <>−18</>,
+            },
           ]}
           answer={<>4, 1, −3, and the determinant is −18.</>}
           check={<>Squares: <M>{r`16 + 1 + 9 = 26`}</M>.</>}
@@ -376,30 +436,42 @@ export default function EigenvectorsPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 16px 7px 0", verticalAlign: "top" };
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
-const codeEigen = `A = [[1, -1, 1], [1, 4, 0], [1, 1, 3]]
+const codeEigen = `A = np.array([[1, -1, 1],
+              [1, 4, 0],
+              [1, 1, 3]])
 
-def small(i, j):
-    "the determinant that keeps rows and columns i and j"
-    return A[i][i] * A[j][j] - A[i][j] * A[j][i]
-
-trace = A[0][0] + A[1][1] + A[2][2]
-m = small(0, 1) + small(0, 2) + small(1, 2)
-det = sum(A[0][j] * (A[1][(j+1) % 3] * A[2][(j+2) % 3] - A[1][(j+2) % 3] * A[2][(j+1) % 3]) for j in range(3))
+trace = A[0, 0] + A[1, 1] + A[2, 2]
+m = ((A[0, 0] * A[1, 1] - A[0, 1] * A[1, 0])         # rows and columns 1 and 2
+     + (A[0, 0] * A[2, 2] - A[0, 2] * A[2, 0])       # 1 and 3
+     + (A[1, 1] * A[2, 2] - A[1, 2] * A[2, 1]))      # 2 and 3
+det = round(np.linalg.det(A))
 print("trace", trace, "  m", m, "  determinant", det)
-print("whole solutions", [x for x in range(-abs(det), abs(det) + 1) if x**3 - trace * x**2 + m * x - det == 0])
 
-A = np.array(A)
+# try every whole number that could solve the equation
+for x in range(-12, 13):
+    if x**3 - trace * x**2 + m * x - det == 0:
+        print("a solution:", x)
+
+def eigenvalues(M):
+    return np.sort(np.linalg.eigvals(M).real).round(3)
+
 B = np.array([[2, 1, 0], [0, 1, 1], [1, 0, 3]])
-for name, X in [("A", A), ("A squared", A @ A), ("A inverse", np.linalg.inv(A)), ("A + 2I", A + 2 * np.eye(3)),
-                ("A transposed", A.T), ("AB", A @ B), ("BA", B @ A)]:
-    print(f"{name:13}", "".join(f"{v:8.3f}" for v in sorted(np.linalg.eigvals(X).real)))`;
+print("A            ", eigenvalues(A))
+print("A squared    ", eigenvalues(A @ A))
+print("A inverse    ", eigenvalues(np.linalg.inv(A)))
+print("A + 2I       ", eigenvalues(A + 2 * np.eye(3)))
+print("A transposed ", eigenvalues(A.T))
+print("AB           ", eigenvalues(A @ B))
+print("BA           ", eigenvalues(B @ A))`;
 
 const outEigen = `trace 8   m 19   determinant 12
-whole solutions [1, 3, 4]
-A                1.000   3.000   4.000
-A squared        1.000   9.000  16.000
-A inverse        0.250   0.333   1.000
-A + 2I           3.000   5.000   6.000
-A transposed     1.000   3.000   4.000
-AB               1.708   4.000  12.292
-BA               1.708   4.000  12.292`;
+a solution: 1
+a solution: 3
+a solution: 4
+A             [1. 3. 4.]
+A squared     [ 1.  9. 16.]
+A inverse     [0.25  0.333 1.   ]
+A + 2I        [3. 5. 6.]
+A transposed  [1. 3. 4.]
+AB            [ 1.708  4.    12.292]
+BA            [ 1.708  4.    12.292]`;

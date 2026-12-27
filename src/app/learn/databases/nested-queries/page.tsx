@@ -13,6 +13,7 @@ import { InnerQueryLab } from "@/components/labs/InnerQueryLab";
 import { KITCHEN_SETUP } from "@/lib/runtimeSetup";
 import { SQL_NESTED_PROBLEMS } from "@/content/databases/sqlNested";
 
+const r = String.raw;
 export const metadata = {
   title: "SQL: nested and correlated queries — Manifold",
   description:
@@ -138,10 +139,23 @@ WHERE m.stars > Mean.mean`}</Snippet>
           given={<>How many rows does each query give for the kitchen?<Snippet>{W1}</Snippet></>}
           read={<>First, dishes above the average price. Second, ratings above the average <em>of the same cook</em>.</>}
           plan={<>The first needs one number, and the second needs one for each cook.</>}
-          steps={[
-            { why: <>Prices 4, 9, 7, 6 have the average 6.5. Above it: pasta and curry, 2 rows.</> },
-            { why: <>Averages for each cook: Ana 4, Ben 3, Cem 5.</> },
-            { why: <>Above their own: Ana&rsquo;s 5 and Ben&rsquo;s 4. Cem&rsquo;s only rating is equal to the average. So 2 rows.</> },
+          parts={[
+            {
+              title: <>Above the average price</>,
+              steps: [
+                { do: <>The inner query gives a single number.</>, math: r`\frac{4 + 9 + 7 + 6}{4} = \frac{26}{4} = 6.5` },
+                { do: <>Which prices are above 6.5? Pasta (9) and curry (7).</> },
+              ],
+              so: <>2 rows</>,
+            },
+            {
+              title: <>Above the cook’s own average</>,
+              steps: [
+                { do: <>Now the inner query mentions the row outside, so it gives a new number for each cook.</>, math: r`\begin{aligned}\text{Ana:}\quad (5 + 3 + 4) : 3 &= 4\\ \text{Ben:}\quad (4 + 2) : 2 &= 3\\ \text{Cem:}\quad 5 : 1 &= 5\end{aligned}` },
+                { do: <>Compare every rating with its own cook’s average. Ana’s 5 is above 4. Ben’s 4 is above 3. Cem’s 5 isn’t above 5, only equal.</> },
+              ],
+              so: <>2 rows</>,
+            },
           ]}
           answer={<>2 and 2.</>}
           check={<>Someone with a single rating can never be above their own average.</>}
@@ -163,10 +177,25 @@ WHERE m.stars > Mean.mean`}</Snippet>
           }
           read={<>Both want the employees whose id never appears as a boss.</>}
           plan={<>Write down the list that the first inner query gives.</>}
-          steps={[
-            { why: <>The list is NULL, 1, 1, 2, 2. It contains a NULL, so NOT IN is never true: 0 rows.</> },
-            { why: <>NOT EXISTS looks for a row with <code>b.boss = e.id</code>. For 3, 4 and 5 there&rsquo;s none.</> },
-            { why: <>The row with NULL doesn&rsquo;t fit anybody, and that&rsquo;s harmless here. So 3 rows.</> },
+          parts={[
+            {
+              title: <>With NOT IN</>,
+              steps: [
+                { do: <>The inner query lists the column <code>boss</code>.</>, math: r`\text{NULL}, \; 1, \; 1, \; 2, \; 2` },
+                { do: <>Take Cy, with the id 3. <code>3 NOT IN (NULL, 1, 1, 2, 2)</code> means: 3 isn’t NULL, and 3 isn’t 1, and so on.</> },
+                { do: <>Is 3 different from NULL? That’s unknown. So the whole “and” can’t become true, for nobody in the table.</> },
+              ],
+              so: <>0 rows</>,
+            },
+            {
+              title: <>With NOT EXISTS</>,
+              steps: [
+                { do: <>For each employee, look for a row that has this id as its boss.</> },
+                { do: <>Ada (1) is the boss of Bob and Cy, and Bob (2) is the boss of Di and Eve. A row exists, so both are out.</> },
+                { do: <>For Cy (3), Di (4) and Eve (5) there’s no such row. The row with NULL fits nobody, and that does no harm here.</> },
+              ],
+              so: <>3 rows</>,
+            },
           ]}
           answer={<>0 and 3.</>}
           check={<>With <code>WHERE boss IS NOT NULL</code> in the first inner query, it gives 3 as well.</>}
@@ -182,10 +211,30 @@ WHERE m.stars > Mean.mean`}</Snippet>
           given={<>How many dishes does the query in the middle find for Ben? How many for Dia? How many names does the whole query give?<Snippet>{W3}</Snippet></>}
           read={<>From the inside out: a row that proves that the cook makes the dish, then the dishes without such a proof, then the cooks without such dishes.</>}
           plan={<>For each cook, list the missing dishes among soup, pasta and curry.</>}
-          steps={[
-            { why: <>Ben makes soup and curry. Missing: pasta, so 1.</> },
-            { why: <>Dia makes nothing. Missing: all 3.</> },
-            { why: <>Cem lacks two, and Ana none. So only Ana is left.</> },
+          parts={[
+            {
+              title: <>Which dishes are missing for Ben?</>,
+              steps: [
+                { do: <>The query in the middle goes through soup, pasta and curry (the tart is left out). It keeps a dish if there’s <em>no</em> row in Makes with this cook and this dish.</> },
+                { do: <>Ben makes soup and curry. There’s no row for pasta.</> },
+              ],
+              so: <>1 dish</>,
+            },
+            {
+              title: <>And for Dia?</>,
+              steps: [
+                { do: <>Dia makes nothing, so none of the three has a row.</> },
+              ],
+              so: <>3 dishes</>,
+            },
+            {
+              title: <>The whole query</>,
+              steps: [
+                { do: <>The outer query keeps a cook if the middle one finds nothing. So nothing may be missing.</> },
+                { do: <>Ana makes all three: nothing is missing. Ben lacks one, Cem lacks two (soup and curry), and Dia three.</> },
+              ],
+              so: <>1 name: Ana</>,
+            },
           ]}
           answer={<>1, 3, and 1 name.</>}
           check={<>Without <code>d.title &lt;&gt; &apos;tart&apos;</code> even Ana would miss something, and the result would be empty.</>}
@@ -201,10 +250,22 @@ WHERE m.stars > Mean.mean`}</Snippet>
           given={<>Which price does the first query give? How many rows does the second give?<Snippet>{W4}</Snippet></>}
           read={<>The inner query counts the dishes that cost more than <code>d</code>.</>}
           plan={<>Write that number next to each dish.</>}
-          steps={[
-            { why: <>Pasta 9 has 0 above it, curry 7 has 1, tart 6 has 2, soup 4 has 3.</> },
-            { why: <>Exactly 1 above it: curry, with the price 7.</> },
-            { why: <>Fewer than 2 above it: pasta and curry, 2 rows.</> },
+          parts={[
+            {
+              title: <>The first query</>,
+              steps: [
+                { do: <>The inner query counts the dishes that are dearer than this one. Write that number beside each dish.</>, why: <><RowTable cols="dish price dearer_ones" rows="pasta 9 0 | curry 7 1 | tart 6 2 | soup 4 3" /></> },
+                { do: <><code>= 1</code> asks for the dish with exactly one above it. That’s the curry.</> },
+              ],
+              so: <>7</>,
+            },
+            {
+              title: <>The second query</>,
+              steps: [
+                { do: <><code>{"< 2"}</code> asks for the dishes with 0 or 1 above them: pasta and curry.</> },
+              ],
+              so: <>2 rows</>,
+            },
           ]}
           answer={<>7, and 2 rows.</>}
           check={<>So <code>&lt; n</code> gives the top n, if no two prices are equal.</>}

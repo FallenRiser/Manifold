@@ -127,9 +127,10 @@ export default function MinimaxPage() {
           read={<>Three levels of decisions on the way over C, only two elsewhere.</>}
           plan={<>Begin at the lowest node, E. A parent can only be done when all its children are.</>}
           steps={[
-            { math: r`E = \max(2, 7) = 7`, why: <>MAX moves again there.</> },
-            { math: r`B = \min(6, 9, 4) = 4, \qquad C = \min(7, 8) = 7, \qquad D = \min(5, 3) = 3`, why: <>MIN moves at all three. An end counts like any other child.</> },
-            { math: r`A = \max(4, 7, 3) = 7`, why: <>MAX goes to C.</> },
+            { do: <>Work from the bottom up. A node can only be done once all its children are.</> },
+            { do: <><strong>E</strong> is at the bottom, and MAX moves there.</>, math: r`E = \max(2, 7) = 7` },
+            { do: <><strong>B, C and D.</strong> MIN moves, and takes the smallest. C has the child E, with 7, and the end 8.</>, math: r`\begin{aligned}B &= \min(6, 9, 4) = 4\\ C &= \min(7, 8) = 7\\ D &= \min(5, 3) = 3\end{aligned}` },
+            { do: <><strong>A.</strong> MAX takes the largest.</>, math: r`A = \max(4, 7, 3) = 7` },
           ]}
           answer={<>4, 7 and 3, and the game is worth 7.</>}
           check={<>Play it: MAX goes to C. If MIN takes the 8, that&rsquo;s even better for MAX. If MIN goes to E, MAX takes the 7. So at least 7 is certain.</>}
@@ -145,10 +146,25 @@ export default function MinimaxPage() {
           given={<>In the game with 10 coins (take 1 or 2, the last coin wins), how many do you take first? Now the rule changes: you may take 1, 2 or 3 coins. Which is the smallest heap with at least one coin that&rsquo;s lost for the one who has to move?</>}
           read={<>No tree is given. It would have hundreds of nodes, but there are only ten different heaps.</>}
           plan={<>Work upwards from the empty heap. A heap is lost if every move leads to a won one.</>}
-          steps={[
-            { why: <>Take 1 or 2: 1 and 2 are won, because you take everything. 3 is lost, because both moves leave a won heap. Then 4 and 5 are won, 6 is lost, and so on.</> },
-            { math: r`10 - 1 = 9 = 3 \cdot 3`, why: <>Leave a multiple of 3. That&rsquo;s one coin.</> },
-            { why: <>Take 1, 2 or 3: now 1, 2 and 3 are won at once. From 4, every move leaves one of these. So 4 is lost.</> },
+          parts={[
+            {
+              title: <>Take 1 or 2, starting with 10</>,
+              steps: [
+                { do: <>Go up from the smallest heaps. Is a heap won for the one who has to move?</> },
+                { do: <>1 and 2 are won: take everything. 3 is lost: whether you take 1 or 2, the other one gets a heap of 2 or 1, which is won.</> },
+                { do: <>4 and 5 are won: take 1 or 2 and leave the 3. 6 is lost: you leave 5 or 4.</>, why: <>So the multiples of 3 are lost.</> },
+                { do: <>With 10 coins, leave a multiple of 3 to the other one. That’s 9.</>, math: r`10 - 1 = 9` },
+              ],
+              so: <>Take 1 coin</>,
+            },
+            {
+              title: <>Take 1, 2 or 3</>,
+              steps: [
+                { do: <>Now 1, 2 and 3 are won: take everything.</> },
+                { do: <>With 4 you leave 3, 2 or 1. All of them are won for the other one.</> },
+              ],
+              so: <>4 is the smallest lost heap</>,
+            },
           ]}
           answer={<>One coin, and the heap of 4.</>}
           check={<>From then on, whatever your friend takes, you take what&rsquo;s missing to 3. Then the heap stays a multiple of 3 for them, down to 0.</>}
@@ -167,10 +183,23 @@ export default function MinimaxPage() {
           </>}
           read={<>Three kinds of levels: MAX, chance and MIN.</>}
           plan={<>MIN first, then the averages. For the second part, MIN&rsquo;s choices stay the same, because squaring keeps the order here.</>}
-          steps={[
-            { math: r`D = 3, \quad E = 6, \quad F = 20, \quad G = 0`, why: <>The smaller one each time.</> },
-            { math: r`B = \tfrac12 \cdot 3 + \tfrac12 \cdot 6 = 4.5, \qquad C = 0.2 \cdot 20 + 0.8 \cdot 0 = 4`, why: <>So B is the better move.</> },
-            { math: r`B = \tfrac12 \cdot 9 + \tfrac12 \cdot 36 = 22.5, \qquad C = 0.2 \cdot 400 = 80`, why: <>Now C is far ahead.</> },
+          parts={[
+            {
+              title: <>The first time</>,
+              steps: [
+                { do: <>Start at the bottom, where MIN moves and takes the smaller end.</>, math: r`D = 3, \quad E = 6, \quad F = 20, \quad G = 0` },
+                { do: <>At B and C chance decides. So take the average, weighted with the chances.</>, math: r`\begin{aligned}B &= 0.5 \cdot 3 + 0.5 \cdot 6 = 4.5\\ C &= 0.2 \cdot 20 + 0.8 \cdot 0 = 4\end{aligned}` },
+              ],
+              so: <>4.5 and 4. MAX goes to B.</>,
+            },
+            {
+              title: <>With squared ends</>,
+              steps: [
+                { do: <>MIN still prefers the same ends, since a smaller number also has the smaller square here.</>, math: r`D = 9, \quad E = 36, \quad F = 400, \quad G = 0` },
+                { do: <>Take the averages again.</>, math: r`\begin{aligned}B &= 0.5 \cdot 9 + 0.5 \cdot 36 = 22.5\\ C &= 0.2 \cdot 400 + 0.8 \cdot 0 = 80\end{aligned}`, why: <>Squaring keeps the order of the ends, and still the best move changes.</> },
+              ],
+              so: <>22.5 and 80. Now MAX goes to C.</>,
+            },
           ]}
           answer={<>4.5 and 4, then 22.5 and 80.</>}
           check={<>Without chance, squaring positive numbers could never have changed a decision. Here it made the rare 20 so large that it outweighs everything.</>}
@@ -190,9 +219,10 @@ export default function MinimaxPage() {
           read={<>Lists in place of single numbers. A whole list moves up the tree.</>}
           plan={<>P3 compares third numbers, P2 second ones, P1 first ones.</>}
           steps={[
-            { math: r`D: (6, 2, 4), \quad E: (2, 6, 3), \quad F: (4, 4, 5), \quad G: (5, 3, 6)`, why: <>P3 takes the larger third number: 4, 3, 5 and 6.</> },
-            { math: r`B: (2, 6, 3), \qquad C: (4, 4, 5)`, why: <>P2 compares 2 with 6, and 4 with 3.</> },
-            { math: r`A: (4, 4, 5)`, why: <>P1 compares 2 with 4.</> },
+            { do: <>Every player only looks at their own number: P1 at the first, P2 at the second and P3 at the third.</> },
+            { do: <><strong>P3 moves at the bottom</strong>, and compares the third numbers.</>, math: r`\begin{aligned}D:&\quad 1 \text{ or } 4 \;\to\; (6, 2, 4)\\ E:&\quad 3 \text{ or } 2 \;\to\; (2, 6, 3)\\ F:&\quad 5 \text{ or } 2 \;\to\; (4, 4, 5)\\ G:&\quad 6 \text{ or } 3 \;\to\; (5, 3, 6)\end{aligned}` },
+            { do: <><strong>P2 moves at B and C</strong>, and compares the second numbers of these.</>, math: r`\begin{aligned}B:&\quad 2 \text{ or } 6 \;\to\; (2, 6, 3)\\ C:&\quad 4 \text{ or } 3 \;\to\; (4, 4, 5)\end{aligned}` },
+            { do: <><strong>P1 moves at A</strong>, and compares the first numbers.</>, math: r`A: \quad 2 \text{ or } 4 \;\to\; (4, 4, 5)` },
           ]}
           answer={<>4 for P1, 4 for P2 and 5 for P3.</>}
           check={<>P1 would like the 9, but it lies behind a choice of P3, who&rsquo;d rather have 6 than 3.</>}

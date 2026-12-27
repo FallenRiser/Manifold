@@ -12,6 +12,7 @@ import SawtoothLab from "@/components/labs/SawtoothLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { WILSON_PROBLEMS } from "@/content/inference/wilson";
 
+const r = String.raw;
 export const metadata = {
   title: "An interval for an accuracy — Manifold",
   description:
@@ -204,18 +205,11 @@ export default function AccuracyIntervalsPage() {
             0.8574, which makes it a good place to learn the formula.</>}
           plan={<>Compute <M>{String.raw`z^2/n`}</M>, then the centre and the half-width from the statement.</>}
           steps={[
-            {
-              math: String.raw`\frac{z^2}{n} = \frac{3.8416}{500} = 0.0076832`,
-              why: <>The quantity that sets how far Wilson departs from the plug-in interval.</>,
-            },
-            {
-              math: String.raw`\text{centre} = \frac{0.824 + 0.0038416}{1.0076832} = 0.8215`,
-              why: <>Pulled from 0.824 towards one half.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} \text{half-width} = \frac{1.96}{1.0076832}\sqrt{\frac{0.824 \times 0.176}{500} + \frac{3.8416}{10^6}} \\ = 1.9451 \times 0.017143 = 0.0333 \end{gathered}`,
-              why: <>The extra term under the root is about 1% of the first.</>,
-            },
+            { do: <>Start with the number that both parts of Wilson’s formula need.</>, math: r`\frac{z^2}{n} = \frac{1.96^2}{500} = \frac{3.8416}{500} = 0.0076832` },
+            { do: <><strong>The centre.</strong> Take the observed accuracy, <M>{r`\tfrac{412}{500} = 0.824`}</M>. Add half of that number, and divide by 1 plus that number.</>, math: r`\frac{0.824 + 0.0038416}{1 + 0.0076832} = \frac{0.8278416}{1.0076832} = 0.8215`, why: <>The centre has moved a little from 0.824 towards one half.</> },
+            { do: <><strong>The half-width.</strong> Under the root stands the usual variance, and a small extra term.</>, math: r`\sqrt{\frac{0.824 \cdot 0.176}{500} + \frac{3.8416}{4 \cdot 500^2}} = 0.017143` },
+            { do: <>Multiply by 1.96, and divide by the same number as before.</>, math: r`\frac{1.96}{1.0076832} \cdot 0.017143 = 0.0333` },
+            { do: <>Take that away from the centre, and add it.</>, math: r`0.8215 - 0.0333 = 0.7882, \qquad 0.8215 + 0.0333 = 0.8548`, why: <>With all decimals the upper end is 0.8549.</> },
           ]}
           answer={<>0.8215 ± 0.0333, from 0.7882 to 0.8549.</>}
           check={<>The cell printed the same interval. It is the plug-in interval moved down by 0.0025: on 500 cases at
@@ -236,18 +230,35 @@ export default function AccuracyIntervalsPage() {
           read={<>Zero errors: a count at the edge, where the plug-in interval has nothing to say.</>}
           plan={<>The one-sided bound asks for the error rate at which a clean run of 50 has chance 0.05. Wilson&rsquo;s
             lower end for <M>{String.raw`k = n`}</M> is <M>{String.raw`n/(n+z^2)`}</M>, the mirror of problem 10.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\hat p = 1 \;\Rightarrow\; 1 \pm 1.96\sqrt{\frac{1 \times 0}{50}} = [1, 1]`,
-              why: <>The plug-in interval is a single point.</>,
+              title: <>The plug-in interval</>,
+              steps: [
+                { do: <>The observed accuracy is 1, so its estimated variance is <M>{r`1 \cdot 0 = 0`}</M>.</>, math: r`1 \pm 1.96\sqrt{\frac{1 \cdot 0}{50}} = 1 \pm 0` },
+              ],
+              so: <>It’s the single point 1, as if you were completely sure.</>,
             },
             {
-              math: String.raw`1 - 0.05^{1/50} = 0.0582, \qquad \frac{3}{50} = 0.06`,
-              why: <>The exact bound and the rule of three.</>,
+              title: <>The exact upper bound for the error rate</>,
+              steps: [
+                { do: <>Suppose the true error rate is <M>{r`q`}</M>. Then a clean run of 50 has the chance <M>{r`(1 - q)^{50}`}</M>. Look for the <M>{r`q`}</M> at which that’s 0.05.</>, math: r`(1 - q)^{50} = 0.05` },
+                { do: <>Take the 50th root, and solve for <M>{r`q`}</M>.</>, math: r`q = 1 - 0.05^{1/50} = 0.0582` },
+              ],
+              so: <>0.0582</>,
             },
             {
-              math: String.raw`\frac{50}{50 + 3.8416} = 0.9286`,
-              why: <>Wilson&rsquo;s lower end; the upper end is 1.</>,
+              title: <>The rule of three</>,
+              steps: [
+                { do: <>For zero errors, divide 3 by the number of cases.</>, math: r`\frac{3}{50} = 0.06` },
+              ],
+              so: <>0.06, nearly the same</>,
+            },
+            {
+              title: <>Wilson’s interval</>,
+              steps: [
+                { do: <>With all cases right, the upper end is 1. The lower end becomes very short.</>, math: r`\frac{n}{n + z^2} = \frac{50}{50 + 3.8416} = 0.9286` },
+              ],
+              so: <>From 0.9286 to 1</>,
             },
           ]}
           answer={<>The plug-in interval is the point 1. The error rate is below 0.0582 with 95% confidence (0.06 by the
@@ -267,18 +278,24 @@ export default function AccuracyIntervalsPage() {
           read={<>A rate near zero with a count of one: the case where the two intervals part company.</>}
           plan={<>Both formulas with <M>{String.raw`\hat p = 0.002`}</M>; <M>{String.raw`z^2/n`}</M> is 0.0076832, as in
             the first example.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`0.002 \pm 1.96\sqrt{\frac{0.002 \times 0.998}{500}} = 0.002 \pm 0.0039`,
-              why: <>The plug-in interval: −0.0019 to 0.0059.</>,
+              title: <>The plug-in interval</>,
+              steps: [
+                { do: <>One case in 500 is a rate of</>, math: r`\hat p = \frac{1}{500} = 0.002` },
+                { do: <>Find the half-width.</>, math: r`1.96\sqrt{\frac{0.002 \cdot 0.998}{500}} = 0.0039` },
+                { do: <>Take it away, and add it.</>, math: r`0.002 - 0.0039 = -0.0019, \qquad 0.002 + 0.0039 = 0.0059` },
+              ],
+              so: <>From −0.0019 to 0.0059. A rate can’t be negative.</>,
             },
             {
-              math: String.raw`\text{centre} = \frac{0.002 + 0.0038416}{1.0076832} = 0.0058`,
-              why: <>Wilson&rsquo;s centre, nearly three times the observed rate.</>,
-            },
-            {
-              math: String.raw`\begin{gathered} \text{half-width} = 1.9451\sqrt{\frac{0.002 \times 0.998}{500} + \frac{3.8416}{10^6}} \\ = 1.9451 \times 0.0027989 = 0.0054 \end{gathered}`,
-              why: <>Here the extra term is as large as the first.</>,
+              title: <>Wilson’s interval</>,
+              steps: [
+                { do: <>The centre, with <M>{r`\tfrac{z^2}{n} = 0.0076832`}</M> as in the first example:</>, math: r`\frac{0.002 + 0.0038416}{1.0076832} = 0.0058`, why: <>That’s nearly three times the observed rate. With so few errors, Wilson pulls hard towards one half.</> },
+                { do: <>The half-width:</>, math: r`\frac{1.96}{1.0076832}\sqrt{\frac{0.002 \cdot 0.998}{500} + \frac{3.8416}{4 \cdot 500^2}} = 0.0054` },
+                { do: <>Take it away, and add it.</>, math: r`0.0058 - 0.0054 = 0.0004, \qquad 0.0058 + 0.0054 = 0.0112` },
+              ],
+              so: <>From 0.0004 to 0.0112</>,
             },
           ]}
           answer={<>Plug-in: −0.0019 to 0.0059. Wilson: 0.0004 to 0.0112.</>}
@@ -298,18 +315,12 @@ export default function AccuracyIntervalsPage() {
           read={<>Coverage is a statement about all eleven counts the test set could show, weighted by their chances.</>}
           plan={<>For each count, check whether its interval reaches 0.9; add the binomial chances of those that do.</>}
           steps={[
-            {
-              math: String.raw`k = 10{:}\ [1, 1], \qquad k = 9{:}\ 0.9 \pm 0.186, \qquad k = 7{:}\ 0.7 \pm 0.284 = [0.416, 0.984]`,
-              why: <>10 misses; 9, 8 and 7 cover.</>,
-            },
-            {
-              math: String.raw`k = 6{:}\ 0.6 \pm 0.304 = [0.296, 0.904], \qquad k = 5{:}\ 0.5 \pm 0.310 = [0.190, 0.810]`,
-              why: <>6 covers, just; 5 and below miss.</>,
-            },
-            {
-              math: String.raw`P(6 \le K \le 9) = 0.0112 + 0.0574 + 0.1937 + 0.3874 = 0.6497`,
-              why: <>The binomial chances of the covering counts.</>,
-            },
+            { do: <>The test set can show 0 to 10 right answers. For each count, build the interval and ask whether 0.9 is in it.</> },
+            { do: <><strong>10 right.</strong> The estimated variance is 0, so the interval is the point 1.</>, why: <>0.9 isn’t in it.</> },
+            { do: <><strong>9 right, 8 right, 7 right.</strong> For 7, for example:</>, math: r`0.7 \pm 1.96\sqrt{\frac{0.7 \cdot 0.3}{10}} = 0.7 \pm 0.284 \;\Rightarrow\; 0.416 \text{ to } 0.984`, why: <>0.9 is in all three.</> },
+            { do: <><strong>6 right.</strong></>, math: r`0.6 \pm 1.96\sqrt{\frac{0.6 \cdot 0.4}{10}} = 0.6 \pm 0.304 \;\Rightarrow\; 0.296 \text{ to } 0.904`, why: <>0.9 is just in it.</> },
+            { do: <><strong>5 right or fewer.</strong></>, math: r`0.5 \pm 1.96\sqrt{\frac{0.5 \cdot 0.5}{10}} = 0.5 \pm 0.310 \;\Rightarrow\; 0.190 \text{ to } 0.810`, why: <>0.9 isn’t in it, and for smaller counts it’s even farther away.</> },
+            { do: <>So the interval covers 0.9 for 6, 7, 8 and 9. How likely are these counts, if the true accuracy is 0.9?</>, math: r`0.0112 + 0.0574 + 0.1937 + 0.3874 = 0.6497` },
           ]}
           answer={<>The 95% interval covers 0.6497 of the time.</>}
           check={<>Move the truth up to 0.905 and the interval for <M>{String.raw`k = 6`}</M>, which stops at 0.904, no

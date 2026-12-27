@@ -12,6 +12,7 @@ import ResampleLab from "@/components/labs/ResampleLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { RESAMPLE_PROBLEMS } from "@/content/inference/resample";
 
+const r = String.raw;
 export const metadata = {
   title: "When there is no formula — Manifold",
   description:
@@ -227,20 +228,28 @@ export default function ResamplePage() {
             bootstrap distribution can be written out in full: no randomness, no <M>B</M>.</>}
           plan={<>The number right in a resample is binomial with 3 draws and probability 2/3. Its variance gives the
             bootstrap standard deviation; compare it with the textbook standard error.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`P(\text{3 right}) = \Big(\tfrac23\Big)^3 = \tfrac{8}{27} = 0.2963`,
-              why: <>Each of the three draws must pick one of the two right cases.</>,
+              title: <>All three right</>,
+              steps: [
+                { do: <>A resample draws three times from the three cases, and puts each back. Two of the three are right.</>, math: r`\left(\frac23\right)^3 = \frac{8}{27} = 0.2963` },
+              ],
+              so: <><M>{r`\tfrac{8}{27}`}</M></>,
             },
             {
-              math: String.raw`\text{sd} = \sqrt{\frac{\tfrac23 \times \tfrac13}{3}} = \sqrt{\tfrac{2}{27}} = 0.2722`,
-              why: <>The resampled accuracy is the binomial count over 3; this is <M>{String.raw`\hat\sigma/\sqrt n`}</M>{" "}
-                with the plug-in variance.</>,
+              title: <>The bootstrap standard deviation</>,
+              steps: [
+                { do: <>The number of right ones in a resample is binomial, with 3 tries and chance <M>{r`\tfrac23`}</M>. For the share, the variance is <M>{r`p(1 - p)`}</M> over 3.</>, math: r`\sqrt{\frac{\tfrac23 \cdot \tfrac13}{3}} = \sqrt{\frac{2}{27}} = 0.2722` },
+              ],
+              so: <>0.272</>,
             },
             {
-              math: String.raw`s^2 = \frac{(1 - \tfrac23)^2 \times 2 + (0 - \tfrac23)^2}{2} = \tfrac13, \qquad \frac{s}{\sqrt3} = 0.3333`,
-              why: <>The <M>{String.raw`n - 1`}</M> divisor makes the textbook standard error larger by{" "}
-                <M>{String.raw`\sqrt{3/2}`}</M>.</>,
+              title: <>The textbook standard error</>,
+              steps: [
+                { do: <>Find <M>{r`s`}</M> for the values 1, 1 and 0, with the mean <M>{r`\tfrac23`}</M>. Divide by <M>{r`3 - 1 = 2`}</M>.</>, math: r`s^2 = \frac{(1 - \tfrac23)^2 + (1 - \tfrac23)^2 + (0 - \tfrac23)^2}{2} = \frac13` },
+                { do: <>Divide <M>{r`s`}</M> by the root of 3.</>, math: r`\frac{s}{\sqrt3} = \sqrt{\frac19} = \frac13` },
+              ],
+              so: <>0.333. It’s larger, because it divides by 2 and not by 3.</>,
             },
           ]}
           answer={<>8/27 = 0.296 of resamples are perfect; the bootstrap standard deviation is 0.272, against 0.333 for{" "}
@@ -263,18 +272,28 @@ export default function ResamplePage() {
           read={<>The percentile interval reads the quantiles directly; the basic interval reflects them around the
             estimate; the normal interval uses only the standard deviation.</>}
           plan={<>Basic: <M>{String.raw`[2\hat\theta - q_{0.975},\ 2\hat\theta - q_{0.025}]`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{percentile: } 0.8525 \text{ to } 0.9158 \qquad (0.0329 \text{ below},\ 0.0304 \text{ above})`,
-              why: <>The resamples reach a little further down than up: the AUC&rsquo;s skew near the ceiling.</>,
+              title: <>Percentile</>,
+              steps: [
+                { do: <>Read off the two points directly.</> },
+              ],
+              so: <>From 0.8525 to 0.9158</>,
             },
             {
-              math: String.raw`\text{basic: } 2(0.8854) - 0.9158 = 0.8550, \quad 2(0.8854) - 0.8525 = 0.9183`,
-              why: <>The basic interval turns the shape over, putting the longer arm above.</>,
+              title: <>Basic</>,
+              steps: [
+                { do: <>It turns the shape round. If the resamples reach far <em>below</em> the estimate, the truth may lie far <em>above</em> it.</>, math: r`\begin{aligned}2 \cdot 0.8854 - 0.9158 &= 0.8550\\ 2 \cdot 0.8854 - 0.8525 &= 0.9183\end{aligned}` },
+              ],
+              so: <>From 0.8550 to 0.9183</>,
             },
             {
-              math: String.raw`\text{normal: } 0.8854 \pm 1.96 \times 0.0158 = 0.8544 \text{ to } 0.9164`,
-              why: <>Symmetric by construction.</>,
+              title: <>Normal</>,
+              steps: [
+                { do: <>It only uses the standard deviation.</>, math: r`1.96 \cdot 0.0158 = 0.0310` },
+                { do: <>Take it away, and add it.</>, math: r`0.8854 - 0.0310 = 0.8544, \qquad 0.8854 + 0.0310 = 0.9164` },
+              ],
+              so: <>From 0.8544 to 0.9164</>,
             },
           ]}
           answer={<>Percentile 0.8525 to 0.9158, basic 0.8550 to 0.9183, normal 0.8544 to 0.9164.</>}
@@ -298,18 +317,23 @@ export default function ResamplePage() {
             disagreement, a swap moves one right answer from one model to the other.</>}
           plan={<>Let <M>X</M> be how many of the eight disagreements end up favouring the challenger after swapping:{" "}
             <M>{String.raw`X \sim \text{Binomial}(8, \tfrac12)`}</M> and the lead is <M>{String.raw`X - (8 - X) = 2X - 8`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`2^8 = 256 \text{ equally likely swap patterns}`,
-              why: <>One fair coin per disagreement.</>,
+              title: <>The number of patterns</>,
+              steps: [
+                { do: <>Where the models agree, a swap changes nothing. So only the 8 disagreements matter. Each is swapped or not.</>, math: r`2^8 = 256` },
+              ],
+              so: <>256</>,
             },
             {
-              math: String.raw`|2X - 8| \ge 4 \iff X \le 2 \text{ or } X \ge 6`,
-              why: <>As far from 0 as the observed lead, in either direction.</>,
-            },
-            {
-              math: String.raw`p = \frac{2(1 + 8 + 28)}{256} = \frac{74}{256} = 0.2891`,
-              why: <>The counts <M>{String.raw`\binom80, \binom81, \binom82`}</M>, doubled for the other tail.</>,
+              title: <>The p-value</>,
+              steps: [
+                { do: <>After swapping, the challenger has <M>{r`X`}</M> of the 8, and the model the other <M>{r`8 - X`}</M>. The lead is</>, math: r`X - (8 - X) = 2X - 8` },
+                { do: <>When is it at least 4, in either direction? For <M>{r`X = 6, 7, 8`}</M>, and for <M>{r`X = 2, 1, 0`}</M>.</> },
+                { do: <>Count the patterns with <M>{r`X = 0`}</M>, 1 or 2.</>, math: r`\binom80 + \binom81 + \binom82 = 1 + 8 + 28 = 37` },
+                { do: <>The other side has just as many.</>, math: r`p = \frac{2 \cdot 37}{256} = \frac{74}{256} = 0.289` },
+              ],
+              so: <>0.289</>,
             },
           ]}
           answer={<>256 patterns; p = 74/256 = 0.289.</>}
@@ -331,18 +355,27 @@ export default function ResamplePage() {
             independently.</>}
           plan={<><M>{String.raw`\text{SE} = \sqrt{p(1 - p)/B}`}</M>; invert for <M>B</M>; the smallest p is{" "}
             <M>{String.raw`1/(1 + B)`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{SE} = \sqrt{\frac{0.018 \times 0.982}{10{,}000}} = 0.00133`,
-              why: <>Small next to 0.018, but not next to the gap between 0.016 and 0.018.</>,
+              title: <>The standard error with 10,000 swaps</>,
+              steps: [
+                { do: <>The estimated p-value is a share of the swaps. So it has the standard error of a share.</>, math: r`\sqrt{\frac{0.018 \cdot 0.982}{10\,000}} = 0.00133` },
+              ],
+              so: <>0.00133</>,
             },
             {
-              math: String.raw`B = \frac{0.018 \times 0.982}{0.001^2} = 17{,}676`,
-              why: <>Halving a standard error costs four times the swaps.</>,
+              title: <>Swaps for an error of 0.001</>,
+              steps: [
+                { do: <>Solve the same formula for the number of swaps.</>, math: r`B = \frac{0.018 \cdot 0.982}{0.001^2} = 17\,676` },
+              ],
+              so: <>17,676</>,
             },
             {
-              math: String.raw`\frac{1 + 0}{1 + 999} = 0.001`,
-              why: <>No count of swaps can report a p-value below this.</>,
+              title: <>The smallest p-value with 999 swaps</>,
+              steps: [
+                { do: <>The real result counts as one pattern as well. In the best case, no swap reaches it.</>, math: r`\frac{0 + 1}{999 + 1} = 0.001` },
+              ],
+              so: <>0.001</>,
             },
           ]}
           answer={<>SE 0.00133 at 10,000 swaps; 17,676 swaps for an SE of 0.001; the smallest possible p with 999 swaps is

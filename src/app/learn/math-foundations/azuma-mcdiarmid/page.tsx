@@ -16,9 +16,9 @@ export default function AzumaPage() {
       <LessonHeader
         chips={["Concentration inequalities", "Theory"]}
         title={<>Azuma &amp; McDiarmid</>}
-        intro={<>Hoeffding and Chernoff assume independent terms and look at a plain average. Real quantities in ML are
-          often <em>functions</em> of many inputs, with dependence. Azuma and McDiarmid extend exponential
-          concentration to exactly those cases — and McDiarmid is the engine of modern generalisation theory.</>}
+        intro={<>Hoeffding and Chernoff add up independent terms. What if each step depends on the ones before it? Or
+          if you care about something more complicated than a sum? Azuma answers the first question, and McDiarmid the
+          second.</>}
       />
 
       <div className="lesson">
@@ -46,26 +46,32 @@ export default function AzumaPage() {
         <MathBlock>{String.raw`P\big(|f - \mathbb E f| \ge \varepsilon\big) \le 2\exp\!\left(-\frac{2\varepsilon^2}{\sum_i c_i^2}\right).`}</MathBlock>
         <p>
           The power here is generality: <M>f</M> can be almost anything — not just an average. If no single training
-          example can swing it much, the whole complicated quantity is close to its expectation with high probability.
+          example can swing it much, the whole complicated quantity is close to its expectation with high probability. The
+          inputs do have to be independent. It&rsquo;s the function that may be as tangled as you like.
           McDiarmid follows from Azuma applied to a cleverly constructed martingale, so the whole chapter really is one
           idea, layered.
         </p>
 
         <h2>Why this is the payoff of the whole chapter</h2>
         <p>
-          The <em>generalisation gap</em> — the difference between a model&rsquo;s training error and its true error —
-          is a function of the whole training set, and swapping one example changes it only slightly. That&rsquo;s
-          exactly McDiarmid&rsquo;s condition. So McDiarmid + a bound on the <em>expected</em> gap (via{" "}
+          Every model you could pick has a gap between its training error and its true error. Take the <em>worst</em> gap
+          among all of them. That&rsquo;s one number, and it depends on the whole training set. Swap one of the{" "}
+          <M>n</M> examples, and every training error moves by at most <M>{String.raw`1/n`}</M> (when each mistake counts
+          as 1). So the worst gap moves by at most <M>{String.raw`1/n`}</M> too, and that&rsquo;s McDiarmid&rsquo;s
+          condition.
+        </p>
+        <p>
+          For the one model you trained, it isn&rsquo;t that simple. Swapping an example can change which model you end up
+          with, and then the gap can jump. That&rsquo;s why the theory looks at the worst case. McDiarmid together with a
+          bound on the <em>expected</em> worst gap (via{" "}
           <strong>Rademacher complexity</strong>, in learning theory) yields the
-          uniform-convergence guarantees that justify learning from finite data. Every &ldquo;with probability{" "}
-          <M>{String.raw`1-\delta`}</M>, the test error is within <M>{String.raw`\varepsilon`}</M>&rdquo; theorem
-          traces back to this page.
+          uniform-convergence guarantees that justify learning from finite data.
         </p>
 
         <Callout color={LIME} title={<>The ladder, complete</>}>
           <strong>Markov</strong> (mean) → <strong>Chebyshev</strong> (+ variance) → <strong>Chernoff/Hoeffding</strong>
-          (+ MGF, bounded &amp; independent) → <strong>Azuma/McDiarmid</strong> (+ bounded differences, dependence
-          allowed). Each rung adds an assumption and buys a stronger guarantee. Together they answer machine
+          (+ MGF, bounded &amp; independent) → <strong>Azuma</strong> (steps that may depend on the past) and <strong>McDiarmid</strong> (any function of independent
+          inputs that no single input can move much). Each rung adds an assumption and buys a stronger guarantee. Together they answer machine
           learning&rsquo;s deepest question — <em>why does doing well on the sample mean doing well in general?</em> —
           which the Learning Theory track takes up in full.
         </Callout>
@@ -94,7 +100,7 @@ export default function AzumaPage() {
                 "all variables are identical",
               ],
               answer: 1,
-              explain: <>The bounded-differences condition is what it needs — then any such function concentrates around its mean, even a complex one.</>,
+              explain: <>The bounded-differences condition is what it needs, together with independent inputs. Then any such function concentrates around its mean, even a complex one.</>,
             },
           ]}
         />

@@ -134,6 +134,9 @@ export default function EntailmentPage() {
           </p>
         </Callout>
 
+        <p>
+          Start with all eight worlds for P, Q and R. Every sentence you learn throws some of them out. After each one, the program asks the same three questions about the worlds that are left.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codeWorlds} />
         <CodeOutput>{outWorlds}</CodeOutput>
         <p>
@@ -151,11 +154,30 @@ export default function EntailmentPage() {
           given={<>You know <Fo>{"P | Q"}</Fo> and <Fo>{"Q -> R"}</Fo>. How many of the eight worlds for <M>P</M>, <M>Q</M> and <M>R</M> are left? Does <Fo>{"P | R"}</Fo> follow, and does <Fo>{"R"}</Fo>? (1 for yes, 0 for no.)</>}
           read={<>Two sentences that share the letter <M>Q</M>.</>}
           plan={<>Go by <M>Q</M>, since both sentences contain it.</>}
-          steps={[
-            { why: <><M>Q</M> true: then <M>R</M> must be true, and <M>P</M> is free. Two worlds.</> },
-            { why: <><M>Q</M> false: then <M>P</M> must be true, and <M>R</M> is free. Two worlds.</> },
-            { why: <><Fo>{"P | R"}</Fo>: in the first two <M>R</M> is true, in the other two <M>P</M> is. True in all four, so it follows.</> },
-            { why: <><M>R</M>: with <M>P</M> true and both others false, it&rsquo;s false. One such world is enough. It doesn&rsquo;t follow.</> },
+          parts={[
+            {
+              title: <>The worlds that are left</>,
+              steps: [
+                { do: <><M>{r`Q`}</M> is in both sentences, so split by <M>{r`Q`}</M>.</> },
+                { do: <><strong>Q is true.</strong> Then <Fo>{"P | Q"}</Fo> holds, whatever <M>{r`P`}</M> is. <Fo>{"Q -> R"}</Fo> needs <M>{r`R`}</M> to be true. So <M>{r`P`}</M> is free: 2 worlds.</> },
+                { do: <><strong>Q is false.</strong> Then <Fo>{"P | Q"}</Fo> needs <M>{r`P`}</M> to be true. <Fo>{"Q -> R"}</Fo> holds, whatever <M>{r`R`}</M> is. So <M>{r`R`}</M> is free: 2 worlds.</>, math: r`\begin{array}{c|ccc} & P & Q & R \\ \hline 1 & T & T & T \\ 2 & F & T & T \\ 3 & T & F & T \\ 4 & T & F & F \end{array}` },
+              ],
+              so: <>4 worlds</>,
+            },
+            {
+              title: <>Does <Fo>{"P | R"}</Fo> follow?</>,
+              steps: [
+                { do: <>It has to be true in all four. In worlds 1, 2 and 3, <M>{r`R`}</M> is true. In world 4, <M>{r`P`}</M> is.</> },
+              ],
+              so: <>Yes: 1</>,
+            },
+            {
+              title: <>Does <Fo>{"R"}</Fo> follow?</>,
+              steps: [
+                { do: <>In world 4, <M>{r`R`}</M> is false. One such world is enough.</> },
+              ],
+              so: <>No: 0</>,
+            },
           ]}
           answer={<>4 worlds, then 1 and 0.</>}
           check={<>With steps: <Fo>{"P | Q"}</Fo>. If <M>P</M>, then <Fo>{"P | R"}</Fo>. If <M>Q</M>, then <M>R</M>, and so <Fo>{"P | R"}</Fo>. That&rsquo;s the rule of cases.</>}
@@ -172,10 +194,11 @@ export default function EntailmentPage() {
           read={<>A goal, and five sentences to get there.</>}
           plan={<><Fo>{"~E"}</Fo> needs <M>C</M>. That needs <M>A</M> and <M>B</M>. And <M>B</M> needs <M>D</M>.</>}
           steps={[
-            { math: r`D \to B,\ D \;\Rightarrow\; B`, why: <>Modus ponens.</> },
-            { math: r`A,\ B \;\Rightarrow\; A \land B`, why: <>Join.</> },
-            { math: r`(A \land B) \to C,\ A \land B \;\Rightarrow\; C`, why: <>Modus ponens again.</> },
-            { math: r`C \to \neg E,\ C \;\Rightarrow\; \neg E`, why: <>And once more.</> },
+            { do: <>Think backwards first. For <Fo>{"~E"}</Fo> you need <M>{r`C`}</M>. For <M>{r`C`}</M> you need <M>{r`A`}</M> and <M>{r`B`}</M>. <M>{r`A`}</M> is known, and for <M>{r`B`}</M> you need <M>{r`D`}</M>, which is known too.</> },
+            { do: <>Now write it down forwards. <strong>Step 1:</strong> from <Fo>{"D -> B"}</Fo> and <Fo>{"D"}</Fo> you get</>, math: r`B` },
+            { do: <><strong>Step 2:</strong> join <M>{r`A`}</M> and <M>{r`B`}</M>.</>, math: r`A \land B` },
+            { do: <><strong>Step 3:</strong> from <Fo>{"(A & B) -> C"}</Fo> and that, you get</>, math: r`C` },
+            { do: <><strong>Step 4:</strong> from <Fo>{"C -> ~E"}</Fo> and <M>{r`C`}</M> you get</>, math: r`\neg E` },
           ]}
           answer={<>4 steps.</>}
           check={<>All five sentences were used. Without <M>D</M>, for instance, there&rsquo;s a world with <M>B</M> and <M>C</M> false and <M>E</M> true.</>}
@@ -192,9 +215,8 @@ export default function EntailmentPage() {
           read={<>There are only three worlds, not <M>{r`2^3`}</M>, because the prize is in exactly one box.</>}
           plan={<>For each place, count the true labels.</>}
           steps={[
-            { math: r`\text{box 1:}\quad \text{F},\ \text{F},\ \text{T}`, why: <>One true label. Possible.</> },
-            { math: r`\text{box 2:}\quad \text{T},\ \text{F},\ \text{T}`, why: <>Two. Ruled out.</> },
-            { math: r`\text{box 3:}\quad \text{T},\ \text{T},\ \text{F}`, why: <>Two. Ruled out.</> },
+            { do: <>The prize is in one of three boxes, so there are only three worlds. For each, find out which labels are true.</>, math: r`\begin{array}{l|ccc} \text{prize is} & \text{label 1: not in 1} & \text{label 2: in 3} & \text{label 3: not in 3} \\ \hline \text{in box 1} & \text{false} & \text{false} & \text{true} \\ \text{in box 2} & \text{true} & \text{false} & \text{true} \\ \text{in box 3} & \text{true} & \text{true} & \text{false} \end{array}` },
+            { do: <>Exactly one label is true. That fits only the first row.</> },
           ]}
           answer={<>In box 1.</>}
           check={<>Labels 2 and 3 contradict each other, so exactly one of them is true. That&rsquo;s the one, and label 1 must be false.</>}
@@ -210,10 +232,29 @@ export default function EntailmentPage() {
           given={<>A knowledge base over three letters has exactly 3 models. Two sentences count as the same if they have the same truth table. How many of the 256 different sentences follow from it? For how many does the negation follow? And how many are left open?</>}
           read={<>No sentence of the knowledge base is given. Its number of models is enough.</>}
           plan={<>A table has 8 places. In the 3 rows of the models, &ldquo;follows&rdquo; demands &ldquo;true&rdquo;.</>}
-          steps={[
-            { math: r`2^{8 - 3} = 32`, why: <>True in the 3 models, and free in the other 5 rows.</> },
-            { math: r`2^{5} = 32`, why: <>False in the 3 models, and free elsewhere.</> },
-            { math: r`256 - 32 - 32 = 192`, why: <>Mixed in the 3 models.</> },
+          parts={[
+            {
+              title: <>Sentences that follow</>,
+              steps: [
+                { do: <>With three letters, a truth table has 8 rows. A sentence is a choice of true or false in each of them. Three of the rows are the models.</> },
+                { do: <>They must be true in the 3 models. In the other 5 rows they may be anything.</>, math: r`2^5 = 32` },
+              ],
+              so: <>32</>,
+            },
+            {
+              title: <>Sentences whose negation follows</>,
+              steps: [
+                { do: <>They must be false in the 3 models, and again the other 5 rows are free.</>, math: r`2^5 = 32` },
+              ],
+              so: <>32</>,
+            },
+            {
+              title: <>Open sentences</>,
+              steps: [
+                { do: <>All the others are true in some models and false in others.</>, math: r`256 - 32 - 32 = 192` },
+              ],
+              so: <>192</>,
+            },
           ]}
           answer={<>32, 32 and 192.</>}
           check={<>With a single model, it would be 128, 128 and 0. If you know the real world, every question has an answer.</>}
@@ -257,45 +298,55 @@ export default function EntailmentPage() {
   );
 }
 
-const codeWorlds = `from itertools import product
+const codeWorlds = `worlds = []
+for P in [True, False]:
+    for Q in [True, False]:
+        for R in [True, False]:
+            worlds.append((P, Q, R))
 
-letters = "PQR"
-worlds = [dict(zip(letters, row)) for row in product((True, False), repeat=3)]
-questions = {
-    "P or R": lambda w: w["P"] or w["R"],
-    "R":      lambda w: w["R"],
-    "not Q":  lambda w: not w["Q"],
-}
-learn = [
-    ("P or Q",     lambda w: w["P"] or w["Q"]),
-    ("Q implies R", lambda w: w["R"] or not w["Q"]),
-    ("not R",      lambda w: not w["R"]),
-    ("Q",          lambda w: w["Q"]),
-]
+def ask(question, answers):
+    "answers holds True or False for every world that's left"
+    true = sum(answers)
+    if true == len(answers):
+        verdict = "follows"
+    elif true == 0:
+        verdict = "its negation follows"
+    else:
+        verdict = "can't tell"
+    print("    ", question, "true in", true, "of", len(answers), "->", verdict)
 
-known = []
-for name, sentence in learn:
-    known.append(sentence)
-    left = [w for w in worlds if all(s(w) for s in known)]
-    print(f"learned {name}, worlds left: {len(left)}")
-    for q, asked in questions.items():
-        true = sum(asked(w) for w in left)
-        answer = "follows" if true == len(left) else "its negation follows" if true == 0 else "can't tell"
-        print(f"     {q:7} true in {true} of {len(left)}: {answer}")`;
+def report(sentence):
+    print("learned", sentence, "  worlds left:", len(worlds))
+    ask("P or R", [P or R for P, Q, R in worlds])
+    ask("R     ", [R for P, Q, R in worlds])
+    ask("not Q ", [not Q for P, Q, R in worlds])
 
-const outWorlds = `learned P or Q, worlds left: 6
-     P or R  true in 5 of 6: can't tell
-     R       true in 3 of 6: can't tell
-     not Q   true in 2 of 6: can't tell
-learned Q implies R, worlds left: 4
-     P or R  true in 4 of 4: follows
-     R       true in 3 of 4: can't tell
-     not Q   true in 2 of 4: can't tell
-learned not R, worlds left: 1
-     P or R  true in 1 of 1: follows
-     R       true in 0 of 1: its negation follows
-     not Q   true in 1 of 1: follows
-learned Q, worlds left: 0
-     P or R  true in 0 of 0: follows
-     R       true in 0 of 0: follows
-     not Q   true in 0 of 0: follows`;
+# keep only the worlds in which the new sentence is true
+worlds = [(P, Q, R) for P, Q, R in worlds if P or Q]
+report("P or Q")
+
+worlds = [(P, Q, R) for P, Q, R in worlds if R or not Q]
+report("Q implies R")
+
+worlds = [(P, Q, R) for P, Q, R in worlds if not R]
+report("not R")
+
+worlds = [(P, Q, R) for P, Q, R in worlds if Q]
+report("Q")`;
+
+const outWorlds = `learned P or Q   worlds left: 6
+     P or R true in 5 of 6 -> can't tell
+     R      true in 3 of 6 -> can't tell
+     not Q  true in 2 of 6 -> can't tell
+learned Q implies R   worlds left: 4
+     P or R true in 4 of 4 -> follows
+     R      true in 3 of 4 -> can't tell
+     not Q  true in 2 of 4 -> can't tell
+learned not R   worlds left: 1
+     P or R true in 1 of 1 -> follows
+     R      true in 0 of 1 -> its negation follows
+     not Q  true in 1 of 1 -> follows
+learned Q   worlds left: 0
+     P or R true in 0 of 0 -> follows
+     R      true in 0 of 0 -> follows
+     not Q  true in 0 of 0 -> follows`;

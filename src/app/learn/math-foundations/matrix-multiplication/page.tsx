@@ -118,6 +118,9 @@ export default function MatrixAlgebraPage() {
           </p>
         </Callout>
 
+        <p>
+          The program multiplies the same two matrices in three of the four ways, and then swaps the order of two others.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeMat} />
         <CodeOutput>{outMat}</CodeOutput>
         <p>
@@ -136,9 +139,24 @@ export default function MatrixAlgebraPage() {
             and then its second column.</>}
           read={<>The product is 2 by 3. You need three of its six entries at most.</>}
           plan={<>Row 2 of <M>A</M> with column 3 of <M>B</M>. Then <M>A</M> times column 2 of <M>B</M>.</>}
-          steps={[
-            { math: r`3 \cdot 0 + 1 \cdot 4 + (-1) \cdot 2 = 2`, why: <>The entry.</> },
-            { math: r`A\begin{pmatrix}1\\0\\3\end{pmatrix} = 1\begin{pmatrix}1\\3\end{pmatrix} + 0\begin{pmatrix}2\\1\end{pmatrix} + 3\begin{pmatrix}0\\-1\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix}`, why: <>The column, as a combination of the columns of <M>A</M>.</> },
+          parts={[
+            {
+              title: <>The entry in row 2, column 3</>,
+              steps: [
+                { do: <>Take row 2 of <M>{r`A`}</M> and column 3 of <M>{r`B`}</M>.</>, math: r`(3,\ 1,\ -1) \qquad\text{and}\qquad (0,\ 4,\ 2)` },
+                { do: <>Multiply matching entries, and add.</>, math: r`3 \cdot 0 + 1 \cdot 4 + (-1) \cdot 2 = 0 + 4 - 2 = 2` },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The second column</>,
+              steps: [
+                { do: <>Column 2 of <M>{r`AB`}</M> is <M>{r`A`}</M> times column 2 of <M>{r`B`}</M>. That column is <M>{r`(1, 0, 3)`}</M>.</> },
+                { do: <>So take 1 times the first column of <M>{r`A`}</M>, 0 times the second and 3 times the third.</>, math: r`1\begin{pmatrix}1\\3\end{pmatrix} + 0\begin{pmatrix}2\\1\end{pmatrix} + 3\begin{pmatrix}0\\-1\end{pmatrix}` },
+                { do: <>Add them up.</>, math: r`\begin{pmatrix}1\\3\end{pmatrix} + \begin{pmatrix}0\\0\end{pmatrix} + \begin{pmatrix}0\\-3\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix}` },
+              ],
+              so: <><M>{r`(1, 0)`}</M></>,
+            },
           ]}
           answer={<>2, and the column <M>{r`(1, 0)`}</M>.</>}
           check={<>Row 1 with column 2: <M>{r`1 \cdot 1 + 2 \cdot 0 + 0 \cdot 3 = 1`}</M>.</>}
@@ -154,8 +172,10 @@ export default function MatrixAlgebraPage() {
           read={<>Multiply both sides by the inverse from the left.</>}
           plan={<>The determinant is <M>{r`6 - 5 = 1`}</M>, so nothing has to be divided.</>}
           steps={[
-            { math: r`A^{-1} = \begin{pmatrix}2&-5\\-1&3\end{pmatrix}`, why: <>Swap 3 and 2, flip the signs of 5 and 1.</> },
-            { math: r`\mathbf x = \begin{pmatrix}2 \cdot 4 - 5 \cdot 1\\-4 + 3 \cdot 1\end{pmatrix} = \begin{pmatrix}3\\-1\end{pmatrix}`, why: <>Times the right side.</> },
+            { do: <>Call the matrix <M>{r`A`}</M> and the right side <M>{r`\mathbf b`}</M>. If <M>{r`A`}</M> has an inverse, multiply both sides by it from the left.</>, math: r`A\mathbf x = \mathbf b \;\Rightarrow\; \mathbf x = A^{-1}\mathbf b` },
+            { do: <>Find the determinant.</>, math: r`3 \cdot 2 - 5 \cdot 1 = 1` },
+            { do: <>For the inverse, swap the two numbers on the diagonal, turn the signs of the other two round, and divide by the determinant. Here that’s 1.</>, math: r`\begin{pmatrix}3&5\\1&2\end{pmatrix} \;\to\; \begin{pmatrix}2&-5\\-1&3\end{pmatrix}` },
+            { do: <>Multiply it by <M>{r`\mathbf b = (4, 1)`}</M>, row by row.</>, math: r`\begin{aligned}2 \cdot 4 + (-5) \cdot 1 &= 3\\ -1 \cdot 4 + 3 \cdot 1 &= -1\end{aligned}` },
           ]}
           answer={<><M>{r`(3, -1)`}</M>.</>}
           check={<><M>{r`3 \cdot 3 - 5 = 4`}</M> and <M>{r`3 - 2 = 1`}</M>.</>}
@@ -171,10 +191,24 @@ export default function MatrixAlgebraPage() {
             <M>{r`A^3`}</M>.</>}
           read={<><M>A</M> is 3 by 3, with the entries <M>{r`u_iv_j`}</M>.</>}
           plan={<>The trace is <M>{r`\sum u_iv_i`}</M>, the dot product. The same number turns up inside the powers.</>}
-          steps={[
-            { math: r`\operatorname{tr}A = 4 + 10 + 18 = 32`, why: <>The dot product <M>{r`\mathbf v^\top\mathbf u`}</M>.</> },
-            { math: r`A^3 = \mathbf u(\mathbf v^\top\mathbf u)(\mathbf v^\top\mathbf u)\mathbf v^\top = 32^2A`, why: <>Regroup.</> },
-            { math: r`32^2 \cdot 1 \cdot 4 = 4096`, why: <>The upper left entry of <M>A</M> is <M>{r`u_1v_1 = 4`}</M>.</> },
+          parts={[
+            {
+              title: <>The trace</>,
+              steps: [
+                { do: <>The entry of <M>{r`\mathbf u\mathbf v^\top`}</M> in row <M>{r`i`}</M> and column <M>{r`j`}</M> is <M>{r`u_iv_j`}</M>. So on the diagonal stand <M>{r`u_1v_1`}</M>, <M>{r`u_2v_2`}</M> and <M>{r`u_3v_3`}</M>.</>, math: r`1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6 = 4 + 10 + 18 = 32`, why: <>That’s the dot product of <M>{r`\mathbf u`}</M> and <M>{r`\mathbf v`}</M>.</> },
+              ],
+              so: <>32</>,
+            },
+            {
+              title: <>The upper left entry of the third power</>,
+              steps: [
+                { do: <>Write the power out.</>, math: r`A^3 = (\mathbf u\mathbf v^\top)(\mathbf u\mathbf v^\top)(\mathbf u\mathbf v^\top)` },
+                { do: <>You may regroup. In the middle, <M>{r`\mathbf v^\top\mathbf u`}</M> appears twice. That’s a plain number, 32.</>, math: r`A^3 = \mathbf u\,(\mathbf v^\top\mathbf u)\,(\mathbf v^\top\mathbf u)\,\mathbf v^\top` },
+                { do: <>Pull the two numbers to the front. What’s left is <M>{r`A`}</M> itself.</>, math: r`A^3 = 32 \cdot 32 \cdot \mathbf u\mathbf v^\top = 1024\,A` },
+                { do: <>The upper left entry of <M>{r`A`}</M> is <M>{r`u_1v_1 = 1 \cdot 4 = 4`}</M>.</>, math: r`1024 \cdot 4 = 4096` },
+              ],
+              so: <>4096</>,
+            },
           ]}
           answer={<>32 and 4096.</>}
           check={<><M>{r`\operatorname{tr}(\mathbf u\mathbf v^\top) = \operatorname{tr}(\mathbf v^\top\mathbf u)`}</M> is the rule <M>{r`\operatorname{tr}(AB) = \operatorname{tr}(BA)`}</M> with a 1 by 1
@@ -191,9 +225,12 @@ export default function MatrixAlgebraPage() {
           read={<>Ones on the diagonal, and just above it. So <M>{r`A = I + N`}</M> with a nilpotent <M>N</M>.</>}
           plan={<><M>I</M> commutes with <M>N</M>, so the binomial formula works. And <M>{r`N^3 = 0`}</M>, so only three terms are left.</>}
           steps={[
-            { math: r`N^2 = \begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}, \qquad N^3 = 0`, why: <>Every multiplication moves the ones a step up.</> },
-            { math: r`A^{10} = I + 10N + \tfrac{10 \cdot 9}{2}N^2`, why: <>The rest is 0.</> },
-            { math: r`(A^{10})_{12} = 10, \qquad (A^{10})_{13} = 45`, why: <><M>N</M> has its 1 in column 2, and <M>{r`N^2`}</M> in column 3.</> },
+            { do: <>Split off the ones on the diagonal.</>, math: r`A = I + N, \qquad N = \begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}` },
+            { do: <>Square <M>{r`N`}</M>. The ones move one step up and to the right.</>, math: r`N^2 = \begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}` },
+            { do: <>Multiply by <M>{r`N`}</M> once more. Now they’ve fallen out of the matrix.</>, math: r`N^3 = 0` },
+            { do: <><M>{r`I`}</M> and <M>{r`N`}</M> commute, so you may use the binomial formula. Every term with <M>{r`N^3`}</M> or more is 0.</>, math: r`(I + N)^{10} = I + \binom{10}{1}N + \binom{10}{2}N^2` },
+            { do: <>Find the two numbers.</>, math: r`\binom{10}{1} = 10, \qquad \binom{10}{2} = \frac{10 \cdot 9}{2} = 45` },
+            { do: <><M>{r`N`}</M> has a 1 in row 1, column 2. So the entry there is 10. And <M>{r`N^2`}</M> has a 1 in row 1, column 3, so the entry there is 45.</> },
           ]}
           answer={<>10 and 45.</>}
           check={<><M>{r`A^2`}</M> has the first row <M>{r`(1, 2, 1)`}</M>, and the formula gives <M>{r`2`}</M> and <M>{r`\tfrac{2 \cdot 1}2 = 1`}</M>.</>}
@@ -235,19 +272,38 @@ export default function MatrixAlgebraPage() {
 const cell: React.CSSProperties = { textAlign: "left", padding: "7px 16px 7px 0", verticalAlign: "top" };
 const line: React.CSSProperties = { borderBottom: "1px solid var(--border)" };
 
-const codeMat = `A = np.array([[1, 2, 0], [3, 1, -1]])
-B = np.array([[2, 1, 0], [1, 0, 4], [5, 3, 2]])
+const codeMat = `A = np.array([[1, 2, 0],
+              [3, 1, -1]])
+B = np.array([[2, 1, 0],
+              [1, 0, 4],
+              [5, 3, 2]])
 
-by_entry = np.array([[sum(A[i, k] * B[k, j] for k in range(3)) for j in range(3)] for i in range(2)])
-by_column = np.column_stack([A @ B[:, j] for j in range(3)])
-by_layer = sum(np.outer(A[:, k], B[k]) for k in range(3))
+# entry by entry: row i of A with column j of B
+by_entry = np.zeros((2, 3), dtype=int)
+for i in range(2):
+    for j in range(3):
+        by_entry[i, j] = A[i, 0] * B[0, j] + A[i, 1] * B[1, j] + A[i, 2] * B[2, j]
 print(by_entry)
-print("all the same:", (by_entry == by_column).all() and (by_entry == by_layer).all())
 
-C, D = np.array([[1, 1], [0, 1]]), np.array([[1, 0], [1, 1]])
-print("CD =", (C @ D).tolist(), "  DC =", (D @ C).tolist(), "  traces", np.trace(C @ D), np.trace(D @ C))`;
+# column by column: A times each column of B
+by_column = np.zeros((2, 3), dtype=int)
+for j in range(3):
+    by_column[:, j] = A @ B[:, j]
+print("by columns the same:", np.array_equal(by_entry, by_column))
+
+# as layers: column k of A times row k of B is a whole matrix
+layers = np.outer(A[:, 0], B[0]) + np.outer(A[:, 1], B[1]) + np.outer(A[:, 2], B[2])
+print("by layers the same: ", np.array_equal(by_entry, layers))
+
+# the order matters, the trace doesn't care
+C = np.array([[1, 1], [0, 1]])
+D = np.array([[1, 0], [1, 1]])
+print("CD =", (C @ D).tolist(), "  trace", np.trace(C @ D))
+print("DC =", (D @ C).tolist(), "  trace", np.trace(D @ C))`;
 
 const outMat = `[[4 1 8]
  [2 0 2]]
-all the same: True
-CD = [[2, 1], [1, 1]]   DC = [[1, 1], [1, 2]]   traces 3 3`;
+by columns the same: True
+by layers the same:  True
+CD = [[2, 1], [1, 1]]   trace 3
+DC = [[1, 1], [1, 2]]   trace 3`;

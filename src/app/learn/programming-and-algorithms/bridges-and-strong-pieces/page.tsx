@@ -112,9 +112,25 @@ export default function ConnectivityPage() {
           )}
           read={<>Two different counts. For the first look at edges, for the second at nodes.</>}
           plan={<>Mark the cycles. Then take each end of a bridge and see if it has other edges.</>}
-          steps={[
-            { why: <>The cycles are 1 2 3 and 4 5 6. The edges on neither are 3&ndash;4 and 6&ndash;7: two bridges.</> },
-            { why: <>Their ends are 3, 4, 6 and 7. Node 7 has no other edge, so removing it breaks nothing. The other three are cut nodes.</> },
+          parts={[
+            {
+              title: <>The bridges</>,
+              steps: [
+                { do: <>An edge is a bridge if there’s no way round it. An edge on a cycle always has one: the rest of the cycle.</> },
+                { do: <>The cycles are 1 2 3 and 4 5 6. That’s six edges, and none of them is a bridge.</> },
+                { do: <>Two edges are left: 3–4 and 6–7. If you take one away, the graph falls apart.</> },
+              ],
+              so: <>2 bridges</>,
+            },
+            {
+              title: <>The cut nodes</>,
+              steps: [
+                { do: <>A node at the end of a bridge is a cut node if it has other edges as well. Go through the four ends.</> },
+                { do: <>3, 4 and 6 each belong to a triangle too. Take one of them away, and something is cut off.</> },
+                { do: <>7 has only this one edge. If it goes, the others stay connected.</> },
+              ],
+              so: <>3 cut nodes</>,
+            },
           ]}
           answer={<>2 bridges and 3 cut nodes.</>}
           check={<>Remove 4: {"{1, 2, 3}"} and {"{5, 6, 7}"}. Remove 1: all still joined. Nodes 1, 2 and 5 lie on a cycle and on no bridge, so they can&rsquo;t matter.</>}
@@ -134,10 +150,23 @@ export default function ConnectivityPage() {
           )}
           read={<>Everything on a common round trip belongs together. Then ask what&rsquo;s missing between the pieces.</>}
           plan={<>Collect the cycles. Shrink each piece to a dot. Then see which dots lack a way in or a way out.</>}
-          steps={[
-            { why: <>1, 2, 3 form a cycle, and so do 4 and 5. Node 6 has no arrow out. Pieces: {"{1, 2, 3}"}, {"{4, 5}"}, {"{6}"}.</> },
-            { why: <>As dots they stand in a row. The first has no way in and the last has no way out.</> },
-            { why: <>One arrow from 6 to 1 repairs both, and closes everything into a single round trip.</> },
+          parts={[
+            {
+              title: <>The strong pieces</>,
+              steps: [
+                { do: <>Two nodes are in the same piece if you can go from one to the other and back. So look for round trips.</>, math: r`1 \to 2 \to 3 \to 1, \qquad 4 \to 5 \to 4` },
+                { do: <>Node 6 has no arrow going out. So nobody who goes there gets back, and it’s a piece of its own.</> },
+              ],
+              so: <>3 pieces: 1 2 3, then 4 5, then 6</>,
+            },
+            {
+              title: <>The missing arrow</>,
+              steps: [
+                { do: <>Draw each piece as one dot. They stand in a row: first 1 2 3, then 4 5, then 6.</> },
+                { do: <>You can go along the row, but not back. One arrow from the last dot to the first makes it a round trip.</>, why: <>For example from 6 to 1.</> },
+              ],
+              so: <>1 arrow</>,
+            },
           ]}
           answer={<>3 pieces, and 1 arrow.</>}
           check={<>You need at least one, and with 6 → 1 the trip 1, 2, 3, 4, 5, 6, 1 visits everybody.</>}
@@ -152,10 +181,29 @@ export default function ConnectivityPage() {
           given={<>What three numbers are printed? <Snippet>{w3}</Snippet></>}
           read={<><code>back</code> holds, for every <code>v</code>, the nodes with an arrow <em>to</em> <code>v</code>. That&rsquo;s the graph with every arrow turned round.</>}
           plan={<>First: who can 3 reach? Second: who can reach 3? Third: both.</>}
-          steps={[
-            { why: <>From 3: to 1 and 4, then 2, 5, 6. That&rsquo;s all six, 3 included.</> },
-            { why: <>To 3: from 2, and to 2 from 1, and to 1 from 3. Nobody else: {"{1, 2, 3}"}.</> },
-            { why: <>In both sets: 1, 2, 3.</> },
+          parts={[
+            {
+              title: <>The first number</>,
+              steps: [
+                { do: <><code>reach(g, 3)</code> collects everything you can reach from 3. From 3 you get to 1 and 4, from 1 to 2, from 4 to 5, and from 5 to 6.</> },
+              ],
+              so: <>6 nodes, 3 itself included</>,
+            },
+            {
+              title: <>The second number</>,
+              steps: [
+                { do: <><code>back</code> holds the arrows turned round. So <code>reach(back, 3)</code> collects everybody who can get <em>to</em> 3.</> },
+                { do: <>Only 2 has an arrow to 3. Only 1 has an arrow to 2. Only 3 has an arrow to 1. That closes the circle.</> },
+              ],
+              so: <>3 nodes: 1, 2 and 3</>,
+            },
+            {
+              title: <>The third number</>,
+              steps: [
+                { do: <>The <code>{"&"}</code> keeps those in both sets: you can get there from 3, and back.</> },
+              ],
+              so: <>3 nodes: 1, 2 and 3. That’s the strong piece of node 3.</>,
+            },
           ]}
           answer={<>6, 3 and 3.</>}
           check={<>The third number is the size of 3&rsquo;s strong piece, and 1, 2, 3 is a cycle.</>}
@@ -171,9 +219,23 @@ export default function ConnectivityPage() {
             survives if any single <em>device</em> fails, the switch included?</>}
           read={<>In graph words: no bridges, and then no cut nodes either.</>}
           plan={<>At first all six cables are bridges and the switch is a cut node. Count what one new cable can cure.</>}
-          steps={[
-            { why: <>Every computer needs a second cable, or its only one is a bridge. A new cable between two computers serves both: <M>{r`6/2 = 3`}</M>.</> },
-            { why: <>If the switch fails, the six computers must be connected without it. Six nodes need at least 5 edges among themselves.</> },
+          parts={[
+            {
+              title: <>If one cable fails</>,
+              steps: [
+                { do: <>At the moment every computer hangs on a single cable. If that one fails, the computer is cut off. So each needs a second cable.</> },
+                { do: <>A new cable between two computers gives both of them a second one. So take the six in pairs.</>, math: r`\frac{6}{2} = 3` },
+              ],
+              so: <>3 cables</>,
+            },
+            {
+              title: <>If one device fails</>,
+              steps: [
+                { do: <>The hard case is the switch. Without it, all six old cables are useless. So the six computers must be connected among themselves.</> },
+                { do: <>To connect 6 nodes you need at least 5 edges, for example a line from the first to the last.</>, why: <>With that line, a computer may fail too. The others still have the switch.</> },
+              ],
+              so: <>5 cables</>,
+            },
           ]}
           answer={<>3 cables, or 5.</>}
           check={<>With 5 in a row, 1&ndash;2&ndash;3&ndash;4&ndash;5&ndash;6: if a computer fails, the others still have the switch. If the switch fails, they have the row.</>}
@@ -233,47 +295,66 @@ def reach(g, s):
 back = {v: [u for u in g if v in g[u]] for v in g}
 print(len(reach(g, 3)), len(reach(back, 3)), len(reach(g, 3) & reach(back, 3)))`;
 
-const codeCut = `def bridges(g):
-    start, low, found = {}, {}, []
+const codeCut = `def bridges(graph):
+    start = {}                                    # when each node was reached
+    low = {}                                  # the earliest start its branch can get to
+    found = []
+
     def visit(u, parent):
-        start[u] = low[u] = len(start)
-        for v in g[u]:
+        start[u] = len(start)
+        low[u] = start[u]
+        for v in graph[u]:
             if v == parent:
                 continue
-            if v in start:                      # a back edge
+            if v in start:                        # a back edge
                 low[u] = min(low[u], start[v])
             else:
                 visit(v, u)
                 low[u] = min(low[u], low[v])
-                if low[v] > start[u]:           # nothing below v gets past this edge
+                if low[v] > start[u]:             # nothing below v gets past this edge
                     found.append((u, v))
+
     visit(1, None)
     return found
 
-def strong(g):
-    order, pieces, seen = [], [], set()
-    def visit(g, u, out):
-        seen.add(u)
-        for v in g[u]:
-            if v not in seen:
-                visit(g, v, out)
-        out.append(u)
-    for u in g:
+def visit_all(graph, u, seen, finished):
+    "depth-first from u. Every node is written down when it's finished"
+    seen.add(u)
+    for v in graph[u]:
+        if v not in seen:
+            visit_all(graph, v, seen, finished)
+    finished.append(u)
+
+def strong_pieces(graph):
+    # first pass: in which order do the nodes finish?
+    order = []
+    seen = set()
+    for u in graph:
         if u not in seen:
-            visit(g, u, order)
-    back = {v: [u for u in g if v in g[u]] for v in g}
-    seen.clear()
-    for u in reversed(order):                   # latest finish first, arrows turned round
+            visit_all(graph, u, seen, order)
+
+    # turn all arrows round
+    backwards = {u: [] for u in graph}
+    for u in graph:
+        for v in graph[u]:
+            backwards[v].append(u)
+
+    # second pass: the latest finish first. Each start gives one piece.
+    pieces = []
+    seen = set()
+    for u in reversed(order):
         if u not in seen:
-            pieces.append([])
-            visit(back, u, pieces[-1])
-    return [sorted(p) for p in pieces]
+            piece = []
+            visit_all(backwards, u, seen, piece)
+            pieces.append(sorted(piece))
+    return pieces
 
 # the two towns in the lab
-two_way = {1: [2, 3], 2: [1, 3], 3: [1, 2, 4], 4: [3, 5, 6], 5: [4, 6, 7], 6: [4, 5, 8], 7: [5], 8: [6]}
+two_way = {1: [2, 3], 2: [1, 3], 3: [1, 2, 4], 4: [3, 5, 6],
+           5: [4, 6, 7], 6: [4, 5, 8], 7: [5], 8: [6]}
 one_way = {1: [2], 2: [3], 3: [1, 4], 4: [5], 5: [6, 7], 6: [4], 7: [], 8: [6]}
 print("bridges:", sorted(bridges(two_way)))
-print("strong pieces:", sorted(strong(one_way)))`;
+print("strong pieces:", sorted(strong_pieces(one_way)))`;
 
 const outCut = `bridges: [(3, 4), (5, 7), (6, 8)]
 strong pieces: [[1, 2, 3], [4, 5, 6], [7], [8]]`;

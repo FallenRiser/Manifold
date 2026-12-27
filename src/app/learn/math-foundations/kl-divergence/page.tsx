@@ -26,9 +26,14 @@ export default function KlPage() {
         <h2>Cross-entropy: coding with the wrong model</h2>
         <p>
           Suppose reality follows distribution <M>p</M> but you built your code assuming <M>q</M>.{" "}
-          <strong>Cross-entropy</strong> is the average number of bits you&rsquo;ll actually spend:
+          <strong>Cross-entropy</strong> is the average length of the code you&rsquo;ll actually spend:
         </p>
         <MathBlock>{String.raw`H(p, q) = -\sum_i p_i \log q_i.`}</MathBlock>
+        <p>
+          The base of the log sets the unit. With base 2 you count <strong>bits</strong>. Machine learning uses the natural log
+          instead, and then the unit is called a <strong>nat</strong>. One bit is 0.693 nats. Nothing else changes, so a model
+          that wins in one unit wins in the other.
+        </p>
         <p>
           If <M>{String.raw`q = p`}</M> this collapses to the ordinary <Link href="/learn/math-foundations/entropy" style={link}>entropy</Link>{" "}
           <M>{String.raw`H(p)`}</M> — the best you can do. If <M>q</M> is wrong, cross-entropy is strictly larger. It
@@ -44,7 +49,7 @@ export default function KlPage() {
         </p>
         <MathBlock>{String.raw`D_{\mathrm{KL}}(p \parallel q) = \sum_i p_i \log\frac{p_i}{q_i} = H(p, q) - H(p).`}</MathBlock>
         <p>
-          It measures how far <M>q</M> is from <M>p</M> in bits. Two key properties: it&rsquo;s always{" "}
+          It measures how far <M>q</M> is from <M>p</M>, in bits or in nats. Two key properties: it&rsquo;s always{" "}
           <M>{String.raw`\ge 0`}</M>, and it&rsquo;s <M>0</M> only when <M>{String.raw`q = p`}</M> (Gibbs&rsquo;
           inequality). But it is <strong>not symmetric</strong>: <M>{String.raw`D_{\mathrm{KL}}(p \parallel q) \neq D_{\mathrm{KL}}(q \parallel p)`}</M>,
           so it&rsquo;s a &ldquo;divergence,&rdquo; not a true distance — the direction you measure it matters.

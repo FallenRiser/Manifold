@@ -152,10 +152,28 @@ export default function BinaryTreesPage() {
           given={<>A binary tree has 25 nodes with two children and 9 nodes with one child. How many leaves, how many nodes, and how many edges does it have?</>}
           read={<>The two kinds of inner node are given. The leaves are missing.</>}
           plan={<>Get the leaves from the two-child nodes. The one-child nodes don&rsquo;t affect them.</>}
-          steps={[
-            { math: r`n_0 = n_2 + 1 = 26`, why: <>The rule doesn&rsquo;t mention one-child nodes at all.</> },
-            { math: r`n = 26 + 9 + 25 = 60`, why: <>Every node is one of the three kinds.</> },
-            { math: r`60 - 1 = 59`, why: <>One edge above each node except the root.</> },
+          parts={[
+            {
+              title: <>The leaves</>,
+              steps: [
+                { do: <>In every binary tree there’s one more leaf than there are nodes with two children. Nodes with one child don’t change that.</>, math: r`25 + 1 = 26` },
+              ],
+              so: <>26 leaves</>,
+            },
+            {
+              title: <>The nodes</>,
+              steps: [
+                { do: <>Every node has two children, one child or none. Add up the three kinds.</>, math: r`25 + 9 + 26 = 60` },
+              ],
+              so: <>60 nodes</>,
+            },
+            {
+              title: <>The edges</>,
+              steps: [
+                { do: <>Above every node there’s one edge, except above the root.</>, math: r`60 - 1 = 59` },
+              ],
+              so: <>59 edges</>,
+            },
           ]}
           answer={<>26 leaves, 60 nodes, 59 edges.</>}
           check={<>Count the edges from above: <M>{r`2 \times 25 + 1 \times 9 = 59`}</M>.</>}
@@ -170,10 +188,24 @@ export default function BinaryTreesPage() {
           given={<>Every node of a binary tree has either two children or none, and it has 31 nodes. What is the smallest height it can have? The largest?</>}
           read={<>The limits <M>{r`\lfloor\log_2 n\rfloor`}</M> and <M>{r`n - 1`}</M> are for any binary tree. Here one-child nodes are forbidden.</>}
           plan={<>The smallest: can the rows be filled completely? The largest: a line isn&rsquo;t allowed, so find the closest thing to one.</>}
-          steps={[
-            { math: r`31 = 2^5 - 1`, why: <>Five full rows, 0 to 4, use exactly 31 nodes and break no rule. Height 4.</> },
-            { math: r`n = 2i + 1 \Rightarrow i = 15`, why: <>There are 15 inner nodes and 16 leaves.</> },
-            { why: <>The path to the deepest leaf passes only through inner nodes, one per edge. Put all 15 on one path and the height is 15.</> },
+          parts={[
+            {
+              title: <>The smallest height</>,
+              steps: [
+                { do: <>A tree is as low as possible when its rows are full. Add up full rows until you have 31 nodes.</>, math: r`1 + 2 + 4 + 8 + 16 = 31` },
+                { do: <>That’s five rows, so four steps from the root to the bottom. And in full rows every node has two children or none.</> },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The largest height</>,
+              steps: [
+                { do: <>Now make it long and thin. A plain line isn’t allowed, because its nodes would have one child each.</> },
+                { do: <>How many nodes have two children? Call them <M>{r`i`}</M>. Then there are <M>{r`i + 1`}</M> leaves.</>, math: r`i + (i + 1) = 31 \;\Rightarrow\; i = 15` },
+                { do: <>Put all 15 on one path. Each of them has a leaf on its other side. From the last one there’s a step down to a leaf.</>, why: <>15 nodes with a step below each make 15 steps.</> },
+              ],
+              so: <>15</>,
+            },
           ]}
           answer={<>4 and 15.</>}
           check={<>For height 15, each of the 15 steps down adds two nodes: the next one on the path and the leaf beside it. <M>{r`1 + 2 \times 15 = 31`}</M>.</>}
@@ -189,8 +221,9 @@ export default function BinaryTreesPage() {
           read={<>The values are never used. Only <code>d</code> is added, and it grows by 1 on each step down.</>}
           plan={<>So <code>f</code> adds up the depths of all the nodes. Write the depth beside each node and add.</>}
           steps={[
-            { why: <>Depth 0: node 8. Depth 1: nodes 3 and 10. Depth 2: nodes 1, 6 and 14. Depth 3: node 4.</> },
-            { math: r`0 + 2 \times 1 + 3 \times 2 + 1 \times 3 = 11`, why: <>One term per row.</> },
+            { do: <>What does the function add? The value <code>t[0]</code> never appears. Every node adds only <code>d</code>, and <code>d</code> is one more for the children.</>, why: <>So <code>d</code> is the depth of the node, and the function adds up all depths.</> },
+            { do: <>Write down the depth of every node.</>, math: r`\begin{aligned}\text{depth } 0:&\quad 8\\ \text{depth } 1:&\quad 3, \; 10\\ \text{depth } 2:&\quad 1, \; 6, \; 14\\ \text{depth } 3:&\quad 4\end{aligned}` },
+            { do: <>Add them up, one row at a time.</>, math: r`1 \cdot 0 + 2 \cdot 1 + 3 \cdot 2 + 1 \cdot 3 = 0 + 2 + 6 + 3 = 11` },
           ]}
           answer={<>11.</>}
           check={<>Count edges instead. The edge above a node is used once by everything from that node down. Those groups have sizes 4 (under 3), 1, 2 and 1, then 2
@@ -207,10 +240,23 @@ export default function BinaryTreesPage() {
             reports to exactly one person. How many people work there? How many have no reports?</>}
           read={<>It&rsquo;s a tree, but not a binary one, so <M>{r`n_0 = n_2 + 1`}</M> doesn&rsquo;t apply. The idea behind it does.</>}
           plan={<>Count the reporting lines from above, then from below.</>}
-          steps={[
-            { math: r`4 \times 5 + 6 \times 3 + 2 \times 1 = 40`, why: <>Reporting lines, counted from the managers.</> },
-            { math: r`n - 1 = 40 \;\Rightarrow\; n = 41`, why: <>The same lines, counted from the people being managed: everyone but the head.</> },
-            { math: r`41 - (4 + 6 + 2) = 29`, why: <>Take away the 12 who manage somebody.</> },
+          parts={[
+            {
+              title: <>The people</>,
+              steps: [
+                { do: <>Draw a line from each person to their manager. Count the lines from the managers’ side.</>, math: r`4 \cdot 5 + 6 \cdot 3 + 2 \cdot 1 = 20 + 18 + 2 = 40` },
+                { do: <>Count the same lines from below. Everybody but the head has exactly one line going up. With <M>{r`n`}</M> people that’s <M>{r`n - 1`}</M> lines.</>, math: r`n - 1 = 40 \;\Rightarrow\; n = 41` },
+              ],
+              so: <>41 people</>,
+            },
+            {
+              title: <>Those without reports</>,
+              steps: [
+                { do: <>How many people manage somebody?</>, math: r`4 + 6 + 2 = 12` },
+                { do: <>The others have no reports.</>, math: r`41 - 12 = 29` },
+              ],
+              so: <>29</>,
+            },
           ]}
           answer={<>41 people, and 29 have no reports.</>}
           check={<>Start with the head alone: 1 person without reports. Giving someone <M>k</M> reports adds <M>{r`k - 1`}</M> to that number.{" "}

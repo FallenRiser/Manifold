@@ -103,6 +103,9 @@ export default function AlphaBetaPage() {
           </p>
         </Callout>
 
+        <p>
+          MAX and MIN each get a function, and the two call each other. The only difference to plain minimax is the last <code>if</code> in each: once alpha reaches beta, the rest of the moves is skipped.
+        </p>
         <CodeBlock setup={PYTHON_SETUP} fromScratch={codePrune} />
         <CodeOutput>{outPrune}</CodeOutput>
         <p>
@@ -124,9 +127,11 @@ export default function AlphaBetaPage() {
           read={<>Only MAX above, so only <M>{r`\alpha`}</M> comes from the root.</>}
           plan={<>Read B completely. Then stop below each other move as soon as an end is at most <M>{r`\alpha`}</M>.</>}
           steps={[
-            { math: r`B = \min(4, 7, 6) = 4 \;\Rightarrow\; \alpha = 4`, why: <>The first move always needs all its ends. 3 looked at.</> },
-            { math: r`C:\ 5,\ 2 \le 4`, why: <>The 5 leaves C open. The 2 closes it, so the 8 is skipped. 5 so far.</> },
-            { math: r`D:\ 6,\ 3 \le 4`, why: <>The same again. The 5 is skipped. 7 so far.</> },
+            { do: <><strong>B comes first.</strong> Nothing is known yet, so all its ends are needed. MIN takes the smallest.</>, math: r`B = \min(4, 7, 6) = 4`, why: <>3 ends looked at. MAX now has 4 for sure, so <M>{r`\alpha = 4`}</M>.</> },
+            { do: <><strong>C.</strong> The first end is 5. MIN could still leave MAX with more than 4, so go on. The next end is 2.</> },
+            { do: <>Now MIN can hold C to 2 or less. MAX has 4 already and won’t go to C, whatever the 8 is. Skip it.</>, why: <>2 more ends, so 5 so far</> },
+            { do: <><strong>D.</strong> The first end is 6, so go on. The next is 3. Again that’s not more than 4, so skip the 5.</>, why: <>2 more ends, so 7 in all</> },
+            { do: <>MAX takes B.</>, math: r`\max(4, \text{at most } 2, \text{at most } 3) = 4` },
           ]}
           answer={<>The value is 4, and 7 ends are looked at.</>}
           check={<>Without cuts: B 4, C 2, D 3. The largest is 4.</>}
@@ -145,12 +150,28 @@ export default function AlphaBetaPage() {
           </>}
           read={<>Three levels, so both players have alternatives further up.</>}
           plan={<>Write <M>{r`(\alpha, \beta)`}</M> beside each node when you enter it.</>}
-          steps={[
-            { math: r`D:\ 5, 6 \to 6, \qquad B:\ \beta = 6`, why: <>MIN can hold MAX to 6 at B.</> },
-            { math: r`E \text{ with } (-\infty, 6):\ 7 \ge 6`, why: <>MAX has too much already. The 4 is skipped.</> },
-            { math: r`F \text{ with } (-\infty, 6):\ 3 \;\Rightarrow\; (3, 6), \quad \text{then } 9`, why: <>The 3 raises <M>{r`\alpha`}</M> to 3, and the window is still open. After the 9 nothing is left. B is worth 6.</> },
-            { math: r`C \text{ with } (6, \infty):\ G = 4 \le 6`, why: <>H is skipped, with both ends.</> },
-            { math: r`K \text{ with } (6, \infty):\ L = 6 \le 6`, why: <>Equal is enough. N is skipped, with both ends.</> },
+          parts={[
+            {
+              title: <>The window at F</>,
+              steps: [
+                { do: <>Go down the left side: A, B, D. Nothing is known yet. MAX moves at D and takes the larger end.</>, math: r`D = \max(5, 6) = 6` },
+                { do: <>Back at B, MIN can now hold MAX to 6. So <M>{r`\beta = 6`}</M> for everything else below B.</> },
+                { do: <><strong>E</strong> is entered with <M>{r`\beta = 6`}</M>. Its first end is 7. MAX moves at E and would get at least 7, but MIN won’t let the game come here, with 6 on the other side. Skip the 4.</> },
+                { do: <><strong>F</strong> is entered with <M>{r`\alpha = -\infty`}</M> and <M>{r`\beta = 6`}</M>. Its first end is 3. MAX moves at F, so <M>{r`\alpha`}</M> rises to 3.</> },
+              ],
+              so: <><M>{r`\alpha = 3`}</M> and <M>{r`\beta = 6`}</M></>,
+            },
+            {
+              title: <>The rest of the search</>,
+              steps: [
+                { do: <>3 is less than 6, so the 9 at F is needed too. F is worth 9, and MIN takes the smallest at B.</>, math: r`B = \min(6, \text{at least } 7, 9) = 6` },
+                { do: <>Back at A, MAX has 6 for sure. So <M>{r`\alpha = 6`}</M> for the other two moves.</> },
+                { do: <><strong>C.</strong> Its first child is G, worth <M>{r`\max(2, 4) = 4`}</M>. MIN can hold C to 4, and that’s less than 6. Skip H, with both its ends.</> },
+                { do: <><strong>K.</strong> Its first child is L, worth <M>{r`\max(6, 3) = 6`}</M>. That’s no more than the 6 that MAX has already. Skip N, with both its ends.</> },
+                { do: <>Count what was skipped: the 4 at E, 2 ends at H and 2 at N.</>, math: r`1 + 2 + 2 = 5` },
+              ],
+              so: <>5 ends are skipped, and the game is worth 6</>,
+            },
           ]}
           answer={<>3 and 6. 5 ends are skipped, and the game is worth 6.</>}
           check={<>Looked at: 5, 6, 7, 3, 9, 2, 4, 6, 3. That&rsquo;s 9, and <M>{r`9 + 5 = 14`}</M>.</>}
@@ -170,9 +191,13 @@ export default function AlphaBetaPage() {
           read={<>The first move ends the game at once, with 6. The second one goes four levels deep.</>}
           plan={<>The 6 becomes <M>{r`\alpha`}</M> at the root, and it&rsquo;s handed down unchanged.</>}
           steps={[
-            { math: r`A:\ \alpha = 6, \qquad C,\ D,\ E \text{ are entered with } (6, \infty)`, why: <>Nothing between A and E has changed the window.</> },
-            { math: r`E:\ 4 \le 6`, why: <>E is worth 4 at most. If the game came to E, MAX would have done better with the 6, right at the start. So the 9 is skipped.</> },
-            { math: r`D = \max(\le 4,\ 7) = 7, \qquad C = \min(7, 8) = 7, \qquad A = \max(6, 7) = 7`, why: <>The rest is needed.</> },
+            { do: <>The first move at A ends the game with 6. So MAX has 6 for sure: <M>{r`\alpha = 6`}</M>.</> },
+            { do: <>The second move leads to C, from there to D, and from there to E. The <M>{r`\alpha`}</M> is handed down unchanged.</> },
+            { do: <><strong>E.</strong> MIN moves here. The first end is 4, so E is worth 4 at most.</> },
+            { do: <>Would the game ever come to E? Then MAX would get 4 at most. But MAX could have taken the 6 right at the start. So E can’t matter, and the 9 is skipped.</> },
+            { do: <><strong>D.</strong> MAX moves here, and has E (at most 4) and the end 7.</>, math: r`D = 7` },
+            { do: <><strong>C.</strong> MIN moves here.</>, math: r`C = \min(7, 8) = 7` },
+            { do: <><strong>A.</strong> MAX chooses between the two moves.</>, math: r`A = \max(6, 7) = 7` },
           ]}
           answer={<>The 9 is skipped, and the value is 7.</>}
           check={<>Put any number in the place of the 9: E stays at 4 at most, and D takes the 7.</>}
@@ -189,8 +214,9 @@ export default function AlphaBetaPage() {
           read={<>The best case, twice.</>}
           plan={<>Half of the depth is 2 in both cases.</>}
           steps={[
-            { math: r`3^2 + 3^2 - 1 = 17`, why: <>Of 81 ends.</> },
-            { math: r`35^2 + 35^2 - 1 = 2449`, why: <>Of <M>{r`35^4 = 1{,}500{,}625`}</M> ends.</> },
+            { do: <>With perfect order, moves <M>{r`b`}</M> and depth <M>{r`d`}</M> (an even number), alpha-beta looks at this many ends:</>, math: r`b^{d/2} + b^{d/2} - 1` },
+            { do: <><strong>3 moves, depth 4.</strong> Half of the depth is 2.</>, math: r`3^2 + 3^2 - 1 = 9 + 9 - 1 = 17`, why: <>Without skipping it would be <M>{r`3^4 = 81`}</M>.</> },
+            { do: <><strong>35 moves, depth 4.</strong></>, math: r`35^2 + 35^2 - 1 = 1225 + 1225 - 1 = 2449`, why: <>Without skipping it would be <M>{r`35^4 = 1\,500\,625`}</M>.</> },
           ]}
           answer={<>17 and 2,449.</>}
           check={<>By hand for depth 2: all <M>b</M> ends of the first move, and one for each of the other <M>{r`b - 1`}</M> moves. That&rsquo;s <M>{r`2b - 1`}</M>, as the formula says.</>}
@@ -240,50 +266,75 @@ export default function AlphaBetaPage() {
 const codePrune = `import random
 
 INF = float("inf")
+looked_at = []                                    # the ends that the search has seen
 
-def search(node, who, alpha=-INF, beta=INF, seen=None, name="A", tell=False):
-    if not isinstance(node, list):
-        seen.append(node)
+def max_value(node, alpha, beta, name, tell):
+    if isinstance(node, int):
+        looked_at.append(node)
         return node
     if tell:
         print(f"{name:4} alpha {alpha:4}  beta {beta:4}")
-    best = -INF if who == "MAX" else INF
+    best = -INF
     for i, child in enumerate(node):
-        value = search(child, "MIN" if who == "MAX" else "MAX", alpha, beta, seen, name + str(i + 1), tell)
-        if who == "MAX":
-            best = max(best, value)
-            alpha = max(alpha, best)
-        else:
-            best = min(best, value)
-            beta = min(beta, best)
+        value = min_value(child, alpha, beta, name + str(i + 1), tell)
+        best = max(best, value)
+        alpha = max(alpha, best)
         if alpha >= beta:
-            break                                                         # the rest can't matter
+            break                                 # the rest can't matter
     return best
 
-seen = []
-print("value", search([[[5, 6], [7, 4], [3, 9]], [[2, 4], [8, 6]], [[6, 3], [9, 1]]], "MAX", seen=seen, tell=True), " ends", seen)
+def min_value(node, alpha, beta, name, tell):
+    if isinstance(node, int):
+        looked_at.append(node)
+        return node
+    if tell:
+        print(f"{name:4} alpha {alpha:4}  beta {beta:4}")
+    best = INF
+    for i, child in enumerate(node):
+        value = max_value(child, alpha, beta, name + str(i + 1), tell)
+        best = min(best, value)
+        beta = min(beta, best)
+        if alpha >= beta:
+            break
+    return best
 
+tree = [[[5, 6], [7, 4], [3, 9]], [[2, 4], [8, 6]], [[6, 3], [9, 1]]]
+print("value", max_value(tree, -INF, INF, "A", True), "  ends", looked_at)
+
+# a large tree: 4 moves everywhere, 6 levels, and random numbers at the ends
 rng = random.Random(1)
 
-def grow(depth):
-    return [grow(depth - 1) for _ in range(4)] if depth else rng.randint(0, 999)
+def grow(levels):
+    if levels == 0:
+        return rng.randint(0, 999)
+    return [grow(levels - 1) for i in range(4)]
 
-def minimax(node, who):
-    if not isinstance(node, list):
+def plain(node, max_moves):
+    "minimax without skipping anything"
+    if isinstance(node, int):
         return node
-    return (max if who == "MAX" else min)(minimax(c, "MIN" if who == "MAX" else "MAX") for c in node)
+    values = [plain(child, not max_moves) for child in node]
+    return max(values) if max_moves else min(values)
 
-def best_first(node, who):
-    if not isinstance(node, list):
+def best_first(node, max_moves):
+    "the same tree, with the best move first everywhere"
+    if isinstance(node, int):
         return node
-    other = "MIN" if who == "MAX" else "MAX"
-    return sorted((best_first(c, other) for c in node), key=lambda c: minimax(c, other), reverse=who == "MAX")
+    children = [best_first(child, not max_moves) for child in node]
+    def value(child):
+        return plain(child, not max_moves)
+    return sorted(children, key=value, reverse=max_moves)
 
-tree = grow(6)
-for label, t in (("as it comes", tree), ("best first ", best_first(tree, "MAX"))):
-    seen = []
-    print(label, " value", search(t, "MAX", seen=seen), " ends", len(seen), "of", 4 ** 6)
-print("formula    ", 4 ** 3 + 4 ** 3 - 1)`;
+big = grow(6)
+print("without skipping: value", plain(big, True), "  ends", 4**6)
+looked_at = []
+value = max_value(big, -INF, INF, "", False)
+print("as it comes:      value", value, "  ends", len(looked_at))
+looked_at = []
+big = best_first(big, True)
+value = max_value(big, -INF, INF, "", False)
+print("best move first:  value", value, "  ends", len(looked_at))
+print("by the formula:                ends", 4**3 + 4**3 - 1)`;
 
 const outPrune = `A    alpha -inf  beta  inf
 A1   alpha -inf  beta  inf
@@ -294,7 +345,8 @@ A2   alpha    6  beta  inf
 A21  alpha    6  beta  inf
 A3   alpha    6  beta  inf
 A31  alpha    6  beta  inf
-value 6  ends [5, 6, 7, 3, 9, 2, 4, 6, 3]
-as it comes  value 277  ends 1011 of 4096
-best first   value 277  ends 127 of 4096
-formula     127`;
+value 6   ends [5, 6, 7, 3, 9, 2, 4, 6, 3]
+without skipping: value 277   ends 4096
+as it comes:      value 277   ends 1011
+best move first:  value 277   ends 127
+by the formula:                ends 127`;

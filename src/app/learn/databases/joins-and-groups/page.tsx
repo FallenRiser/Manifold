@@ -13,6 +13,7 @@ import { ClauseStepsLab } from "@/components/labs/ClauseStepsLab";
 import { KITCHEN_SETUP } from "@/lib/runtimeSetup";
 import { SQL_JOIN_PROBLEMS } from "@/content/databases/sqlJoin";
 
+const r = String.raw;
 export const metadata = {
   title: "SQL: joins and groups — Manifold",
   description:
@@ -129,10 +130,29 @@ GROUP BY c.cook, c.name`}</Snippet>
           }
           read={<>One column with repeats, and one NULL on each side.</>}
           plan={<>First the pairs that fit, and then the leftovers on each side.</>}
-          steps={[
-            { why: <>The value 1 appears 2 and 3 times: <code>2 × 3 = 6</code>. Nothing else fits.</> },
-            { why: <>Left over in A: the 2 and the NULL. So the left join has <code>6 + 2 = 8</code>.</> },
-            { why: <>Left over in B: the 3 and the NULL. So the full join has <code>8 + 2 = 10</code>.</> },
+          parts={[
+            {
+              title: <>The join</>,
+              steps: [
+                { do: <>Take each value of <code>x</code> and count how often it stands in A and in B. The 1 stands twice in A and three times in B. Each 1 in A meets each 1 in B.</>, math: r`2 \cdot 3 = 6` },
+                { do: <>The 2 is only in A, and the 3 only in B. A NULL never equals anything, not even another NULL. So nothing else fits.</> },
+              ],
+              so: <>6 rows</>,
+            },
+            {
+              title: <>The LEFT JOIN</>,
+              steps: [
+                { do: <>It keeps the rows of A that found no partner. That’s the 2 and the NULL.</>, math: r`6 + 2 = 8` },
+              ],
+              so: <>8 rows</>,
+            },
+            {
+              title: <>The FULL JOIN</>,
+              steps: [
+                { do: <>It keeps the lonely rows of B too. That’s the 3 and the NULL.</>, math: r`8 + 2 = 10` },
+              ],
+              so: <>10 rows</>,
+            },
           ]}
           answer={<>6, 8 and 10.</>}
           check={<>The two NULLs stay in two separate rows. They don&rsquo;t fit each other.</>}
@@ -154,9 +174,24 @@ GROUP BY c.cook, c.name`}</Snippet>
           }
           read={<>The first drops small sales before it counts. The second adds up everything.</>}
           plan={<>Write down the groups, once after the WHERE and once without it.</>}
-          steps={[
-            { why: <>Above 3: north 5 and 9, south 4, west 12. Only north has more than one: 1 row.</> },
-            { why: <>All of them: north <code>14</code>, south <code>7</code>, west <code>15</code>. Above 10: 2 rows.</> },
+          parts={[
+            {
+              title: <>The first query</>,
+              steps: [
+                { do: <>WHERE comes before the grouping. So first throw out the sales of 3 or less.</>, why: <><RowTable cols="id shop amount" rows="1 north 5 | 2 north 9 | 3 south 4 | 5 west 12" /></> },
+                { do: <>Now group and count: north has 2 rows, south has 1, west has 1.</> },
+                { do: <>HAVING keeps the groups with more than one row. That’s only north.</> },
+              ],
+              so: <>1 row</>,
+            },
+            {
+              title: <>The second query</>,
+              steps: [
+                { do: <>There’s no WHERE, so all seven sales are used. Add them up for each shop.</>, math: r`\begin{aligned}\text{north:}\quad 5 + 9 &= 14\\ \text{south:}\quad 4 + 3 &= 7\\ \text{west:}\quad 12 + 2 + 1 &= 15\end{aligned}` },
+                { do: <>HAVING keeps the sums above 10: north and west.</> },
+              ],
+              so: <>2 rows</>,
+            },
           ]}
           answer={<>1 and 2.</>}
           check={<>West has three sales in the table, and only one of them survives the first WHERE.</>}
@@ -173,9 +208,10 @@ GROUP BY c.cook, c.name`}</Snippet>
           read={<>Every cook is kept, so there are as many groups as cooks.</>}
           plan={<>Look at the one row that Dia has after the left join.</>}
           steps={[
-            { why: <>Four cooks, four groups.</> },
-            { why: <>Dia&rsquo;s group has a single row: name Dia, and NULL in the columns of Makes.</> },
-            { why: <><code>COUNT(*)</code> counts the row: 1. <code>COUNT(m.dish)</code> skips the NULL: 0.</> },
+            { do: <>A LEFT JOIN keeps every cook, so all four are there. Grouping by cook gives one row for each.</>, why: <>4 rows</> },
+            { do: <>Now look at Dia. She makes nothing, so the join gives her a single row, with NULL in all columns of Makes.</>, why: <><RowTable cols="name m.cook m.dish m.stars" rows="Dia NULL NULL NULL" /></> },
+            { do: <><code>COUNT(*)</code> counts rows, whatever is in them. Dia has one row.</>, why: <>1</> },
+            { do: <><code>COUNT(m.dish)</code> counts the values in that column and skips NULL. There’s no value.</>, why: <>0</> },
           ]}
           answer={<>4 rows, and 1 and 0.</>}
           check={<>For Ana both counts are 3. They only differ when there&rsquo;s nothing to count.</>}
@@ -200,10 +236,22 @@ GROUP BY c.cook, c.name`}</Snippet>
           }
           read={<>Dishes and awards have nothing to do with each other, except for the cook.</>}
           plan={<>For each cook: dishes times awards.</>}
-          steps={[
-            { why: <>Cook 1: <code>3 × 2 = 6</code>. Cook 2: <code>2 × 1 = 2</code>. Cook 3 has no award: 0.</> },
-            { why: <>Together 8 rows.</> },
-            { why: <>Different dishes in them: s, p and c, so 3.</> },
+          parts={[
+            {
+              title: <>The number of rows</>,
+              steps: [
+                { do: <>The join puts every dish of a cook beside every award of the same cook. So multiply for each cook.</>, math: r`\begin{aligned}\text{cook 1:}\quad 3 \text{ dishes} \cdot 2 \text{ awards} &= 6\\ \text{cook 2:}\quad 2 \text{ dishes} \cdot 1 \text{ award} &= 2\\ \text{cook 3:}\quad 1 \text{ dish} \cdot 0 \text{ awards} &= 0\end{aligned}` },
+                { do: <>Add them up.</>, math: r`6 + 2 + 0 = 8` },
+              ],
+              so: <>8</>,
+            },
+            {
+              title: <>The number of different dishes</>,
+              steps: [
+                { do: <>DISTINCT counts each dish once. Cook 1 brings s, p and c, and cook 2 brings s and c again.</> },
+              ],
+              so: <>3</>,
+            },
           ]}
           answer={<>8 and 3.</>}
           check={<>Makes has only 6 rows. If a join has more rows than the table you want to count, something was multiplied.</>}

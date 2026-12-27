@@ -132,8 +132,14 @@ export default function ExpectationPage() {
           The smallest case is worth knowing by heart. If each try works with probability <M>p</M>, then{" "}
           <M>{r`E = 1 + (1 - p)E`}</M>, so you wait <M>{r`1/p`}</M> tries on average.
         </p>
+        <p>
+          You collect stickers in red, blue and green until you see “red, red”, or until you see “red, blue”. The program solves the equations for both, and then plays each game 100,000 times.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeWait} />
         <CodeOutput>{outWait}</CodeOutput>
+        <p>
+          Waiting for red and red takes 12 stickers on average, and red and blue only 9. The reason is what a wrong sticker does. For red and red it throws you back to the start. For red and blue, another red still leaves you with a red in hand.
+        </p>
 
         <h2>Or add up the tail</h2>
         <p>
@@ -156,10 +162,28 @@ export default function ExpectationPage() {
             variance.</>}
           read={<>Three numbers, but only two sums.</>}
           plan={<>Average the values, average their squares, then subtract the square of the first from the second.</>}
-          steps={[
-            { math: r`E[X] = -0.2 + 0 + 0.8 + 1.5 = 2.1`, why: <>Value times chance, and the minus stays.</> },
-            { math: r`E[X^2] = 0.2 + 0 + 1.6 + 7.5 = 9.3`, why: <>Square the values: 1, 0, 4, 25. The chances don&rsquo;t change.</> },
-            { math: r`\operatorname{Var}(X) = 9.3 - 2.1^2 = 9.3 - 4.41 = 4.89`, why: <>The hand version of the formula.</> },
+          parts={[
+            {
+              title: <>The mean</>,
+              steps: [
+                { do: <>Multiply each value by its probability, and add up. The minus stays.</>, math: r`(-1)(0.2) + 0(0.1) + 2(0.4) + 5(0.3) = -0.2 + 0 + 0.8 + 1.5 = 2.1` },
+              ],
+              so: <><M>{r`E[X] = 2.1`}</M></>,
+            },
+            {
+              title: <>The mean of the squares</>,
+              steps: [
+                { do: <>Square the values: 1, 0, 4 and 25. The probabilities stay as they are.</>, math: r`1(0.2) + 0(0.1) + 4(0.4) + 25(0.3) = 0.2 + 0 + 1.6 + 7.5 = 9.3` },
+              ],
+              so: <><M>{r`E[X^2] = 9.3`}</M></>,
+            },
+            {
+              title: <>The variance</>,
+              steps: [
+                { do: <>Mean of the squares, minus the square of the mean.</>, math: r`9.3 - 2.1^2 = 9.3 - 4.41 = 4.89` },
+              ],
+              so: <>4.89</>,
+            },
           ]}
           answer={<>2.1, 9.3 and 4.89.</>}
           check={<>From the definition: <M>{r`0.2(3.1)^2 + 0.1(2.1)^2 + 0.4(0.1)^2 + 0.3(2.9)^2 = 1.922 + 0.441 + 0.004 + 2.523 = 4.89`}</M>.</>}
@@ -177,9 +201,11 @@ export default function ExpectationPage() {
           plan={<>Its mass function is a long inclusion and exclusion. The average doesn&rsquo;t need it. Give each <em>floor</em> an
             indicator, and add five probabilities.</>}
           steps={[
-            { math: r`P(\text{nobody picks floor } 1) = \left(\tfrac45\right)^8 = 0.1678`, why: <>All eight choose something else.</> },
-            { math: r`P(\text{it stops there}) = 1 - 0.1678 = 0.8322`, why: <>That&rsquo;s the average of floor 1&rsquo;s indicator.</> },
-            { math: r`5 \times 0.8322 = 4.16`, why: <>Five floors, all alike. They aren&rsquo;t independent, and adding doesn&rsquo;t care.</> },
+            { do: <>For each of the 5 floors, make a variable that is 1 if the lift stops there and 0 if it doesn’t. The number of stops is the sum of these five.</>, math: r`S = I_1 + I_2 + I_3 + I_4 + I_5` },
+            { do: <>The average of a sum is the sum of the averages. And the average of a 0-or-1 variable is the probability of the 1. So find the probability that the lift stops at floor 1.</> },
+            { do: <>It doesn’t stop there if all eight people choose another floor. Each of them does so with probability <M>{r`\tfrac45`}</M>.</>, math: r`\left(\tfrac45\right)^8 = 0.8^8 = 0.1678` },
+            { do: <>Otherwise it stops.</>, math: r`1 - 0.1678 = 0.8322` },
+            { do: <>The other four floors are no different. Add five equal averages.</>, math: r`5 \times 0.8322 = 4.16`, why: <>The five variables aren’t independent, and adding averages doesn’t care.</> },
           ]}
           answer={<>About 4.16 floors.</>}
           check={<>One person gives <M>{r`5(1 - \tfrac45) = 1`}</M> stop, as it should. A huge crowd gives 5.</>}
@@ -198,9 +224,13 @@ export default function ExpectationPage() {
           read={<>The number of tries is random, and so is the time each one takes.</>}
           plan={<>Look at the first try only. If it fails, you&rsquo;ve lost some time and you&rsquo;re exactly where you began.</>}
           steps={[
-            { math: r`E = 0.6(1) + 0.3(4 + E) + 0.1(10 + E)`, why: <>A failure costs its time <em>plus</em> a whole new wait.</> },
-            { math: r`E = 2.8 + 0.4E`, why: <>Collect the known times: <M>{r`0.6 + 1.2 + 1`}</M>.</> },
-            { math: r`E = \frac{2.8}{0.6} = \frac{14}{3} \approx 4.67 \text{ seconds}`, why: <>Bring <M>E</M> together and divide.</> },
+            { do: <>Call the expected total time <M>{r`E`}</M>. Look only at what the first try can do.</> },
+            { do: <>With probability 0.6 it works. That costs 1 second, and you’re done.</> },
+            { do: <>With probability 0.3 it times out. That costs 4 seconds, and then you’re back at the start with <M>{r`E`}</M> still ahead of you.</>, math: r`4 + E` },
+            { do: <>With probability 0.1 it crashes. That costs 10 seconds, and again you start over.</>, math: r`10 + E` },
+            { do: <>Average the three cases.</>, math: r`E = 0.6 \cdot 1 + 0.3\,(4 + E) + 0.1\,(10 + E)` },
+            { do: <>Multiply out, and collect the numbers and the <M>{r`E`}</M>’s.</>, math: r`\begin{aligned}E &= 0.6 + 1.2 + 0.3E + 1 + 0.1E\\ E &= 2.8 + 0.4E\end{aligned}` },
+            { do: <>Bring the <M>{r`E`}</M>’s to one side.</>, math: r`0.6E = 2.8 \;\Rightarrow\; E = \frac{2.8}{0.6} = \frac{14}{3} \approx 4.67` },
           ]}
           answer={<><M>{r`\frac{14}{3}`}</M> seconds.</>}
           check={<>The average try takes 2.8 seconds, and you need <M>{r`1/0.6 = \tfrac53`}</M> tries on average.{" "}
@@ -218,8 +248,11 @@ export default function ExpectationPage() {
           read={<>A smallest value, so &ldquo;at least&rdquo; will be easy and &ldquo;exactly&rdquo; won&rsquo;t.</>}
           plan={<>Use the tail sum. The smallest is at least <M>k</M> when all three dice are.</>}
           steps={[
-            { math: r`P(\min \ge k) = \left(\frac{7 - k}{6}\right)^3`, why: <>Each die has <M>{r`7 - k`}</M> faces that are good enough.</> },
-            { math: r`E = \frac{6^3 + 5^3 + 4^3 + 3^3 + 2^3 + 1^3}{6^3} = \frac{441}{216} = \frac{49}{24}`, why: <>Add for <M>k</M> from 1 to 6.</> },
+            { do: <>The smallest number <M>{r`m`}</M> is a count, so you can use the tail sum.</>, math: r`E[m] = P(m \ge 1) + P(m \ge 2) + \cdots + P(m \ge 6)` },
+            { do: <>The smallest is at least <M>{r`k`}</M> exactly when all three dice show at least <M>{r`k`}</M>.</> },
+            { do: <>One die shows at least <M>{r`k`}</M> with <M>{r`7 - k`}</M> of its 6 faces. For <M>{r`k = 5`}</M>, for example, that’s 5 and 6, so 2 faces.</>, math: r`P(m \ge k) = \left(\frac{7 - k}{6}\right)^3` },
+            { do: <>Put in <M>{r`k = 1`}</M> to 6. On top you get the cubes of 6, 5, 4, 3, 2 and 1.</>, math: r`E[m] = \frac{216 + 125 + 64 + 27 + 8 + 1}{216}` },
+            { do: <>Add up, and simplify.</>, math: r`\frac{441}{216} = \frac{49}{24} \approx 2.04` },
           ]}
           answer={<><M>{r`\frac{49}{24} \approx 2.04`}</M>.</>}
           check={<>By symmetry, the largest averages <M>{r`7 - \tfrac{49}{24} = \tfrac{119}{24} \approx 4.96`}</M>. With two dice it was
@@ -275,23 +308,33 @@ export default function ExpectationPage() {
 
 const codeWait = `import random
 
-# situations: 0 nothing in hand, 1 one red in hand. Rows: E = 1 + (chances) @ E
-p = 1 / 3
-you = np.array([[2*p, p], [2*p, 0]])        # a wrong sticker always sends you back
-friend = np.array([[2*p, p], [p, p]])       # another red keeps the red
-for name, move in [("red then red ", you), ("red then blue", friend)]:
-    print(name, "solved   ", np.linalg.solve(np.eye(2) - move, np.ones(2)).round(6))
+# E0: average wait with nothing in hand. E1: with one red in hand.
+# red, red:   E0 = 1 + 2/3 E0 + 1/3 E1      E1 = 1 + 2/3 E0
+# bring the unknowns to the left, and solve
+E0, E1 = np.linalg.solve([[1/3, -1/3], [-2/3, 1]], [1, 1])
+print("red then red:  solved", round(E0, 4))
 
-rng = random.Random(1)
-def wait(want):
-    n, last = 0, ""
-    while last != want:
-        n, last = n + 1, (last + rng.choice("RBG"))[-2:]
-    return n
-for want in ("RR", "RB"):
-    print(want, "played   ", round(sum(wait(want) for _ in range(100_000)) / 100_000, 2))`;
+# red, blue:  E0 = 1 + 2/3 E0 + 1/3 E1      E1 = 1 + 1/3 E0 + 1/3 E1
+E0, E1 = np.linalg.solve([[1/3, -1/3], [-1/3, 2/3]], [1, 1])
+print("red then blue: solved", round(E0, 4))
 
-const outWait = `red then red  solved    [12.  9.]
-red then blue solved    [9. 6.]
-RR played    11.95
-RB played    8.99`;
+def play(first, second):
+    "draw stickers until first is followed by second, and count them"
+    before = ""
+    now = ""
+    drawn = 0
+    while not (before == first and now == second):
+        before = now
+        now = random.choice(["red", "blue", "green"])
+        drawn = drawn + 1
+    return drawn
+
+random.seed(1)
+games = 100_000
+print("red then red:  played", sum(play("red", "red") for i in range(games)) / games)
+print("red then blue: played", sum(play("red", "blue") for i in range(games)) / games)`;
+
+const outWait = `red then red:  solved 12.0
+red then blue: solved 9.0
+red then red:  played 11.95392
+red then blue: played 8.98578`;

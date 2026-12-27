@@ -120,9 +120,10 @@ export default function StringsPage() {
           read={<>Every character is its own position, so the string is its own ruler.</>}
           plan={<>Turn negative numbers into positions first, by adding 10. Then walk from the start and stop before the stop.</>}
           steps={[
-            { why: <><code>s[2:7:2]</code>: 2, 4, 6. The next would be 8, past the 7.</> },
-            { why: <><code>s[-4:-1]</code> is <code>s[6:9]</code>: 6, 7, 8.</> },
-            { why: <><code>s[7:2:-2]</code>: 7, 5, 3. The next would be 1, past the 2.</> },
+            { do: <>Every character is the number of its own position. That makes it easy to read off.</> },
+            { do: <><strong><code>s[2:7:2]</code></strong> starts at 2, goes up in steps of 2, and stops before 7.</>, math: r`2, \; 4, \; 6` },
+            { do: <><strong><code>s[-4:-1]</code>.</strong> A negative position counts from the end. With 10 characters, −4 is <M>{r`10 - 4 = 6`}</M>, and −1 is 9. So it’s <code>s[6:9]</code>: from 6, and stop before 9.</>, math: r`6, \; 7, \; 8` },
+            { do: <><strong><code>s[7:2:-2]</code></strong> starts at 7, goes <em>down</em> in steps of 2, and stops before it reaches 2.</>, math: r`7, \; 5, \; 3` },
           ]}
           answer={<>246, 678 and 753.</>}
           check={<>Lengths: <M>{r`(7-2)/2`}</M> rounded up is 3, <M>{r`9 - 6 = 3`}</M>, and <M>{r`(7-2)/2`}</M> rounded up is 3 again.</>}
@@ -138,8 +139,9 @@ export default function StringsPage() {
           read={<>They look like numbers and they&rsquo;re in quotes. That&rsquo;s the question.</>}
           plan={<>Compare first characters. Where they tie, go to the second.</>}
           steps={[
-            { why: <>First characters: 9, 1, 1, 2. So the two with a 1 come first, then 25, then 9.</> },
-            { why: <><code>&quot;10&quot;</code> against <code>&quot;100&quot;</code>: equal for two characters, then the shorter one runs out. It&rsquo;s smaller.</> },
+            { do: <>They’re strings, because of the quotes. Strings are compared like words in a dictionary: first by the first character.</>, math: r`\texttt{"9"} \to 9, \quad \texttt{"10"} \to 1, \quad \texttt{"100"} \to 1, \quad \texttt{"25"} \to 2` },
+            { do: <>The two that start with 1 come first, then “25”, and then “9”.</> },
+            { do: <>Now compare “10” with “100”. The first two characters agree. Then “10” is over, and the shorter one comes first.</>, why: <>Like “car” and “card” in a dictionary.</> },
           ]}
           answer={<>10, 100, 25, 9.</>}
           check={<>With <code>key=int</code> it would be 9, 10, 25, 100.</>}
@@ -155,9 +157,9 @@ export default function StringsPage() {
           read={<>Two calls of <code>replace</code>. One result is kept and one isn&rsquo;t.</>}
           plan={<>Follow the two names. Ignore any line that throws its result away.</>}
           steps={[
-            { why: <><code>t</code> is <code>&quot;3034&quot;</code>: both 2s are replaced. <code>s</code> is still <code>&quot;2024&quot;</code>.</> },
-            { why: <>The third line makes a new string and drops it. Nothing happens.</> },
-            { why: <><code>t[1:3]</code> is <code>&quot;03&quot;</code>, so <code>s</code> becomes <code>&quot;202403&quot;</code>, six characters.</> },
+            { do: <>A string can’t be changed. <code>replace</code> always makes a new one. So ask of every line: is the new string kept?</>, why: <><Snippet>{"s = \"2024\"\nt = s.replace(\"2\", \"3\")     # kept as t: \"3034\"     s: \"2024\"\ns.replace(\"0\", \"9\")         # not kept              s: \"2024\""}</Snippet></> },
+            { do: <><code>t[1:3]</code> takes the positions 1 and 2 of “3034”. That’s “03”. It’s put behind <code>s</code>.</>, why: <><Snippet>{"s += t[1:3]                 # s: \"202403\""}</Snippet></> },
+            { do: <>It prints <code>s</code>, <code>t</code> and the length of <code>s</code>: 202403, 3034 and 6.</> },
           ]}
           answer={<>202403, 3034 and 6.</>}
           check={<>With strings, <code>+</code> puts them side by side. If they were numbers it would have added.</>}
@@ -173,9 +175,22 @@ export default function StringsPage() {
             <em> different</em> strings do those slices make?</>}
           read={<>First count pairs of cuts. Then count results, where many pairs may give the same one.</>}
           plan={<>There are 11 cuts, 0 to 10. For the second part, ask what a slice of <code>AAAAAAAAAA</code> depends on.</>}
-          steps={[
-            { math: r`\binom{11}{2} = \frac{11 \times 10}{2} = 55`, why: <>Choose two different cuts. The smaller one is <code>i</code>.</> },
-            { why: <>If every letter is the same, only the length matters: 1 to 10.</> },
+          parts={[
+            {
+              title: <>The slices</>,
+              steps: [
+                { do: <>A slice is fixed by two cuts. With 10 letters there are 11 places for a cut: before the first letter, between two letters, and after the last.</> },
+                { do: <>Choose two different ones. The smaller is <code>i</code>, and the larger is <code>j</code>.</>, math: r`\binom{11}{2} = \frac{11 \cdot 10}{2} = 55` },
+              ],
+              so: <>55</>,
+            },
+            {
+              title: <>Different strings</>,
+              steps: [
+                { do: <>If all letters are the same, you can’t see where a slice comes from. Only its length matters, and that runs from 1 to 10.</> },
+              ],
+              so: <>10</>,
+            },
           ]}
           answer={<>55 slices, but only 10 different strings.</>}
           check={<>By length: ten slices of one letter, nine of two, …, one of ten. <M>{r`10 + 9 + \cdots + 1 = 55`}</M>.</>}

@@ -9,19 +9,22 @@ import { fieldOf } from "@/lib/families";
 
 export type QuizQuestion = {
   q: React.ReactNode;
-  options: string[];
+  options: React.ReactNode[];
   answer: number; // index into options
   explain: React.ReactNode; // shown after answering, right or wrong
 };
 
 export function Quiz({
-  title = "Checkpoint",
+  title,
   questions,
   accent = "var(--c-regression)",
+  quick = false,
 }: {
   title?: string;
   questions: QuizQuestion[];
   accent?: string;
+  /** one or two questions between two ideas: no introduction and no score */
+  quick?: boolean;
 }) {
   const [picked, setPicked] = useState<(number | null)[]>(questions.map(() => null));
 
@@ -31,8 +34,8 @@ export function Quiz({
 
   return (
     <div className="ask" style={{ ["--ask" as string]: accent, background: fieldOf(accent) }}>
-      <div className="ask-label">{title}</div>
-      <div className="ask-hint">Answer from memory before you move on — that&rsquo;s the part that makes it stick.</div>
+      <div className="ask-label">{title ?? (quick ? "Quick check" : "Checkpoint")}</div>
+      {!quick && <div className="ask-hint">Answer from memory before you move on — that&rsquo;s the part that makes it stick.</div>}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         {questions.map((qq, qi) => {
@@ -75,7 +78,7 @@ export function Quiz({
         })}
       </div>
 
-      {done && (
+      {done && !quick && (
         <div className="ask-total">
           <strong>
             {correct} / {questions.length}.

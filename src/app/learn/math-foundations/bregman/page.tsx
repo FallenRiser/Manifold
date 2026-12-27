@@ -76,7 +76,7 @@ export default function BregmanPage() {
               q: <>Why is a convex loss so desirable to optimise?</>,
               options: ["it trains faster always", "every local minimum is global, so gradient descent can't get trapped", "it needs no learning rate"],
               answer: 1,
-              explain: <>One bowl, one minimum — downhill always leads to the best answer, the guarantee non-convex (neural) losses lack.</>,
+              explain: <>No second-best valleys, so wherever downhill ends is as low as it gets. Non-convex (neural) losses don&rsquo;t promise that.</>,
             },
             {
               q: <>The central limit theorem and Hoeffding&rsquo;s inequality both concern sample averages. The key difference is…</>,

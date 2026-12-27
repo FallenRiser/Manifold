@@ -76,13 +76,13 @@ def compute():
 
     # what the cell claims, on several shuffles, and the first tree it prints
     space = {}
-    exec(w["codeInsert"].split("P, M = 4, 3")[0], space)
-    space.update(P=4, M=3)
+    exec(w["codeInsert"].split("small = build")[0], space)
+    assert (space["MOST_CHILDREN"], space["MOST_KEYS"]) == (4, 3)
     order = [int(v) for v in re.search(r"build\(\[([\d, ]+)\]\)", w["codeInsert"])[1].split(",")]
-    as_text = lambda n: " ".join(map(str, n[0])) + ("" if n[1] is None else f"({'|'.join(map(as_text, n[1]))})")
+    as_text = lambda n: " ".join(map(str, n.keys)) + ("" if n.children is None else f"({'|'.join(map(as_text, n.children))})")
     assert as_text(space["build"](order)) == B.text(B.build(order, 4, 3))
-    space.update(P=100, M=100)
-    size = lambda keys: len(list(space["rows"](space["build"](keys)))[-1])
+    space.update(MOST_CHILDREN=100, MOST_KEYS=100)
+    size = lambda keys: len(space["levels"](space["build"](keys))[-1])
     up = list(range(10000))
     assert size(up) == 196 and size(up[::-1]) == 199
     for s in range(3):

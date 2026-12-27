@@ -6,11 +6,13 @@ import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Snippet } from "@/components/Snippet";
 import { Worked } from "@/components/Worked";
+import { M } from "@/components/Math";
 import { Practice } from "@/components/Practice";
 import { TraceLab } from "@/components/labs/TraceLab";
 import { PYTHON_SETUP } from "@/lib/runtimeSetup";
 import { SCOPE_PROBLEMS } from "@/content/algorithms/scope";
 
+const r = String.raw;
 export const metadata = {
   title: "Scope and closures — Manifold",
   description:
@@ -119,9 +121,9 @@ export default function ScopePage() {
           read={<>One name, two functions. One assigns to it and one only reads it.</>}
           plan={<>Decide for each function which <code>x</code> it means, and only then put numbers in.</>}
           steps={[
-            { why: <><code>f</code> assigns <code>x</code>, so it has its own. <code>f(1)</code> is <code>1 + 1 = 2</code>.</> },
-            { why: <><code>g</code> only reads, so it finds the outside 4. <code>g(1)</code> is <code>4 + 1 = 5</code>.</> },
-            { why: <>Nobody moved the outside name. It&rsquo;s still 4.</> },
+            { do: <><strong><code>f(1)</code>.</strong> In <code>f</code> there’s a line <code>x = ...</code>. So <code>f</code> has its own <code>x</code>, and it doesn’t touch the one outside.</>, math: r`x = 1 + 1 = 2`, why: <>It returns 2, and its own <code>x</code> is gone.</> },
+            { do: <><strong><code>g(1)</code>.</strong> <code>g</code> only reads <code>x</code>. It has none of its own, so it takes the one outside. That’s still 4.</>, math: r`4 + 1 = 5` },
+            { do: <><strong><code>x</code>.</strong> Nobody has changed the <code>x</code> outside.</>, why: <>4</> },
           ]}
           answer={<>2, 5 and 4.</>}
           check={<>Rename the <code>x</code> in <code>f</code> to <code>t</code>. Nothing changes, which proves that it was a separate name.</>}
@@ -137,10 +139,9 @@ export default function ScopePage() {
           read={<><code>counter</code> is called twice, so there are two separate <code>start</code>s.</>}
           plan={<>Keep a column for each counter and work left to right.</>}
           steps={[
-            { why: <><code>a()</code> adds 1: 11. <code>a(5)</code> adds 5: 16.</> },
-            { why: <>In the print, the arguments run left to right. <code>a()</code> gives 17.</> },
-            { why: <><code>b()</code> uses its own <code>start</code>, 0, and gives 1.</> },
-            { why: <><code>a()</code> again gives 18.</> },
+            { do: <><code>counter</code> is called twice. Each call has its own <code>start</code>: 10 for <code>a</code>, and 0 for <code>b</code>.</> },
+            { do: <>Two calls come before the <code>print</code>.</>, why: <><Snippet>{"a()       # start of a: 10 + 1 = 11\na(5)      # start of a: 11 + 5 = 16"}</Snippet></> },
+            { do: <>The <code>print</code> works out its three values from left to right.</>, why: <><Snippet>{"a()       # start of a: 16 + 1 = 17\nb()       # start of b:  0 + 1 = 1\na()       # start of a: 17 + 1 = 18"}</Snippet></> },
           ]}
           answer={<>17, 1 and 18.</>}
           check={<><code>a</code> has been called four times, adding 1 + 5 + 1 + 1 = 8 to 10.</>}
@@ -156,9 +157,22 @@ export default function ScopePage() {
           read={<>Two lists of functions that differ by three characters.</>}
           plan={<>Work out what <code>i</code> is <em>when the functions are called</em> for the first list, and <em>when they were made</em> for the
             second.</>}
-          steps={[
-            { why: <>After the loop <code>i</code> is 2. All three in the first list return 20: total 60.</> },
-            { why: <>In the second list the stored defaults are 0, 1 and 2, so they return 0, 10 and 20: total 30.</> },
+          parts={[
+            {
+              title: <>The first list</>,
+              steps: [
+                { do: <>The functions in <code>fs</code> don’t store a number. They look up <code>i</code> when they’re called.</> },
+                { do: <>They’re called after the loop, and by then <code>i</code> is 2. So all three return <M>{r`2 \cdot 10 = 20`}</M>.</>, math: r`20 + 20 + 20 = 60` },
+              ],
+              so: <>60</>,
+            },
+            {
+              title: <>The second list</>,
+              steps: [
+                { do: <>In <code>gs</code> stands <code>i=i</code>. That’s a default value, and a default is stored when the function is made. So the three keep 0, 1 and 2.</>, math: r`0 + 10 + 20 = 30` },
+              ],
+              so: <>30</>,
+            },
           ]}
           answer={<>60 and 30.</>}
           check={<>If the first list gave three different answers, its total would be 30 as well. The gap between the two is the bug.</>}
@@ -174,9 +188,9 @@ export default function ScopePage() {
           read={<><code>reset</code> looks as though it empties the list.</>}
           plan={<>Check whether <code>reset</code> changes a box or moves an arrow, and if it moves one, whose.</>}
           steps={[
-            { why: <><code>log(1)</code> and <code>log(2)</code> leave <code>seen = [1, 2]</code>.</> },
-            { why: <><code>reset()</code> assigns to <code>seen</code> with no <code>nonlocal</code>. It makes a local list and throws it away.</> },
-            { why: <><code>log(3)</code> appends to the same old list: <code>1 + 2 + 3 = 6</code>.</> },
+            { do: <>The first two calls put 1 and 2 into the list.</>, why: <><Snippet>{"log(1)     # seen: [1]\nlog(2)     # seen: [1, 2]"}</Snippet></> },
+            { do: <>Now <code>reset()</code>. It has the line <code>seen = []</code>, without a <code>nonlocal</code> above. So it makes a new name <code>seen</code> of its own, and that disappears when <code>reset</code> ends.</>, why: <><Snippet>{"reset()    # seen: [1, 2]   nothing has changed"}</Snippet></> },
+            { do: <>The last call adds the 3 to the old list, and returns the sum.</>, math: r`1 + 2 + 3 = 6`, why: <><Snippet>{"log(3)     # seen: [1, 2, 3]"}</Snippet></> },
           ]}
           answer={<>6.</>}
           check={<>Either <code>nonlocal seen</code> or <code>seen.clear()</code> would fix it, and then the answer would be 3.</>}

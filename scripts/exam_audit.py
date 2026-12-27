@@ -23,7 +23,7 @@ row:  number | section | level | coverage | what it tests | where
 import json, os, re, sys
 from collections import Counter, defaultdict
 
-from exam_syllabus import BUILT, CALENDAR, LAST, PAGES, PHASES, ROUTE, SYL
+from exam_syllabus import BEFORE, BUILT, CALENDAR, LAST, PAGES, PHASES, ROUTE, SYL
 
 SEC = {"P": "Probability & statistics", "L": "Linear algebra", "C": "Calculus & optimisation",
        "D": "Programming & algorithms", "B": "Databases & warehousing", "M": "Machine learning",
@@ -326,7 +326,7 @@ def calendar():
         day, *cells = (l + "||").split("|")[:4]
         for k in (0, 1):
             ps = split(cells[k], " ") if cells[k] else []
-            read = [link(r, title(r)) for i in ps if pages[i]["sec"] == "M" for x in phrases if x["pages"][-1] == i for r in x["now"]]
+            read = [link(r, title(r)) for i in ps if pages[i]["sec"] == "M" for x in phrases if x["pages"][-1] == i for r in x["now"]] + [link(r, title(r)) for i in ps for r in BEFORE.get(i, [])]
             cells[k] = " · ".join([f"**{i}** " + (link(pages[i]["built"], pages[i]["title"]) if pages[i]["built"] else pages[i]["title"]) for i in ps])
             if read:
                 cells[k] += "<br>Read first: " + " · ".join(read)
@@ -352,7 +352,7 @@ def route():
         d = dict(day=day)
         for k, ids in (("maths", maths), ("computing", comp)):
             d[k] = [dict(href="/learn/" + BUILT[i], title=pages[i]["title"], problems=count(BUILT[i]),
-                         read=[dict(href="/learn/" + r, title=title(r)) for x in phrases if pages[i]["sec"] == "M" and x["pages"][-1] == i for r in x["now"]])
+                         read=[dict(href="/learn/" + r, title=title(r)) for x in phrases if pages[i]["sec"] == "M" and x["pages"][-1] == i for r in x["now"]] + [dict(href="/learn/" + r, title=title(r)) for r in BEFORE.get(i, [])])
                     for i in ids.split()]
         sets = re.findall(r"\[([^\]]+)\]\(\.\./src/app(/learn/[^)]+)/page\.tsx\)", note)
         d["tasks"] = [dict(text=ROUTE[name].replace("'", "’"))] if name in ROUTE else [dict(text=f"Mixed set: {n}", href=h) for n, h in sets]

@@ -189,11 +189,25 @@ export default function BPlusTreesPage() {
             of the next leaf?</>}
           read={<>Two kinds of node, two different sums. Each must stay within 512.</>}
           plan={<>Write down what lies in each node, collect the unknown on one side, divide, and round down. Rounding up would overflow the block.</>}
-          steps={[
-            { math: r`6p + 14(p - 1) \le 512`, why: <>An inner node with p children has only p − 1 keys between them.</> },
-            { math: r`20p \le 526 \qquad p = 26`, why: <>The missing key moves to the right as +14. 20 · 26 = 520 fits, and 20 · 27 = 540 doesn&rsquo;t.</> },
-            { math: r`(14 + 8)\,m + 6 \le 512`, why: <>In a leaf, each key comes with a record pointer. One address leads to the next leaf.</> },
-            { math: r`22m \le 506 \qquad m = 23`, why: <>22 · 23 is exactly 506, so this leaf is filled to the last byte.</> },
+          parts={[
+            {
+              title: <>Children of an inner node</>,
+              steps: [
+                { do: <>Call the number of children <M>{r`p`}</M>. Between <M>{r`p`}</M> children there are <M>{r`p - 1`}</M> keys. Children take 6 bytes each, keys 14.</>, math: r`6p + 14(p - 1) \le 512` },
+                { do: <>Multiply out.</>, math: r`20p - 14 \le 512` },
+                { do: <>Bring the 14 to the other side, and divide by 20.</>, math: r`20p \le 526 \;\Rightarrow\; p \le 26.3` },
+                { do: <>Round down. A 27th child wouldn’t fit.</> },
+              ],
+              so: <>26 children</>,
+            },
+            {
+              title: <>Keys in a leaf</>,
+              steps: [
+                { do: <>Call the number of keys <M>{r`m`}</M>. Each comes with a pointer to its record, so it takes <M>{r`14 + 8 = 22`}</M> bytes. One address for the next leaf comes on top.</>, math: r`22m + 6 \le 512` },
+                { do: <>Take away the 6, and divide by 22.</>, math: r`22m \le 506 \;\Rightarrow\; m \le 23` },
+              ],
+              so: <>23 keys</>,
+            },
           ]}
           answer={<>26 children in an inner node, 23 keys in a leaf.</>}
           check={<>Fill them: <code>26 · 6 + 25 · 14 = 506</code>. A 27th child with its key would need 20 bytes more, and only 6 are free.</>}
@@ -209,10 +223,24 @@ export default function BPlusTreesPage() {
           given={<>An inner node has at most 5 children, and a leaf holds at most 4 keys. The tree has 120 keys. What are the smallest and the largest number of levels it can have, if a lone leaf counts as 1 level?</>}
           read={<>The number of keys doesn&rsquo;t fix the number of levels. It depends on how full the nodes are.</>}
           plan={<>List the most keys and the fewest keys for 1, 2, 3, … levels. Then see between which of them 120 lies. Logarithms are the slow way, and they get the root wrong.</>}
-          steps={[
-            { math: r`\text{most: } 4,\ 20,\ 100,\ 500`, why: <>Full nodes: 4 keys, then 5 times as many with each level. 100 is too few, so 3 levels can&rsquo;t hold 120. It takes 4.</> },
-            { math: r`\text{fewest: } 2 \cdot 2 = 4,\ \ 12,\ \ 36,\ \ 108,\ \ 324`, why: <>From 2 levels on. The root has 2 children, a leaf 2 keys, and each inner level in between multiplies by 3, which is half of 5, rounded up.</> },
-            { why: <>5 levels need at least 108 keys, and there are 120. 6 levels would need 324. So at most 5.</> },
+          parts={[
+            {
+              title: <>The smallest number of levels</>,
+              steps: [
+                { do: <>The tree is lowest when all nodes are full. So count the <em>most</em> keys that a tree can hold. One leaf holds 4. Every further level multiplies that by 5 children.</>, math: r`\begin{aligned}\text{1 level:}\quad & 4\\ \text{2 levels:}\quad 4 \cdot 5 &= 20\\ \text{3 levels:}\quad 20 \cdot 5 &= 100\\ \text{4 levels:}\quad 100 \cdot 5 &= 500\end{aligned}` },
+                { do: <>100 is too few for 120 keys, and 500 is enough.</> },
+              ],
+              so: <>4 levels</>,
+            },
+            {
+              title: <>The largest number of levels</>,
+              steps: [
+                { do: <>The tree is tallest when all nodes are as empty as allowed. A leaf then has 2 keys. An inner node has 3 children, half of 5 rounded up. Only the root may have just 2.</> },
+                { do: <>So count the <em>fewest</em> keys. With 2 levels, the root has 2 leaves with 2 keys each. Every further level multiplies by 3.</>, math: r`\begin{aligned}\text{2 levels:}\quad 2 \cdot 2 &= 4\\ \text{3 levels:}\quad 4 \cdot 3 &= 12\\ \text{4 levels:}\quad 12 \cdot 3 &= 36\\ \text{5 levels:}\quad 36 \cdot 3 &= 108\\ \text{6 levels:}\quad 108 \cdot 3 &= 324\end{aligned}` },
+                { do: <>With 120 keys you can fill 5 levels, since they need only 108. For 6 levels you’d need 324.</> },
+              ],
+              so: <>5 levels</>,
+            },
           ]}
           answer={<>4 levels at least, 5 at most.</>}
           check={<>The tree with 5 levels and 108 keys: <code>2 · 3 · 3 · 3 = 54</code> leaves with 2 keys each. 120 keys are 12 more, and there&rsquo;s plenty of room for them.</>}
@@ -230,10 +258,10 @@ export default function BPlusTreesPage() {
           read={<>Splits of leaves and of inner nodes both count.</>}
           plan={<>Redraw only when something splits. In between, a key drops into a leaf and nothing else changes.</>}
           steps={[
-            { why: <>50, 20 and 70 fill the first leaf. 30 makes it <code>20 30 50 70</code>, so it splits. 50 is copied up and becomes the root. <BTreeDraw t={tW3a} label="root 50; leaves 20 30 and 50 70" /></> },
-            { why: <>60 fits. 80 makes the right leaf <code>50 60 70 80</code>. Second split, and 70 is copied up. <BTreeDraw t={tW3b} label="root 50 70; leaves 20 30, 50 60 and 70 80" /></> },
-            { why: <>10 fits. 25 makes the left leaf <code>10 20 25 30</code>. Third split, and 25 is copied up. Now the root has 4 children, one too many. <BTreeDraw t={tW3c} label="root 25 50 70, too full; leaves 10 20, 25 30, 50 60 and 70 80" tone={(_, path) => (path === "" ? "warm" : undefined)} /></> },
-            { why: <>So the root splits, two children on each side. That&rsquo;s the fourth split. 50 stands between the halves, moves up, and is the new root. <BTreeDraw t={tW3d} label="root 50; below it 25 and 70; leaves 10 20, 25 30, 50 60 and 70 80" tone={(_, path) => (path === "" ? "on" : undefined)} /></> },
+            { do: <>50, 20 and 70 fill the first leaf. 30 makes it <code>20 30 50 70</code>, so it splits. 50 is copied up and becomes the root. <BTreeDraw t={tW3a} label="root 50; leaves 20 30 and 50 70" /></> },
+            { do: <>60 fits. 80 makes the right leaf <code>50 60 70 80</code>. Second split, and 70 is copied up. <BTreeDraw t={tW3b} label="root 50 70; leaves 20 30, 50 60 and 70 80" /></> },
+            { do: <>10 fits. 25 makes the left leaf <code>10 20 25 30</code>. Third split, and 25 is copied up. Now the root has 4 children, one too many. <BTreeDraw t={tW3c} label="root 25 50 70, too full; leaves 10 20, 25 30, 50 60 and 70 80" tone={(_, path) => (path === "" ? "warm" : undefined)} /></> },
+            { do: <>So the root splits, two children on each side. That&rsquo;s the fourth split. 50 stands between the halves, moves up, and is the new root. <BTreeDraw t={tW3d} label="root 50; below it 25 and 70; leaves 10 20, 25 30, 50 60 and 70 80" tone={(_, path) => (path === "" ? "on" : undefined)} /></> },
           ]}
           answer={<>4 splits, 3 levels.</>}
           check={<>Count nodes. Every split adds one, and so does every new root: <code>1 + 4 + 2 = 7</code>, and the last picture has 7.</>}
@@ -255,10 +283,10 @@ export default function BPlusTreesPage() {
           read={<>A leaf with one key is too empty. Its neighbours with the same parent decide what happens.</>}
           plan={<>After each delete, ask three things in this order. Is the leaf still half full? Can a neighbour spare a key? If not, merge, and ask the same about the parent.</>}
           steps={[
-            { why: <>Without 10, the first leaf has only 5. Its neighbour has 3 keys and can spare one: 20 moves over. The signpost becomes the neighbour&rsquo;s new first key, 25. <BTreeDraw t={tW4b} label="root 40; below it 25 and 60; leaves 5 20, 25 30, 40 50, 60 70" /></> },
-            { why: <>Without 5, the leaf has only 20. The neighbour <code>25 30</code> is at the minimum. So they merge into <code>20 25 30</code>, and the signpost 25 goes.</> },
-            { why: <>Now their parent has a single child. The node beside it has 2 children, which is the minimum, so these two merge as well. The signpost 40 between them comes down.</> },
-            { why: <>That was the root&rsquo;s only key. The root has one child left, so it goes. <BTreeDraw t={tW4c} label="root 40 60; leaves 20 25 30, 40 50 and 60 70" /></> },
+            { do: <>Without 10, the first leaf has only 5. Its neighbour has 3 keys and can spare one: 20 moves over. The signpost becomes the neighbour&rsquo;s new first key, 25. <BTreeDraw t={tW4b} label="root 40; below it 25 and 60; leaves 5 20, 25 30, 40 50, 60 70" /></> },
+            { do: <>Without 5, the leaf has only 20. The neighbour <code>25 30</code> is at the minimum. So they merge into <code>20 25 30</code>, and the signpost 25 goes.</> },
+            { do: <>Now their parent has a single child. The node beside it has 2 children, which is the minimum, so these two merge as well. The signpost 40 between them comes down.</> },
+            { do: <>That was the root&rsquo;s only key. The root has one child left, so it goes. <BTreeDraw t={tW4c} label="root 40 60; leaves 20 25 30, 40 50 and 60 70" /></> },
           ]}
           answer={<>2 levels, and the root has the keys 40 and 60.</>}
           check={<>7 keys are left, and three levels need at least <code>2 · 2 · 2 = 8</code>. So the level had to go.</>}
@@ -317,62 +345,86 @@ const tW4a = `40(20(5 10|20 25 30)|60(40 50|60 70))`;
 const tW4b = `40(25(5 20|25 30)|60(40 50|60 70))`;
 const tW4c = `40 60(20 25 30|40 50|60 70)`;
 
-const codeInsert = `from bisect import bisect_right, insort
-import random
+const codeInsert = `import random
+
+MOST_CHILDREN = 4
+MOST_KEYS = 3                                         # in a leaf
+
+class Node:
+    def __init__(self, keys, children):
+        self.keys = keys
+        self.children = children                      # None for a leaf
 
 def insert(node, x):
-    "put x in; after a split, return (key for the parent, new right half)"
-    keys, kids = node
-    if kids is None:                                  # a leaf
-        insort(keys, x)
-        if len(keys) <= M: return None
-        h = (len(keys) + 1) // 2
-        right = [keys[h:], None]
-        del keys[h:]
-        return right[0][0], right                     # copied up: it's still in the leaf
-    i = bisect_right(keys, x)                         # equal goes right
-    split = insert(kids[i], x)
-    if split is None: return None
-    keys.insert(i, split[0])
-    kids.insert(i + 1, split[1])
-    if len(kids) <= P: return None
-    h = (len(kids) + 1) // 2
-    up, right = keys[h - 1], [keys[h:], kids[h:]]
-    del keys[h - 1:], kids[h:]
-    return up, right                                  # moved up: it's in neither half
+    "put x in. After a split, return the key for the parent and the new right half"
+    place = 0
+    while place < len(node.keys) and node.keys[place] <= x:       # equal goes right
+        place = place + 1
+
+    if node.children is None:                         # a leaf
+        node.keys.insert(place, x)
+        if len(node.keys) <= MOST_KEYS:
+            return None
+        half = (len(node.keys) + 1) // 2
+        right = Node(node.keys[half:], None)
+        node.keys = node.keys[:half]
+        return right.keys[0], right               # copied up: it's still in the leaf
+
+    split = insert(node.children[place], x)
+    if split is None:
+        return None
+    key, new_child = split
+    node.keys.insert(place, key)
+    node.children.insert(place + 1, new_child)
+    if len(node.children) <= MOST_CHILDREN:
+        return None
+    half = (len(node.children) + 1) // 2
+    up = node.keys[half - 1]                          # moved up: it's in neither half
+    right = Node(node.keys[half:], node.children[half:])
+    node.keys = node.keys[:half - 1]
+    node.children = node.children[:half]
+    return up, right
 
 def build(order):
-    root = [[], None]
+    root = Node([], None)
     for x in order:
         split = insert(root, x)
-        if split: root = [[split[0]], [root, split[1]]]    # a new level, on top
+        if split is not None:                         # a new level, on top
+            key, right = split
+            root = Node([key], [root, right])
     return root
 
-def rows(root):
-    row = [root]
-    while row:
-        yield row
-        row = [kid for keys, kids in row for kid in kids or []]
+def levels(root):
+    "the nodes of the tree, level by level"
+    result = [[root]]
+    while result[-1][0].children is not None:
+        below = []
+        for node in result[-1]:
+            below.extend(node.children)
+        result.append(below)
+    return result
 
-P, M = 4, 3                                           # most children, most keys in a leaf
-for row in rows(build([35, 5, 60, 20, 10, 45, 70, 50, 15, 25, 30, 65, 55])):
-    print("   ".join(" ".join(map(str, keys)) for keys, kids in row))
+small = build([35, 5, 60, 20, 10, 45, 70, 50, 15, 25, 30, 65, 55])
+for level in levels(small):
+    print("   ".join(str(node.keys) for node in level))
 
-P, M = 100, 100
-up = list(range(10000))
-mixed = up[:]
-random.Random(1).shuffle(mixed)
-print()
-for name, order in [("rising", up), ("falling", up[::-1]), ("shuffled", mixed)]:
-    leaves = len(list(rows(build(order)))[-1])
-    print(f"{name:9} {leaves} leaves, {10000 / leaves:.0f} keys in each on average")
-print(f"{'packed':9} {10000 // M} leaves, {M} keys in each")`;
+# 10,000 keys with room for 100 in a leaf, in three orders
+MOST_CHILDREN = 100
+MOST_KEYS = 100
+rising = list(range(10000))
+falling = list(reversed(rising))
+shuffled = list(rising)
+random.Random(1).shuffle(shuffled)
 
-const outInsert = `35
-15 25   50 60
-5 10   15 20   25 30   35 45   50 55   60 65 70
+for name, order in [("rising", rising), ("falling", falling), ("shuffled", shuffled)]:
+    leaves = len(levels(build(order))[-1])
+    print(name, ":", leaves, "leaves, with about", round(10000 / leaves), "keys each")
+print("packed :", 10000 // MOST_KEYS, "leaves, with", MOST_KEYS, "keys each")`;
 
-rising    196 leaves, 51 keys in each on average
-falling   199 leaves, 50 keys in each on average
-shuffled  146 leaves, 68 keys in each on average
-packed    100 leaves, 100 keys in each`;
+const outInsert = `[35]
+[15, 25]   [50, 60]
+[5, 10]   [15, 20]   [25, 30]   [35, 45]   [50, 55]   [60, 65, 70]
+rising : 196 leaves, with about 51 keys each
+falling : 199 leaves, with about 50 keys each
+shuffled : 146 leaves, with about 68 keys each
+packed : 100 leaves, with 100 keys each`;

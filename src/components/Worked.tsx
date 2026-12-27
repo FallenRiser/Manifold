@@ -19,12 +19,20 @@ import { fieldOf } from "@/lib/families";
 // predict-first doctrine (PROJECT.md §4) applies to mathematics too: a reader who has tried for
 // thirty seconds reads the solution completely differently.
 
+// Steps are written for a reader who meets this for the first time: say what you're about to do, then show it. Where do the
+// equations come from? Write that line down too. Number equations you refer to later, show every line of the working, and
+// never put two moves behind one arrow. A question that asks for two things becomes two `parts`.
+
 export type WorkedStep = {
-  /** the line of algebra, as a KaTeX display string */
+  /** what happens now, in plain words. Stands above the algebra. */
+  do?: React.ReactNode;
+  /** the algebra, as a KaTeX display string */
   math?: string;
-  /** what this step did, and why it was allowed */
-  why: React.ReactNode;
+  /** what to notice about it, or why it was allowed. Stands below. */
+  why?: React.ReactNode;
 };
+/** one question of several, with its own steps and its own result */
+export type WorkedPart = { title: React.ReactNode; steps: WorkedStep[]; so?: React.ReactNode };
 
 export function Worked({
   n,
@@ -35,6 +43,7 @@ export function Worked({
   read,
   plan,
   steps,
+  parts,
   answer,
   check,
   trap,
@@ -52,7 +61,9 @@ export function Worked({
   /** what the words are actually asking for, in one sentence */
   read?: React.ReactNode;
   plan: React.ReactNode;
-  steps: WorkedStep[];
+  /** either one list of steps, or several parts */
+  steps?: WorkedStep[];
+  parts?: WorkedPart[];
   answer: React.ReactNode;
   check: React.ReactNode;
   trap?: React.ReactNode;
@@ -87,16 +98,17 @@ export function Worked({
 
           <Part label="The plan" accent={accent}>{plan}</Part>
 
-          <Part label="The steps" accent={accent}>
-            <ol style={{ margin: 0, paddingLeft: "1.25em", display: "flex", flexDirection: "column", gap: 10 }}>
-              {steps.map((s, i) => (
-                <li key={i} style={{ lineHeight: 1.65 }}>
-                  {s.math && <MathBlock>{s.math}</MathBlock>}
-                  <div style={{ color: "var(--muted)", fontSize: 14.5 }}>{s.why}</div>
-                </li>
-              ))}
-            </ol>
-          </Part>
+          {steps && <Part label="The steps" accent={accent}><Steps steps={steps} /></Part>}
+
+          {parts?.map((p, i) => (
+            <div key={i} style={{ marginBottom: 18 }}>
+              <div style={{ fontSize: 15.5, fontWeight: 650, color: "var(--ink)", lineHeight: 1.5, margin: "4px 0 8px" }}>
+                <span style={{ color: accent }}>Part {i + 1}.</span> {p.title}
+              </div>
+              <Steps steps={p.steps} />
+              {p.so && <div style={{ fontSize: 15, lineHeight: 1.6, color: "var(--ink)", fontWeight: 500, background: "var(--surface)", borderRadius: 10, padding: "9px 13px", marginTop: 10 }}>{p.so}</div>}
+            </div>
+          ))}
 
           <Part label="Answer" accent={accent}>
             <div style={{ color: "var(--ink)", fontWeight: 500 }}>{answer}</div>
@@ -118,6 +130,20 @@ export function Worked({
         </div>
       )}
     </div>
+  );
+}
+
+function Steps({ steps }: { steps: WorkedStep[] }) {
+  return (
+    <ol style={{ margin: 0, paddingLeft: "1.25em", display: "flex", flexDirection: "column", gap: 10, color: "var(--muted)" }}>
+      {steps.map((s, i) => (
+        <li key={i} style={{ lineHeight: 1.65 }}>
+          {s.do && <div style={{ color: "var(--ink)", fontSize: 15 }}>{s.do}</div>}
+          {s.math && <MathBlock tight>{s.math}</MathBlock>}
+          {s.why && <div style={{ color: "var(--muted)", fontSize: 14.5 }}>{s.why}</div>}
+        </li>
+      ))}
+    </ol>
   );
 }
 

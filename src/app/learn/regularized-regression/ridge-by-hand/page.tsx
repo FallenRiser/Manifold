@@ -157,10 +157,27 @@ export default function RidgeByHandPage() {
           given={<>Three cases have the features (1, 0), (0, 1) and (1, 1), and the targets 1, 2 and 4. Fit <M>{r`\hat y = w_1x_1 + w_2x_2`}</M>, without an intercept. Find both weights and the sum of the squared residuals.</>}
           read={<>Two weights for three targets. In general, no choice hits all of them.</>}
           plan={<>The columns are (1, 0, 1) and (0, 1, 1). Work out their dot products, with each other and with <M>{r`\mathbf y`}</M>.</>}
-          steps={[
-            { math: r`X^\top X = \begin{pmatrix}2&1\\1&2\end{pmatrix}, \qquad X^\top\mathbf y = \begin{pmatrix}1 + 4\\2 + 4\end{pmatrix} = \begin{pmatrix}5\\6\end{pmatrix}`, why: <>Read down the columns, not along the rows.</> },
-            { math: r`w_1 = \frac{2 \cdot 5 - 6}3 = \tfrac43, \qquad w_2 = \frac{2 \cdot 6 - 5}3 = \tfrac73`, why: <>The determinant is 3.</> },
-            { math: r`\hat{\mathbf y} = (\tfrac43, \tfrac73, \tfrac{11}3), \qquad \mathbf y - \hat{\mathbf y} = (-\tfrac13, -\tfrac13, \tfrac13)`, why: <>The squares add up to <M>{r`\tfrac39`}</M>.</> },
+          parts={[
+            {
+              title: <>The two weights</>,
+              steps: [
+                { do: <>Write the features as columns: <M>{r`\mathbf x_1 = (1, 0, 1)`}</M> and <M>{r`\mathbf x_2 = (0, 1, 1)`}</M>. The normal equation <M>{r`X^\top X\,\mathbf w = X^\top\mathbf y`}</M> needs their dot products.</>, math: r`\begin{aligned}\mathbf x_1 \cdot \mathbf x_1 &= 1 + 0 + 1 = 2\\ \mathbf x_1 \cdot \mathbf x_2 &= 0 + 0 + 1 = 1\\ \mathbf x_2 \cdot \mathbf x_2 &= 0 + 1 + 1 = 2\end{aligned}` },
+                { do: <>And those with <M>{r`\mathbf y = (1, 2, 4)`}</M>.</>, math: r`\begin{aligned}\mathbf x_1 \cdot \mathbf y &= 1 + 0 + 4 = 5\\ \mathbf x_2 \cdot \mathbf y &= 0 + 2 + 4 = 6\end{aligned}` },
+                { do: <>That gives two equations.</>, math: r`\begin{cases}2w_1 + w_2 = 5 & \quad(1)\\ w_1 + 2w_2 = 6 & \quad(2)\end{cases}` },
+                { do: <>Take (1) twice, and subtract (2). The <M>{r`w_2`}</M> cancels.</>, math: r`(4w_1 + 2w_2) - (w_1 + 2w_2) = 10 - 6 \;\Rightarrow\; 3w_1 = 4 \;\Rightarrow\; w_1 = \tfrac43` },
+                { do: <>Put it into (1).</>, math: r`\tfrac83 + w_2 = 5 \;\Rightarrow\; w_2 = \tfrac73` },
+              ],
+              so: <><M>{r`w_1 = \tfrac43`}</M> and <M>{r`w_2 = \tfrac73`}</M></>,
+            },
+            {
+              title: <>The squared residuals</>,
+              steps: [
+                { do: <>Work out the three predictions.</>, math: r`\begin{aligned}(1, 0):&\quad \tfrac43\\ (0, 1):&\quad \tfrac73\\ (1, 1):&\quad \tfrac43 + \tfrac73 = \tfrac{11}{3}\end{aligned}` },
+                { do: <>Take them away from the targets 1, 2 and 4.</>, math: r`1 - \tfrac43 = -\tfrac13, \qquad 2 - \tfrac73 = -\tfrac13, \qquad 4 - \tfrac{11}{3} = \tfrac13` },
+                { do: <>Square and add.</>, math: r`\tfrac19 + \tfrac19 + \tfrac19 = \tfrac13` },
+              ],
+              so: <><M>{r`\tfrac13`}</M></>,
+            },
           ]}
           answer={<><M>{r`w_1 = \tfrac43`}</M>, <M>{r`w_2 = \tfrac73`}</M>, and the squared residuals add up to <M>{r`\tfrac13`}</M>.</>}
           check={<>The residuals are perpendicular to both columns: <M>{r`-\tfrac13 + \tfrac13 = 0`}</M> each time.</>}
@@ -176,10 +193,29 @@ export default function RidgeByHandPage() {
           given={<>The centred <M>x</M> values are −2, −1, 0, 1, 2, and the centred <M>y</M> values −5, −1, 1, 0, 5. Find the least squares slope and the ridge slope with <M>{r`\lambda = 4`}</M>. Which <M>{r`\lambda`}</M> halves the least squares slope?</>}
           read={<>One division, with a different number below.</>}
           plan={<>Both sums once. Then only the denominator changes.</>}
-          steps={[
-            { math: r`S_{xy} = 10 + 1 + 0 + 0 + 10 = 21, \qquad S_{xx} = 10`, why: <>Everything is centred, so just multiply and add.</> },
-            { math: r`\tfrac{21}{10} = 2.1, \qquad \tfrac{21}{10 + 4} = 1.5`, why: <>The penalty joins the data in the denominator.</> },
-            { math: r`\frac{10}{10 + \lambda} = \frac12 \qquad\Rightarrow\qquad \lambda = 10`, why: <>So <M>{r`\lambda`}</M> has the same unit as <M>{r`S_{xx}`}</M>, and that&rsquo;s the scale to compare it with.</> },
+          parts={[
+            {
+              title: <>Least squares</>,
+              steps: [
+                { do: <>Everything is centred, so you can multiply right away.</>, math: r`\begin{aligned}S_{xy} &= (-2)(-5) + (-1)(-1) + 0 \cdot 1 + 1 \cdot 0 + 2 \cdot 5 = 21\\ S_{xx} &= 4 + 1 + 0 + 1 + 4 = 10\end{aligned}` },
+                { do: <>Divide.</>, math: r`w = \frac{21}{10} = 2.1` },
+              ],
+              so: <>2.1</>,
+            },
+            {
+              title: <>Ridge with <M>{r`\lambda = 4`}</M></>,
+              steps: [
+                { do: <>The penalty is added to the number below.</>, math: r`w = \frac{21}{10 + 4} = \frac{21}{14} = 1.5` },
+              ],
+              so: <>1.5</>,
+            },
+            {
+              title: <>The <M>{r`\lambda`}</M> that halves the slope</>,
+              steps: [
+                { do: <>The number above stays. So the one below must become twice as large.</>, math: r`10 + \lambda = 2 \cdot 10 \;\Rightarrow\; \lambda = 10` },
+              ],
+              so: <>10</>,
+            },
           ]}
           answer={<>2.1, 1.5, and <M>{r`\lambda = 10`}</M>.</>}
           check={<>The loss at 1.5: its derivative is <M>{r`-2(21 - 1.5 \cdot 10) + 2 \cdot 4 \cdot 1.5 = -12 + 12 = 0`}</M>.</>}
@@ -195,11 +231,28 @@ export default function RidgeByHandPage() {
           given={<>Two cases have the features (1, 2) and (2, 4), and the targets 3 and 11. Least squares fixes only the number <M>{r`c = w_1 + 2w_2`}</M>. What is it? To which weights does ridge go as <M>{r`\lambda \to 0`}</M>? And what does it give for <M>{r`\lambda = 25`}</M>?</>}
           read={<>The second column is twice the first. So the predictions are <M>c</M> and <M>{r`2c`}</M>.</>}
           plan={<>First treat <M>c</M> as the only weight. Then use that <M>{r`X^\top\mathbf y`}</M> points along (1, 2), so the ridge weights do too.</>}
-          steps={[
-            { math: r`c = \frac{1 \cdot 3 + 2 \cdot 11}{1 + 4} = 5`, why: <>A line through the origin, for the points (1, 3) and (2, 11).</> },
-            { math: r`X^\top X = \begin{pmatrix}5&10\\10&20\end{pmatrix}, \qquad X^\top\mathbf y = \begin{pmatrix}25\\50\end{pmatrix}`, why: <>The determinant is 0, so plain least squares has no single answer.</> },
-            { math: r`X^\top X\begin{pmatrix}1\\2\end{pmatrix} = 25\begin{pmatrix}1\\2\end{pmatrix}, \qquad \mathbf w = \frac{(25, 50)}{25 + \lambda}`, why: <>(1, 2) is an eigenvector, and the right side is a multiple of it.</> },
-            { math: r`\lambda \to 0:\ (1, 2), \qquad \lambda = 25:\ (0.5, 1)`, why: <>With <M>{r`\lambda = s^2 = 25`}</M>, the answer is halved, as in the last example.</> },
+          parts={[
+            {
+              title: <>The number that least squares fixes</>,
+              steps: [
+                { do: <>The second feature is always twice the first. So the prediction for the first case, (1, 2), is</>, math: r`1 \cdot w_1 + 2 \cdot w_2 = c` },
+                { do: <>And for the second case, (2, 4), it’s</>, math: r`2 \cdot w_1 + 4 \cdot w_2 = 2c` },
+                { do: <>So you fit a line through the origin, <M>{r`\hat y = c\,x`}</M>, for the points (1, 3) and (2, 11).</>, math: r`c = \frac{1 \cdot 3 + 2 \cdot 11}{1^2 + 2^2} = \frac{25}{5} = 5` },
+              ],
+              so: <><M>{r`c = 5`}</M></>,
+            },
+            {
+              title: <>The ridge weights</>,
+              steps: [
+                { do: <>Work out the parts of the normal equation.</>, math: r`X^\top X = \begin{pmatrix}5&10\\10&20\end{pmatrix}, \qquad X^\top\mathbf y = \begin{pmatrix}1 \cdot 3 + 2 \cdot 11\\2 \cdot 3 + 4 \cdot 11\end{pmatrix} = \begin{pmatrix}25\\50\end{pmatrix}` },
+                { do: <>With ridge, <M>{r`\lambda`}</M> is added on the diagonal.</>, math: r`\begin{cases}(5 + \lambda)w_1 + 10w_2 = 25 & \quad(1)\\ 10w_1 + (20 + \lambda)w_2 = 50 & \quad(2)\end{cases}` },
+                { do: <>The right side of (2) is twice that of (1). Try whether <M>{r`w_2 = 2w_1`}</M> works. Put it into (1).</>, math: r`(5 + \lambda)w_1 + 20w_1 = 25 \;\Rightarrow\; w_1 = \frac{25}{25 + \lambda}` },
+                { do: <>Test it in (2).</>, math: r`10w_1 + (20 + \lambda) \cdot 2w_1 = (50 + 2\lambda)w_1 = 50`, why: <>It holds. So the weights are <M>{r`w_1 = \tfrac{25}{25 + \lambda}`}</M>, and <M>{r`w_2`}</M> is twice as large.</> },
+                { do: <>For <M>{r`\lambda \to 0`}</M>:</>, math: r`w_1 \to \frac{25}{25} = 1, \qquad w_2 \to 2` },
+                { do: <>For <M>{r`\lambda = 25`}</M>:</>, math: r`w_1 = \frac{25}{50} = 0.5, \qquad w_2 = 1` },
+              ],
+              so: <>(1, 2), and then (0.5, 1)</>,
+            },
           ]}
           answer={<><M>{r`c = 5`}</M>, then (1, 2), then (0.5, 1).</>}
           check={<><M>{r`1 + 2 \cdot 2 = 5`}</M>. Of all weights with <M>{r`c = 5`}</M>, such as (5, 0) or (3, 1), (1, 2) is the shortest one. So for tiny <M>{r`\lambda`}</M>, ridge picks what the pseudo-inverse picks.</>}
@@ -214,12 +267,32 @@ export default function RidgeByHandPage() {
           technique="the diagonal of the hat matrix"
           given={<>You measure at <M>{r`x = -1, 0, 1`}</M> and fit a line with an intercept. Find the leverage of an outer point and of the middle point. What&rsquo;s the trace of <M>H</M>? Then the results come in: 1, 4 and 7. What does the line predict in the middle?</>}
           read={<>The first three questions don&rsquo;t need any <M>y</M>.</>}
-          plan={<>The two columns (1, 1, 1) and (−1, 0, 1) are perpendicular, so <M>H</M> is the sum of two projections onto lines.</>}
-          steps={[
-            { math: r`H = \tfrac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix} + \tfrac12\begin{pmatrix}1&0&-1\\0&0&0\\-1&0&1\end{pmatrix}`, why: <>Each one is <M>{r`\mathbf a\mathbf a^\top/\mathbf a^\top\mathbf a`}</M>.</> },
-            { math: r`h_{11} = \tfrac13 + \tfrac12 = \tfrac56, \qquad h_{22} = \tfrac13, \qquad h_{33} = \tfrac56`, why: <>The formula <M>{r`\tfrac1n + (x - \bar x)^2/S_{xx}`}</M> gives the same.</> },
-            { math: r`\tfrac56 + \tfrac13 + \tfrac56 = 2`, why: <>Two weights, slope and intercept.</> },
-            { math: r`\hat y_2 = \tfrac13(1 + 4 + 7) = 4`, why: <>The middle row of <M>H</M> takes a plain average of all three.</> },
+          plan={<>For a line with an intercept, the leverage only depends on where a point stands. The trace adds up all three leverages. And the last question is about the point of the means.</>}
+          parts={[
+            {
+              title: <>The leverages</>,
+              steps: [
+                { do: <>For a line with an intercept, the leverage of a point is</>, math: r`h = \frac1n + \frac{(x - \bar x)^2}{S_{xx}}` },
+                { do: <>Here <M>{r`n = 3`}</M> and <M>{r`\bar x = 0`}</M>. And <M>{r`S_{xx}`}</M> is</>, math: r`(-1)^2 + 0^2 + 1^2 = 2` },
+                { do: <>An outer point:</>, math: r`\frac13 + \frac12 = \frac56` },
+                { do: <>The middle point:</>, math: r`\frac13 + \frac02 = \frac13` },
+              ],
+              so: <><M>{r`\tfrac56`}</M> and <M>{r`\tfrac13`}</M></>,
+            },
+            {
+              title: <>The trace of <M>{r`H`}</M></>,
+              steps: [
+                { do: <>It’s the sum of the leverages.</>, math: r`\frac56 + \frac13 + \frac56 = 2`, why: <>That’s the number of weights: slope and intercept.</> },
+              ],
+              so: <>2</>,
+            },
+            {
+              title: <>The prediction in the middle</>,
+              steps: [
+                { do: <>The middle is at <M>{r`\bar x`}</M>, and there the line has the height <M>{r`\bar y`}</M>.</>, math: r`\frac{1 + 4 + 7}{3} = 4` },
+              ],
+              so: <>4</>,
+            },
           ]}
           answer={<><M>{r`\tfrac56`}</M> and <M>{r`\tfrac13`}</M>, trace 2, prediction 4.</>}
           check={<>If the first result had been 13 instead of 1, its own prediction would rise by <M>{r`\tfrac56 \cdot 12 = 10`}</M>. The middle one would rise by only 4.</>}

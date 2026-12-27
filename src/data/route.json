@@ -103,7 +103,12 @@
       "href": "/learn/math-foundations/random-variables",
       "title": "Random variables and their mass function",
       "problems": 14,
-      "read": []
+      "read": [
+       {
+        "href": "/learn/math-foundations/symbols-and-school-maths",
+        "title": "Symbols and school maths"
+       }
+      ]
      },
      {
       "href": "/learn/math-foundations/expectation-and-variance",
@@ -167,7 +172,16 @@
       "href": "/learn/math-foundations/integrals",
       "title": "Integrals you need for probability",
       "problems": 16,
-      "read": []
+      "read": [
+       {
+        "href": "/learn/math-foundations/derivatives",
+        "title": "Derivatives: the rate of change"
+       },
+       {
+        "href": "/learn/math-foundations/chain-rule",
+        "title": "The chain rule"
+       }
+      ]
      },
      {
       "href": "/learn/math-foundations/densities",
@@ -1221,7 +1235,7 @@
        },
        {
         "href": "/learn/pca/centering-and-covariance",
-        "title": "Centering & the covariance matrix"
+        "title": "Centring & the covariance matrix"
        },
        {
         "href": "/learn/pca/eigenvectors",

@@ -172,11 +172,40 @@ export default function SvmByHandPage() {
           given={<>The positive point is (5, 4), the negative one (1, 1). Find the width of the widest street, both entries of <M>{r`\mathbf w`}</M>, <M>b</M>, and the dual weight of each point.</>}
           read={<>The simplest case, corner to corner.</>}
           plan={<>The street stands across the connection. Its length gives the width, its direction gives <M>{r`\mathbf w`}</M>.</>}
-          steps={[
-            { math: r`\mathbf p - \mathbf q = (4, 3), \qquad \text{width} = 5`, why: <>The street can&rsquo;t be wider than the distance of the two points.</> },
-            { math: r`\mathbf w = \tfrac2{25}(4, 3) = (0.32, 0.24)`, why: <>Its length is <M>{r`\tfrac2{25} \cdot 5 = 0.4 = \tfrac25`}</M>, as it should be.</> },
-            { math: r`\text{middle } (3, 2.5): \qquad 0.96 + 0.6 + b = 0 \;\Rightarrow\; b = -1.56`, why: <>The middle line passes halfway.</> },
-            { math: r`\alpha = \tfrac2{25} = 0.08 \text{ for each}`, why: <>Because <M>{r`\mathbf w = \alpha\mathbf p - \alpha\mathbf q`}</M>.</> },
+          parts={[
+            {
+              title: <>The width</>,
+              steps: [
+                { do: <>With one point on each side, the widest street stands straight across the line between them. So its width is their distance.</>, math: r`\mathbf p - \mathbf q = (5, 4) - (1, 1) = (4, 3), \qquad \sqrt{4^2 + 3^2} = 5` },
+              ],
+              so: <>5</>,
+            },
+            {
+              title: <>The vector <M>{r`\mathbf w`}</M></>,
+              steps: [
+                { do: <><M>{r`\mathbf w`}</M> points across the street, so it’s a multiple of (4, 3). Call the factor <M>{r`t`}</M>.</>, math: r`\mathbf w = t\,(4, 3), \qquad |\mathbf w| = 5t` },
+                { do: <>The width of the street is <M>{r`\tfrac{2}{|\mathbf w|}`}</M>, and that’s 5.</>, math: r`\frac{2}{5t} = 5 \;\Rightarrow\; t = \frac{2}{25} = 0.08` },
+                { do: <>Put it in.</>, math: r`\mathbf w = 0.08 \cdot (4, 3) = (0.32, 0.24)` },
+              ],
+              so: <>(0.32, 0.24)</>,
+            },
+            {
+              title: <>The bias <M>{r`b`}</M></>,
+              steps: [
+                { do: <>The middle of the street runs through the midpoint of the two points.</>, math: r`\tfrac12\big((5, 4) + (1, 1)\big) = (3, 2.5)` },
+                { do: <>There the score is 0.</>, math: r`0.32 \cdot 3 + 0.24 \cdot 2.5 + b = 0` },
+                { do: <>Work it out.</>, math: r`0.96 + 0.6 + b = 0 \;\Rightarrow\; b = -1.56` },
+              ],
+              so: <>−1.56</>,
+            },
+            {
+              title: <>The dual weights</>,
+              steps: [
+                { do: <><M>{r`\mathbf w`}</M> is the sum of the support vectors, each times its label and its weight. The two weights must be equal, since they balance.</>, math: r`\mathbf w = \alpha\,\mathbf p - \alpha\,\mathbf q = \alpha\,(4, 3)` },
+                { do: <>Compare that with <M>{r`\mathbf w = 0.08 \cdot (4, 3)`}</M>.</> },
+              ],
+              so: <>0.08 for each</>,
+            },
           ]}
           answer={<>5, (0.32, 0.24), −1.56, and 0.08.</>}
           check={<>At (5, 4): <M>{r`1.6 + 0.96 - 1.56 = 1`}</M>. At (1, 1): <M>{r`0.56 - 1.56 = -1`}</M>. And <M>{r`2 \cdot 0.08 = 0.16 = 0.4^2`}</M>.</>}
@@ -192,11 +221,34 @@ export default function SvmByHandPage() {
           given={<>The negative points are (1, 1), (1, 5) and (0, 3), the positive ones (4, 2) and (6, 3). Find the width, both entries of <M>{r`\mathbf w`}</M>, <M>b</M>, and the dual weights of (1, 1), (1, 5) and (4, 2).</>}
           read={<>Five points, and only some of them hold the street.</>}
           plan={<>Draw them. The orange band has its right side between (1, 1) and (1, 5), and (4, 2) faces it.</>}
-          steps={[
-            { math: r`\text{foot } (1, 2), \qquad \text{width} = 4 - 1 = 3`, why: <>The side is upright, so the perpendicular is level. Its foot lies between the two points. Good.</> },
-            { math: r`\mathbf w = \tfrac29(3, 0) = (\tfrac23, 0), \qquad \tfrac23 \cdot 2.5 + b = 0 \;\Rightarrow\; b = -\tfrac53`, why: <>The middle is at <M>{r`x = 2.5`}</M>.</> },
-            { math: r`\alpha_{(4, 2)} = \tfrac2{3^2} = \tfrac29`, why: <>The whole sum of the positive class rests on this one.</> },
-            { math: r`(1, 2) = \tfrac34(1, 1) + \tfrac14(1, 5) \quad\Rightarrow\quad \tfrac34 \cdot \tfrac29 = \tfrac16, \quad \tfrac14 \cdot \tfrac29 = \tfrac1{18}`, why: <>The foot is closer to (1, 1), so that point carries more.</> },
+          parts={[
+            {
+              title: <>The width</>,
+              steps: [
+                { do: <>Draw the points. On the negative side, the points nearest to the positive ones are (1, 1) and (1, 5). They stand on the upright line <M>{r`x = 1`}</M>.</> },
+                { do: <>The nearest positive point is (4, 2). Go straight across from it to that line, and you get to (1, 2). That’s between (1, 1) and (1, 5), so the street fits.</>, math: r`4 - 1 = 3` },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <><M>{r`\mathbf w`}</M> and <M>{r`b`}</M></>,
+              steps: [
+                { do: <>The street stands upright, so only the first entry of <M>{r`\mathbf w`}</M> isn’t 0. Its length follows from the width.</>, math: r`\frac{2}{|\mathbf w|} = 3 \;\Rightarrow\; |\mathbf w| = \tfrac23, \qquad \mathbf w = (\tfrac23, 0)` },
+                { do: <>The middle of the street is halfway between 1 and 4, at <M>{r`x = 2.5`}</M>. There the score is 0.</>, math: r`\tfrac23 \cdot 2.5 + b = 0 \;\Rightarrow\; b = -\tfrac53` },
+              ],
+              so: <><M>{r`\mathbf w = (\tfrac23, 0)`}</M> and <M>{r`b = -\tfrac53`}</M></>,
+            },
+            {
+              title: <>The dual weights</>,
+              steps: [
+                { do: <>Call the weights of (1, 1), (1, 5) and (4, 2) <M>{r`\alpha_1`}</M>, <M>{r`\alpha_2`}</M> and <M>{r`\alpha_3`}</M>. The two sides must balance.</>, math: r`\alpha_1 + \alpha_2 = \alpha_3` },
+                { do: <>And <M>{r`\mathbf w`}</M> is the sum of the support vectors, each times its label and its weight. Write that for both entries.</>, math: r`\begin{cases}4\alpha_3 - \alpha_1 - \alpha_2 = \tfrac23 & \quad(1)\\ 2\alpha_3 - \alpha_1 - 5\alpha_2 = 0 & \quad(2)\end{cases}` },
+                { do: <>In (1), <M>{r`\alpha_1 + \alpha_2`}</M> is the same as <M>{r`\alpha_3`}</M>.</>, math: r`4\alpha_3 - \alpha_3 = \tfrac23 \;\Rightarrow\; \alpha_3 = \tfrac29` },
+                { do: <>In (2), replace <M>{r`\alpha_1`}</M> by <M>{r`\alpha_3 - \alpha_2`}</M>.</>, math: r`2\alpha_3 - (\alpha_3 - \alpha_2) - 5\alpha_2 = 0 \;\Rightarrow\; \alpha_3 = 4\alpha_2 \;\Rightarrow\; \alpha_2 = \tfrac{1}{18}` },
+                { do: <>The first one is what’s left.</>, math: r`\alpha_1 = \tfrac29 - \tfrac{1}{18} = \tfrac{3}{18} = \tfrac16` },
+              ],
+              so: <><M>{r`\tfrac16`}</M>, <M>{r`\tfrac{1}{18}`}</M> and <M>{r`\tfrac29`}</M></>,
+            },
           ]}
           answer={<>Width 3, <M>{r`\mathbf w = (\tfrac23, 0)`}</M>, <M>{r`b = -\tfrac53`}</M>, and the weights <M>{r`\tfrac16`}</M>, <M>{r`\tfrac1{18}`}</M>, <M>{r`\tfrac29`}</M>.</>}
           check={<>The others stand outside: <M>{r`f(0, 3) = -\tfrac53`}</M> and <M>{r`f(6, 3) = \tfrac73`}</M>. All weights add up to <M>{r`\tfrac49 = |\mathbf w|^2`}</M>.</>}
@@ -212,11 +264,23 @@ export default function SvmByHandPage() {
           given={<>With <M>{r`\mathbf w = (1, 1)`}</M>, <M>{r`b = -4`}</M> and <M>{r`C = 2`}</M>, find the slack of the positive points (3, 3) and (2.5, 2) and of the negative points (3, 2) and (1, 1), in this order. How large is <M>{r`\tfrac12|\mathbf w|^2 + C\sum\xi`}</M>?</>}
           read={<>A given street. Nothing to optimise.</>}
           plan={<>Work out <M>f</M> for each, multiply by its sign, and see what&rsquo;s missing to 1.</>}
-          steps={[
-            { math: r`f = 2,\ 0.5,\ 1,\ -2`, why: <>Just <M>{r`x_1 + x_2 - 4`}</M>.</> },
-            { math: r`y\,f = 2,\ 0.5,\ -1,\ 2`, why: <>Turn the sign for the negative points.</> },
-            { math: r`\xi = 0,\ 0.5,\ 2,\ 0`, why: <>The second one stands in the street. The third is on the wrong side, exactly on the other class&rsquo;s edge.</> },
-            { math: r`\tfrac12 \cdot 2 + 2 \cdot 2.5 = 6`, why: <><M>{r`|\mathbf w|^2 = 2`}</M>.</> },
+          parts={[
+            {
+              title: <>The slacks</>,
+              steps: [
+                { do: <>For each point, find the score <M>{r`f = x_1 + x_2 - 4`}</M>. Multiply it by the label, <M>{r`+1`}</M> or <M>{r`-1`}</M>. That should be at least 1. The slack is what’s missing.</>, math: r`\begin{array}{c|c|c|c|c} \text{point} & \text{label } y & f & y \cdot f & \text{slack} \\ \hline (3, 3) & +1 & 2 & 2 & 0 \\ (2.5, 2) & +1 & 0.5 & 0.5 & 0.5 \\ (3, 2) & -1 & 1 & -1 & 2 \\ (1, 1) & -1 & -2 & 2 & 0 \end{array}`, why: <>The second point stands inside the street. The third is on the wrong side.</> },
+              ],
+              so: <>0, 0.5, 2 and 0</>,
+            },
+            {
+              title: <>The total</>,
+              steps: [
+                { do: <>Half the squared length of <M>{r`\mathbf w`}</M>:</>, math: r`\tfrac12(1^2 + 1^2) = 1` },
+                { do: <><M>{r`C`}</M> times the sum of the slacks:</>, math: r`2 \cdot (0 + 0.5 + 2 + 0) = 5` },
+                { do: <>Add them.</>, math: r`1 + 5 = 6` },
+              ],
+              so: <>6</>,
+            },
           ]}
           answer={<>0, 0.5, 2, 0, and the total 6.</>}
           check={<>A slack above 1 appears once, and exactly one point is misclassified.</>}
@@ -233,11 +297,25 @@ export default function SvmByHandPage() {
             of the widest street there.</>}
           read={<>One kernel value, and then a small machine in a new space.</>}
           plan={<>The new points are (−1, 1), (1, 1) and (0, 0). That&rsquo;s a corner and a side again.</>}
-          steps={[
-            { math: r`(3 - 2 + 1)^2 = 4`, why: <>First the dot product, then add, then square.</> },
-            { math: r`\text{foot } (0, 1), \qquad \text{width} = 1`, why: <>The side between the positives is level, and (0, 0) lies below its middle.</> },
-            { math: r`\mathbf w = \tfrac2{1}(0, 1) = (0, 2), \qquad b = -1`, why: <>The middle is at height <M>{r`\tfrac12`}</M>.</> },
-            { math: r`2x^2 - 1 = 0 \;\Rightarrow\; x = \pm\tfrac1{\sqrt2}`, why: <>Back on the line, the straight street has become two boundary points.</> },
+          parts={[
+            {
+              title: <>The kernel value</>,
+              steps: [
+                { do: <>First the dot product.</>, math: r`(1, 2) \cdot (3, -1) = 3 - 2 = 1` },
+                { do: <>Then add 1, and square.</>, math: r`(1 + 1)^2 = 4` },
+              ],
+              so: <>4</>,
+            },
+            {
+              title: <>The street in the new space</>,
+              steps: [
+                { do: <>Send each point to <M>{r`(x, x^2)`}</M>.</>, math: r`-1 \to (-1, 1), \qquad 1 \to (1, 1), \qquad 0 \to (0, 0)` },
+                { do: <>The two positive points stand at the height 1. The negative one is at the height 0, below their middle. So the street is level, and it runs from height 0 to height 1.</>, why: <>The width is 1.</> },
+                { do: <><M>{r`\mathbf w`}</M> points straight up, and its length follows from the width.</>, math: r`\frac{2}{|\mathbf w|} = 1 \;\Rightarrow\; |\mathbf w| = 2, \qquad \mathbf w = (0, 2)` },
+                { do: <>The middle of the street is at the height <M>{r`\tfrac12`}</M>. There the score is 0.</>, math: r`2 \cdot \tfrac12 + b = 0 \;\Rightarrow\; b = -1` },
+              ],
+              so: <><M>{r`\mathbf w = (0, 2)`}</M>, <M>{r`b = -1`}</M>, and the width 1</>,
+            },
           ]}
           answer={<>4, then <M>{r`\mathbf w = (0, 2)`}</M>, <M>{r`b = -1`}</M> and the width 1.</>}
           check={<><M>{r`f(\pm1) = 2 - 1 = 1`}</M>, and <M>{r`f(0) = -1`}</M>.</>}
@@ -289,39 +367,69 @@ export default function SvmByHandPage() {
 
 const codeSvm = `from itertools import combinations
 
-def widest(X, y):
-    "try every set of 2 or 3 support vectors, and keep the one that respects all points"
-    for k in (2, 3):
-        for idx in combinations(range(len(X)), k):
-            i = list(idx)
-            if len(set(y[i])) < 2:
-                continue
-            G = np.zeros((k + 1, k + 1))                      # each of them sits on its edge, and the weights balance
-            G[:k, :k], G[:k, k], G[k, :k] = (X[i] @ X[i].T) * y[i], 1, y[i]
-            sol = np.linalg.lstsq(G, np.append(y[i], 0.0), rcond=None)[0]
-            alpha, b = sol[:k], sol[k]
-            w = (alpha * y[i]) @ X[i]
-            if (alpha > 1e-9).all() and np.allclose(G @ sol, np.append(y[i], 0.0)) and (y * (X @ w + b) > 1 - 1e-9).all():
-                return w, b, dict(zip(idx, alpha))
+def widest_street(X, y):
+    "try every pair and every triple as support vectors, until one fits all points"
+    for size in [2, 3]:
+        for chosen in combinations(range(len(X)), size):
+            points = X[list(chosen)]
+            labels = y[list(chosen)]
+            if len(set(labels)) == 1:
+                continue                              # you need points from both sides
+            # the unknowns are the weights of these points, and b.
+            # one equation for each point: it sits on its edge.
+            # and one more: the weights balance.
+            left = np.zeros((size + 1, size + 1))
+            right = np.zeros(size + 1)
+            for i in range(size):
+                for j in range(size):
+                    left[i, j] = labels[j] * (points[i] @ points[j])
+                left[i, size] = 1
+                left[size, i] = labels[i]
+                right[i] = labels[i]
+            solution = np.linalg.lstsq(left, right, rcond=None)[0]
+            solved = np.allclose(left @ solution, right)
+            weights = solution[:size]
+            b = solution[size]
+            w = (weights * labels) @ points
+            nobody_inside = np.all(y * (X @ w + b) > 1 - 1e-9)
+            if solved and np.all(weights > 1e-9) and nobody_inside:
+                return w, b, points, weights
+    return None
 
-X = np.array([[1, 1], [1, 5], [0, 3], [4, 2], [6, 3]], float)
+X = np.array([[1, 1], [1, 5], [0, 3], [4, 2], [6, 3]])
 y = np.array([-1, -1, -1, 1, 1])
-w, b, alpha = widest(X, y)
-print("w =", w.round(4) + 0.0, " b =", round(b, 4), " width =", round(2 / np.linalg.norm(w), 4))
-print("support vectors:", {tuple(int(v) for v in X[i]): round(float(a), 4) for i, a in alpha.items()})
-print("sum of the weights", round(sum(alpha.values()), 4), " |w|^2", round(w @ w, 4))
+w, b, points, weights = widest_street(X, y)
+print("w =", w.round(4) + 0, "  b =", round(b, 4))
+print("width =", round(2 / np.sqrt(w @ w), 4))
+for point, weight in zip(points, weights):
+    print("   support vector", point, "with weight", round(weight, 4))
+print("sum of the weights: ", round(weights.sum(), 4))
+print("squared length of w:", round(w @ w, 4))
 
-phi = lambda x: np.array([x[0] ** 2, 2 ** 0.5 * x[0] * x[1], x[1] ** 2])
-u, v = np.array([1, 2]), np.array([3, 1])
-print("\\nkernel", (u @ v) ** 2, "  dot product in the larger space", round(phi(u) @ phi(v), 6))
+# the kernel trick
+def larger_space(x):
+    return np.array([x[0]**2, np.sqrt(2) * x[0] * x[1], x[1]**2])
 
-corners = np.array([[1, 1], [-1, -1], [1, -1], [-1, 1]], float)
-sign = np.array([1, 1, -1, -1])
-print("on the plane:", widest(corners, sign), "  after phi: w =", widest(np.array([phi(c) for c in corners]), sign)[0].round(4) + 0.0)`;
+u = np.array([1, 2])
+v = np.array([3, 1])
+print("kernel:", (u @ v)**2)
+print("dot product in the larger space:", round(larger_space(u) @ larger_space(v), 6))
 
-const outSvm = `w = [0.6667 0.    ]  b = -1.6667  width = 3.0
-support vectors: {(1, 1): 0.1667, (1, 5): 0.0556, (4, 2): 0.2222}
-sum of the weights 0.4444  |w|^2 0.4444
+# four corners: opposite ones belong together
+corners = np.array([[1, 1], [-1, -1], [1, -1], [-1, 1]])
+side = np.array([1, 1, -1, -1])
+print("a street in the plane:", widest_street(corners, side))
+lifted = np.array([larger_space(c) for c in corners])
+print("in the larger space:   w =", widest_street(lifted, side)[0].round(4) + 0)`;
 
-kernel 25   dot product in the larger space 25.0
-on the plane: None   after phi: w = [0.     0.7071 0.    ]`;
+const outSvm = `w = [0.6667 0.    ]   b = -1.6667
+width = 3.0
+   support vector [1 1] with weight 0.1667
+   support vector [1 5] with weight 0.0556
+   support vector [4 2] with weight 0.2222
+sum of the weights:  0.4444
+squared length of w: 0.4444
+kernel: 25
+dot product in the larger space: 25.0
+a street in the plane: None
+in the larger space:   w = [0.     0.7071 0.    ]`;

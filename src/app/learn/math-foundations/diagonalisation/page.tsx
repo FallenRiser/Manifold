@@ -185,10 +185,13 @@ export default function DiagonalisationPage() {
           <M>{r`A^{-1}`}</M> and solve for the inverse. For a nilpotent matrix of size <M>n</M> it reads <M>{r`A^n = 0`}</M>, so the <M>n</M>th power is always enough.
         </p>
 
+        <p>
+          First the fifth power, the slow way and through <M>{r`PDP^{-1}`}</M>. Then the two apps from the start of the page. Last, what a computer does with a shear.
+        </p>
         <CodeBlock setup={LINALG_SETUP} fromScratch={codeDiag} />
         <CodeOutput>{outDiag}</CodeOutput>
         <p>
-          The last lines are a warning. For a shear, NumPy hands you a <M>P</M> without any complaint, but its columns are the same up to rounding. Before you trust a <M>P</M>, check its rank.
+          The last lines are a warning. For a shear, NumPy hands you a <M>P</M> without any complaint, but its two columns lie on the same line. Before you trust a <M>P</M>, check its rank.
         </p>
 
         <h2>Four worked examples</h2>
@@ -202,10 +205,13 @@ export default function DiagonalisationPage() {
           read={<>Four multiplications of matrices, or one diagonalisation.</>}
           plan={<>Eigenvalues, eigenvectors, <M>P</M> and its inverse. Then only two numbers are raised to a power.</>}
           steps={[
-            { math: r`\lambda^2 - 4\lambda + 3 = 0: \qquad 3 \text{ with } (1, 1), \qquad 1 \text{ with } (1, 2)`, why: <>You found these in the first example of the last page. Two different eigenvalues, so it will work.</> },
-            { math: r`P = \begin{pmatrix}1&1\\1&2\end{pmatrix}, \qquad D = \begin{pmatrix}3&0\\0&1\end{pmatrix}, \qquad P^{-1} = \begin{pmatrix}2&-1\\-1&1\end{pmatrix}`, why: <>The same order in <M>P</M> and in <M>D</M>.</> },
-            { math: r`PD^5 = \begin{pmatrix}243&1\\243&2\end{pmatrix}`, why: <><M>D</M> on the right multiplies the <em>columns</em> of <M>P</M>, by <M>{r`3^5 = 243`}</M> and by 1.</> },
-            { math: r`PD^5P^{-1} = \begin{pmatrix}486 - 1&-243 + 1\\486 - 2&-243 + 2\end{pmatrix}`, why: <>The only full multiplication.</> },
+            { do: <>Find the eigenvalues. The trace is <M>{r`5 - 1 = 4`}</M> and the determinant is <M>{r`-5 + 8 = 3`}</M>.</>, math: r`\lambda^2 - 4\lambda + 3 = 0 \;\Rightarrow\; \lambda = 3 \text{ or } \lambda = 1` },
+            { do: <>Find an eigenvector for each. (It’s the first example of the last page.)</>, math: r`3: \; (1, 1), \qquad 1: \; (1, 2)` },
+            { do: <>Put the eigenvectors into the columns of <M>{r`P`}</M>, and the eigenvalues onto the diagonal of <M>{r`D`}</M>, in the same order.</>, math: r`P = \begin{pmatrix}1&1\\1&2\end{pmatrix}, \qquad D = \begin{pmatrix}3&0\\0&1\end{pmatrix}` },
+            { do: <>Find the inverse of <M>{r`P`}</M>. Its determinant is <M>{r`2 - 1 = 1`}</M>.</>, math: r`P^{-1} = \begin{pmatrix}2&-1\\-1&1\end{pmatrix}` },
+            { do: <>Raise <M>{r`D`}</M> to the fifth power. Only the diagonal changes.</>, math: r`3^5 = 243, \qquad 1^5 = 1` },
+            { do: <>Multiply <M>{r`P`}</M> by <M>{r`D^5`}</M>. That multiplies the first column by 243, and the second by 1.</>, math: r`PD^5 = \begin{pmatrix}243&1\\243&2\end{pmatrix}` },
+            { do: <>Multiply by <M>{r`P^{-1}`}</M>, entry by entry.</>, math: r`\begin{aligned}243 \cdot 2 + 1 \cdot (-1) &= 485\\ 243 \cdot (-1) + 1 \cdot 1 &= -242\\ 243 \cdot 2 + 2 \cdot (-1) &= 484\\ 243 \cdot (-1) + 2 \cdot 1 &= -241\end{aligned}` },
           ]}
           answer={<><M>{r`\begin{pmatrix}485&-242\\484&-241\end{pmatrix}`}</M>.</>}
           check={<>Trace <M>{r`485 - 241 = 244`}</M>, and <M>{r`3^5 + 1^5 = 244`}</M>.</>}
@@ -222,9 +228,12 @@ export default function DiagonalisationPage() {
           read={<>The eigenvalues are on the diagonal: 2, 3, 2. Only the repeated one can cause trouble.</>}
           plan={<>2 has two places, so it needs two directions. That means that <M>{r`A - 2I`}</M> has rank 1.</>}
           steps={[
-            { math: r`A - 2I = \begin{pmatrix}0&1&k\\0&1&4\\0&0&0\end{pmatrix}`, why: <>Subtract first, then look at the rank.</> },
-            { math: r`R_2 - R_1 = (0, 0, 4 - k)`, why: <>For <M>{r`k = 4`}</M> the two rows are equal and the rank is 1. Otherwise it&rsquo;s 2.</> },
-            { math: r`3 - 1 = 2, \qquad 3 - 2 = 1`, why: <>The number of directions is <M>n</M> minus the rank.</> },
+            { do: <>The matrix is triangular, so its eigenvalues stand on the diagonal: 2, 3 and 2.</> },
+            { do: <>3 appears once, and that never makes trouble. 2 appears twice, so it needs two independent eigenvectors.</> },
+            { do: <>How many does it have? That’s 3 minus the rank of <M>{r`A - 2I`}</M>. Subtract 2 from the diagonal.</>, math: r`A - 2I = \begin{pmatrix}0&1&k\\0&1&4\\0&0&0\end{pmatrix}` },
+            { do: <>For two eigenvectors the rank must be 1. Subtract row 1 from row 2.</>, math: r`(0, 1, 4) - (0, 1, k) = (0, 0, 4 - k)` },
+            { do: <><strong>For <M>{r`k = 4`}</M></strong> that’s a row of zeros. The rank is 1.</>, math: r`3 - 1 = 2 \text{ eigenvectors}` },
+            { do: <><strong>For any other <M>{r`k`}</M></strong> a second pivot is left. The rank is 2.</>, math: r`3 - 2 = 1 \text{ eigenvector}` },
           ]}
           answer={<><M>{r`k = 4`}</M>, with 2 directions. For any other <M>k</M> there&rsquo;s 1.</>}
           check={<>For <M>{r`k = 4`}</M>, <M>{r`(1, 0, 0)`}</M> and <M>{r`(0, -4, 1)`}</M> are both stretched by 2: the second goes to <M>{r`(-4 + 4,\ -12 + 4,\ 2) = (0, -8, 2)`}</M>.</>}
@@ -240,11 +249,33 @@ export default function DiagonalisationPage() {
             exactly three days?</>}
           read={<>The vector is (probability of sun, probability of rain). It starts as <M>{r`(0, 1)`}</M>.</>}
           plan={<>The columns say what follows a sunny and a rainy day. They add up to 1, so 1 is an eigenvalue, and the trace gives the other one.</>}
-          steps={[
-            { math: r`A = \begin{pmatrix}0.9&0.4\\0.1&0.6\end{pmatrix}, \qquad \lambda = 1, \qquad \lambda = 1.5 - 1 = 0.5`, why: <>No equation needed.</> },
-            { math: r`-0.1x + 0.4y = 0 \qquad\Rightarrow\qquad (4, 1) \to (0.8, 0.2)`, why: <>The eigenvector for 1, scaled so that the probabilities add up to 1.</> },
-            { math: r`(0, 1) = (0.8, 0.2) + (-0.8, 0.8)`, why: <>What&rsquo;s left belongs to 0.5. Its entries add up to 0, as they must: the total can&rsquo;t change.</> },
-            { math: r`0.8 - 0.8 \cdot 0.5^3 = 0.8 - 0.1 = 0.7`, why: <>Three days shrink the second part to <M>{r`\tfrac18`}</M> of its size.</> },
+          parts={[
+            {
+              title: <>Set it up</>,
+              steps: [
+                { do: <>Write today as a vector: the chance of sun, then the chance of rain. It rains, so that’s</>, math: r`(0, 1)` },
+                { do: <>Put into the first column what follows a sunny day, and into the second what follows a rainy one.</>, math: r`A = \begin{pmatrix}0.9&0.4\\0.1&0.6\end{pmatrix}` },
+                { do: <>Each column adds up to 1, so 1 is an eigenvalue. The trace gives you the other one.</>, math: r`0.9 + 0.6 - 1 = 0.5` },
+              ],
+            },
+            {
+              title: <>Far in the future</>,
+              steps: [
+                { do: <>Only the part with the factor 1 survives. So find the eigenvector for 1.</>, math: r`A - I = \begin{pmatrix}-0.1&0.4\\0.1&-0.4\end{pmatrix}` },
+                { do: <>The first row says</>, math: r`-0.1x + 0.4y = 0 \;\Rightarrow\; x = 4y \;\Rightarrow\; (4, 1)` },
+                { do: <>Scale it so that the two chances add up to 1.</>, math: r`\tfrac15\,(4, 1) = (0.8, 0.2)` },
+              ],
+              so: <>0.8</>,
+            },
+            {
+              title: <>In exactly three days</>,
+              steps: [
+                { do: <>Split today into the part that stays and the rest.</>, math: r`(0, 1) = (0.8, 0.2) + (-0.8, 0.8)` },
+                { do: <>The rest belongs to the factor 0.5, and it shrinks by that every day. After three days:</>, math: r`0.5^3 = 0.125` },
+                { do: <>So the chance of sun is</>, math: r`0.8 - 0.8 \cdot 0.125 = 0.8 - 0.1 = 0.7` },
+              ],
+              so: <>0.7</>,
+            },
           ]}
           answer={<>0.8 far in the future, and 0.7 in three days.</>}
           check={<>Step by step: 0.4, then <M>{r`0.9 \cdot 0.4 + 0.4 \cdot 0.6 = 0.6`}</M>, then <M>{r`0.9 \cdot 0.6 + 0.4 \cdot 0.4 = 0.7`}</M>.</>}
@@ -260,9 +291,11 @@ export default function DiagonalisationPage() {
           read={<>Trace 2 and determinant 1, so 1 twice. <M>A</M> isn&rsquo;t <M>I</M>, so it can&rsquo;t be diagonalised.</>}
           plan={<>Cayley-Hamilton still holds: <M>{r`A^2 - 2A + I = (A - I)^2 = 0`}</M>. So <M>{r`N = A - I`}</M> has the square 0, and powers of <M>{r`I + N`}</M> stay short.</>}
           steps={[
-            { math: r`N = \begin{pmatrix}1&1\\-1&-1\end{pmatrix}, \qquad N^2 = 0`, why: <>Multiply it once to be sure.</> },
-            { math: r`(I + N)^2 = I + 2N, \qquad (I + N)^k = I + kN`, why: <><M>I</M> and <M>N</M> commute, so you may expand as with numbers. Everything with <M>{r`N^2`}</M> in it is gone.</> },
-            { math: r`A^{100} = I + 100N`, why: <>Now add up.</> },
+            { do: <>Find the characteristic equation. The trace is 2, and the determinant is <M>{r`0 + 1 = 1`}</M>.</>, math: r`\lambda^2 - 2\lambda + 1 = (\lambda - 1)^2 = 0` },
+            { do: <>So 1 is the only eigenvalue. <M>{r`A`}</M> isn’t <M>{r`I`}</M>, so it can’t be diagonalised. Split off the eigenvalue instead.</>, math: r`A = I + N, \qquad N = A - I = \begin{pmatrix}1&1\\-1&-1\end{pmatrix}` },
+            { do: <>Square <M>{r`N`}</M>.</>, math: r`N^2 = \begin{pmatrix}1 - 1&1 - 1\\-1 + 1&-1 + 1\end{pmatrix} = \begin{pmatrix}0&0\\0&0\end{pmatrix}` },
+            { do: <><M>{r`I`}</M> and <M>{r`N`}</M> commute, so expand as with numbers. Everything with <M>{r`N^2`}</M> in it is 0.</>, math: r`(I + N)^{100} = I + 100N` },
+            { do: <>Put it together.</>, math: r`\begin{pmatrix}1&0\\0&1\end{pmatrix} + \begin{pmatrix}100&100\\-100&-100\end{pmatrix} = \begin{pmatrix}101&100\\-100&-99\end{pmatrix}` },
           ]}
           answer={<><M>{r`\begin{pmatrix}101&100\\-100&-99\end{pmatrix}`}</M>.</>}
           check={<>The determinant must be <M>{r`1^{100} = 1`}</M>: <M>{r`-101 \cdot 99 + 100 \cdot 100 = -9999 + 10000 = 1`}</M>.</>}
@@ -313,37 +346,37 @@ export default function DiagonalisationPage() {
   );
 }
 
-const codeDiag = `def mul(A, B):
-    return [[sum(a * b for a, b in zip(row, col)) for col in zip(*B)] for row in A]
+const codeDiag = `A = np.array([[5, -2], [4, -1]])
+P = np.array([[1, 1], [1, 2]])             # the eigenvectors, as columns
+D = np.array([[3, 0], [0, 1]])             # their eigenvalues, in the same order
+P_inverse = np.array([[2, -1], [-1, 1]])
 
-def inverse(A):
-    (a, b), (c, d) = A
-    det = F(a * d - b * c)
-    return [[d / det, -b / det], [-c / det, a / det]]
+slow = A @ A @ A @ A @ A
+D_to_the_5 = np.array([[3**5, 0], [0, 1**5]])
+quick = P @ D_to_the_5 @ P_inverse
+print("the slow way:  ", slow.tolist())
+print("through P and D:", quick.tolist())
 
-def power(P, D, k):
-    return mul(mul(P, [[D[0] ** k, 0], [0, D[1] ** k]]), inverse(P))
+# 4 million users, all with Finch at first: (4, 0) = (3, 1) + (1, -1)
+for month in [1, 5, 10, 50]:
+    finch = 3 + 0.6**month
+    wren = 1 - 0.6**month
+    print("month", month, "  Finch", round(finch, 6), "  Wren", round(wren, 6))
 
-A, P, D = [[5, -2], [4, -1]], [[1, 1], [1, 2]], [3, 1]
-print("AP = PD:", mul(A, P) == mul(P, [[3, 0], [0, 1]]))
-B = A
-for _ in range(4):
-    B = mul(B, A)                                           # the slow way
-print("fifth power:", [[int(v) for v in row] for row in power(P, D, 5)], " same:", B == power(P, D, 5))
+# a shear has only one direction. What does the computer hand you?
+shear = np.array([[2.0, 1.0], [0.0, 2.0]])
+values, vectors = np.linalg.eig(shear)
+print("eigenvalues of the shear:", values)
+print("its 'eigenvectors', as columns:")
+print(np.round(vectors, 6))`;
 
-for k in (1, 5, 10, 50):                                    # 4 million users, all with Finch at first
-    M = power([[3, 1], [1, -1]], [1, F(6, 10)], k)
-    print(f"month {k:2}:  Finch {float(4 * M[0][0]):.6f}   Wren {float(4 * M[1][0]):.6f}")
-
-for name, X in [("symmetric", [[2, 1], [1, 2]]), ("shear", [[2, 1], [0, 2]])]:
-    values, P = np.linalg.eig(np.array(X, float))
-    print(f"{name}: eigenvalues {sorted(round(float(v), 6) for v in values)}, rank of P {np.linalg.matrix_rank(P, tol=1e-9)}")`;
-
-const outDiag = `AP = PD: True
-fifth power: [[485, -242], [484, -241]]  same: True
-month  1:  Finch 3.600000   Wren 0.400000
-month  5:  Finch 3.077760   Wren 0.922240
-month 10:  Finch 3.006047   Wren 0.993953
-month 50:  Finch 3.000000   Wren 1.000000
-symmetric: eigenvalues [1.0, 3.0], rank of P 2
-shear: eigenvalues [2.0, 2.0], rank of P 1`;
+const outDiag = `the slow way:   [[485, -242], [484, -241]]
+through P and D: [[485, -242], [484, -241]]
+month 1   Finch 3.6   Wren 0.4
+month 5   Finch 3.07776   Wren 0.92224
+month 10   Finch 3.006047   Wren 0.993953
+month 50   Finch 3.0   Wren 1.0
+eigenvalues of the shear: [2. 2.]
+its 'eigenvectors', as columns:
+[[ 1. -1.]
+ [ 0.  0.]]`;

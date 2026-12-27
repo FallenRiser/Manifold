@@ -53,7 +53,8 @@ def compute():
     K = mc.kitchen()
     e = mc.algs(PAGE, 'verify="4, 3"')
     out["a-w1"] = [rows(e[0], K), rows(e[1], K)]
-    assert rel.algebra(e[2], K)[1] and rows(e[2], K) == out["a-w1"][0]
+    other = [x for x in e if x.startswith("Cook ⋈ σ")]                      # the check: select first
+    assert len(other) == 1 and rel.algebra(other[0], K)[1] and rows(other[0], K) == out["a-w1"][0] and "Cook ⋈ Makes" in e
     fk = {"R": (["r", "s"], [[i, i % 20 if i < 85 else None] for i in range(100)]), "S": (["s", "c"], [[i, 0] for i in range(20)])}
     out["a-w2"] = [rows("R × S", fk), rows("R ⋈ S", fk), rows("R ⟕ S", fk)]
     pat = lambda n, m, f, g: rows("R ⋈ S", {"R": (["A", "B"], [[i, f(i)] for i in range(n)]), "S": (["B", "C"], [[g(j), j] for j in range(m)])})

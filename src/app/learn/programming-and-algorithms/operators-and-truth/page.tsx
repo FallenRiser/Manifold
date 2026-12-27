@@ -126,9 +126,9 @@ export default function OperatorsPage() {
           read={<>Five operators of three different strengths.</>}
           plan={<>Power, then the row of <code>*</code> and <code>{"//"}</code> from left to right, then plus and minus from left to right.</>}
           steps={[
-            { math: r`2^3 = 8`, why: <>The strongest.</> },
-            { math: r`3 \times 4 = 12, \qquad 12 \mathbin{//} 5 = 2`, why: <>Equally strong, so the times comes first because it&rsquo;s further left.</> },
-            { math: r`20 - 2 + 8 = 26`, why: <>Left to right again.</> },
+            { do: <>The power is the strongest. Do it first.</>, math: r`2^3 = 8` },
+            { do: <>Then come times and <code>//</code>. They’re equally strong, so go from left to right.</>, math: r`3 \cdot 4 = 12, \qquad 12 \mathbin{//} 5 = 2` },
+            { do: <>Now only plus and minus are left. Again from left to right.</>, math: r`20 - 2 + 8 = 18 + 8 = 26` },
           ]}
           answer={<>26.</>}
           check={<>With brackets it&rsquo;s <code>{"(20 - ((3 * 4) // 5)) + (2 ** 3)"}</code>. Every operator now has two clear neighbours.</>}
@@ -143,9 +143,22 @@ export default function OperatorsPage() {
           given={<>What are <code>{"-17 // 5"}</code> and <code>-17 % 5</code>?</>}
           read={<>Quotient and remainder of a negative number, by Python&rsquo;s rule.</>}
           plan={<>Find the multiple of 5 just <em>below</em> <M>{r`-17`}</M>. The rest follows.</>}
-          steps={[
-            { math: r`-17/5 = -3.4 \;\to\; -4`, why: <>Rounding down goes further from zero here.</> },
-            { math: r`-17 - 5 \times (-4) = 3`, why: <>What&rsquo;s left over.</> },
+          parts={[
+            {
+              title: <>The quotient</>,
+              steps: [
+                { do: <>Divide the ordinary way first.</>, math: r`-17 : 5 = -3.4` },
+                { do: <><code>//</code> rounds <em>down</em>, to the next smaller whole number. Below −3.4 that’s −4, and not −3.</> },
+              ],
+              so: <>−4</>,
+            },
+            {
+              title: <>The remainder</>,
+              steps: [
+                { do: <>The remainder is what’s missing between <M>{r`5 \cdot (-4) = -20`}</M> and −17.</>, math: r`-17 - (-20) = 3` },
+              ],
+              so: <>3</>,
+            },
           ]}
           answer={<><M>{r`-4`}</M> and 3.</>}
           check={<>The remainder is between 0 and 4, as it must be, and <M>{r`5 \times (-4) + 3 = -17`}</M>.</>}
@@ -161,9 +174,11 @@ export default function OperatorsPage() {
           read={<>The function prints before it answers, so the output shows which parts Python looked at.</>}
           plan={<><code>and</code> is stronger, so it&rsquo;s <code>(f(1) and f(5)) or (f(3) and f(4))</code>. Go from left to right and skip what isn&rsquo;t needed.</>}
           steps={[
-            { why: <><code>f(1)</code> prints 1 and is false. That settles the first <code>and</code>, so <code>f(5)</code> is never called.</> },
-            { why: <>False doesn&rsquo;t settle an <code>or</code>. On to the right: <code>f(3)</code> prints 3 and is true.</> },
-            { why: <>So <code>f(4)</code> is needed. It prints 4 and is true. The result is true, printed as 1.</> },
+            { do: <><code>and</code> is stronger than <code>or</code>. So put brackets round the two <code>and</code>s.</>, why: <><Snippet>{"(f(1) and f(5)) or (f(3) and f(4))"}</Snippet></> },
+            { do: <>Python starts on the left. <code>f(1)</code> prints 1, and <M>{r`1 > 2`}</M> is false. The first bracket can’t become true any more, so <code>f(5)</code> isn’t called.</>, why: <>Printed: 1</> },
+            { do: <>False on the left doesn’t settle an <code>or</code>. So go to the second bracket. <code>f(3)</code> prints 3, and it’s true.</>, why: <>Printed: 1 3</> },
+            { do: <>True on the left doesn’t settle an <code>and</code>. So <code>f(4)</code> is needed too. It prints 4, and it’s true.</>, why: <>Printed: 1 3 4</> },
+            { do: <>The result is true, and <code>int(True)</code> is 1.</>, why: <>Printed: 1 3 4 1</> },
           ]}
           answer={<>1 3 4 1.</>}
           check={<>The 5 can&rsquo;t appear: something false <code>and</code> anything is false.</>}
@@ -178,10 +193,31 @@ export default function OperatorsPage() {
           given={<>What three numbers are printed? <Snippet>{w4}</Snippet></>}
           read={<>A loop that shrinks <code>n</code> in an odd way, an exclusive or, and a shift.</>}
           plan={<>Write <M>{r`44 = 101100_2`}</M>, since <M>{r`32 + 8 + 4 = 44`}</M>, and <M>{r`13 = 1101_2`}</M>.</>}
-          steps={[
-            { math: r`101100 \to 101000 \to 100000 \to 0`, why: <>Each round wipes out the lowest 1. Three 1s, three rounds.</> },
-            { math: r`101100 \oplus 001101 = 100001_2 = 33`, why: <>A 1 wherever the two digits differ.</> },
-            { math: r`44 \gg 2 = 1011_2 = 11`, why: <>Drop the last two digits. It&rsquo;s <M>{r`44 \mathbin{//} 4`}</M>.</> },
+          parts={[
+            {
+              title: <>The loop</>,
+              steps: [
+                { do: <>Write 44 in binary.</>, math: r`44 = 32 + 8 + 4 = 101100_2` },
+                { do: <><code>{"n & (n - 1)"}</code> turns the last 1 into a 0. Try it for 44: <M>{r`n - 1 = 43`}</M> is 101011, and both have a 1 only in the first and third place.</>, math: r`101100 \to 101000 \to 100000 \to 000000` },
+                { do: <>Three rounds, one for each 1.</> },
+              ],
+              so: <>3</>,
+            },
+            {
+              title: <>44 ^ 13</>,
+              steps: [
+                { do: <>13 is <M>{r`8 + 4 + 1`}</M>, so 001101. The <code>^</code> gives a 1 where the two digits differ.</>, math: r`\begin{array}{r} 101100 \\ 001101 \\ \hline 100001 \end{array}` },
+                { do: <>Turn it back.</>, math: r`100001_2 = 32 + 1 = 33` },
+              ],
+              so: <>33</>,
+            },
+            {
+              title: <>44 &gt;&gt; 2</>,
+              steps: [
+                { do: <>This drops the last two digits.</>, math: r`101100_2 \to 1011_2 = 8 + 2 + 1 = 11`, why: <>That’s the same as <M>{r`44 \mathbin{//} 4`}</M>.</> },
+              ],
+              so: <>11</>,
+            },
           ]}
           answer={<>3, 33 and 11.</>}
           check={<>Undo the middle one: <M>{r`33 \oplus 13`}</M> gives 44 back. Exclusive or undoes itself.</>}

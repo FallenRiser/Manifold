@@ -120,8 +120,10 @@ export default function EulerPage() {
           read={<>The first part is counting. The second follows from the rule, with no drawing at all.</>}
           plan={<>Write the degree at each node.</>}
           steps={[
-            { math: r`\deg = 2,\ 4,\ 4,\ 3,\ 3`, why: <>For nodes 1 to 5.</> },
-            { why: <>Two odd nodes, 4 and 5. So there&rsquo;s a trail, and it runs between those two.</> },
+            { do: <>Count the edges at every node.</>, math: r`\begin{array}{c|ccccc} \text{node} & 1 & 2 & 3 & 4 & 5 \\ \hline \text{edges} & 2 & 4 & 4 & 3 & 3 \end{array}` },
+            { do: <>Two of the numbers are odd: those of node 4 and node 5.</>, why: <><strong>2 odd nodes</strong></> },
+            { do: <>At a node in the middle of a trail, you come in and go out again. That uses two edges each time, so its number must be even. An odd node can only be the start or the end.</> },
+            { do: <>You start at 4, which is odd. So the end is the other odd one.</>, why: <><strong>5</strong></> },
           ]}
           answer={<>2 odd nodes, and the trail ends at 5.</>}
           check={<>The degrees add to 16, twice the 8 edges. One such trail: 4, 2, 1, 3, 2, 5, 3, 4, 5.</>}
@@ -137,9 +139,22 @@ export default function EulerPage() {
             can also end where it began?</>}
           read={<>All four degrees are odd. A walk allows two odd ones, a round walk none.</>}
           plan={<>A new bridge between two odd parts makes both of them even.</>}
-          steps={[
-            { math: r`4 - 2 \times 1 = 2`, why: <>One bridge leaves two odd parts. That&rsquo;s enough for a walk between them.</> },
-            { math: r`4 - 2 \times 2 = 0`, why: <>A second one, between those two, leaves none.</> },
+          parts={[
+            {
+              title: <>For a walk</>,
+              steps: [
+                { do: <>All four parts have an odd number of bridges. A walk allows two odd parts: the start and the end.</> },
+                { do: <>A new bridge between two odd parts gives each of them one more, so both become even.</>, math: r`4 - 2 = 2 \text{ odd parts are left}` },
+              ],
+              so: <>1 bridge</>,
+            },
+            {
+              title: <>For a round walk</>,
+              steps: [
+                { do: <>If you end where you began, no part may be odd. So the last two have to be made even too, with one more bridge between them.</>, math: r`2 - 2 = 0` },
+              ],
+              so: <>2 bridges</>,
+            },
           ]}
           answer={<>1 for a walk, 2 for a round walk.</>}
           check={<>Fewer won&rsquo;t do, because one bridge changes only two degrees.</>}
@@ -155,8 +170,10 @@ export default function EulerPage() {
           read={<><code>deg</code> holds how many of the four neighbours each crossing has. The first number counts the odd ones, the second is half the sum.</>}
           plan={<>There are only three kinds of crossing. Count each kind once.</>}
           steps={[
-            { why: <>4 corners have degree 2. The 9 in the middle have 4. The other 12, along the sides, have 3.</> },
-            { math: r`\frac{4 \times 2 + 9 \times 4 + 12 \times 3}{2} = \frac{80}{2} = 40`, why: <>Half the degree sum is the number of streets.</> },
+            { do: <><code>deg</code> counts the neighbours of each crossing. There are only three kinds of crossings.</>, math: r`\begin{array}{l|c|c} & \text{how many} & \text{neighbours} \\ \hline \text{corners} & 4 & 2 \\ \text{on a side, not a corner} & 12 & 3 \\ \text{inside} & 9 & 4 \end{array}` },
+            { do: <>The first number counts the odd ones. That’s the crossings on the sides.</>, why: <><strong>12</strong></> },
+            { do: <>The second number adds up all neighbours, and halves the sum.</>, math: r`4 \cdot 2 + 12 \cdot 3 + 9 \cdot 4 = 8 + 36 + 36 = 80` },
+            { do: <>Every street has two ends, so it was counted twice.</>, math: r`\frac{80}{2} = 40` },
           ]}
           answer={<>12 odd crossings and 40 streets.</>}
           check={<>Streets directly: 5 rows of 4 and 5 columns of 4 make 40. And 12 is even, as it must be.</>}
@@ -172,9 +189,23 @@ export default function EulerPage() {
             starting point nor the direction matters?</>}
           read={<>An Euler question and a Hamilton question about one graph.</>}
           plan={<>First make sure that the trail exists. For the second part, count orders and divide by how often each trip was counted.</>}
-          steps={[
-            { math: r`\deg = 4 \text{ everywhere}, \qquad \binom52 = 10`, why: <>All even, so there&rsquo;s even a circuit, and it uses all ten edges.</> },
-            { math: r`\frac{4!}{2} = 12`, why: <>Fix the first friend. The other four can come in <M>{r`4! = 24`}</M> orders, and each trip appears twice, once in each direction.</> },
+          parts={[
+            {
+              title: <>The edges of the trail</>,
+              steps: [
+                { do: <>Every friend knows the 4 others. That’s even for all five, so there’s a trail that uses every edge once.</> },
+                { do: <>How many edges are there? One for each pair.</>, math: r`\binom52 = 10` },
+              ],
+              so: <>10</>,
+            },
+            {
+              title: <>The round trips</>,
+              steps: [
+                { do: <>Fix one friend as the start, since the start doesn’t matter. The other four can come in any order.</>, math: r`4! = 24` },
+                { do: <>Each trip is in there twice, once in each direction. So halve it.</>, math: r`\frac{24}{2} = 12` },
+              ],
+              so: <>12</>,
+            },
           ]}
           answer={<>10 edges, 12 round trips.</>}
           check={<>With 4 friends the trips number <M>{r`3!/2 = 3`}</M>, which you can draw. But there&rsquo;s no Euler trail then: every degree is 3.</>}
@@ -223,7 +254,8 @@ export default function EulerPage() {
 const gW1 = `1-2 1-3 2-3 2-4 2-5 3-4 3-5 4-5`;
 
 const w3 = `n = 5
-deg = [[(r > 0) + (r < n - 1) + (c > 0) + (c < n - 1) for c in range(n)] for r in range(n)]
+deg = [[(r > 0) + (r < n - 1) + (c > 0) + (c < n - 1)
+        for c in range(n)] for r in range(n)]
 print(sum(d % 2 for row in deg for d in row), sum(map(sum, deg)) // 2)`;
 
 const codeTrail = `def trail(edges):

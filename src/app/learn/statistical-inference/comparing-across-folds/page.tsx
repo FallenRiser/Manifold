@@ -12,6 +12,7 @@ import FoldTestLab from "@/components/labs/FoldTestLab";
 import { INFERENCE_SETUP } from "@/lib/runtimeSetup";
 import { CVCOMPARE_PROBLEMS } from "@/content/inference/cvcompare";
 
+const r = String.raw;
 export const metadata = {
   title: "Comparing across folds — Manifold",
   description:
@@ -234,18 +235,27 @@ export default function FoldsPage() {
             comparison.</>}
           plan={<>Leads 2, 1, 3, 0, 4 points; <M>{String.raw`t = \bar d/(s/\sqrt5)`}</M> on 4 df. Welch divides the gap of the
             means by <M>{String.raw`\sqrt{s_A^2/5 + s_B^2/5}`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\bar d = 2, \quad s = \sqrt{\tfrac{0 + 1 + 1 + 4 + 4}{4}} = 1.581, \quad \text{SE} = \frac{1.581}{\sqrt5} = 0.7071 \text{ points}`,
-              why: <>Every fold favours the second recipe or ties.</>,
+              title: <>Paired</>,
+              steps: [
+                { do: <>Subtract fold by fold, in points.</>, math: r`2, \; 1, \; 3, \; 0, \; 4` },
+                { do: <>Find their mean.</>, math: r`\bar d = \frac{2 + 1 + 3 + 0 + 4}{5} = 2` },
+                { do: <>Their distances from it are 0, −1, 1, −2 and 2. Square, add, and divide by 4.</>, math: r`s = \sqrt{\frac{0 + 1 + 1 + 4 + 4}{4}} = \sqrt{2.5} = 1.581` },
+                { do: <>Divide by the root of 5 for the standard error of the mean.</>, math: r`\text{SE} = \frac{1.581}{\sqrt5} = 0.7071` },
+                { do: <>The t is the mean over its standard error.</>, math: r`t = \frac{2}{0.7071} = 2.828` },
+              ],
+              so: <>The cut-off with 4 degrees of freedom is 2.776. So it’s just rejected, with p = 0.047.</>,
             },
             {
-              math: String.raw`t = \frac{2}{0.7071} = 2.828, \qquad p = 0.0474 \ (\text{cut-off } 2.776)`,
-              why: <>Just rejects.</>,
-            },
-            {
-              math: String.raw`s_A^2 = \tfrac{40}{4} = 10, \quad s_B^2 = \tfrac{22}{4} = 5.5, \quad t = \frac{2}{\sqrt{(10 + 5.5)/5}} = \frac{2}{1.761} = 1.136`,
-              why: <>The folds&rsquo; own ups and downs, 0.78 to 0.86, swamp a 2-point gap.</>,
+              title: <>As two separate samples</>,
+              steps: [
+                { do: <>Now each recipe has its own spread. In points, the scores of the first are 80, 84, 78, 86 and 82, with the mean 82.</>, math: r`s_A^2 = \frac{4 + 4 + 16 + 16 + 0}{4} = 10` },
+                { do: <>The second has 82, 85, 81, 86 and 86, with the mean 84.</>, math: r`s_B^2 = \frac{4 + 1 + 9 + 4 + 4}{4} = 5.5` },
+                { do: <>Welch’s standard error adds both.</>, math: r`\sqrt{\frac{10}{5} + \frac{5.5}{5}} = \sqrt{3.1} = 1.761` },
+                { do: <>Divide the same gap by it.</>, math: r`t = \frac{2}{1.761} = 1.136` },
+              ],
+              so: <>1.136. The ups and downs from fold to fold hide the gap.</>,
             },
           ]}
           answer={<>Paired: SE 0.71 points, t = 2.828, p = 0.047. Welch: t = 1.136.</>}
@@ -265,18 +275,23 @@ export default function FoldsPage() {
             and standard deviation 2.299 points. Find the naive standard error and t, then the corrected ones.</>}
           read={<>The 100 leads come from the same 2,000 rows. The naive test treats them as 100 independent draws.</>}
           plan={<><M>{String.raw`s/\sqrt{100}`}</M> against <M>{String.raw`s\sqrt{1/100 + 200/1800}`}</M>.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{SE}_{\text{naive}} = \frac{2.299}{10} = 0.2299, \qquad t = \frac{0.695}{0.2299} = 3.023`,
-              why: <>p = 0.003 on 99 degrees of freedom.</>,
+              title: <>The naive way</>,
+              steps: [
+                { do: <>It treats the 100 leads as independent. So divide by the root of 100.</>, math: r`\text{SE} = \frac{2.299}{\sqrt{100}} = 0.2299` },
+                { do: <>Divide the mean by it.</>, math: r`t = \frac{0.695}{0.2299} = 3.023` },
+              ],
+              so: <>That looks convincing: p = 0.003.</>,
             },
             {
-              math: String.raw`\text{SE}_{\text{corr}} = 2.299\sqrt{0.01 + 0.1111} = 2.299 \times 0.3480 = 0.8001`,
-              why: <>Of the factor 0.348, almost all is the ninth; the 1/100 is what the repetitions bought.</>,
-            },
-            {
-              math: String.raw`t = \frac{0.695}{0.8001} = 0.8687, \qquad p = 0.39`,
-              why: <>The same verdict as one 10-fold run.</>,
+              title: <>The corrected way</>,
+              steps: [
+                { do: <>The leads share their training rows. The correction adds the size of a test part over that of a training part.</>, math: r`\frac{1}{100} + \frac{200}{1800} = 0.01 + 0.1111 = 0.1211` },
+                { do: <>Take the root, and multiply by <M>{r`s`}</M>.</>, math: r`\text{SE} = 2.299 \cdot \sqrt{0.1211} = 2.299 \cdot 0.3480 = 0.8001`, why: <>Nearly all of it comes from the second part. More repetitions only make the first part smaller.</> },
+                { do: <>Divide the mean by it.</>, math: r`t = \frac{0.695}{0.8001} = 0.8687` },
+              ],
+              so: <>p = 0.39. Nothing is shown.</>,
             },
           ]}
           answer={<>Naive: SE 0.230, t = 3.02. Corrected: SE 0.800, t = 0.87.</>}
@@ -297,18 +312,23 @@ export default function FoldsPage() {
           read={<>Each halving&rsquo;s two leads share no training rows, so their difference measures noise.</>}
           plan={<><M>{String.raw`s_i^2 = \tfrac12 (p_{i1} - p_{i2})^2`}</M>, average, then{" "}
             <M>{String.raw`t = p_{11}/\sqrt{\bar{s^2}}`}</M> on 5 df.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`s_i^2 = \tfrac12(2.0^2,\ 2.1^2,\ 6.2^2,\ 3.0^2,\ 1.0^2) = 2.00,\ 2.205,\ 19.22,\ 4.50,\ 0.50`,
-              why: <>The third halving is wild: +1.6 one way, &minus;4.6 the other.</>,
+              title: <>The five variances</>,
+              steps: [
+                { do: <>Each halving gives two leads. The variance of two numbers is half of their squared difference. For the first pair:</>, math: r`s_1^2 = \tfrac12(-1.3 - 0.7)^2 = \tfrac12 \cdot 4 = 2.00` },
+                { do: <>Do the same for the others.</>, math: r`\begin{aligned}s_2^2 &= \tfrac12(-1.2 + 3.3)^2 = 2.205\\ s_3^2 &= \tfrac12(1.6 + 4.6)^2 = 19.22\\ s_4^2 &= \tfrac12(-1.8 - 1.2)^2 = 4.50\\ s_5^2 &= \tfrac12(-0.7 - 0.3)^2 = 0.50\end{aligned}` },
+                { do: <>Take the mean of the five.</>, math: r`\frac{2 + 2.205 + 19.22 + 4.5 + 0.5}{5} = \frac{28.425}{5} = 5.685` },
+              ],
+              so: <>5.685</>,
             },
             {
-              math: String.raw`\tfrac15 \textstyle\sum s_i^2 = \tfrac{28.425}{5} = 5.685, \qquad \sqrt{5.685} = 2.384`,
-              why: <>The typical spread of a lead on 1,000 test cases, in points.</>,
-            },
-            {
-              math: String.raw`t = \frac{-1.3}{2.384} = -0.545, \qquad p = 0.609`,
-              why: <>Far from the cut-off 2.571.</>,
+              title: <>The t</>,
+              steps: [
+                { do: <>Dietterich’s t takes the very first lead, and divides it by the root of that mean.</>, math: r`t = \frac{-1.3}{\sqrt{5.685}} = \frac{-1.3}{2.384} = -0.545` },
+                { do: <>With 5 degrees of freedom, the cut-off is 2.571.</> },
+              ],
+              so: <>Far from it: p = 0.61</>,
             },
           ]}
           answer={<>Mean variance 5.685, t = &minus;0.545, p = 0.61.</>}
@@ -332,18 +352,37 @@ export default function FoldsPage() {
           plan={<><M>{String.raw`\text{Var}(\bar d) = \frac{1}{J^2}\big(J\sigma^2 + \sum_{i \ne j}\text{Cov}\big)`}</M> and{" "}
             <M>{String.raw`E[s^2] = \sigma^2(1 - \bar\rho)`}</M> with <M>{String.raw`\bar\rho`}</M> the average correlation of
             a pair.</>}
-          steps={[
+          parts={[
             {
-              math: String.raw`\text{Var}(\bar d) = \frac{\sigma^2}{100^2}\big(100 + 9000 \times 0.06\big) = \frac{\sigma^2}{100} \times 6.4`,
-              why: <>Of the 9,900 ordered pairs, 9,000 come from different repetitions.</>,
+              title: <>The variance of the mean</>,
+              steps: [
+                { do: <>A mean of 100 values has the variance: add up all variances and all covariances, and divide by <M>{r`100^2`}</M>.</> },
+                { do: <>There are 100 variances of <M>{r`\sigma^2`}</M> each. There are <M>{r`100 \cdot 99 = 9900`}</M> ordered pairs. In 900 of them both leads come from the same repetition, and these don’t count. The other 9,000 have the covariance <M>{r`0.06\,\sigma^2`}</M>.</>, math: r`\frac{100\,\sigma^2 + 9000 \cdot 0.06\,\sigma^2}{100^2} = \frac{640\,\sigma^2}{10\,000} = 6.4 \cdot \frac{\sigma^2}{100}` },
+              ],
+              so: <>6.4 times the naive one</>,
             },
             {
-              math: String.raw`\bar\rho = \frac{540}{9900} = 0.0545, \qquad E[s^2] = 0.9455\,\sigma^2`,
-              why: <>The leads look slightly less spread than they are.</>,
+              title: <>The average of <M>{r`s^2`}</M></>,
+              steps: [
+                { do: <>Leads that move together look less spread out than they are. Find the average correlation of a pair.</>, math: r`\bar\rho = \frac{9000 \cdot 0.06}{9900} = 0.0545` },
+                { do: <><M>{r`s^2`}</M> is too small by that share.</>, math: r`1 - 0.0545 = 0.9455` },
+              ],
+              so: <><M>{r`0.9455\,\sigma^2`}</M></>,
             },
             {
-              math: String.raw`\sqrt{\frac{6.4}{0.9455}} = 2.602, \qquad 2\,\Phi\Big(-\frac{1.984}{2.602}\Big) = 2\,\Phi(-0.7626) = 0.446`,
-              why: <>The naive t is 2.6 times too large, so it passes 1.984 when the honest statistic passes 0.76.</>,
+              title: <>How much larger the real standard error is</>,
+              steps: [
+                { do: <>Divide the real variance by the one that the naive test uses, and take the root.</>, math: r`\sqrt{\frac{6.4}{0.9455}} = 2.602` },
+              ],
+              so: <>2.602 times</>,
+            },
+            {
+              title: <>The real false-alarm rate</>,
+              steps: [
+                { do: <>The naive test rejects beyond 1.984. But its t is 2.602 times too large. So an honest one only has to be beyond</>, math: r`\frac{1.984}{2.602} = 0.7626` },
+                { do: <>How often is a normal variable farther out than that, on either side?</>, math: r`2\,\Phi(-0.7626) = 0.446` },
+              ],
+              so: <>About 45% of the time, and not 5%</>,
             },
           ]}
           answer={<>Variance 6.4 times the naive one, <M>{String.raw`E[s^2] = 0.9455\sigma^2`}</M>, a real standard error

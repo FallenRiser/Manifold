@@ -105,8 +105,14 @@ export default function LlnCltPage() {
           This is the <strong>continuity correction</strong>. Say to yourself which whole numbers are in, and put the cut halfway to the first one that&rsquo;s out. Weights and times need no
           correction.
         </p>
+        <p>
+          How much does the half step help? For four cases the program works out the exact binomial chance of “at least <M>{r`k`}</M>”, then the bell curve cut at <M>{r`k`}</M>, and then the bell curve cut half a step earlier.
+        </p>
         <CodeBlock setup={CALCULUS_SETUP} fromScratch={codeClt} />
         <CodeOutput>{outClt}</CodeOutput>
+        <p>
+          Half a step earlier is closer every time. For <M>{r`p = \tfrac12`}</M> it’s nearly exact with only 20 tries. For <M>{r`p = 0.05`}</M> the binomial is lopsided, and even 1,000 tries leave a visible gap.
+        </p>
 
         <h2>How many do you need?</h2>
         <p>
@@ -141,9 +147,25 @@ export default function LlnCltPage() {
             places.</>}
           read={<>One question about the average and one about the sum. They have different spreads.</>}
           plan={<>The average has spread <M>{r`4/8`}</M>, and the sum has <M>{r`4 \times 8`}</M>.</>}
-          steps={[
-            { math: r`z = \frac{11 - 10}{4/\sqrt{64}} = \frac{1}{0.5} = 2, \qquad 1 - \Phi(2) = 0.0228`, why: <>Two standard deviations above.</> },
-            { math: r`z = \frac{600 - 640}{4\sqrt{64}} = \frac{-40}{32} = -1.25, \qquad \Phi(-1.25) = 0.1056`, why: <>The total has mean 640 and spread 32.</> },
+          parts={[
+            {
+              title: <>The average is above 11</>,
+              steps: [
+                { do: <>The average of 64 draws has the same mean, 10. Its standard deviation is smaller by the root of 64.</>, math: r`\frac{4}{\sqrt{64}} = \frac48 = 0.5` },
+                { do: <>How many of these does 11 lie above 10?</>, math: r`z = \frac{11 - 10}{0.5} = 2` },
+                { do: <>Look it up in the table.</>, math: r`1 - \Phi(2) = 1 - 0.9772 = 0.0228` },
+              ],
+              so: <>0.0228</>,
+            },
+            {
+              title: <>The total is below 600</>,
+              steps: [
+                { do: <>The total of 64 draws has 64 times the mean. Its standard deviation grows only with the root of 64.</>, math: r`64 \cdot 10 = 640, \qquad 4 \cdot \sqrt{64} = 4 \cdot 8 = 32` },
+                { do: <>How far below 640 is 600?</>, math: r`z = \frac{600 - 640}{32} = -1.25` },
+                { do: <>Look it up.</>, math: r`\Phi(-1.25) = 0.1056` },
+              ],
+              so: <>0.1056</>,
+            },
           ]}
           answer={<>0.0228 and 0.1056.</>}
           check={<>Do the second one with the average: <M>{r`600/64 = 9.375`}</M>, and <M>{r`(9.375 - 10)/0.5 = -1.25`}</M>. The same.</>}
@@ -159,8 +181,10 @@ export default function LlnCltPage() {
           read={<>A count, so whole numbers. 60 itself is in.</>}
           plan={<>Mean 50, variance 25. Start at 59.5.</>}
           steps={[
-            { math: r`\mu = 50, \qquad \sigma = \sqrt{100 \times \tfrac12 \times \tfrac12} = 5`, why: <>A binomial&rsquo;s mean and spread.</> },
-            { math: r`z = \frac{59.5 - 50}{5} = 1.9, \qquad 1 - \Phi(1.9) = 0.0287`, why: <>59 is out and 60 is in, so cut between them.</> },
+            { do: <>The number of heads is binomial with <M>{r`n = 100`}</M> and <M>{r`p = \tfrac12`}</M>. Find its mean.</>, math: r`np = 100 \cdot \tfrac12 = 50` },
+            { do: <>Find its standard deviation.</>, math: r`\sqrt{np(1 - p)} = \sqrt{100 \cdot \tfrac12 \cdot \tfrac12} = \sqrt{25} = 5` },
+            { do: <>Where do you cut? 60 counts and 59 doesn’t. The normal curve has no gaps, so cut halfway between them, at 59.5.</>, math: r`z = \frac{59.5 - 50}{5} = 1.9` },
+            { do: <>Look it up.</>, math: r`1 - \Phi(1.9) = 1 - 0.9713 = 0.0287` },
           ]}
           answer={<>0.0287.</>}
           check={<>The exact binomial gives 0.0284.</>}
@@ -177,8 +201,9 @@ export default function LlnCltPage() {
           read={<>&ldquo;More than 120&rdquo; starts at 121.</>}
           plan={<>Mean 100, and standard deviation <M>{r`\sqrt{100} = 10`}</M>. Cut at 120.5.</>}
           steps={[
-            { math: r`z = \frac{120.5 - 100}{10} = 2.05`, why: <>120 is out and 121 is in.</> },
-            { math: r`1 - \Phi(2.05) = 0.0202`, why: <>About one minute in 50.</> },
+            { do: <>A Poisson count with mean 100 also has variance 100.</>, math: r`\mu = 100, \qquad \sigma = \sqrt{100} = 10` },
+            { do: <>“More than 120” begins at 121. The last count that isn’t in is 120. So cut halfway, at 120.5.</>, math: r`z = \frac{120.5 - 100}{10} = 2.05` },
+            { do: <>Look it up.</>, math: r`1 - \Phi(2.05) = 1 - 0.9798 = 0.0202` },
           ]}
           answer={<>0.0202.</>}
           check={<>The exact Poisson value is 0.0227. A Poisson leans a little to the right, so far out on that side the bell is slightly too low.</>}
@@ -194,9 +219,26 @@ export default function LlnCltPage() {
             it&rsquo;s about 0.1?</>}
           read={<>The spread of one yes-or-no answer is <M>{r`\sqrt{p(1-p)}`}</M>, and you don&rsquo;t know <M>p</M>.</>}
           plan={<>Take the worst case <M>{r`p(1-p) = \tfrac14`}</M> first. Then use 0.09.</>}
-          steps={[
-            { math: r`n \ge \frac{1.96^2 \times 0.25}{0.03^2} = 1067.1 \;\Rightarrow\; 1068`, why: <>Rounding down would just miss.</> },
-            { math: r`n \ge \frac{1.96^2 \times 0.09}{0.03^2} = 384.2 \;\Rightarrow\; 385`, why: <>A share near 0 or 1 varies less.</> },
+          parts={[
+            {
+              title: <>If you know nothing about the share</>,
+              steps: [
+                { do: <>One yes-or-no answer has the standard deviation <M>{r`\sqrt{p(1-p)}`}</M>. You don’t know <M>{r`p`}</M>, so take the worst case. That’s <M>{r`p = \tfrac12`}</M>, with</>, math: r`p(1 - p) = \tfrac12 \cdot \tfrac12 = 0.25` },
+                { do: <>For 95%, 1.96 standard deviations of the average must fit into 0.03.</>, math: r`1.96 \cdot \sqrt{\frac{0.25}{n}} \le 0.03` },
+                { do: <>Square both sides, and solve for <M>{r`n`}</M>.</>, math: r`n \ge \frac{1.96^2 \cdot 0.25}{0.03^2} = \frac{0.9604}{0.0009} = 1067.1` },
+                { do: <>Round up, because rounding down would just miss.</> },
+              ],
+              so: <>1068 people</>,
+            },
+            {
+              title: <>If you know that it’s about 0.1</>,
+              steps: [
+                { do: <>Only the variance changes.</>, math: r`0.1 \cdot 0.9 = 0.09` },
+                { do: <>Put it in place of the 0.25.</>, math: r`n \ge \frac{1.96^2 \cdot 0.09}{0.03^2} = \frac{0.345744}{0.0009} = 384.2` },
+                { do: <>Round up.</> },
+              ],
+              so: <>385 people</>,
+            },
           ]}
           answer={<>1068 and 385.</>}
           check={<>The size of the country never came up. About a thousand people is what national polls use.</>}
@@ -273,20 +315,44 @@ export default function LlnCltPage() {
   );
 }
 
-const codeClt = `def bell(z):                                   # area under the normal curve up to z
+const codeClt = `def area_up_to(z):
+    "area under the normal curve to the left of z"
     return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
-def at_least(n, p, k):
-    exact = sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(k, n + 1))
-    mean, sd = n * p, math.sqrt(n * p * (1 - p))
-    return exact, 1 - bell((k - mean) / sd), 1 - bell((k - 0.5 - mean) / sd)
+def compare(n, p, k):
+    "the chance of at least k successes in n tries, in three ways"
+    exact = 0
+    for i in range(k, n + 1):
+        exact = exact + math.comb(n, i) * p**i * (1 - p)**(n - i)
 
-print("                              exact   cut at k   half a step earlier")
-for n, p, k in ((20, 0.5, 13), (100, 0.5, 60), (100, 0.05, 9), (1000, 0.05, 64)):
-    print(f"n = {n:4}, p = {p:4}, k = {k:3}:", *[f"{v:9.4f}" for v in at_least(n, p, k)])`;
+    mean = n * p
+    sd = math.sqrt(n * p * (1 - p))
+    cut_at_k = 1 - area_up_to((k - mean) / sd)
+    cut_earlier = 1 - area_up_to((k - 0.5 - mean) / sd)
 
-const outClt = `                              exact   cut at k   half a step earlier
-n =   20, p =  0.5, k =  13:    0.1316    0.0899    0.1318
-n =  100, p =  0.5, k =  60:    0.0284    0.0228    0.0287
-n =  100, p = 0.05, k =   9:    0.0631    0.0332    0.0541
-n = 1000, p = 0.05, k =  64:    0.0284    0.0211    0.0251`;
+    print(f"n = {n}, p = {p}, at least {k}")
+    print("   exact              ", round(exact, 4))
+    print("   cut at k           ", round(cut_at_k, 4))
+    print("   half a step earlier", round(cut_earlier, 4))
+
+compare(20, 0.5, 13)
+compare(100, 0.5, 60)
+compare(100, 0.05, 9)
+compare(1000, 0.05, 64)`;
+
+const outClt = `n = 20, p = 0.5, at least 13
+   exact               0.1316
+   cut at k            0.0899
+   half a step earlier 0.1318
+n = 100, p = 0.5, at least 60
+   exact               0.0284
+   cut at k            0.0228
+   half a step earlier 0.0287
+n = 100, p = 0.05, at least 9
+   exact               0.0631
+   cut at k            0.0332
+   half a step earlier 0.0541
+n = 1000, p = 0.05, at least 64
+   exact               0.0284
+   cut at k            0.0211
+   half a step earlier 0.0251`;
