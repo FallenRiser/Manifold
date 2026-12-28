@@ -218,7 +218,7 @@ def split(tex):
     "the separate equations of a formula, each as its sides and the signs between them"
     tex = re.sub(r"\\begin\{([pv])matrix\}.*?\\end\{\1matrix\}", lambda m: m[0].replace("\\\\", "‖").replace("&", "¦"), tex)
     tex = re.sub(r"\\begin\{(aligned|gathered|cases|array)\}(\{[^}]*\})?|\\end\{(aligned|gathered|cases|array)\}|\\underbrace|\\qquad|\\\\|\\(?:Long)?[Rr]ightarrow|\\iff|\\to\b|\\quad\s*\(\d\)", "\n", re.sub(r"\\(text|operatorname|mathrm|dots|ldots|cdots)\b(\{[^}]*\})?", "§", tex)).replace("&", " ")
-    for line in tex.split("\n"):
+    for line in re.sub(r"^\s*\\quad\s*|\s*\\quad\s*$", "", tex, flags=re.M).split("\n"):
         for eq in re.split(r",\s*(?:\\quad|\\;|\\ )|,\\ |;", line):
             parts = re.split(r"(=|\\approx)", eq)
             if len(parts) >= 3:

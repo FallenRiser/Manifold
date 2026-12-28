@@ -1,4 +1,6 @@
-import { Fds } from "@/components/dbDraw";
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { Alg, RowTable, Fds } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -13,11 +15,20 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<>A</>, <>B</>, <>C</>, <>D</>),
     verify: "B, D",
     solution: (
-      <>
-        <p>B and D are on no right side. No rule gives them, so each key must bring them. D isn&rsquo;t in any rule, and that makes no difference.</p>
-        <p><strong>A</strong> is missing from the key BCD, since C gives it. <strong>C</strong> is missing from the key ABD.</p>
-        <p><strong>Check:</strong> <code>(BD)⁺ = BD</code>, so it takes one more column, and either A or C will do.</p>
-      </>
+      <Solve
+        idea={<>A <strong>candidate key</strong> is a smallest set of columns that determines all others. To find what must be in every key, look at the right sides of the rules. A column that’s on <strong>no right side</strong> can’t be obtained from anything. So you have to bring it yourself.</>}
+        steps={[
+          { do: <>The right sides are C and A. So B and D appear on none.</> },
+        ]}
+        choices={[
+          <>A stands on a right side, because C gives A. So a key can do without it: B, C and D together reach everything.</>,
+          <>B is on no right side, so no rule can ever give it. A key has to reach B, so it must contain it from the start.</>,
+          <>C stands on a right side, because A and B give C. So a key can do without it: A, B and D together reach everything.</>,
+          <>D isn’t in any rule at all. Nobody gives it, so it must be in every key.</>,
+        ]}
+        right="B, D"
+        check={<>Take only B and D: no rule fires, so <code>(BD)⁺ = BD</code>. One more is needed. With A you get C, with C you get A. So the keys are ABD and BCD, and B and D are in both.</>}
+      />
     ),
   },
   {
@@ -25,11 +36,16 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     statement: <>The columns are A, B, C, D and E, and the rules are <Fds>{"A -> B, AC -> D, D -> E"}</Fds>. How many candidate keys are there? How many superkeys?</>,
     answer: r`1,\ \ 8`, verify: "1, 8",
     solution: (
-      <>
-        <p>A and C are on no right side. <code>(AC)⁺</code>: A gives B, A and C give D, D gives E. Everything, so AC is the only key.</p>
-        <p>B, D and E are free: <code>2 × 2 × 2 = 8</code> superkeys.</p>
-        <p><strong>Check:</strong> A alone reaches B and stops, and C alone reaches nothing new. So AC really is minimal.</p>
-      </>
+      <Solve
+        idea={<>Start with the columns that are on no right side: they must be in every key. Work out their <strong>closure</strong>, everything they determine. If that’s all columns, you’ve found the only key. A <strong>superkey</strong> is any set that contains a key.</>}
+        steps={[
+          { do: <>The right sides are B, D and E. So A and C must be in.</> },
+          { do: <>The closure of AC.</>, math: r`AC \to ABC \to ABCD \to ABCDE`, why: <>A gives B, AC gives D, D gives E. Everything.</> },
+          { do: <>AC reaches everything, and every key must contain A and C. So AC is the only one.</>, math: r`1` },
+          { do: <>Superkeys: A and C are fixed, and B, D, E may each be in or out.</>, math: r`2 \cdot 2 \cdot 2 = 8` },
+        ]}
+        check={<>Is AC really minimal? A alone reaches B and stops. C alone reaches nothing. So both are needed.</>}
+      />
     ),
   },
   {
@@ -37,10 +53,14 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     statement: <>A table has 4 columns, and only trivial dependencies hold. How many candidate keys does it have? How many columns are in one? How many superkeys are there?</>,
     answer: r`1,\ \ 4,\ \ 1`, verify: "1, 4, 1",
     solution: (
-      <>
-        <p>No rule gives anything, so you have to bring all four columns. The whole table is the only key, and also the only superkey.</p>
-        <p><strong>Check:</strong> a plain list of pairs for a many-to-many relationship is like this: both columns together are the key.</p>
-      </>
+      <Solve
+        idea={<><strong>Trivial</strong> dependencies are like <Alg>{"AB → A"}</Alg>: they tell you nothing new. If nothing else holds, no column can be obtained from others. So you have to bring all of them.</>}
+        steps={[
+          { do: <>The only key is the whole table.</>, math: r`1 \text{ key, with } 4 \text{ columns}` },
+          { do: <>A superkey has to contain this key. Only the whole table does.</>, math: r`1` },
+        ]}
+        check={<>This happens in practice: a table that only links two things, such as (student, course), has no rule between the two. Both columns together are the key.</>}
+      />
     ),
   },
   {
@@ -49,11 +69,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<>AD</>, <>ABD</>, <>CD</>, <>BC</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: A gives B, and B gives C. C: C and D give A, and A gives B. In both cases D is needed, because no rule gives it, and D alone gives nothing.</p>
-        <p><strong>B</strong> is a superkey, but the B in it can go. <strong>D</strong>: B gives C, and there&rsquo;s no D to go on with.</p>
-        <p><strong>Check:</strong> D is in every key, so option D was out at first sight. The third key is BD.</p>
-      </>
+      <Solve
+        idea={<>Two tests for each candidate. Does its closure reach <strong>all</strong> columns? And is it <strong>minimal</strong>, so that no column can go? D is on no right side, so it has to be in every key.</>}
+        choices={[
+          <>A gives B, B gives C, and D is there. Everything. A alone lacks D, D alone gives nothing. A key.</>,
+          <>It reaches everything, but the B is spare, since A gives it. A superkey, not a key.</>,
+          <>C and D give A, and A gives B. Everything. C alone and D alone give nothing. A key.</>,
+          <>B gives C, and then it stops. D isn’t there and can’t be obtained.</>,
+        ]}
+        right="A, C"
+        check={<>D was out at first sight, because D has to be in every key. There’s a third key: BD. B gives C, C and D give A.</>}
+      />
     ),
   },
   {
@@ -61,10 +87,14 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     statement: <>The columns are A, B, C, D and E, and the rules are <Fds>{"A -> B, B -> C, C -> D, D -> A"}</Fds>. How many candidate keys are there, and how many columns does each of them have?</>,
     answer: r`4,\ \ 2`, verify: "4, 2",
     solution: (
-      <>
-        <p>A, B, C and D form a ring, so each of them reaches the other three. E is in no rule, so it&rsquo;s in every key. The keys are AE, BE, CE and DE.</p>
-        <p><strong>Check:</strong> a key never needs two columns of the same ring. The second would be spare.</p>
-      </>
+      <Solve
+        idea={<>Draw the rules: A → B → C → D → A is a <strong>ring</strong>. From any point of the ring you reach all others. So one column of the ring is enough. E is in no rule, so nobody gives it.</>}
+        steps={[
+          { do: <>Each key consists of E and one column of the ring.</>, math: r`AE, \quad BE, \quad CE, \quad DE` },
+          { do: <>So there are 4 keys, with 2 columns each.</>, math: r`4, \qquad 2` },
+        ]}
+        check={<>Test one: from C and E you get D, then A, then B. Everything. Would two columns of the ring be allowed in a key? No, because the second would be spare.</>}
+      />
     ),
   },
   {
@@ -72,12 +102,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     statement: <>The columns are A, B, C, D and E, and the rules are <Fds>{"AC -> BE, BD -> C, AE -> D, C -> E"}</Fds>. How many candidate keys are there? How many superkeys?</>,
     answer: r`3,\ \ 11`, verify: "3, 11",
     solution: (
-      <>
-        <p>Only A is on no right side, and it gives nothing alone. AC gives B and E, then D: a key. AB and AD give nothing. AE gives D and stops.</p>
-        <p>Now two more, without C: ABD gives C, a key. ABE gives D, then C, a key. ADE gives nothing. So the keys are AC, ABD and ABE.</p>
-        <p>Superkeys all have A. With C, the other three are free: 8. Without C, you need B, and D or E or both: 3. Together 11.</p>
-        <p><strong>Check:</strong> 16 sets contain A. The 5 that fail are A, AB, AD, AE and ADE.</p>
-      </>
+      <Solve
+        idea={<>Go in order. First the column that must be in (on no right side). Then add one more column, then two, and work out the closures. Once you’ve found a key, skip every set that contains it.</>}
+        steps={[
+          { do: <>The right sides are B, E, C, D and E. Only A is missing. <code>A⁺ = A</code>, so it needs company.</> },
+          { do: <>A alone isn’t enough. So try A with one other column.</>, why: <><RowTable cols="set closure result" rows="AB AB stuck | AC ABCDE key | AD AD stuck | AE ADE stuck" /></> },
+          { do: <>Three columns with A and without C.</>, why: <><RowTable cols="set closure result" rows="ABD ABCDE key | ABE ABCDE key | ADE ADE stuck" />ABD: BD gives C, then C gives E. ABE: AE gives D, then BD gives C.<MathBlock tight>{r`3 \text{ keys: } AC, ABD, ABE`}</MathBlock></> },
+          { do: <>Superkeys with A and C: B, D and E are free.</>, math: r`2 \cdot 2 \cdot 2 = 8` },
+          { do: <>Superkeys with A and without C: they need B, and D or E or both.</>, math: r`3, \qquad 8 + 3 = 11` },
+        ]}
+        check={<>16 sets contain A. The ones that fail are A, AB, AD, AE and ADE, so 5. And <M>{r`16 - 5 = 11`}</M>.</>}
+      />
     ),
   },
   {
@@ -86,11 +121,21 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<>A</>, <>B</>, <>C</>, <>D</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A is in every key. AB gives C, and C gives D, then E. AC gives B and D, then E. So AB and AC are keys. AD gives only E, and ADE reaches nothing more.</p>
-        <p><strong>D</strong> is on a left side as well, but it only leads to E. It&rsquo;s in no key.</p>
-        <p><strong>Check:</strong> any other set with A that has neither B nor C is part of ADE, and that&rsquo;s stuck. So there are no more keys.</p>
-      </>
+      <Solve
+        idea={<>A column is <strong>prime</strong> if it’s in at least one candidate key. So you have to find all keys first. A is on no right side, so it’s in every key. Then try A with each other column.</>}
+        steps={[
+          { do: <>Every key contains A. So try A with one other column.</>, why: <><RowTable cols="set closure result" rows="AB ABCDE key | AC ABCDE key | AD ADE stuck | AE AE stuck" /></> },
+          { do: <>Without B and C there’s only ADE left, and that’s stuck too. So the keys are AB and AC.</> },
+        ]}
+        choices={[
+          <>A stands in both keys, AB and AC. A column is prime if it’s in at least one candidate key, so A is prime.</>,
+          <>B stands in the key AB. One key is enough to make a column prime.</>,
+          <>C stands in the key AC. So it’s prime too, although it also stands on the right side of a rule.</>,
+          <>It only leads to E. It’s in no key, although it stands on a left side.</>,
+        ]}
+        right="A, B, C"
+        check={<>A trap is to call every column on a left side prime. D shows that it isn’t so. What counts is only whether a key contains it.</>}
+      />
     ),
   },
   {
@@ -104,11 +149,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     ),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: no rule gives it, so you must bring it. B: if a rule gave a column of the only key, you could swap that column out. You&rsquo;d get a key without it, so a second one.</p>
-        <p><strong>C</strong>: take A → B and B → C. B is on both sides, and the only key is A. <strong>D</strong>: a column in no rule is on no right side, so it&rsquo;s in every key.</p>
-        <p><strong>Check:</strong> B is a quick test. If the columns on no right side don&rsquo;t reach everything, there are at least two keys.</p>
-      </>
+      <Solve
+        idea={<>Collect what you know. A column on no right side must be brought, so it’s in every key. A column on a right side <strong>may</strong> still be in some key. To knock a statement out, one small set of rules is enough.</>}
+        choices={[
+          <>If no rule gives a column, you can only have it by starting with it. So every key has to contain it.</>,
+          <>Suppose a rule gives a column of the only key. Then you can replace that column by the rule’s left side and get another set that reaches everything, without this column. It contains a second key. So with a single key, no rule gives any of its columns.</>,
+          <>Take <Fds>{"A -> B, B -> C"}</Fds>. B is on both sides, and the only key is A.</>,
+          <>A column in no rule is on no right side. So by A it’s in <strong>every</strong> key.</>,
+        ]}
+        right="A, B"
+        check={<>B gives you a quick test: take the columns on no right side and work out their closure. If it’s everything, that’s the only key. If not, there are at least two.</>}
+      />
     ),
   },
   {
@@ -117,11 +168,21 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"B -> C"}</Fds>, <Fds>{"D -> A"}</Fds>, <Fds>{"AB -> C"}</Fds>, <Fds>{"B -> D"}</Fds>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Now <code>A⁺ = AB</code>. What&rsquo;s missing is C, and D would follow from it. So the new rule must give C, and fire from A and B. Both A and C do that.</p>
-        <p><strong>B</strong> gives A, which you have. <strong>D</strong> gives D, but nothing gives C.</p>
-        <p><strong>Check:</strong> as long as C is on no right side, it&rsquo;s in every key. So only a rule with C on the right can help.</p>
-      </>
+      <Solve
+        idea={<>Work out what A reaches now, and see what’s missing. The new rule must give something that’s missing, and its left side must be reachable from A.</>}
+        steps={[
+          { do: <>Now <code>A⁺ = AB</code>. C and D are missing. If you had C, then D would follow by <Fds>{"C -> D"}</Fds>.</> },
+          { do: <>So C is the bottleneck: it’s on no right side.</> },
+        ]}
+        choices={[
+          <>B is reached, and it gives C, and C gives D. Everything.</>,
+          <>The rule gives A, and A is what you start with. C is still on no right side, so A alone doesn’t reach it.</>,
+          <>From A you already have B. So the left side AB is there, and it gives C. Then C gives D, and you have everything.</>,
+          <>Now B gives D as well, but D was never the problem. C is still on no right side, so A alone doesn’t reach it.</>,
+        ]}
+        right="A, C"
+        check={<>As long as C is on no right side, it’s in <strong>every</strong> key. So only a rule with C on its right side can help. That rules out B and D without any closure.</>}
+      />
     ),
   },
   {
@@ -134,11 +195,15 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     ),
     answer: r`4,\ \ 1`, verify: "4, 1",
     solution: (
-      <>
-        <p>C is on no right side. AC gives D, B, E. BC gives E, A, D. CD gives B, then E, then A. CE gives A, D, B. So there are 4 keys.</p>
-        <p>In the second table, E gives A, and A gives B by way of D. So E is a key. A gives B and not E. B gives nothing. AB doesn&rsquo;t reach E. So E is the only key.</p>
-        <p><strong>Check:</strong> D isn&rsquo;t stored in the second table, but A → B still holds there. If you look only at rules inside A, B and E, you find E → A and the wrong key BE.</p>
-      </>
+      <Solve
+        idea={<>The first part is the usual search: C is on no right side, so every key contains it. The second part has a trap: a smaller table keeps all rules between its columns, also those that only follow by way of a column that isn’t there any more.</>}
+        steps={[
+          { do: <>C must be in every key. So try C with one other column.</>, why: <><RowTable cols="set closure result" rows="AC ABCDE key | BC ABCDE key | CD ABCDE key | CE ABCDE key" /><MathBlock tight>{r`4`}</MathBlock></> },
+          { do: <>The second table has A, B and E. Work out the closures in the <strong>big</strong> table, and then keep only these three columns.</>, why: <><RowTable cols="column reaches" rows="A A,_B | B B | E E,_A,_B" />A gives D, and D gives B. So <Fds>{"A -> B"}</Fds> holds, although D isn’t stored any more.</> },
+          { do: <>E reaches all three. AB doesn’t reach E. So E is the only key.</>, math: r`1` },
+        ]}
+        check={<>If you only looked at the written rules inside A, B, E, you’d see just <Fds>{"E -> A"}</Fds> and get the wrong key BE. Always take the closure with all the rules.</>}
+      />
     ),
   },
   {
@@ -152,12 +217,20 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<>room and night</>, <>guest and night</>, <>phone and night</>, <>room and phone</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>In the join all four rules hold, and there are four columns. Night is on no right side, and gives nothing alone.</p>
-        <p>A: room and night give the guest, and the guest gives the phone. B: guest and night give the room, and the guest gives the phone. C: the phone gives the guest, and then it goes on as in B.</p>
-        <p><strong>D</strong> has no night. The same guest can take the same room again on another night.</p>
-        <p><strong>Check:</strong> phone wasn&rsquo;t in Booking at all, and now it&rsquo;s prime. It stands in for the guest, as the swap with phone → guest shows.</p>
-      </>
+      <Solve
+        idea={<>In the joined table all rules of both tables hold together. The columns are guest, room, night and phone. Night is on no right side, so it has to be in every key. Then see what else is needed.</>}
+        steps={[
+          { do: <>Guest and phone determine each other. So wherever the guest helps, the phone does too.</> },
+        ]}
+        choices={[
+          <>Room and night give the guest, and the guest gives the phone. Everything.</>,
+          <>Guest and night give the room, and the guest gives the phone.</>,
+          <>The phone gives the guest. Guest and night give the room, as in B. So you reach everything, and neither of the two can be left out.</>,
+          <>There’s no night in it. The same guest can take the same room on another night.</>,
+        ]}
+        right="A, B, C"
+        check={<>None of the three can lose a column: night alone gives nothing, and without night you never get it. The phone wasn’t in the booking table at all, and now it’s part of a key. It stands in for the guest.</>}
+      />
     ),
   },
   {
@@ -165,12 +238,16 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     statement: <>The columns are A, B, C, D and E, and the rules are <Fds>{"AE -> C, B -> DE, C -> A, CD -> B"}</Fds>. How many candidate keys have exactly two columns? How many have exactly three?</>,
     answer: r`3,\ \ 1`, verify: "3, 1",
     solution: (
-      <>
-        <p>All five columns are on some right side, so start with single ones. A, D and E give nothing, B gives D and E, C gives A. None is a key.</p>
-        <p>CD gives B, then E and A: a key. Now swap. AE → C turns CD into ADE, and that&rsquo;s minimal: AD, AE and DE don&rsquo;t reach B. B → DE turns CD into BC. C → A turns ADE into CDE, which contains CD. B → DE turns ADE into AB.</p>
-        <p>From AB, C → A gives BC again. Everything else leads back too. So the keys are CD, BC, AB and ADE.</p>
-        <p><strong>Check:</strong> three columns that contain none of CD, BC and AB are only ACE, ADE and BDE. ACE and BDE are stuck, and ADE isn&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>Here every column is on some right side, so nothing is forced. Then there’s a good method: find <strong>one</strong> key, and get others from it by <strong>swapping</strong>. If a rule gives a column of a key, replace that column by the rule’s left side, and trim the result.</>}
+        steps={[
+          { do: <>A first key: CD gives B, B gives E, C gives A. Everything. C alone and D alone don’t.</>, math: r`CD` },
+          { do: <>Swap in CD. C comes from AE: that gives ADE. D comes from B: that gives BC.</>, math: r`BC, \qquad ADE \text{ (minimal, since } AD, AE, DE \text{ don't reach } B)` },
+          { do: <>Swap in ADE. A comes from C: CDE contains CD, nothing new. D and E come from B: AB.</>, math: r`AB` },
+          { do: <>Swapping in AB and BC leads back to these. So the keys are CD, BC, AB and ADE.</>, math: r`3 \text{ with two columns}, \qquad 1 \text{ with three}` },
+        ]}
+        check={<>Which sets of three contain none of CD, BC and AB? Only ACE, ADE and BDE. ACE reaches nothing new, BDE neither. ADE is the key you have. So nothing is missing.</>}
+      />
     ),
   },
   {
@@ -179,11 +256,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     options: opts(<>ACDE</>, <>ABCF</>, <>ABDE</>, <>CDE</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A is the swap: D and E give B, so you have A, B and C again. B contains the key.</p>
-        <p><strong>C</strong> and <strong>D</strong> may fail, because you don&rsquo;t know a rule that gives C, or one that gives A. If the only rules are ABC → DEF and DE → B, then <code>(ABDE)⁺ = ABDE</code> and <code>(CDE)⁺ = BCDE</code>.</p>
-        <p><strong>Check:</strong> ACDE is a superkey for sure. Whether it&rsquo;s a <em>candidate</em> key, you can&rsquo;t say. If D gave B alone, the E would be spare.</p>
-      </>
+      <Solve
+        idea={<>You know very little: one key and one rule. A set is a superkey <strong>for sure</strong> only if you can derive everything from these two facts. For the others, think of a table in which they fail.</>}
+        choices={[
+          <>D and E give B. With A and C that makes ABC, and we know that this is a key. So ACDE determines everything.</>,
+          <>ABC alone already determines everything. If you add F, it still does. So every set that contains a key is a superkey.</>,
+          <>You get nothing that gives C. If the only rules are <Fds>{"ABC -> DEF, DE -> B"}</Fds>, the closure of ABDE is ABDE.</>,
+          <>You get B, but nothing that gives A. The closure is BCDE.</>,
+        ]}
+        right="A, B"
+        check={<>ACDE is a superkey. Is it a <strong>candidate</strong> key? You can’t say. If D alone gave B, the E would be spare. So “superkey for sure” and “key for sure” are different claims.</>}
+      />
     ),
   },
   {
@@ -198,12 +281,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     answer: r`6,\ \ 7`, verify: "6, 7",
     technique: "fix what's forced, then choose one from each separate group",
     solution: (
-      <>
-        <p>A and B are on no right side, and they give C and D. J is only on a right side, so it&rsquo;s in no key.</p>
-        <p>With D in your hands, E gives F and F gives E. So you need one of the two, and F gives J. From G, H and I you need one as well. The groups don&rsquo;t touch, so every choice goes with every other: <code>2 × 3 = 6</code> keys with 4 columns each.</p>
-        <p>Prime are A, B, E, F, G, H and I, so 7.</p>
-        <p><strong>Check:</strong> C and D are on both sides and still not prime. A and B bring them for free. And you found 6 keys among 1,023 sets with the closure of AB and a look at two small groups.</p>
-      </>
+      <Solve
+        idea={<>Don’t try 1,023 sets. Look at the rules as groups that don’t touch each other. Some columns are forced. In the other groups you need one starting point each. Then multiply the choices.</>}
+        steps={[
+          { do: <>A and B are on no right side, so they’re in every key. They give C, and C gives D.</>, math: r`(AB)^+ = ABCD` },
+          { do: <>With D there: <Fds>{"DE -> F"}</Fds> and <Fds>{"F -> E"}</Fds>. So E and F give each other. You need one of them, and F gives J.</>, math: r`2 \text{ choices}` },
+          { do: <>G → H → I → G is a ring. You need one of the three.</>, math: r`3 \text{ choices}` },
+          { do: <>The groups are independent.</>, math: r`2 \cdot 3 = 6 \text{ keys}` },
+          { do: <>Prime are A, B, then E and F, then G, H and I.</>, math: r`2 + 2 + 3 = 7` },
+        ]}
+        check={<>Test one key, ABEG: AB gives C and D, DE gives F, F gives J, G gives H and I. All ten. C, D and J are never needed, because A and B or F bring them for free.</>}
+      />
     ),
   },
   {
@@ -213,11 +301,15 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     answer: r`6,\ \ 3`, verify: "6, 3",
     technique: "take the forced columns out, and count for the rest",
     solution: (
-      <>
-        <p>A is in every key. Take it out of each. What remains are sets of the columns B to E, and none contains another. For 4 columns there are at most 6 such sets, all the pairs. For the second question, three columns are left, and at most 3 such sets.</p>
-        <p>You can reach both: let A with any two of B, C, D and E determine everything. For the second, let A and B with any one of C, D and E determine everything.</p>
-        <p><strong>Check:</strong> without a condition, 5 columns allow 10 keys. Each forced column costs you: 10, then 6, then 3.</p>
-      </>
+      <Solve
+        idea={<>No key may contain another. So the question is: how many sets can you choose from some columns so that none lies inside another? The best choice is all sets of the <strong>middle size</strong>. Forced columns are in every key anyway, so they don’t help to tell keys apart.</>}
+        steps={[
+          { do: <>A is forced. What’s left to choose from are 4 columns. Sets of the middle size, 2:</>, math: r`\binom42 = 6` },
+          { do: <>A and B are forced. 3 columns are left. The middle sizes 1 and 2 give the same number:</>, math: r`\binom31 = 3` },
+          { do: <>Can it be reached? Yes: let A with any two of the others determine everything, and in the second case AB with any one.</> },
+        ]}
+        check={<>Without any forced column it’s <M>{r`\binom52 = 10`}</M>. So each forced column costs keys: 10, 6, 3. The number of keys is usually small, but in the worst case it grows very fast with the number of columns.</>}
+      />
     ),
   },
   {
@@ -228,12 +320,17 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     verify: "A, B, D",
     technique: "closures only grow",
     solution: (
-      <>
-        <p>A: with A → B alone, A is the only key. Add B → A, and B is one too.</p>
-        <p>B: with <Fds>{"AB -> C, C -> A"}</Fds> the keys are AB and BC. Add B → A, and B alone reaches everything. Now it&rsquo;s the only key. D: this also shows how AB stops being a candidate key. It&rsquo;s too long now.</p>
-        <p><strong>C</strong> can&rsquo;t happen. A rule more never takes anything out of a closure.</p>
-        <p><strong>Check:</strong> the number of <em>superkeys</em> never goes down. In the example for B it goes from 3 to 4.</p>
-      </>
+      <Solve
+        idea={<>One more rule can only make closures <strong>larger</strong>, never smaller. So whatever reached everything before still does. But a key can become too long, because a part of it is now enough. And new keys can appear. For “can happen”, one example is enough.</>}
+        choices={[
+          <>Start with <Fds>{"A -> B"}</Fds> alone on two columns: the only key is A. Add <Fds>{"B -> A"}</Fds>, and B is a key as well.</>,
+          <>Take <Fds>{"AB -> C, C -> A"}</Fds> with the keys AB and BC. Add <Fds>{"B -> A"}</Fds>: now B alone reaches everything. One key instead of two.</>,
+          <>It can’t happen. A closure never loses a column when you add a rule.</>,
+          <>In the example for B, AB was a key and isn’t one any more. It’s too long now.</>,
+        ]}
+        right="A, B, D"
+        check={<>Keep the two words apart. <strong>Superkey</strong> means “reaches everything”, and that can only spread. <strong>Candidate key</strong> also means “nothing is spare”, and that can get lost.</>}
+      />
     ),
   },
   {
@@ -248,12 +345,15 @@ export const CANDIDATE_KEY_PROBLEMS: Problem[] = [
     answer: r`8,\ \ 4`, verify: "8, 4",
     technique: "ask what a set looks like that gets stuck",
     solution: (
-      <>
-        <p>Two neighbours give the third, then the second and third give the fourth, and so on, all the way round. So each pair of neighbours is a superkey. One column alone fires nothing, so the pair is a key.</p>
-        <p>A set without two neighbours fires no rule at all. It&rsquo;s stuck. So the keys are exactly the pairs of neighbours, and there are 8 in a circle of 8.</p>
-        <p>The largest set without neighbours takes every second column: A, C, E and G. That&rsquo;s 4.</p>
-        <p><strong>Check:</strong> cut the circle into the four pairs AB, CD, EF and GH. With 5 columns, two come from the same pair, and they&rsquo;re neighbours.</p>
-      </>
+      <Solve
+        idea={<>Two neighbours give the next column. Now the second and the third are neighbours too, and they give the fourth. So it runs all the way round like dominoes. And without two neighbours, no rule can even start.</>}
+        steps={[
+          { do: <>Any pair of neighbours reaches everything. A single column fires nothing. So the pairs are keys.</> },
+          { do: <>In a circle of 8 there are as many neighbouring pairs as columns.</>, math: r`8` },
+          { do: <>A set without two neighbours is stuck. How large can it be? Take every second column: A, C, E, G.</>, math: r`4` },
+        ]}
+        check={<>Could 5 columns avoid being neighbours? Cut the circle into the pairs AB, CD, EF, GH. With 5 columns, two must fall into the same pair, and they’d be neighbours. So 4 is the limit.</>}
+      />
     ),
   },
 ];

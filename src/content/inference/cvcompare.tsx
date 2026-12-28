@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/comparing-across-folds, to the standard in docs/math-pedagogy-plan.md §5.
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: a "lead" is the second recipe's accuracy minus the first's on one test fold,
 // in points; J leads have mean d̄ and sample standard deviation s; tests are two-sided at 0.05. t points:
 // t₄ = 2.776, t₅ = 2.571, t₉ = 2.262, t₁₄ = 2.145, t₉₉ = 1.984; F(10, 5) 95% point 4.735.
+
+const r = String.raw;
 
 export const CVCOMPARE_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -22,17 +25,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar d = 1.3,\ s = 1.889,\ t = 2.177;\ \text{no}`,
     verify: "1.3, 1.889, 2.177",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \bar d = \frac{13}{10} = 1.3, \qquad \sum (d_j - \bar d)^2 = \sum d_j^2 - 10\bar d^2 = 49 - 16.9 = 32.1, \\ s = \sqrt{32.1/9} = 1.889, \qquad t = \frac{1.3}{1.889/\sqrt{10}} = \frac{1.3}{0.5972} = 2.177. \end{gathered}`}</MathBlock>
-        <p>
-          The cut-off on 9 degrees of freedom is 2.262, so the test does not reject (p = 0.057). Seven folds favour the
-          second recipe and one is a tie, but the leads run from &minus;2 to +4, and that spread keeps <M>s</M> large.
-        </p>
-        <p>
-          <strong>Check:</strong> the sign test on the folds that are not ties, 7 against 2, gives{" "}
-          <M>{String.raw`2 \times 46/512 = 0.18`}</M>: no rejection there either.
-        </p>
-      </>
+      <Solve
+        idea={<>Both recipes use the same ten folds, so compare them <strong>fold by fold</strong>. The ten leads are a sample, and the question is whether their mean is different from 0. That’s a one-sample t-test on the leads, with <M>{r`10 - 1 = 9`}</M> degrees of freedom.</>}
+        steps={[
+          { do: <>Add the ten leads, and divide by 10.</>, math: r`\frac{1 + 3 - 1 + 2 + 0 + 4 + 2 + 1 + 3 - 2}{10} = \frac{13}{10} = 1.3` },
+          { do: <>The spread. The squares of the leads add up to 49, and you take away 10 times the squared mean.</>, math: r`s = \sqrt{\frac{49 - 16.9}{9}} = \sqrt{3.5667} \approx 1.889` },
+          { do: <>Divide the mean lead by its standard error.</>, math: r`t = \frac{1.3}{1.8886/\sqrt{10}} \approx 2.177` },
+          { do: <>The cutoff for 9 degrees of freedom is 2.262. <M>{r`2.177 < 2.262`}</M>, so it isn’t rejected.</> },
+        ]}
+        check={<>Seven folds favour the second recipe, two the first, one is a tie. That looks good, but the leads jump between <M>{r`-2`}</M> and 4, and that makes the mean uncertain. The exact value is <M>{r`p \approx 0.057`}</M>, just above the limit.</>}
+      />
     ),
   },
   {
@@ -46,17 +48,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`2.905\ (\text{rejects});\ \ 0.996\ (\text{does not})`,
     verify: "2.905, 0.996",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} t_{\text{naive}} = \frac{1.5}{2\sqrt{1/15}} = \frac{1.5}{0.5164} = 2.905, \\ t_{\text{corr}} = \frac{1.5}{2\sqrt{1/15 + 1/2}} = \frac{1.5}{2 \times 0.7528} = 0.996. \end{gathered}`}</MathBlock>
-        <p>
-          The test-to-train ratio is (1/3)/(2/3) = 1/2. On 14 degrees of freedom the cut-off is 2.145: the naive test
-          rejects, the corrected one is nowhere near.
-        </p>
-        <p>
-          <strong>Check:</strong> the correction multiplies the standard error by{" "}
-          <M>{String.raw`\sqrt{(1/15 + 1/2)/(1/15)} = \sqrt{8.5} = 2.915`}</M>, and 2.905/2.915 = 0.996.
-        </p>
-      </>
+      <Solve
+        idea={<>The fifteen splits all use the same data, so their leads aren’t independent. The naive test acts as if they were. The <strong>Nadeau–Bengio correction</strong> adds the ratio of test size to training size under the root. That makes the standard error honest.</>}
+        steps={[
+          { do: <>Naive: only <M>{r`\tfrac{1}{15}`}</M> under the root.</>, math: r`t = \frac{1.5}{2\sqrt{\frac{1}{15}}} = \frac{1.5}{0.51640} \approx 2.905` },
+          { do: <>The ratio of test to training.</>, math: r`\frac13 : \frac23 = \frac12` },
+          { do: <>The corrected version adds the ratio of test to training under the root.</>, math: r`t = \frac{1.5}{2\sqrt{\frac{1}{15} + \frac12}} = \frac{1.5}{1.50555} \approx 0.996` },
+          { do: <>With 14 degrees of freedom the cutoff is 2.145. The naive test rejects, the corrected one doesn’t come close.</> },
+        ]}
+        check={<>The correction makes the standard error larger by <M>{r`\sqrt{\tfrac{0.5667}{0.0667}} = \sqrt{8.5} \approx 2.915`}</M>, and <M>{r`\tfrac{2.905}{2.915} = 0.997`}</M>. Nearly three times. So most of what looked like evidence was the same data counted again and again.</>}
+      />
     ),
   },
   {
@@ -69,17 +70,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`1{,}600;\ \tfrac89;\ \ \tfrac34`,
     verify: "1600, 8/9, 3/4",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{each training set leaves out one fold: } 1{,}800 \text{ rows}; \\ \text{two of them leave out two folds between them,} \\ 2{,}000 - 2 \times 200 = 1{,}600 \text{ shared}, \qquad \frac{1600}{1800} = \frac89; \qquad k = 5{:}\ \frac{k - 2}{k - 1} = \frac34. \end{gathered}`}</MathBlock>
-        <p>
-          Any two of the models being compared were fitted to mostly the same rows, so their fold scores cannot be
-          independent samples. The more folds, the more they share.
-        </p>
-        <p>
-          <strong>Check:</strong> with 2 folds the formula gives 0, and indeed the two halves of a 5 &times; 2 split train
-          on disjoint rows.
-        </p>
-      </>
+      <Solve
+        idea={<>Each training set is all the data without one fold. Two of them leave out two different folds. So what they share is everything except those two folds.</>}
+        steps={[
+          { do: <>One fold, and one training set.</>, math: r`\frac{2000}{10} = 200, \qquad 2000 - 200 = 1800` },
+          { do: <>Shared by two training sets.</>, math: r`2000 - 2 \cdot 200 = 1600` },
+          { do: <>Divide the shared rows by the size of one training set.</>, math: r`\frac{1600}{1800} = \frac89` },
+          { do: <>With 5 folds: 3 of the 4 folds in a training set are shared.</>, math: r`\frac34` },
+        ]}
+        check={<>In general it’s <M>{r`\tfrac{k - 2}{k - 1}`}</M>: for 10 that’s <M>{r`\tfrac89`}</M>, for 5 it’s <M>{r`\tfrac34`}</M>, for 2 it’s 0. So with more folds, the models are trained on almost the same rows. No wonder that their scores aren’t independent.</>}
+      />
     ),
   },
   {
@@ -92,17 +92,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`1.5;\ \ t = 1.633,\ \text{no}`,
     verify: "1.5, 1.633",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} s_i^2 = \tfrac12 (p_{i1} - p_{i2})^2{:}\quad 0.5,\ 2,\ 0,\ 4.5,\ 0.5, \qquad \tfrac15 \textstyle\sum s_i^2 = 1.5, \\ t = \frac{p_{11}}{\sqrt{1.5}} = \frac{2.0}{1.2247} = 1.633. \end{gathered}`}</MathBlock>
-        <p>
-          The cut-off on 5 degrees of freedom is 2.571, so no. All ten leads are positive or zero, and the mean lead is
-          1.5 points, yet the statistic looks only at the first.
-        </p>
-        <p>
-          <strong>Check:</strong> for two numbers the sample variance with divisor 1 is{" "}
-          <M>{String.raw`(p_1 - \bar p)^2 + (p_2 - \bar p)^2 = \tfrac12 (p_1 - p_2)^2`}</M>, the form used above.
-        </p>
-      </>
+      <Solve
+        idea={<><strong>Dietterich’s 5 × 2 test</strong>: halve the data five times, train on one half and test on the other, then swap. That gives five pairs of leads. In each pair the training halves don’t overlap. The spread comes from the differences <strong>inside</strong> the pairs, and on top stands the very first lead.</>}
+        steps={[
+          { do: <>The variance of two numbers is half of their squared difference.</>, math: r`\frac{(2 - 1)^2}{2} = 0.5, \quad \frac{(0.5 - 2.5)^2}{2} = 2, \quad 0, \quad \frac{3^2}{2} = 4.5, \quad \frac{(1 - 2)^2}{2} = 0.5` },
+          { do: <>Add the five variances, and divide by 5.</>, math: r`\frac{0.5 + 2 + 0 + 4.5 + 0.5}{5} = 1.5` },
+          { do: <>The statistic: the first lead over the root.</>, math: r`t = \frac{2.0}{\sqrt{1.5}} \approx 1.633` },
+          { do: <>With 5 degrees of freedom the cutoff is 2.571. Not rejected.</> },
+        ]}
+        check={<>All ten leads are positive or 0, with a mean of 1.5 points, and the test still says no. Its weak point: only the first lead stands on top. If another halving had come first, <M>{r`t`}</M> would be different.</>}
+      />
     ),
   },
   {
@@ -115,17 +114,15 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`0.7153,\ 0.1984,\ 0.6905`,
     verify: "0.7153, 0.1984, 0.6905",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \frac{2.262}{\sqrt{10}} = 0.7153, \qquad \frac{1.984}{\sqrt{100}} = 0.1984, \\ 1.984\sqrt{\tfrac{1}{100} + \tfrac19} = 1.984 \times 0.3480 = 0.6905. \end{gathered}`}</MathBlock>
-        <p>
-          The naive test asks for a lead 3.6 times smaller, relative to its spread, than one 10-fold run does. The
-          corrected test asks for nearly the same as one 10-fold run: ten repetitions buy it little.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>s</M> is close to the same number in all three, since repetitions draw leads of the
-          same kind: on your training rows 2.43 from one run and 2.30 from ten.
-        </p>
-      </>
+      <Solve
+        idea={<>Write each test as “mean lead over spread must be larger than something”. The something is the cutoff times the root part of the standard error. Then you can compare how demanding the three tests are.</>}
+        steps={[
+          { do: <>One run of 10 folds, 9 degrees of freedom.</>, math: r`\frac{2.262}{\sqrt{10}} \approx 0.7153` },
+          { do: <>100 leads taken as independent, 99 degrees of freedom.</>, math: r`\frac{1.984}{\sqrt{100}} = 0.1984` },
+          { do: <>The same 100 with the correction. The test share is <M>{r`\tfrac19`}</M> of the training share.</>, math: r`1.984 \cdot \sqrt{\frac{1}{100} + \frac19} = 1.984 \cdot 0.34801 \approx 0.6905` },
+        ]}
+        check={<>The naive test is content with a lead 3.6 times smaller than one honest run. The corrected one asks for nearly as much as a single run: ten times the computing buys almost nothing.</>}
+      />
     ),
   },
 
@@ -142,19 +139,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`F = 0.765;\ \text{no}`,
     verify: "0.765",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \sum p_{ij}^2 = 1.69 + 0.49 + 1.44 + 10.89 + 2.56 \\ + 21.16 + 3.24 + 1.44 + 0.49 + 0.09 = 43.49, \\ \sum s_i^2 = 2.00 + 2.205 + 19.22 + 4.50 + 0.50 = 28.425, \qquad F = \frac{43.49}{56.85} = 0.765. \end{gathered}`}</MathBlock>
-        <p>
-          Far below 4.735. The F test does not depend on which halving happens to come first, which is why Alpaydin
-          proposed it: Dietterich&rsquo;s t uses only <M>{String.raw`p_{11}`}</M>, and here the first leads of the five
-          halvings range from &minus;1.8 to +1.6.
-        </p>
-        <p>
-          <strong>Check:</strong> with no gap each <M>{String.raw`p_{ij}^2/\sigma^2`}</M> is roughly a chi-squared on 1 df,
-          so the numerator is about 10&sigma;&sup2; and the denominator about 10&sigma;&sup2;: F near 1 is what no gap
-          looks like.
-        </p>
-      </>
+      <Solve
+        idea={<>Alpaydin’s F test repairs the weak point of the 5 × 2 test: it uses <strong>all ten</strong> leads on top, not only the first. Add up all ten squares, and divide by twice the sum of the five variances.</>}
+        steps={[
+          { do: <>Square all ten leads, and add them.</>, math: r`1.69 + 0.49 + 1.44 + 10.89 + 2.56 + 21.16 + 3.24 + 1.44 + 0.49 + 0.09 = 43.49` },
+          { do: <>The five variances: half of the squared difference in each pair.</>, math: r`\frac{2^2}{2} + \frac{2.1^2}{2} + \frac{6.2^2}{2} + \frac{3^2}{2} + \frac{1^2}{2} = 2 + 2.205 + 19.22 + 4.5 + 0.5 = 28.425` },
+          { do: <>The statistic is the sum of the squares, divided by twice the sum of the variances.</>, math: r`F = \frac{43.49}{2 \cdot 28.425} = \frac{43.49}{56.85} \approx 0.765` },
+          { do: <>The cutoff for (10, 5) degrees of freedom is 4.735. Not rejected.</> },
+        ]}
+        check={<>If there’s no gap, top and bottom measure the same noise, and <M>{r`F`}</M> is around 1. 0.765 is just that. And it doesn’t matter which halving comes first: every lead counts.</>}
+      />
     ),
   },
   {
@@ -168,18 +162,15 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`10;\ \ 20;\ \ 0.1`,
     verify: "10, 20, 0.1",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{every repetition tests every row once: } 10 \text{ times}; \\ E[\text{shared}] = 200 \times \frac{200}{2000} = 20, \qquad \frac{20}{200} = 0.1 = \frac1k. \end{gathered}`}</MathBlock>
-        <p>
-          Within one repetition the test folds are disjoint; across repetitions every pair of folds re-scores a tenth of
-          the same cases. A case that both recipes find easy, or that only one of them gets right, adds the same thing to
-          both leads.
-        </p>
-        <p>
-          <strong>Check:</strong> each of the 200 rows in the first fold lands in a given fold of the next repetition with
-          chance 1/10, so the overlap is Binomial-like with mean 20.
-        </p>
-      </>
+      <Solve
+        idea={<>Every repetition cuts all the rows into new folds, so every row is tested once per repetition. Now take one test fold from each of two repetitions. They’re two random groups of 200 rows, so a certain overlap is unavoidable.</>}
+        steps={[
+          { do: <>In each repetition every row lies in exactly one test fold. So in ten repetitions it’s tested</>, math: r`10` },
+          { do: <>Each row of the first fold is in the second one with chance <M>{r`\tfrac{200}{2000} = 0.1`}</M>. There are 200 of them.</>, math: r`200 \cdot 0.1 = 20` },
+          { do: <>Compare the 20 shared rows with the 200 rows of a fold.</>, math: r`\frac{20}{200} = 0.1` },
+        ]}
+        check={<>Inside one repetition two test folds share nothing. Across repetitions they share a tenth, always <M>{r`\tfrac1k`}</M>. A case that only one recipe gets right pushes both leads in the same direction, so the leads are correlated.</>}
+      />
     ),
   },
   {
@@ -193,18 +184,15 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`0.913;\ \ 1.52\ \text{points}`,
     verify: "0.913, 1.521",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{SE} = s\sqrt{\tfrac1J + \tfrac19} \;\longrightarrow\; \frac{s}{3} = 0.7667 \text{ as } J \to \infty, \qquad t \le \frac{0.70}{0.7667} = 0.913, \\ \bar d \ge 1.984 \times 0.7667 = 1.521. \end{gathered}`}</MathBlock>
-        <p>
-          The correction has a floor: repetitions average away the luck of the shuffles, but not the luck of the 2,000
-          rows themselves, which every repetition shares. More computation cannot turn this lead into a finding; more
-          data could.
-        </p>
-        <p>
-          <strong>Check:</strong> at J = 100 the factor is <M>{String.raw`\sqrt{0.1211} = 0.348`}</M>, already within 5%
-          of its floor 1/3.
-        </p>
-      </>
+      <Solve
+        idea={<>The corrected standard error is <M>{r`s\sqrt{\tfrac1J + \tfrac19}`}</M>. More repetitions make <M>{r`\tfrac1J`}</M> smaller, but the <M>{r`\tfrac19`}</M> stays. So there’s a floor, and with it a largest possible <M>{r`t`}</M>.</>}
+        steps={[
+          { do: <>For <M>{r`J \to \infty`}</M> the root becomes <M>{r`\tfrac13`}</M>.</>, math: r`\text{SE} \to \frac{2.30}{3} \approx 0.7667` },
+          { do: <>The largest possible statistic.</>, math: r`\frac{0.70}{0.76667} \approx 0.913` },
+          { do: <>To reject, the lead would have to be</>, math: r`1.984 \cdot 0.76667 \approx 1.521` },
+        ]}
+        check={<>With 100 leads the root is already <M>{r`\sqrt{0.1211} = 0.348`}</M>, close to the floor of 0.333. So more computing can’t turn this lead into a finding. The luck of the 2,000 rows is in every repetition. Only more <strong>data</strong> helps.</>}
+      />
     ),
   },
   {
@@ -218,17 +206,15 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
     answer: String.raw`0.64;\ \ 0.8`,
     verify: "0.64, 0.8",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{Var}(\bar d_{100}) = \frac{\sigma^2}{100^2}\big(100 + 9000 \times 0.06\big) = \frac{\sigma^2}{100}(1 + 5.4), \qquad \text{Var}(\bar d_{10}) = \frac{\sigma^2}{10}, \\ \frac{6.4/100}{1/10} = 0.64, \qquad \sqrt{0.64} = 0.8. \end{gathered}`}</MathBlock>
-        <p>
-          Of the 9,900 ordered pairs of different leads, 900 are in the same repetition and 9,000 are not. Ten times the
-          computation buys 36% less variance, not 90%: the standard error falls by a fifth.
-        </p>
-        <p>
-          <strong>Check:</strong> with correlation 0 everywhere the ratio would be 0.1; with correlation 1 across
-          repetitions it would be 1, since every repetition would then repeat the first.
-        </p>
-      </>
+      <Solve
+        idea={<>Averaging removes noise only if the values are independent. Here pairs from different repetitions have a correlation of 0.06. Add up all variances and covariances for the mean of 100, and compare with the mean of 10.</>}
+        steps={[
+          { do: <>Among 100 leads there are 9,900 ordered pairs. <M>{r`10 \cdot 10 \cdot 9 = 900`}</M> are in the same repetition, the other 9,000 aren’t.</>, math: r`\operatorname{Var} = \frac{\sigma^2}{100^2}(100 + 9000 \cdot 0.06) = \frac{640\sigma^2}{10000} = 0.064\sigma^2` },
+          { do: <>For comparison, one run with 10 uncorrelated leads has the variance</>, math: r`\frac{\sigma^2}{10} = 0.1\sigma^2` },
+          { do: <>Divide the two variances. For the standard error, take the root of that.</>, math: r`\frac{0.064}{0.1} = 0.64, \qquad \sqrt{0.64} = 0.8` },
+        ]}
+        check={<>If the repetitions were independent, the ratio would be 0.1. So a correlation of only 0.06 eats up nearly all of the gain. Ten times the work makes the standard error a fifth smaller.</>}
+      />
     ),
   },
 
@@ -254,19 +240,17 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
         <M>{String.raw`\sqrt{(1/J + \rho/(1-\rho))/(1/J + 1/9)}`}</M>, and the cut-off is 1.984.</span>,
     ],
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{Var}(\bar d) = \frac{1}{J^2}\Big(J\sigma^2 + J(J - 1)\rho\sigma^2\Big) = \sigma^2\Big(\rho + \frac{1 - \rho}{J}\Big), \\ E\Big[\sum d_j^2 - J\bar d^2\Big] = J\sigma^2 - J\,\text{Var}(\bar d) = (J - 1)\sigma^2(1 - \rho), \qquad E[s^2] = \sigma^2(1 - \rho). \end{gathered}`}</MathBlock>
-        <MathBlock>{String.raw`\begin{gathered} \frac{\text{Var}(\bar d)}{E[s^2]} = \frac{\rho}{1 - \rho} + \frac1J; \qquad \rho = 0.1{:}\ \ \frac{1}{100} + \frac19 = 0.12111. \\ \rho = 0.06{:}\ \ \frac{0.01 + 0.06383}{0.12111} = 0.6096, \quad \text{sd} = 0.7808, \\ 2\,\Phi\Big(-\frac{1.984}{0.7808}\Big) = 2\,\Phi(-2.541) = 0.011. \end{gathered}`}</MathBlock>
-        <p>
-          The leads look less spread out than they are, because a common shift moves all of them together and{" "}
-          <M>{String.raw`s^2`}</M> cannot see it. Nadeau and Bengio guessed <M>{String.raw`\rho`}</M> as the test fraction,
-          1/10 here. If the truth is smaller, the test is cautious: 1.1% instead of 5%.
-        </p>
-        <p>
-          <strong>Check:</strong> with <M>{String.raw`\rho = 0`}</M> the multiplier is <M>{String.raw`1/J`}</M>, the
-          ordinary <M>{String.raw`s^2/J`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Two things go wrong when leads are correlated: the variance of the mean is larger, and <M>{r`s^2`}</M> comes out too small, because a common shift moves all leads together and <M>{r`s^2`}</M> can’t see it. Put both into one multiplier for <M>{r`s^2`}</M>. Then ask what happens if the true correlation is smaller than assumed.</>}
+        steps={[
+          { do: <>The variance of the mean: <M>{r`J`}</M> variances and <M>{r`J(J - 1)`}</M> covariances over <M>{r`J^2`}</M>.</>, math: r`\operatorname{Var}(\bar d) = \sigma^2\left(\rho + \frac{1 - \rho}{J}\right)` },
+          { do: <>The average of <M>{r`s^2`}</M>: the sum of squared deviations averages <M>{r`J\sigma^2 - J\operatorname{Var}(\bar d) = (J - 1)\sigma^2(1 - \rho)`}</M>.</>, math: r`E[s^2] = \sigma^2(1 - \rho)` },
+          { do: <>Divide the two. For <M>{r`J = 100`}</M> and <M>{r`\rho = 0.1`}</M>:</>, math: r`\frac1J + \frac{\rho}{1 - \rho} = 0.01 + 0.11111 = 0.12111` },
+          { do: <>If the truth is <M>{r`\rho = 0.06`}</M>, the right multiplier would be smaller.</>, math: r`0.01 + \frac{0.06}{0.94} = 0.07383, \qquad \sqrt{\frac{0.07383}{0.12111}} \approx 0.7808` },
+          { do: <>So the statistic only has the spread 0.7808, and the cutoff lies further out than it should.</>, math: r`2\Phi\left(-\frac{1.984}{0.7808}\right) = 2\Phi(-2.541) \approx 0.011` },
+        ]}
+        check={<>With <M>{r`\rho = 0`}</M> the multiplier is <M>{r`\tfrac1J`}</M>, the usual one. The correction guesses <M>{r`\rho`}</M> as the test share, <M>{r`\tfrac{1}{10}`}</M>. If the truth is smaller, the test is careful: 1% false alarms instead of 5%. That’s the safe side.</>}
+      />
     ),
   },
   {
@@ -287,17 +271,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
         t passes <M>{String.raw`2.262/\sqrt{1.526}`}</M>.</span>,
     ],
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \frac{\text{Var}(\bar d)}{E[s^2]/10} = 10\Big(\frac{1}{10} + \frac{0.05}{0.95}\Big) = 1 + \frac{0.5}{0.95} = 1.526, \\ \frac{2.262}{\sqrt{1.526}} = \frac{2.262}{1.2354} = 1.831, \qquad P\big(|T_9| > 1.831\big) = 0.100. \end{gathered}`}</MathBlock>
-        <p>
-          A small correlation between folds is enough to double the false alarms, because nine other folds each carry it.
-          The inflation <M>{String.raw`1 + (k - 1)\rho/(1 - \rho)`}</M> grows with the number of folds.
-        </p>
-        <p>
-          <strong>Check:</strong> page 9 measured this same ratio for the tree&rsquo;s own fold scores over 2,000 training
-          sets: 1.501 at ten folds.
-        </p>
-      </>
+      <Solve
+        idea={<>Use the same formula for one run of 10 folds, with a small correlation of 0.05. The ratio tells you how much the true variance is underestimated. The t statistic is then too spread out by the root of it, so the cutoff is really closer in.</>}
+        steps={[
+          { do: <>Divide what’s true by what the plain test believes.</>, math: r`10\left(\frac{1}{10} + \frac{0.05}{0.95}\right) = 1 + 0.52632 \approx 1.526` },
+          { do: <>The statistic uses the root of the variance. So take the root.</>, math: r`\sqrt{1.52632} \approx 1.2354` },
+          { do: <>So the cutoff 2.262 acts like</>, math: r`\frac{2.262}{1.2354} \approx 1.831` },
+          { do: <>With 9 degrees of freedom, a <M>{r`t`}</M> beyond 1.831 has the chance</>, math: r`0.100` },
+        ]}
+        check={<>So a correlation of only 0.05 doubles the false alarms from 5% to 10%. The page measured the ratio for the tree’s fold scores over 2,000 training sets: 1.501, almost the same as 1.526.</>}
+      />
     ),
   },
   {
@@ -317,19 +300,16 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
         <M>{String.raw`\tfrac{k - 1}{100} + \tfrac{1}{k - 1}`}</M>.</span>,
     ],
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} g(k) = \frac{k}{100} + \frac{k}{k - 1} = \frac{1}{100} + 1 + \Big(\frac{k - 1}{100} + \frac{1}{k - 1}\Big), \\ \frac{k - 1}{100} + \frac{1}{k - 1} \ge 2\sqrt{\tfrac{1}{100}} \text{ with equality at } k - 1 = 10, \text{ so } k = 11. \end{gathered}`}</MathBlock>
-        <p>
-          Among divisors of 100: <M>{String.raw`g(5) = 1.300`}</M>, <M>{String.raw`g(10) = 1.2111`}</M>,{" "}
-          <M>{String.raw`g(20) = 1.2526`}</M>, so k = 10. Few folds waste rows on testing and pay a large{" "}
-          <M>{String.raw`1/(k-1)`}</M>; many folds leave too few repetitions to average. With a budget of B fits the best
-          k is <M>{String.raw`1 + \sqrt B`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`g(11) = 1.2100`}</M>, barely below <M>{String.raw`g(10)`}</M> and{" "}
-          <M>{String.raw`g(12) = 1.2109`}</M>: the minimum is flat.
-        </p>
-      </>
+      <Solve
+        idea={<>You can afford 100 fits. Many folds mean large training sets, but few repetitions and noisy small test folds. Few folds are the opposite. Write the squared standard error as a function of <M>{r`k`}</M>, and find its lowest point.</>}
+        steps={[
+          { do: <>The variance of a lead goes with <M>{r`k`}</M>. Multiply it by the corrected factor, with <M>{r`kr = 100`}</M>.</>, math: r`g(k) = k\left(\frac{1}{100} + \frac{1}{k - 1}\right) = \frac{k}{100} + \frac{k}{k - 1}` },
+          { do: <>Write <M>{r`\tfrac{k}{k - 1} = 1 + \tfrac{1}{k - 1}`}</M>. What still depends on <M>{r`k`}</M> is <M>{r`\tfrac{k - 1}{100} + \tfrac{1}{k - 1}`}</M>. A sum with a fixed product is smallest when both parts are equal.</>, math: r`\frac{k - 1}{100} = \frac{1}{k - 1} \quad\Rightarrow\quad (k - 1)^2 = 100 \quad\Rightarrow\quad k = 11` },
+          { do: <>11 doesn’t divide 100. Compare the neighbours that do.</>, math: r`g(5) = 1.300, \qquad g(10) = 0.1 + 1.11111 = 1.2111, \qquad g(20) = 0.2 + 1.05263 = 1.2526` },
+          { do: <>Of the numbers of folds that divide 100, the smallest variance is at</>, math: r`k = 10` },
+        ]}
+        check={<><M>{r`g(11) = 0.11 + 1.1 = 1.21`}</M>, hardly below <M>{r`g(10)`}</M>. The bottom is very flat, so the exact number of folds doesn’t matter much. That’s a good reason for the usual habit of 10 folds.</>}
+      />
     ),
   },
   {
@@ -348,19 +328,14 @@ export const CVCOMPARE_PROBLEMS: Problem[] = [
       <span key="h2">Standardise and read the upper tail of the normal curve.</span>,
     ],
     solution: (
-      <>
-        <MathBlock>{String.raw`z = \frac{1.36 - 0.22}{0.67} = \frac{1.14}{0.67} = 1.701, \qquad 1 - \Phi(1.701) = 0.0444.`}</MathBlock>
-        <p>
-          About one dataset in 23 would hand the tree a lead this large. The fitted challenger really is better on the
-          world, and McNemar&rsquo;s test was right to say so; but most of its lead came from the rows it was trained on,
-          not from the recipe. A cross-validation comparison on the same rows asks about the recipe, which is why it saw so
-          little.
-        </p>
-        <p>
-          <strong>Check:</strong> the page&rsquo;s fourth cell drew 20 such datasets; the largest lead among them was +1.0,
-          and none reached +1.36.
-        </p>
-      </>
+      <Solve
+        idea={<>Your 2,000 rows are one dataset of many that could have been drawn. For the fitted pair, the lead over such datasets has a known mean and spread. So ask how unusual your lead is: a <M>{r`z`}</M>-score.</>}
+        steps={[
+          { do: <>See how many standard deviations 1.36 lies above the average lead.</>, math: r`z = \frac{1.36 - 0.22}{0.67} = \frac{1.14}{0.67} \approx 1.701` },
+          { do: <>The share of datasets with at least such a lead.</>, math: r`1 - \Phi(1.701) \approx 0.0444` },
+        ]}
+        check={<>One in 23. The page drew 20 datasets, and the largest lead among them was 1.0. So your training rows were lucky for the tree. The fitted tree really is better here, but another training set would probably show much less. That’s the difference between testing a <strong>model</strong> and testing a <strong>recipe</strong>.</>}
+      />
     ),
   },
 ];

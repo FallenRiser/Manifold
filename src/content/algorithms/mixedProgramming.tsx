@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { GraphDraw } from "@/components/drawings";
@@ -21,10 +23,15 @@ b[1] += a
 print(sum(map(len, b)))`,
     answer: "11", verify: "11",
     solution: (
-      <>
-        <p><code>b</code> holds the list <code>a</code> twice, and one copy in the middle. <code>a += [3]</code> changes the list itself, so the first and the last item of <code>b</code> now have three elements. The copy still had two, and gets those three added: five.</p>
-        <p><strong>Check:</strong> <M>{r`3 + 5 + 3 = 11`}</M>. With <code>a = a + [3]</code> it would be a new list, and the sum <M>{r`2 + 5 + 2 = 9`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Draw the boxes. <code>b</code> is a list with three arrows. The first and the last point to the <strong>same</strong> list as <code>a</code>. The middle one, <code>a[:]</code>, is a copy of its own. And <code>a += [3]</code> changes the list itself, so everybody who points to it sees that.</>}
+        steps={[
+          { do: <>After <code>a += [3]</code>: the shared list is 1, 2, 3. The copy is still 1, 2.</> },
+          { do: <><code>b[1] += a</code> adds three items to the copy.</>, math: r`2 + 3 = 5` },
+          { do: <>Add up the three lengths.</>, math: r`3 + 5 + 3 = 11` },
+        ]}
+        check={<>With <code>a = a + [3]</code> a <strong>new</strong> list would be made, and <code>b</code> would still point to the old one: <M>{r`2 + 5 + 2 = 9`}</M>. So <code>+=</code> and <code>= … +</code> aren’t the same for lists.</>}
+      />
     ),
   },
   {
@@ -32,11 +39,14 @@ print(sum(map(len, b)))`,
     statement: <><M>{r`T(n) = 2T(n/2) + n`}</M> and <M>{r`S(n) = S(n/2) + n`}</M>, with <M>{r`T(1) = S(1) = 0`}</M>. Find <M>{r`T(64)`}</M> and <M>{r`S(64)`}</M>.</>,
     answer: r`384,\ \ 126`, verify: "384, 126",
     solution: (
-      <>
-        <p>In <M>T</M>, every level costs 64 in total: 64, then 2 · 32, then 4 · 16, and so on. There are 6 levels before you reach 1. In <M>S</M>, there&rsquo;s only one call per level, so the costs halve:</p>
-        <MathBlock>{r`T(64) = 6 \cdot 64 = 384, \qquad S(64) = 64 + 32 + 16 + 8 + 4 + 2 = 126.`}</MathBlock>
-        <p><strong>Check:</strong> that&rsquo;s <M>{r`n\log_2 n`}</M> against <M>{r`2n - 2`}</M>. One call less at each step makes the logarithm disappear.</p>
-      </>
+      <Solve
+        idea={<>Write out the levels. T makes <strong>two</strong> calls on half the size: twice as many calls, half the work each, so every level costs the same. S makes only <strong>one</strong> call: the cost halves from level to level.</>}
+        steps={[
+          { do: <>T: every level costs 64. From 64 down to 2 there are 6 levels (at size 1 it’s 0).</>, math: r`6 \cdot 64 = 384` },
+          { do: <>S has one call on each level, with half the size each time. Add up the sizes.</>, math: r`64 + 32 + 16 + 8 + 4 + 2 = 126` },
+        ]}
+        check={<>In general that’s <M>{r`n \log_2 n`}</M> against <M>{r`2n - 2`}</M>. A single call less in each step, and the logarithm is gone. That’s the difference between merge sort and quickselect.</>}
+      />
     ),
   },
   {
@@ -45,11 +55,17 @@ print(sum(map(len, b)))`,
     options: opts(<>7 people, 3 handshakes each</>, <>8 people, 3 handshakes each</>, <>6 people, 5 handshakes each</>, <>5 people, 5 handshakes each</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>Every handshake is an edge, and it counts for two people. So the sum of all the counts must be even. 7 · 3 is odd, so A fails. In D, five people would each need five <em>others</em>.</p>
-        <p>B works: put eight people in a ring, and let each shake hands with both neighbours and with the person opposite. In C, everybody shakes hands with everybody.</p>
-        <p><strong>Check:</strong> B has <M>{r`8 \cdot 3 / 2 = 12`}</M> handshakes and C has <M>{r`6 \cdot 5 / 2 = 15`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Draw the people as nodes and each handshake as an edge. Every handshake counts for <strong>two</strong> people. So the sum of all the numbers must be even. And nobody can shake hands with more people than there are others.</>}
+        choices={[
+          <>Count the hands: <M>{r`7 \cdot 3 = 21`}</M>. But every handshake uses two hands, so the number must be even. It can’t be done.</>,
+          <>24 is even. Put them in a ring: each shakes hands with both neighbours and with the person opposite.</>,
+          <>With 6 people, everybody shakes hands with all 5 others. That gives each person exactly 5 handshakes.</>,
+          <>With 5 people there are only 4 others for each. Nobody can shake hands with 5 different people.</>,
+        ]}
+        right="B, C"
+        check={<>B has <M>{r`\frac{8 \cdot 3}{2} = 12`}</M> handshakes and C has <M>{r`\frac{6 \cdot 5}{2} = 15`}</M>. For A you’d get ten and a half.</>}
+      />
     ),
   },
   {
@@ -61,10 +77,16 @@ for i, c in enumerate("mississippi"):
 print(d["s"], d["i"], len(d))`,
     answer: r`2,\ \ 6,\ \ 4`, verify: "2, 6, 4",
     solution: (
-      <>
-        <p>Follow one letter at a time. <code>s</code> stands at 2, 3, 5 and 6, so its value goes <M>{r`2 - 0 = 2`}</M>, <M>{r`3 - 2 = 1`}</M>, <M>{r`5 - 1 = 4`}</M>, <M>{r`6 - 4 = 2`}</M>. <code>i</code> stands at 1, 4, 7 and 10: 1, 3, 4, 6.</p>
-        <p><strong>Check:</strong> the keys are m, i, s and p, so four. They don&rsquo;t disturb each other, which is why you may follow them one by one.</p>
-      </>
+      <Solve
+        idea={<>Each letter has its own entry, and they don’t disturb each other. So follow <strong>one letter at a time</strong>: at each place where it stands, the new value is place minus old value (0 at the beginning).</>}
+        steps={[
+          { do: <>The places in “mississippi”.</>, why: <><RowTable cols="place 0 1 2 3 4 5 6 7 8 9 10" rows="letter m i s s i s s i p p i" /></> },
+          { do: <>The letter s stands at 2, 3, 5 and 6. Each time, take the number that’s stored so far away from the position.</>, math: r`2 - 0 = 2, \quad 3 - 2 = 1, \quad 5 - 1 = 4, \quad 6 - 4 = 2` },
+          { do: <>The letter i stands at 1, 4, 7 and 10. Do the same.</>, math: r`1 - 0 = 1, \quad 4 - 1 = 3, \quad 7 - 3 = 4, \quad 10 - 4 = 6` },
+          { do: <>The keys are m, i, s and p.</>, math: r`2 \quad 6 \quad 4` },
+        ]}
+        check={<>The order in which letters take turns doesn’t matter, only the places. Notice that <code>d.get(c, 0)</code> reads the old value <strong>before</strong> the new one is written.</>}
+      />
     ),
   },
   {
@@ -72,12 +94,13 @@ print(d["s"], d["i"], len(d))`,
     statement: <>The hand of a clock points at 12. One move turns it 5 hours forward or 3 hours back. Which hour takes the most moves to reach? And how many moves are that?</>,
     answer: r`1,\ \ 5`, verify: "1, 5",
     solution: (
-      <>
-        <p>The hours are nodes, the moves are arrows, and you want the last ring of a breadth-first search from 12:</p>
-        <MathBlock>{r`12 \;\big|\; 5, 9 \;\big|\; 10, 2, 6 \;\big|\; 3, 7, 11 \;\big|\; 8, 4 \;\big|\; 1`}</MathBlock>
-        <p>From 5 you get to 10 and 2, from 9 to 2 and 6, and so on. An hour that you&rsquo;ve seen before isn&rsquo;t written again.</p>
-        <p><strong>Check:</strong> all twelve hours appear, once each. And the order of the moves doesn&rsquo;t matter: 1 o&rsquo;clock is five times forward, <M>{r`25 = 2 \cdot 12 + 1`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The hours are nodes and the moves are arrows. “Fewest moves” is a <strong>breadth-first search</strong> from 12: ring by ring, and an hour that was seen before isn’t written again.</>}
+        steps={[
+          { do: <>Go ring by ring: from each hour that’s reached you may go on by 5 or back by 3.</>, why: <><RowTable cols="moves hours" rows="0 12 | 1 5,_9 | 2 10,_2,_6 | 3 3,_7,_11 | 4 8,_4 | 5 1" /><MathBlock tight>{r`\text{hour } 1, \qquad 5 \text{ moves}`}</MathBlock></> },
+        ]}
+        check={<>All twelve hours appear, each once: <M>{r`1 + 2 + 3 + 3 + 2 + 1 = 12`}</M>. And 1 o’clock is five times forwards: <M>{r`25 = 2 \cdot 12 + 1`}</M>.</>}
+      />
     ),
   },
   {
@@ -95,10 +118,15 @@ def g():
 print(g(), x)`,
     answer: r`6,\ \ 1`, verify: "6, 1",
     solution: (
-      <>
-        <p><code>f</code> looks for <code>x</code> where <code>f</code> was <em>written</em>, not where it&rsquo;s called. So it finds the outside one, 1. The <code>x</code> in <code>g</code> is another name, and it&rsquo;s gone when <code>g</code> returns.</p>
-        <p><strong>Check:</strong> if a call could see the names of its caller, the sum would be 10.</p>
-      </>
+      <Solve
+        idea={<>Where does a function look for a name? Where it was <strong>written</strong>, not where it’s called from. <code>f</code> was written at the top level, so it finds the outside <code>x</code>. The <code>x</code> in <code>g</code> belongs to that call of <code>g</code> alone.</>}
+        steps={[
+          { do: <><code>f()</code> gives the outside x.</>, math: r`1` },
+          { do: <>In <code>g</code>: that plus its own x.</>, math: r`1 + 5 = 6` },
+          { do: <>Outside nothing has changed.</>, math: r`6 \quad 1` },
+        ]}
+        check={<>If a call could see the names of whoever called it, the sum would be 10. Python doesn’t work that way, and that’s a good thing: you can understand a function by reading it alone.</>}
+      />
     ),
   },
   {
@@ -107,11 +135,17 @@ print(g(), x)`,
     options: opts(<>It&rsquo;s a min-heap.</>, <>Quicksort with the last item as its pivot makes <M>{r`n(n - 1)/2`}</M> comparisons.</>, <>Insertion sort makes <M>{r`n - 1`}</M> comparisons.</>, <>If you insert the numbers one by one into an empty binary search tree, its height is about <M>{r`\log_2 n`}</M>.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A: a child stands further right than its parent, so it&rsquo;s larger. B: the pivot is always the largest, and nothing is split off but the pivot itself. C: each number is compared with its left neighbour, and stays.</p>
-        <p><strong>D</strong>: each new number is larger than all the others, so it goes to the right every time. The tree is a line of height <M>{r`n - 1`}</M>.</p>
-        <p><strong>Check:</strong> &ldquo;already sorted&rdquo; is the best case for one method and the worst for another. Quicksort and a search tree without balancing suffer for the same reason.</p>
-      </>
+      <Solve
+        idea={<>“Already sorted” is a special case, good for some methods and bad for others. Go through each one and picture what it does with 1, 2, 3, …, n.</>}
+        choices={[
+          <>A child stands further right than its parent, so it’s larger.</>,
+          <>The pivot is always the largest. Nothing is split off but the pivot itself. So <M>{r`(n - 1) + (n - 2) + \cdots + 1`}</M>.</>,
+          <>Each number is compared once with its left neighbour, and stays.</>,
+          <>Each new number is larger than all others and goes to the right. The tree is a line of height <M>{r`n - 1`}</M>.</>,
+        ]}
+        right="A, B, C"
+        check={<>Quicksort and a search tree without balancing suffer for the same reason: each new number splits nothing. In fact the pivots of quicksort form exactly such a tree.</>}
+      />
     ),
   },
   {
@@ -122,12 +156,14 @@ print(g(), x)`,
     </>,
     answer: r`8,\ \ 4`, verify: "8, 4",
     solution: (
-      <>
-        <p>1, 2, 3, 4, 5, 6 is a topological order. The number of paths to a node is the sum over the nodes that point to it:</p>
-        <MathBlock>{r`1,\ 1,\ 1 + 1 = 2,\ 1 + 2 = 3,\ 2 + 3 = 5,\ 3 + 5 = 8.`}</MathBlock>
-        <p>Without the arrow from 3 to 4, node 4 has only 1 path, node 5 has <M>{r`2 + 1 = 3`}</M>, and node 6 has <M>{r`1 + 3 = 4`}</M>.</p>
-        <p><strong>Check:</strong> the paths that used this arrow: 2 ways to get to 3, times 2 ways to go on from 4. That&rsquo;s 4, and <M>{r`8 - 4 = 4`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The number of paths to a node is the <strong>sum</strong> over all nodes that point to it. Take the nodes in an order in which all arrows go forwards, here 1, 2, 3, 4, 5, 6. Then each number is ready when you need it.</>}
+        steps={[
+          { do: <>The number of paths to a node is the sum over all nodes with an arrow to it.</>, why: <><RowTable cols="node 1 2 3 4 5 6" rows="from start 1 1,_2 2,_3 3,_4 4,_5 | paths 1 1 2 3 5 8" /><MathBlock tight>{r`8`}</MathBlock></> },
+          { do: <>Without 3 → 4: node 4 has only 1, node 5 has <M>{r`2 + 1 = 3`}</M>, node 6 has <M>{r`1 + 3 = 4`}</M>.</>, math: r`4` },
+        ]}
+        check={<>The paths that used this arrow: 2 ways to get to 3, times 2 ways to go on from 4 (straight, or over 5). That’s 4, and <M>{r`8 - 4 = 4`}</M>.</>}
+      />
     ),
   },
   {
@@ -149,11 +185,15 @@ print(ways(3, 3), calls)`,
     answer: r`20,\ \ 19`, verify: "20, 19",
     technique: "count the calls by who makes them",
     solution: (
-      <>
-        <p>The table is Pascal&rsquo;s triangle on its side: 2, 3, 4 in the first row, 3, 6, 10 in the second and 4, 10, 20 in the third.</p>
-        <p>The line with two calls runs once for each pair with both numbers from 1 to 3, because then the result is stored. That&rsquo;s 9 times, and 18 calls. The first call comes from <code>print</code>: 19.</p>
-        <p><strong>Check:</strong> without <code>seen</code>, each of the 20 ways would be counted on its own: 39 calls.</p>
-      </>
+      <Solve
+        idea={<><code>ways(r, c)</code> is “from above plus from the left”, with 1 at the edges: Pascal’s triangle on its side. <code>seen</code> stores each result, so each pair is worked out <strong>only once</strong>. For the calls, count how often the line with two calls runs.</>}
+        steps={[
+          { do: <>Fill in the table: each cell is the sum of the one above and the one on the left.</>, why: <><RowTable cols="r/c 0 1 2 3" rows="0 1 1 1 1 | 1 1 2 3 4 | 2 1 3 6 10 | 3 1 4 10 20" /><MathBlock tight>{r`20`}</MathBlock></> },
+          { do: <>The line with two calls runs once for each pair with both numbers from 1 to 3.</>, math: r`9 \cdot 2 = 18` },
+          { do: <>And the first call, from <code>print</code>.</>, math: r`18 + 1 = 19` },
+        ]}
+        check={<>Without <code>seen</code> there’d be 39 calls: 20 ways are counted one by one at the edges, and 19 additions join them. For <code>ways(15, 15)</code> it’s 451 calls against more than 300 million.</>}
+      />
     ),
   },
   {
@@ -161,10 +201,15 @@ print(ways(3, 3), calls)`,
     statement: <>The numbers 1 to 6 are pushed on a stack, in that order. Three of them are popped, and each goes straight into a queue. Then everything in the queue is taken out and pushed back on the stack. What&rsquo;s on the stack now, from bottom to top?</>,
     answer: r`1,\ 2,\ 3,\ 6,\ 5,\ 4`, verify: "1, 2, 3, 6, 5, 4",
     solution: (
-      <>
-        <p>The stack gives 6, 5, 4. The queue keeps this order, so 6 goes back first, and 4 ends on top.</p>
-        <p><strong>Check:</strong> a stack turns an order round and a queue doesn&rsquo;t. One turn, so the top three are reversed. With a second stack in the place of the queue, nothing would have changed.</p>
-      </>
+      <Solve
+        idea={<>A <strong>stack</strong> gives back the last thing first. A <strong>queue</strong> gives back the first thing first. So taking out reverses, and passing through the queue doesn’t.</>}
+        steps={[
+          { do: <>Popped: 6, 5, 4. On the stack are 1, 2, 3.</> },
+          { do: <>Through the queue: still 6, 5, 4.</> },
+          { do: <>Pushed back in this order.</>, math: r`1, \ 2, \ 3, \ 6, \ 5, \ 4` },
+        ]}
+        check={<>One reversal, so the top three stand the other way round. With a second <strong>stack</strong> in place of the queue there’d be two reversals, and nothing would have changed.</>}
+      />
     ),
   },
   {
@@ -172,12 +217,14 @@ print(ways(3, 3), calls)`,
     statement: <>One of 1,000 boxes holds the prize. How many yes-or-no questions do you need to be sure to find it? And how many, if every question may have <em>three</em> possible answers?</>,
     answer: r`10,\ \ 7`, verify: "10, 7",
     solution: (
-      <>
-        <p>With <M>k</M> questions there are at most <M>{r`2^k`}</M> different lists of answers, and each box needs its own.</p>
-        <MathBlock>{r`2^9 = 512 < 1000 \le 1024 = 2^{10}, \qquad 3^6 = 729 < 1000 \le 2187 = 3^7.`}</MathBlock>
-        <p>You get there by cutting the boxes that are left into two or three parts, as equal as possible.</p>
-        <p><strong>Check:</strong> three answers are better than two, but not by much: <M>{r`\log_3 n`}</M> is <M>{r`\log_2 n`}</M> divided by 1.58.</p>
-      </>
+      <Solve
+        idea={<>Each list of answers can point to at most <strong>one</strong> box. With <M>{r`k`}</M> yes-or-no questions there are <M>{r`2^k`}</M> lists. So you need <M>{r`2^k \ge 1000`}</M>. With three answers it’s <M>{r`3^k`}</M>. And you get there by cutting what’s left into equal parts.</>}
+        steps={[
+          { do: <>With two answers, each question can at best halve what’s possible.</>, math: r`2^9 = 512 < 1000 \le 1024 = 2^{10} \quad\Rightarrow\quad 10` },
+          { do: <>With three answers, each question can at best leave a third.</>, math: r`3^6 = 729 < 1000 \le 2187 = 3^7 \quad\Rightarrow\quad 7` },
+        ]}
+        check={<>Three answers are better, but not by much: <M>{r`\log_2 3 \approx 1.58`}</M>, and <M>{r`10/1.58 \approx 6.3`}</M>, rounded up to 7.</>}
+      />
     ),
   },
   {
@@ -202,10 +249,15 @@ p = Rising().push(3).push(1).push(4).push(1).push(5).push(9).push(2)
 print(p.pop() + p.pop(), len(p.v))`,
     answer: r`14,\ \ 2`, verify: "14, 2",
     solution: (
-      <>
-        <p>A <code>Rising</code> only takes a number that isn&rsquo;t smaller than the one on top. So 3, 4, 5 and 9 stay, and 1, 1 and 2 are ignored. The two pops give <M>{r`9 + 5 = 14`}</M>, and 3 and 4 are left.</p>
-        <p><strong>Check:</strong> the long line works because every <code>push</code> returns <code>self</code>, also when it did nothing. <code>pop</code> isn&rsquo;t defined in <code>Rising</code>, so Python takes the one from <code>Pile</code>.</p>
-      </>
+      <Solve
+        idea={<><code>Rising</code> inherits from <code>Pile</code> and changes only <code>push</code>: a number is taken only if it isn’t smaller than the one on top. Every <code>push</code> returns <code>self</code>, so the calls can be chained in one line. <code>pop</code> comes from <code>Pile</code>.</>}
+        steps={[
+          { do: <>Push 3, 1, 4, 1, 5, 9, 2 one after the other.</>, why: <><RowTable cols="number top taken" rows="3 none yes | 1 3 no | 4 3 yes | 1 4 no | 5 4 yes | 9 5 yes | 2 9 no" /><MathBlock tight>{r`3, \ 4, \ 5, \ 9`}</MathBlock></> },
+          { do: <>Two pops give the two largest numbers.</>, math: r`9 + 5 = 14` },
+          { do: <>What’s left on the pile is 3 and 4. So its length is</>, math: r`3, 4 \quad\Rightarrow\quad 2` },
+        ]}
+        check={<>The long line only works because <code>push</code> returns <code>self</code> <strong>also</strong> when it did nothing. If that line stood inside the <code>if</code>, the second push would give <code>None</code>, and the third would fail.</>}
+      />
     ),
   },
   {
@@ -214,11 +266,17 @@ print(p.pop() + p.pop(), len(p.v))`,
     options: opts(<>every road has length 1</>, <>every road has length 3</>, <>the lengths are 1, 2 and 5, all mixed up</>, <>every length is 1 or 2, and each road of length 2 is first replaced by two roads of length 1, with a new place in the middle</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Breadth-first search finds the way with the fewest edges. That&rsquo;s the shortest one if all edges are equally long. In B, multiply the number of edges by 3. In D, you&rsquo;ve made them equal.</p>
-        <p><strong>C</strong>: one road of length 5 would be preferred to two roads of length 1.</p>
-        <p><strong>Check:</strong> the trick in D also works for larger whole lengths, but the graph grows. With a road of length 1,000 you&rsquo;d get 999 new places, and then Dijkstra&rsquo;s method is better.</p>
-      </>
+      <Solve
+        idea={<>Breadth-first search finds the way with the fewest <strong>edges</strong>. That’s the shortest way if all edges are equally long. If they aren’t, ask whether you can make them equal.</>}
+        choices={[
+          <>Breadth-first search finds the way with the fewest roads. If every road has length 1, the length of a way <strong>is</strong> the number of its roads. So that way is also the shortest.</>,
+          <>If every road has length 3, the way with the fewest roads is again the shortest. At the end, multiply the number of roads by 3.</>,
+          <>It would prefer one road of length 5 to two of length 1.</>,
+          <>Now all roads have length 1. The new places in the middle do no harm.</>,
+        ]}
+        right="A, B, D"
+        check={<>The trick in D works for larger whole lengths too, but the graph grows. With a road of length 1,000 you’d get 999 new places, and then Dijkstra’s method is better.</>}
+      />
     ),
   },
   {
@@ -229,11 +287,16 @@ a, b = v[::2], v[1::2]
 print(max(a), min(b), sum(a[::-1][:2]), len(v[-10:3]))`,
     answer: r`4,\ \ 7,\ \ 4,\ \ 3`, verify: "4, 7, 4, 3",
     solution: (
-      <>
-        <p><code>a</code> is <code>[4, 1, 3]</code> and <code>b</code> is <code>[8, 9, 7]</code>. Backwards, <code>a</code> starts with 3 and 1, which makes 4.</p>
-        <p>In a slice, a place that doesn&rsquo;t exist is no error: −10 is before the start, so the slice begins at the start and holds places 0, 1 and 2.</p>
-        <p><strong>Check:</strong> <code>v[-10]</code> alone would stop with an error. Slices are forgiving, single places aren&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>Slices again: <code>v[::2]</code> takes every second from place 0, <code>v[1::2]</code> every second from place 1. A slice may reach beyond the ends: it simply takes what’s there.</>}
+        steps={[
+          { do: <><code>v[::2]</code> takes the places 0, 2 and 4, and <code>v[1::2]</code> takes the places 1, 3 and 5.</>, math: r`a = [4, 1, 3], \qquad b = [8, 9, 7]` },
+          { do: <>The largest of a, the smallest of b.</>, math: r`4, \qquad 7` },
+          { do: <>a backwards is 3, 1, 4. The first two.</>, math: r`3 + 1 = 4` },
+          { do: <><code>v[-10:3]</code>: −10 lies before the start, so it begins at the start. Places 0, 1, 2.</>, math: r`3` },
+        ]}
+        check={<><code>v[-10]</code> alone would stop with an error. Slices are forgiving, single places aren’t.</>}
+      />
     ),
   },
   {
@@ -241,11 +304,15 @@ print(max(a), min(b), sum(a[::-1][:2]), len(v[-10:3]))`,
     statement: <>The keys 10, 22, 31, 4, 15, 28, 17, 88 and 59 go into a table with 7 slots and <M>{r`h(k) = k \bmod 7`}</M>. Keys with the same slot form a chain. How long is the longest chain? And how many keys do you compare on average in a search for a key that isn&rsquo;t in the table, if all 7 slots are equally likely? (A fraction is fine.)</>,
     answer: r`4,\ \ \tfrac97`, verify: "4, 9/7",
     solution: (
-      <>
-        <p>The slots are 3, 1, 3, 4, 1, 0, 3, 4 and 3. So the chain in slot 3 has four keys: 10, 31, 17 and 59.</p>
-        <p>A search that finds nothing goes through one whole chain. Together, the chains hold 9 keys, so the average over the 7 slots is <M>{r`\tfrac97`}</M>.</p>
-        <p><strong>Check:</strong> this average is the load factor, however unevenly the keys are spread. What an uneven spread makes worse is the longest chain, and the search for keys that are there.</p>
-      </>
+      <Solve
+        idea={<>Work out the slot of each key, the remainder by 7, and collect them. A search for something that isn’t there goes through <strong>one whole chain</strong>. So the average is the average length of a chain.</>}
+        steps={[
+          { do: <>For each key, take the remainder when it’s divided by 7. That’s its slot.</>, why: <><RowTable cols="key 10 22 31 4 15 28 17 88 59" rows="slot 3 1 3 4 1 0 3 4 3" /></> },
+          { do: <>Slot 3 has 10, 31, 17 and 59.</>, math: r`4` },
+          { do: <>For a key that isn’t there, you compare with its whole chain. On average that’s 9 keys shared among 7 chains.</>, math: r`\frac97` },
+        ]}
+        check={<>The chains have the lengths 1, 2, 0, 4, 2, 0, 0, together 9. That average is just the load factor, however unevenly the keys are spread. What an uneven spread makes worse is the longest chain.</>}
+      />
     ),
   },
   {
@@ -254,11 +321,17 @@ print(max(a), min(b), sum(a[::-1][:2]), len(v[-10:3]))`,
     options: opts(<code>[1, 2, 3][3]</code>, <code>[1, 2, 3][3:]</code>, <code>{`{"a": 1}["b"]`}</code>, <code>{`"3" * 2`}</code>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: the places are 0, 1 and 2, so 3 gives an <code>IndexError</code>. C: there&rsquo;s no key &ldquo;b&rdquo;, so you get a <code>KeyError</code>.</p>
-        <p><strong>B</strong> is an empty list, because a slice may start beyond the end. <strong>D</strong> repeats the text: <code>&quot;33&quot;</code>.</p>
-        <p><strong>Check:</strong> to look up something that may be missing, use <code>.get(&quot;b&quot;)</code> for a dictionary. It gives <code>None</code>, not an error.</p>
-      </>
+      <Solve
+        idea={<>Taking a <strong>single</strong> place or key that doesn’t exist is an error. A slice, on the other hand, gives whatever is there, perhaps nothing.</>}
+        choices={[
+          <>The list has three items, at the places 0, 1 and 2. There’s no place 3, so asking for it is an <code>IndexError</code>.</>,
+          <>A slice may begin right at the end of the list. There’s nothing left to take, so you get an empty list and no error.</>,
+          <>The dictionary has only the key “a”. Square brackets with a key that isn’t there stop with a <code>KeyError</code>. To avoid that, you’d write <code>{".get(\"b\")"}</code>.</>,
+          <>A text times 2 is written twice, so you get <code>{"\"33\""}</code>. That’s perhaps not what you wanted, but it’s no error.</>,
+        ]}
+        right="A, C"
+        check={<>To look up something that may be missing, use <code>{".get(\"b\")"}</code> for a dictionary. It gives <code>None</code> in place of an error.</>}
+      />
     ),
   },
   {
@@ -272,12 +345,13 @@ print(max(a), min(b), sum(a[::-1][:2]), len(v[-10:3]))`,
 print(f(12))`,
     answer: "12", verify: "12",
     solution: (
-      <>
-        <p>Don&rsquo;t start at 12. Write down the values from below, and each needs only two that you already have:</p>
-        <MathBlock>{r`\begin{array}{c|cccccccc} n & 1 & 2 & 3 & 4 & 6 & 8 & 10 & 12 \\ \hline f(n) & 1 & 2 & 2 & 3 & 5 & 7 & 9 & 12 \end{array}`}</MathBlock>
-        <p>The last one is <M>{r`f(4) + f(10) = 3 + 9`}</M>.</p>
-        <p><strong>Check:</strong> from 12, taking away 2 leads through the even numbers, and dividing by 3 lands at 4 or below. So eight values are enough, and 5, 7, 9 and 11 never come up.</p>
-      </>
+      <Solve
+        idea={<>Don’t start at 12 and draw a tree. Write a table from <strong>below</strong>: each value needs only two that you have already. First find out which values are needed at all.</>}
+        steps={[
+          { do: <>From 12: <code>12 // 3 = 4</code> and 10. From 10: 3 and 8. From 8: 2 and 6. From 6: 2 and 4. From 4: 1 and 2. From 3: 1 and 1.</>, why: <><RowTable cols="n 1 2 3 4 6 8 10 12" rows="f 1 2 2 3 5 7 9 12" /><M>{r`f(3) = 1 + 1`}</M>, <M>{r`f(4) = 1 + 2`}</M>, <M>{r`f(6) = 2 + 3`}</M>, <M>{r`f(8) = 2 + 5`}</M>, <M>{r`f(10) = 2 + 7`}</M>, <M>{r`f(12) = 3 + 9`}</M>.<MathBlock tight>{r`12`}</MathBlock></> },
+        ]}
+        check={<>The values for 5, 7, 9 and 11 never come up. That the answer is 12 again is an accident: <M>{r`f(10)`}</M> is 9.</>}
+      />
     ),
   },
   {
@@ -287,11 +361,14 @@ print(f(12))`,
     answer: r`63,\ \ 5`, verify: "63, 5",
     technique: "ask who could have beaten the one you look for",
     solution: (
-      <>
-        <p>63 players must lose, one per game: 63 games.</p>
-        <p>The second strongest can only have lost against the strongest. In a tournament with 6 rounds, the winner played 6 games, so there are 6 candidates. To find the best of 6 takes 5 more games.</p>
-        <p><strong>Check:</strong> if you started again with the other 63, you&rsquo;d need 62 games. The first tournament already knows most of the answer, and that&rsquo;s also the idea of merge sort: never throw away a comparison.</p>
-      </>
+      <Solve
+        idea={<>To find the strongest, everybody else must <strong>lose</strong> once. Each game makes one loser. For the second strongest: whom can they have lost to? Only to the strongest. So look at those who lost against the winner.</>}
+        steps={[
+          { do: <>Everybody except the winner loses exactly once. And each game has exactly one loser.</>, math: r`63` },
+          { do: <>The winner played 6 games (<M>{r`2^6 = 64`}</M>), so there are 6 candidates. To find the best of six takes</>, math: r`5 \text{ more games}` },
+        ]}
+        check={<>Starting again with the other 63 would take 62 games. The first tournament already knows most of the answer. That’s also the idea of merge sort: never throw away a comparison.</>}
+      />
     ),
   },
   {
@@ -308,10 +385,14 @@ for _ in range(7):
 print(*seen[-3:], sum(seen))`,
     answer: r`1,\ \ 3,\ \ 2,\ \ 14`, verify: "1, 3, 2, 14",
     solution: (
-      <>
-        <p>After the fourth line the three nodes form a ring: from <code>b</code> to <code>a</code>, from there to <code>c</code>, and back to <code>b</code>. So the values are 2, 1, 3, 2, 1, 3, 2.</p>
-        <p><strong>Check:</strong> two full rounds make <M>{r`2 \cdot 6 = 12`}</M>, plus the last 2. A loop that waits for <code>None</code> would never end here.</p>
-      </>
+      <Solve
+        idea={<>Each node is a list: a value, and the next node. The fourth line closes the chain to a <strong>ring</strong>: b points to a, a to c, c to b. The loop walks 7 steps and collects the values.</>}
+        steps={[
+          { do: <>From b: the values repeat after three.</>, math: r`2, \ 1, \ 3, \ 2, \ 1, \ 3, \ 2` },
+          { do: <>The last three, and the sum.</>, math: r`1 \quad 3 \quad 2, \qquad 14` },
+        ]}
+        check={<>Two full rounds make <M>{r`2 \cdot 6 = 12`}</M>, plus the last 2. A loop that waits for <code>None</code> would never end here.</>}
+      />
     ),
   },
   {
@@ -320,11 +401,17 @@ print(*seen[-3:], sum(seen))`,
     options: opts(<>Depth-first search finds an arrow to a node that has started and hasn&rsquo;t finished.</>, <>Depth-first search finds an arrow to a node that has finished.</>, <>Every node has at least one arrow going out.</>, <>There are more than <M>n</M> arrows.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: the node is still open, so you came here from it, and the arrow closes the circle. C: follow the arrows. You never get stuck, and after <M>n</M> steps you must have met some node twice.</p>
-        <p><strong>B</strong>: that&rsquo;s a forward or a cross edge. It happens in 1→2, 1→3, 2→3. <strong>D</strong>: four nodes in a row, with an arrow from each to all later ones, have 6 arrows and no cycle.</p>
-        <p><strong>Check:</strong> in an <em>undirected</em> graph D would be a proof, already with <M>n</M> edges. A graph without cycles has at most <M>{r`n - 1`}</M> of them.</p>
-      </>
+      <Solve
+        idea={<>A cycle means: you can walk in a circle along the arrows. What proves that for sure? For the two that don’t, look for a small graph <strong>without</strong> a cycle in which the observation holds as well.</>}
+        choices={[
+          <>The node is still open, so you came here from it. The arrow closes the circle.</>,
+          <>That’s a forward or a cross edge. It happens in 1→2, 1→3, 2→3, where there’s no cycle.</>,
+          <>Follow the arrows: you never get stuck. After <M>{r`n`}</M> steps you must have met some node twice.</>,
+          <>Four nodes in a row, each with arrows to all later ones, have 6 arrows and no cycle.</>,
+        ]}
+        right="A, C"
+        check={<>In an <strong>undirected</strong> graph D would be a proof, already with <M>{r`n`}</M> edges, because a graph without cycles has at most <M>{r`n - 1`}</M>.</>}
+      />
     ),
   },
   {
@@ -344,10 +431,13 @@ def f(t, left=False):
 print(f(t))`,
     answer: "6", verify: "6",
     solution: (
-      <>
-        <p>The function goes through the whole tree and adds up the leaves that hang on the <em>left</em> of their parent. That&rsquo;s 5, below 2, and 1, below 7. The leaf 4 hangs on the right of 9.</p>
-        <p><strong>Check:</strong> <code>f(b)</code> uses the default <code>left=False</code>, so right children count nothing themselves. But their own left leaves still do, such as the 1.</p>
-      </>
+      <Solve
+        idea={<>Read the function: an empty place counts 0. A leaf counts its value only if <code>left</code> is True. Otherwise go on: the left child is called with <code>True</code>, the right one without anything, so with the default <code>False</code>. So it adds up the leaves that are <strong>left</strong> children.</>}
+        steps={[
+          { do: <>The tree: 6 has 2 and 9. 2 has 5 and 7. 7 has 1 on the left. 9 has 4 on the right.</>, why: <><RowTable cols="leaf 5 1 4" rows="is_a left_child left_child right_child | counts 5 1 0" /><MathBlock tight>{r`5 + 1 = 6`}</MathBlock></> },
+        ]}
+        check={<>A right child counts nothing itself, but its own left leaves do, such as the 1 below 7. So don’t skip the right branches.</>}
+      />
     ),
   },
   {
@@ -356,11 +446,17 @@ print(f(t))`,
     options: opts(<>selection sort, which looks for the smallest number that&rsquo;s left</>, <>insertion sort, which puts the next number in its place among the ones before it</>, <>bubble sort, which carries large numbers to the right</>, <>taking the smallest number out of a min-heap, and writing it down</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A and D find the smallest, then the second smallest, and so on. After <M>k</M> rounds of bubble sort, the <M>k</M> largest stand at the right end.</p>
-        <p><strong>B</strong>: the first <M>{r`k + 1`}</M> numbers are in order among themselves. But if the smallest of all stands at the very end, every one of them still has to move.</p>
-        <p><strong>Check:</strong> so if you only need the ten smallest of a million numbers, stop A or D after ten rounds. Insertion sort can&rsquo;t offer that.</p>
-      </>
+      <Solve
+        idea={<>Ask for each method: what’s <strong>certain</strong> after <M>{r`k`}</M> rounds? “In order among themselves” isn’t the same as “in the final place”. Final means that nothing later can push it away.</>}
+        choices={[
+          <>It finds the smallest, then the second smallest, and so on.</>,
+          <>The first ones are sorted among themselves. But if the smallest of all stands at the very end, every one of them still has to move.</>,
+          <>After each round the largest of the rest stands at the right end.</>,
+          <>The heap gives the smallest number, then the smallest of the rest, and so on. So the numbers come out in order. That’s heap sort, and each takes <M>{r`\log n`}</M> steps.</>,
+        ]}
+        right="A, C, D"
+        check={<>So if you only need the ten smallest of a million numbers, stop A or D after ten rounds. Insertion sort can’t offer that.</>}
+      />
     ),
   },
   {
@@ -371,11 +467,14 @@ print(f(t))`,
     answer: "729", verify: "729",
     technique: "decide bit by bit, and multiply",
     solution: (
-      <>
-        <p><code>a &amp; b</code> is 0 if no place has a 1 in both. So at each place, three of the four pairs are allowed: 0 and 0, 0 and 1, 1 and 0. The six places don&rsquo;t influence each other:</p>
-        <MathBlock>{r`3^6 = 729.`}</MathBlock>
-        <p><strong>Check:</strong> with two bits, count by hand. For <code>a</code> = 0, 1, 2, 3 there are 4, 2, 2 and 1 fitting <code>b</code>, together <M>{r`9 = 3^2`}</M>.</p>
-      </>
+      <Solve
+        idea={<><code>{"a & b"}</code> is 0 if there’s <strong>no place</strong> in the binary numbers where both have a 1. So look at one place at a time. The six places don’t influence each other, so multiply.</>}
+        steps={[
+          { do: <>At one place there are four pairs, and only (1, 1) is forbidden.</>, math: r`3` },
+          { do: <>Six places, since <M>{r`64 = 2^6`}</M>.</>, math: r`3^6 = 729` },
+        ]}
+        check={<>With two bits by hand: for a = 0, 1, 2, 3 there are 4, 2, 2 and 1 fitting b, together <M>{r`9 = 3^2`}</M>. The program counts 4,096 pairs one by one, and you only needed one place.</>}
+      />
     ),
   },
   {
@@ -385,11 +484,14 @@ print(f(t))`,
     answer: r`2100,\ \ 99`, verify: "2100, 99",
     technique: "count pairs across the cut",
     solution: (
-      <>
-        <p>It&rsquo;s a tree, so every cable is a bridge. A pair is separated if one office is on either side: <M>{r`30 \cdot 70 = 2100`}</M>.</p>
-        <p>For a split into <M>k</M> and <M>{r`100 - k`}</M>, the product <M>{r`k(100 - k)`}</M> is smallest at the ends, for <M>{r`k = 1`}</M>: 99. Every tree has a leaf, so there always is such a cable.</p>
-        <p><strong>Check:</strong> count the pairs that are left: <M>{r`\binom{30}2 + \binom{70}2 = 435 + 2415 = 2850`}</M>, and <M>{r`\binom{100}2 = 4950 = 2850 + 2100`}</M>.</p>
-      </>
+      <Solve
+        idea={<>100 offices, 99 cables, all connected: that’s a <strong>tree</strong>. So every cable is a bridge. If it breaks, a pair is separated exactly if one office is on each side. So multiply the two sizes.</>}
+        steps={[
+          { do: <>A split into 30 and 70 separates each of the 30 from each of the 70.</>, math: r`30 \cdot 70 = 2100` },
+          { do: <>The product <M>{r`k(100 - k)`}</M> is smallest at the ends.</>, math: r`1 \cdot 99 = 99`, why: <>Every tree has a leaf, so there’s always such a cable.</> },
+        ]}
+        check={<>Count the pairs that are still connected: <M>{r`\binom{30}{2} + \binom{70}{2} = 435 + 2415 = 2850`}</M>. All pairs: <M>{r`\binom{100}{2} = 4950`}</M>. And <M>{r`4950 - 2850 = 2100`}</M>.</>}
+      />
     ),
   },
   {
@@ -399,12 +501,16 @@ print(f(t))`,
     answer: "80", verify: "80",
     technique: "fix the root, then shuffle the two sides together",
     solution: (
-      <>
-        <p>4 must be first. Among 1, 2, 3, the 2 must come before the other two: 2 orders. The same holds for 5, 6, 7 with 6 in front.</p>
-        <p>Then mix the two sides. Of the 6 places that are left, choose 3 for the small keys: <M>{r`\binom63 = 20`}</M>.</p>
-        <MathBlock>{r`20 \cdot 2 \cdot 2 = 80.`}</MathBlock>
-        <p><strong>Check:</strong> that&rsquo;s 1.6% of all orders. The tree is seldom perfect, but for a random order it&rsquo;s seldom terrible either: only 64 orders give a line.</p>
-      </>
+      <Solve
+        idea={<>Seven keys with height 2: every level must be full. So the tree is fixed: 4 on top, 2 and 6 below, then 1, 3, 5, 7. Now count the orders in which every parent comes <strong>before</strong> its children.</>}
+        steps={[
+          { do: <>The 4 has to come first, because it’s the root. That leaves no choice.</> },
+          { do: <>On the left 2 comes before 1 and 3: 2 orders. On the right 6 comes before 5 and 7: 2 orders.</> },
+          { do: <>Mix the two sides: choose 3 of the 6 places for the small keys.</>, math: r`\binom63 = 20` },
+          { do: <>The choices don’t depend on each other, so multiply.</>, math: r`20 \cdot 2 \cdot 2 = 80` },
+        ]}
+        check={<>That’s 1.6% of all orders. So a random tree is seldom perfect. But it’s seldom terrible either: only <M>{r`2^6 = 64`}</M> orders give a line.</>}
+      />
     ),
   },
 ];

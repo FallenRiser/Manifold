@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -11,11 +13,15 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>A column runs from 5 to 45. You cut it into 4 bins of equal width. How wide is each bin? And in which bin, counted from the left, does the value 27 land?</>,
     answer: r`10,\ \ 3`, verify: "10, 3",
     solution: (
-      <>
-        <MathBlock>{r`\frac{45 - 5}4 = 10, \qquad \text{edges } 5,\ 15,\ 25,\ 35,\ 45.`}</MathBlock>
-        <p>27 lies between 25 and 35, so in the third bin.</p>
-        <p><strong>Check:</strong> <M>{r`(27 - 5)/10 = 2.2`}</M>. Two whole bins lie to its left. The number of rows never appeared: equal width only looks at the two ends.</p>
-      </>
+      <Solve
+        idea={<><strong>Equal width</strong> means: cut the range from the smallest to the largest value into pieces of the same length. Only the two ends matter, not how many rows there are.</>}
+        steps={[
+          { do: <>Divide the range from the smallest to the largest value into 4 equal parts.</>, math: r`\frac{45 - 5}{4} = 10` },
+          { do: <>Start at the smallest value and go up by 10 each time.</>, math: r`5, \quad 15, \quad 25, \quad 35, \quad 45` },
+          { do: <>27 lies between 25 and 35.</>, math: r`\text{bin } 3` },
+        ]}
+        check={<>Without the edges: <M>{r`(27 - 5)/10 = 2.2`}</M>. So two whole bins lie to the left of 27, and it’s in the third.</>}
+      />
     ),
   },
   {
@@ -23,11 +29,16 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>The values 1, 2, 6, 8, 9, 10, 12, 15, 18, 20, 26, 29 go into 4 bins of equal depth. What&rsquo;s the mean of the second bin? If you smooth by the nearer boundary instead, what does 26 become?</>,
     answer: r`9,\ \ 29`, verify: "9, 29",
     solution: (
-      <>
-        <p>12 rows in 4 bins, so 3 in each: (1, 2, 6), (8, 9, 10), (12, 15, 18), (20, 26, 29). The second one has the mean 9.</p>
-        <p>26 is in the last bin, between the boundaries 20 and 29. It&rsquo;s 6 away from the first and 3 from the second, so it becomes 29.</p>
-        <p><strong>Check:</strong> equal depth only counts rows. So sort first, always. The bins would be wrong if the column came unsorted.</p>
-      </>
+      <Solve
+        idea={<><strong>Equal depth</strong> means: the same <strong>number</strong> of rows in each bin. So sort first and count. <strong>Smoothing</strong> then replaces the values in a bin: by its mean, or each value by the nearer end of the bin.</>}
+        steps={[
+          { do: <>12 rows in 4 bins, so 3 in each.</>, why: <><RowTable cols="bin values" rows="1 1,_2,_6 | 2 8,_9,_10 | 3 12,_15,_18 | 4 20,_26,_29" /></> },
+          { do: <>The second bin holds 8, 9 and 10. Take their mean.</>, math: r`\frac{8 + 9 + 10}{3} = 9` },
+          { do: <>26 is in the last bin, between 20 and 29. Compare the distances.</>, math: r`26 - 20 = 6, \qquad 29 - 26 = 3` },
+          { do: <>It goes to the nearer one.</>, math: r`29` },
+        ]}
+        check={<>Always sort first. If the column had come unsorted and you’d just cut it into threes, the bins would mean nothing.</>}
+      />
     ),
   },
   {
@@ -36,12 +47,17 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     options: opts(<>run-length coding</>, <>rounding prices to whole euros</>, <>replacing city names by numbers, and keeping the list of names</>, <>keeping 3 of 8 principal components</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A and C only write the same thing in another way. &ldquo;5 times A&rdquo; is AAAAA again, and the list turns each number back into its city.</p>
-        <p><strong>B</strong>: 19.80 and 20.30 both become 20. Nobody can tell afterwards which one it was.</p>
-        <p><strong>D</strong>: what the other five components held is gone. (Unless it was exactly 0.)</p>
-        <p><strong>Check:</strong> the test is always the same. Can two different columns end in the same result? Then it&rsquo;s lossy.</p>
-      </>
+      <Solve
+        idea={<><strong>Lossless</strong> means: you can get the original back exactly. <strong>Lossy</strong> means: something is gone for good. The test: can two <strong>different</strong> columns end in the same result? If so, nobody can tell afterwards which one it was.</>}
+        choices={[
+          <>Run-length coding writes “5 times A” in place of AAAAA. From that you can write down the five letters again exactly. Nothing is lost.</>,
+          <>19.80 and 20.30 both become 20. From the 20 nobody can tell which it was, so something is lost.</>,
+          <>The list says which number stands for which city. So every number can be turned back into its name, and nothing is lost.</>,
+          <>What the other five components held is gone. (Unless it was exactly 0.) Lossy.</>,
+        ]}
+        right="A, C"
+        check={<>Lossy isn’t bad. Rounded prices may be good enough and take far less space. But you have to decide that on purpose, because there’s no way back.</>}
+      />
     ),
   },
   {
@@ -49,11 +65,14 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>A column of 15 letters reads <code>AAAABBBCCCCCCAA</code>. In run-length code, each run is stored as one byte for the letter and one for its length. How many bytes is that? How many would it be for the 15 letters <code>ABABABABABABABA</code>?</>,
     answer: r`8,\ \ 30`, verify: "8, 30",
     solution: (
-      <>
-        <p>The runs are 4 A, 3 B, 6 C and 2 A. Four runs take 8 bytes instead of 15.</p>
-        <p>In the second column every letter is a run of its own. 15 runs take 30 bytes, twice as much as before.</p>
-        <p><strong>Check:</strong> the A comes back at the end, and that&rsquo;s a new run. Run-length code pays off for sorted columns, and it can hurt for mixed ones.</p>
-      </>
+      <Solve
+        idea={<>A <strong>run</strong> is a stretch of equal letters. Run-length code stores each run as (letter, length), so 2 bytes, however long the run is. Count the runs, not the letters.</>}
+        steps={[
+          { do: <>The runs of the first column.</>, why: <><RowTable cols="run letter length" rows="1 A 4 | 2 B 3 | 3 C 6 | 4 A 2" /><MathBlock tight>{r`4 \cdot 2 = 8 \text{ bytes}`}</MathBlock></> },
+          { do: <>In the second column every letter differs from the one before. 15 runs.</>, math: r`15 \cdot 2 = 30 \text{ bytes}` },
+        ]}
+        check={<>The A comes back at the end of the first column, and that’s a <strong>new</strong> run. Without any code the columns take 15 bytes each. So the code saves almost half in one case and doubles the space in the other. It’s made for sorted columns.</>}
+      />
     ),
   },
   {
@@ -62,11 +81,17 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     options: opts(<>From a list of 1,000 names you take every 20th, with a random start. That&rsquo;s a systematic sample.</>, <>You pick 4 of 30 villages at random and ask every household there. That&rsquo;s a stratified sample.</>, <>You pick 10 people at random from each age group. That&rsquo;s a stratified sample.</>, <>You draw 50 names and put each one back before the next draw. The same person can appear twice.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: a fixed step through a list. C: some from <em>every</em> group. D: that&rsquo;s what drawing with replacement means.</p>
-        <p><strong>B</strong> takes <em>all</em> from <em>some</em> groups. That&rsquo;s a cluster sample.</p>
-        <p><strong>Check:</strong> ask whether each group is present. Stratified: yes, always. Cluster: most of them are missing.</p>
-      </>
+      <Solve
+        idea={<>Four ways to draw a sample. <strong>Systematic</strong>: every so-many-th from a list. <strong>Stratified</strong>: some from <strong>every</strong> group. <strong>Cluster</strong>: <strong>everybody</strong> from some groups. <strong>With replacement</strong>: put back, so repeats are possible.</>}
+        choices={[
+          <>A fixed step through a list, with a random start. Systematic.</>,
+          <>Everybody from 4 of the 30 villages. That’s a cluster sample, not a stratified one.</>,
+          <>The people are first divided into groups, here by age, and then some are drawn from <strong>each</strong> group. That’s what a stratified sample is.</>,
+          <>“With replacement” means that each name goes back into the pot before the next draw. So the same person can be drawn again.</>,
+        ]}
+        right="A, C, D"
+        check={<>To tell B and C apart, ask: is every group present? Stratified: yes, always. Cluster: most of them are missing. Clusters are cheap (you travel to only 4 villages), strata are precise.</>}
+      />
     ),
   },
   {
@@ -74,12 +99,15 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>In a column, six letters appear 1, 2, 4, 8, 16 and 32 times. How many bits does the whole column take with a Huffman code? How long is the longest code word?</>,
     answer: r`119,\ \ 5`, verify: "119, 5",
     solution: (
-      <>
-        <p>Merge the two smallest again and again. The bits are the sum of all merged weights:</p>
-        <MathBlock>{r`1 + 2 = 3, \quad 3 + 4 = 7, \quad 7 + 8 = 15, \quad 15 + 16 = 31, \quad 31 + 32 = 63.`}</MathBlock>
-        <p>Together that&rsquo;s 119. The two rarest letters were part of all five merges, so their code words have 5 bits.</p>
-        <p><strong>Check:</strong> by lengths, <M>{r`32 \cdot 1 + 16 \cdot 2 + 8 \cdot 3 + 4 \cdot 4 + 2 \cdot 5 + 1 \cdot 5 = 119`}</M>. With 3 bits for every letter it would be 189.</p>
-      </>
+      <Solve
+        idea={<><strong>Huffman</strong>: join the two smallest weights again and again. Each join adds one bit to every letter in it. So the total number of bits is simply the <strong>sum of all joined weights</strong>.</>}
+        steps={[
+          { do: <>Always join the two smallest numbers that are left.</>, math: r`\begin{gathered}1 + 2 = 3\\ 3 + 4 = 7\\ 7 + 8 = 15\\ 15 + 16 = 31\\ 31 + 32 = 63\end{gathered}` },
+          { do: <>Each time a letter is part of a join, its code gets one bit longer. So add up all the results.</>, math: r`3 + 7 + 15 + 31 + 63 = 119` },
+          { do: <>The longest code word belongs to the letter that was part of the most joins. The rarest was in all five.</>, math: r`5` },
+        ]}
+        check={<>Count by lengths: <M>{r`32 \cdot 1 + 16 \cdot 2 + 8 \cdot 3 + 4 \cdot 4 + 2 \cdot 5 + 1 \cdot 5 = 119`}</M>. With 3 bits for each of the 63 letters it would be 189.</>}
+      />
     ),
   },
   {
@@ -88,12 +116,16 @@ export const REDUCTION_PROBLEMS: Problem[] = [
       And how many bytes do the numbers and the list take together?</>,
     answer: r`9,\ \ 1{,}131{,}000`, verify: "9, 1131000",
     solution: (
-      <>
-        <p><M>{r`2^8 = 256`}</M> is too few numbers, and <M>{r`2^9 = 512`}</M> is enough. So 9 bits.</p>
-        <MathBlock>{r`\frac{9{,}000{,}000}8 = 1{,}125{,}000, \qquad 300 \cdot 20 = 6{,}000.`}</MathBlock>
-        <p>Together 1,131,000 bytes.</p>
-        <p><strong>Check:</strong> before, it was 20,000,000 bytes, almost 18 times as much. The list hardly counts, because it doesn&rsquo;t grow with the rows.</p>
-      </>
+      <Solve
+        idea={<>That’s a <strong>dictionary code</strong>: write each name once in a list, and in the rows only its number. With <M>{r`b`}</M> bits you can write <M>{r`2^b`}</M> different numbers. So look for the smallest <M>{r`b`}</M> that’s enough for 300.</>}
+        steps={[
+          { do: <>With <M>{r`b`}</M> bits you can tell <M>{r`2^b`}</M> names apart. Find the first power of 2 that covers 300.</>, math: r`2^8 = 256 < 300 \le 512 = 2^9 \quad\Rightarrow\quad 9` },
+          { do: <>All rows, in bytes (8 bits each).</>, math: r`\frac{1000000 \cdot 9}{8} = 1125000` },
+          { do: <>The list holds each name once.</>, math: r`300 \cdot 20 = 6000` },
+          { do: <>Add the numbers and the list.</>, math: r`1125000 + 6000 = 1131000` },
+        ]}
+        check={<>Before, it was <M>{r`1000000 \cdot 20 = 20000000`}</M> bytes, almost 18 times as much. The list hardly counts, because it doesn’t grow with the rows. And nothing is lost.</>}
+      />
     ),
   },
   {
@@ -101,11 +133,13 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>A company has 800 people in the office, 150 drivers and 50 pilots. You draw 40, 40 and 20 of them at random. How many people does each person in your sample stand for: someone from the office, a driver, a pilot?</>,
     answer: r`20,\ \ 3.75,\ \ 2.5`, verify: "20, 3.75, 2.5",
     solution: (
-      <>
-        <MathBlock>{r`\frac{800}{40} = 20, \qquad \frac{150}{40} = 3.75, \qquad \frac{50}{20} = 2.5.`}</MathBlock>
-        <p>These are the weights you need when you calculate a mean for the whole company. Without them the pilots count far too much.</p>
-        <p><strong>Check:</strong> <M>{r`40 \cdot 20 + 40 \cdot 3.75 + 20 \cdot 2.5 = 800 + 150 + 50`}</M>. Everybody is represented once.</p>
-      </>
+      <Solve
+        idea={<>You asked a different <strong>share</strong> of each group. So each person in the sample stands for a different number of people. That number is the group’s size divided by the number asked: the <strong>weight</strong>.</>}
+        steps={[
+          { do: <>Divide each group by the number drawn from it. So one person stands for this many.</>, math: r`\frac{800}{40} = 20, \qquad \frac{150}{40} = 3.75, \qquad \frac{50}{20} = 2.5` },
+        ]}
+        check={<>Everybody must be represented once: <M>{r`40 \cdot 20 + 40 \cdot 3.75 + 20 \cdot 2.5 = 800 + 150 + 50 = 1000`}</M>. You need these weights for a mean over the whole company. Without them the pilots, a twentieth of the staff, would count for a fifth.</>}
+      />
     ),
   },
   {
@@ -114,12 +148,17 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     options: opts(<>One outlier can push nearly all rows into a single bin of equal width.</>, <>With equal depth, two rows with the same value can end up in different bins.</>, <>Bins of equal width hold the same number of rows if the values are all different.</>, <>If a length is given in centimetres instead of metres, bins of equal width group the rows differently.</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: the outlier alone decides the width. B: if 7 appears four times and a bin holds three rows, the cut goes through the sevens. (Programs often keep equal values together, and then the depths differ a little.)</p>
-        <p><strong>C</strong>: 1, 2, 3, 100 are all different, and with two bins they split into 3 rows and 1.</p>
-        <p><strong>D</strong>: the ends and the width are all multiplied by 100, and so is every value. Each row stays in its bin.</p>
-        <p><strong>Check:</strong> D fails for a change such as <M>{r`x \to \log x`}</M>. It squeezes large values together, so the bins of equal width do group the rows differently. Bins of equal depth still don&rsquo;t, because the order is the same.</p>
-      </>
+      <Solve
+        idea={<>Equal <strong>width</strong> looks at the ends only. Equal <strong>depth</strong> looks at the order only. Test each claim with a few numbers.</>}
+        choices={[
+          <>With 1, 2, 3 and 1000, the width is decided by the 1000, and the other three land in the first bin.</>,
+          <>If 7 appears four times and a bin holds three rows, the cut goes through the sevens.</>,
+          <>1, 2, 3, 100 are all different. Two bins of equal width hold 3 rows and 1 row.</>,
+          <>The ends, the width and every value are all multiplied by 100. Each row stays in its bin.</>,
+        ]}
+        right="A, B"
+        check={<>D is false for a change that isn’t a plain factor, such as <M>{r`x \to \log x`}</M>. That squeezes large values together, so rows move to other bins. Bins of equal depth don’t care even then, because the order stays the same.</>}
+      />
     ),
   },
   {
@@ -128,12 +167,14 @@ export const REDUCTION_PROBLEMS: Problem[] = [
       and of Q? (<M>{r`H(\tfrac25) = 0.971`}</M>.)</>,
     answer: r`0.6,\ \ 0.4855`, verify: "0.6, 0.4855",
     solution: (
-      <>
-        <p>A pure side has the entropy 0, and a side that&rsquo;s half and half has 1.</p>
-        <MathBlock>{r`P:\ \tfrac4{10} \cdot 0 + \tfrac6{10} \cdot 1 = 0.6, \qquad Q:\ \tfrac5{10} \cdot 0 + \tfrac5{10} \cdot 0.971 = 0.4855.`}</MathBlock>
-        <p>Q is better, because it leaves less uncertainty.</p>
-        <p><strong>Check:</strong> Q moves one more buyer to the pure side. The left stays pure and grows, and the right becomes less mixed. Both help.</p>
-      </>
+      <Solve
+        idea={<><strong>Entropy</strong> measures how mixed a group is: 0 if all are alike, 1 for half and half. To judge a cut, take the entropy of both sides and weight each by its share of the rows. The lower the result, the better the cut.</>}
+        steps={[
+          { do: <>Cut P: left 4 rows, all alike. Right 3 and 3.</>, math: r`\frac{4}{10} \cdot 0 + \frac{6}{10} \cdot 1 = 0.6` },
+          { do: <>Cut Q: left 5 rows, all alike. Right 2 buyers of 5.</>, math: r`\frac{5}{10} \cdot 0 + \frac{5}{10} \cdot 0.971 = 0.4855` },
+        ]}
+        check={<>Q is better. It moves one more buyer to the pure side: that side grows and stays pure, and the right side gets a little less mixed. Both help. This is just how a decision tree chooses its cuts.</>}
+      />
     ),
   },
   {
@@ -141,12 +182,15 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>Two bins hold the values 2, 4, 9 and 10, 10, 13. Smoothing replaces each value. How large is the sum of the squared changes if you use the mean of each bin? And if you use the nearer boundary?</>,
     answer: r`32,\ \ 4`, verify: "32, 4",
     solution: (
-      <>
-        <p>The means are 5 and 11:</p>
-        <MathBlock>{r`(9 + 1 + 16) + (1 + 1 + 4) = 26 + 6 = 32.`}</MathBlock>
-        <p>With the boundaries, 2 and 9 stay, and 4 moves to 2. In the second bin nothing moves, because the middle 10 equals the lower boundary. So the sum is <M>{r`2^2 = 4`}</M>.</p>
-        <p><strong>Check:</strong> the mean is the best <em>single</em> value for a bin. The boundaries are two values, so they can be closer. But they keep the extremes, and it&rsquo;s often the extremes that are noise.</p>
-      </>
+      <Solve
+        idea={<>Smoothing changes the values a little. Measure the change: for each value, the old minus the new, squared, and add up. Do that once with the mean of the bin, once with the nearer boundary.</>}
+        steps={[
+          { do: <>Work out the mean of each bin.</>, math: r`\frac{2 + 4 + 9}{3} = 5, \qquad \frac{10 + 10 + 13}{3} = 11` },
+          { do: <>The squared changes with the means.</>, math: r`(9 + 1 + 16) + (1 + 1 + 4) = 26 + 6 = 32` },
+          { do: <>With the boundaries: 2 and 9 stay. 4 is 2 away from 2 and 5 away from 9, so it becomes 2. In the second bin the middle 10 already equals the boundary.</>, math: r`2^2 = 4` },
+        ]}
+        check={<>Isn’t the mean supposed to be best? It’s the best <strong>single</strong> value for a bin. The boundaries are two values, so they can be closer. But they keep the extremes, and those are often the noise you wanted to get rid of.</>}
+      />
     ),
   },
   {
@@ -155,12 +199,17 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     options: opts(<>Before you choose the start, every day has the same chance of being taken.</>, <>The sample contains all days of the week.</>, <>The mean of the sample is close to the mean of all days, because the sample has more than 500 rows.</>, <>With every 10th row instead, all days of the week would appear.</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: each row belongs to exactly one of the 7 possible starts, so the chance is <M>{r`\tfrac17`}</M>. D: 10 and 7 share no factor, so the steps run through all seven days: 0, 3, 6, 2, 5, 1, 4.</p>
-        <p><strong>B</strong>: every step is exactly one week. If you start on a Sunday, you only get Sundays.</p>
-        <p><strong>C</strong>: with only Sundays, 500 rows help as little as 5. A larger sample doesn&rsquo;t repair a wrong one.</p>
-        <p><strong>Check:</strong> A and B together show that the same chance for everybody isn&rsquo;t enough. The rows aren&rsquo;t drawn independently of each other.</p>
-      </>
+      <Solve
+        idea={<>Two questions about a sample. Has every row the same <strong>chance</strong>? And is the sample a fair <strong>picture</strong>? With a step that matches a rhythm in the data, the first can be true and the second false.</>}
+        choices={[
+          <>Each row belongs to exactly one of the 7 possible starts. So its chance is 1 in 7.</>,
+          <>Every step is exactly one week. If you start on a Sunday, you only get Sundays.</>,
+          <>500 Sundays tell you as little about Tuesdays as 5 do. A larger sample doesn’t repair a wrong one.</>,
+          <>10 and 7 share no factor. So the steps run through all seven days: 0, 3, 6, 2, 5, 1, 4.</>,
+        ]}
+        right="A, D"
+        check={<>Check D by counting: 10 days later is 3 weekdays further. From Sunday: Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, and then Sunday again. All seven.</>}
+      />
     ),
   },
   {
@@ -168,11 +217,14 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     statement: <>The code words are A = 0, B = 10, C = 110, D = 111. How many letters are in the message 0110100111? And how many bits does a column take in which A, B, C and D appear 50, 25, 15 and 10 times?</>,
     answer: r`5,\ \ 175`, verify: "5, 175",
     solution: (
-      <>
-        <p>Read from the left, and write a letter as soon as one fits: 0, 110, 10, 0, 111 is A C B A D. You never have to go back, because no code word is the beginning of another.</p>
-        <MathBlock>{r`50 \cdot 1 + 25 \cdot 2 + 15 \cdot 3 + 10 \cdot 3 = 175.`}</MathBlock>
-        <p><strong>Check:</strong> Huffman&rsquo;s merges give <M>{r`25 + 50 + 100 = 175`}</M> too, so this code is as good as it gets. With 2 bits for each letter it would be 200.</p>
-      </>
+      <Solve
+        idea={<>In this code no code word is the <strong>beginning</strong> of another one. So you can read from the left and write down a letter as soon as one fits. You never have to go back. For the bits, multiply how often each letter comes by its length.</>}
+        steps={[
+          { do: <>Read from the left. As soon as the bits so far are a code word, write down its letter.</>, why: <><RowTable cols="bits letter" rows="0 A | 110 C | 10 B | 0 A | 111 D" /><MathBlock tight>{r`5 \text{ letters}`}</MathBlock></> },
+          { do: <>For the whole column, multiply each number of letters by the length of its code.</>, math: r`50 \cdot 1 + 25 \cdot 2 + 15 \cdot 3 + 10 \cdot 3 = 50 + 50 + 45 + 30 = 175` },
+        ]}
+        check={<>Huffman’s joins: <M>{r`10 + 15 = 25`}</M>, then <M>{r`25 + 25 = 50`}</M>, then <M>{r`50 + 50 = 100`}</M>. Together 175 too, so this code is as good as it gets. With 2 bits for each of the 100 letters it would be 200.</>}
+      />
     ),
   },
   {
@@ -182,11 +234,14 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     answer: r`4,\ \ 3.4`, verify: "4, 3.4",
     technique: "equal weights give the flattest tree",
     solution: (
-      <>
-        <p>Eight leaves fill level 3. For ten, split two of them: 6 leaves stay on level 3, and 4 land on level 4.</p>
-        <MathBlock>{r`\frac{6 \cdot 3 + 4 \cdot 4}{10} = 3.4.`}</MathBlock>
-        <p><strong>Check:</strong> the entropy is <M>{r`\log_2 10 \approx 3.32`}</M>, and no code can be below that. A fixed length needs 4 bits.</p>
-      </>
+      <Solve
+        idea={<>With equal frequencies, the Huffman tree is as flat as possible. Level 3 has 8 places. For ten letters you need two more, and you get one more each time you <strong>split</strong> a leaf into two on the next level.</>}
+        steps={[
+          { do: <>Split 2 of the 8 leaves. 6 stay on level 3, and there are</>, math: r`2 \cdot 2 = 4 \text{ on level } 4` },
+          { do: <>Together <M>{r`6 + 4 = 10`}</M> letters. The average length.</>, math: r`\frac{6 \cdot 3 + 4 \cdot 4}{10} = \frac{34}{10} = 3.4` },
+        ]}
+        check={<>The entropy is <M>{r`\log_2 10 \approx 3.32`}</M>, and no code can be below that. A fixed length would need 4 bits. So Huffman lies close to the best.</>}
+      />
     ),
   },
   {
@@ -196,11 +251,15 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     answer: r`5,\ \ 801`, verify: "5, 801",
     technique: "count the separators",
     solution: (
-      <>
-        <p>Sorted, each value is one run: 5.</p>
-        <p>For the most runs, use the 400 others as separators, each one alone. They cut the 600 into at most 401 groups. So there are at most <M>{r`401 + 400 = 801`}</M> runs, and with single separators everywhere you get them all.</p>
-        <p><strong>Check:</strong> without that one frequent value it would be up to 1,000 runs, one for each row. So the order of the rows decides between 5 and 801. That&rsquo;s why databases sort a column before they compress it.</p>
-      </>
+      <Solve
+        idea={<>Few runs: put equal values together. Many runs: keep them apart. The frequent value is the problem, because its 600 copies need something <strong>between</strong> them, and there are only 400 other rows.</>}
+        steps={[
+          { do: <>Sorted: one run for each value.</>, math: r`5` },
+          { do: <>For the most runs, put each of the 400 others alone between two copies of the frequent one. They cut the 600 into at most</>, math: r`400 + 1 = 401 \text{ groups}` },
+          { do: <>Together with the separators.</>, math: r`401 + 400 = 801` },
+        ]}
+        check={<>Would another way give more? Every run of the frequent value needs a separator before the next one. So 401 groups is the limit. Without such a frequent value it could be up to 1,000 runs. So the order decides between 5 and 801, and that’s why databases sort a column before they compress it.</>}
+      />
     ),
   },
   {
@@ -211,12 +270,17 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     verify: "A, B, C",
     technique: "entropy is the floor, and whole bits are the price",
     solution: (
-      <>
-        <p>A is the meaning of entropy. B: the lengths are 1, 2, 3 and 3, and the average is <M>{r`\tfrac12 + \tfrac12 + \tfrac38 + \tfrac38 = 1.75`}</M>. Those lengths are exactly <M>{r`\log_2 \tfrac1p`}</M>, so it&rsquo;s the entropy too. C: choose for each letter
-          the length <M>{r`\log_2 \tfrac1p`}</M>, rounded up. That&rsquo;s less than 1 bit too much, and Huffman is at least as good.</p>
-        <p><strong>D</strong>: two letters need 1 bit each, so the average is 1. The entropy is only about 0.08.</p>
-        <p><strong>Check:</strong> in D, a code for blocks of several letters does much better. Whole bits for single letters are the problem, not Huffman.</p>
-      </>
+      <Solve
+        idea={<>The <strong>entropy</strong> is the number of bits that a letter really carries, on average: <M>{r`\sum p \log_2 \frac1p`}</M>. No code can do with less. Huffman is the best code that gives each letter its own word, but words have <strong>whole</strong> numbers of bits.</>}
+        choices={[
+          <>The entropy is the average number of bits that’s needed at least, whatever code you choose. A shorter average would mean that two different texts share a code.</>,
+          <>The lengths are 1, 2, 3 and 3, exactly <M>{r`\log_2 \frac1p`}</M> each. The average is <M>{r`\frac12 + \frac12 + \frac38 + \frac38 = 1.75`}</M>, and so is the entropy.</>,
+          <>Round each <M>{r`\log_2 \frac1p`}</M> up to a whole number. That costs less than 1 bit, and Huffman is at least as good.</>,
+          <>Two letters need 1 bit each, so the average is 1. The entropy is only about 0.08.</>,
+        ]}
+        right="A, B, C"
+        check={<>For D: <M>{r`0.99 \cdot 0.0145 + 0.01 \cdot 6.64 \approx 0.08`}</M>. The trouble isn’t Huffman, but whole bits for single letters. A code for blocks of several letters does much better.</>}
+      />
     ),
   },
   {
@@ -227,12 +291,15 @@ export const REDUCTION_PROBLEMS: Problem[] = [
     answer: r`0,\ \ 50,\ \ 100`, verify: "0, 50, 100",
     technique: "only what differs between samples can go wrong",
     solution: (
-      <>
-        <p>One from each half (stratified): always <M>{r`(10 + 30)/2 = 20`}</M>. The variance is 0.</p>
-        <p>Two at random: 10, 20 or 30 with the chances <M>{r`\tfrac14, \tfrac12, \tfrac14`}</M>. The variance is <M>{r`\tfrac14 \cdot 100 + \tfrac14 \cdot 100 = 50`}</M>.</p>
-        <p>One whole half (a cluster): 10 or 30, always 10 away from the truth. The variance is 100.</p>
-        <p><strong>Check:</strong> the last plan asks half the town and does worst, and the first asks two people and does best. Stratify when the groups differ from each other. Use clusters when each group looks like the whole.</p>
-      </>
+      <Solve
+        idea={<>The <strong>variance</strong> of an estimate says how far it lies from the truth, squared, on average. The truth here is 20. For each plan, list the possible estimates with their chances.</>}
+        steps={[
+          { do: <>One person from each half: always one 10 and one 30.</>, math: r`\frac{10 + 30}{2} = 20 \quad\Rightarrow\quad \text{variance } 0` },
+          { do: <>Two at random: the estimates 10, 20, 30 with the chances <M>{r`\frac14, \frac12, \frac14`}</M>.</>, math: r`\frac14 \cdot 100 + \frac12 \cdot 0 + \frac14 \cdot 100 = 50` },
+          { do: <>One whole half: 10 or 30, always 10 away.</>, math: r`10^2 = 100` },
+        ]}
+        check={<>The last plan asks half of the town and does worst. The first asks two people and does best. So: stratify if the groups differ from each other. Use clusters only if each group looks like the whole.</>}
+      />
     ),
   },
 ];

@@ -720,6 +720,18 @@ button { transition: background-color var(--t-2), border-color var(--t-2), color
 .problem-verdict.bad, .problem-past.bad { color: var(--bad); }
 .problem-past { font-size: 12px; font-weight: 600; }
 .problem { scroll-margin-top: 84px; }
+/* a solution written as a lesson (components/Solve.tsx) */
+.solve-part { margin-bottom: 15px; }
+.solve-part > :first-child { font-size: 13.5px; font-weight: 600; color: var(--ask, var(--brand)); margin-bottom: 4px; }
+.solve-part p { margin: 0 0 8px; }
+.solve-part p:last-child { margin-bottom: 0; }
+.solve ul.solve-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.solve-choices li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; }
+.solve-choices li::before { content: none; }
+.solve-choices li > span { font-size: 13px; font-weight: 600; line-height: 1.88; }
+.solve-choices .good > span { color: var(--good); }
+.solve-choices .bad > span { color: var(--bad); }
+.solve-choices b { color: var(--ink); font-size: 14.5px; margin-right: 2px; }
 /* ----- A subject on one page ----- (components/OnePage.tsx) */
 .onepage { margin: 1.4rem 0 2.4rem; }
 .onepage-top { display: flex; align-items: center; gap: 9px 10px; flex-wrap: wrap; margin-bottom: 6px; }

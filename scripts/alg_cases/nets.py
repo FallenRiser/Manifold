@@ -185,7 +185,8 @@ def compute():
 
     # --- band 3 ---
     out["nw-c1"] = [q(F(1, 4) ** 5), q(next(w for w in range(1, 9) if F(w, 4) >= 1))]
-    todo = [((1, 2), 1)] * 3 + [((2, -1), -1)] * 2 + [((0, 1), -1)]
+    spots = [((1, 2), 1), ((3, 1), -1), ((1, 1), -1)]
+    todo = [spots[0]] * 3 + [spots[1]] * 2 + [spots[2]]
     ends = set()
     for _ in range(20):
         rnd.shuffle(todo)
@@ -194,7 +195,17 @@ def compute():
             w, b = [w[0] + y * x[0], w[1] + y * x[1]], b + y
         ends.add((*w, b))
     assert len(ends) == 1
-    out["nw-c2"] = [q(v) for v in ends.pop()]
+    w1, w2, b = ends.pop()
+    out["nw-c2"] = [q(v) for v in (w1, w2, b)]
+    assert all(y * (w1 * x[0] + w2 * x[1] + b) > 0 for x, y in spots)      # "it stopped": every point is right at the end
+    w, b, wrong, calm = [0, 0], 0, [0, 0, 0], False                         # and a real run makes exactly these mistakes
+    while not calm:
+        calm = True
+        for i, (x, y) in enumerate(spots):
+            if y * (w[0] * x[0] + w[1] * x[1] + b) <= 0:
+                w, b, calm = [w[0] + y * x[0], w[1] + y * x[1]], b + y, False
+                wrong[i] += 1
+    assert wrong == [3, 2, 1] and (*w, b) == (w1, w2, 0)
     # everything at 0: train a small tanh network by nudges and watch
     X, Y = np.array([[1., 2.], [0., 1.], [2., -1.], [1., 1.]]), np.array([1., 0., 1., 1.])
 

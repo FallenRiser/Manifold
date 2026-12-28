@@ -1,4 +1,6 @@
-import { M } from "@/components/Math";
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
+import { MathBlock, M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 import { GraphDraw } from "@/components/drawings";
@@ -24,11 +26,15 @@ export const DFS_PROBLEMS: Problem[] = [
     ),
     answer: r`4,\ \ 5`, verify: "4, 5",
     solution: (
-      <>
-        <p>Go down as far as you can: 1, 2, 5, 3, 4. Node 4 has only 3 and 1, both visited, so back up to 5 and go on to 6, then 7.</p>
-        <p>At node 4 the stack is 1, 2, 5, 3, 4: five nodes. At node 7 it&rsquo;s only 1, 2, 5, 6, 7, which is five again.</p>
-        <p><strong>Check:</strong> node 4 is right next to node 1 and still comes fifth. A breadth-first search would have visited it third.</p>
-      </>
+      <Solve
+        idea={<><strong>Depth-first search</strong>: from the current node go on to a new neighbour, and only when there’s none, go <strong>back</strong> one step. The nodes that you’ve entered and not left yet are on the stack. Follow it.</>}
+        steps={[
+          { do: <>Go down: 1, 2, 5, 3, 4. Node 4 has only 3 and 1, both visited.</>, math: r`\text{fifth: node } 4` },
+          { do: <>At node 4 the stack is 1, 2, 5, 3, 4.</>, math: r`5` },
+          { do: <>Back to 3, back to 5, then on to 6 and 7. There the stack is 1, 2, 5, 6, 7: five again, not more.</> },
+        ]}
+        check={<>Node 4 is right next to node 1, and it still comes fifth. A breadth-first search would have visited it third. That’s the difference: depth-first doesn’t care what’s near.</>}
+      />
     ),
   },
   {
@@ -37,11 +43,14 @@ export const DFS_PROBLEMS: Problem[] = [
       node starts at 6 and has nowhere new to go, when does <em>it</em> finish?</>,
     answer: r`18,\ \ 7`, verify: "18, 7",
     solution: (
-      <>
-        <p>Nine starts and nine finishes make 18 ticks, and the first node is the last to finish. A node with nowhere to go finishes at the very next tick.</p>
-        <p><strong>Check:</strong> in general, a node with <M>k</M> nodes below it finishes <M>{r`2k + 1`}</M> after it starts. For the first node that&rsquo;s{" "}
-          <M>{r`1 + 17 = 18`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Each node has one start and one finish, and each is one tick. The first node starts first and finishes <strong>last</strong>, because everything else happens below it. A node with nothing new starts, and finishes at the very next tick.</>}
+        steps={[
+          { do: <>Each of the 9 nodes takes two ticks, one for its start and one for its finish.</>, math: r`9 + 9 = 18` },
+          { do: <>A dead end has nothing below it. So it finishes one tick after its start.</>, math: r`6 + 1 = 7` },
+        ]}
+        check={<>In general, a node with <M>{r`k`}</M> nodes below it finishes <M>{r`2k + 1`}</M> ticks after its start. For the first node: <M>{r`1 + 2 \cdot 8 + 1 = 18`}</M>. For the dead end: <M>{r`k = 0`}</M>, so 1 tick.</>}
+      />
     ),
   },
   {
@@ -51,11 +60,17 @@ export const DFS_PROBLEMS: Problem[] = [
     options: opts(<>tree</>, <>forward</>, <>back</>, <>cross</>),
     verify: "C",
     solution: (
-      <>
-        <p>Started and not finished means that <M>v</M> is on the stack right now. So there&rsquo;s a route from <M>v</M> down to <M>u</M>, and this arrow closes it into a cycle: a back
-          edge.</p>
-        <p><strong>Check:</strong> for a tree edge <M>v</M> would be new. For forward and cross edges it would be finished.</p>
-      </>
+      <Solve
+        idea={<>When the search looks along an arrow, there are three cases. The target is <strong>new</strong>: a tree edge. It’s <strong>started and not finished</strong>: it’s on the stack right now, so it’s an ancestor. It’s <strong>finished</strong>: forward or cross.</>}
+        choices={[
+          <>A tree edge leads to a node that hasn’t been seen before. Here <M>{r`v`}</M> has already started, so it isn’t new, and the arrow can’t be a tree edge.</>,
+          <>For a forward edge <M>{r`v`}</M> would be finished (and started after <M>{r`u`}</M>).</>,
+          <><M>{r`v`}</M> is on the stack. So there’s a route from <M>{r`v`}</M> down to <M>{r`u`}</M>, and this arrow leads back.</>,
+          <>For a cross edge <M>{r`v`}</M> would be finished (and started before <M>{r`u`}</M>).</>,
+        ]}
+        right="C"
+        check={<>So a back edge closes a <strong>cycle</strong>: down from <M>{r`v`}</M> to <M>{r`u`}</M>, and back. That’s how the search finds cycles: a directed graph has one exactly if a back edge turns up.</>}
+      />
     ),
   },
   {
@@ -80,11 +95,13 @@ for u in g:
 print(len(found), max(found))`,
     answer: r`4,\ \ 3`, verify: "4, 3",
     solution: (
-      <>
-        <p>Each call from the loop at the bottom finds one whole piece of the graph and returns its size. The pieces are {"{1, 4, 8}"}, {"{2, 5, 7}"}, {"{3}"} and {"{6, 9}"}: four of
-          them, and the largest has 3 nodes.</p>
-        <p><strong>Check:</strong> the sizes <M>{r`3 + 3 + 1 + 2`}</M> add up to 9, so nobody was missed or counted twice.</p>
-      </>
+      <Solve
+        idea={<><code>size(u)</code> visits everything that can be reached from <code>u</code> and gives back how many nodes that is. The loop at the bottom starts it again at each node that’s still new. So each start finds one whole <strong>piece</strong> of the graph.</>}
+        steps={[
+          { do: <>Go through the starts.</>, why: <><RowTable cols="start finds size" rows="1 1,_4,_8 3 | 2 2,_5,_7 3 | 3 3 1 | 6 6,_9 2" />4, 5, 7, 8 and 9 have been seen by the time the loop gets to them.<MathBlock tight>{r`4 \text{ pieces}, \qquad \text{largest } 3`}</MathBlock></> },
+        ]}
+        check={<>The sizes add up to all nodes: <M>{r`3 + 3 + 1 + 2 = 9`}</M>. So nobody was missed or counted twice. And <code>n</code> starts at 1 because <code>u</code> counts itself.</>}
+      />
     ),
   },
   {
@@ -93,11 +110,17 @@ print(len(found), max(found))`,
     options: opts(<>2 to 9, and 4 to 5</>, <>2 to 7, and 4 to 9</>, <>1 to 4, and 7 to 8</>, <>3 to 8, and 8 to 9</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Two nodes&rsquo; times either nest, one inside the other, or don&rsquo;t touch. A nests. C is apart. B overlaps halfway, which would mean finishing a node before something it
-          called. D uses tick 8 twice.</p>
-        <p><strong>Check:</strong> write them as brackets. B would be ( [ ) ], which never matches up.</p>
-      </>
+      <Solve
+        idea={<>A node that’s started while another is open must also finish before it. So the times of two nodes either lie <strong>one inside the other</strong> or <strong>apart</strong>. They can never overlap halfway. And each tick is used only once.</>}
+        choices={[
+          <>The time from 4 to 5 lies completely inside the time from 2 to 9. So the second node was found while the first was open, and it was finished before the first. It’s below the first in the tree.</>,
+          <>2 to 7 and 4 to 9 overlap halfway. The first would finish before something it called.</>,
+          <>The first node was finished at 4, before the second even started at 7. Two nodes in different branches look like that.</>,
+          <>Each tick is exactly one event. Here tick 8 would be the finish of one node and the start of the other at the same time, and that can’t be.</>,
+        ]}
+        right="A, C"
+        check={<>Write starts and finishes as brackets: A is ( ( ) ), C is ( ) ( ). B would be ( [ ) ], and that never matches up.</>}
+      />
     ),
   },
   {
@@ -111,12 +134,17 @@ print(len(found), max(found))`,
     options: opts(<>1, 2, 4, 3, 5, 6</>, <>1, 2, 4, 5, 3, 6</>, <>1, 3, 6, 4, 2, 5</>, <>1, 2, 3, 4, 6, 5</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>At each step, find the latest node in the list that still has a new neighbour. The next node must be a neighbour of <em>that</em> one.</p>
-        <p><strong>A:</strong> after 1, 2, 4, 3, node 3 still has 6, so 6 has to come before 5. Not possible. <strong>B:</strong> 5 is a dead end, back to 4, then 3, then 6. Fine.{" "}
-          <strong>C:</strong> 6 is a dead end, back to 3, then 4, then 2, a dead end, back to 4, then 5. Fine. <strong>D:</strong> 3 isn&rsquo;t a neighbour of 2, and 2 still has 4.</p>
-        <p><strong>Check:</strong> D is a breadth-first order. A search that goes deep can&rsquo;t visit both 2 and 3 straight after 1 here.</p>
-      </>
+      <Solve
+        idea={<>Read the list from the left. At each step, find the <strong>latest</strong> node in the list that still has a new neighbour. The next node must be a neighbour of exactly that one. Otherwise the list isn’t a depth-first order.</>}
+        choices={[
+          <>After 1, 2, 4, 3, node 3 still has the neighbour 6. So 6 must come before 5.</>,
+          <>1, 2, 4, 5: a dead end. Back to 4, on to 3, then 6. Fits.</>,
+          <>1, 3, 6: a dead end. Back to 3, on to 4, then 2, a dead end, back to 4, then 5. Fits.</>,
+          <>After 1, 2, node 2 still has 4. But 3 comes, and it isn’t a neighbour of 2.</>,
+        ]}
+        right="B, C"
+        check={<>D is a breadth-first order: both neighbours of 1 straight after each other. A search that goes deep can’t do that here, because from 2 there’s still somewhere to go.</>}
+      />
     ),
   },
   {
@@ -129,12 +157,13 @@ print(len(found), max(found))`,
     ),
     answer: r`2,\ \ 2,\ \ 1`, verify: "2, 2, 1",
     solution: (
-      <>
-        <p>The search goes 1, 2, 4, 5. From 5 the arrow to 2 is a <strong>back</strong> edge. Back to 4, then 6, then 3. From 3, node 5 is finished and started before 3 did: a{" "}
-          <strong>cross</strong> edge. Node 6 is still open: <strong>back</strong>.</p>
-        <p>Then everything finishes, up to node 1. It still has arrows to 3 and 4, which both finished and both started after it: two <strong>forward</strong> edges.</p>
-        <p><strong>Check:</strong> 6 nodes take 5 tree edges. <M>{r`5 + 2 + 2 + 1 = 10`}</M>, all the arrows.</p>
-      </>
+      <Solve
+        idea={<>Run the search and note for each arrow whether its target is new, open or finished when you look. New: tree. Open: back. Finished: forward if the target started <strong>after</strong> you, cross if <strong>before</strong>.</>}
+        steps={[
+          { do: <>The search goes 1, 2, 4, 5. Now every arrow that isn’t a tree edge.</>, why: <><RowTable cols="arrow target kind" rows="5-2 open back | 3-5 finished,_older cross | 3-6 open back | 1-3 finished,_younger forward | 1-4 finished,_younger forward" />After 5 the search goes back to 4, on to 6, and from there to 3. There 5 is finished and 6 is still open.<MathBlock tight>{r`\text{back } 2, \quad \text{forward } 2, \quad \text{cross } 1`}</MathBlock></> },
+        ]}
+        check={<>6 nodes need 5 tree edges: 1–2, 2–4, 4–5, 4–6 and 6–3. And <M>{r`5 + 2 + 2 + 1 = 10`}</M>, that’s all the arrows.</>}
+      />
     ),
   },
   {
@@ -143,11 +172,14 @@ print(len(found), max(found))`,
       been found. How many tree edges are there in all? How many back edges?</>,
     answer: r`8,\ \ 6`, verify: "8, 6",
     solution: (
-      <>
-        <p>Every node is found along a tree edge, except the one that starts each piece: <M>{r`10 - 2 = 8`}</M>. An undirected graph has only tree and back edges, so the other{" "}
-          <M>{r`14 - 8 = 6`}</M> are back edges.</p>
-        <p><strong>Check:</strong> the graph&rsquo;s shape doesn&rsquo;t matter, and neither does the order of the neighbours.</p>
-      </>
+      <Solve
+        idea={<>Every node is found along <strong>one</strong> tree edge, except the one that starts a piece. And in an <strong>undirected</strong> graph every other edge is a back edge: there are no forward and no cross edges. So counting is enough.</>}
+        steps={[
+          { do: <>Tree edges: 10 nodes, 2 starts.</>, math: r`10 - 2 = 8` },
+          { do: <>Every edge that isn’t in the tree is a back edge. So take the tree edges away from all edges.</>, math: r`14 - 8 = 6` },
+        ]}
+        check={<>The shape of the graph doesn’t matter, and neither does the order of the neighbours. Each back edge closes a cycle, so there are 6 independent cycles.</>}
+      />
     ),
   },
   {
@@ -161,13 +193,17 @@ print(len(found), max(found))`,
     ),
     verify: "B, C, D",
     solution: (
-      <>
-        <p><strong>A</strong> fails when <M>v</M> comes first. With the arrows <M>{r`1 \to v`}</M>, <M>{r`1 \to u`}</M>, <M>{r`u \to v`}</M>, the search may finish <M>v</M> before it
-          ever sees <M>u</M>. Then the last arrow is a cross edge.</p>
-        <p><strong>B</strong> and <strong>C</strong> are proved on the page. <strong>D:</strong> between a node&rsquo;s start and finish, everything below it both starts and finishes, which is
-          an even number of ticks.</p>
-        <p><strong>Check:</strong> A <em>is</em> true if <M>v</M> and everything on some route to it are still new at the moment <M>u</M> starts.</p>
-      </>
+      <Solve
+        idea={<>Three of these were shown on the page or follow by counting. For the others, look for a small counterexample. Remember that <M>{r`v`}</M> may have been visited <strong>before</strong> the search gets to <M>{r`u`}</M>.</>}
+        choices={[
+          <>With the arrows 1 → v, 1 → u and u → v the search may finish <M>{r`v`}</M> before it ever sees <M>{r`u`}</M>. Then <M>{r`v`}</M> isn’t below <M>{r`u`}</M>.</>,
+          <>A back edge closes a cycle, and every cycle produces one.</>,
+          <>In an undirected graph the edge is looked at from both ends. So the younger node would have been found from the older one.</>,
+          <>Between start and finish, everything below starts <strong>and</strong> finishes. That’s an even number of ticks. Plus the last one: odd.</>,
+        ]}
+        right="B, C, D"
+        check={<>A <strong>is</strong> true if <M>{r`v`}</M> and everything on some route to it are still new at the moment <M>{r`u`}</M> starts. That little addition is called the white path theorem.</>}
+      />
     ),
   },
   {
@@ -187,12 +223,13 @@ while stack:
 print(*seen)`,
     answer: r`1,\ 4,\ 6,\ 5,\ 3,\ 2`, verify: "1, 4, 6, 5, 3, 2",
     solution: (
-      <>
-        <p>Neighbours go in smallest first, so they come out <strong>largest</strong> first. After 1 the stack is 2 3 4. Take 4, add 5 and 6. Take 6, which adds nothing. Take 5, add 2 and 3. Take
-          3, then 2. The old 3 and 2 at the bottom are skipped.</p>
-        <p><strong>Check:</strong> it&rsquo;s a proper depth-first order: 4, then its neighbours 6 and 5, then 5&rsquo;s neighbours 3 and 2. The recursive version, with the same lists, would
-          give 1 2 5 3 4 6.</p>
-      </>
+      <Solve
+        idea={<>The same search with a stack of your own in place of recursion. Neighbours are pushed smallest first, so they come out <strong>largest first</strong>. A node can be on the stack several times. The <code>continue</code> skips it when it’s been seen.</>}
+        steps={[
+          { do: <>Follow the stack (the top is on the right).</>, why: <><RowTable cols="take pushes stack" rows="1 2,_3,_4 2_3_4 | 4 5,_6 2_3_5_6 | 6 nothing 2_3_5 | 5 2,_3 2_3_2_3 | 3 nothing 2_3_2 | 2 nothing 2_3" />The old 3 and 2 at the bottom are skipped.<MathBlock tight>{r`1 \ 4 \ 6 \ 5 \ 3 \ 2`}</MathBlock></> },
+        ]}
+        check={<>It’s a proper depth-first order: 4, then its neighbours 6 and 5, then 5’s neighbours 3 and 2. The recursive version takes the smallest first and gives 1 2 5 3 4 6.</>}
+      />
     ),
   },
   {
@@ -203,12 +240,14 @@ print(*seen)`,
     answer: r`21,\ \ 20`, verify: "21, 20",
     technique: "take away the visited nodes and look at the shape that's left",
     solution: (
-      <>
-        <p>From the hub you step onto some rim node. The hub is visited, so from here on the graph is just a ring. You pick a direction, and there&rsquo;s a new node ahead at every step until you
-          have been all the way round. Nothing is ever finished before that. The stack holds the hub and all 20: 21 nodes.</p>
-        <p>There are <M>{r`20 + 20 = 40`}</M> edges and 20 of them are in the tree, so 20 are back edges.</p>
-        <p><strong>Check:</strong> breadth-first from the hub is the opposite: everything is 1 away. Same graph, same start, depth 20 against depth 1.</p>
-      </>
+      <Solve
+        idea={<>Start at the hub and step onto some rim node. The hub is visited now, so what’s left is just a <strong>ring</strong>. On a ring there’s always a new node ahead, until you’ve been all the way round. Nothing is finished before that.</>}
+        steps={[
+          { do: <>On the stack: the hub and all 20 rim nodes.</>, math: r`21` },
+          { do: <>Edges: 20 spokes and 20 on the rim. In the tree are <M>{r`21 - 1 = 20`}</M>.</>, math: r`40 - 20 = 20` },
+        ]}
+        check={<>Breadth-first search from the hub is the opposite: everything is 1 away. The same graph and the same start, depth 20 against depth 1. So the tree says as much about the search as about the graph.</>}
+      />
     ),
   },
   {
@@ -219,12 +258,16 @@ print(*seen)`,
     answer: r`128,\ \ 199`, verify: "128, 199",
     technique: "a node's time from start to finish is twice the size of what hangs below it, itself included",
     solution: (
-      <>
-        <p>The tree under node 2, counting 2 itself, has <M>{r`1 + 2 + 4 + 8 + 16 + 32 = 63`}</M> nodes: the last level is 64 to 95, all there. Each takes two ticks. So node 2 uses ticks 2 to 127,
-          and node 3 starts at <strong>128</strong>.</p>
-        <p>Under node 3 there are <M>{r`100 - 1 - 63 = 36`}</M> nodes, so it uses 72 ticks: 128 to <strong>199</strong>.</p>
-        <p><strong>Check:</strong> node 1 finishes at 200, which is <M>{r`2 \times 100`}</M>, one tick after node 3.</p>
-      </>
+      <Solve
+        idea={<>The arrows <M>{r`i \to 2i`}</M> and <M>{r`i \to 2i + 1`}</M> make a <strong>tree</strong>, numbered level by level. Each node uses two ticks. So count how many nodes lie below node 2 and below node 3.</>}
+        steps={[
+          { do: <>Below node 2 (with itself): one node, then 2, 4, 8, 16, 32 (the numbers 64 to 95). All exist.</>, math: r`1 + 2 + 4 + 8 + 16 + 32 = 63` },
+          { do: <>They use 126 ticks, from 2 to 127. So node 3 starts at</>, math: r`128` },
+          { do: <>Below node 3 (with itself) are the rest.</>, math: r`100 - 1 - 63 = 36 \text{ nodes} \quad\Rightarrow\quad 72 \text{ ticks}` },
+          { do: <>These nodes need two ticks each, 72 in all. The first tick is 128, so the last one is</>, math: r`128 + 72 - 1 = 199` },
+        ]}
+        check={<>Node 1 finishes at <M>{r`2 \cdot 100 = 200`}</M>, one tick after node 3. It fits: node 3 is the last child.</>}
+      />
     ),
   },
   {
@@ -236,14 +279,17 @@ print(*seen)`,
     verify: "A, C, D",
     technique: "in an undirected search, every edge runs up and down a branch, never across",
     solution: (
-      <>
-        <p>Every edge joins a node to one of its ancestors or descendants. A leaf has no descendants, so all its neighbours are ancestors: <strong>D</strong>. The other leaf isn&rsquo;t one of
-          them: <strong>A</strong>.</p>
-        <p><strong>C:</strong> take a leaf off a tree and what&rsquo;s left is still a tree, so it&rsquo;s connected without any other edge.</p>
-        <p><strong>B</strong> isn&rsquo;t certain. The leaf can have back edges to any number of ancestors.</p>
-        <p><strong>Check:</strong> A says that the leaves are a group with no edges among them. In a complete graph that&rsquo;s only possible with a single leaf, and the tree is indeed one long
-          line.</p>
-      </>
+      <Solve
+        idea={<>In an undirected graph, every edge joins a node with one of its <strong>ancestors or descendants</strong> in the tree. A leaf has no descendants. So all its neighbours lie on the path up to the start.</>}
+        choices={[
+          <>In an undirected graph, every edge that isn’t in the tree joins a node to one of its <strong>ancestors</strong>. A leaf has nothing below it, so neither of the two is an ancestor of the other. So there can’t be an edge between them.</>,
+          <>Not certain: it can have back edges to several ancestors.</>,
+          <>Take a leaf off the tree, and what’s left is still a tree, so still connected.</>,
+          <>All its neighbours are ancestors, and those lie on that path.</>,
+        ]}
+        right="A, C, D"
+        check={<>A says that no two leaves are joined. In a complete graph that’s only possible with a single leaf. And indeed the tree there is one long line.</>}
+      />
     ),
   },
   {
@@ -261,13 +307,14 @@ print(*seen)`,
     answer: r`4,\ \ 16`, verify: "4, 16",
     technique: "an arrow from u can't point to a node that starts after u has finished",
     solution: (
-      <>
-        <p>Before <M>u</M> finishes, the search looks along all its arrows. So everything it points to has started by then. An arrow <M>{r`u \to v`}</M> is impossible exactly when <M>v</M>{" "}
-          starts after <M>u</M> finishes.</p>
-        <p>Nodes 2 and 3 finish by tick 5. Nodes 4 and 5 start after that. So <M>{r`2 \to 4`}</M>, <M>{r`2 \to 5`}</M>, <M>{r`3 \to 4`}</M> and <M>{r`3 \to 5`}</M> are out: 4. The other 16 can all be
-          there at once.</p>
-        <p><strong>Check:</strong> the same four pairs the other way round are fine. They&rsquo;re cross edges, and a cross edge always points back in time.</p>
-      </>
+      <Solve
+        idea={<>Before a node finishes, the search has looked along <strong>all</strong> its arrows. So everything it points to has at least been started by then. So an arrow <M>{r`u \to v`}</M> is impossible exactly if <M>{r`v`}</M> starts <strong>after</strong> <M>{r`u`}</M> finishes.</>}
+        steps={[
+          { do: <>Node 2 finishes at 5, node 3 at 4. Nodes 4 and 5 start later, at 6 and 7. (And 1 finishes last.)</>, math: r`2 \to 4, \quad 2 \to 5, \quad 3 \to 4, \quad 3 \to 5 \quad\Rightarrow\quad 4` },
+          { do: <>All the others are possible, even all at once.</>, math: r`20 - 4 = 16` },
+        ]}
+        check={<>The same four pairs the other way round are fine: 4 → 2 and so on. They’re cross edges, and a cross edge always points back in time. Had 2 pointed to 4, the search would have gone there before finishing 2.</>}
+      />
     ),
   },
 ];

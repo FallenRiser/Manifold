@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -11,11 +12,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     statement: <>Write <M>{r`x^2 + 4y^2 - z^2 + 6xy - xz`}</M> as <M>{r`\mathbf x^\top A\mathbf x`}</M> with a symmetric <M>A</M>. What are <M>{r`a_{12}`}</M>, <M>{r`a_{13}`}</M> and <M>{r`a_{23}`}</M>?</>,
     answer: r`3,\ \ -\tfrac12,\ \ 0`, verify: "3, -1/2, 0",
     solution: (
-      <>
-        <p>Half of each mixed term. There&rsquo;s no <M>{r`yz`}</M>, so that place stays 0.</p>
-        <MathBlock>{r`A = \begin{pmatrix}1&3&-\frac12\\3&4&0\\-\frac12&0&-1\end{pmatrix}`}</MathBlock>
-        <p><strong>Check:</strong> at <M>{r`(1, 1, 1)`}</M> the form is <M>{r`1 + 4 - 1 + 6 - 1 = 9`}</M>. That has to be the sum of all nine entries: <M>{r`4 + 2 \cdot 3 - 2 \cdot \tfrac12 = 9`}</M>.</p>
-      </>
+      <Solve
+        idea={<>In <M>{r`\mathbf x^\top A\mathbf x`}</M>, the entry <M>{r`a_{12}`}</M> is multiplied by <M>{r`xy`}</M>, and so is <M>{r`a_{21}`}</M>. In a symmetric matrix the two are equal, so together they give <M>{r`2a_{12}\,xy`}</M>. That’s why each <strong>mixed</strong> term is split in half. The squares go on the diagonal unchanged.</>}
+        steps={[
+          { do: <>The squares: <M>{r`x^2`}</M> has 1, <M>{r`y^2`}</M> has 4 and <M>{r`z^2`}</M> has <M>{r`-1`}</M>. They go on the diagonal.</> },
+          { do: <><M>{r`6xy`}</M> is shared between two places.</>, math: r`a_{12} = \frac62 = 3` },
+          { do: <><M>{r`-xz`}</M> has <M>{r`-1`}</M> in front. It’s shared between two places as well.</>, math: r`a_{13} = -\frac12` },
+          { do: <>There’s no term with <M>{r`yz`}</M>, so its two places hold 0.</>, math: r`a_{23} = 0` },
+          { do: <>So the whole matrix is</>, math: r`A = \begin{pmatrix}1&3&-\frac12\\3&4&0\\-\frac12&0&-1\end{pmatrix}` },
+        ]}
+        check={<>At <M>{r`(1, 1, 1)`}</M> the form is <M>{r`1 + 4 - 1 + 6 - 1 = 9`}</M>. And <M>{r`\mathbf x^\top A\mathbf x`}</M> at that point is the sum of all nine entries: <M>{r`1 + 4 - 1 + 2 \cdot 3 + 2 \cdot \left(-\tfrac12\right) + 0 = 9`}</M>.</>}
+      />
     ),
   },
   {
@@ -24,10 +31,15 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
       <M>{r`\mathbf x^\top B\mathbf x`}</M> at <M>{r`\mathbf x = (2, -1)`}</M>?</>,
     answer: r`2,\ \ -1`, verify: "2, -1",
     solution: (
-      <>
-        <p>The symmetric part has <M>{r`\tfrac12(5 - 1) = 2`}</M> in both places. So the form is <M>{r`x^2 + 4xy + 3y^2`}</M>, and at <M>{r`(2, -1)`}</M> it&rsquo;s <M>{r`4 - 8 + 3 = -1`}</M>.</p>
-        <p><strong>Check:</strong> with <M>B</M> itself: <M>{r`B\mathbf x = (-3, -5)`}</M>, and <M>{r`2 \cdot (-3) + (-1) \cdot (-5) = -1`}</M>. The same.</p>
-      </>
+      <Solve
+        idea={<>A quadratic form only sees the <strong>sum</strong> of the two entries off the diagonal, because both are multiplied by <M>{r`xy`}</M>. So you may replace each by their average. That gives the symmetric matrix with the same form.</>}
+        steps={[
+          { do: <>The entries off the diagonal are 5 and <M>{r`-1`}</M>. Take the average.</>, math: r`\frac{5 + (-1)}{2} = 2` },
+          { do: <>So the form is</>, math: r`x^2 + 4xy + 3y^2`, why: <>The 4 is <M>{r`5 - 1`}</M>, or twice the average.</> },
+          { do: <>Put in <M>{r`x = 2`}</M> and <M>{r`y = -1`}</M>.</>, math: r`4 + 4 \cdot 2 \cdot (-1) + 3 \cdot 1 = 4 - 8 + 3 = -1` },
+        ]}
+        check={<>Do it with <M>{r`B`}</M> itself. <M>{r`B(2, -1) = (2 - 5,\ -2 - 3) = (-3, -5)`}</M>. Then <M>{r`(2, -1) \cdot (-3, -5) = -6 + 5 = -1`}</M>. The same.</>}
+      />
     ),
   },
   {
@@ -36,12 +48,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     options: opts(<M>{r`\begin{pmatrix}3&-2\\-2&2\end{pmatrix}`}</M>, <M>{r`\begin{pmatrix}2&3\\3&4\end{pmatrix}`}</M>, <M>{r`\begin{pmatrix}-2&1\\1&-3\end{pmatrix}`}</M>, <M>{r`\begin{pmatrix}3&3\\3&4\end{pmatrix}`}</M>),
     verify: "A, D",
     solution: (
-      <>
-        <p>Upper left entry and determinant must both be positive. A has 3 and <M>{r`6 - 4 = 2`}</M>, D has 3 and <M>{r`12 - 9 = 3`}</M>.</p>
-        <p><strong>B</strong> has determinant <M>{r`8 - 9 = -1`}</M>, a saddle. At <M>{r`(3, -2)`}</M> the form is <M>{r`18 - 36 + 16 = -2`}</M>.</p>
-        <p><strong>C</strong> has determinant 5, but at <M>{r`(1, 0)`}</M> its form is −2. It&rsquo;s a dome.</p>
-        <p><strong>Check:</strong> A has negative entries and passes. B has only positive ones and fails. In a 2 by 2 matrix the sign off the diagonal doesn&rsquo;t matter, only the size.</p>
-      </>
+      <Solve
+        idea={<><strong>Positive definite</strong> means: <M>{r`\mathbf x^\top A\mathbf x`}</M> is above 0 for every <M>{r`\mathbf x`}</M> except <M>{r`\mathbf 0`}</M>, so the surface is a bowl. For a symmetric 2 by 2 matrix two numbers decide it: the upper left entry must be positive, <strong>and</strong> the determinant must be positive.</>}
+        choices={[
+          <>The first entry, 3, is positive. The determinant is <M>{r`3 \cdot 2 - 4 = 2`}</M>, and that’s positive too. So it’s a bowl.</>,
+          <>2 is positive, but <M>{r`2 \cdot 4 - 9 = -1`}</M> isn’t. A saddle. For example at <M>{r`(3, -2)`}</M>: <M>{r`18 - 36 + 16 = -2`}</M>.</>,
+          <>The upper left entry is <M>{r`-2`}</M>. At <M>{r`(1, 0)`}</M> the form is already <M>{r`-2`}</M>. The determinant is <M>{r`6 - 1 = 5`}</M>, so it’s a dome.</>,
+          <>The first entry, 3, is positive. The determinant is <M>{r`3 \cdot 4 - 9 = 3`}</M>, and that’s positive too. So it’s a bowl.</>,
+        ]}
+        right="A, D"
+        check={<>Don’t judge by the signs of the entries. A has negative ones and passes, B has only positive ones and fails. What matters is whether the diagonal is strong enough against the entries beside it: in A, <M>{r`3 \cdot 2`}</M> beats <M>{r`2^2`}</M>, and in B, <M>{r`2 \cdot 4`}</M> doesn’t beat <M>{r`3^2`}</M>.</>}
+      />
     ),
   },
   {
@@ -49,10 +66,15 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     statement: <>Between which two numbers does <M>{r`\dfrac{3x^2 + 2xy + 3y^2}{x^2 + y^2}`}</M> lie for all <M>{r`(x, y) \ne (0, 0)`}</M>? Give the smallest value and then the largest.</>,
     answer: r`2,\ \ 4`, verify: "2, 4",
     solution: (
-      <>
-        <p>That&rsquo;s <M>{r`\mathbf x^\top A\mathbf x / \mathbf x^\top\mathbf x`}</M> with <M>{r`A = \begin{pmatrix}3&1\\1&3\end{pmatrix}`}</M>. Trace 6 and determinant 8 give the eigenvalues 2 and 4.</p>
-        <p><strong>Check:</strong> both are reached: <M>{r`(1, -1)`}</M> gives <M>{r`\tfrac42 = 2`}</M> and <M>{r`(1, 1)`}</M> gives <M>{r`\tfrac82 = 4`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The expression is <M>{r`\tfrac{\mathbf x^\top A\mathbf x}{\mathbf x^\top\mathbf x}`}</M>: the form divided by the squared length. It depends only on the direction. Along an eigenvector it’s exactly the eigenvalue, and in every other direction it’s a mix of them. So it runs from the smallest eigenvalue to the largest.</>}
+        steps={[
+          { do: <>Write the matrix. The <M>{r`2xy`}</M> is split into 1 and 1.</>, math: r`A = \begin{pmatrix}3&1\\1&3\end{pmatrix}` },
+          { do: <>Trace 6 and determinant <M>{r`9 - 1 = 8`}</M>. Two numbers with sum 6 and product 8:</>, math: r`2 \text{ and } 4` },
+          { do: <>So the expression lies between them.</>, math: r`2 \le \frac{3x^2 + 2xy + 3y^2}{x^2 + y^2} \le 4` },
+        ]}
+        check={<>Both ends are reached. At <M>{r`(1, -1)`}</M>: <M>{r`\tfrac{3 - 2 + 3}{2} = 2`}</M>. At <M>{r`(1, 1)`}</M>: <M>{r`\tfrac{3 + 2 + 3}{2} = 4`}</M>. And at <M>{r`(1, 0)`}</M> it’s 3, right in between.</>}
+      />
     ),
   },
   {
@@ -61,12 +83,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`q(-1, -2) = 3`}</M></>, <><M>{r`q(2, 4) = 6`}</M></>, <><M>{r`q(0, 0) = 0`}</M></>, <><M>q</M> is positive definite.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Multiply the point by <M>t</M>, and the height is multiplied by <M>{r`t^2`}</M>. With <M>{r`t = -1`}</M> nothing changes, and <M>{r`t = 0`}</M> gives 0.</p>
-        <p><strong>B</strong>: the factor is 4, so <M>{r`q(2, 4) = 12`}</M>.</p>
-        <p><strong>D</strong> fails for <M>{r`q = 7x^2 - y^2`}</M>. There <M>{r`q(1, 2) = 7 - 4 = 3`}</M>, and <M>{r`q(0, 1) = -1`}</M>.</p>
-        <p><strong>Check:</strong> one height tells you about one line through the origin, and about nothing else.</p>
-      </>
+      <Solve
+        idea={<>Every term of a quadratic form has two factors from the point: <M>{r`x^2`}</M>, <M>{r`xy`}</M> or <M>{r`y^2`}</M>. So if you multiply the point by <M>{r`t`}</M>, the value is multiplied by <M>{r`t^2`}</M>. One known value therefore tells you the value on the whole line through the origin and that point, and nothing about other directions.</>}
+        choices={[
+          <>Both variables are multiplied by <M>{r`-1`}</M>. A quadratic form then gets the factor <M>{r`(-1)^2 = 1`}</M>. So the value stays 3.</>,
+          <>That’s <M>{r`t = 2`}</M>, so the factor is 4: <M>{r`q(2, 4) = 4 \cdot 3 = 12`}</M>, not 6.</>,
+          <>Every term of a quadratic form has a square or a product of two variables in it. If both variables are 0, every term is 0, so the sum is 0.</>,
+          <>Take <M>{r`q = 7x^2 - y^2`}</M>. Then <M>{r`q(1, 2) = 7 - 4 = 3`}</M>, as given. But <M>{r`q(0, 1) = -1`}</M>.</>,
+        ]}
+        right="A, C"
+        check={<>Try A and B with the form in D: <M>{r`q(-1, -2) = 7 - 4 = 3`}</M> and <M>{r`q(2, 4) = 28 - 16 = 12`}</M>.</>}
+      />
     ),
   },
   {
@@ -75,12 +102,16 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
       neither. Find <M>p</M> and <M>s</M>.</>,
     answer: r`1,\ \ -4`, verify: "1, -4",
     solution: (
-      <>
-        <MathBlock>{r`\det A = k(k + 3) - 4 = k^2 + 3k - 4 = (k - 1)(k + 4)`}</MathBlock>
-        <p>It&rsquo;s positive for <M>{r`k > 1`}</M> and for <M>{r`k < -4`}</M>. In the first case the upper left entry <M>k</M> is positive, so it&rsquo;s a bowl. In the second it&rsquo;s negative, so
-          it&rsquo;s a dome.</p>
-        <p><strong>Check:</strong> <M>{r`k = 0`}</M> lies in between, and there <M>{r`4xy + 3y^2`}</M> is 7 at <M>{r`(1, 1)`}</M> and −1 at <M>{r`(1, -1)`}</M>. A saddle.</p>
-      </>
+      <Solve
+        idea={<>The form is a <strong>bowl</strong> if the upper left entry and the determinant are both positive. It’s a <strong>dome</strong> if the determinant is positive and the upper left entry negative. With a negative determinant it’s a saddle. So first find where the determinant is positive.</>}
+        steps={[
+          { do: <>Write the matrix and its determinant. <M>{r`4xy`}</M> is split into 2 and 2.</>, math: r`\begin{vmatrix}k&2\\2&k + 3\end{vmatrix} = k(k + 3) - 4 = k^2 + 3k - 4` },
+          { do: <>Factor it. Product <M>{r`-4`}</M> and sum 3:</>, math: r`(k - 1)(k + 4)` },
+          { do: <>It’s positive if both brackets have the same sign.</>, math: r`k > 1 \quad \text{or} \quad k < -4` },
+          { do: <>For <M>{r`k > 1`}</M> the upper left entry <M>{r`k`}</M> is positive: a bowl. For <M>{r`k < -4`}</M> it’s negative: a dome.</>, math: r`p = 1, \qquad s = -4` },
+        ]}
+        check={<>Try one value in between, <M>{r`k = 0`}</M>: <M>{r`4xy + 3y^2`}</M> is <M>{r`4 + 3 = 7`}</M> at <M>{r`(1, 1)`}</M> and <M>{r`-4 + 3 = -1`}</M> at <M>{r`(1, -1)`}</M>. Both signs, so it’s a saddle. And <M>{r`k = 2`}</M> gives <M>{r`2x^2 + 4xy + 5y^2`}</M> with determinant <M>{r`10 - 4 = 6`}</M>, a bowl.</>}
+      />
     ),
   },
   {
@@ -89,12 +120,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`2, 1, 3`}</M>: positive definite</>, <><M>{r`-2, 1, -3`}</M>: negative definite</>, <><M>{r`-1, -2, -3`}</M>: negative definite</>, <><M>{r`1, 0, 0`}</M>: positive semidefinite</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: all positive. B: the signs are <M>{r`-, +, -`}</M>, which is the pattern for a dome.</p>
-        <p><strong>C</strong>: <M>{r`d_2 < 0`}</M> means that the upper left 2 by 2 corner is a saddle already. An example is the diagonal matrix with −1, 2, <M>{r`\tfrac32`}</M>.</p>
-        <p><strong>D</strong> fails for the diagonal matrix with 1, 0, −1. Its leading minors are 1, 0, 0, and at <M>{r`(0, 0, 1)`}</M> the form is −1.</p>
-        <p><strong>Check:</strong> for D you&rsquo;d need the other principal minors as well, such as the lower right entry by itself.</p>
-      </>
+      <Solve
+        idea={<>The leading minors are the determinants of the upper left corners of size 1, 2 and 3. All positive: <strong>positive definite</strong>. Signs <M>{r`-, +, -`}</M>: <strong>negative definite</strong>, because <M>{r`-A`}</M> then has only positive ones, and turning all signs of a matrix turns the determinant for odd sizes. For “semidefinite” the leading ones aren’t enough.</>}
+        choices={[
+          <>A symmetric matrix is positive definite exactly if all its leading minors are positive. 2, 1 and 3 are all above 0, so the conclusion is right.</>,
+          <>For a dome, the minors must have the signs <M>{r`-, +, -`}</M> in turn. <M>{r`-2`}</M>, 1 and <M>{r`-3`}</M> do exactly that. So the conclusion is right.</>,
+          <><M>{r`d_2`}</M> is negative. So the upper left 2 by 2 corner is a saddle already, and the whole form takes both signs. The diagonal matrix with <M>{r`-1`}</M>, 2 and <M>{r`\tfrac32`}</M> has these minors.</>,
+          <>The diagonal matrix with 1, 0 and <M>{r`-1`}</M> has the minors 1, 0 and 0. But at <M>{r`(0, 0, 1)`}</M> its form is <M>{r`-1`}</M>.</>,
+        ]}
+        right="A, B"
+        check={<>For B take the diagonal matrix with <M>{r`-2`}</M>, <M>{r`-\tfrac12`}</M> and <M>{r`-3`}</M>: <M>{r`d_1 = -2`}</M>, <M>{r`d_2 = 1`}</M>, <M>{r`d_3 = -3`}</M>. All entries negative, so it’s a dome. For D you’d also need the other corners, such as the lower right entry alone.</>}
+      />
     ),
   },
   {
@@ -103,12 +139,16 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
       <M>{r`\alpha, \beta, \gamma, \delta`}</M>.</>,
     answer: r`2,\ \ 1,\ \ 1,\ \ 2`, verify: "2, 1, 1, 2",
     solution: (
-      <>
-        <p>Everything with <M>x</M> goes into the first square: <M>{r`(x + 2y + z)^2`}</M>. It also contains <M>{r`4y^2 + z^2 + 4yz`}</M>, so take that away from the rest:</p>
-        <MathBlock>{r`y^2 + 2yz + (c - 1)z^2 = (y + z)^2 + (c - 2)z^2.`}</MathBlock>
-        <p><strong>Check:</strong> the numbers in front are the pivots 1, 1 and <M>{r`c - 2`}</M>. So the determinant is <M>{r`c - 2`}</M>, and the form is positive definite exactly for{" "}
-          <M>{r`c > 2`}</M>.</p>
-      </>
+      <Solve
+        idea={<>This is <strong>completing the square</strong> with three unknowns. Put everything that contains <M>{r`x`}</M> into the first square. That square also brings terms without <M>{r`x`}</M> that you didn’t want, so take them away from the rest. Then do the same with <M>{r`y`}</M>. The numbers that come out are the ones from elimination.</>}
+        steps={[
+          { do: <>All terms with <M>{r`x`}</M> are <M>{r`x^2 + 4xy + 2xz`}</M>. Half of 4 and half of 2 go into the bracket.</>, math: r`(x + 2y + z)^2 = x^2 + 4y^2 + z^2 + 4xy + 2xz + 4yz`, why: <>So <M>{r`\alpha = 2`}</M> and <M>{r`\beta = 1`}</M>.</> },
+          { do: <>Take the extra terms <M>{r`4y^2 + z^2 + 4yz`}</M> away from what the form has left, <M>{r`5y^2 + cz^2 + 6yz`}</M>.</>, math: r`y^2 + (c - 1)z^2 + 2yz` },
+          { do: <>Now the terms with <M>{r`y`}</M>. Half of 2 goes into the bracket.</>, math: r`(y + z)^2 = y^2 + 2yz + z^2`, why: <>So <M>{r`\gamma = 1`}</M>.</> },
+          { do: <>Take the extra <M>{r`z^2`}</M> away.</>, math: r`(c - 1)z^2 - z^2 = (c - 2)z^2`, why: <>So <M>{r`\delta = 2`}</M>.</> },
+        ]}
+        check={<>Test one point, <M>{r`(1, 1, 1)`}</M>. The form is <M>{r`1 + 5 + c + 4 + 2 + 6 = 18 + c`}</M>. The squares give <M>{r`(1 + 2 + 1)^2 + (1 + 1)^2 + c - 2 = 16 + 4 + c - 2 = 18 + c`}</M>. And you can read off that it’s a bowl exactly for <M>{r`c > 2`}</M>.</>}
+      />
     ),
   },
   {
@@ -117,13 +157,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`A^{-1} + B`}</M></>, <><M>{r`A - B`}</M></>, <><M>{r`S^\top AS`}</M>, for every square <M>S</M></>, <><M>{r`A^3`}</M></>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: the eigenvalues of <M>{r`A^{-1}`}</M> are <M>{r`\tfrac1\lambda > 0`}</M>, and two bowls add up to a bowl. D: <M>{r`A^3`}</M> is symmetric, with eigenvalues <M>{r`\lambda^3 > 0`}</M>.</p>
-        <p><strong>B</strong> fails for <M>{r`A = I, B = 2I`}</M>.</p>
-        <p><strong>C</strong> fails for <M>{r`S = 0`}</M>, and for every <M>S</M> without an inverse. If <M>{r`S\mathbf x = \mathbf 0`}</M>, the height at <M>{r`\mathbf x`}</M> is 0. It&rsquo;s only positive
-          semidefinite.</p>
-        <p><strong>Check:</strong> with 1 by 1 matrices, which are positive numbers <M>a</M> and <M>b</M>, the four are <M>{r`\tfrac1a + b`}</M>, <M>{r`a - b`}</M>, <M>{r`s^2a`}</M> and <M>{r`a^3`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A symmetric matrix is positive definite exactly when all its eigenvalues are positive. The sum of two bowls is a bowl again: at every point you add two positive heights. For the rest, test with very simple matrices, even 1 by 1: a positive definite 1 by 1 matrix is just a positive number.</>}
+        choices={[
+          <><M>{r`A^{-1}`}</M> has the eigenvalues <M>{r`\tfrac1\lambda`}</M>, all positive. So it’s a bowl, and a bowl plus a bowl is a bowl.</>,
+          <>Take <M>{r`A = I`}</M> and <M>{r`B = 2I`}</M>. Both are bowls. But <M>{r`A - B = -I`}</M> is a dome. So a difference needn’t be positive definite.</>,
+          <>With <M>{r`S = 0`}</M> you get the zero matrix, whose height is 0 everywhere. It works only if <M>{r`S`}</M> has an inverse. Otherwise some <M>{r`\mathbf x \ne \mathbf 0`}</M> has <M>{r`S\mathbf x = \mathbf 0`}</M> and the height 0.</>,
+          <><M>{r`A^3`}</M> is symmetric with the eigenvalues <M>{r`\lambda^3`}</M>, all positive.</>,
+        ]}
+        right="A, D"
+        check={<>With numbers <M>{r`a, b > 0`}</M> the four are <M>{r`\tfrac1a + b`}</M>, <M>{r`a - b`}</M>, <M>{r`s^2a`}</M> and <M>{r`a^3`}</M>. The first and the last are always positive. The second can be negative, and the third is 0 for <M>{r`s = 0`}</M>.</>}
+      />
     ),
   },
   {
@@ -132,12 +176,15 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
       <M>{r`A^\top A`}</M> has height 0 at a point <M>{r`(t, -1)`}</M>. Find <M>t</M>.</>,
     answer: r`6,\ \ 3`, verify: "6, 3",
     solution: (
-      <>
-        <p>The height is <M>{r`|A\mathbf x|^2`}</M>. It&rsquo;s 0 away from the origin only if the columns are dependent: the second must be 3 times the first, so <M>{r`k = 6`}</M>. Then 3 times the first column
-          minus the second is <M>{r`\mathbf 0`}</M>.</p>
-        <p><strong>Check:</strong> the long way, <M>{r`A^\top A = \begin{pmatrix}6&6 + 2k\\6 + 2k&18 + k^2\end{pmatrix}`}</M> has determinant <M>{r`2k^2 - 24k + 72 = 2(k - 6)^2`}</M>. It&rsquo;s never negative, and
-          0 only at 6.</p>
-      </>
+      <Solve
+        idea={<>The height of <M>{r`A^\top A`}</M> at <M>{r`\mathbf x`}</M> is <M>{r`\mathbf x^\top A^\top A\mathbf x = |A\mathbf x|^2`}</M>, a squared length. It’s never negative. It’s 0 away from the origin only if <M>{r`A\mathbf x = \mathbf 0`}</M> for some <M>{r`\mathbf x \ne \mathbf 0`}</M>, and that means that the columns of <M>{r`A`}</M> are <strong>dependent</strong>. So find the <M>{r`k`}</M> for which one column is a multiple of the other.</>}
+        steps={[
+          { do: <>Compare the first entries of the two columns, 1 and 3, and the last ones, <M>{r`-1`}</M> and <M>{r`-3`}</M>.</>, math: r`(3, k, -3) = 3 \cdot (1, 2, -1) = (3, 6, -3)` },
+          { do: <>In the first and last entries the second column is 3 times the first. So the middle one must be too.</>, math: r`k = 6` },
+          { do: <>Then 3 times the first column minus the second is <M>{r`\mathbf 0`}</M>.</>, math: r`3(1, 2, -1) - (3, 6, -3) = (0, 0, 0) \quad\Rightarrow\quad \mathbf x = (3, -1)`, why: <>So <M>{r`t = 3`}</M>.</> },
+        ]}
+        check={<>The long way: <M>{r`A^\top A = \begin{pmatrix}6&6 + 2k\\6 + 2k&18 + k^2\end{pmatrix}`}</M> has the determinant <M>{r`6(18 + k^2) - (6 + 2k)^2 = 2k^2 - 24k + 72 = 2(k - 6)^2`}</M>. It’s 0 only for <M>{r`k = 6`}</M>, and never negative.</>}
+      />
     ),
   },
   {
@@ -146,13 +193,16 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
       lies?</>,
     answer: r`4,\ \ 2,\ \ 3`, verify: "4, 2, 3",
     solution: (
-      <>
-        <p><M>{r`A = \begin{pmatrix}37&-9\\-9&13\end{pmatrix}`}</M> has trace 50 and determinant <M>{r`481 - 81 = 400`}</M>, so the eigenvalues are 10 and 40. At distance <M>s</M> along an eigenvector the height is{" "}
-          <M>{r`\lambda s^2`}</M>:</p>
-        <MathBlock>{r`10s^2 = 160: \; s = 4, \qquad 40s^2 = 160: \; s = 2.`}</MathBlock>
-        <p>The longer one belongs to 10. <M>{r`(A - 10I)\mathbf x = \mathbf 0`}</M> reads <M>{r`27x - 9y = 0`}</M>, so <M>{r`y = 3x`}</M>.</p>
-        <p><strong>Check:</strong> at <M>{r`(1, 3)`}</M> the form is <M>{r`37 - 54 + 117 = 100`}</M>, and <M>{r`10 \cdot |\mathbf x|^2 = 10 \cdot 10`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Along an eigenvector the form is simply <M>{r`\lambda s^2`}</M>, where <M>{r`s`}</M> is the distance from the origin. So the axes of the ellipse lie on the eigenvectors. Set <M>{r`\lambda s^2 = 160`}</M> and solve for <M>{r`s`}</M>. The <strong>smaller</strong> eigenvalue belongs to the <strong>longer</strong> axis, because there the height grows slowly and you have to walk further.</>}
+        steps={[
+          { do: <>Write the matrix. <M>{r`-18xy`}</M> is split into <M>{r`-9`}</M> and <M>{r`-9`}</M>.</>, math: r`A = \begin{pmatrix}37&-9\\-9&13\end{pmatrix}` },
+          { do: <>Trace 50 and determinant <M>{r`481 - 81 = 400`}</M>. Two numbers with sum 50 and product 400:</>, math: r`10 \text{ and } 40` },
+          { do: <>Along each direction the curve is reached where eigenvalue times length squared is 160.</>, math: r`10s^2 = 160 \Rightarrow s = 4, \qquad 40s^2 = 160 \Rightarrow s = 2` },
+          { do: <>The longer one belongs to 10. Its direction solves <M>{r`(A - 10I)\mathbf x = \mathbf 0`}</M>. The first row is</>, math: r`27x - 9y = 0 \quad\Rightarrow\quad y = 3x`, why: <>So the slope is 3.</> },
+        ]}
+        check={<>Take the point at distance 4 in the direction <M>{r`(1, 3)`}</M>: <M>{r`\tfrac{4}{\sqrt{10}}(1, 3)`}</M>. The form at <M>{r`(1, 3)`}</M> is <M>{r`37 - 54 + 117 = 100`}</M>, and with the factor <M>{r`\tfrac{16}{10}`}</M> that’s 160. It lies on the ellipse.</>}
+      />
     ),
   },
   {
@@ -161,13 +211,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`H = \begin{pmatrix}2&1\\1&3\end{pmatrix}`}</M>: local minimum</>, <><M>{r`H = \begin{pmatrix}1&2\\2&3\end{pmatrix}`}</M>: local minimum</>, <><M>{r`H = \begin{pmatrix}-2&0\\0&0\end{pmatrix}`}</M>: local maximum</>, <><M>{r`H = \begin{pmatrix}-1&2\\2&-5\end{pmatrix}`}</M>: local maximum</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A has 2 and determinant 5: a bowl. D has −1 and determinant 1: a dome.</p>
-        <p><strong>B</strong> has determinant −1, so it&rsquo;s a saddle. Both diagonal entries are positive, and still the ground falls in the direction <M>{r`(3, -2)`}</M>, where the form is{" "}
-          <M>{r`9 - 24 + 12 = -3`}</M>.</p>
-        <p><strong>C</strong> is only negative semidefinite. For <M>{r`f = -x^2 + y^4`}</M> this is the <M>H</M> at the origin, and <M>f</M> rises along the <M>y</M>-axis.</p>
-        <p><strong>Check:</strong> <M>{r`-x^2 - y^4`}</M> has the same <M>H</M> as in C, and there it <em>is</em> a maximum. So <M>H</M> can&rsquo;t decide.</p>
-      </>
+      <Solve
+        idea={<>Near a flat point, <M>{r`f`}</M> looks like the quadratic form of <M>{r`H`}</M>. A bowl means a minimum, a dome a maximum, a saddle neither. For a symmetric 2 by 2 matrix: determinant positive and upper left entry positive is a bowl, determinant positive and upper left entry negative is a dome, determinant negative is a saddle. With determinant 0, <M>{r`H`}</M> <strong>can’t decide</strong>.</>}
+        choices={[
+          <>2 is positive, and <M>{r`2 \cdot 3 - 1 = 5`}</M> is too. A bowl, so a minimum.</>,
+          <>The determinant is <M>{r`3 - 4 = -1`}</M>, a saddle. Both diagonal entries are positive, and still the ground falls in the direction <M>{r`(3, -2)`}</M>: <M>{r`9 - 24 + 12 = -3`}</M>.</>,
+          <>The determinant is 0. <M>{r`f = -x^2 + y^4`}</M> has this <M>{r`H`}</M> at the origin, and it rises along the <M>{r`y`}</M>-axis. So “maximum” doesn’t follow.</>,
+          <><M>{r`-1`}</M> is negative, and <M>{r`5 - 4 = 1`}</M> is positive. A dome, so a maximum.</>,
+        ]}
+        right="A, D"
+        check={<>For C, compare two functions with the same <M>{r`H`}</M>: <M>{r`-x^2 + y^4`}</M> has no maximum at the origin, and <M>{r`-x^2 - y^4`}</M> does. So nobody could tell from <M>{r`H`}</M> alone.</>}
+      />
     ),
   },
   {
@@ -175,13 +229,16 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     statement: <><M>{r`\begin{pmatrix}0&p&q\\p&2&3\\q&3&s\end{pmatrix}`}</M> is positive semidefinite. Find <M>p</M>, <M>q</M> and the smallest possible <M>s</M>.</>,
     answer: r`0,\ \ 0,\ \ \tfrac92`, verify: "0, 0, 9/2",
     solution: (
-      <>
-        <p>Rows 1 and 2 with the same columns give the principal minor <M>{r`0 \cdot 2 - p^2`}</M>. It mustn&rsquo;t be negative, so <M>{r`p = 0`}</M>. Rows 1 and 3 give <M>{r`q = 0`}</M> in the same way. Rows 2 and 3
-          give <M>{r`2s - 9 \ge 0`}</M>.</p>
-        <p>At <M>{r`s = \tfrac92`}</M> it works: the form is <M>{r`2(y + \tfrac32z)^2`}</M>.</p>
-        <p><strong>Check:</strong> without minors: at <M>{r`(t, 1, 0)`}</M> the height is <M>{r`2pt + 2`}</M>. For <M>{r`p \ne 0`}</M> some <M>t</M> makes it negative. A 0 on the diagonal of a positive semidefinite
-          matrix always clears its whole row.</p>
-      </>
+      <Solve
+        idea={<><strong>Positive semidefinite</strong> means that the height is never negative, in any direction. If you use only two of the three variables, that must hold as well. So every 2 by 2 part (the same rows and columns) needs a determinant that isn’t negative. A 0 on the diagonal is then very strict.</>}
+        steps={[
+          { do: <>In a semidefinite matrix no small determinant on the diagonal is negative. Rows and columns 1 and 2:</>, math: r`0 \cdot 2 - p^2 \ge 0 \quad\Rightarrow\quad p = 0` },
+          { do: <>The same for rows and columns 1 and 3.</>, math: r`0 \cdot s - q^2 \ge 0 \quad\Rightarrow\quad q = 0` },
+          { do: <>And for rows and columns 2 and 3.</>, math: r`2s - 9 \ge 0 \quad\Rightarrow\quad s \ge \frac92` },
+          { do: <>Does the smallest value really work? With <M>{r`s = \tfrac92`}</M> the form is</>, math: r`2y^2 + 6yz + \frac92z^2 = 2\left(y + \frac32z\right)^2`, why: <>A square, so it’s never negative. Yes.</> },
+        ]}
+        check={<>See why the 0 clears its row. At <M>{r`(t, 1, 0)`}</M> the height is <M>{r`2pt + 2`}</M>. If <M>{r`p`}</M> weren’t 0, you could choose <M>{r`t`}</M> so that this is negative, for example <M>{r`t = -\tfrac2p`}</M>, which gives <M>{r`-2`}</M>.</>}
+      />
     ),
   },
   {
@@ -192,12 +249,16 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     answer: r`3,\ \ 1`, verify: "3, 1",
     technique: "see the matrix as a sum of squares",
     solution: (
-      <>
-        <p>Take away the square of the total, which is a matrix full of ones. The first row and column become 0, and the other entries are one smaller: the same pattern in 5 by 5. So</p>
-        <MathBlock>{r`\mathbf x^\top A\mathbf x = (x_1 + \cdots + x_6)^2 + (x_2 + \cdots + x_6)^2 + \cdots + x_6^2.`}</MathBlock>
-        <p>For this <M>{r`\mathbf x`}</M> the six sums are 0, −1, 0, −1, 0, −1. That gives 3. All the numbers in front of the squares are 1, and those are the pivots. So the determinant is 1.</p>
-        <p><strong>Check:</strong> for 2 by 2: <M>{r`\det\begin{pmatrix}1&1\\1&2\end{pmatrix} = 1`}</M>. And the matrix is positive definite, which you can&rsquo;t tell from its entries at a glance.</p>
-      </>
+      <Solve
+        idea={<>“The smaller one of <M>{r`i`}</M> and <M>{r`j`}</M>” counts something: it’s how many of the numbers 1, 2, 3, ... are at most <M>{r`i`}</M> <strong>and</strong> at most <M>{r`j`}</M>. So the matrix is a sum of simple layers: a full block of ones from 1 on, a block from 2 on, from 3 on, and so on. A block of ones gives the square of a sum.</>}
+        steps={[
+          { do: <>So the form is a sum of six squares.</>, math: r`(x_1 + \cdots + x_6)^2 + (x_2 + \cdots + x_6)^2 + \cdots + (x_5 + x_6)^2 + x_6^2` },
+          { do: <>Put in <M>{r`(1, -1, 1, -1, 1, -1)`}</M> and work out the six sums, starting at the full one.</>, math: r`0, \quad -1, \quad 0, \quad -1, \quad 0, \quad -1` },
+          { do: <>Square the six numbers, and add them.</>, math: r`0 + 1 + 0 + 1 + 0 + 1 = 3` },
+          { do: <>All six squares have a 1 in front. Those numbers are the pivots of elimination, and the determinant is their product.</>, math: r`1^6 = 1` },
+        ]}
+        check={<>Test it for 2 by 2: <M>{r`\begin{pmatrix}1&1\\1&2\end{pmatrix}`}</M> has the form <M>{r`x^2 + 2xy + 2y^2 = (x + y)^2 + y^2`}</M> and the determinant <M>{r`2 - 1 = 1`}</M>.</>}
+      />
     ),
   },
   {
@@ -207,13 +268,15 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     answer: r`-\tfrac14,\ \ 1`, verify: "-1/4, 1",
     technique: "test the directions that the pattern suggests",
     solution: (
-      <>
-        <p>At <M>{r`(1, 1, 1, 1, 1)`}</M> the height is the sum of all 25 entries: <M>{r`5 + 20c \ge 0`}</M>, so <M>{r`c \ge -\tfrac14`}</M>. At <M>{r`(1, -1, 0, 0, 0)`}</M> it&rsquo;s{" "}
-          <M>{r`2 - 2c \ge 0`}</M>, so <M>{r`c \le 1`}</M>.</p>
-        <p>These two are enough. The matrix is <M>{r`(1 - c)I`}</M> plus <M>c</M> times the matrix of ones. Its eigenvectors are the all-ones vector, with the eigenvalue <M>{r`1 + 4c`}</M>, and the vectors whose entries
-          add up to 0, with <M>{r`1 - c`}</M>.</p>
-        <p><strong>Check:</strong> for two measurements the same argument gives −1 to 1, as it should. Five things can&rsquo;t all be strongly opposed to each other.</p>
-      </>
+      <Solve
+        idea={<>A covariance matrix is always positive semidefinite, because <M>{r`\mathbf x^\top\Sigma\mathbf x`}</M> is the variance of a mix of the measurements, and a variance is never negative. So test clever mixes: each one gives a limit for <M>{r`c`}</M>. Then make sure that the limits are really enough.</>}
+        steps={[
+          { do: <>Add up all five measurements. The variance is the sum of all 25 entries: five 1s and twenty <M>{r`c`}</M>s.</>, math: r`5 + 20c \ge 0 \quad\Rightarrow\quad c \ge -\frac14` },
+          { do: <>Take the difference of two measurements.</>, math: r`1 + 1 - 2c \ge 0 \quad\Rightarrow\quad c \le 1` },
+          { do: <>Are these two enough? The matrix is <M>{r`(1 - c)I`}</M> plus <M>{r`c`}</M> times the matrix of ones. Its eigenvalues are <M>{r`1 + 4c`}</M>, for the vector of ones, and <M>{r`1 - c`}</M>, for all vectors with sum 0.</>, math: r`1 + 4c \ge 0 \text{ and } 1 - c \ge 0`, why: <>Those are exactly the two limits. So yes: <M>{r`c`}</M> runs from <M>{r`-\tfrac14`}</M> to 1.</> },
+        ]}
+        check={<>For two measurements the same argument gives <M>{r`2 + 2c \ge 0`}</M>, so <M>{r`-1`}</M> to 1, the range you know from a correlation. With more measurements the lower limit moves up. Five things can’t all be strongly opposed to each other: if A is against B and B against C, then A and C tend to agree.</>}
+      />
     ),
   },
   {
@@ -223,12 +286,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     answer: r`1,\ \ 1,\ \ 1`, verify: "1, 1, 1",
     technique: "only independent squares may be counted",
     solution: (
-      <>
-        <p>With <M>{r`u = x + y`}</M> and <M>{r`v = y + z`}</M>, the third bracket is <M>{r`u - v`}</M>:</p>
-        <MathBlock>{r`u^2 + v^2 - (u - v)^2 = 2uv = \tfrac12(u + v)^2 - \tfrac12(u - v)^2.`}</MathBlock>
-        <p>One plus and one minus, from two independent brackets. The third direction is flat: <M>{r`u = v = 0`}</M>.</p>
-        <p><strong>Check:</strong> multiplied out, the matrix is <M>{r`\begin{pmatrix}0&1&1\\1&2&1\\1&1&0\end{pmatrix}`}</M>. It sends <M>{r`(1, -1, 1)`}</M> to <M>{r`\mathbf 0`}</M>, and its trace is 2.</p>
-      </>
+      <Solve
+        idea={<>You could multiply out and solve an equation of degree 3. But only the <strong>signs</strong> of the eigenvalues are asked for. If you write the form with independent brackets, the number of plus squares and minus squares is the number of positive and negative eigenvalues. Careful: the three brackets here aren’t independent.</>}
+        steps={[
+          { do: <>Give the first two brackets names.</>, math: r`u = x + y, \qquad v = y + z` },
+          { do: <>The third is made of them: <M>{r`x - z = (x + y) - (y + z)`}</M>.</>, math: r`x - z = u - v` },
+          { do: <>Put that in and multiply out.</>, math: r`u^2 + v^2 - (u - v)^2 = u^2 + v^2 - u^2 + 2uv - v^2 = 2uv` },
+          { do: <>Write the product as a difference of squares.</>, math: r`2uv = \frac12(u + v)^2 - \frac12(u - v)^2`, why: <>One plus and one minus, with the independent brackets <M>{r`u + v`}</M> and <M>{r`u - v`}</M>.</> },
+          { do: <>There are three variables and only two brackets. So one direction is flat: one eigenvalue is 0.</>, math: r`1 \text{ positive}, \quad 1 \text{ negative}, \quad 1 \text{ zero}` },
+        ]}
+        check={<>Multiplied out, <M>{r`2uv = 2(x + y)(y + z)`}</M> has the matrix <M>{r`\begin{pmatrix}0&1&1\\1&2&1\\1&1&0\end{pmatrix}`}</M>. It sends <M>{r`(1, -1, 1)`}</M> to <M>{r`(0, 0, 0)`}</M>, the zero. And at <M>{r`(0, 1, 0)`}</M> the form is 2, while at <M>{r`(1, 0, -1)`}</M> it’s <M>{r`-2`}</M>. Both signs appear.</>}
+      />
     ),
   },
   {
@@ -238,13 +306,17 @@ export const QUADRATIC_PROBLEMS: Problem[] = [
     answer: r`1,\ \ -1`, verify: "1, -1",
     technique: "factor before you build the matrix",
     solution: (
-      <>
-        <p>It&rsquo;s <M>{r`uv`}</M> with <M>{r`u = x_1 + x_3`}</M> and <M>{r`v = x_2 + x_4`}</M>. Since <M>{r`(u - v)^2 \ge 0`}</M> and <M>{r`(x_1 - x_3)^2 \ge 0`}</M>,</p>
-        <MathBlock>{r`uv \le \tfrac12(u^2 + v^2), \qquad u^2 \le 2(x_1^2 + x_3^2), \qquad v^2 \le 2(x_2^2 + x_4^2).`}</MathBlock>
-        <p>Together: <M>{r`uv \le 1`}</M>. With all four equal to <M>{r`\tfrac12`}</M> you get there. Turn the signs of <M>{r`x_2`}</M> and <M>{r`x_4`}</M> round, and every value becomes its negative. So the smallest one is
-          −1.</p>
-        <p><strong>Check:</strong> the matrix has <M>{r`\tfrac12`}</M> for each pair of neighbours in the ring. Each row adds up to 1, so 1 is an eigenvalue, with the eigenvector of all ones.</p>
-      </>
+      <Solve
+        idea={<>Look for a product. In <M>{r`x_1x_2 + x_2x_3 + x_3x_4 + x_4x_1`}</M> the odd ones always meet the even ones, so it’s <M>{r`(x_1 + x_3)(x_2 + x_4)`}</M>. Now it’s a question about two numbers <M>{r`u`}</M> and <M>{r`v`}</M>, and for these you know that <M>{r`uv \le \tfrac12(u^2 + v^2)`}</M>.</>}
+        steps={[
+          { do: <>Two of the four numbers always meet the same two others. So it can be factored.</>, math: r`x_1x_2 + x_2x_3 + x_3x_4 + x_4x_1 = (x_1 + x_3)(x_2 + x_4) = uv` },
+          { do: <>A product is at most half the sum of the squares, since <M>{r`(u - v)^2 \ge 0`}</M>.</>, math: r`uv \le \frac12(u^2 + v^2)` },
+          { do: <>For the same reason <M>{r`u^2 = (x_1 + x_3)^2 \le 2(x_1^2 + x_3^2)`}</M>, and likewise for <M>{r`v`}</M>. Put both in.</>, math: r`uv \le \frac12 \cdot 2(x_1^2 + x_2^2 + x_3^2 + x_4^2) = 1` },
+          { do: <>Is it reached? All four equal to <M>{r`\tfrac12`}</M>: the squares add up to 1, and <M>{r`u = v = 1`}</M>.</>, math: r`\text{largest value } 1` },
+          { do: <>Turn the signs of <M>{r`x_2`}</M> and <M>{r`x_4`}</M>. Then <M>{r`v`}</M> turns its sign and the squares stay the same. So every value also appears with a minus.</>, math: r`\text{smallest value } -1` },
+        ]}
+        check={<>As a matrix, each entry for neighbours in the ring is <M>{r`\tfrac12`}</M>, so every row adds up to 1. That makes 1 an eigenvalue, with <M>{r`(1, 1, 1, 1)`}</M>. And <M>{r`(1, -1, 1, -1)`}</M> belongs to <M>{r`-1`}</M>.</>}
+      />
     ),
   },
 ];

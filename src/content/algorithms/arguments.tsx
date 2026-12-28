@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -16,11 +18,13 @@ export const ARGUMENT_PROBLEMS: Problem[] = [
 print(f(1), f(1, 2), f(1, z=2), f(z=1, x=2, y=5))`,
     answer: r`134,\ \ 124,\ \ 132,\ \ 251`, verify: "134, 124, 132, 251",
     solution: (
-      <>
-        <p>The digits are x, y, z. First call: 1 and two defaults. Second: 2 goes to <code>y</code> by position. Third: <code>z</code> is named, so <code>y</code> keeps its default. Fourth: all named, so
-          their order doesn&rsquo;t matter.</p>
-        <p><strong>Check:</strong> naming an argument lets you skip the ones before it. Positions can&rsquo;t skip.</p>
-      </>
+      <Solve
+        idea={<>The function writes its three values as the digits of a number: x, y, z. <strong>Defaults</strong> fill in what you leave out. Values without a name go by position, from the left. A <strong>named</strong> value goes exactly where its name says.</>}
+        steps={[
+          { do: <>Fill the three places for each call.</>, why: <><RowTable cols="call x y z result" rows="f(1) 1 3 4 134 | f(1,_2) 1 2 4 124 | f(1,_z=2) 1 3 2 132 | f(z=1,_x=2,_y=5) 2 5 1 251" /></> },
+        ]}
+        check={<>In the third call, naming <code>z</code> let you skip <code>y</code>, and it kept its default 3. With positions alone you can’t skip: <code>f(1, 2)</code> always means <code>y = 2</code>.</>}
+      />
     ),
   },
   {
@@ -29,11 +33,17 @@ print(f(1), f(1, 2), f(1, z=2), f(z=1, x=2, y=5))`,
     options: opts(<code>f(1)</code>, <code>f(1, c=2, b=3)</code>, <code>f(1, 2, 3, 4)</code>, <code>f(1, 2, b=3)</code>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>Every place has to be filled exactly once. <strong>A</strong> leaves <code>b</code> empty. <strong>C</strong> has a value too many. <strong>D</strong> fills <code>b</code> twice: 2 by position
-          and 3 by name. <strong>B</strong> is fine.</p>
-        <p><strong>Check:</strong> only <code>c</code> has a default, so it&rsquo;s the only one you may leave out.</p>
-      </>
+      <Solve
+        idea={<>Every parameter must be filled <strong>exactly once</strong>: by position, by name, or by its default. Too few, too many or twice is a <code>TypeError</code>. Go through the calls and fill the places a, b and c.</>}
+        choices={[
+          <>The 1 goes to <code>a</code>. For <code>b</code> nothing comes, and <code>b</code> has no default to fall back on. That’s a <code>TypeError</code>.</>,
+          <><code>a</code> gets 1 by its place, <code>c</code> and <code>b</code> get their values by name. Every parameter has exactly one value, so the call works.</>,
+          <>The function has only three places, <code>a</code>, <code>b</code> and <code>c</code>. Here come four values, and the fourth has nowhere to go. That’s a <code>TypeError</code>.</>,
+          <>The 2 goes to <code>b</code> by its place, and then <code>b=3</code> wants to fill <code>b</code> again. Two values for one parameter is a <code>TypeError</code>.</>,
+        ]}
+        right="A, C, D"
+        check={<>Only <code>c</code> has a default, so it’s the only one you may leave out. The order of named values doesn’t matter, as B shows.</>}
+      />
     ),
   },
   {
@@ -45,11 +55,15 @@ print(f(1), f(1, 2), f(1, z=2), f(z=1, x=2, y=5))`,
 print(*f(1, 2, 3), *f(*[4, 5]))`,
     answer: r`3,\ \ 6,\ \ 2,\ \ 9`, verify: "3, 6, 2, 9",
     solution: (
-      <>
-        <p>In the <code>def</code>, the star collects: <code>v</code> is <code>(1, 2, 3)</code>. In a call, it spreads out: <code>f(*[4, 5])</code> is <code>f(4, 5)</code>, and the two results are spread
-          out into <code>print</code>.</p>
-        <p><strong>Check:</strong> without the inner star, <code>f([4, 5])</code> would get one argument, a list, and <code>sum</code> would fail on it.</p>
-      </>
+      <Solve
+        idea={<>The star does two opposite things. In a <code>def</code> it <strong>collects</strong>: all values go into one tuple <code>v</code>. In a <strong>call</strong> it <strong>spreads out</strong>: the items of a list become separate values.</>}
+        steps={[
+          { do: <>The inner calls first. <code>f(1, 2, 3)</code>: v is (1, 2, 3).</>, math: r`\text{length } 3, \qquad \text{sum } 6` },
+          { do: <><code>f(*[4, 5])</code> is the same as <code>f(4, 5)</code>: v is (4, 5).</>, math: r`\text{length } 2, \qquad \text{sum } 9` },
+          { do: <>The stars before <code>f</code> spread both pairs into <code>print</code>.</>, math: r`3 \quad 6 \quad 2 \quad 9` },
+        ]}
+        check={<>Without the inner star, <code>f([4, 5])</code> gets one value, a list. Then the length would be 1, and <code>sum</code> would fail, because it can’t add a list to 0.</>}
+      />
     ),
   },
   {
@@ -58,11 +72,17 @@ print(*f(1, 2, 3), *f(*[4, 5]))`,
     options: opts(<code>def f(v): v.sort()</code>, <code>def f(v): return v.append(1)</code>, <code>def f(v): return sorted(v)</code>, <code>def f(v): print(v)</code>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><strong>A</strong> and <strong>D</strong> have no <code>return</code>. <strong>B</strong> has one, but it returns what <code>append</code> gives, and that&rsquo;s <code>None</code>.{" "}
-          <strong>C</strong> returns a new list.</p>
-        <p><strong>Check:</strong> printing isn&rsquo;t returning. D shows the list on the screen and still hands back nothing.</p>
-      </>
+      <Solve
+        idea={<>A function gives back what stands after <code>return</code>. Without a <code>return</code> it gives back <code>None</code>. And many methods that change a list <strong>in place</strong> give back <code>None</code> themselves.</>}
+        choices={[
+          <><code>v.sort()</code> sorts the list, but the function never says <code>return</code>. Without a <code>return</code>, a function always hands back <code>None</code>.</>,
+          <>There’s a <code>return</code>, but it hands on what <code>append</code> gives back, and that’s <code>None</code>.</>,
+          <><code>sorted</code> builds a new list, and the function hands it back with <code>return</code>. So you get a list, not <code>None</code>.</>,
+          <>Printing puts something on the screen. It doesn’t hand anything back. There’s no <code>return</code>, so the result is <code>None</code>.</>,
+        ]}
+        right="A, B, D"
+        check={<>Printing isn’t returning. D shows the list on the screen and hands back nothing: <code>x = f(v)</code> would leave <code>None</code> in <code>x</code>. That’s a very common mix-up.</>}
+      />
     ),
   },
   {
@@ -71,10 +91,17 @@ print(*f(1, 2, 3), *f(*[4, 5]))`,
     options: opts(<>it gives 3</>, <>it raises a <code>ValueError</code></>, <>it raises a <code>TypeError</code></>, <>it gives 3.5</>),
     verify: "B",
     solution: (
-      <>
-        <p>A string is the right <em>type</em> of thing to give to <code>int</code>. But this one doesn&rsquo;t spell a whole number, so the <em>value</em> is the problem.</p>
-        <p><strong>Check:</strong> <code>int(3.5)</code>, without the quotes, gives 3. And <code>int(float(&quot;3.5&quot;))</code> gets there in two steps.</p>
-      </>
+      <Solve
+        idea={<>Two kinds of errors. A <strong><code>TypeError</code></strong> means: the wrong <strong>kind</strong> of thing. A <strong><code>ValueError</code></strong> means: the right kind, but this particular one doesn’t work. <code>int</code> accepts strings, as long as they spell a whole number.</>}
+        choices={[
+          <><code>int</code> does cut off the fraction of a <strong>number</strong>, as in <code>int(3.5)</code>. But a string that looks like a fraction isn’t accepted at all.</>,
+          <>A string is allowed, but “3.5” doesn’t spell a whole number.</>,
+          <>That would come from <code>int([3])</code>, for example: a list is the wrong kind.</>,
+          <><code>int</code> only ever gives whole numbers. For 3.5 you’d need <code>float</code>.</>,
+        ]}
+        right="B"
+        check={<>Compare: <code>int(3.5)</code>, without quotes, gives 3. And <code>{"int(float(\"3.5\"))"}</code> gets there in two steps: first the string becomes 3.5, then that’s cut to 3.</>}
+      />
     ),
   },
   {
@@ -90,11 +117,15 @@ print(*f(1, 2, 3), *f(*[4, 5]))`,
 print(first([3, 5, 2, 9], 9), first([1, 1, 1], 3), first([], 0))`,
     answer: r`2,\ \ -1,\ \ -1`, verify: "2, -1, -1",
     solution: (
-      <>
-        <p>It returns the first position where the running total goes past <code>t</code>. First call: 9 goes to 6, 1, <M>{r`-1`}</M>, at position 2. Second: 3 goes to 2, 1, 0, which isn&rsquo;t below zero. Third:
-          the loop has nothing to do.</p>
-        <p><strong>Check:</strong> here the <code>return -1</code> stands after the loop, so it&rsquo;s reached only when every item has been tried.</p>
-      </>
+      <Solve
+        idea={<><code>t</code> is what’s left of a budget. Each item is taken away from it. As soon as it falls <strong>below 0</strong>, the position is given back. If that never happens, the last line gives −1.</>}
+        steps={[
+          { do: <>First call, with t = 9. Follow t.</>, why: <><RowTable cols="i x t" rows="0 3 6 | 1 5 1 | 2 2 -1" /><MathBlock tight>{r`2`}</MathBlock></> },
+          { do: <>Second call, with t = 3: 2, then 1, then 0. That’s not below 0, so the loop ends.</>, math: r`-1` },
+          { do: <>Third call: an empty list. The loop does nothing.</>, math: r`-1` },
+        ]}
+        check={<>The <code>return -1</code> stands <strong>after</strong> the loop, so it’s reached only when every item has been tried. If it stood inside, under an <code>else</code>, the first call would give −1 at once.</>}
+      />
     ),
   },
   {
@@ -112,12 +143,14 @@ for t in ["4", "x", "0", "5", ""]:
 print(total)`,
     answer: r`213`, verify: "213",
     solution: (
-      <>
-        <p>&ldquo;4&rdquo;: <M>{r`5 + 1`}</M>. &ldquo;x&rdquo; isn&rsquo;t a number: <M>{r`100 + 1`}</M>. &ldquo;0&rdquo;: the division fails, and <code>continue</code> skips the last line too. &ldquo;5&rdquo;:{" "}
-          <M>{r`4 + 1`}</M>. The empty string isn&rsquo;t a number either: <M>{r`100 + 1`}</M>.</p>
-        <MathBlock>{r`6 + 101 + 0 + 5 + 101 = 213.`}</MathBlock>
-        <p><strong>Check:</strong> the <code>try</code> is inside the loop, so one bad item doesn&rsquo;t end the loop. Four of five rounds reach the last line.</p>
-      </>
+      <Solve
+        idea={<>The <code>try</code> stands <strong>inside</strong> the loop, so one bad item doesn’t end everything. For each item ask: does it raise an error, and which one? <code>continue</code> jumps to the next round and skips <code>total += 1</code>.</>}
+        steps={[
+          { do: <>Go through the items one by one, and note what happens and what gets added.</>, why: <><RowTable cols="item result added" rows="4 20//4_is_5,_then_+1 6 | x ValueError,_then_+1 101 | 0 ZeroDivisionError,_continue 0 | 5 20//5_is_4,_then_+1 5 | empty ValueError,_then_+1 101" /></> },
+          { do: <>Add up what the five rounds have contributed.</>, math: r`6 + 101 + 0 + 5 + 101 = 213` },
+        ]}
+        check={<>Four of the five rounds reach the last line, so 4 of the 213 come from it: <M>{r`5 + 100 + 4 + 100 = 209`}</M>, and <M>{r`209 + 4 = 213`}</M>. Notice that <code>{"int(\"0\")"}</code> works. It’s the division that fails.</>}
+      />
     ),
   },
   {
@@ -131,12 +164,17 @@ print(total)`,
     ),
     verify: "A, C, D",
     solution: (
-      <>
-        <p><strong>B</strong> is the wrong way round: <code>else</code> runs only if nothing was raised. The others are how it&rsquo;s meant to work. In D, <code>finally</code> still runs first, on the way
-          out.</p>
-        <p><strong>Check:</strong> <code>except LookupError</code> catches the <code>KeyError</code> from a missing dictionary key, because a <code>KeyError</code> <em>is</em> a{" "}
-          <code>LookupError</code>.</p>
-      </>
+      <Solve
+        idea={<>The four parts of a <code>try</code>: <strong>try</strong> the work, <strong>except</strong> if an error comes, <strong>else</strong> if none came, <strong>finally</strong> in every case. Go through the claims with that.</>}
+        choices={[
+          <><code>return</code> ends the function, but before it’s really left, <code>finally</code> still has its turn. That’s what it’s there for: to clean up in every case.</>,
+          <>The wrong way round: <code>else</code> runs only if <strong>nothing</strong> was raised.</>,
+          <><code>except LookupError</code> also catches a <code>KeyError</code>, because a <code>KeyError</code> is a kind of <code>LookupError</code>.</>,
+          <>Nobody here caught it, so it goes up to whoever called. (<code>finally</code> runs before that.)</>,
+        ]}
+        right="A, C, D"
+        check={<>Why have an <code>else</code> at all? What stands in it isn’t protected by the <code>except</code>. So you see at once which line you expected to fail.</>}
+      />
     ),
   },
   {
@@ -148,11 +186,13 @@ print(total)`,
 print(f(1), f(1, 2, 3, k=10), f(1, 2, x=5, y=6))`,
     answer: r`1,\ \ 51,\ \ 5`, verify: "1, 51, 5",
     solution: (
-      <>
-        <p>First: <code>b</code> and <code>d</code> are empty. Second: <M>{r`1 + (2 + 3) \times 10 = 51`}</M>. Third: <code>x</code> and <code>y</code> fit no parameter, so they go into <code>d</code>, and{" "}
-          <M>{r`1 + 2 \times 1 + 2 = 5`}</M>.</p>
-        <p><strong>Check:</strong> <code>k</code> stands after <code>*b</code>. A plain third value would land in <code>b</code> and never reach it.</p>
-      </>
+      <Solve
+        idea={<>Fill the parameters in this order: <code>a</code> takes the first plain value. <code>*b</code> collects all other plain values. <code>k</code> stands after the star, so it can <strong>only</strong> be set by name. <code>**d</code> collects all names that nobody else knows.</>}
+        steps={[
+          { do: <>Fill in.</>, why: <><RowTable cols="call a b k d result" rows="f(1) 1 () 1 empty 1 | f(1,_2,_3,_k=10) 1 (2,_3) 10 empty 51 | f(1,_2,_x=5,_y=6) 1 (2,) 1 x,_y 5" />Second: <M>{r`1 + 5 \cdot 10 + 0 = 51`}</M>. Third: <M>{r`1 + 2 \cdot 1 + 2 = 5`}</M>.</> },
+        ]}
+        check={<>A plain third value would land in <code>b</code> and never reach <code>k</code>: <code>f(1, 2, 10)</code> gives <M>{r`1 + 12 \cdot 1 = 13`}</M>. That’s what the star is good for here: it forces you to write <code>k=</code>.</>}
+      />
     ),
   },
   {
@@ -167,11 +207,13 @@ while y:
 print(x, y)`,
     answer: r`6,\ \ 0`, verify: "6, 0",
     solution: (
-      <>
-        <MathBlock>{r`(84, 30) \to (30, 24) \to (24, 6) \to (6, 0)`}</MathBlock>
-        <p>The loop stops when <code>y</code> is 0. This is Euclid&rsquo;s method for the greatest common divisor.</p>
-        <p><strong>Check:</strong> 6 divides both 84 and 30, and <M>{r`84/6 = 14`}</M> and <M>{r`30/6 = 5`}</M> have nothing in common.</p>
-      </>
+      <Solve
+        idea={<>The function gives back two values, and both are assigned at the same moment. So each round replaces the pair (x, y) by (y, x % y). Follow the pair until y is 0.</>}
+        steps={[
+          { do: <>In each round, y moves to x, and the remainder becomes the new y. Go on until y is 0.</>, why: <><RowTable cols="x y remainder" rows="84 30 24 | 30 24 6 | 24 6 0 | 6 0 stop" /><MathBlock tight>{r`6 \quad 0`}</MathBlock></> },
+        ]}
+        check={<>This is <strong>Euclid’s method</strong> for the greatest common divisor. Does 6 divide both? <M>{r`84 = 6 \cdot 14`}</M> and <M>{r`30 = 6 \cdot 5`}</M>, and 14 and 5 have nothing in common. So 6 is the greatest.</>}
+      />
     ),
   },
   {
@@ -196,11 +238,15 @@ except ValueError:
     answer: r`5050`, verify: "5050",
     technique: "an error leaves through every waiting call, and finally runs in each of them",
     solution: (
-      <>
-        <p>There are 101 calls, for 100 down to 0. None of them catches the error, and each adds its own <code>n</code> as it&rsquo;s left:</p>
-        <MathBlock>{r`0 + 1 + 2 + \cdots + 100 = 5050.`}</MathBlock>
-        <p><strong>Check:</strong> if <code>count += n</code> stood after the inner call without a <code>finally</code>, it would never run, and the answer would be 0.</p>
-      </>
+      <Solve
+        idea={<><code>f</code> calls itself down to 0. There an error is raised. Nobody in <code>f</code> catches it, so it travels up through <strong>all</strong> the open calls. On the way, the <code>finally</code> of each call runs. So each call adds its own <code>n</code>.</>}
+        steps={[
+          { do: <>The calls: 100, 99, …, 1, 0. The error comes at 0.</> },
+          { do: <>On the way up: 0 is added, then 1, then 2, and so on to 100.</>, math: r`0 + 1 + 2 + \cdots + 100 = \frac{100 \cdot 101}{2} = 5050` },
+          { do: <>At the bottom of the file the error is caught at last, and the count is printed.</> },
+        ]}
+        check={<>If <code>count += n</code> stood behind the inner call, without a <code>finally</code>, it would never run: the error jumps over it. Then 0 would be printed.</>}
+      />
     ),
   },
   {
@@ -214,11 +260,14 @@ print(f(*range(100))[10])`,
     answer: r`89`, verify: "89",
     technique: "work out a tiny case, name what the function does, then use the name",
     solution: (
-      <>
-        <p><code>f(1, 2, 3)</code> is <code>f(2, 3) + (1,)</code>, which is <code>(3, 2) + (1,)</code>. It reverses its arguments. So the numbers 0 to 99 come out as 99, 98, …, and place 10 holds{" "}
-          <M>{r`99 - 10 = 89`}</M>.</p>
-        <p><strong>Check:</strong> if the rest comes back reversed, putting the first item last reverses the whole. That&rsquo;s the induction step.</p>
-      </>
+      <Solve
+        idea={<>Try it on three values first. <code>v[1:]</code> is everything but the first, <code>v[:1]</code> is a tuple with just the first. The call puts the first item <strong>behind</strong> the rest, and the rest has been treated the same way.</>}
+        steps={[
+          { do: <>Three values.</>, math: r`f(1, 2, 3) = f(2, 3) + (1,) = (3, 2) + (1,) = (3, 2, 1)`, why: <>It reverses its arguments.</> },
+          { do: <>The numbers 0 to 99 come out as 99, 98, 97, and so on. Place 10, counting from 0:</>, math: r`99 - 10 = 89` },
+        ]}
+        check={<>Why does it always reverse? If the rest comes back reversed, then putting the first item last reverses the whole. And one item (or none) reversed is itself. That’s a proof by induction.</>}
+      />
     ),
   },
   {
@@ -229,11 +278,17 @@ print(f(*range(100))[10])`,
     verify: "A, B, C",
     technique: "two calls are the same when the filled-in parameters are the same",
     solution: (
-      <>
-        <p>After A, B and C the parameters are <code>a = 1</code>, <code>b = 2</code>, <code>rest = ()</code> and <code>named = {"{}"}</code>. In D the empty list is an argument like any other, so{" "}
-          <code>rest</code> is <code>([],)</code>, a tuple with one item.</p>
-        <p><strong>Check:</strong> <code>f(1, 2, *[])</code> would be the same again. Spreading out an empty list gives nothing.</p>
-      </>
+      <Solve
+        idea={<>Work out what the four parameters hold after <code>f(1, 2)</code>: a is 1, b is 2, <code>rest</code> is an empty tuple, <code>named</code> an empty dictionary. Then do the same for each call and compare.</>}
+        choices={[
+          <>Only <code>a</code> gets a value, so <code>b</code> takes its default, and that’s 2. <code>rest</code> and <code>named</code> stay empty. So <code>f</code> sees exactly what <code>f(1, 2)</code> gives it.</>,
+          <>Both values come by name, so the order doesn’t matter: <code>a</code> is 1 and <code>b</code> is 2. That’s exactly what <code>f(1, 2)</code> gives.</>,
+          <>The star takes the list apart and hands over its items one by one. So this is the same call as <code>f(1, 2)</code>.</>,
+          <>The empty list is a value like any other. So <code>rest</code> is <code>([],)</code>, a tuple with one item.</>,
+        ]}
+        right="A, B, C"
+        check={<><code>f(1, 2, *[])</code> would be the same as <code>f(1, 2)</code> again: spreading out an empty list gives nothing. So D differs only by the missing star.</>}
+      />
     ),
   },
   {
@@ -252,12 +307,14 @@ print(sum(safe(lambda i: v[v[i]], i) for i in range(5)),
     answer: r`7,\ \ 39`, verify: "7, 39",
     technique: "find the terms that fail first, then add the others",
     solution: (
-      <>
-        <p><strong>First:</strong> the inner values are 4, 0, 2, 5, 1, used as positions. Position 5 doesn&rsquo;t exist: 0. The others give <code>v[4]</code>, <code>v[0]</code>, <code>v[2]</code>,{" "}
-          <code>v[1]</code>, which are 1, 4, 2, 0. Total 7.</p>
-        <p><strong>Second:</strong> <M>{r`20 \mathbin{//} 4 = 5`}</M>, then 0 for the division by zero, then 10, 4 and 20. Total 39.</p>
-        <p><strong>Check:</strong> exactly one term fails in each. Without <code>safe</code>, neither sum would be printed at all.</p>
-      </>
+      <Solve
+        idea={<><code>safe</code> calls the function and gives back 0 if <strong>any</strong> error happens. So go through i = 0 to 4, work out each term, and write 0 where Python would complain. The list is v = [4, 0, 2, 5, 1].</>}
+        steps={[
+          { do: <>First sum: <code>v[v[i]]</code>, the value at the place that the value names.</>, why: <><RowTable cols="i v[i] v[v[i]]" rows="0 4 1 | 1 0 4 | 2 2 2 | 3 5 error:0 | 4 1 0" /><MathBlock tight>{r`1 + 4 + 2 + 0 + 0 = 7`}</MathBlock></> },
+          { do: <>The second sum adds <code>20 // v[i]</code> for each place. Dividing by 0 raises an error, and that place counts 0.</>, why: <><RowTable cols="i v[i] 20//v[i]" rows="0 4 5 | 1 0 error:0 | 2 2 10 | 3 5 4 | 4 1 20" /><MathBlock tight>{r`5 + 0 + 10 + 4 + 20 = 39`}</MathBlock></> },
+        ]}
+        check={<>Exactly one term fails in each: place 5 doesn’t exist, and you can’t divide by 0. Without <code>safe</code>, neither sum would be printed at all.</>}
+      />
     ),
   },
 ];

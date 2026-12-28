@@ -1,3 +1,5 @@
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
 import { RowTable } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -19,10 +21,15 @@ export const SQL_ONE_PROBLEMS: Problem[] = [
 SELECT DISTINCT kind FROM Book WHERE price > 10`,
     answer: r`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p>First: 2, 4 and 5. Second: books 1, 2, 3 and 5 cost more than 10, and their kinds are crime and poetry.</p>
-        <p><strong>Check:</strong> without DISTINCT the second gives 4 rows.</p>
-      </>
+      <Solve
+        idea={<><code>WHERE</code> goes through the table row by row and keeps the rows for which the condition is true. <code>SELECT</code> then decides which columns you see. SQL keeps equal rows, unless you write <code>DISTINCT</code>.</>}
+        steps={[
+          { do: <>First query: both conditions must hold.</>, why: <><RowTable cols="id year price result" rows="1 1998 12 too_old | 2 2005 18 yes | 3 2011 25 too_dear | 4 2003 9 yes | 5 2019 14 yes" /><MathBlock tight>{r`3`}</MathBlock></> },
+          { do: <>Second query: more than 10 cost the books 1, 2, 3 and 5. Their kinds:</>, math: r`\text{crime, crime, poetry, crime}` },
+          { do: <><code>DISTINCT</code> shows each kind only once, and there are two kinds.</>, math: r`2` },
+        ]}
+        check={<>Without <code>DISTINCT</code> the second query gives 4 rows. The travel book costs 9, so its kind doesn’t appear at all.</>}
+      />
     ),
   },
   {
@@ -37,10 +44,14 @@ SELECT DISTINCT kind FROM Book WHERE price > 10`,
 SELECT name FROM Person WHERE name LIKE '_an%'`,
     answer: r`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p><code>An%</code>: Ana, Anan and An, since % may be empty. <code>_an%</code>: exactly one letter, and then an: Hana and Dana.</p>
-        <p><strong>Check:</strong> Anan has an n in second place, so it doesn&rsquo;t fit the second pattern.</p>
-      </>
+      <Solve
+        idea={<>In a <code>LIKE</code> pattern, <code>%</code> stands for any number of letters, <strong>also none</strong>. And <code>_</code> stands for <strong>exactly one</strong> letter. Everything else must be there as written.</>}
+        steps={[
+          { do: <><code>An%</code>: begins with An, and then anything.</>, why: <><RowTable cols="name fits" rows="Ana yes | Nina no | Anan yes | Hana no | An yes | Dana no" /><MathBlock tight>{r`3`}</MathBlock></> },
+          { do: <><code>_an%</code>: one letter, then an, then anything.</>, why: <><RowTable cols="name fits" rows="Ana no | Nina no | Anan no | Hana yes | An no | Dana yes" /><MathBlock tight>{r`2`}</MathBlock></> },
+        ]}
+        check={<>Why does An fit the first? Because <code>%</code> may be empty. Why doesn’t Anan fit the second? Its second letter is n, and an a would be needed there.</>}
+      />
     ),
   },
   {
@@ -49,11 +60,17 @@ SELECT name FROM Person WHERE name LIKE '_an%'`,
     options: opts(<code>price IS NULL</code>, <code>price = NULL</code>, <code>price &lt;&gt; 5</code>, <code>NOT (price IS NOT NULL)</code>),
     verify: "A, D",
     solution: (
-      <>
-        <p>IS NULL and IS NOT NULL are always true or false, so NOT works on them as usual.</p>
-        <p><strong>B</strong> and <strong>C</strong> are comparisons with a NULL. They&rsquo;re unknown, and WHERE drops the row.</p>
-        <p><strong>Check:</strong> B doesn&rsquo;t keep any row at all.</p>
-      </>
+      <Solve
+        idea={<>NULL means “unknown”. Every <strong>comparison</strong> with it gives unknown, and WHERE keeps only what’s <strong>true</strong>. Only <code>IS NULL</code> and <code>IS NOT NULL</code> ask directly whether something is missing, and they always answer true or false.</>}
+        choices={[
+          <><code>IS NULL</code> is made for exactly this question. For a row without a price it’s true, so the row stays.</>,
+          <>A comparison with NULL is neither true nor false, it’s unknown. Even “NULL = NULL” is. <code>WHERE</code> keeps only what’s true, so these rows are dropped.</>,
+          <>“Is the unknown price different from 5?” Nobody can say, so it’s unknown. The rows are dropped.</>,
+          <>For a NULL price, <code>price IS NOT NULL</code> is false. The NOT in front makes it true, so the rows stay.</>,
+        ]}
+        right="A, D"
+        check={<>B never keeps any row at all, whatever is in the table. It’s one of the most common slips, and there’s no error message.</>}
+      />
     ),
   },
   {
@@ -67,10 +84,15 @@ SELECT name FROM Person WHERE name LIKE '_an%'`,
     code: `SELECT COUNT(*), COUNT(x), COUNT(DISTINCT x) FROM T`,
     answer: r`7,\ \ 5,\ \ 3`, verify: "7, 5, 3",
     solution: (
-      <>
-        <p>7 rows, 5 values that aren&rsquo;t NULL, and the different ones are 4, 7 and 9.</p>
-        <p><strong>Check:</strong> NULL isn&rsquo;t counted as a value of its own.</p>
-      </>
+      <Solve
+        idea={<>Three ways to count. <code>COUNT(*)</code> counts rows. <code>COUNT(x)</code> counts the values that aren’t NULL. <code>COUNT(DISTINCT x)</code> counts the <strong>different</strong> values that aren’t NULL.</>}
+        steps={[
+          { do: <>The column x is 4, NULL, 4, 7, NULL, 9, 7. Rows:</>, math: r`7` },
+          { do: <><code>COUNT(x)</code> leaves out the two rows in which x is NULL:</>, math: r`7 - 2 = 5` },
+          { do: <>Different ones: 4, 7 and 9.</>, math: r`3` },
+        ]}
+        check={<>NULL isn’t counted as a value of its own in the last one. So the difference between the first two numbers tells you how many values are missing.</>}
+      />
     ),
   },
   {
@@ -79,11 +101,17 @@ SELECT name FROM Person WHERE name LIKE '_an%'`,
     options: opts(<>WHERE runs before SELECT.</>, <>ORDER BY runs after SELECT.</>, <>HAVING runs before GROUP BY.</>, <>LIMIT runs last.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT.</p>
-        <p><strong>C:</strong> HAVING tests groups, so they have to exist first.</p>
-        <p><strong>Check:</strong> B is the reason why you can sort by a name that you only invent in SELECT.</p>
-      </>
+      <Solve
+        idea={<>You write a query beginning with SELECT, but it <strong>runs</strong> in another order: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. Many errors come from forgetting this.</>}
+        choices={[
+          <>First the rows are chosen, and only then are the columns worked out. That’s why WHERE can’t use a new name from SELECT.</>,
+          <>First the rows are chosen and grouped, then SELECT works out the columns, and only then is the result sorted. That’s why ORDER BY may use a name that was given in SELECT.</>,
+          <>HAVING tests whole groups. So the groups have to be made first, and GROUP BY runs before it.</>,
+          <>Only when everything is sorted does it make sense to cut off.</>,
+        ]}
+        right="A, B, D"
+        check={<>B explains why you can sort by a name that you invent in SELECT, and A why you can’t use that name in WHERE: at that moment it doesn’t exist yet.</>}
+      />
     ),
   },
   {
@@ -97,10 +125,15 @@ SELECT name FROM Person WHERE name LIKE '_an%'`,
     code: `SELECT AVG(x), SUM(x) * 1.0 / COUNT(*) FROM T`,
     answer: r`8,\ \ 4.8`, verify: "8, 4.8",
     solution: (
-      <>
-        <p>The sum is 24. AVG divides by the 3 values, and the second expression by all 5 rows.</p>
-        <p><strong>Check:</strong> the second is what you&rsquo;d get by treating NULL as 0. Many databases round <code>24 / 5</code> down to 4, and the <code>1.0</code> prevents that.</p>
-      </>
+      <Solve
+        idea={<><code>AVG(x)</code> leaves the NULLs out completely: it divides the sum by the number of <strong>known</strong> values. The second expression divides by the number of <strong>rows</strong>. That’s a different question.</>}
+        steps={[
+          { do: <>The sum of the known values.</>, math: r`4 + 8 + 12 = 24` },
+          { do: <>Divided by the 3 known ones.</>, math: r`\frac{24}{3} = 8` },
+          { do: <>The second one divides by all 5 rows, as if the two unknown values were 0.</>, math: r`\frac{24}{5} = 4.8` },
+        ]}
+        check={<>The second is what you’d get by treating NULL as 0. Which one is right depends on what NULL means: “not measured”, or “nothing sold”. And why the <code>1.0</code>? Many databases cut 24 / 5 down to 4 if both numbers are whole.</>}
+      />
     ),
   },
   {
@@ -115,10 +148,14 @@ SELECT name FROM Person WHERE name LIKE '_an%'`,
 SELECT id FROM T WHERE x NOT IN (1, NULL)`,
     answer: r`1,\ \ 0`, verify: "1, 0",
     solution: (
-      <>
-        <p>First: only 3 is certainly neither 1 nor 2. Second: it asks for <code>x &lt;&gt; 1 AND x &lt;&gt; NULL</code>. The second part is unknown for every row, so nothing is ever true.</p>
-        <p><strong>Check:</strong> <code>x IN (1, NULL)</code> does work for x = 1, because one true is enough for an OR.</p>
-      </>
+      <Solve
+        idea={<><code>NOT IN (1, 2)</code> is short for “x ≠ 1 <strong>and</strong> x ≠ 2”. If one part is unknown, the “and” can never become true. So a NULL, in the column or in the list, needs care.</>}
+        steps={[
+          { do: <>First query. Go through the rows: 1 and 2 are in the list. 3 is different from both. For NULL it’s unknown.</>, math: r`1` },
+          { do: <>Second query: x ≠ 1 and x ≠ NULL. The second part is unknown for every row. So it’s never true.</>, math: r`0` },
+        ]}
+        check={<>The other way round is fine: <code>x IN (1, NULL)</code> finds the row with 1, because in an “or” a single true is enough. So NULL is only poison for the <code>NOT</code>.</>}
+      />
     ),
   },
   {
@@ -127,11 +164,17 @@ SELECT id FROM T WHERE x NOT IN (1, NULL)`,
     options: opts(<code>x &gt; 3 OR 1 = 1</code>, <code>x &gt; 3 AND 1 = 0</code>, <code>NOT (x &gt; 3)</code>, <code>x = x</code>),
     verify: "C, D",
     solution: (
-      <>
-        <p>Even <code>x = x</code> is unknown: you compare two unknown values.</p>
-        <p><strong>A</strong> is true, since the second half alone is enough. <strong>B</strong> is false, for the same reason the other way round.</p>
-        <p><strong>Check:</strong> ask whether the missing value could still change the answer. In A and B it can&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>With NULL there are three answers: true, false, unknown. For AND and OR ask: <strong>could the missing value still change the result?</strong> If not, the result is known. If so, it’s unknown.</>}
+        choices={[
+          <>The second half is true, and one true is enough for an “or”. True.</>,
+          <>The second half is false, and one false decides an “and”. False.</>,
+          <><code>{"x > 3"}</code> is unknown, and the opposite of unknown is unknown.</>,
+          <>You compare two unknown values. Unknown, though it looks so obvious.</>,
+        ]}
+        right="C, D"
+        check={<>Put two different numbers in for x, say 1 and 10. In A you get true both times, in B false both times. In C you get two different answers. Only D breaks this test: SQL doesn’t notice that it’s twice the same value.</>}
+      />
     ),
   },
   {
@@ -146,10 +189,14 @@ SELECT id FROM T WHERE x NOT IN (1, NULL)`,
 SELECT a, b FROM T`,
     answer: r`5,\ \ 1`, verify: "5, 1",
     solution: (
-      <>
-        <p>All the right sides are computed from the <em>old</em> row, and then everything is written at once. So the two values swap.</p>
-        <p><strong>Check:</strong> in Python, <code>a = b</code> and then <code>b = a</code> would give 5 and 5. SQL works like <code>a, b = b, a</code>.</p>
-      </>
+      <Solve
+        idea={<>An UPDATE first works out <strong>all</strong> right sides with the <strong>old</strong> row. Then it writes everything at once. So the order of the assignments doesn’t matter.</>}
+        steps={[
+          { do: <>Write down the row as it was before the update. Both right sides use these values.</>, math: r`a = 1, \quad b = 5` },
+          { do: <>The right sides: a gets the old b, and b gets the old a.</>, math: r`a = 5, \quad b = 1` },
+        ]}
+        check={<>So the two values swap. In Python, <code>a = b</code> and then <code>b = a</code> would give 5 and 5, because the second line sees the new a. SQL works like Python’s <code>a, b = b, a</code>.</>}
+      />
     ),
   },
   {
@@ -158,11 +205,17 @@ SELECT a, b FROM T`,
     options: opts(<code>SELECT id FROM T</code>, <code>SELECT x, y FROM T</code>, <code>SELECT DISTINCT x FROM T</code>, <code>SELECT id, x FROM T</code>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>As soon as the key is among the selected columns, no two rows can be equal. DISTINCT does it by force.</p>
-        <p><strong>B</strong> has duplicates if two rows agree in x and y. Nothing forbids that.</p>
-        <p><strong>Check:</strong> so <code>SELECT DISTINCT id</code> only costs time.</p>
-      </>
+      <Solve
+        idea={<>A key never repeats. So if the key is among the columns you select, no two rows of the result can be equal. Without it, repeats are possible, unless <code>DISTINCT</code> removes them.</>}
+        choices={[
+          <><code>id</code> is the primary key, so no value comes twice. If you select only the key, no two rows of the result can be equal.</>,
+          <>Without the id, two rows can have the same x and the same y. Nothing in the table forbids that.</>,
+          <><code>DISTINCT</code> compares the rows of the result and removes every repeat. So no two are equal.</>,
+          <>The key is in it. Rows with the same x still differ in the id.</>,
+        ]}
+        right="A, C, D"
+        check={<>So <code>SELECT DISTINCT id</code> only costs time: the database looks for repeats that can’t be there. And for B the rows (1, 7, 7) and (2, 7, 7) are enough.</>}
+      />
     ),
   },
   {
@@ -178,10 +231,14 @@ ORDER BY score DESC, name
 LIMIT 2 OFFSET 1`,
     answer: r`4,\ \ 1`, verify: "4, 1",
     solution: (
-      <>
-        <p>By score, the highest first: Ada 95. Then the three with 70, sorted by name: Ana, Bob, Di. Then Eve. OFFSET 1 skips Ada, and the next two are Ana and Bob.</p>
-        <p><strong>Check:</strong> the second sort column only counts among equal scores.</p>
-      </>
+      <Solve
+        idea={<><code>ORDER BY score DESC, name</code>: first by score, the highest first. Only where scores are <strong>equal</strong> does the name decide. Then <code>OFFSET 1</code> skips the first row, and <code>LIMIT 2</code> takes the next two.</>}
+        steps={[
+          { do: <>Sort by score, the highest first, and by name where two scores are equal.</>, why: <><RowTable cols="place name score id" rows="1 Ada 95 2 | 2 Ana 70 4 | 3 Bob 70 1 | 4 Di 70 5 | 5 Eve 60 3" /></> },
+          { do: <><code>OFFSET 1</code> skips the first row, and <code>LIMIT 2</code> takes the next two.</>, math: r`4, \ 1` },
+        ]}
+        check={<><code>DESC</code> belongs only to the score. The names are sorted upwards, as usual. And without the second sort column, the order of the three with 70 would be up to the database, and the answer could change from day to day.</>}
+      />
     ),
   },
   {
@@ -190,11 +247,17 @@ LIMIT 2 OFFSET 1`,
     options: opts(<>COUNT(*) gives 0.</>, <>SUM(x) gives 0.</>, <>MAX(x) gives NULL.</>, <>The result has exactly one row.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>An aggregate without GROUP BY always gives one row, even if there&rsquo;s nothing to add up.</p>
-        <p><strong>B</strong> would be logical in mathematics, and SQL gives NULL. Write <code>COALESCE(SUM(x), 0)</code> if you want the 0.</p>
-        <p><strong>Check:</strong> only COUNT has an answer for nothing.</p>
-      </>
+      <Solve
+        idea={<>An aggregate without GROUP BY makes <strong>one row</strong> out of everything, even out of nothing. But what’s the sum of nothing? In mathematics 0. In SQL it’s NULL, just like the largest of nothing. Only COUNT has a number ready.</>}
+        choices={[
+          <><code>COUNT(*)</code> counts the rows that are left, and none is left. So it gives 0, a real number.</>,
+          <>With nothing to add up, you might expect 0. But SQL’s rule is that SUM, MAX, MIN and AVG of no values give NULL.</>,
+          <>There’s no largest value among no values at all. So SQL gives NULL, which says “unknown”.</>,
+          <>Without GROUP BY, all rows form one single group, even if it’s empty. One group gives one row, here with 0, NULL and NULL.</>,
+        ]}
+        right="A, C, D"
+        check={<>If you want the 0, write <code>COALESCE(SUM(x), 0)</code>: that takes the first value that isn’t NULL. With a GROUP BY it would be different: no rows, no groups, so an empty result.</>}
+      />
     ),
   },
   {
@@ -209,10 +272,14 @@ LIMIT 2 OFFSET 1`,
 SELECT * FROM T WHERE (a = 1 OR a = 2) AND b = 3`,
     answer: r`4,\ \ 2`, verify: "4, 2",
     solution: (
-      <>
-        <p>AND binds tighter: a = 1 with any b, which is 3 rows, or the one row (2, 3). With brackets, b must be 3 in both cases: (1, 3) and (2, 3).</p>
-        <p><strong>Check:</strong> read the first one as <code>a = 1 OR (a = 2 AND b = 3)</code>.</p>
-      </>
+      <Solve
+        idea={<>AND binds tighter than OR, just as × binds tighter than +. So without brackets, <code>a = 1 OR a = 2 AND b = 3</code> means “a = 1, <strong>or</strong> (a = 2 and b = 3)”.</>}
+        steps={[
+          { do: <>First query: a = 1 with any b, and the row (2, 3).</>, math: r`3 + 1 = 4` },
+          { do: <>Second query: b must be 3, and a is 1 or 2.</>, math: r`(1, 3), \ (2, 3) \quad\Rightarrow\quad 2` },
+        ]}
+        check={<>The rows (1, 1) and (1, 2) are the difference. Whenever you mix AND and OR, write brackets, even where you don’t need them. Then nobody has to remember the rule.</>}
+      />
     ),
   },
   {
@@ -223,10 +290,14 @@ SELECT * FROM T WHERE (a = 1 OR a = 2) AND b = 3`,
     answer: r`8,\ \ 42`, verify: "8, 42",
     technique: "true, false and unknown add up to all rows",
     solution: (
-      <>
-        <p><code>50 − 17 − 25 = 8</code> rows are in neither, and those are the ones with NULL. The OR collects the first two groups: 42.</p>
-        <p><strong>Check:</strong> it&rsquo;s a quick test for missing values in a table you don&rsquo;t know.</p>
-      </>
+      <Solve
+        idea={<>Every row lands in one of <strong>three</strong> groups: the condition is true, false or unknown. <code>NOT</code> swaps true and false, but unknown stays unknown. So the two queries together miss exactly the rows with NULL.</>}
+        steps={[
+          { do: <>Take the rows that are true and those that are false away from all rows. The rest is unknown.</>, math: r`50 - 17 - 25 = 8` },
+          { do: <>The OR collects the true ones and the false ones.</>, math: r`17 + 25 = 42` },
+        ]}
+        check={<>In mathematics “P or not P” is always true. In SQL it isn’t. You can use that as a quick test for missing values in a table you don’t know: count with a condition, count with its opposite, and compare with all rows.</>}
+      />
     ),
   },
   {
@@ -244,10 +315,14 @@ FROM T`,
     answer: r`3,\ \ 6`, verify: "3, 6",
     technique: "COUNT counts everything that isn't NULL, also zeros",
     solution: (
-      <>
-        <p>First: 1 for the values 8, 6 and 9, and NULL for the others. So 3. Second: every row gives 1 or 0, and neither is NULL. So all 6.</p>
-        <p><strong>Check:</strong> with SUM in place of COUNT, both columns would give 3.</p>
-      </>
+      <Solve
+        idea={<><code>CASE WHEN … END</code> gives a value for each row. <strong>Without</strong> ELSE it gives NULL where the condition fails. And <code>COUNT(…)</code> counts everything that isn’t NULL, whatever the value is. A 0 counts too.</>}
+        steps={[
+          { do: <>For each row, see what the two versions of <code>CASE</code> give.</>, why: <><RowTable cols="x first second" rows="3 NULL 0 | 8 1 1 | 6 1 1 | NULL NULL 0 | 9 1 1 | 2 NULL 0" /></> },
+          { do: <><code>COUNT</code> counts everything that isn’t NULL. And a 0 isn’t NULL.</>, math: r`3, \qquad 6` },
+        ]}
+        check={<>With <code>SUM</code> in place of COUNT, both would give 3, because the zeros add nothing. So: COUNT without ELSE, or SUM with ELSE 0. The mixture in the second column is a mistake that’s easy to overlook.</>}
+      />
     ),
   },
   {
@@ -258,10 +333,15 @@ FROM T`,
     answer: r`3.6,\ \ 10`, verify: "3.6, 10",
     technique: "go back from the average to the sum",
     solution: (
-      <>
-        <p>Sum: <code>6 × 6 = 36</code>. The four zeros don&rsquo;t change it, and now they count: <code>36 / 10 = 3.6</code>.</p>
-        <p><strong>Check:</strong> filling with the average, 6, would leave the average alone.</p>
-      </>
+      <Solve
+        idea={<>AVG ignores NULLs. As soon as you write 0 in their place, those rows count. The sum stays the same, but it’s divided by more rows. So the average falls.</>}
+        steps={[
+          { do: <>6 known values with the average 6.</>, math: r`6 \cdot 6 = 36` },
+          { do: <>Four zeros don’t change the sum, and now all 10 rows count.</>, math: r`\frac{36}{10} = 3.6` },
+          { do: <>With the zeros, every row has a value. So <code>COUNT</code> gives</>, math: r`10` },
+        ]}
+        check={<>If you’d filled in the average, 6, instead, then <M>{r`36 + 4 \cdot 6 = 60`}</M> and <M>{r`60/10 = 6`}</M>: the average stays. But then you’ve invented four values, and the spread looks smaller than it is.</>}
+      />
     ),
   },
   {
@@ -272,11 +352,17 @@ FROM T`,
     verify: "A, B",
     technique: "NOT turns OR into AND, also with unknown",
     solution: (
-      <>
-        <p>A and B are the same bracket with the NOT moved in, and that works with three values as well.</p>
-        <p><strong>C</strong> lets rows with NULL in, and the original doesn&rsquo;t: <code>unknown OR false</code> is unknown. <strong>D</strong> forgot to turn OR into AND.</p>
-        <p><strong>Check:</strong> C is what you&rsquo;d write if you <em>want</em> the rows with NULL.</p>
-      </>
+      <Solve
+        idea={<>To move a NOT into a bracket, turn OR into AND and negate each part. That works with three values as well. Then test with NULL: where the original is unknown, the others must not be <strong>true</strong>.</>}
+        choices={[
+          <><code>{"a <> 1"}</code> and <code>NOT (a = 1)</code> are the same, also for NULL (both unknown).</>,
+          <>A NOT in front of an OR turns both parts round and makes an AND of the OR. That’s exactly what stands here.</>,
+          <>For a = NULL and b = 5 it’s true. The original is “NOT (unknown or false)”, so unknown. The row is kept here and dropped there.</>,
+          <>The OR should have become an AND. For a = 1 and b = 5 it’s true, and the original is false.</>,
+        ]}
+        right="A, B"
+        check={<>C is what you’d write if you <strong>want</strong> the rows with NULL. So it isn’t bad, it’s another question. In practice you nearly always have to decide this on purpose.</>}
+      />
     ),
   },
 ];

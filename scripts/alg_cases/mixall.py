@@ -34,7 +34,7 @@ def compute():
     out = {}
     I = lambda i: f'id: "xa-{i}"'
     code = mc.shown(MOD)
-    T = lambda i: mc.tables(MOD, I(i))
+    T = lambda i: {k: v for k, v in mc.tables(MOD, I(i)).items() if k}          # a table without a name belongs to the solution
     play = lambda i: [mc.Sql(T(i))(s) for s in code[f"xa-{i}"].split(";")]
 
     # exact means: k keys, m slots, by the distribution of one slot. Pairs in a slot with j keys: j(j-1)/2

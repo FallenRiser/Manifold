@@ -61,14 +61,15 @@ def rowtable(s):
 
 
 def tables(path, start, stop=r"\n    id: |<Worked"):
-    """Every named <RowTable> after a marker, up to the next problem or example: {name: (columns, rows)}. An unnamed one is None."""
+    """Every named <RowTable> after a marker, up to the next problem or example: {name: (columns, rows)}. An unnamed one is None.
+    If a name comes twice, the first counts: a question draws its table before the solution draws others."""
     t = (ROOT / path).read_text(encoding="utf-8")
     part = t[t.index(start) + len(start):]
     end = re.search(stop, part)
     out = {}
     for m in re.finditer(r'<RowTable (?:name="(\w+)" )?cols="([^"]*)" rows=(?:"([^"]*)"|\{(\w+)\})', part[:end.start()] if end else part):
         rows = m[3] if m[3] is not None else re.search(rf'const {m[4]} = "([^"]*)"', t)[1]
-        out[m[1]] = ([c.strip("*>") for c in m[2].split()], rowtable(rows))
+        out.setdefault(m[1], ([c.strip("*>") for c in m[2].split()], rowtable(rows)))
     return out
 
 

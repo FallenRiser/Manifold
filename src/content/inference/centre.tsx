@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/describing-a-sample, to the standard in
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: variance and standard deviation divide by n (the
 // description of these numbers; the next page is about n − 1), and quartiles use numpy's default
 // rule, position q(n − 1) counted from 0 and interpolated.
+
+const r = String.raw;
 
 export const CENTRE_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -21,20 +24,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = 0.838,\ \text{median } 0.85,\ \text{mode } 0.85`,
     verify: "0.838, 0.85, 0.85",
     solution: (
-      <>
-        <p>Sort first; every summary of position is easier on a sorted list:</p>
-        <MathBlock>{String.raw`0.79,\; 0.82,\; 0.85,\; 0.85,\; 0.88`}</MathBlock>
-        <p>
-          The mean is the total over the count, <M>{String.raw`4.19/5 = 0.838`}</M>. With five values the median is
-          the third, 0.85. The mode is the value that appears most often, and 0.85 is the only one that appears
-          twice.
-        </p>
-        <p>
-          <strong>Check:</strong> the mean sits a little below the median because the one low fold (0.79) is further
-          below the middle than the one high fold (0.88) is above it. A mean is pulled toward whichever side has
-          the longer reach.
-        </p>
-      </>
+      <Solve
+        idea={<>Three ways to name the centre. The <strong>mean</strong> is the total divided by the number. The <strong>median</strong> is the middle of the sorted list. The <strong>mode</strong> is the value that appears most often. So sort first.</>}
+        steps={[
+          { do: <>Sort the values first. You need that for the median.</>, math: r`0.79, \quad 0.82, \quad 0.85, \quad 0.85, \quad 0.88` },
+          { do: <>Add all five, and divide by 5.</>, math: r`\frac{0.79 + 0.82 + 0.85 + 0.85 + 0.88}{5} = \frac{4.19}{5} = 0.838` },
+          { do: <>The median: the third of five.</>, math: r`0.85` },
+          { do: <>The mode: 0.85 is the only one that appears twice.</>, math: r`0.85` },
+        ]}
+        check={<>The mean is a bit below the median. The lowest fold, 0.79, is 0.06 below the middle, and the highest only 0.03 above it. The mean is always pulled towards the side with the longer reach.</>}
+      />
     ),
   },
   {
@@ -44,17 +43,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = 5,\ \ s^2 = 4,\ \ s = 2`,
     verify: "5, 4, 2",
     solution: (
-      <>
-        <p>
-          The total is 40 over 8 values, so <M>{String.raw`\bar x = 5`}</M>. The distances from 5 are{" "}
-          <M>{String.raw`-3, -1, -1, -1, 0, 0, 2, 4`}</M>, and their squares add to
-        </p>
-        <MathBlock>{String.raw`9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32, \qquad s^2 = \frac{32}{8} = 4, \qquad s = 2.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the distances add to zero, <M>{String.raw`-3-1-1-1+0+0+2+4 = 0`}</M>, which is true of
-          distances from the mean and of nothing else. If they had not, the mean would have been wrong.
-        </p>
-      </>
+      <Solve
+        idea={<>The <strong>variance</strong> is the average squared distance from the mean, and the <strong>standard deviation</strong> is its root, back in the original units. Here the eight numbers are the whole set, so divide by 8.</>}
+        steps={[
+          { do: <>Add all eight values, and divide by 8.</>, math: r`\frac{2 + 4 + 4 + 4 + 5 + 5 + 7 + 9}{8} = \frac{40}{8} = 5` },
+          { do: <>Take the 5 away from each value.</>, math: r`-3, \ -1, \ -1, \ -1, \ 0, \ 0, \ 2, \ 4` },
+          { do: <>Square the distances, so that minus signs don’t cancel, and add them.</>, math: r`9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32` },
+          { do: <>Divide by 8, and take the root.</>, math: r`\frac{32}{8} = 4, \qquad \sqrt4 = 2` },
+        ]}
+        check={<>The distances must add up to 0: <M>{r`-3 - 1 - 1 - 1 + 0 + 0 + 2 + 4 = 0`}</M>. If they don’t, the mean is wrong. That’s a good test to do every time.</>}
+      />
     ),
   },
   {
@@ -67,19 +65,15 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = 0.75,\ \text{median } 0.5,\ \text{mode } 0`,
     verify: "0.75, 0.5, 0",
     solution: (
-      <>
-        <p>A frequency table is a sorted list written compactly. The mean weights each value by how often it occurs:</p>
-        <MathBlock>{String.raw`\bar x = \frac{0 \cdot 50 + 1 \cdot 30 + 2 \cdot 15 + 3 \cdot 5}{100} = \frac{75}{100} = 0.75.`}</MathBlock>
-        <p>
-          With 100 values the median averages the 50th and 51st in sorted order. The first 50 are all 0 and the 51st
-          is the first 1, so the median is <M>{String.raw`(0 + 1)/2 = 0.5`}</M>. The mode is 0, the most frequent value.
-        </p>
-        <p>
-          <strong>Check:</strong> no request was retried half a time, and the median says 0.5 anyway. That is not an
-          error. For an even count the median is a point between two values, and here the two values differ. A
-          median of discrete data can be a value no one has.
-        </p>
-      </>
+      <Solve
+        idea={<>A frequency table is a long sorted list in short form: 50 zeros, then 30 ones, then 15 twos, then 5 threes. For the mean, count each value as often as it appears. For the median, find who stands in the middle of the list.</>}
+        steps={[
+          { do: <>Multiply each value by how often it comes, add up, and divide by 100.</>, math: r`\frac{0 \cdot 50 + 1 \cdot 30 + 2 \cdot 15 + 3 \cdot 5}{100} = \frac{75}{100} = 0.75` },
+          { do: <>With 100 values, the median is the average of number 50 and number 51. Number 50 is the last zero, and number 51 is the first one.</>, math: r`\frac{0 + 1}{2} = 0.5` },
+          { do: <>The mode is the value that comes most often.</>, math: r`0` },
+        ]}
+        check={<>Nobody made half a retry, and still the median is 0.5. That’s fine: with an even number of values it’s a point between the two middle ones. The usual mistake is to take the median of 0, 1, 2, 3, which would be 1.5.</>}
+      />
     ),
   },
   {
@@ -93,23 +87,17 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`Q_1 = 5,\ Q_3 = 11,\ \mathrm{IQR} = 6,\ \text{fence } 20;\ \text{20 is not beyond it}`,
     verify: "5, 11, 6, 20",
     solution: (
-      <>
-        <p>
-          With <M>{String.raw`n = 9`}</M> the position of the <M>q</M> quantile is <M>{String.raw`q(n-1) = 8q`}</M>,
-          counting from 0. For <M>{String.raw`Q_1`}</M> that is position 2, the third value, 5. For{" "}
-          <M>{String.raw`Q_3`}</M> it is position 6, the seventh value, 11. Both land exactly on a value, so there is
-          nothing to interpolate.
-        </p>
-        <MathBlock>{String.raw`\mathrm{IQR} = 11 - 5 = 6, \qquad Q_3 + 1.5 \times 6 = 11 + 9 = 20.`}</MathBlock>
-        <p>
-          The rule marks values <em>beyond</em> the fence, and 20 sits exactly on it, so it is not marked.
-        </p>
-        <p>
-          <strong>Check:</strong> the median is position 4, the value 8, and it sits inside the box, between 5 and 11,
-          as it must. And note how arbitrary the verdict is: change 20 to 20.01 and it becomes an outlier. The rule is
-          a convention for drawing box plots, not a test of anything.
-        </p>
-      </>
+      <Solve
+        idea={<>The <strong>quartiles</strong> cut the sorted list into four parts. With <M>{r`n`}</M> values, the position of <M>{r`Q_1`}</M> is <M>{r`\tfrac14(n - 1)`}</M>, counted from 0. The IQR is the distance between the quartiles, and the fence is 1.5 of those above <M>{r`Q_3`}</M>. Only a value <strong>beyond</strong> the fence counts as an outlier.</>}
+        steps={[
+          { do: <>Position of <M>{r`Q_1`}</M>, with 9 values.</>, math: r`\frac14 \cdot 8 = 2 \quad\Rightarrow\quad \text{the third value: } 5` },
+          { do: <>For <M>{r`Q_3`}</M>, go three quarters of the way through the 8 steps.</>, math: r`\frac34 \cdot 8 = 6 \quad\Rightarrow\quad \text{the seventh value: } 11` },
+          { do: <>The interquartile range is the distance between the two quartiles.</>, math: r`11 - 5 = 6` },
+          { do: <>The upper fence lies 1.5 of these ranges above <M>{r`Q_3`}</M>.</>, math: r`11 + 1.5 \cdot 6 = 11 + 9 = 20` },
+          { do: <>20 lies exactly on the fence, not beyond it. So it isn’t marked.</> },
+        ]}
+        check={<>The median, 8, must lie between the quartiles, and it does. Notice how thin the line is: 20.01 would be an outlier. The rule is a habit for drawing box plots, not a proof that something is wrong with a value.</>}
+      />
     ),
   },
   {
@@ -122,17 +110,15 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\text{mode: not spam};\ \ 0.86;\ \ 0`,
     verify: "0.86, 0",
     solution: (
-      <>
-        <p>
-          The mode is the commonest label, &ldquo;not spam&rdquo;, with 860 of the 1,000. Predicting it for every
-          email is right on those 860, an accuracy of <M>{String.raw`860/1000 = 0.86`}</M>. It never predicts spam,
-          so it catches none: 0 of 140.
-        </p>
-        <p>
-          <strong>Check:</strong> 0.86 is the bar any real filter has to clear on accuracy, and the reason accuracy is
-          a poor score on unbalanced data. A model that does nothing already scores 86%.
-        </p>
-      </>
+      <Solve
+        idea={<>The mode of labels is the most common label. A filter that always says it is right for exactly those cases. That’s the simplest baseline, and it shows why accuracy can be misleading when one class is rare.</>}
+        steps={[
+          { do: <>Not spam: 860 of 1,000. That’s the mode.</>, math: r`1000 - 140 = 860` },
+          { do: <>The accuracy of always saying “not spam”.</>, math: r`\frac{860}{1000} = 0.86` },
+          { do: <>But of the 140 real spam messages, it catches none.</>, math: r`\frac{0}{140} = 0` },
+        ]}
+        check={<>86% sounds good, and the filter does nothing at all. So before you’re pleased with an accuracy, ask what the lazy baseline would get. Any real filter has to beat 0.86.</>}
+      />
     ),
   },
 
@@ -148,19 +134,14 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = \tfrac{17}{30} \approx 0.567 \text{ h},\ \ s = 0.1 \text{ h}`,
     verify: "0.567, 0.1",
     solution: (
-      <>
-        <p>
-          Each value becomes <M>{String.raw`y = x/60 + 0.5`}</M>. A rescaling multiplies every summary of centre and
-          spread by the factor; a shift moves the centre and leaves the spread alone, because every distance between
-          values is unchanged:
-        </p>
-        <MathBlock>{String.raw`\bar y = \frac{4}{60} + 0.5 = \frac{17}{30} \approx 0.567, \qquad s_y = \frac{6}{60} = 0.1.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> in minutes the new mean is 34, which is 4 plus the 30 minutes of handling; 34
-          minutes is 0.567 hours. The handling time cannot change the spread, since every delivery gets the same 30
-          minutes.
-        </p>
-      </>
+      <Solve
+        idea={<>Changing units multiplies every value, and adding a fixed time shifts every value. The <strong>mean</strong> goes along with both. The <strong>standard deviation</strong> only feels the multiplying, because a shift changes no distance between values.</>}
+        steps={[
+          { do: <>From minutes to hours: divide by 60. Then add half an hour.</>, math: r`\frac{4}{60} + 0.5 = 0.0667 + 0.5 \approx 0.567` },
+          { do: <>The spread is only divided by 60.</>, math: r`\frac{6}{60} = 0.1` },
+        ]}
+        check={<>Stay in minutes: the new mean is <M>{r`4 + 30 = 34`}</M> minutes, and <M>{r`\tfrac{34}{60} = 0.567`}</M> hours. The handling time is the same for everybody, so it can’t make deliveries more or less different from each other.</>}
+      />
     ),
   },
   {
@@ -172,17 +153,15 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`0.85`,
     verify: "0.85",
     solution: (
-      <>
-        <p>
-          The individual folds are not needed, only their total, which the mean hands you:{" "}
-          <M>{String.raw`10 \times 0.84 = 8.4`}</M>. Then
-        </p>
-        <MathBlock>{String.raw`\frac{8.4 + 0.95}{11} = \frac{9.35}{11} = 0.85.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the update form says the same thing. The new value is 0.11 above the old mean, and
-          it gets one share in eleven: <M>{String.raw`0.84 + 0.11/11 = 0.85`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>You don’t need the ten single values. The mean hides their total: mean times number. Add the new value to the total, and divide by the new number.</>}
+        steps={[
+          { do: <>The total of the ten folds.</>, math: r`10 \cdot 0.84 = 8.4` },
+          { do: <>Add the eleventh fold to this total.</>, math: r`8.4 + 0.95 = 9.35` },
+          { do: <>Divide the new total by 11.</>, math: r`\frac{9.35}{11} = 0.85` },
+        ]}
+        check={<>Another way: the new value is 0.11 above the old mean, and it’s one of eleven. So it moves the mean by <M>{r`\tfrac{0.11}{11} = 0.01`}</M>. The average of 0.84 and 0.95 would be 0.895, and that would give the one fold as much weight as the ten.</>}
+      />
     ),
   },
   {
@@ -195,17 +174,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = 5,\ \ s^2 = 9,\ \ s = 3`,
     verify: "5, 9, 3",
     solution: (
-      <>
-        <p>
-          The variance is the mean of the squares minus the square of the mean. Expanding{" "}
-          <M>{String.raw`\frac1n\sum (x_i - \bar x)^2`}</M> gives exactly that, and it needs only the two sums:
-        </p>
-        <MathBlock>{String.raw`\bar x = \frac{20}{4} = 5, \qquad s^2 = \frac{136}{4} - 5^2 = 34 - 25 = 9, \qquad s = 3.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the numbers 2, 2, 8, 8 fit both sums (20 and 4 + 4 + 64 + 64 = 136). Each is 3 from
-          the mean of 5, so the standard deviation is plainly 3.
-        </p>
-      </>
+      <Solve
+        idea={<>There’s a short form of the variance that needs only two sums: “the mean of the squares minus the square of the mean”. You get it by multiplying out <M>{r`(x_i - \bar x)^2`}</M>.</>}
+        steps={[
+          { do: <>The mean is the sum of the values divided by their number.</>, math: r`\frac{20}{4} = 5` },
+          { do: <>Do the same with the squares.</>, math: r`\frac{136}{4} = 34` },
+          { do: <>The variance is the mean of the squares minus the square of the mean.</>, math: r`34 - 5^2 = 34 - 25 = 9` },
+          { do: <>The standard deviation is its root.</>, math: r`\sqrt9 = 3` },
+        ]}
+        check={<>Find four numbers that fit: 2, 2, 8, 8 have the sum 20 and the squares <M>{r`4 + 4 + 64 + 64 = 136`}</M>. Each is exactly 3 away from 5. So the standard deviation is 3.</>}
+      />
     ),
   },
   {
@@ -218,20 +196,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     answer: String.raw`\bar x = 19,\ \text{median } 10,\ s = 27,\ \mathrm{IQR} = 0`,
     verify: "19, 10, 27, 0",
     solution: (
-      <>
-        <p>
-          The mean is <M>{String.raw`(9 \times 10 + 100)/10 = 19`}</M>, a value that none of the ten is near. The
-          median averages the 5th and 6th sorted values, both 10.
-        </p>
-        <MathBlock>{String.raw`s^2 = \frac{9 \times (10 - 19)^2 + (100 - 19)^2}{10} = \frac{729 + 6561}{10} = 729, \qquad s = 27.`}</MathBlock>
-        <p>
-          Both quartiles fall among the nine tens (positions 2.25 and 6.75), so the IQR is 0.
-        </p>
-        <p>
-          <strong>Check:</strong> this is the whole page in one sample. One value in ten moved the mean from 10 to 19
-          and the standard deviation from 0 to 27; it moved the median and the IQR not at all.
-        </p>
-      </>
+      <Solve
+        idea={<>One value lies far away. See which summaries notice it. The mean and the standard deviation use the size of every value, so they react strongly. The median and the IQR only use the <strong>order</strong>, so they hardly react.</>}
+        steps={[
+          { do: <>Nine values are 10 and one is 100. Add up, and divide by 10.</>, math: r`\frac{9 \cdot 10 + 100}{10} = \frac{190}{10} = 19` },
+          { do: <>The median: number 5 and 6 in the sorted list are both 10.</>, math: r`10` },
+          { do: <>The variance: nine values are 9 away, one is 81 away.</>, math: r`\frac{9 \cdot 81 + 6561}{10} = \frac{7290}{10} = 729, \qquad \sqrt{729} = 27` },
+          { do: <>Both quartiles are among the nine tens.</>, math: r`\text{IQR} = 10 - 10 = 0` },
+        ]}
+        check={<>The mean, 19, is a value that none of the ten numbers is near. Without the 100, the mean would be 10 and the standard deviation 0. The median and the IQR would be the same as now.</>}
+      />
     ),
   },
 
@@ -251,20 +225,14 @@ export const CENTRE_PROBLEMS: Problem[] = [
     verify: "18, 9",
     technique: "MSE(c) = s² + (x̄ − c)²: the error of any constant is the spread plus the squared miss of the mean",
     solution: (
-      <>
-        <p>Write each error through the mean and square:</p>
-        <MathBlock>{String.raw`\frac1n\sum (x_i - c)^2 = \frac1n\sum (x_i - \bar x)^2 + 2(\bar x - c)\cdot\frac1n\sum (x_i - \bar x) + (\bar x - c)^2.`}</MathBlock>
-        <p>
-          The middle term is zero, because distances from the mean add to zero. What is left is{" "}
-          <M>{String.raw`s^2 + (\bar x - c)^2`}</M>, which here is <M>{String.raw`9 + (12 - 15)^2 = 18`}</M>. The
-          second term vanishes when <M>{String.raw`c = \bar x`}</M>, so the best any constant can do is{" "}
-          <M>{String.raw`s^2 = 9`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> the data 9 and 15 have mean 12 and standard deviation 3. Predicting 15 gives errors
-          of 6 and 0, a mean squared error of <M>{String.raw`(36 + 0)/2 = 18`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>How far off is a constant prediction <M>{r`c`}</M>? Split each error into “distance to the mean” and “distance from the mean to <M>{r`c`}</M>”. The mixed part disappears, because the distances from the mean add up to 0. What’s left: <M>{r`\text{MSE}(c) = s^2 + (\bar x - c)^2`}</M>.</>}
+        steps={[
+          { do: <>For <M>{r`c = 15`}</M>, both parts are there: the variance, and the squared distance of <M>{r`c`}</M> from the mean.</>, math: r`3^2 + (12 - 15)^2 = 9 + 9 = 18` },
+          { do: <>The first part is always there. The second is 0 only for <M>{r`c = \bar x`}</M>.</>, math: r`s^2 = 9` },
+        ]}
+        check={<>Take two numbers that fit: 9 and 15 have the mean 12 and the standard deviation 3. Predicting 15 gives the errors 6 and 0, so <M>{r`\tfrac{36 + 0}{2} = 18`}</M>. Predicting 12 gives 3 and 3, so 9. That’s why the mean is the best constant under squared error.</>}
+      />
     ),
   },
   {
@@ -282,23 +250,15 @@ export const CENTRE_PROBLEMS: Problem[] = [
     verify: "2500",
     technique: "a sum of absolute distances is smallest at the median; then pair x with 101 − x",
     solution: (
-      <>
-        <p>
-          A sum of absolute distances falls as long as more points lie ahead of <M>c</M> than behind it, so it is
-          smallest at the median. With 100 values any <M>c</M> from 50 to 51 does; take <M>{String.raw`c = 50.5`}</M>.
-          Pair the terms from the outside in:
-        </p>
-        <MathBlock>{String.raw`|1 - c| + |100 - c| = 99, \quad |2 - c| + |99 - c| = 97, \quad \dots, \quad |50 - c| + |51 - c| = 1.`}</MathBlock>
-        <p>
-          For any <M>c</M> between the two members of a pair, the pair contributes exactly their distance apart. The
-          fifty pairs give <M>{String.raw`99 + 97 + \dots + 1 = 50^2 = 2500`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> move <M>c</M> to 60 and the nine pairs from (42, 59) to (50, 51) no longer straddle
-          it, so the sum grows. The flat bottom from 50 to 51 is the even-count median being an interval, which is
-          the same thing the derivatives page met as a corner.
-        </p>
-      </>
+      <Solve
+        idea={<><M>{r`|x - c|`}</M> is the distance from <M>{r`c`}</M> to <M>{r`x`}</M>. The total distance to many points is smallest in the middle of them, at the <strong>median</strong>. To get the value, pair the points from the outside in: 1 with 100, 2 with 99. As long as <M>{r`c`}</M> is between the two, their distances add up to the gap.</>}
+        steps={[
+          { do: <>Pair the smallest number with the largest, the second with the second largest, and so on.</>, math: r`100 - 1 = 99, \quad 99 - 2 = 97, \quad \ldots, \quad 51 - 50 = 1` },
+          { do: <>Any <M>{r`c`}</M> from 50 to 51 lies between the two numbers of every pair. So all 50 gaps are reached at once.</>, math: r`1 + 3 + 5 + \cdots + 99` },
+          { do: <>The first 50 odd numbers add up to <M>{r`50^2`}</M>.</>, math: r`2500` },
+        ]}
+        check={<>Try a small version with 1, 2, 3, 4: at <M>{r`c = 2.5`}</M> it’s <M>{r`1.5 + 0.5 + 0.5 + 1.5 = 4 = 2^2`}</M>. And at <M>{r`c = 4`}</M> it’s <M>{r`3 + 2 + 1 + 0 = 6`}</M>, more. The sum is flat between the two middle numbers.</>}
+      />
     ),
   },
   {
@@ -316,20 +276,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     verify: "13, 13",
     technique: "variance within plus variance between (the law of total variance)",
     solution: (
-      <>
-        <p>
-          The pooled mean weights the group means by size:{" "}
-          <M>{String.raw`(40 \times 10 + 60 \times 15)/100 = 13`}</M>. The pooled variance has two parts: the spread
-          inside each group, and the spread of the groups&rsquo; own means around 13:
-        </p>
-        <MathBlock>{String.raw`\underbrace{\frac{40 \times 4 + 60 \times 9}{100}}_{\text{within} \,=\, 7} + \underbrace{\frac{40 \times (10-13)^2 + 60 \times (15-13)^2}{100}}_{\text{between} \,=\, 6} = 13.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> averaging the variances gives only 7, too small, because it ignores that the two
-          groups sit 5 apart. If the groups had the same mean, the between term would be 0 and 7 would be right.
-          This split is the one behind the bias–variance decomposition and every &ldquo;explained variance&rdquo;
-          on this site.
-        </p>
-      </>
+      <Solve
+        idea={<>The mean of both groups together is the weighted mean. For the variance there are two sources: the spread <strong>inside</strong> the groups, and the distance of the group means <strong>from each other</strong>. If you only average the two variances, you forget the second.</>}
+        steps={[
+          { do: <>Each group counts as often as it has members. So weight the two means by 40 and 60.</>, math: r`\frac{40 \cdot 10 + 60 \cdot 15}{100} = \frac{1300}{100} = 13` },
+          { do: <>The average spread inside the groups, weighted in the same way.</>, math: r`\frac{40 \cdot 4 + 60 \cdot 9}{100} = \frac{700}{100} = 7` },
+          { do: <>Between the groups: the squared distances of their means from 13.</>, math: r`\frac{40 \cdot (-3)^2 + 60 \cdot 2^2}{100} = \frac{360 + 240}{100} = 6` },
+          { do: <>Add the spread inside the groups and between them.</>, math: r`7 + 6 = 13` },
+        ]}
+        check={<>Use the sums of squares: group A has <M>{r`40(4 + 100) = 4160`}</M> and group B <M>{r`60(9 + 225) = 14040`}</M>. Together 18200, so 182 on average, and <M>{r`182 - 13^2 = 13`}</M>. If both groups had the same mean, the second part would be 0.</>}
+      />
     ),
   },
   {
@@ -347,17 +303,16 @@ export const CENTRE_PROBLEMS: Problem[] = [
     verify: "31, 35",
     technique: "summaries are sums in disguise: recover Σx and Σx², edit them, convert back",
     solution: (
-      <>
-        <p>The mean and variance encode two sums:</p>
-        <MathBlock>{String.raw`\sum x = 20 \times 30 = 600, \qquad \sum x^2 = 20\,(s^2 + \bar x^2) = 20\,(16 + 900) = 18{,}320.`}</MathBlock>
-        <p>Swap the 30 for a 50 in both sums:</p>
-        <MathBlock>{String.raw`\begin{gathered} \sum x = 620, \quad \sum x^2 = 18{,}320 - 900 + 2{,}500 = 19{,}920, \\ \bar x = 31, \quad s^2 = \frac{19{,}920}{20} - 31^2 = 996 - 961 = 35. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the variance should rise by more than the mean&rsquo;s shift suggests, because the
-          corrected value lands 19 above the new mean. It went from 16 to 35, a standard deviation of about 5.9. One
-          corrected value in twenty moved the spread by half.
-        </p>
-      </>
+      <Solve
+        idea={<>Mean and standard deviation are made from two sums: the sum of the values and the sum of their squares. Get both back, take the wrong value out, put the right one in, and calculate again.</>}
+        steps={[
+          { do: <>Go back from mean and variance to the two sums: of the values, and of their squares.</>, math: r`20 \cdot 30 = 600, \qquad 20 \cdot (16 + 900) = 18320` },
+          { do: <>Correct both: 30 goes out, 50 comes in.</>, math: r`600 - 30 + 50 = 620, \qquad 18320 - 900 + 2500 = 19920` },
+          { do: <>Divide the new sum by 20.</>, math: r`\frac{620}{20} = 31` },
+          { do: <>And again: mean of the squares minus the square of the mean.</>, math: r`\frac{19920}{20} - 31^2 = 996 - 961 = 35` },
+        ]}
+        check={<>The corrected value lies 19 above the new mean. Its square, 361, shared among 20 values, adds about 18. So the variance should go from 16 to somewhere near 34. It’s 35. One value in twenty has doubled the variance.</>}
+      />
     ),
   },
 ];

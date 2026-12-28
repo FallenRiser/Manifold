@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { CellRow, GraphDraw, TreeDraw } from "@/components/drawings";
@@ -19,10 +21,13 @@ export const ASTAR_PROBLEMS: Problem[] = [
     statement: <>Three states are waiting. A has <M>{r`g = 4`}</M> and <M>{r`h = 7`}</M>, B has <M>{r`g = 6`}</M> and <M>{r`h = 4`}</M>, C has <M>{r`g = 3`}</M> and <M>{r`h = 9`}</M>. What are the values of <M>f</M> in A*, in this order?</>,
     answer: r`11,\ \ 10,\ \ 12`, verify: "11, 10, 12",
     solution: (
-      <>
-        <p>Add the two numbers of each state. A* takes B next, with the smallest sum.</p>
-        <p><strong>Check:</strong> greedy search would also take B, because its <M>h</M> is the smallest. Uniform cost search would take C, with the smallest <M>g</M>. Three methods, one list.</p>
-      </>
+      <Solve
+        idea={<>For every waiting state, A* adds two numbers: <M>{r`g`}</M>, what the way <strong>here</strong> has cost, and <M>{r`h`}</M>, a guess of what’s <strong>still to come</strong>. So <M>{r`f = g + h`}</M> guesses the whole way over this state. The smallest <M>{r`f`}</M> is taken next.</>}
+        steps={[
+          { do: <><M>{r`f`}</M> is what’s been paid so far plus the guess for the rest.</>, math: r`A: 4 + 7 = 11, \qquad B: 6 + 4 = 10, \qquad C: 3 + 9 = 12`, why: <>A* takes B next.</> },
+        ]}
+        check={<>Compare three methods on the same list. Greedy search takes the smallest <M>{r`h`}</M>: B. Uniform cost search takes the smallest <M>{r`g`}</M>: C. A* takes the smallest sum: B. They’re the same search with a different number to sort by.</>}
+      />
     ),
   },
   {
@@ -31,11 +36,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
       <GraphDraw g="S>A:1 S>B:3 A>G:9 B>G:4" at={{ S: [0, 1], A: [1.3, 0.2], B: [1.3, 1.9], G: [2.6, 1] }} noteSize={15} sub={(n) => `h = ${HA2[n]}`} above={["A"]} unit={86} label="arrows S to A 1, S to B 3, A to G 9, B to G 4; guesses S 6, A 2, B 4, G 0" accent={PURPLE} /></>,
     answer: r`10,\ \ 7`, verify: "10, 7",
     solution: (
-      <>
-        <p>Greedy search only looks at <M>h</M>. A has 2 and B has 4, so it takes A, and then G: <M>{r`1 + 9 = 10`}</M>.</p>
-        <p>A* starts with A too, since <M>{r`1 + 2 = 3`}</M> is less than <M>{r`3 + 4 = 7`}</M>. But then G is listed with 10, and B with 7 comes first. From B, G costs 7.</p>
-        <p><strong>Check:</strong> the guess for A was much too optimistic. A* believed it for one step, saw the real cost, and turned round.</p>
-      </>
+      <Solve
+        idea={<>Greedy search looks only at the guess <M>{r`h`}</M> and forgets what it has paid. A* looks at the sum <M>{r`g + h`}</M>. Follow both on this graph.</>}
+        steps={[
+          { do: <>Greedy: A has the guess 2, B has 4. It takes A, and from there G.</>, math: r`1 + 9 = 10` },
+          { do: <>A* adds the cost so far. After S, the list holds</>, math: r`A: 1 + 2 = 3, \qquad B: 3 + 4 = 7` },
+          { do: <>It takes A too. Now G is on the list with</>, math: r`1 + 9 = 10` },
+          { do: <>But B has 7, and that’s less. So take B. From there G costs</>, math: r`3 + 4 = 7` },
+          { do: <>G now has the smallest sum on the list. Taken: done.</>, math: r`7` },
+        ]}
+        check={<>The guess for A was much too optimistic: 2, though 9 were left. A* believed it for one step, saw the real cost, and turned round. Greedy search has no way to notice.</>}
+      />
     ),
   },
   {
@@ -44,12 +55,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
     options: opts(<>With <M>{r`h = 0`}</M> everywhere, A* is the same as uniform cost search.</>, <>Greedy best-first search takes the cost so far into account.</>, <>A* may stop as soon as the goal is on the waiting list.</>, <>For a goal state, the guess <M>h</M> should be 0.</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: then <M>{r`f = g`}</M>. D: <M>h</M> guesses the remaining cost, and at the goal nothing remains.</p>
-        <p><strong>B</strong>: it takes the state with the smallest <M>h</M>, and forgets what it has spent.</p>
-        <p><strong>C</strong>: the goal may be listed with an expensive way first. In a2 it&rsquo;s listed with 10, and the answer is 7.</p>
-        <p><strong>Check:</strong> so test the goal when it&rsquo;s taken, exactly as in uniform cost search.</p>
-      </>
+      <Solve
+        idea={<>Take the definition <M>{r`f = g + h`}</M> and put special cases in. And remember the most important rule from uniform cost search: a state is finished when it’s <strong>taken</strong> from the list, not when it’s put on it.</>}
+        choices={[
+          <>With <M>{r`h = 0`}</M>, the sum <M>{r`f = g + h`}</M> is just <M>{r`g`}</M>. So A* always takes the state with the smallest cost so far. That’s uniform cost search.</>,
+          <>Greedy search sorts its list by <M>{r`h`}</M> alone, the guess for the rest. What it has already spent is never asked.</>,
+          <>The goal may get onto the list by an expensive way first. A cheaper one may still come.</>,
+          <><M>{r`h`}</M> guesses the cost that’s still to come. At the goal nothing is left to pay, so 0 is the only guess that isn’t too high.</>,
+        ]}
+        right="A, D"
+        check={<>C can be seen in the graph of a2: G gets onto the list with 10, and the answer is 7. If you stopped at the first sight of the goal, you’d return the wrong way.</>}
+      />
     ),
   },
   {
@@ -57,10 +73,14 @@ export const ASTAR_PROBLEMS: Problem[] = [
     statement: <>A robot on a grid can move up, down, left and right, one cell at a cost of 1. It has made 4 steps and stands at (2, 3). The goal is (7, 1). What&rsquo;s the Manhattan guess <M>h</M>, and what&rsquo;s <M>f</M>?</>,
     answer: r`7,\ \ 11`, verify: "7, 11",
     solution: (
-      <>
-        <MathBlock>{r`h = |7 - 2| + |1 - 3| = 7, \qquad f = 4 + 7 = 11.`}</MathBlock>
-        <p><strong>Check:</strong> without walls, 7 more steps would be enough. Walls can only make it more. So <M>f</M> says: a way over this cell has at least 11 steps.</p>
-      </>
+      <Solve
+        idea={<>The <strong>Manhattan distance</strong> counts how many columns and how many rows you still have to go, as on streets in a grid. Without walls, that’s exactly the number of steps. And <M>{r`f`}</M> adds what you’ve already walked.</>}
+        steps={[
+          { do: <>The Manhattan guess adds the difference in columns and in rows.</>, math: r`h = |7 - 2| + |1 - 3| = 5 + 2 = 7` },
+          { do: <>Add the 4 steps already made.</>, math: r`f = 4 + 7 = 11` },
+        ]}
+        check={<>Walls can only make the way longer. So every way over this cell has <strong>at least</strong> 11 steps. A guess that’s never too high is just what A* needs.</>}
+      />
     ),
   },
   {
@@ -69,12 +89,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
     options: opts(<>It can return a way that isn&rsquo;t the cheapest.</>, <>If it doesn&rsquo;t remember where it has been, it can go round in circles.</>, <>It never takes more states than uniform cost search.</>, <>If every <M>h</M> is exactly the true remaining cost, it always returns a cheapest way.</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: it ignores the cost of the steps. B: two states with small guesses can send it back and forth for ever.</p>
-        <p><strong>C</strong>: a bad guess can lead it into a large dead end that uniform cost search would never enter.</p>
-        <p><strong>D</strong>: it still ignores the price of the next step. If S leads to A for 10 and to B for 2, with 1 and 5 left to go, it takes A and pays 11 instead of 7.</p>
-        <p><strong>Check:</strong> for D, A* with the same <M>h</M> compares <M>{r`10 + 1`}</M> with <M>{r`2 + 5`}</M>, and goes to B.</p>
-      </>
+      <Solve
+        idea={<>Greedy search always goes to the state that <strong>seems</strong> closest to the goal. It doesn’t count what it pays. To knock a claim out, build a small graph where that goes wrong.</>}
+        choices={[
+          <>Greedy search looks only at the guess for the rest of the way, never at what it has already paid. So it can choose expensive steps and return a dear way.</>,
+          <>Two states with small guesses can send it back and forth for ever.</>,
+          <>A bad guess can lead it into a large dead end that uniform cost search would never enter.</>,
+          <>Even a perfect <M>{r`h`}</M> ignores the price of the next step. If S leads to A for 10 and to B for 2, with 1 and 5 left to go, it takes A and pays 11 instead of 7.</>,
+        ]}
+        right="A, B"
+        check={<>Give A* the same <M>{r`h`}</M> in the example of D: it compares <M>{r`10 + 1 = 11`}</M> with <M>{r`2 + 5 = 7`}</M>, and goes to B. The <M>{r`g`}</M> makes the difference.</>}
+      />
     ),
   },
   {
@@ -83,18 +108,15 @@ export const ASTAR_PROBLEMS: Problem[] = [
       <GraphDraw g="S-A:1 S-B:7 A-C:3 A-D:1 B-D:1 B-E:1 C-F:2 D-F:5@0.42 D-G:5 E-G:5 F-G:7" at={{ S: [0, 1.1], A: [1, 0.2], B: [1, 2.1], C: [2, 0], D: [2, 1.1], E: [2.2, 2.2], F: [3.1, 0.2], G: [3.5, 1.5] }} noteSize={15} sub={(n) => HB1[n]} above={["A", "C", "F"]} unit={80} label="edges S A 1, S B 7, A C 3, A D 1, B D 1, B E 1, C F 2, D F 5, D G 5, E G 5, F G 7; guesses S 5, A 5, B 3, C 7, D 4, E 4, F 5, G 0" accent={PURPLE} /></>,
     answer: r`5,\ \ 7,\ \ 8,\ \ 13`, verify: "5, 7, 8, 13",
     solution: (
-      <>
-        <p>A*, with <M>{r`g + h`}</M> for each waiting state:</p>
-        <ul>
-          <li>take S: A <M>{r`1 + 5 = 6`}</M>, B <M>{r`7 + 3 = 10`}</M></li>
-          <li>take A: D <M>{r`2 + 4 = 6`}</M>, B 10, C <M>{r`4 + 7 = 11`}</M></li>
-          <li>take D: B gets cheaper, <M>{r`3 + 3 = 6`}</M>. G <M>{r`7 + 0 = 7`}</M>, C 11, F <M>{r`7 + 5 = 12`}</M></li>
-          <li>take B: E <M>{r`4 + 4 = 8`}</M>. G stays at 7</li>
-          <li>take G: 7, by S, A, D, G</li>
-        </ul>
-        <p>That&rsquo;s 5 states. Uniform cost search takes S, A, D, B, C, E, F, G, all 8. Greedy search goes to B first (3 is less than 5), then to D or E (both 4, so D), then to G: <M>{r`7 + 1 + 5 = 13`}</M>.</p>
-        <p><strong>Check:</strong> the true costs of C, E and F are 4, 4 and 6, all below 7. So uniform cost search has to look at them, and A* doesn&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>Keep a list of waiting states with <M>{r`g + h`}</M>. Take the smallest, look at its neighbours, and if you find a cheaper way to a waiting state, replace its <M>{r`g`}</M>. Stop when G is <strong>taken</strong>. Then do the same with <M>{r`g`}</M> alone, and with <M>{r`h`}</M> alone.</>}
+        steps={[
+          { do: <>A*, step by step. New or changed entries come first.</>, why: <><RowTable cols="taken list" rows="S A:1+5=6,_B:7+3=10 | A D:2+4=6,_C:4+7=11,_B:10 | D B:3+3=6,_G:7+0=7,_F:7+5=12,_C:11 | B E:4+4=8,_G:7 | G done" /><MathBlock tight>{r`5 \text{ states}, \qquad \text{cost } 7 \ (S, A, D, G)`}</MathBlock></> },
+          { do: <>Uniform cost search takes the states by their true cost from S.</>, why: <><RowTable cols="state S A D B C E F G" rows="cost 0 1 2 3 4 4 6 7" /><MathBlock tight>{r`8 \text{ states}`}</MathBlock></> },
+          { do: <>Greedy search: A has 5, B has 3, so B. Then D and E have 4 each, and D comes first in the alphabet. Then G.</>, math: r`7 + 1 + 5 = 13`, why: <>In the order of the question: 5, 7, 8, 13.</> },
+        ]}
+        check={<>Why does uniform cost search take three states more? C, E and F cost 4, 4 and 6, all less than the 7 for G. So it has to look at them. A* sees that they lead away from the goal.</>}
+      />
     ),
   },
   {
@@ -102,10 +124,14 @@ export const ASTAR_PROBLEMS: Problem[] = [
     statement: <>With a consistent <M>h</M>, the values <M>{r`g^* + h`}</M> (cheapest cost from the start, plus the guess) are S 8, A 9, B 10, C 12, D 12, E 14, and 12 for the only goal G. How many states does A* take for certain before it takes G? And how many at most, if ties can go either way?</>,
     answer: r`3,\ \ 5`, verify: "3, 5",
     solution: (
-      <>
-        <p>A* takes states in the order of <M>f</M>. Everything below 12 comes before G: S, A and B. Those with exactly 12, C and D, may come before it or not. So at least 3 and at most 5. E never.</p>
-        <p><strong>Check:</strong> no other search that has only this <M>h</M> can safely skip S, A or B. As far as anyone can tell, a way for less than 12 might pass through each of them.</p>
-      </>
+      <Solve
+        idea={<>With a consistent guess, A* takes the states in the order of <M>{r`f`}</M>. Everything with a <strong>smaller</strong> <M>{r`f`}</M> than the goal must be taken before it. Everything with a larger one never is. And those with <strong>exactly</strong> the same may go either way.</>}
+        steps={[
+          { do: <>Everything below 12 is taken before the goal. That’s S, A and B.</>, math: r`3 \text{ for certain}` },
+          { do: <>Exactly 12: C and D may come before G, or not.</>, math: r`3 + 2 = 5 \text{ at most}` },
+        ]}
+        check={<>E, with 14, is never taken. And no other method that knows only this <M>{r`h`}</M> could safely skip S, A or B: as far as anybody can tell, a way for less than 12 might lead through each of them.</>}
+      />
     ),
   },
   {
@@ -114,11 +140,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
     options: opts(<>Its <M>f</M> falls by 2.</>, <>You have to work out its <M>h</M> again.</>, <>The state from which it&rsquo;s reached is replaced as well.</>, <>If <M>h</M> is consistent, this can&rsquo;t happen to a state that has already been taken.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: only <M>g</M> changes in <M>{r`f = g + h`}</M>. C: otherwise you&rsquo;d return the old, dearer way in the end. D is what consistency is good for: a state is taken with its cheapest cost.</p>
-        <p><strong>B</strong>: <M>h</M> depends on the state alone, not on how you got there.</p>
-        <p><strong>Check:</strong> without consistency, D fails, and you must be ready to put a taken state back on the list.</p>
-      </>
+      <Solve
+        idea={<><M>{r`f = g + h`}</M>. The number <M>{r`g`}</M> belongs to the <strong>way</strong>, and <M>{r`h`}</M> to the <strong>state</strong>. A new way changes only <M>{r`g`}</M>. And together with <M>{r`g`}</M> you have to remember where you came from.</>}
+        choices={[
+          <>The new way is cheaper: <M>{r`g`}</M> falls from 9 to 7. The guess <M>{r`h`}</M> belongs to the state and stays. So <M>{r`f = g + h`}</M> falls by 2.</>,
+          <><M>{r`h`}</M> guesses the way from this state to the goal. It doesn’t depend on how you got to the state. So the old number still holds.</>,
+          <>The state now has a new predecessor. If you didn’t write that down, you’d find the right cost but return the old, dearer way at the end.</>,
+          <>That’s what consistency is good for: when a state is taken, its cheapest way has been found.</>,
+        ]}
+        right="A, C, D"
+        check={<>If <M>{r`h`}</M> isn’t consistent, D fails. Then you must be ready to put a taken state back on the list. In as-b8 you can see it happen.</>}
+      />
     ),
   },
   {
@@ -127,16 +159,14 @@ export const ASTAR_PROBLEMS: Problem[] = [
       <TreeDraw t="S(A(E,K),B(C,D(F,G)))" sub={(v) => FB4[v]} label="a tree: S has A and B, A has E and K, B has C and D, D has F and G; f values S 5, A 7, B 5, E 7, K 9, C 8, D 6, F 6, G 8" accent={PURPLE} gap={33} /></>,
     answer: r`5,\ 6,\ 7,\ \ 4`, verify: "5, 6, 7, 4",
     solution: (
-      <>
-        <ul>
-          <li>Limit 5, the value of S: S and B. Too large were A 7, C 8 and D 6. So next 6.</li>
-          <li>Limit 6: S, B, D, F. Too large: 7, 8 and 8. Next 7.</li>
-          <li>Limit 7: S, A, E, B, D, F. Too large: K 9, C 8, G 8. Next 8.</li>
-          <li>Limit 8: now G is allowed, and it&rsquo;s found.</li>
-        </ul>
-        <p>That&rsquo;s round 4.</p>
-        <p><strong>Check:</strong> each new limit is a value that really occurs. Raising it by 1 each time would work here too, but with costs like 0.37 you wouldn&rsquo;t know by how much.</p>
-      </>
+      <Solve
+        idea={<>Iterative deepening A* runs a <strong>depth-first</strong> search with a limit on <M>{r`f`}</M>. States above the limit aren’t entered, but it notes the smallest value that was too large. That’s the next limit. So it needs hardly any memory, and pays by starting again.</>}
+        steps={[
+          { do: <>Start with the value of S as the limit. For each round, note what was refused.</>, why: <><RowTable cols="round limit entered refused" rows="1 5 S,_B A:7,_C:8,_D:6 | 2 6 S,_B,_D,_F A:7,_C:8,_G:8 | 3 7 S,_A,_E,_B,_D,_F K:9,_C:8,_G:8 | 4 8 with_C_and_G K:9" /></> },
+          { do: <>The first three limits, and the round in which G is allowed.</>, math: r`5, \ 6, \ 7, \qquad \text{round } 4` },
+        ]}
+        check={<>Each new limit is a value that really occurs. Raising the limit by 1 each time would work here too. But with costs such as 0.37 you wouldn’t know by how much to raise it.</>}
+      />
     ),
   },
   {
@@ -144,10 +174,15 @@ export const ASTAR_PROBLEMS: Problem[] = [
     statement: <>You use <M>{r`f = g + W \cdot h`}</M>. State A has <M>{r`g = 4`}</M> and <M>{r`h = 7`}</M>, state B has <M>{r`g = 9`}</M> and <M>{r`h = 3`}</M>. For which <M>W</M> do both have the same <M>f</M>, and how large is it then?</>,
     answer: r`1.25,\ \ 12.75`, verify: "1.25, 12.75",
     solution: (
-      <>
-        <MathBlock>{r`4 + 7W = 9 + 3W \qquad\Rightarrow\qquad 4W = 5, \quad W = 1.25, \qquad 4 + 8.75 = 12.75.`}</MathBlock>
-        <p><strong>Check:</strong> for <M>{r`W = 0`}</M> A is ahead, 4 against 9, and for a large <M>W</M> it&rsquo;s B, because it seems closer to the goal. So <M>W</M> is a dial between uniform cost search and greedy search, and A* sits at 1.</p>
-      </>
+      <Solve
+        idea={<>The weight <M>{r`W`}</M> says how much you trust the guess. For “the same <M>{r`f`}</M>”, set the two expressions equal and solve for <M>{r`W`}</M>.</>}
+        steps={[
+          { do: <>Write <M>{r`f`}</M> for both states, and set them equal.</>, math: r`4 + 7W = 9 + 3W` },
+          { do: <>Bring the <M>{r`W`}</M> to one side.</>, math: r`4W = 5 \quad\Rightarrow\quad W = 1.25` },
+          { do: <>Put <M>{r`W = 1.25`}</M> into one of them.</>, math: r`f = 4 + 7 \cdot 1.25 = 12.75` },
+        ]}
+        check={<>With B: <M>{r`9 + 3 \cdot 1.25 = 12.75`}</M>, the same. For <M>{r`W = 0`}</M> A is ahead (4 against 9), for a large <M>{r`W`}</M> it’s B, because it seems closer to the goal. So <M>{r`W`}</M> is a dial from uniform cost search (0) over A* (1) towards greedy search.</>}
+      />
     ),
   },
   {
@@ -156,11 +191,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
     options: opts(<>It keeps only the current state, and no list.</>, <>It can stop at a state that isn&rsquo;t the best one.</>, <>Starting again from several random states makes it more likely to find the best one.</>, <>If it gets stuck, it goes back to the last state where it had another choice.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A: it moves to the best neighbour, as long as that&rsquo;s an improvement. B: on top of a small hill, all neighbours are lower. C: each start may lie at the foot of another hill.</p>
-        <p><strong>D</strong> describes depth-first search. Hill climbing has no memory of where it came from, so it can&rsquo;t go back.</p>
-        <p><strong>Check:</strong> it also doesn&rsquo;t return a way. It&rsquo;s for problems where only the final state counts, such as a good timetable.</p>
-      </>
+      <Solve
+        idea={<><strong>Hill climbing</strong>: stand somewhere, look at the neighbours, go to the best one if it’s better than where you stand, and otherwise stop. Nothing is remembered. Imagine a walk in thick fog.</>}
+        choices={[
+          <>Hill climbing looks at the neighbours of the current state, goes to the best one and forgets everything else. So it needs almost no memory.</>,
+          <>On top of a small hill, all neighbours are lower. You stop, though there may be a mountain nearby.</>,
+          <>Each new start may lie at the foot of another hill. The more hills you climb, the better the chance that the highest one is among them.</>,
+          <>That’s depth-first search. Hill climbing doesn’t know where it came from, so it can’t go back.</>,
+        ]}
+        right="A, B, C"
+        check={<>One more difference: it doesn’t return a <strong>way</strong>, only a place. So it’s for problems where only the final state counts, such as a good timetable.</>}
+      />
     ),
   },
   {
@@ -169,12 +210,14 @@ export const ASTAR_PROBLEMS: Problem[] = [
       <CellRow cells={HILL} label={`heights at the places 1 to 10: ${HILL.join(", ")}`} index={false} max={400} accent={PURPLE} /></>,
     answer: r`3,\ \ 5`, verify: "3, 5",
     solution: (
-      <>
-        <p>From place 2 (height 5) it climbs to place 3 (height 8). Both neighbours are lower there, 5 and 6, so it stops.</p>
-        <p>The highest is 12, at place 8. The places 1 to 4 end at place 3. From 5, the neighbours are 6 and 7 high, so it goes to the right, to 6, 7 and 8. From 9, the neighbours are 12 and 11, so it goes to 8. Place 10 has only a lower neighbour, so it stays. That leaves 5, 6, 7, 8 and 9: five
-          places.</p>
-        <p><strong>Check:</strong> from a random start, the chance is one half. With 4 random starts, all of them fail with the probability <M>{r`(\tfrac12)^4 = \tfrac1{16}`}</M>.</p>
-      </>
+      <Solve
+        idea={<>At every place, compare with the two neighbours. Go to the higher one as long as it’s higher than where you are. So from each start you end on the top of “its” hill. Work out where each of the ten starts ends.</>}
+        steps={[
+          { do: <>The heights: 3, 5, 8, 6, 4, 7, 9, 12, 10, 11. From place 2 (height 5) go to place 3 (height 8). Its neighbours are 5 and 6. Stop.</>, math: r`3` },
+          { do: <>The highest is 12, at place 8. Who gets there? Go through all ten starts.</>, why: <><RowTable cols="start ends" rows="1 3 | 2 3 | 3 3 | 4 3 | 5 8 | 6 8 | 7 8 | 8 8 | 9 8 | 10 10" /><MathBlock tight>{r`5 \text{ places: } 5, 6, 7, 8, 9`}</MathBlock></> },
+        ]}
+        check={<>Place 5 (height 4) is the interesting one: its neighbours have 6 and 7, so it goes right. From a random start, the chance is one half. With 4 random starts, all of them fail with the chance <M>{r`(\frac12)^4 = \frac{1}{16}`}</M>.</>}
+      />
     ),
   },
   {
@@ -184,14 +227,18 @@ export const ASTAR_PROBLEMS: Problem[] = [
       <GraphDraw g="S>A:2 S>C:5 A>C:1 C>D:3 D>G:4" at={{ S: [0, 1], A: [0.9, 0], C: [1.8, 1], D: [2.7, 1], G: [3.6, 1] }} noteSize={15} sub={(n) => HB8[n]} above={["A"]} unit={82} label="arrows S to A 2, S to C 5, A to C 1, C to D 3, D to G 4; guesses S 8, A 7, C 1, D 2, G 0" accent={PURPLE} /></>,
     answer: r`12,\ \ 10,\ \ 6`, verify: "12, 10, 6",
     solution: (
-      <>
-        <p>After S, A has <M>{r`2 + 7 = 9`}</M> and C has <M>{r`5 + 1 = 6`}</M>. So C is taken with <M>{r`g = 5`}</M>, and D is listed with <M>{r`8 + 2 = 10`}</M>. Then A is taken, with 9, and now C could be reached for 3.</p>
-        <ul>
-          <li>Never again: C stays at 5, D at 8, and G costs 12.</li>
-          <li>With putting back: C is taken again with 3, D gets 6, and G costs 10. Taken in all: S, C, A, C, D, G, so 6 times.</li>
-        </ul>
-        <p><strong>Check:</strong> from A to C the guess falls from 7 to 1, but the step costs only 1. A guess that falls faster than you pay isn&rsquo;t consistent, and that&rsquo;s what caused the trouble.</p>
-      </>
+      <Solve
+        idea={<>If a guess isn’t consistent, a state can be taken <strong>too early</strong>, by a way that’s too expensive. Then it matters whether you’re allowed to put it back on the list. Follow both versions.</>}
+        steps={[
+          { do: <>After S, the list holds A and C, each with cost so far plus guess.</>, math: r`A: 2 + 7 = 9, \qquad C: 5 + 1 = 6` },
+          { do: <>C is taken, with <M>{r`g = 5`}</M>. D is listed with</>, math: r`8 + 2 = 10` },
+          { do: <>Now A is taken, with 9. From A, C would cost only</>, math: r`2 + 1 = 3` },
+          { do: <>Never again: C stays at 5, D at 8, and G costs</>, math: r`5 + 3 + 4 = 12` },
+          { do: <>With putting back: C is taken again with 3, D gets 6, and G costs</>, math: r`3 + 3 + 4 = 10` },
+          { do: <>Taken in all: S, C, A, C, D, G.</>, math: r`6` },
+        ]}
+        check={<>Where’s the fault in <M>{r`h`}</M>? From A to C the guess falls from 7 to 1, but the step costs only 1. A guess that falls faster than you pay isn’t consistent. That’s what lured the search to C too early.</>}
+      />
     ),
   },
   {
@@ -201,10 +248,14 @@ export const ASTAR_PROBLEMS: Problem[] = [
     answer: r`9,\ \ 14`, verify: "9, 14",
     technique: "only differences between guesses matter",
     solution: (
-      <>
-        <p>Every <M>f</M> rises by 5, so the order of the list is the same at every step. The search does exactly what it did before: 9 states, and the way costs 14. (The cost is <M>g</M>, not <M>f</M>. The goal&rsquo;s <M>f</M> is now 19.)</p>
-        <p><strong>Check:</strong> so a guess that&rsquo;s too high everywhere by the same amount does no harm. It becomes harmful if it&rsquo;s too high in some places and not in others. If the goal keeps its 0, that&rsquo;s already the case.</p>
-      </>
+      <Solve
+        idea={<>A* only ever <strong>compares</strong> the values of <M>{r`f`}</M>. If every <M>{r`f`}</M> rises by the same amount, all comparisons come out as before. So the search does step by step the same. And the cost of a way is <M>{r`g`}</M>, which hasn’t changed.</>}
+        steps={[
+          { do: <>The number of states taken stays.</>, math: r`9` },
+          { do: <>The cost of the way stays too.</>, math: r`14` },
+        ]}
+        check={<>The goal’s <M>{r`f`}</M> is now <M>{r`14 + 5 = 19`}</M>, but that isn’t the cost. So a guess that’s too high everywhere by the same amount does no harm. It becomes harmful if it’s too high in some places and not in others. If the goal keeps its 0, that’s already the case.</>}
+      />
     ),
   },
   {
@@ -215,11 +266,16 @@ export const ASTAR_PROBLEMS: Problem[] = [
     answer: r`7,\ \ 16`, verify: "7, 16",
     technique: "when all f are equal, ties decide everything",
     solution: (
-      <>
-        <p>For a cell <M>{r`(x, y)`}</M> in the square, <M>{r`f = (x + y) + (3 - x) + (3 - y) = 6`}</M>. A step out of the square costs 1 and moves away, so <M>f</M> is 8 there, and those cells are never taken.</p>
-        <p>With luck, it goes straight along one way: 7 cells. Without it, all 16 cells come before the goal or with it.</p>
-        <p><strong>Check:</strong> that&rsquo;s why it pays to break ties in favour of the smaller <M>h</M>, the cell that&rsquo;s further along. On a grid of 100 by 100 the difference is 199 against 10,000.</p>
-      </>
+      <Solve
+        idea={<>Work out <M>{r`f`}</M> for the cells inside the square between start and goal, and for those outside. If many cells have the <strong>same</strong> <M>{r`f`}</M>, the rule for ties decides everything.</>}
+        steps={[
+          { do: <>A cell <M>{r`(x, y)`}</M> in the square costs <M>{r`x + y`}</M> steps, and the rest is guessed exactly.</>, math: r`f = (x + y) + (3 - x) + (3 - y) = 6` },
+          { do: <>A step out of the square costs 1 and leads 1 away. So there <M>{r`f = 8`}</M>, and those cells are never taken.</> },
+          { do: <>With luck, straight along one way.</>, math: r`3 + 3 + 1 = 7` },
+          { do: <>Without luck, all cells of the square.</>, math: r`4 \cdot 4 = 16` },
+        ]}
+        check={<>So it pays to break ties in favour of the smaller <M>{r`h`}</M>: the cell that’s further along. On a grid of 100 by 100 the difference is 199 against 10,000.</>}
+      />
     ),
   },
   {
@@ -230,11 +286,17 @@ export const ASTAR_PROBLEMS: Problem[] = [
     verify: "A, B, C",
     technique: "memory for time",
     solution: (
-      <>
-        <p>A: each round is a depth-first search. B: once for each round, and also when several ways lead to it. C: <M>{r`g = 0`}</M> there, so <M>{r`f = h`}</M>.</p>
-        <p><strong>D</strong>: it&rsquo;s just the other way round. If all values differ, each round allows only one new state, and there are as many rounds as states below the best cost. In the worst case the work is the square of what A* does.</p>
-        <p><strong>Check:</strong> it shines where many states share few values, as in sliding puzzles, where every step costs 1.</p>
-      </>
+      <Solve
+        idea={<>Each round is a depth-first search with a limit. That means little memory, but no record of what’s been seen. And the next limit is the smallest <M>{r`f`}</M> that was refused.</>}
+        choices={[
+          <>A depth-first search only holds the path it’s on, with the siblings.</>,
+          <>Once in every round, and also when several ways lead to it.</>,
+          <>At the start nothing has been paid yet, so <M>{r`g = 0`}</M> and <M>{r`f = 0 + h = h`}</M>. That’s the smallest total that makes sense, so the first limit is <M>{r`h`}</M> of the start.</>,
+          <>If all values differ, each round allows only <strong>one</strong> new state. So there are as many rounds as states below the best cost.</>,
+        ]}
+        right="A, B, C"
+        check={<>In the case of D the rounds take 1, 2, 3, … states. For 1,000 states that’s about half a million. So it shines where many states share few values, as in sliding puzzles, where every step costs 1.</>}
+      />
     ),
   },
   {
@@ -245,10 +307,15 @@ export const ASTAR_PROBLEMS: Problem[] = [
     answer: r`4,\ \ 16`, verify: "4, 16",
     technique: "f can only move in steps of 2",
     solution: (
-      <>
-        <p>All values of <M>f</M> are 14, 16, 18, 20 and so on. The limits go through these values, so at most 14, 16, 18 and 20: four rounds, and the second limit is 16.</p>
-        <p><strong>Check:</strong> the same thought tells you that no solution of this puzzle has an odd number of moves. If someone claims 19, they&rsquo;ve miscounted.</p>
-      </>
+      <Solve
+        idea={<>One move shifts one tile by one place. So its distance to its home changes by exactly 1, up or down. And <M>{r`g`}</M> rises by 1. So <M>{r`f`}</M> stays the same or rises by 2: only every second value can occur.</>}
+        steps={[
+          { do: <>The values of <M>{r`f`}</M> from 14 on.</>, math: r`14, \quad 16, \quad 18, \quad 20` },
+          { do: <>The limits go through these values. At 20 the solution is found, so at most</>, math: r`4 \text{ rounds}` },
+          { do: <>So the second round uses the limit</>, math: r`16` },
+        ]}
+        check={<>The same thought tells you that <strong>no</strong> solution of this puzzle has an odd number of moves. If someone claims to have done it in 19, they’ve miscounted.</>}
+      />
     ),
   },
 ];

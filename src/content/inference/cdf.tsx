@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/the-cdf, to the standard in docs/math-pedagogy-plan.md §5.
@@ -7,6 +8,8 @@ import type { Problem } from "@/components/Practice";
 //
 // Conventions, as the page states them: F(x) = P(X ≤ x), and the quantile Q(u) is the smallest x
 // with F(x) ≥ u.
+
+const r = String.raw;
 
 export const CDF_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -21,16 +24,16 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.8,\ \ 0.6,\ \ 0.4`,
     verify: "0.8, 0.6, 0.4",
     solution: (
-      <>
-        <p>Add the probabilities from the left to get the CDF at each value:</p>
-        <MathBlock>{String.raw`F(0) = 0.1, \quad F(1) = 0.4, \quad F(2) = 0.8, \quad F(3) = 1.`}</MathBlock>
-        <p>Then each question is one or two readings:</p>
-        <MathBlock>{String.raw`\begin{gathered} P(X \le 2) = F(2) = 0.8, \\ P(X > 1) = 1 - F(1) = 0.6, \\ P(X = 2) = F(2) - F(1) = 0.4. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the last answer is the probability you started with for 2, recovered as the height
-          of the CDF&rsquo;s jump there. A discrete CDF stores the whole distribution in its jumps.
-        </p>
-      </>
+      <Solve
+        idea={<>The CDF <M>{r`F(x)`}</M> is the chance of <strong>at most</strong> <M>{r`x`}</M>. You get it by adding up the probabilities from the left. Then every question is one or two readings: “more than” is 1 minus a reading, and a single value is the height of a jump.</>}
+        steps={[
+          { do: <>The CDF collects everything up to a value. So add the chances from the left.</>, math: r`F(0) = 0.1, \quad F(1) = 0.4, \quad F(2) = 0.8, \quad F(3) = 1` },
+          { do: <>“At most 2” is just what the CDF says at 2.</>, math: r`F(2) = 0.8` },
+          { do: <>“More than 1” is the opposite of “at most 1”.</>, math: r`1 - F(1) = 1 - 0.4 = 0.6` },
+          { do: <>Exactly 2: the jump there.</>, math: r`F(2) - F(1) = 0.8 - 0.4 = 0.4` },
+        ]}
+        check={<>The last answer is the probability that was given for 2. So nothing is lost when you go from the table to the CDF. And “more than 1” directly is <M>{r`0.4 + 0.2 = 0.6`}</M>.</>}
+      />
     ),
   },
   {
@@ -44,16 +47,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.35,\ \ Q(0.9) = 28`,
     verify: "0.35, 28",
     solution: (
-      <>
-        <MathBlock>{String.raw`P(15 < T \le 22) = F(22) - F(15) = \frac{12}{20} - \frac{5}{20} = 0.35.`}</MathBlock>
-        <p>For the percentile, solve <M>{String.raw`F(t) = 0.9`}</M>:</p>
-        <MathBlock>{String.raw`\frac{t - 10}{20} = 0.9 \;\Rightarrow\; t = 28.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the 7 minutes from 15 to 22 are 7 of the 20 the time can take, and an even spread
-          gives each minute the same share: <M>{String.raw`7/20 = 0.35`}</M>. Nine runs in ten finish by 28 minutes,
-          which leaves the last 2 of the 20 minutes for the slowest tenth.
-        </p>
-      </>
+      <Solve
+        idea={<>Two directions. From times to a probability: read <M>{r`F`}</M> at both ends and subtract. From a probability to a time: that’s a <strong>percentile</strong>, and you solve <M>{r`F(t) = 0.9`}</M> for <M>{r`t`}</M>.</>}
+        steps={[
+          { do: <>Put both times into the formula. 22 is 12 minutes after the start at 10, and 15 is 5 minutes after it.</>, math: r`F(22) = \frac{12}{20}, \qquad F(15) = \frac{5}{20}` },
+          { do: <>What lies between them is the larger share minus the smaller.</>, math: r`\frac{12}{20} - \frac{5}{20} = \frac{7}{20} = 0.35` },
+          { do: <>For the percentile, solve.</>, math: r`\frac{t - 10}{20} = 0.9 \quad\Rightarrow\quad t - 10 = 18 \quad\Rightarrow\quad t = 28` },
+        ]}
+        check={<>The time is spread evenly over 20 minutes, and from 15 to 22 there are 7 of them: <M>{r`\tfrac{7}{20}`}</M>. The 90th percentile leaves 10% above it, so the last 2 of the 20 minutes: 28 to 30.</>}
+      />
     ),
   },
   {
@@ -67,15 +69,14 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.3700,\ \ 0.0341`,
     verify: "0.3700, 0.0341",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} P(0.2 < L \le 1) = F(1) - F(0.2) = 0.9010 - 0.5310 = 0.3700, \\ P(L > 2) = 1 - F(2) = 0.0341. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> set the lab to one case&rsquo;s loss and the between question, with{" "}
-          <M>{String.raw`a = 0.2`}</M> and <M>{String.raw`b = 1`}</M>. The shaded area and the bracket on the CDF both
-          read 0.3699; the lab works from unrounded values, and the last digit is the table&rsquo;s rounding. Note that <M>{String.raw`F(0.5)`}</M> was not needed: a CDF answers an interval question with
-          its two endpoints alone.
-        </p>
-      </>
+      <Solve
+        idea={<>For an interval you need only the CDF at its <strong>two ends</strong>. “More than 0.2, at most 1” is everything up to 1, without everything up to 0.2.</>}
+        steps={[
+          { do: <>Between two values: take the CDF at the lower end away from that at the upper end.</>, math: r`F(1) - F(0.2) = 0.9010 - 0.5310 = 0.3700` },
+          { do: <>“More than 2” is the opposite of “at most 2”.</>, math: r`1 - F(2) = 1 - 0.9659 = 0.0341` },
+        ]}
+        check={<>The value <M>{r`F(0.5)`}</M> wasn’t needed. It’s there to see whether you know which readings count. The three parts “up to 0.2”, “0.2 to 1” and “above 1” make <M>{r`0.531 + 0.370 + 0.099 = 1`}</M>.</>}
+      />
     ),
   },
   {
@@ -88,15 +89,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`Q(0.5) = 0.7937,\ \ Q(0.1) = 0.4642,\ \ f(x) = 3x^2`,
     verify: "0.7937, 0.4642",
     solution: (
-      <>
-        <p>A continuous, strictly increasing CDF is inverted by solving <M>{String.raw`F(x) = u`}</M>:</p>
-        <MathBlock>{String.raw`x^3 = u \;\Rightarrow\; Q(u) = u^{1/3}, \qquad Q(0.5) = 0.7937, \qquad Q(0.1) = 0.4642.`}</MathBlock>
-        <p>The density is the slope of the CDF: <M>{String.raw`f(x) = F'(x) = 3x^2`}</M>.</p>
-        <p>
-          <strong>Check:</strong> the density grows toward 1, so the mass is crowded at the top and even the 10th
-          percentile sits almost halfway up the range. <M>{String.raw`0.4642^3 = 0.1000`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>The median is the <M>{r`x`}</M> with <M>{r`F(x) = 0.5`}</M>, and the 10th percentile the one with <M>{r`F(x) = 0.1`}</M>. So solve <M>{r`x^3 = u`}</M> for <M>{r`x`}</M>: the third root. The density is the slope of the CDF.</>}
+        steps={[
+          { do: <>At the median the CDF is one half. Solve for <M>{r`x`}</M> with a cube root.</>, math: r`x^3 = 0.5 \quad\Rightarrow\quad x = \sqrt[3]{0.5} \approx 0.7937` },
+          { do: <>At the 10th percentile the CDF is 0.1.</>, math: r`x^3 = 0.1 \quad\Rightarrow\quad x = \sqrt[3]{0.1} \approx 0.4642` },
+          { do: <>The density is the slope of the CDF.</>, math: r`f(x) = 3x^2` },
+        ]}
+        check={<>Put them back: <M>{r`0.7937^3 = 0.5000`}</M> and <M>{r`0.4642^3 = 0.1000`}</M>. The density grows towards 1, so most values are large. That’s why even the 10th percentile is almost halfway up.</>}
+      />
     ),
   },
   {
@@ -110,18 +111,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.3125,\ \ 0.625`,
     verify: "0.3125, 0.625",
     solution: (
-      <>
-        <p>
-          <M>X</M> counts successes in 4 fair trials, so <M>{String.raw`P(X = k) = \binom4k/16`}</M>: that is 1, 4, 6,
-          4 and 1 sixteenths, and <M>{String.raw`F(1) = 5/16`}</M>, <M>{String.raw`F(2) = 11/16`}</M>,{" "}
-          <M>{String.raw`F(3) = 15/16`}</M>. Turn each event into a CDF reading, minding the inequalities:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} P(X \ge 3) = 1 - F(2) = \tfrac{5}{16} = 0.3125, \\ P(1 < X < 4) = P(X \le 3) - P(X \le 1) = F(3) - F(1) = \tfrac{10}{16} = 0.625. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> list them. Three or more wins happen 4 + 1 = 5 ways out of 16, and 2 or 3 wins 6 + 4
-          = 10 ways. A change that does nothing wins on at least three of four seeds almost a third of the time.
-        </p>
-      </>
+      <Solve
+        idea={<>The number of wins in 4 fair tries is binomial. There are 16 equally likely outcomes, and 0 to 4 wins happen in 1, 4, 6, 4 and 1 of them. Then turn each question into “at most”: be careful with <M>{r`\ge`}</M> and <M>{r`<`}</M>, because on whole numbers they matter.</>}
+        steps={[
+          { do: <>Add the chances from the left: <M>{r`\frac{1}{16}`}</M>, then 4 more, then 6 more, then 4 more.</>, math: r`F(1) = \frac{5}{16}, \qquad F(2) = \frac{11}{16}, \qquad F(3) = \frac{15}{16}` },
+          { do: <>“At least 3” is the opposite of “at most 2”.</>, math: r`1 - F(2) = \frac{5}{16} = 0.3125` },
+          { do: <>“More than 1 and less than 4” means 2 or 3.</>, math: r`F(3) - F(1) = \frac{10}{16} = 0.625` },
+        ]}
+        check={<>Count directly: 3 or 4 wins are <M>{r`4 + 1 = 5`}</M> outcomes, 2 or 3 wins are <M>{r`6 + 4 = 10`}</M>. So a change that does nothing at all still wins on at least three of four seeds almost a third of the time.</>}
+      />
     ),
   },
 
@@ -137,20 +135,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.6513;\ \ \text{the }93.3\text{th percentile}`,
     verify: "0.6513, 0.9330",
     solution: (
-      <>
-        <p>
-          The best is at most 0.85 only if every one of the ten is. So the CDF of the maximum is the single CDF raised
-          to the tenth power:
-        </p>
-        <MathBlock>{String.raw`P(\max \le 0.85) = 0.9^{10} = 0.3487, \qquad P(\max > 0.85) = 0.6513.`}</MathBlock>
-        <p>The best one&rsquo;s median is where <M>{String.raw`F(x)^{10} = 0.5`}</M>:</p>
-        <MathBlock>{String.raw`F(x) = 0.5^{1/10} = 0.9330.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> a score that one setting beats only one time in ten is beaten by the best of ten
-          about two times in three. Picking the best of many is picking from the top tail, which is why the winner of a
-          search looks better than it will be on fresh data, and why that comes back in the last chapter.
-        </p>
-      </>
+      <Solve
+        idea={<>The best of ten is at most 0.85 only if <strong>all ten</strong> are. Independent chances multiply. So the CDF of the maximum is the single CDF to the power 10. For the second question set that to one half.</>}
+        steps={[
+          { do: <>The best is at most 0.85 only if all ten are. They’re independent, so multiply.</>, math: r`0.9^{10} \approx 0.3487` },
+          { do: <>So the best beats 0.85 with</>, math: r`1 - 0.3487 = 0.6513` },
+          { do: <>The median of the best: <M>{r`F^{10} = 0.5`}</M>.</>, math: r`F = 0.5^{1/10} \approx 0.9330` },
+        ]}
+        check={<>One setting alone beats 0.85 in 10% of cases, the best of ten in 65%. And the median of the best sits at the 93rd percentile of a single setting. So the winner of a search nearly always looks better than it really is.</>}
+      />
     ),
   },
   {
@@ -166,16 +159,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.75,\ \ 50`,
     verify: "0.75, 50",
     solution: (
-      <>
-        <p>The tails are <M>{String.raw`P(X > 0) = 0.5`}</M>, <M>{String.raw`P(X > 1) = 0.2`}</M>, <M>{String.raw`P(X > 2) = 0.05`}</M> and 0 after that:</p>
-        <MathBlock>{String.raw`\mathbb E[X] = 0.5 + 0.2 + 0.05 = 0.75, \qquad \mathbb E[T] = \int_0^\infty e^{-t/50}\,dt = 50.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the retries answer matches the direct sum{" "}
-          <M>{String.raw`0 \times 0.5 + 1 \times 0.3 + 2 \times 0.15 + 3 \times 0.05 = 0.75`}</M> from the last-but-one
-          page. The tail sum works because a value of 3 is counted once in each of <M>{String.raw`P(X>0)`}</M>,{" "}
-          <M>{String.raw`P(X>1)`}</M> and <M>{String.raw`P(X>2)`}</M>: three times, as its size requires.
-        </p>
-      </>
+      <Solve
+        idea={<>There’s a second way to get a mean: add up the <strong>tails</strong> <M>{r`P(X > k)`}</M>. Why does it work? A value of 3 is counted once in “more than 0”, once in “more than 1” and once in “more than 2”, so three times in all. For a continuous variable the sum becomes an integral.</>}
+        steps={[
+          { do: <>For a count, the mean is the sum of the tails. So write down the chance of more than 0, 1 and 2.</>, math: r`P(X > 0) = 0.5, \qquad P(X > 1) = 0.2, \qquad P(X > 2) = 0.05` },
+          { do: <>Add these three.</>, math: r`0.5 + 0.2 + 0.05 = 0.75` },
+          { do: <>For the latency the tail is <M>{r`1 - F(t) = e^{-t/50}`}</M>.</>, math: r`\int_0^\infty e^{-t/50}\,dt = \left[-50e^{-t/50}\right]_0^\infty = 50` },
+        ]}
+        check={<>The usual way for the retries: <M>{r`0 \cdot 0.5 + 1 \cdot 0.3 + 2 \cdot 0.15 + 3 \cdot 0.05 = 0.3 + 0.3 + 0.15 = 0.75`}</M>. The same.</>}
+      />
     ),
   },
   {
@@ -190,20 +182,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`c = 15,\ \ P(K \le 15) = 0.0432,\ \ P(K \le 16) = 0.133`,
     verify: "15, 0.0432, 0.133",
     solution: (
-      <>
-        <p>The left tail is tiny, so work from the top and use the complement:</p>
-        <MathBlock>{String.raw`P(20) = 0.1216,\ P(19) = 0.2702,\ P(18) = 0.2852,\ P(17) = 0.1901,\ P(16) = 0.0898,`}</MathBlock>
-        <MathBlock>{String.raw`\begin{gathered} F(16) = 1 - (0.1216 + 0.2702 + 0.2852 + 0.1901) = 0.1330, \\ F(15) = 0.1330 - 0.0898 = 0.0432. \end{gathered}`}</MathBlock>
-        <p>
-          <M>{String.raw`F(15) \le 0.05 < F(16)`}</M>, so <M>{String.raw`c = 15`}</M>: a rule that rejects the claim
-          at 15 or fewer right is wrong about a true claim 4.32% of the time, not 5%.
-        </p>
-        <p>
-          <strong>Check:</strong> the 5% quantile is <M>{String.raw`Q(0.05) = 16`}</M>, the smallest score with{" "}
-          <M>{String.raw`F \ge 0.05`}</M>, one above the critical value. The CDF jumps from 0.0432 straight to 0.1330,
-          and no rule on 20 cases rejects a true claim exactly 5% of the time.
-        </p>
-      </>
+      <Solve
+        idea={<>You want a rule “reject the claim if at most <M>{r`c`}</M> are right”, and it should wrongly reject a true claim in at most 5% of cases. So look for the largest <M>{r`c`}</M> with <M>{r`F(c) \le 0.05`}</M>. The low values have tiny chances, so it’s quicker to start from the top and use the opposite.</>}
+        steps={[
+          { do: <>The chances from the top, under the claim of 90%.</>, math: r`P(20) = 0.1216, \quad P(19) = 0.2702, \quad P(18) = 0.2852, \quad P(17) = 0.1901` },
+          { do: <>At most 16 is the opposite of 17 or more.</>, math: r`F(16) = 1 - (0.1216 + 0.2702 + 0.2852 + 0.1901) = 1 - 0.8671 \approx 0.133`, why: <>That’s more than 0.05. Too much.</> },
+          { do: <>Take the bar of 16 away as well. <M>{r`P(16) = 0.0898`}</M>.</>, math: r`F(15) = 0.1330 - 0.0898 = 0.0432`, why: <>Below 0.05. So <M>{r`c = 15`}</M>.</> },
+        ]}
+        check={<>The CDF jumps from 4.3% straight to 13.3%. So with 20 cases there’s no rule that rejects in exactly 5% of cases. And the average number right is 18, so 15 is already quite low: about 2.2 standard deviations of 1.34 below.</>}
+      />
     ),
   },
   {
@@ -218,19 +205,15 @@ export const CDF_PROBLEMS: Problem[] = [
     answer: String.raw`0.8230,\ \ 0.8056,\ \ 0.1611`,
     verify: "0.8230, 0.8056, 0.1611",
     solution: (
-      <>
-        <p>
-          Every event has to become &ldquo;at most something&rdquo;. On whole numbers, <M>{String.raw`K \ge 408`}</M> is
-          the complement of <M>{String.raw`K \le 407`}</M>, and <M>{String.raw`K > 429`}</M> the complement of{" "}
-          <M>{String.raw`K \le 429`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} P(408 \le K \le 430) = F(430) - F(407) = 0.8230, \\ P(K \ge 415) = 1 - F(414) = 0.8056, \\ P(K > 429) = 1 - F(429) = 0.1611. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the tempting wrong readings, <M>{String.raw`F(430) - F(408)`}</M> and{" "}
-          <M>{String.raw`1 - F(415)`}</M>, drop the endpoint&rsquo;s own probability: 0.0123 and 0.0348. On a discrete
-          variable, &le; and &lt; differ by a whole jump; two of the six numbers given were there to tempt you.
-        </p>
-      </>
+      <Solve
+        idea={<>The CDF only knows “<strong>at most</strong>”. On whole numbers, “at least 408” is the opposite of “at most 407”, not of “at most 408”. So before you subtract, write down which whole numbers are in.</>}
+        steps={[
+          { do: <>408 to 430: everything up to 430, without everything up to 407.</>, math: r`F(430) - F(407) = 0.8680 - 0.0450 = 0.8230` },
+          { do: <>At least 415: the opposite of at most 414.</>, math: r`1 - F(414) = 1 - 0.1944 = 0.8056` },
+          { do: <>More than 429: the opposite of at most 429.</>, math: r`1 - F(429) = 1 - 0.8389 = 0.1611` },
+        ]}
+        check={<>The tempting readings are <M>{r`F(430) - F(408)`}</M> and <M>{r`1 - F(415)`}</M>. They throw away the bar at the lower end: <M>{r`0.0573 - 0.0450 = 0.0123`}</M> and <M>{r`0.2292 - 0.1944 = 0.0348`}</M>. Two of the six numbers are there only as bait.</>}
+      />
     ),
   },
 
@@ -251,20 +234,15 @@ export const CDF_PROBLEMS: Problem[] = [
     verify: "1, 0.6415",
     technique: "F(X) is uniform: a p-value under a true null falls below 0.05 with probability 0.05; then the complement for 'at least one'",
     solution: (
-      <>
-        <p>
-          If <M>X</M> has a continuous CDF <M>F</M>, then <M>{String.raw`P(F(X) \le u) = u`}</M> for every{" "}
-          <M>u</M>: <M>{String.raw`F(X)`}</M> is uniform on <M>{String.raw`[0, 1]`}</M> (the proof is at the bottom of
-          the page). With nothing going on, each p-value is such an <M>{String.raw`F(X)`}</M>, so each lands below
-          0.05 with probability exactly 0.05:
-        </p>
-        <MathBlock>{String.raw`\mathbb E[\#\{p < 0.05\}] = 20 \times 0.05 = 1, \qquad P(\text{at least one}) = 1 - 0.95^{20} = 0.6415.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the page&rsquo;s own 500 test cases pushed through the world&rsquo;s CDF landed
-          roughly evenly across ten bins. Two experiments in three &ldquo;find something&rdquo; among twenty that contain
-          nothing; the chapter on many comparisons starts here.
-        </p>
-      </>
+      <Solve
+        idea={<>If nothing is going on, a <M>{r`p`}</M>-value is <strong>uniform</strong> on 0 to 1: every value is equally likely. So it lands below 0.05 with a chance of exactly 5%. With twenty of them you have twenty tries.</>}
+        steps={[
+          { do: <>The expected number below 0.05.</>, math: r`20 \cdot 0.05 = 1` },
+          { do: <>For “at least one”, take the opposite: all twenty are above 0.05.</>, math: r`0.95^{20} \approx 0.3585` },
+          { do: <>Take that away from 1.</>, math: r`1 - 0.3585 = 0.6415` },
+        ]}
+        check={<>So if you compare twenty things that are all the same, you’ll “find” something in two out of three cases. That’s the problem of many comparisons. With a single test the chance is 5%, with two <M>{r`1 - 0.95^2 = 9.75\%`}</M>.</>}
+      />
     ),
   },
   {
@@ -283,22 +261,16 @@ export const CDF_PROBLEMS: Problem[] = [
     verify: "17.83, 2",
     technique: "inverse transform: Q(U) has CDF F, with Q the smallest x such that F(x) ≥ u",
     solution: (
-      <>
-        <p>
-          <M>{String.raw`Q(U) \le x`}</M> happens exactly when <M>{String.raw`U \le F(x)`}</M>, which has probability{" "}
-          <M>{String.raw`F(x)`}</M>, so <M>{String.raw`Q(U)`}</M> has CDF <M>F</M>. For the latency, solve{" "}
-          <M>{String.raw`F(t) = 0.3`}</M>:
-        </p>
-        <MathBlock>{String.raw`1 - e^{-t/50} = 0.3 \;\Rightarrow\; t = -50\ln 0.7 = 17.83.`}</MathBlock>
-        <p>
-          For the table the running totals are 0.5, 0.8, 0.95, 1. The first to reach 0.83 is 0.95, at 2 retries.
-        </p>
-        <p>
-          <strong>Check:</strong> a <M>U</M> between 0.8 and 0.95 gives 2, which happens 15% of the time, as the
-          table asks. numpy&rsquo;s <code>rng.choice</code> with probabilities does exactly this: running totals, a
-          uniform number, a search.
-        </p>
-      </>
+      <Solve
+        idea={<>Every distribution can be made from uniform random numbers: put the uniform number <M>{r`U`}</M> into the <strong>inverse</strong> of the CDF. For a formula, solve <M>{r`F(t) = U`}</M>. For a table, walk along the running totals and stop at the first that reaches <M>{r`U`}</M>.</>}
+        steps={[
+          { do: <>Set the CDF equal to the random number 0.3, and get the power by itself.</>, math: r`1 - e^{-t/50} = 0.3 \quad\Rightarrow\quad e^{-t/50} = 0.7` },
+          { do: <>Take the logarithm on both sides, and multiply by <M>{r`-50`}</M>.</>, math: r`t = -50\ln 0.7 = 50 \cdot 0.35667 \approx 17.83` },
+          { do: <>The running totals of the table.</>, math: r`0.5, \quad 0.8, \quad 0.95, \quad 1` },
+          { do: <>0.83 is above 0.8 and below 0.95. So it stops at the third entry.</>, math: r`2 \text{ retries}` },
+        ]}
+        check={<>Which <M>{r`U`}</M> give 2 retries? All between 0.8 and 0.95. That’s a stretch of 0.15, exactly the probability in the table. Libraries draw random numbers with given probabilities in just this way.</>}
+      />
     ),
   },
   {
@@ -317,16 +289,15 @@ export const CDF_PROBLEMS: Problem[] = [
     verify: "6.931, 0.3935",
     technique: "the minimum exceeds t only if every one does: F_min = 1 − (1 − F)ⁿ",
     solution: (
-      <>
-        <MathBlock>{String.raw`P(\min > t) = \big(e^{-t/50}\big)^5 = e^{-t/10}, \qquad F_{\min}(t) = 1 - e^{-t/10}.`}</MathBlock>
-        <p>The median solves <M>{String.raw`e^{-t/10} = 0.5`}</M>, and the second answer is one reading:</p>
-        <MathBlock>{String.raw`t = 10\ln 2 = 6.931\ \text{ms}, \qquad F_{\min}(5) = 1 - e^{-0.5} = 0.3935.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the fastest of five is again exponential, with a mean of 10 ms instead of 50; a
-          single replica&rsquo;s median is <M>{String.raw`50\ln 2 = 34.66`}</M> ms, five times longer. This is the
-          maximum&rsquo;s rule from problem 6 turned upside down.
-        </p>
-      </>
+      <Solve
+        idea={<>The fastest of five takes longer than <M>{r`t`}</M> only if <strong>all five</strong> do. So multiply the tails. For exponentials, that adds up the rates, and the result is an exponential again, five times as fast.</>}
+        steps={[
+          { do: <>The fastest takes longer than <M>{r`t`}</M> only if all five do. So multiply the five tails.</>, math: r`P(\min > t) = \left(e^{-t/50}\right)^5 = e^{-t/10}` },
+          { do: <>The median: set it to one half.</>, math: r`e^{-t/10} = 0.5 \quad\Rightarrow\quad t = 10\ln 2 \approx 6.931` },
+          { do: <>“Within 5 ms” is the opposite of “longer than 5 ms”.</>, math: r`1 - e^{-5/10} = 1 - 0.60653 \approx 0.3935` },
+        ]}
+        check={<>One replica has the median <M>{r`50\ln 2 = 34.66`}</M> ms, five times as long. So asking five at once cuts the wait to a fifth. That’s the rule for the maximum turned round: for the largest multiply the CDFs, for the smallest multiply the tails.</>}
+      />
     ),
   },
   {
@@ -345,21 +316,16 @@ export const CDF_PROBLEMS: Problem[] = [
     verify: "0.2310, 0.7675, 0.0498",
     technique: "quantiles follow a monotone map; a decreasing one swaps u for 1 − u",
     solution: (
-      <>
-        <p>
-          A decreasing map reverses the order, so the case at rank <M>u</M> from the bottom in <M>L</M> sits at rank{" "}
-          <M>{String.raw`1-u`}</M> in <M>P</M>: <M>{String.raw`Q_L(u) = -\ln Q_P(1-u)`}</M>, with{" "}
-          <M>{String.raw`Q_P(v) = v^{1/3}`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} Q_L(0.5) = -\tfrac13\ln 0.5 = 0.2310, \\ Q_L(0.9) = -\tfrac13 \ln 0.1 = 0.7675, \\ P(L > 1) = P(P < e^{-1}) = e^{-3} = 0.0498. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the whole CDF of the loss is <M>{String.raw`P(L \le \ell) = P(P \ge e^{-\ell}) = 1 - e^{-3\ell}`}</M>,
-          an exponential with mean <M>{String.raw`1/3`}</M>, and its median <M>{String.raw`\ln 2/3`}</M> agrees. The same
-          swap holds in the world: the model is right exactly when it gives the true class more than half, so the
-          share of losses at most <M>{String.raw`\ln 2`}</M> is the accuracy, 0.84293. Means do not follow the map:{" "}
-          <M>{String.raw`-\ln \mathbb E[P] \ne \mathbb E[L]`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>The loss is a <strong>falling</strong> function of <M>{r`P`}</M>: a high probability means a low loss. So the order is turned round. The 90th percentile of the loss belongs to the 10th percentile of <M>{r`P`}</M>. Find the percentiles of <M>{r`P`}</M> first, and then send them through <M>{r`-\ln`}</M>.</>}
+        steps={[
+          { do: <>The percentiles of <M>{r`P`}</M> come from <M>{r`p^3 = u`}</M>, so <M>{r`p = u^{1/3}`}</M>.</> },
+          { do: <>The median of <M>{r`L`}</M> belongs to the median of <M>{r`P`}</M>.</>, math: r`-\ln\left(0.5^{1/3}\right) = -\frac13\ln 0.5 = \frac{0.693147}{3} \approx 0.2310` },
+          { do: <>The 90th percentile of <M>{r`L`}</M> belongs to the 10th of <M>{r`P`}</M>.</>, math: r`-\frac13\ln 0.1 = \frac{2.302585}{3} \approx 0.7675` },
+          { do: <><M>{r`L > 1`}</M> means <M>{r`-\ln P > 1`}</M>, so <M>{r`P < e^{-1}`}</M>.</>, math: r`G(e^{-1}) = (e^{-1})^3 = e^{-3} \approx 0.0498` },
+        ]}
+        check={<>Find the whole CDF of the loss: <M>{r`P(L > \ell) = P(P < e^{-\ell}) = e^{-3\ell}`}</M>. That’s an exponential with rate 3, and its median is <M>{r`\tfrac{\ln 2}{3} = 0.231`}</M>. It fits.</>}
+      />
     ),
   },
 ];

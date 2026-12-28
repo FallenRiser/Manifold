@@ -1,3 +1,4 @@
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { RowTable } from "@/components/dbDraw";
@@ -13,12 +14,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     options: opts(<>from cities to regions</>, <>leaving out the products, so that you see cities and quarters only</>, <>from quarters to months</>, <>showing only the numbers for Goa</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A roll-up adds numbers together. A climbs a hierarchy. B adds up over all products, which is a climb to the very top of that dimension.</p>
-        <p><strong>C</strong> goes the other way and shows more detail. That&rsquo;s a drill-down.</p>
-        <p><strong>D</strong> adds nothing up. It cuts out one part of the cube, so it&rsquo;s a slice.</p>
-        <p><strong>Check:</strong> after a roll-up, each number is a sum of old ones. After a slice, each number is an old one.</p>
-      </>
+      <Solve
+        idea={<>Four words for four moves. <strong>Roll-up</strong>: add numbers together, so you see less detail. <strong>Drill-down</strong>: the opposite, more detail. <strong>Slice</strong>: fix one dimension at one value. <strong>Dice</strong>: keep a smaller cube. The test: does the step <strong>add up</strong> old numbers?</>}
+        choices={[
+          <>The cities of a region are added together. That climbs a hierarchy.</>,
+          <>All products are added together. That’s the climb to the very top of this dimension.</>,
+          <>A quarter is taken apart into its three months, so you see more detail than before. That’s a drill-down, not a roll-up.</>,
+          <>Nothing is added. You only look at one part of the cube. A slice.</>,
+        ]}
+        right="A, B"
+        check={<>After a roll-up each number on the screen is a sum of old ones. After a slice each number is one of the old ones. In D, the Goa numbers were there before.</>}
+      />
     ),
   },
   {
@@ -26,10 +32,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>A cube has 8 products, 5 cities and 12 months, and every cell is filled. How many cells are left after a slice with city = Goa? How many after a dice with 3 products, 2 cities and 4 months, starting from the whole cube again?</>,
     answer: r`96,\ \ 24`, verify: "96, 24",
     solution: (
-      <>
-        <MathBlock>{r`8 \cdot 12 = 96, \qquad 3 \cdot 2 \cdot 4 = 24.`}</MathBlock>
-        <p><strong>Check:</strong> the slice has only two dimensions left, because the city is fixed. The dice still has three. It&rsquo;s a smaller cube.</p>
-      </>
+      <Solve
+        idea={<>A cube has one cell for each combination of values, so multiply. A <strong>slice</strong> fixes one dimension, and that one drops out. A <strong>dice</strong> keeps all dimensions but fewer values in each.</>}
+        steps={[
+          { do: <>The slice with city = Goa: products and months are left.</>, math: r`8 \cdot 12 = 96` },
+          { do: <>The dice: 3 products, 2 cities, 4 months.</>, math: r`3 \cdot 2 \cdot 4 = 24` },
+        ]}
+        check={<>The whole cube has <M>{r`8 \cdot 5 \cdot 12 = 480`}</M> cells. A slice with one of 5 cities is a fifth of it: 96. The dice is taken from the whole cube, not from the slice.</>}
+      />
     ),
   },
   {
@@ -37,10 +47,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>A fact table has 5 dimensions, without hierarchies. How many cuboids does its cube have? How many of them group by exactly two dimensions?</>,
     answer: r`32,\ \ 10`, verify: "32, 10",
     solution: (
-      <>
-        <p>Each dimension is either in the grouping or not: <M>{r`2^5 = 32`}</M>. Choosing two of five gives <M>{r`\tfrac{5 \cdot 4}2 = 10`}</M>.</p>
-        <p><strong>Check:</strong> by size, there are 1, 5, 10, 10, 5 and 1, and they add up to 32. The 1 at each end are the grand total and the base.</p>
-      </>
+      <Solve
+        idea={<>A <strong>cuboid</strong> is one way of grouping. For each dimension there are two options: it’s in the grouping, or it’s added up. So count subsets.</>}
+        steps={[
+          { do: <>Two options for each of 5 dimensions.</>, math: r`2^5 = 32` },
+          { do: <>Exactly two dimensions: choose 2 of 5.</>, math: r`\binom52 = \frac{5 \cdot 4}{2} = 10` },
+        ]}
+        check={<>Sort them by size: 1, 5, 10, 10, 5, 1. Together 32. The 1 at the beginning is the grand total (nothing in the grouping), the 1 at the end is the finest table.</>}
+      />
     ),
   },
   {
@@ -49,12 +63,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     options: opts(<>Day, month, year is a hierarchy that the columns of a table can define.</>, <>A week always belongs to exactly one month.</>, <>&ldquo;Up to 10 euros is cheap, from 10 to 50 is medium&rdquo; defines a hierarchy by values.</>, <>The column with the fewest different values always belongs at the top.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A is a hierarchy by schema: each day has one month, and each month one year. C groups values of a single column, so it&rsquo;s one by value.</p>
-        <p><strong>B</strong>: a week can start on 29 June and end on 5 July. So weeks sit beside the months, not below them.</p>
-        <p><strong>D</strong> is a good first guess, and it fails for the day of the week. There are only 7 of those and 12 months, but a month doesn&rsquo;t belong to one day of the week.</p>
-        <p><strong>Check:</strong> the real test is a <em>functional dependency</em>: does the lower value determine the upper one?</p>
-      </>
+      <Solve
+        idea={<>A <strong>concept hierarchy</strong> says how fine values are put together into coarser ones: day, month, year. The condition: each fine value belongs to <strong>exactly one</strong> coarse value. That’s a functional dependency from fine to coarse. A hierarchy can come from the columns, or from cutting values into ranges.</>}
+        choices={[
+          <>Each day has one month and each month one year. The columns define it.</>,
+          <>A week can start on 29 June and end on 5 July. It belongs to two months.</>,
+          <>Prices are put into ranges. That’s a hierarchy by values.</>,
+          <>Often true, but not always. There are 7 days of the week and 12 months, and still a month doesn’t belong to one day of the week.</>,
+        ]}
+        right="A, C"
+        check={<>For B and D the test is the same: does the lower one <strong>determine</strong> the upper one? Week → month: no. Month → day of the week: no. Day → month: yes.</>}
+      />
     ),
   },
   {
@@ -62,11 +81,15 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>By how many different groupings does each of these add up the rows: <code>ROLLUP(year, month, day)</code>, <code>CUBE(year, month, day)</code>, <code>GROUPING SETS ((year, shop), (year), ())</code>?</>,
     answer: r`4,\ \ 8,\ \ 3`, verify: "4, 8, 3",
     solution: (
-      <>
-        <p><code>ROLLUP</code> drops columns from the right, one at a time: all three, year and month, year, nothing. That&rsquo;s 4.</p>
-        <p><code>CUBE</code> takes every subset: <M>{r`2^3 = 8`}</M>. <code>GROUPING SETS</code> does exactly what its list says: 3.</p>
-        <p><strong>Check:</strong> all 4 groupings of <code>ROLLUP</code> are among the 8 of <code>CUBE</code>. The other four, such as month without year, make little sense here.</p>
-      </>
+      <Solve
+        idea={<>Three short forms for several groupings at once. <strong>ROLLUP</strong> drops the columns one by one from the right. <strong>CUBE</strong> takes every subset. <strong>GROUPING SETS</strong> does exactly what you list.</>}
+        steps={[
+          { do: <><code>ROLLUP(year, month, day)</code> drops the last column again and again, until none is left.</>, why: <><RowTable cols="step grouping" rows="1 year,_month,_day | 2 year,_month | 3 year | 4 nothing" /><MathBlock tight>{r`4`}</MathBlock></> },
+          { do: <>CUBE: every column in or out.</>, math: r`2^3 = 8` },
+          { do: <>GROUPING SETS: the list has three entries.</>, math: r`3` },
+        ]}
+        check={<>All 4 groupings of the ROLLUP are among the 8 of the CUBE. The other four, such as “month without year”, make little sense for dates. That’s why you’d use ROLLUP for a hierarchy and CUBE for independent dimensions.</>}
+      />
     ),
   },
   {
@@ -74,16 +97,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <><p style={{ margin: "0 0 8px" }}>This table is grouped with <code>GROUP BY CUBE(product, city)</code>, and the units are added up. How many rows come out? Which number stands in the row where product and city are both NULL?</p><RowTable name="Sales" cols="product city units" rows="tea Pune 3 | tea Goa 2 | milk Pune 4 | tea Pune 1" /></>,
     answer: r`8,\ \ 10`, verify: "8, 10",
     solution: (
-      <>
-        <ul>
-          <li>by product and city: tea Pune 4, tea Goa 2, milk Pune 4 (3 rows)</li>
-          <li>by product: tea 6, milk 4 (2 rows)</li>
-          <li>by city: Pune 8, Goa 2 (2 rows)</li>
-          <li>by nothing: 10 (1 row)</li>
-        </ul>
-        <p>Together 8. The two NULLs stand for &ldquo;all&rdquo;, so that row is the grand total.</p>
-        <p><strong>Check:</strong> milk was never sold in Goa, and a combination without rows gives no row. If it were there, you&rsquo;d get <M>{r`3 \cdot 3 = 9`}</M>. And every grouping adds up to 10.</p>
-      </>
+      <Solve
+        idea={<>CUBE with two columns does four groupings: by both, by product only, by city only, and by nothing. In each one, a column that isn’t used shows NULL, and that means “all”. Combinations without any row don’t appear.</>}
+        steps={[
+          { do: <>Group by both columns, and add up the units.</>, why: <><RowTable cols="product city units" rows="tea Pune 4 | tea Goa 2 | milk Pune 4" /></> },
+          { do: <>By product only, and by city only.</>, why: <><RowTable cols="product city units" rows="tea NULL 6 | milk NULL 4 | NULL Pune 8 | NULL Goa 2" /></> },
+          { do: <>By nothing: the grand total.</>, why: <><RowTable cols="product city units" rows="NULL NULL 10" /></> },
+          { do: <>Add up the rows of all four groupings.</>, math: r`3 + 2 + 2 + 1 = 8` },
+          { do: <>The row with two NULLs is the grand total over everything.</>, math: r`10` },
+        ]}
+        check={<>Every grouping must add up to the same total: <M>{r`4 + 2 + 4 = 10`}</M>, <M>{r`6 + 4 = 10`}</M>, <M>{r`8 + 2 = 10`}</M>. If milk had also been sold in Goa, there’d be <M>{r`3 \cdot 3 = 9`}</M> rows.</>}
+      />
     ),
   },
   {
@@ -91,10 +115,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>A cube is full, with 4 regions, 3 categories and 12 months. How many rows does <code>ROLLUP(region, category, month)</code> give? And <code>ROLLUP(month, category, region)</code>?</>,
     answer: r`161,\ \ 193`, verify: "161, 193",
     solution: (
-      <>
-        <MathBlock>{r`4 \cdot 3 \cdot 12 + 4 \cdot 3 + 4 + 1 = 161, \qquad 12 \cdot 3 \cdot 4 + 12 \cdot 3 + 12 + 1 = 193.`}</MathBlock>
-        <p><strong>Check:</strong> the first and the last part are the same. The two in the middle depend on what gets dropped first. So the order inside <code>ROLLUP</code> matters, and inside <code>CUBE</code> it doesn&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>ROLLUP drops columns from the right. So the rows of the result are the full table, then the table without the last column, then only the first, then the total. In a full cube every combination occurs, so each number is a product. The <strong>order</strong> inside the brackets decides which ones you get.</>}
+        steps={[
+          { do: <>ROLLUP(region, category, month).</>, math: r`4 \cdot 3 \cdot 12 + 4 \cdot 3 + 4 + 1 = 144 + 12 + 4 + 1 = 161` },
+          { do: <>ROLLUP(month, category, region).</>, math: r`12 \cdot 3 \cdot 4 + 12 \cdot 3 + 12 + 1 = 144 + 36 + 12 + 1 = 193` },
+        ]}
+        check={<>The first part and the last are the same in both. Only the two in the middle differ. In a CUBE all subsets appear, so there the order wouldn’t matter.</>}
+      />
     ),
   },
   {
@@ -103,11 +131,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     options: opts(<>by item and month</>, <>by category and region</>, <>by category, quarter and city</>, <>by item and year</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>You can climb each hierarchy, and you can add up over a dimension you don&rsquo;t need. A: item to category, month to year. C: quarter to year, and add up over the cities. D: item to category.</p>
-        <p><strong>B</strong> has no time in it. All years are added together already, and nobody can take them apart again.</p>
-        <p><strong>Check:</strong> compare dimension by dimension. The stored totals must be at least as fine as the question in <em>every</em> one.</p>
-      </>
+      <Solve
+        idea={<>Stored totals can only be added up <strong>further</strong>, never taken apart. So go through the dimensions one by one: for each, the stored totals must be at least as fine as the question. If the question doesn’t mention a dimension, you can add over it.</>}
+        choices={[
+          <>The stored totals are finer in both ways. Add up the items of a category and the months of a year, and you have the answer.</>,
+          <>There’s no time in it. All years are already added together, and nobody can separate them.</>,
+          <>The category is there, quarters add up to years, and you add over all cities.</>,
+          <>Add up all the items of a category. The year is already there, so nothing else is needed.</>,
+        ]}
+        right="A, C, D"
+        check={<>Ask of each “could I still answer it if the stored numbers were all I have?” With B you know the total for fish in the north, over all time. The part of 2026 is lost in it.</>}
+      />
     ),
   },
   {
@@ -115,11 +149,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>A cube has the time (day, week, month or year), the place (shop or city) and the customer (only by age group). Each dimension can also be left out. How many cuboids are there? How many of them use the age group and don&rsquo;t mention the time?</>,
     answer: r`30,\ \ 3`, verify: "30, 3",
     solution: (
-      <>
-        <p>With &ldquo;left out&rdquo; there are 5 choices for the time, 3 for the place and 2 for the customer: <M>{r`5 \cdot 3 \cdot 2 = 30`}</M>.</p>
-        <p>With the time left out and the age group in, only the place is free: shop, city or nothing. That&rsquo;s 3.</p>
-        <p><strong>Check:</strong> it doesn&rsquo;t matter that weeks don&rsquo;t fit into months. For the count, each level is one more choice.</p>
-      </>
+      <Solve
+        idea={<>For each dimension, count the levels you can choose, and add one more for “left out”. Then multiply, because the choices are independent.</>}
+        steps={[
+          { do: <>Time: day, week, month, year, or left out. Place: shop, city, or left out. Customer: age group, or left out.</>, math: r`5 \cdot 3 \cdot 2 = 30` },
+          { do: <>With the age group in and the time left out, only the place is free.</>, math: r`3` },
+        ]}
+        check={<>Without hierarchies it would be <M>{r`2 \cdot 2 \cdot 2 = 8`}</M>. Levels make many more. That weeks don’t fit into months doesn’t matter for the count: each level is just one more choice.</>}
+      />
     ),
   },
   {
@@ -127,11 +164,15 @@ export const CUBE_PROBLEMS: Problem[] = [
     statement: <>The dimensions have 9, 19 and 4 different values, and every combination occurs. How many rows does <code>GROUP BY CUBE</code> give? How many of them are totals that aren&rsquo;t in the finest grouping?</>,
     answer: r`1000,\ \ 316`, verify: "1000, 316",
     solution: (
-      <>
-        <p>In every row, each dimension shows one of its values, or &ldquo;all&rdquo;. So each has one choice more:</p>
-        <MathBlock>{r`10 \cdot 20 \cdot 5 = 1000, \qquad 1000 - 9 \cdot 19 \cdot 4 = 1000 - 684 = 316.`}</MathBlock>
-        <p><strong>Check:</strong> grouping by grouping: <M>{r`171 + 36 + 76 + 9 + 19 + 4 + 1 = 316`}</M>.</p>
-      </>
+      <Solve
+        idea={<>In every row of the result, each dimension shows either one of its values or “all”. So each dimension has <strong>one choice more</strong> than it has values. Multiply.</>}
+        steps={[
+          { do: <>In each column, “all” is one more possible value. So add 1 to each number and multiply.</>, math: r`(9 + 1)(19 + 1)(4 + 1) = 10 \cdot 20 \cdot 5 = 1000` },
+          { do: <>The finest grouping has no “all” in it.</>, math: r`9 \cdot 19 \cdot 4 = 684` },
+          { do: <>Every other row has an “all” somewhere, so it’s a total.</>, math: r`1000 - 684 = 316` },
+        ]}
+        check={<>Add up the other seven groupings: <M>{r`9 \cdot 19 = 171`}</M>, <M>{r`9 \cdot 4 = 36`}</M>, <M>{r`19 \cdot 4 = 76`}</M>, then 9, 19, 4 and 1. Together 316.</>}
+      />
     ),
   },
   {
@@ -140,12 +181,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     options: opts(<><code>ROLLUP(a, b)</code> and <code>ROLLUP(b, a)</code> always give the same rows.</>, <><code>CUBE(a, b)</code> and <code>CUBE(b, a)</code> always give the same rows.</>, <>Every row of <code>ROLLUP(a, b)</code> is also a row of <code>CUBE(a, b)</code>.</>, <><code>GROUPING SETS ((a), (b))</code> also gives the grand total.</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>B: <code>CUBE</code> takes every subset, and subsets have no order. C: the groupings (a, b), (a) and () are three of the four that <code>CUBE</code> uses.</p>
-        <p><strong>A</strong>: the first has totals for each <code>a</code>, the second for each <code>b</code>.</p>
-        <p><strong>D</strong>: only what&rsquo;s in the list is done. For the grand total you&rsquo;d write <code>()</code> into it.</p>
-        <p><strong>Check:</strong> <code>CUBE(a, b)</code> is short for <code>GROUPING SETS ((a, b), (a), (b), ())</code>, and <code>ROLLUP(a, b)</code> for the same list without <code>(b)</code>.</p>
-      </>
+      <Solve
+        idea={<>Write each short form out as a list of groupings, and compare the lists. CUBE(a, b) is (a, b), (a), (b), (). ROLLUP(a, b) is (a, b), (a), ().</>}
+        choices={[
+          <>ROLLUP(b, a) has (b) where the other has (a). So the totals are for different columns.</>,
+          <><code>CUBE</code> makes one grouping for each subset of the columns. The subsets of a, b are the same whichever you name first.</>,
+          <>The three groupings of the ROLLUP are all in the list of the CUBE.</>,
+          <>Only what’s in the list is done. For the grand total you’d have to write () into it.</>,
+        ]}
+        right="B, C"
+        check={<>Take the table with a = 1, 2 and b = x. ROLLUP(a, b) has a total for a = 1 and one for a = 2. ROLLUP(b, a) has one for b = x instead. Different rows.</>}
+      />
     ),
   },
   {
@@ -154,14 +200,15 @@ export const CUBE_PROBLEMS: Problem[] = [
       item and city?</>,
     answer: r`240,\ \ 900,\ \ 10{,}000`, verify: "240, 900, 10000",
     solution: (
-      <>
-        <ul>
-          <li>Item and year: months can be added up to years, so 240.</li>
-          <li>City and month: days can be added up to months, so 900. The set with 240 rows knows no cities.</li>
-          <li>Item and city: neither of the small sets has both. So back to the base, 10,000.</li>
-        </ul>
-        <p><strong>Check:</strong> the last question gives far fewer rows than it reads. If it&rsquo;s asked every day, store it as a fourth set.</p>
-      </>
+      <Solve
+        idea={<>A question can be answered from a stored set if that set is at least as fine in every dimension that the question uses. Among those that fit, take the <strong>smallest</strong>, because it’s read completely.</>}
+        steps={[
+          { do: <>Item and year: the set by item and month works, since months add up to years.</>, math: r`240` },
+          { do: <>City and month: the set with items knows no cities. The one by city and day works.</>, math: r`900` },
+          { do: <>Item and city: the first small set has no city, the second no item. So only the base is left.</>, math: r`10000` },
+        ]}
+        check={<>For the third question the answer itself is small, but reading takes 10,000 rows. If it’s asked every day, store it as a set of its own. That’s the trade in a data warehouse: storage against waiting.</>}
+      />
     ),
   },
   {
@@ -170,11 +217,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     options: opts(<>A pivot changes no number in the cube.</>, <>A drill-down can be worked out from the numbers on the screen.</>, <>After a slice, the cube has one dimension less.</>, <>A roll-up never has more cells than the cube it came from.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: it only turns the table, so that rows become columns. C: the sliced dimension has one fixed value left. D: every old cell goes into exactly one new cell, so there can&rsquo;t be more.</p>
-        <p><strong>B</strong>: from a total of 10 for the quarter you can&rsquo;t tell what the three months were. A drill-down needs finer data, stored somewhere.</p>
-        <p><strong>Check:</strong> B is the reason for choosing the finest grain you can afford. What you&rsquo;ve added up is lost.</p>
-      </>
+      <Solve
+        idea={<>Go through the moves and ask what happens to the numbers. A pivot turns the table. A roll-up adds up. A drill-down needs finer numbers than you have. A slice fixes one dimension.</>}
+        choices={[
+          <>A pivot only turns the picture: what stood in the rows now stands in the columns. Each cell keeps its number.</>,
+          <>From a total of 10 for the quarter you can’t tell what the months were. You need the finer data, stored somewhere.</>,
+          <>The sliced dimension has only one value left, so it’s no longer a dimension.</>,
+          <>Every old cell goes into exactly one new cell. So there can’t be more new ones.</>,
+        ]}
+        right="A, C, D"
+        check={<>B is the reason why a warehouse stores the finest grain it can afford. Adding up is always possible later. Taking apart never is.</>}
+      />
     ),
   },
   {
@@ -184,11 +237,15 @@ export const CUBE_PROBLEMS: Problem[] = [
     answer: r`9,\ \ 11`, verify: "9, 11",
     technique: "the extra rows give the sum",
     solution: (
-      <>
-        <MathBlock>{r`(a + 1)(b + 1) = ab + a + b + 1 = 120 \qquad\Rightarrow\qquad a + b = 20.`}</MathBlock>
-        <p>Two numbers with the product 99 and the sum 20 are 9 and 11.</p>
-        <p><strong>Check:</strong> the 21 extra rows are 9 totals, 11 totals and the grand total.</p>
-      </>
+      <Solve
+        idea={<>Let the two dimensions have <M>{r`a`}</M> and <M>{r`b`}</M> values. A full table has <M>{r`ab`}</M> rows, and the cube has <M>{r`(a + 1)(b + 1)`}</M>. Two equations for two unknowns. You only need the sum and the product.</>}
+        steps={[
+          { do: <>The finest rows are <M>{r`ab`}</M>. With the totals it’s <M>{r`(a + 1)(b + 1)`}</M>. Write both down.</>, math: r`ab = 99, \qquad (a + 1)(b + 1) = ab + a + b + 1 = 120` },
+          { do: <>Subtract the first from the second, and take away the 1. That leaves the sum.</>, math: r`a + b = 120 - 99 - 1 = 20` },
+          { do: <>Two numbers with the product 99 and the sum 20.</>, math: r`9 \text{ and } 11` },
+        ]}
+        check={<>The cube has 21 rows more than the table: 9 totals for one dimension, 11 for the other, and the grand total. <M>{r`9 + 11 + 1 = 21`}</M>.</>}
+      />
     ),
   },
   {
@@ -198,11 +255,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     answer: r`3101`, verify: "3101",
     technique: "count for each grouping what gets merged",
     solution: (
-      <>
-        <p>As soon as a grouping uses at least one dimension, all 100 rows stay apart. That&rsquo;s 31 groupings with 100 rows each. The grand total adds 1:</p>
-        <MathBlock>{r`31 \cdot 100 + 1 = 3101.`}</MathBlock>
-        <p><strong>Check:</strong> the result is 31 times as large as the table. If all combinations of 100 values occurred, the table would have <M>{r`100^5`}</M> rows, and the cube only about 5% more: <M>{r`1.01^5 \approx 1.05`}</M>. So it&rsquo;s the <em>sparse</em> cubes that explode.</p>
-      </>
+      <Solve
+        idea={<>Every row has values of its own in every dimension. So as soon as you group by at least one dimension, no two rows fall together. Only the grouping by nothing puts all of them into one row.</>}
+        steps={[
+          { do: <>Groupings with at least one dimension.</>, math: r`2^5 - 1 = 31` },
+          { do: <>Each keeps all 100 rows. The grand total adds one.</>, math: r`31 \cdot 100 + 1 = 3101` },
+        ]}
+        check={<>The result is 31 times as large as the table. Compare with a completely full table of 100 values in each of 5 dimensions: there the cube is only <M>{r`1.01^5 \approx 1.05`}</M> times as large. So it’s the <strong>sparse</strong> tables whose cubes explode.</>}
+      />
     ),
   },
   {
@@ -213,12 +273,17 @@ export const CUBE_PROBLEMS: Problem[] = [
     verify: "A, B",
     technique: "finer in every dimension, or no use",
     solution: (
-      <>
-        <p>A: some weeks lie in two months, so weeks can&rsquo;t be added up to months. And a month can&rsquo;t be split into weeks. B: the first is finer in the place, the second in the time.</p>
-        <p><strong>C</strong>: cities add up to regions, and the items are the same.</p>
-        <p><strong>D</strong>: days add up to weeks.</p>
-        <p><strong>Check:</strong> for both questions in B at once, store the totals by city and month. That&rsquo;s the coarsest set from which both can be made.</p>
-      </>
+      <Solve
+        idea={<>“Can be worked out” means: go up in every dimension, never down. So neither set gives the other if each is finer in one place, or if the two levels simply don’t fit into each other.</>}
+        choices={[
+          <>Weeks overlap the ends of months. Weeks can’t be added up to months, and months can’t be split into weeks.</>,
+          <>The first is finer in the place (city), the second finer in the time (month).</>,
+          <>Cities add up to regions, and the items are the same. The first gives the second.</>,
+          <>Every day lies in exactly one week. So you can add up days to weeks, and the first set gives the second.</>,
+        ]}
+        right="A, B"
+        check={<>If you need both sets of B, store the totals by city <strong>and</strong> month. From those you can climb to either. It’s the coarsest set that serves both.</>}
+      />
     ),
   },
   {
@@ -228,11 +293,14 @@ export const CUBE_PROBLEMS: Problem[] = [
     answer: r`3,\ \ 6`, verify: "3, 6",
     technique: "one of each size in every run",
     solution: (
-      <>
-        <p>A <code>ROLLUP</code> of three columns gives one grouping with 3 columns, one with 2, one with 1 and one with 0. There are 3 groupings with two columns, so you need at least 3 runs. Three are enough: (a, b, c), (b, c, a), (c, a, b).</p>
-        <p>With four columns, there are <M>{r`\tfrac{4 \cdot 3}2 = 6`}</M> pairs, and each run gives one of them. So at least 6. And six can be arranged so that they give every single column and every triple too.</p>
-        <p><strong>Check:</strong> for example (a, b, c, d), (b, c, d, a), (c, d, a, b), (d, a, b, c), (a, c, b, d) and (b, d, a, c). Their first pairs are ab, bc, cd, da, ac and bd, all six.</p>
-      </>
+      <Solve
+        idea={<>One ROLLUP gives a chain: one grouping with three columns, one with two, one with one, and the total. The bottleneck is the size of which there are the <strong>most</strong> groupings, because each run gives only one of that size.</>}
+        steps={[
+          { do: <>Three columns: there are <M>{r`\binom32 = 3`}</M> groupings with two columns. So at least 3 runs.</>, why: <><RowTable cols="run pair single" rows="a,b,c a,b a | b,c,a b,c b | c,a,b c,a c" /><MathBlock tight>{r`3`}</MathBlock></> },
+          { do: <>Four columns: there are <M>{r`\binom42 = 6`}</M> pairs. So at least 6 runs, and 6 are enough if you arrange them well.</>, math: r`6` },
+        ]}
+        check={<>The first two columns of the six runs could be ab, bc, cd, da, ac and bd: all six pairs. With the right third columns, all four triples appear, and all four single columns are among the first ones. This trick was really used before databases had CUBE.</>}
+      />
     ),
   },
 ];

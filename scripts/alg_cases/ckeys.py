@@ -250,7 +250,8 @@ def compute():
             gone |= not set(supers(R, F)) <= set(supers(R, G))
             lost |= not set(K) <= set(L)
     out["ck-c3"] = mc.letters(up, down, gone, lost)
-    F = f("c3")[0]
+    F = D.parse("AB -> C, C -> A")
+    assert F in f("c3")                                      # the example of the solution
     G = F + D.parse("B -> A")
     assert short(keys("ABC", F)) == ["AB", "BC"] and short(keys("ABC", G)) == ["B"] and (len(supers("ABC", F)), len(supers("ABC", G))) == (3, 4)
     assert short(keys("AB", D.parse("A -> B"))) == ["A"] and short(keys("AB", D.parse("A -> B, B -> A"))) == ["A", "B"]

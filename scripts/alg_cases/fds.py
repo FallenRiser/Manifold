@@ -213,7 +213,7 @@ def compute():
     b3 = f("b3")
     n, letters, C = covers(b3[0])
     out["fd-b3"] = [only(n), only(letters)]
-    assert C == [S(b3[1])] and S(routine(b3[0])) == S(b3[1]) and len(routine(b3[0], ("drop", "trim"))) == 5
+    assert C == [S(routine(b3[0]))] and C[0] in [S(g) for g in b3[1:]] and len(routine(b3[0], ("drop", "trim"))) == 5
     b4 = f("b4")
     out["fd-b4"] = mc.letters(rule_holds(b4[0] + b4[1], [b4[2]]), rule_holds(b4[3], [b4[4], b4[5]]), rule_holds(b4[6] + b4[7], [b4[8]]), rule_holds(b4[9] + b4[10], [b4[11], b4[12]]))
     w = (list("XYZ"), [[1, 1, 5], [1, 2, 5], [2, 1, 5]])

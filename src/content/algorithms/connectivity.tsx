@@ -1,4 +1,6 @@
-import { M } from "@/components/Math";
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
+import { MathBlock, M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 import { GraphDraw } from "@/components/drawings";
@@ -22,10 +24,14 @@ export const CONNECTIVITY_PROBLEMS: Problem[] = [
     ),
     answer: r`2,\ \ 3`, verify: "2, 3",
     solution: (
-      <>
-        <p>The square and the triangle are cycles. The edges on no cycle are 4&ndash;5 and 3&ndash;8: two bridges. Their ends are 4, 5, 3 and 8, and all but 8 have other edges, so 3, 4 and 5 are cut nodes.</p>
-        <p><strong>Check:</strong> node 8 can be removed without breaking anything. It only hangs on.</p>
-      </>
+      <Solve
+        idea={<>A <strong>bridge</strong> is an edge whose removal breaks the graph apart. An edge is a bridge exactly if it lies on <strong>no cycle</strong>, because a cycle would offer a detour. A <strong>cut node</strong> breaks the graph when it’s removed.</>}
+        steps={[
+          { do: <>The square 1 2 3 4 and the triangle 5 6 7 are cycles. The edges on no cycle are 4–5 and 3–8.</>, math: r`2 \text{ bridges}` },
+          { do: <>The ends of the bridges are 4, 5, 3 and 8. An end is a cut node if it has other edges as well. 8 hasn’t.</>, math: r`3, 4, 5 \quad\Rightarrow\quad 3 \text{ cut nodes}` },
+        ]}
+        check={<>Remove node 8: nothing breaks, it only hangs on. Remove node 3: then 8 is cut off, while the rest of the square still holds together over 1.</>}
+      />
     ),
   },
   {
@@ -34,11 +40,17 @@ export const CONNECTIVITY_PROBLEMS: Problem[] = [
     options: opts(<>every edge of a tree is a bridge</>, <>a ring has no bridges</>, <>an edge on a cycle can be a bridge</>, <>taking away a bridge gives exactly one more piece than before</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A tree has no cycles, so nothing has a detour. In a ring everything has one. If an edge is on a cycle, the rest of the cycle joins its two ends, so C is false. A bridge&rsquo;s two sides are each in one piece, so
-          you go from one piece to two, never three.</p>
-        <p><strong>Check:</strong> a cut <em>node</em> is different. Taking away the centre of a star with six arms leaves six pieces.</p>
-      </>
+      <Solve
+        idea={<>An edge is a bridge exactly if there’s no detour, so if it’s on no cycle. Hold each claim against that.</>}
+        choices={[
+          <>A tree has no cycles, so between two nodes there’s only one way. Take an edge away, and there’s no detour. So every edge is a bridge.</>,
+          <>In a ring every edge has the rest of the ring as a detour.</>,
+          <>If the edge lies on a cycle, you can go round the other way when it’s gone. Nothing falls apart, so it can’t be a bridge.</>,
+          <>Each side of the bridge stays in one piece. So one piece becomes two, never three.</>,
+        ]}
+        right="A, B, D"
+        check={<>A cut <strong>node</strong> is different from D: take away the centre of a star with six arms, and six pieces are left. Removing a node removes all its edges at once.</>}
+      />
     ),
   },
   {
@@ -51,10 +63,14 @@ export const CONNECTIVITY_PROBLEMS: Problem[] = [
     ),
     answer: r`3,\ \ 4`, verify: "3, 4",
     solution: (
-      <>
-        <p>1, 2, 4 form a cycle, and so do 3, 5, 6. Node 7 has no way out. Three pieces. From 3 you get to 5, 6 and 7: four nodes with 3 itself.</p>
-        <p><strong>Check:</strong> there&rsquo;s an arrow from 2 to 3 and no way back, so the two cycles stay separate.</p>
-      </>
+      <Solve
+        idea={<>Two nodes of a directed graph are in the same <strong>strong piece</strong> if you can get from each to the other. So look for cycles: all nodes on a cycle belong together. A node on no cycle is a piece by itself.</>}
+        steps={[
+          { do: <>1 → 2 → 4 → 1 is a cycle. 3 → 5 → 6 → 3 is another. 7 has no way out.</>, math: r`\{1, 2, 4\}, \quad \{3, 5, 6\}, \quad \{7\} \quad\Rightarrow\quad 3` },
+          { do: <>From 3 you reach 5, 6, 7 and 3 itself.</>, math: r`4` },
+        ]}
+        check={<>There’s an arrow from 2 to 3, but no way back from 3 to 2. That’s why the two cycles don’t become one piece. Everybody in the first can reach the second, not the other way round.</>}
+      />
     ),
   },
   {
@@ -68,11 +84,17 @@ export const CONNECTIVITY_PROBLEMS: Problem[] = [
     ),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Any route can be walked backwards now, which gives A. A round trip stays a round trip, which gives B. In a topological order every arrow pointed forward, so read backwards every new arrow does: D.</p>
-        <p><strong>C</strong> fails for the single arrow 1 → 2. From 1 you could reach 2, and now you can&rsquo;t.</p>
-        <p><strong>Check:</strong> C would be true for a graph that is one strong piece. There, everybody reaches everybody either way.</p>
-      </>
+      <Solve
+        idea={<>Turning all arrows round means: every route can now be walked <strong>backwards</strong>, and only backwards. So ask what happens to routes, round trips and orders.</>}
+        choices={[
+          <>Take the old route from <M>{r`u`}</M> to <M>{r`v`}</M> and walk it backwards. All its arrows have been turned round, so now it leads from <M>{r`v`}</M> to <M>{r`u`}</M>.</>,
+          <>Two nodes are in one piece if there’s a round trip through both. Turn all arrows round, and you walk the same round trip the other way. So the pieces stay.</>,
+          <>Take the single arrow 1 → 2. From 1 you could reach 2, and now you can’t.</>,
+          <>Every arrow pointed forwards in the order. In the reversed order the reversed arrows point forwards again.</>,
+        ]}
+        right="A, B, D"
+        check={<>C would be true for a graph that’s one single strong piece: there everybody reaches everybody, either way round.</>}
+      />
     ),
   },
   {
@@ -80,10 +102,14 @@ export const CONNECTIVITY_PROBLEMS: Problem[] = [
     statement: <>What&rsquo;s the smallest number of arrows with which 8 nodes can form one strong piece? And the smallest number of edges with which 8 nodes can be connected, without directions?</>,
     answer: r`8,\ \ 7`, verify: "8, 7",
     solution: (
-      <>
-        <p>In a strong piece every node needs an arrow out, so at least 8, and a ring of arrows does it. Without directions, a tree is enough: <M>{r`8 - 1 = 7`}</M>.</p>
-        <p><strong>Check:</strong> with 7 arrows some node has none going out, and nobody ever leaves it.</p>
-      </>
+      <Solve
+        idea={<>In a strong piece everybody must be able to <strong>leave</strong> and to <strong>arrive</strong>. So each node needs at least one arrow out. Without directions a tree is enough, and that’s the cheapest way to connect things.</>}
+        steps={[
+          { do: <>At least one arrow out of each of 8 nodes. A ring does it.</>, math: r`8` },
+          { do: <>A tree joins everything with the fewest edges, and that’s one fewer than nodes.</>, math: r`8 - 1 = 7` },
+        ]}
+        check={<>With only 7 arrows, some node has none going out. Nobody ever leaves it, so it can’t be one strong piece. One-way streets cost one street more than two-way ones.</>}
+      />
     ),
   },
   {
@@ -101,10 +127,14 @@ def pieces(edges):
 print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     answer: r`2`, verify: "2",
     solution: (
-      <>
-        <p>It leaves out one edge at a time and counts how often the graph falls apart. So it counts bridges. The cycles are 1 2 3 and 4 5 6, and the edges on neither are 3&ndash;4 and 5&ndash;7.</p>
-        <p><strong>Check:</strong> <code>pieces</code> gives nodes the same name whenever an edge joins them. With all eight edges there&rsquo;s only one name left.</p>
-      </>
+      <Solve
+        idea={<><code>pieces</code> gives every node a name. For each edge, the two ends get the <strong>same</strong> name, and so do all that shared the old one. At the end, the number of different names is the number of pieces. The last line leaves out one edge at a time and counts how often the graph falls apart.</>}
+        steps={[
+          { do: <>So it counts <strong>bridges</strong>: edges on no cycle.</> },
+          { do: <>The cycles are 1 2 3 and 4 5 6. The edges on neither:</>, math: r`3\text{–}4, \quad 5\text{–}7`, why: <><MathBlock tight>{r`2`}</MathBlock></> },
+        ]}
+        check={<>Try one: without (1, 2) the edges (2, 3) and (3, 1) still join all three. Without (5, 7) node 7 keeps its own name, so there are 2 pieces.</>}
+      />
     ),
   },
   {
@@ -117,11 +147,15 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     ),
     answer: r`4,\ \ 2`, verify: "4, 2",
     solution: (
-      <>
-        <p>The pieces are {"{1, 2}"}, {"{3, 4}"}, {"{5, 6}"} and {"{7, 8}"}. As dots: the first two point to the third, and the third to the fourth.</p>
-        <p>Two pieces have nothing coming in, and each needs a new arrow in. One arrow can&rsquo;t serve both. Two are enough: from 8 to 1, and from 8 to 3.</p>
-        <p><strong>Check:</strong> in general, count the pieces without a way in and those without a way out. The larger of the two numbers is the answer: 2 and 1 here.</p>
-      </>
+      <Solve
+        idea={<>First find the strong pieces, and shrink each to a single dot. Then look at the dots: who has nothing <strong>coming in</strong>, and who has nothing <strong>going out</strong>? Each of those needs a new arrow.</>}
+        steps={[
+          { do: <>1 and 2 reach each other, and so do 3 and 4, 5 and 6, 7 and 8.</>, math: r`4` },
+          { do: <>As dots: <code>{"{1, 2}"}</code> and <code>{"{3, 4}"}</code> point to <code>{"{5, 6}"}</code>, and that points to <code>{"{7, 8}"}</code>. Nothing comes into the first two. Nothing leaves the last one.</> },
+          { do: <>Two dots need an arrow in, so at least 2. And 2 are enough: 8 → 1 and 8 → 3.</>, math: r`2` },
+        ]}
+        check={<>In general it’s the larger of the two counts: dots without a way in (2) and dots without a way out (1). Follow the new graph: 1, 2, 5, 6, 7, 8, back to 1 or over to 3, 4, 5. Everybody reaches everybody.</>}
+      />
     ),
   },
   {
@@ -130,11 +164,17 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     options: opts(<>every node has at least one arrow in and one arrow out</>, <>every node lies on some cycle</>, <>there&rsquo;s a round trip that visits every node exactly once</>, <>a search from any node finds all the others</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>D is the definition, and A follows at once. For B, leave a node by some arrow, and there&rsquo;s a way back.</p>
-        <p><strong>C</strong> is too much. Take 1 ⇄ 2 ⇄ 3: everybody reaches everybody, but only by passing 2 twice.</p>
-        <p><strong>Check:</strong> &ldquo;a round trip that visits everyone, with repeats&rdquo; does exist. The word <em>once</em> is what breaks it.</p>
-      </>
+      <Solve
+        idea={<>One strong piece means: from every node there’s a route to every other. See what follows from that. To knock a claim out, look for a very small example.</>}
+        choices={[
+          <>You must be able to leave each node and to arrive at it.</>,
+          <>Leave a node by some arrow. There’s a way back. Together that contains a cycle through it.</>,
+          <>Take 1 ⇄ 2 ⇄ 3. Everybody reaches everybody, but only by passing 2 twice.</>,
+          <>“One strong piece” means that every node has a route to every other. So wherever you start, a search that follows the arrows reaches all of them.</>,
+        ]}
+        right="A, B, D"
+        check={<>A round trip that visits everybody <strong>with repeats</strong> does exist: just join the routes. It’s the word “once” that breaks C.</>}
+      />
     ),
   },
   {
@@ -142,11 +182,14 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     statement: <>A connected graph has 10 nodes and at most one edge between any two. What&rsquo;s the largest number of edges it can have if there&rsquo;s a bridge? What&rsquo;s the smallest number if there&rsquo;s none?</>,
     answer: r`37,\ \ 10`, verify: "37, 10",
     solution: (
-      <>
-        <p><strong>With a bridge:</strong> it splits the nodes into groups of <M>a</M> and <M>{r`10 - a`}</M>, with no other edge between them. Fill both. Lopsided holds the most: <M>{r`\binom92 + 0 + 1 = 37`}</M>.</p>
-        <p><strong>Without:</strong> every node needs at least two edges, so at least <M>{r`10 \times 2/2 = 10`}</M>. A ring has exactly that.</p>
-        <p><strong>Check:</strong> for equal groups you&rsquo;d get <M>{r`10 + 10 + 1 = 21`}</M>, far fewer.</p>
-      </>
+      <Solve
+        idea={<>A bridge splits the graph into two groups with <strong>no other</strong> edge between them. For the most edges, fill both groups completely, and choose the sizes well. For the fewest without a bridge, every node needs at least two edges.</>}
+        steps={[
+          { do: <>Groups of <M>{r`a`}</M> and <M>{r`10 - a`}</M>. A lopsided split holds the most: 9 and 1.</>, math: r`\binom92 + 0 + 1 = 36 + 1 = 37` },
+          { do: <>Without a bridge: degree at least 2 everywhere, so the degrees add up to at least 20.</>, math: r`\frac{10 \cdot 2}{2} = 10`, why: <>A ring has exactly that and no bridge.</> },
+        ]}
+        check={<>Compare with equal groups: <M>{r`\binom52 + \binom52 + 1 = 21`}</M>, far fewer. Without any condition 10 nodes can have 45 edges, so a single bridge costs at least 8.</>}
+      />
     ),
   },
   {
@@ -155,11 +198,14 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
       bridges are there, and how many cut nodes?</>,
     answer: r`2,\ \ 3`, verify: "2, 3",
     solution: (
-      <>
-        <p>Each back edge makes a cycle with the tree edges it jumps over. 1&ndash;4 covers everything from 1 to 4. 6&ndash;8 covers 6&ndash;7 and 7&ndash;8. Not covered: 4&ndash;5 and 5&ndash;6. Those are the bridges.</p>
-        <p>Their ends are 4, 5 and 6, and each has edges on both sides, so all three are cut nodes.</p>
-        <p><strong>Check:</strong> 2&ndash;4 adds nothing. The edges it covers were covered already.</p>
-      </>
+      <Solve
+        idea={<>The tree is a line from 1 to 8. A <strong>back edge</strong> closes a cycle with all tree edges it jumps over. Those have a detour. A tree edge that no back edge covers is a bridge.</>}
+        steps={[
+          { do: <>1–4 covers the tree edges from 1 to 4. 2–4 covers nothing new. 6–8 covers 6–7 and 7–8.</>, why: <><RowTable cols="edge 1-2 2-3 3-4 4-5 5-6 6-7 7-8" rows="covered yes yes yes no no yes yes" /><MathBlock tight>{r`2 \text{ bridges}`}</MathBlock></> },
+          { do: <>Their ends are 4, 5 and 6. Each has edges on both sides, so all three are cut nodes.</>, math: r`3` },
+        ]}
+        check={<>Remove 5: then 1 to 4 and 6 to 8 are apart. Remove 7: the edge 6–8 still holds. So 7 isn’t a cut node, although it’s in the middle of the line.</>}
+      />
     ),
   },
   {
@@ -170,11 +216,17 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     verify: "A, C",
     technique: "one bridge makes it impossible, and without bridges it always works",
     solution: (
-      <>
-        <p>If a bridge is made one-way, nobody gets back over it. That rules out every tree, and the extra street in D.</p>
-        <p>A ring works: send everyone round. Two rings that share a crossing work too: send everyone round each, and change rings at the crossing.</p>
-        <p><strong>Check:</strong> in general it works exactly when the map is connected and has no bridge. Do a depth-first search, point the tree edges down and the back edges up.</p>
-      </>
+      <Solve
+        idea={<>If a street is a <strong>bridge</strong> and becomes one-way, nobody gets back over it. So every bridge rules the plan out. And if there’s none, it can always be done. So look for bridges.</>}
+        choices={[
+          <>Point all eight streets the same way round. Then you can drive from every corner to every other, at worst by going almost the whole way round.</>,
+          <>In a tree every street is a bridge, because there are no detours. A one-way bridge lets you over but never back.</>,
+          <>Send everyone round each ring, and change rings at the crossing.</>,
+          <>The extra street is a bridge: it’s the only link between the two rings. Once it’s one-way, you can cross it in one direction and never come back.</>,
+        ]}
+        right="A, C"
+        check={<>How do you find the directions in general? Do a depth-first search. Point the tree edges downwards and the back edges upwards. Without bridges, that gives one strong piece.</>}
+      />
     ),
   },
   {
@@ -185,12 +237,14 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     answer: r`1,\ \ 4`, verify: "1, 4",
     technique: "one arrow out and one in everywhere means separate rings; each ring is a piece",
     solution: (
-      <>
-        <p>Doubling: 1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, and back to 1. All twelve on one ring: 1 piece.</p>
-        <p>Tripling: 1, 3, 9, and back to 1, since <M>{r`27 = 2 \times 13 + 1`}</M>. Three steps bring <em>any</em> node back, because <M>{r`3^3 i`}</M> leaves the same remainder as <M>i</M>. So all rings have 3 nodes:{" "}
-          <M>{r`12/3 = 4`}</M> pieces.</p>
-        <p><strong>Check:</strong> the rings are 1 3 9, 2 6 5, 4 12 10 and 7 8 11. Every number once.</p>
-      </>
+      <Solve
+        idea={<>Each number points to exactly one other. So you walk along a chain, and because nothing gets lost, it closes to a <strong>ring</strong>. Each ring is a strong piece. Follow the rings.</>}
+        steps={[
+          { do: <>Doubling, starting from 1.</>, math: r`1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1`, why: <>All twelve on one ring.<MathBlock tight>{r`1`}</MathBlock></> },
+          { do: <>Tripling, starting from 1: 1, 3, 9, and <M>{r`27 = 2 \cdot 13 + 1`}</M> gives 1 again. Three steps bring <strong>any</strong> number back, because <M>{r`27i`}</M> leaves the same remainder as <M>{r`i`}</M>. So all rings have 3 numbers.</>, math: r`\frac{12}{3} = 4` },
+        ]}
+        check={<>The four rings are 1 3 9, then 2 6 5, then 4 12 10, then 7 8 11. Every number from 1 to 12 appears once.</>}
+      />
     ),
   },
   {
@@ -200,11 +254,16 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     answer: r`25,\ \ 61`, verify: "25, 61",
     technique: "cycles that share a node melt into one piece",
     solution: (
-      <>
-        <p>The first cycle covers 10 to 40, the second 35 to 70. They share 35 to 40, so together they&rsquo;re one piece: 10 to 70, which is 61 nodes. The third covers 80 to 95: 16 nodes, separate from the rest.</p>
-        <p>Every other node is on no cycle and is a piece by itself: <M>{r`100 - 61 - 16 = 23`}</M>. In all <M>{r`23 + 2 = 25`}</M>.</p>
-        <p><strong>Check:</strong> from 60 to 12: go on to 70, jump to 35, on to 40, jump to 10, on to 12.</p>
-      </>
+      <Solve
+        idea={<>In a row of arrows, a backward arrow from <M>{r`b`}</M> to <M>{r`a`}</M> closes a cycle over <strong>all</strong> nodes from <M>{r`a`}</M> to <M>{r`b`}</M>. If two such stretches <strong>overlap</strong>, they grow together into one piece. All others are pieces by themselves.</>}
+        steps={[
+          { do: <>40 → 10 covers 10 to 40. 70 → 35 covers 35 to 70. They share 35 to 40, so together</>, math: r`10 \text{ to } 70: \quad 70 - 10 + 1 = 61 \text{ nodes}` },
+          { do: <>The arrow 95 → 80 makes everything from 80 to 95 one piece. Count both ends.</>, math: r`95 - 80 + 1 = 16 \text{ nodes}` },
+          { do: <>The rest are single nodes.</>, math: r`100 - 61 - 16 = 23` },
+          { do: <>Add the single nodes and the two larger pieces.</>, math: r`23 + 2 = 25` },
+        ]}
+        check={<>Test the overlap: from 60 to 12? Go on to 70, jump to 35, walk to 40, jump to 10, walk to 12. It works. And remember to count both ends: 10 to 70 is 61 nodes, not 60.</>}
+      />
     ),
   },
   {
@@ -220,13 +279,17 @@ print(sum(pieces(edges[:i] + edges[i + 1:]) > 1 for i in range(len(edges))))`,
     verify: "A, B, C",
     technique: "inside a piece everybody is as good as everybody else, so one arrow speaks for all",
     solution: (
-      <>
-        <p><strong>A:</strong> a route back would merge them. <strong>B:</strong> walk inside <M>X</M> to the arrow, cross it, and walk on inside <M>Y</M>.</p>
-        <p><strong>C:</strong> if the search enters <M>X</M> first, that node finds all of <M>X</M> and <M>Y</M> and finishes last. If it enters <M>Y</M> first, it can&rsquo;t get to <M>X</M>, so <M>Y</M> is finished before{" "}
-          <M>X</M> begins.</p>
-        <p><strong>D:</strong> reversing keeps all strong pieces as they are. Only the arrow between the two now points the other way.</p>
-        <p><strong>Check:</strong> try C on 1 → 2, starting at 2. Node 2 finishes at 2 and node 1 at 4. The arrow&rsquo;s start still finishes later.</p>
-      </>
+      <Solve
+        idea={<>Inside a strong piece you can get everywhere. The arrow leads from X to Y. If there were also a way back, the two would be <strong>one</strong> piece. Think that through for each claim.</>}
+        choices={[
+          <>There’s already a way from X to Y. With a route back, everybody in X could reach everybody in Y and the other way round. Then X and Y would be <strong>one</strong> strong piece, but we were told they’re two.</>,
+          <>Walk inside X to the arrow, cross it, and walk on inside Y.</>,
+          <>If the search enters X first, that node finds all of X and Y and finishes last. If it enters Y first, it can’t get to X, so Y is finished before X begins.</>,
+          <>Reversing keeps all strong pieces. Only the arrow between them now points the other way.</>,
+        ]}
+        right="A, B, C"
+        check={<>C is the idea behind the usual method for finding strong pieces: the finish times tell you in which order to look. Try it on the arrow 1 → 2, starting at 2: node 2 finishes at 2, node 1 at 4.</>}
+      />
     ),
   },
 ];

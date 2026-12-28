@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { Fo } from "@/components/logicDraw";
@@ -12,10 +14,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>You know <Fo>{"P -> Q"}</Fo> and <Fo>{"P"}</Fo>. In how many of the four rows for <M>P</M> and <M>Q</M> are both true? And in how many of the eight rows if there&rsquo;s also a letter <M>R</M> that you know nothing about?</>,
     answer: r`1,\ \ 2`, verify: "1, 2",
     solution: (
-      <>
-        <p><M>P</M> must be true, and then <M>Q</M> too. One row. With <M>R</M> there are two, because it can be either.</p>
-        <p><strong>Check:</strong> what follows doesn&rsquo;t change with the extra letter: <M>Q</M> is true in both rows, and <M>R</M> only in one of them.</p>
-      </>
+      <Solve
+        idea={<>Each row of the truth table is one <strong>possible world</strong>. What you know rules out worlds. So count the rows in which everything you know is true. Those are the worlds that are left.</>}
+        steps={[
+          { do: <><Fo>{"P"}</Fo> rules out the two rows with <M>{r`P`}</M> false.</> },
+          { do: <>In the rows with <M>{r`P`}</M> true, <Fo>{"P -> Q"}</Fo> forces <M>{r`Q`}</M> to be true.</>, math: r`1 \text{ row: both true}` },
+          { do: <>With an extra letter <M>{r`R`}</M> that nobody talks about, this row splits into two: <M>{r`R`}</M> true and <M>{r`R`}</M> false.</>, math: r`1 \cdot 2 = 2` },
+        ]}
+        check={<>What <strong>follows</strong> doesn’t change with the extra letter. <M>{r`Q`}</M> is true in both rows, so it follows. <M>{r`R`}</M> is true in only one of them, so it doesn’t.</>}
+      />
     ),
   },
   {
@@ -24,11 +31,20 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<Fo>{"Q"}</Fo>, <Fo>{"P -> R"}</Fo>, <Fo>{"~Q -> R"}</Fo>, <Fo>{"R"}</Fo>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>One of the two is true, and it isn&rsquo;t <M>P</M>. So <M>Q</M> is. B: an arrow with a false left side is true, whatever <M>R</M> is. C: the same, since <Fo>{"~Q"}</Fo> is false.</p>
-        <p><strong>D</strong>: nothing is known about <M>R</M>. In one of the two remaining rows it&rsquo;s false.</p>
-        <p><strong>Check:</strong> B and C mention a letter that you&rsquo;ve never heard of, and follow all the same. They follow because they claim nothing about it.</p>
-      </>
+      <Solve
+        idea={<>A sentence <strong>follows</strong> if it’s true in <strong>every</strong> world that’s left. So first find those worlds. <Fo>{"P | Q"}</Fo> says that one of the two is true, and <Fo>{"~P"}</Fo> that it isn’t <M>{r`P`}</M>.</>}
+        steps={[
+          { do: <>So <M>{r`P`}</M> is false and <M>{r`Q`}</M> is true. <M>{r`R`}</M> is free. Two worlds are left.</>, why: <><RowTable cols="P Q R" rows="0 1 0 | 0 1 1" /></> },
+        ]}
+        choices={[
+          <>In both worlds that are left, <M>{r`Q`}</M> is true. True in every possible world, that’s what “follows” means.</>,
+          <><M>{r`P`}</M> is false, and an arrow with a false left side is true, whatever <M>{r`R`}</M> is.</>,
+          <>In both worlds <M>{r`Q`}</M> is true, so <Fo>{"~Q"}</Fo> is false. An arrow with a false left side is true. So the sentence holds in every world that’s left.</>,
+          <>In the first of the two worlds <M>{r`R`}</M> is false, and nothing you know rules this world out. So <M>{r`R`}</M> may be true or false, and it doesn’t follow.</>,
+        ]}
+        right="A, B, C"
+        check={<>B and C mention a letter you’ve never heard of, and follow all the same. They follow because they claim nothing about it.</>}
+      />
     ),
   },
   {
@@ -36,10 +52,16 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>You know <Fo>{"~(A & B)"}</Fo> and <Fo>{"A"}</Fo>. Does <Fo>{"~B"}</Fo> follow? Does <Fo>{"B -> C"}</Fo>? Does <Fo>{"C"}</Fo>? Write 1 for yes and 0 for no.</>,
     answer: r`1,\ 1,\ 0`, verify: "1, 1, 0",
     solution: (
-      <>
-        <p><M>A</M> is true, and not both are. So <M>B</M> is false: yes. With <M>B</M> false, the arrow is true: yes. About <M>C</M> nothing is known: no.</p>
-        <p><strong>Check:</strong> two rows are left, <M>A</M> true and <M>B</M> false, with <M>C</M> either way. The first two sentences are true in both.</p>
-      </>
+      <Solve
+        idea={<>Find the worlds that are left, and test the three sentences in them. <Fo>{"~(A & B)"}</Fo> says “not both”.</>}
+        steps={[
+          { do: <><M>{r`A`}</M> is true, and not both are. So <M>{r`B`}</M> must be false. <M>{r`C`}</M> is free.</>, why: <><RowTable cols="A B C" rows="1 0 0 | 1 0 1" /></> },
+          { do: <><Fo>{"~B"}</Fo> is true in both worlds.</>, math: r`1` },
+          { do: <><Fo>{"B -> C"}</Fo> has a false left side in both. So it’s true.</>, math: r`1` },
+          { do: <><Fo>{"C"}</Fo> is false in the first.</>, math: r`0` },
+        ]}
+        check={<>“Doesn’t follow” doesn’t mean “is false”. <M>{r`C`}</M> may well be true. You just can’t know it from these two sentences.</>}
+      />
     ),
   },
   {
@@ -48,11 +70,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<>from <Fo>{"P -> Q"}</Fo> and <Fo>{"~Q"}</Fo> to <Fo>{"~P"}</Fo></>, <>from <Fo>{"P -> Q"}</Fo> and <Fo>{"Q"}</Fo> to <Fo>{"P"}</Fo></>, <>from <Fo>{"P | Q"}</Fo> and <Fo>{"~P"}</Fo> to <Fo>{"Q"}</Fo></>, <>from <Fo>{"P"}</Fo> to <Fo>{"P | Q"}</Fo></>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A is the contrapositive at work. C: one is out, so the other is left. D: if <M>P</M> is true, at least one of the two is.</p>
-        <p><strong>B</strong>: <M>P</M> false and <M>Q</M> true makes both of the first sentences true, and the conclusion false. &ldquo;If it rains, the street is wet. The street is wet. So it rains.&rdquo; Or somebody washed a car.</p>
-        <p><strong>Check:</strong> a step is allowed if no row makes everything before it true and what comes after it false. For B, there&rsquo;s such a row.</p>
-      </>
+      <Solve
+        idea={<>A step is allowed if there’s <strong>no</strong> row in which everything before it is true and the conclusion is false. So for each step, try to build such a row.</>}
+        choices={[
+          <>Suppose <M>{r`P`}</M> were true. Then <M>{r`Q`}</M> would be, but it isn’t. So <M>{r`P`}</M> is false.</>,
+          <><M>{r`P`}</M> false and <M>{r`Q`}</M> true: both sentences before are true, and the conclusion is false. Not allowed.</>,
+          <>At least one of <M>{r`P`}</M> and <M>{r`Q`}</M> is true, and it isn’t <M>{r`P`}</M>. So it has to be <M>{r`Q`}</M>.</>,
+          <>If <M>{r`P`}</M> is true, then “<M>{r`P`}</M> or <M>{r`Q`}</M>” is true as well, whatever <M>{r`Q`}</M> is. An “or” needs only one true part.</>,
+        ]}
+        right="A, C, D"
+        check={<>B in everyday words: “If it rains, the street is wet. The street is wet. So it rains.” Or somebody has washed a car. This mistake is so common that it has a name: affirming the consequent.</>}
+      />
     ),
   },
   {
@@ -61,11 +89,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<>A method that always says &ldquo;it follows&rdquo; is complete.</>, <>A method that never says anything is sound.</>, <>A sound method finds everything that follows.</>, <>Looking through all rows of the truth table is sound and complete.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: it can&rsquo;t miss anything. B: it never says anything wrong. D: the rows <em>are</em> the definition of &ldquo;follows&rdquo;.</p>
-        <p><strong>C</strong> mixes up the two. A method that only knows the step from <Fo>{"P & Q"}</Fo> to <Fo>{"P"}</Fo> is sound, and it finds very little.</p>
-        <p><strong>Check:</strong> A and B show that each property alone is cheap. You want both.</p>
-      </>
+      <Solve
+        idea={<><strong>Sound</strong>: whenever it says “it follows”, that’s right. It never claims too much. <strong>Complete</strong>: whenever something follows, it says so. It never misses anything. Two different virtues, and you can have one without the other.</>}
+        choices={[
+          <>It says so always, so also whenever it’s right. It misses nothing. (But it isn’t sound.)</>,
+          <>It never claims anything, so it never claims anything wrong. (But it isn’t complete.)</>,
+          <>That mixes the two up. A method that only knows the step from <Fo>{"P & Q"}</Fo> to <Fo>{"P"}</Fo> is sound, and it finds very little.</>,
+          <>The rows are the definition of “follows”. So the answer is always right, both ways.</>,
+        ]}
+        right="A, B, D"
+        check={<>A and B show that each property alone is cheap. It’s having both that’s worth something.</>}
+      />
     ),
   },
   {
@@ -74,11 +108,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<>If <M>a</M> follows from <M>K</M>, it still follows when you learn <M>c</M> as well.</>, <>If <M>K</M> contradicts itself, every sentence follows from it.</>, <>If <M>a</M> doesn&rsquo;t follow from <M>K</M>, then <M>{r`\neg a`}</M> does.</>, <>If <M>a</M> and <M>b</M> both follow from <M>K</M>, so does <M>{r`a \land b`}</M>.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: more knowledge leaves fewer worlds, and in all of those <M>a</M> was true already. B: there are no worlds left, so there&rsquo;s none in which the sentence is false. D: in every world left, both are true.</p>
-        <p><strong>C</strong>: if you know nothing, neither &ldquo;it&rsquo;s raining&rdquo; nor &ldquo;it isn&rsquo;t&rdquo; follows.</p>
-        <p><strong>Check:</strong> by A, logic never takes a conclusion back. People do: &ldquo;Tweety is a bird, so it flies&rdquo;, until they hear that it&rsquo;s a penguin. That kind of reasoning needs probabilities.</p>
-      </>
+      <Solve
+        idea={<>“Follows from <M>{r`K`}</M>” means: true in all worlds that <M>{r`K`}</M> leaves. Learning more leaves <strong>fewer</strong> worlds. Translate each statement into worlds.</>}
+        choices={[
+          <>Learning <M>{r`c`}</M> only removes worlds, it never adds any. <M>{r`a`}</M> was true in all the old ones, so it’s true in all that are left.</>,
+          <>No world is left. So there’s none in which the sentence is false.</>,
+          <>If you know nothing, neither “it’s raining” nor “it isn’t raining” follows. Some worlds say one, some the other.</>,
+          <>In every world that’s left, <M>{r`a`}</M> is true and <M>{r`b`}</M> is true, so both are.</>,
+        ]}
+        right="A, B, D"
+        check={<>By A, logic never takes a conclusion back. People do: “Tweety is a bird, so it flies”, until they hear that it’s a penguin. For that kind of reasoning you need probabilities.</>}
+      />
     ),
   },
   {
@@ -86,10 +126,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>There are 16 rows. What you know, <M>K</M>, is true in 6 of them. The sentence <M>a</M> is true in 10, and it follows from <M>K</M>. In how many rows are both true? In how many is <M>a</M> true and <M>K</M> false? And in how many is <M>{r`K \to a`}</M> true?</>,
     answer: r`6,\ \ 4,\ \ 16`, verify: "6, 4, 16",
     solution: (
-      <>
-        <p>It follows, so <M>a</M> is true in all 6 rows of <M>K</M>. The other <M>{r`10 - 6 = 4`}</M> lie outside. And the arrow is never false, so it&rsquo;s true in all 16.</p>
-        <p><strong>Check:</strong> picture a small circle inside a larger one, 6 inside 10. &ldquo;Follows&rdquo; means that the small one doesn&rsquo;t stick out.</p>
-      </>
+      <Solve
+        idea={<>Picture two circles. The rows of <M>{r`K`}</M> are the small one, the rows of <M>{r`a`}</M> the large one. “<M>{r`a`}</M> follows from <M>{r`K`}</M>” means that the small circle lies completely <strong>inside</strong> the large one.</>}
+        steps={[
+          { do: <>Both true: that’s the whole small circle.</>, math: r`6` },
+          { do: <><M>{r`a`}</M> true and <M>{r`K`}</M> false: the rest of the large one.</>, math: r`10 - 6 = 4` },
+          { do: <><Fo>{"K -> a"}</Fo> is false only where <M>{r`K`}</M> is true and <M>{r`a`}</M> is false. There’s no such row.</>, math: r`16` },
+        ]}
+        check={<>So there are two ways to say the same thing: “<M>{r`a`}</M> follows from <M>{r`K`}</M>” and “<M>{r`K \to a`}</M> is true in all rows”. That’s useful, since the second is a question about a single formula.</>}
+      />
     ),
   },
   {
@@ -97,11 +142,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>A party. If Ana comes, so does Ben. Of Ben and Cleo, exactly one comes. Cleo comes only if Ana does. How many guest lists are possible? Is it certain that Ben comes, and is it certain that Ana comes? (1 for yes, 0 for no.)</>,
     answer: r`2,\ \ 1,\ \ 0`, verify: "2, 1, 0",
     solution: (
-      <>
-        <p>With <Fo>{"A -> B"}</Fo>, <Fo>{"~(B <-> C)"}</Fo> and <Fo>{"C -> A"}</Fo>: suppose Cleo comes. Then Ana comes, and then Ben, but not both of Ben and Cleo can. So Cleo stays at home, and Ben comes. Ana is free.</p>
-        <p>The two lists: Ben alone, or Ana and Ben.</p>
-        <p><strong>Check:</strong> &ldquo;Suppose it were so, and see it fail&rdquo; needed one case. The table would have needed eight rows.</p>
-      </>
+      <Solve
+        idea={<>Write the three sentences as formulas: <Fo>{"A -> B"}</Fo>, <Fo>{"~(B <-> C)"}</Fo> (exactly one of the two), and <Fo>{"C -> A"}</Fo>. Then try a case: suppose Cleo comes.</>}
+        steps={[
+          { do: <>If Cleo comes, Ana comes. Then Ben comes as well. But Ben and Cleo can’t both come. So Cleo stays at home.</> },
+          { do: <>Exactly one of Ben and Cleo comes, so it’s Ben. Ana is free: <Fo>{"A -> B"}</Fo> is fine either way.</>, why: <><RowTable cols="Ana Ben Cleo" rows="0 1 0 | 1 1 0" /><MathBlock tight>{r`2 \text{ lists}`}</MathBlock></> },
+          { do: <>Ben is in both, so it’s certain. Ana isn’t.</>, math: r`1, \quad 0` },
+        ]}
+        check={<>The table would have had 8 rows. Supposing something and seeing it fail took one case. It’s worth beginning with the person who has the most rules attached.</>}
+      />
     ),
   },
   {
@@ -110,11 +159,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<>If <M>{r`a \lor b`}</M> follows from <M>K</M>, then <M>a</M> follows or <M>b</M> follows.</>, <>If <M>{r`a \to b`}</M> and <M>a</M> follow from <M>K</M>, so does <M>b</M>.</>, <>If <M>{r`a \land b`}</M> follows from <M>K</M>, then both <M>a</M> and <M>b</M> follow.</>, <>If <M>{r`\neg a`}</M> follows from <M>K</M>, so does <M>{r`a \to b`}</M>.</>),
     verify: "B, C, D",
     solution: (
-      <>
-        <p>B: in every world left, the arrow and its left side are true. C: a true &ldquo;and&rdquo; has two true parts. D: an arrow with a false left side is true.</p>
-        <p><strong>A</strong>: from <Fo>{"P | Q"}</Fo> alone, <Fo>{"P | Q"}</Fo> follows, of course, but neither <M>P</M> nor <M>Q</M> does. One world says one, another world the other.</p>
-        <p><strong>Check:</strong> &ldquo;I know that one of the two has the key&rdquo; doesn&rsquo;t mean that I know which.</p>
-      </>
+      <Solve
+        idea={<>Again translate: “follows” means “true in every world that’s left”. Watch for the difference between “in every world one of them is true” and “one of them is true in every world”.</>}
+        choices={[
+          <>Take <Fo>{"P | Q"}</Fo> as the only thing you know. In one world only <M>{r`P`}</M> is true, in another only <M>{r`Q`}</M>. Neither is true in all.</>,
+          <>In every world the arrow and its left side are true. So is the right side.</>,
+          <>In every world in which K holds, the “and” is true. An “and” is true only if both parts are. So each part is true in all these worlds.</>,
+          <>In every world <M>{r`a`}</M> is false, and an arrow with a false left side is true.</>,
+        ]}
+        right="B, C, D"
+        check={<>A in words: “I know that one of the two has the key” doesn’t mean that I know <strong>which</strong> one. Horn clauses, two pages on, are built so that this can’t happen.</>}
+      />
     ),
   },
   {
@@ -122,10 +177,14 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>A knowledge base uses 20 letters. How many rows does the full truth table have? Your question and all sentences that have anything to do with it, directly or over other sentences, use only 5 of the letters. The rest can be satisfied. How many rows are enough?</>,
     answer: r`1{,}048{,}576,\ \ 32`, verify: "1048576, 32",
     solution: (
-      <>
-        <MathBlock>{r`2^{20} = 1{,}048{,}576, \qquad 2^5 = 32.`}</MathBlock>
-        <p><strong>Check:</strong> why must the rest be satisfiable? If it contradicted itself, no world would be left at all, and everything would follow. Otherwise it only multiplies every row by the same number of possibilities.</p>
-      </>
+      <Solve
+        idea={<>Each letter doubles the number of rows. If some sentences have nothing to do with your question, not even over other sentences, you can leave them out, as long as they don’t contradict themselves.</>}
+        steps={[
+          { do: <>Each letter can be true or false. With 20 letters, that’s</>, math: r`2^{20} = 1048576` },
+          { do: <>The other letters make no difference. So 5 are enough.</>, math: r`2^5 = 32` },
+        ]}
+        check={<>Why must the rest be satisfiable? If it contradicted itself, no world would be left at all, and everything would follow. Otherwise it only multiplies each of your 32 rows by the same number of possibilities, and that doesn’t change any answer.</>}
+      />
     ),
   },
   {
@@ -133,11 +192,14 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>You know the five sentences <Fo>{"P"}</Fo>, <Fo>{"P -> Q"}</Fo>, <Fo>{"Q -> R"}</Fo>, <Fo>{"S"}</Fo> and <Fo>{"R | S"}</Fo>. How many of them do you need at least, so that <Fo>{"R"}</Fo> follows from those alone? And so that <Fo>{"R | S"}</Fo> follows, without using this sentence itself?</>,
     answer: r`3,\ \ 1`, verify: "3, 1",
     solution: (
-      <>
-        <p>For <M>R</M>: <M>P</M> gives <M>Q</M>, and <M>Q</M> gives <M>R</M>. Leave out any of the three, and there&rsquo;s a world without <M>R</M>.</p>
-        <p>For <Fo>{"R | S"}</Fo>, the sentence <M>S</M> alone is enough.</p>
-        <p><strong>Check:</strong> so <Fo>{"R | S"}</Fo> was superfluous among the five. You could take it out and lose nothing.</p>
-      </>
+      <Solve
+        idea={<>To show that a sentence is needed, leave it out and look for a world in which the others are true and the conclusion is false. To show that some are enough, walk the chain.</>}
+        steps={[
+          { do: <>For <M>{r`R`}</M>: <M>{r`P`}</M> gives <M>{r`Q`}</M>, and <M>{r`Q`}</M> gives <M>{r`R`}</M>. Three sentences: <Fo>{"P"}</Fo>, <Fo>{"P -> Q"}</Fo> and <Fo>{"Q -> R"}</Fo>.</>, math: r`3`, why: <>Without <Fo>{"P"}</Fo>, all three letters could be false. Without <Fo>{"P -> Q"}</Fo>, <M>{r`P`}</M> could be alone. Without <Fo>{"Q -> R"}</Fo>, <M>{r`R`}</M> could be missing.</> },
+          { do: <>For <Fo>{"R | S"}</Fo>: the sentence <Fo>{"S"}</Fo> alone is enough.</>, math: r`1` },
+        ]}
+        check={<>So the fifth sentence, <Fo>{"R | S"}</Fo>, was superfluous: it follows from <Fo>{"S"}</Fo>. You could take it out of the knowledge base and lose nothing.</>}
+      />
     ),
   },
   {
@@ -146,11 +208,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     options: opts(<>If <M>a</M> has fewer models than <M>b</M>, then <M>b</M> follows from <M>a</M>.</>, <>If <M>b</M> follows from <M>a</M>, then <M>a</M> has at most as many models as <M>b</M>.</>, <>If <M>b</M> follows from <M>a</M>, and <M>c</M> from <M>b</M>, then <M>c</M> follows from <M>a</M>.</>, <>If <M>b</M> follows from <M>a</M>, then <M>{r`\neg a`}</M> follows from <M>{r`\neg b`}</M>.</>),
     verify: "B, C, D",
     solution: (
-      <>
-        <p>&ldquo;<M>b</M> follows from <M>a</M>&rdquo; means that the models of <M>a</M> lie inside those of <M>b</M>. B and C are then clear. D: whoever is outside the large set is outside the small one too.</p>
-        <p><strong>A</strong> only compares sizes. <Fo>{"P & Q"}</Fo> has one model and <Fo>{"~P"}</Fo> two, and nothing follows.</p>
-        <p><strong>Check:</strong> a stronger sentence has fewer models. The strongest of all, a contradiction, has none.</p>
-      </>
+      <Solve
+        idea={<>The <strong>models</strong> of a sentence are the rows in which it’s true. “<M>{r`b`}</M> follows from <M>{r`a`}</M>” means that the models of <M>{r`a`}</M> lie <strong>inside</strong> those of <M>{r`b`}</M>. So think of a small circle in a large one.</>}
+        choices={[
+          <>That only compares sizes. <Fo>{"P & Q"}</Fo> has one model and <Fo>{"~P"}</Fo> has two, but the one doesn’t lie inside the two.</>,
+          <>“b follows from a” means that every model of a is also a model of b. So the models of a lie inside those of b, and there can’t be more of them.</>,
+          <>The models of a lie inside those of b, and the models of b inside those of c. So the models of a lie inside those of c.</>,
+          <>Whoever is outside the large circle is outside the small one too.</>,
+        ]}
+        right="B, C, D"
+        check={<>So a <strong>stronger</strong> sentence has <strong>fewer</strong> models. The strongest of all, a contradiction, has none, and everything follows from it. The weakest, a tautology, has all.</>}
+      />
     ),
   },
   {
@@ -158,10 +226,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     statement: <>A game with hidden mines. A number tells you how many of the neighbouring fields hold one. One number is a 1, and its hidden neighbours are A and B. Another one is a 1 too, and its hidden neighbours are A, B and C. How many arrangements of mines in A, B and C are possible? And is there a mine in C? (1 for certainly yes, 0 for certainly no, 2 for unknown.)</>,
     answer: r`2,\ \ 0`, verify: "2, 0",
     solution: (
-      <>
-        <p>By the first number, exactly one of A and B holds a mine. That already makes up the 1 of the second number, so C is safe. The mine is in A or in B: two arrangements.</p>
-        <p><strong>Check:</strong> you can&rsquo;t say where the mine is, and still you know something for certain about C. That&rsquo;s what &ldquo;true in all worlds left&rdquo; is good for.</p>
-      </>
+      <Solve
+        idea={<>Each number is a sentence about mines: “exactly one of these fields holds a mine”. Use the smaller group first, and then see what it says about the larger one.</>}
+        steps={[
+          { do: <>First number: exactly one of A and B holds a mine.</> },
+          { do: <>Second number: exactly one of A, B and C does. That one is already used up by A or B. So C is safe.</>, why: <><RowTable cols="A B C" rows="1 0 0 | 0 1 0" /><MathBlock tight>{r`2 \text{ arrangements}`}</MathBlock></> },
+          { do: <>C holds no mine in either.</>, math: r`0` },
+        ]}
+        check={<>You can’t say where the mine <strong>is</strong>, and still you know something for certain about C. That’s what “true in all worlds left” is good for. In the real game you’d click on C next.</>}
+      />
     ),
   },
   {
@@ -171,10 +244,14 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     answer: r`1,\ \ 256`, verify: "1, 256",
     technique: "each world left fixes one row",
     solution: (
-      <>
-        <p>If you know nothing, all 8 worlds are left. A sentence follows only if it&rsquo;s true in all of them, and there&rsquo;s a single such table: the tautology. From a contradiction, no row is fixed, so all <M>{r`2^8 = 256`}</M> tables follow.</p>
-        <p><strong>Check:</strong> in between: with <M>w</M> worlds left, <M>{r`2^{8 - w}`}</M> sentences follow. The less is possible, the more you know.</p>
-      </>
+      <Solve
+        idea={<>Think of a sentence as its truth table: 8 entries, each true or false. It follows if it’s true in all worlds that are left. The entries for the other worlds are free.</>}
+        steps={[
+          { do: <>Knowing nothing: all 8 worlds are left. All 8 entries must be true.</>, math: r`1 \text{ table (the tautology)}` },
+          { do: <>A contradiction: no world is left, so no entry is fixed.</>, math: r`2^8 = 256` },
+        ]}
+        check={<>In between: with <M>{r`w`}</M> worlds left, <M>{r`2^{8 - w}`}</M> sentences follow. With one world left, that’s <M>{r`2^7 = 128`}</M>, half of all: for every sentence, either it or its negation follows. The less is possible, the more you know.</>}
+      />
     ),
   },
   {
@@ -184,11 +261,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     answer: r`3,\ \ 2`, verify: "3, 2",
     technique: "two opposite sentences use up the one true one",
     solution: (
-      <>
-        <p>Either Ana or Ben is right, whatever happened. That&rsquo;s the one true sentence. So Cleo&rsquo;s is false, and it was Cleo.</p>
-        <p>If it had been Ana: hers would be false, and the other two true.</p>
-        <p><strong>Check:</strong> try all three. It was Ana: 2 true ones. Ben: the first and the third, 2. Cleo: only the second, 1.</p>
-      </>
+      <Solve
+        idea={<>Look for two sentences that contradict each other: exactly one of them is true, whatever happened. “It was Ben” (Ana) and “It wasn’t me” (Ben) are such a pair.</>}
+        steps={[
+          { do: <>One of Ana and Ben is right. Exactly one of the three sentences is true, so that’s the one. So Cleo’s sentence is false.</> },
+          { do: <>Cleo says “It wasn’t me”. False. So it was Cleo.</>, math: r`3` },
+          { do: <>If it had been Ana: her sentence is false, and the other two are true.</>, math: r`2` },
+        ]}
+        check={<>Try all three. Ana did it: Ben and Cleo speak the truth, 2 true. Ben did it: Ana and Cleo do, 2 true. Cleo did it: only Ben does, 1 true. That fits.</>}
+      />
     ),
   },
   {
@@ -199,11 +280,17 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     verify: "A, C, D",
     technique: "one world is enough to say no",
     solution: (
-      <>
-        <p>A: if <M>a</M> followed, so would <M>b</M>. C: the arrow does it. D: the same arrow, read backwards.</p>
-        <p><strong>B</strong>: take <M>K</M> to be just <Fo>{"P -> Q"}</Fo>, with <M>P</M> for <M>a</M> and <M>Q</M> for <M>b</M>. The world with both true is still possible, so <Fo>{"~P"}</Fo> doesn&rsquo;t follow.</p>
-        <p><strong>Check:</strong> C is worth remembering in the other direction too: to prove an arrow, assume its left side, and derive the right one.</p>
-      </>
+      <Solve
+        idea={<>You know that <M>{r`a \to b`}</M> is true in every world left, and that <M>{r`b`}</M> is <strong>not</strong> true in all of them. So there’s a world with <M>{r`b`}</M> false, and by the arrow, <M>{r`a`}</M> is false there too.</>}
+        choices={[
+          <>Take a world in which K holds and <M>{r`b`}</M> is false. By the arrow, <M>{r`a`}</M> is false there too. One such world is enough: <M>{r`a`}</M> doesn’t follow.</>,
+          <>Not certain. Know only <Fo>{"P -> Q"}</Fo>: the world with both true is still possible, so <Fo>{"~P"}</Fo> doesn’t follow.</>,
+          <>If you learn <M>{r`a`}</M>, only the worlds with <M>{r`a`}</M> true are left. In each of them the arrow gives <M>{r`b`}</M>. So <M>{r`b`}</M> follows.</>,
+          <>If <M>{r`b`}</M> is false, <M>{r`a`}</M> can’t be true, because the arrow would then make <M>{r`b`}</M> true. So <M>{r`\neg a`}</M> follows. That’s the arrow read backwards.</>,
+        ]}
+        right="A, C, D"
+        check={<>C is worth remembering in the other direction too. To prove an arrow, <strong>assume</strong> its left side, and derive the right one. That’s how nearly all proofs of “if, then” begin.</>}
+      />
     ),
   },
   {
@@ -213,10 +300,15 @@ export const ENTAILMENT_PROBLEMS: Problem[] = [
     answer: r`4,\ \ 5`, verify: "4, 5",
     technique: "an answer halves at best",
     solution: (
-      <>
-        <p>12, 6, 3, 2, 1: four questions. Three can only tell apart <M>{r`2^3 = 8`}</M> worlds. From 32 it takes exactly 5.</p>
-        <p><strong>Check:</strong> <M>{r`\log_2 12 \approx 3.6`}</M>, rounded up. So your knowledge was worth about 1.4 questions. That&rsquo;s the same way of counting as with entropy.</p>
-      </>
+      <Solve
+        idea={<>A yes-or-no question splits the worlds into two groups. The best question splits them <strong>in half</strong>, because in the worst case you’re left with the larger group. So count how often you have to halve until one is left.</>}
+        steps={[
+          { do: <>The best question halves what’s left each time. From 12 worlds, rounding up:</>, math: r`12 \to 6 \to 3 \to 2 \to 1 \quad\Rightarrow\quad 4` },
+          { do: <>Why not 3? Three answers can tell apart at most</>, math: r`2^3 = 8 \text{ worlds}` },
+          { do: <>32 is a power of 2, so it can be halved evenly.</>, math: r`2^5 = 32 \quad\Rightarrow\quad 5` },
+        ]}
+        check={<>In numbers: <M>{r`\log_2 12 \approx 3.6`}</M>, rounded up to 4, and <M>{r`\log_2 32 = 5`}</M>. So what you knew was worth about 1.4 questions. That’s the same way of counting as with entropy.</>}
+      />
     ),
   },
 ];

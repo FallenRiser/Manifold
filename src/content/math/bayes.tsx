@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -13,10 +14,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       red, what is the chance it came from box 1?</>,
     answer: r`0.4167,\ \ 0.6`, verify: "0.4167, 0.6",
     solution: (
-      <>
-        <MathBlock>{r`\begin{gathered} P(\text{red}) = \tfrac13\cdot\tfrac34 + \tfrac23\cdot\tfrac14 = \tfrac14 + \tfrac16 = \tfrac5{12} = 0.4167, \\ P(\text{box 1} \mid \text{red}) = \frac{1/4}{5/12} = 0.6. \end{gathered}`}</MathBlock>
-        <p><strong>Check:</strong> red is evidence for box 1, so its chance should rise from <M>{r`1/3`}</M>. It does.</p>
-      </>
+      <Solve
+        idea={<>You see a result (red) and ask for its cause (which box). First go <strong>forwards</strong>: list every way to get red, and work out the chance of each. Add them, and you have the chance of red. Then look <strong>backwards</strong>: which share of the red comes from box 1? That’s Bayes’ rule.</>}
+        steps={[
+          { do: <>Red from box 1: choose it, then draw one of 3 reds among 4 balls.</>, math: r`\frac13 \cdot \frac34 = \frac14` },
+          { do: <>Red from box 2, in the same way.</>, math: r`\frac23 \cdot \frac14 = \frac16` },
+          { do: <>The ball is red in either of these cases. So add them.</>, math: r`\frac14 + \frac16 = \frac{5}{12} \approx 0.4167` },
+          { do: <>The share that comes from box 1.</>, math: r`\frac14 : \frac{5}{12} = \frac{12}{20} = 0.6` },
+        ]}
+        check={<>Imagine 12 draws. 4 use box 1, and 3 of them are red. 8 use box 2, and 2 of them are red. Of the 5 reds, 3 come from box 1: 0.6. And it makes sense that the chance rose from <M>{r`\tfrac13`}</M>, because box 1 has more red.</>}
+      />
     ),
   },
   {
@@ -25,10 +32,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       effect still appears 20% of the time. Find <M>{r`P(E)`}</M> and <M>{r`P(C \mid E)`}</M>, the second to four places.</>,
     answer: r`0.38,\ \ 0.6316`, verify: "0.38, 0.6316",
     solution: (
-      <>
-        <MathBlock>{r`P(E) = 0.3 \times 0.8 + 0.7 \times 0.2 = 0.38, \qquad P(C \mid E) = \frac{0.24}{0.38} = 0.6316.`}</MathBlock>
-        <p><strong>Check:</strong> of 100 cases, 24 show the effect with the cause and 14 without it. 24 out of 38.</p>
-      </>
+      <Solve
+        idea={<>The effect can appear with the cause or without it. Work out both ways and add them for <M>{r`P(E)`}</M>. Then <M>{r`P(C \mid E)`}</M> is the share of the first way in the total. Don’t confuse it with <M>{r`P(E \mid C) = 0.8`}</M>, which looks in the other direction.</>}
+        steps={[
+          { do: <>The cause is there, and the effect follows.</>, math: r`0.3 \cdot 0.8 = 0.24` },
+          { do: <>The cause isn’t there, and the effect appears all the same.</>, math: r`0.7 \cdot 0.2 = 0.14` },
+          { do: <>Add the two ways to get the effect.</>, math: r`P(E) = 0.24 + 0.14 = 0.38` },
+          { do: <>Which share of all effects comes with the cause? Divide.</>, math: r`P(C \mid E) = \frac{0.24}{0.38} \approx 0.6316` },
+        ]}
+        check={<>Take 100 cases. 30 have the cause, and 24 of those show the effect. 70 don’t, and 14 of those show it anyway. So 38 show it, and 24 of the 38 have the cause.</>}
+      />
     ),
   },
   {
@@ -37,12 +50,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       it doesn&rsquo;t. Today it says <em>no rain</em>. What is the chance that it rains? Give four decimal places.</>,
     answer: r`0.0345`, verify: "0.0345",
     solution: (
-      <>
-        <p>The evidence is &ldquo;no rain predicted&rdquo;, so use the chances of <em>that</em>: 10% on wet days, 70% on dry
-          ones.</p>
-        <MathBlock>{r`\frac{0.2 \times 0.1}{0.2 \times 0.1 + 0.8 \times 0.7} = \frac{0.02}{0.58} = 0.0345.`}</MathBlock>
-        <p><strong>Check:</strong> of 100 days, 2 are wet and missed, 56 are dry and called right.</p>
-      </>
+      <Solve
+        idea={<>The evidence today is “<strong>no</strong> rain predicted”. So you need the chances of that, not of a prediction of rain. They’re the opposites: on a rainy day the app misses it 10% of the time, and on a dry day it’s right 70% of the time.</>}
+        steps={[
+          { do: <>Rainy, and the app says no rain.</>, math: r`0.2 \cdot 0.1 = 0.02` },
+          { do: <>Dry, and the app says no rain.</>, math: r`0.8 \cdot 0.7 = 0.56` },
+          { do: <>Add up all days on which the app says “no rain”.</>, math: r`0.02 + 0.56 = 0.58` },
+          { do: <>Which share of them is rainy after all?</>, math: r`\frac{0.02}{0.58} \approx 0.0345` },
+        ]}
+        check={<>Take 100 days: 2 are rainy and missed, 56 are dry and called right. So 2 out of 58. The chance fell from 20% to about 3.4%, as it should after good news.</>}
+      />
     ),
   },
   {
@@ -52,14 +69,17 @@ export const BAYES_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`P(\text{fraud})`}</M> and <M>{r`P(\text{flag} \mid \text{not fraud})`}</M></>, <><M>{r`P(\text{fraud})`}</M> and <M>{r`P(\text{flag})`}</M></>, <><M>{r`P(\text{flag} \mid \text{not fraud})`}</M> only</>, <><M>{r`P(\text{fraud and flag})`}</M> and <M>{r`P(\text{flag})`}</M></>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>You need the top, <M>{r`P(\text{fraud and flag})`}</M>, and the bottom, <M>{r`P(\text{flag})`}</M>. D gives both. B gives
-          the bottom, and the top is <M>{r`P(\text{fraud}) \times 0.95`}</M>. A gives the top the same way and builds the bottom
-          from both groups.</p>
-        <p><strong>C isn&rsquo;t enough:</strong> with no idea how common fraud is, the answer could be almost anything.</p>
-        <p><strong>Check:</strong> take a false-flag rate of 5%. If half of cases are fraud the answer is 0.95. If one in a
-          thousand is, it&rsquo;s 0.019.</p>
-      </>
+      <Solve
+        idea={<><M>{r`P(\text{fraud} \mid \text{flag})`}</M> is a fraction: <M>{r`P(\text{fraud and flag})`}</M> on top and <M>{r`P(\text{flag})`}</M> below. So for each choice, ask whether you can build both.</>}
+        choices={[
+          <>The top is <M>{r`P(\text{fraud}) \cdot 0.95`}</M>. For the bottom, add the false flags: <M>{r`P(\text{not fraud}) \cdot P(\text{flag} \mid \text{not fraud})`}</M>. Everything is there.</>,
+          <>The bottom is given, and the top is <M>{r`P(\text{fraud}) \cdot 0.95`}</M>.</>,
+          <>You don’t know how common fraud is. Without that there’s neither a top nor a bottom.</>,
+          <>Both parts of the fraction are given directly. So divide one by the other. You don’t even need the 95%.</>,
+        ]}
+        right="A, B, D"
+        check={<>See how much C leaves open. With a false flag rate of 5%: if half of all cases are fraud, the answer is <M>{r`\tfrac{0.475}{0.475 + 0.025} = 0.95`}</M>. If one in a thousand is, it’s <M>{r`\tfrac{0.00095}{0.00095 + 0.04995} = 0.019`}</M>. The same test, and completely different answers.</>}
+      />
     ),
   },
   {
@@ -68,11 +88,15 @@ export const BAYES_PROBLEMS: Problem[] = [
       it&rsquo;s absent. What are the odds now, as a single number? What is the probability?</>,
     answer: r`1.5,\ \ 0.6`, verify: "1.5, 0.6",
     solution: (
-      <>
-        <MathBlock>{r`\frac14 \times 6 = 1.5, \qquad \frac{1.5}{1 + 1.5} = 0.6.`}</MathBlock>
-        <p><strong>Check:</strong> start from <M>{r`P = 0.2`}</M> and likelihoods 0.6 and 0.1:{" "}
-          <M>{r`0.12/(0.12 + 0.08) = 0.6`}</M>.</p>
-      </>
+      <Solve
+        idea={<><strong>Odds</strong> compare “yes” with “no”: odds of 1 to 4 mean 1 case with the cause for every 4 without. The nice thing: new evidence simply <strong>multiplies</strong> the odds, by the factor that says how much more likely it is with the cause. At the end turn the odds back into a probability.</>}
+        steps={[
+          { do: <>Write the odds of 1 to 4 as one number.</>, math: r`\frac14 = 0.25` },
+          { do: <>Evidence multiplies the odds by its factor.</>, math: r`0.25 \cdot 6 = 1.5` },
+          { do: <>1.5 to 1 means 1.5 cases out of 2.5.</>, math: r`\frac{1.5}{1 + 1.5} = 0.6` },
+        ]}
+        check={<>Do it with probabilities. Odds 1 to 4 are a chance of <M>{r`\tfrac15 = 0.2`}</M>. Take evidence with the chances 0.6 with the cause and 0.1 without, a factor of 6. Then <M>{r`\tfrac{0.2 \cdot 0.6}{0.2 \cdot 0.6 + 0.8 \cdot 0.1} = \tfrac{0.12}{0.2} = 0.6`}</M>.</>}
+      />
     ),
   },
   {
@@ -82,11 +106,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       it&rsquo;s spam? Give four decimal places.</>,
     answer: r`0.8333`, verify: "0.8333",
     solution: (
-      <>
-        <MathBlock>{r`\begin{aligned} \text{spam:}&\quad 0.4 \times 0.5 \times 0.3 = 0.06 \\ \text{not:}&\quad 0.6 \times 0.1 \times 0.2 = 0.012 \end{aligned} \qquad \frac{0.06}{0.072} = 0.8333.`}</MathBlock>
-        <p><strong>Check:</strong> in odds, <M>{r`\frac46 \times 5 \times 1.5 = 5`}</M>, and 5 to 1 is <M>{r`5/6`}</M>.</p>
-        <p>This is a naive Bayes classifier, worked by hand.</p>
-      </>
+      <Solve
+        idea={<>Two groups, spam and not spam. For each, multiply three things: how common the group is, the chance of “free” in it, and the chance of “offer” in it. (Multiplying the two words is allowed because they’re independent <strong>within</strong> each group.) Then take the share of spam. That’s what a naive Bayes classifier does.</>}
+        steps={[
+          { do: <>Spam, and both words in it. Inside the group they’re independent, so multiply.</>, math: r`0.4 \cdot 0.5 \cdot 0.3 = 0.06` },
+          { do: <>Not spam, with both words.</>, math: r`0.6 \cdot 0.1 \cdot 0.2 = 0.012` },
+          { do: <>All messages with both words.</>, math: r`0.06 + 0.012 = 0.072` },
+          { do: <>Divide the spam part by the whole.</>, math: r`\frac{0.06}{0.072} \approx 0.8333` },
+        ]}
+        check={<>With odds it’s quicker: start with 4 to 6. “Free” is 5 times as likely in spam, “offer” 1.5 times. <M>{r`\tfrac46 \cdot 5 \cdot 1.5 = 5`}</M>. Odds of 5 to 1 are <M>{r`\tfrac56 = 0.8333`}</M>.</>}
+      />
     ),
   },
   {
@@ -96,12 +125,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       does it? Give four decimal places.</>,
     answer: r`0.9526`, verify: "0.9526",
     solution: (
-      <>
-        <p>The answer reaches 50% when false positives are no more common than true ones:</p>
-        <MathBlock>{r`0.95\,(1 - s) \le 0.05 \times 0.9 = 0.045 \;\Rightarrow\; s \ge 1 - \frac{0.045}{0.95} = 0.9526.`}</MathBlock>
-        <p><strong>Check:</strong> of 1,000 people, 45 are true positives. The 950 healthy ones may give at most 45 false alarms, a
-          rate of 4.74%.</p>
-      </>
+      <Solve
+        idea={<>“A positive result means at least 50%” says: among the positives, the sick must be at least as many as the healthy. So compare two numbers: true positives and false positives. The specificity <M>{r`s`}</M> controls the false ones, since a share of <M>{r`1 - s`}</M> of the healthy is flagged by mistake.</>}
+        steps={[
+          { do: <>Of 100 people 5 are sick, and 90% of them are found.</>, math: r`0.05 \cdot 0.9 = 0.045` },
+          { do: <>95 are healthy. With the specificity <M>{r`s`}</M>, the share <M>{r`1 - s`}</M> of them gets a false alarm.</>, math: r`0.95 \cdot (1 - s)` },
+          { do: <>They mustn’t be more than the true ones.</>, math: r`0.95(1 - s) \le 0.045 \quad\Rightarrow\quad 1 - s \le \frac{0.045}{0.95} \approx 0.04737` },
+          { do: <>Solve for the specificity. So</>, math: r`s \ge 1 - 0.04737 \approx 0.9526` },
+        ]}
+        check={<>Take 1000 people: 50 are sick and 45 of them are found. 950 are healthy, and 4.74% of them is 45. So there are 45 right and 45 wrong positives: exactly 50%. If a disease is rare, the test must almost never be wrong about the healthy.</>}
+      />
     ),
   },
   {
@@ -110,13 +143,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       the chance you hold the two-headed coin? What is the chance the next flip is heads? Give four decimal places.</>,
     answer: r`0.4706,\ \ 0.7353`, verify: "0.4706, 0.7353",
     solution: (
-      <>
-        <MathBlock>{r`\frac{0.1 \times 1}{0.1 \times 1 + 0.9 \times \frac18} = \frac{0.1}{0.2125} = 0.4706.`}</MathBlock>
-        <p>For the next flip, split on which coin it is, using the <em>new</em> chances:</p>
-        <MathBlock>{r`0.4706 \times 1 + 0.5294 \times 0.5 = 0.7353.`}</MathBlock>
-        <p><strong>Check:</strong> directly, <M>{r`\frac{0.1 + 0.9/16}{0.1 + 0.9/8} = \frac{0.15625}{0.2125} = 0.7353`}</M>, four
-          heads over three heads.</p>
-      </>
+      <Solve
+        idea={<>First update your belief about the coin with the three heads. Then predict the next flip with the <strong>new</strong> belief: it’s a mix of the two coins, weighted by how likely each is now.</>}
+        steps={[
+          { do: <>The two-headed coin is drawn with chance 0.1 and always gives three heads.</>, math: r`0.1 \cdot 1 = 0.1` },
+          { do: <>A fair coin is drawn with 0.9 and gives three heads with <M>{r`\tfrac18`}</M>.</>, math: r`0.9 \cdot \frac18 = 0.1125` },
+          { do: <>The share of the two-headed coin.</>, math: r`\frac{0.1}{0.1 + 0.1125} = \frac{0.1}{0.2125} \approx 0.4706` },
+          { do: <>The next flip: heads for certain with that coin, half the time with a fair one.</>, math: r`0.4706 \cdot 1 + 0.5294 \cdot 0.5 = 0.7353` },
+        ]}
+        check={<>Another route: “four heads in a row” divided by “three heads in a row”. <M>{r`\tfrac{0.1 + 0.9/16}{0.1 + 0.9/8} = \tfrac{0.15625}{0.2125} = 0.7353`}</M>.</>}
+      />
     ),
   },
   {
@@ -126,13 +162,17 @@ export const BAYES_PROBLEMS: Problem[] = [
     options: opts(<>A positive result now means a higher chance of being sick.</>, <>A negative result now means a lower chance of being healthy.</>, <>The test catches a larger share of the sick.</>, <>A larger share of all tests come back positive.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><strong>A and B:</strong> a higher prior pushes every posterior toward &ldquo;sick&rdquo;. <strong>D:</strong> positives make
-          up <M>{r`0.9p + 0.1(1-p) = 0.1 + 0.8p`}</M>, which grows with <M>p</M>.</p>
-        <p><strong>C is false:</strong> that share is the 90% you were told stays fixed. It describes the test, not the
-          population.</p>
-        <p><strong>Check:</strong> at 1% prevalence a positive means 8.3%. At 50% it means 90%.</p>
-      </>
+      <Solve
+        idea={<>Keep apart what belongs to the <strong>test</strong> and what belongs to the <strong>population</strong>. “Catches 90% of the sick” is a property of the test, and it stays. How many people are sick is a property of the population, and that’s what changes. Every chance that looks from the result back to the person changes with it.</>}
+        choices={[
+          <>More of the positives are now really sick, because there are more sick people to begin with.</>,
+          <>More of the negatives are missed cases, for the same reason.</>,
+          <>The test catches 90% of the sick, and that rate was fixed. It’s a property of the test and doesn’t depend on how many people are sick.</>,
+          <>The positives are <M>{r`0.9p + 0.1(1 - p) = 0.1 + 0.8p`}</M>. That grows with <M>{r`p`}</M>.</>,
+        ]}
+        right="A, B, D"
+        check={<>Put in numbers. With 1% sick, a positive result means <M>{r`\tfrac{0.009}{0.009 + 0.099} = 0.083`}</M>. With 50% sick it means <M>{r`\tfrac{0.45}{0.45 + 0.05} = 0.9`}</M>. The test didn’t change at all.</>}
+      />
     ),
   },
   {
@@ -141,11 +181,16 @@ export const BAYES_PROBLEMS: Problem[] = [
       Which class is more probable, 1 or 2? If you predict that class, what is the chance you&rsquo;re wrong?</>,
     answer: r`2,\ \ 0.4375`, verify: "2, 0.4375",
     solution: (
-      <>
-        <MathBlock>{r`0.7 \times 0.2 = 0.14, \qquad 0.3 \times 0.6 = 0.18.`}</MathBlock>
-        <p>Class 2 has the bigger product. You&rsquo;re wrong when it was class 1: <M>{r`0.14/0.32 = 0.4375`}</M>.</p>
-        <p><strong>Check:</strong> with two classes, the best choice is never wrong more than half the time.</p>
-      </>
+      <Solve
+        idea={<>For each class multiply “how common is it” (the prior) by “how well does this point fit it” (the likelihood). The larger product wins. The chance of being wrong is then the share of the class you did <strong>not</strong> choose.</>}
+        steps={[
+          { do: <>For each class, multiply its share by the likelihood of <M>{r`x`}</M>. Class 1:</>, math: r`0.7 \cdot 0.2 = 0.14` },
+          { do: <>Class 2:</>, math: r`0.3 \cdot 0.6 = 0.18` },
+          { do: <>The larger one is class 2, although class 1 is more common.</>, math: r`2` },
+          { do: <>You’re wrong if it was class 1 after all.</>, math: r`\frac{0.14}{0.14 + 0.18} = \frac{0.14}{0.32} = 0.4375` },
+        ]}
+        check={<>The chance of being right is <M>{r`\tfrac{0.18}{0.32} = 0.5625`}</M>, and the two add up to 1. With two classes, the better choice is never wrong more than half of the time. If it were, you’d choose the other one.</>}
+      />
     ),
   },
   {
@@ -157,14 +202,17 @@ export const BAYES_PROBLEMS: Problem[] = [
     answer: r`\tfrac23,\ \ \tfrac12`, verify: "2/3, 1/2",
     technique: "the evidence includes how it was produced: put the host's rule into the likelihood",
     solution: (
-      <>
-        <p><strong>Host who knows.</strong> An empty door appears for certain, wherever the prize is, so it says nothing about
-          door 1. It stays at <M>{r`1/3`}</M>, and the other closed door has <M>{r`2/3`}</M>.</p>
-        <p><strong>Host who guesses.</strong> If you&rsquo;re right (<M>{r`1/3`}</M>) an empty door is certain. If you&rsquo;re wrong
-          (<M>{r`2/3`}</M>) it appears half the time. Those weigh <M>{r`1/3`}</M> and <M>{r`1/3`}</M>, so it&rsquo;s even.</p>
-        <p><strong>Check:</strong> with the guessing host, a third of games end with the prize revealed. Those games were the ones
-          where swapping would have won.</p>
-      </>
+      <Solve
+        idea={<>Ask what the open door <strong>tells</strong> you. A host who knows will always show an empty door, whatever you picked. So seeing one is no news about your door. A host who guesses might have shown the prize. That he didn’t is news, and it speaks a little for your door.</>}
+        steps={[
+          { do: <>Your door has the prize with chance <M>{r`\tfrac13`}</M>. The host who knows can’t change that.</>, math: r`P(\text{your door}) = \frac13` },
+          { do: <>One other door is still closed. It has the rest.</>, math: r`1 - \frac13 = \frac23` },
+          { do: <>Now the host who guesses. If you’re right (<M>{r`\tfrac13`}</M>), he shows an empty door for certain.</>, math: r`\frac13 \cdot 1 = \frac13` },
+          { do: <>If you’re wrong (<M>{r`\tfrac23`}</M>), one of his two doors has the prize, so he shows an empty one half of the time.</>, math: r`\frac23 \cdot \frac12 = \frac13` },
+          { do: <>Both cases weigh the same, so swapping wins with</>, math: r`\frac13 : \left(\frac13 + \frac13\right) = \frac12` },
+        ]}
+        check={<>Play 300 games with each host. Host who knows: you’re right in 100, so swapping wins the other 200. Host who guesses: in 100 games he shows the prize, and those games are over. Of the 200 left, you were right in 100 and wrong in 100.</>}
+      />
     ),
   },
   {
@@ -175,13 +223,15 @@ export const BAYES_PROBLEMS: Problem[] = [
     answer: r`\tfrac23`, verify: "2/3",
     technique: "count equally likely cases after labelling, then remove the ones the evidence rules out",
     solution: (
-      <>
-        <p>Two worlds, two draws each, four equal cases. If the hidden counter was white, both draws are white, and white remains both
-          times. If it was black, one draw is white, and black remains.</p>
-        <p>Three cases show white, and in two of them the one left is white.</p>
-        <p><strong>Check:</strong> by the rule,{" "}
-          <M>{r`\frac{\frac12 \cdot 1}{\frac12 \cdot 1 + \frac12\cdot\frac12} = \frac23`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The tempting answer is <M>{r`\tfrac12`}</M>, because nothing seems to have happened. But the draw is evidence: if both counters are white, you’re <strong>sure</strong> to draw a white one. If the hidden one is black, you draw white only half of the time. So list all equally likely cases.</>}
+        steps={[
+          { do: <>Hidden counter white (chance <M>{r`\tfrac12`}</M>): the bag holds two whites, and you draw white for certain.</>, math: r`\frac12 \cdot 1 = \frac12` },
+          { do: <>Hidden counter black: the bag holds one white and one black.</>, math: r`\frac12 \cdot \frac12 = \frac14` },
+          { do: <>After a white draw, the counter left is white only in the first case.</>, math: r`\frac12 : \left(\frac12 + \frac14\right) = \frac23` },
+        ]}
+        check={<>Count four equal cases: (white 1 drawn, white 2 left), (white 2 drawn, white 1 left), (white drawn, black left), (black drawn, white left). The last one doesn’t fit. Of the three others, two leave a white counter.</>}
+      />
     ),
   },
   {
@@ -192,13 +242,15 @@ export const BAYES_PROBLEMS: Problem[] = [
     answer: r`0.756`, verify: "0.756",
     technique: "track the difference: each relay multiplies it by 0.9 − 0.1",
     solution: (
-      <>
-        <p>After one relay, unchanged minus changed is <M>{r`0.9 - 0.1 = 0.8`}</M>. Every relay multiplies that by 0.8, so after three
-          it&rsquo;s <M>{r`0.512`}</M>. The two chances add to 1 and differ by 0.512:</p>
-        <MathBlock>{r`P(\text{unchanged}) = \frac{1 + 0.8^3}{2} = 0.756.`}</MathBlock>
-        <p>Both bits were equally likely, so this is also the chance that a 1 was sent.</p>
-        <p><strong>Check:</strong> no flips or exactly two: <M>{r`0.729 + 3 \times 0.01 \times 0.9 = 0.756`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The bit arrives right if it was flipped an <strong>even</strong> number of times: 0 or 2. Flipped twice means back to the start. So add the chances of these two cases. And because 0 and 1 were equally likely to be sent, the chance that a 1 was sent is just the chance that the bit arrived as it was.</>}
+        steps={[
+          { do: <>The bit arrives unchanged if no relay flips it.</>, math: r`0.9^3 = 0.729` },
+          { do: <>Exactly two flips. There are 3 ways to choose the relay that doesn’t flip.</>, math: r`3 \cdot 0.1 \cdot 0.1 \cdot 0.9 = 0.027` },
+          { do: <>Two flips cancel. So both cases bring the bit through. Add them.</>, math: r`0.729 + 0.027 = 0.756` },
+        ]}
+        check={<>There’s a quick way for long chains. “Unchanged minus changed” is <M>{r`0.9 - 0.1 = 0.8`}</M> after one relay, and every relay multiplies it by 0.8. After three it’s <M>{r`0.8^3 = 0.512`}</M>. The two chances add up to 1 and differ by 0.512, so the larger is <M>{r`\tfrac{1 + 0.512}{2} = 0.756`}</M>.</>}
+      />
     ),
   },
   {
@@ -210,13 +262,17 @@ export const BAYES_PROBLEMS: Problem[] = [
     answer: r`0.0570,\ \ 12`, verify: "0.0570, 12",
     technique: "work in odds: each repeat of the evidence multiplies by the same factor",
     solution: (
-      <>
-        <MathBlock>{r`\text{odds of bad} = \frac19 \times \left(\frac{0.8}{0.98}\right)^3 = 0.0604 \;\Rightarrow\; P = \frac{0.0604}{1.0604} = 0.0570.`}</MathBlock>
-        <p>Below 1% means odds below <M>{r`1/99`}</M>, so you need <M>{r`(0.8163)^n < 9/99 = 0.0909`}</M>:</p>
-        <MathBlock>{r`n > \frac{\ln 0.0909}{\ln 0.8163} = 11.8 \;\Rightarrow\; n = 12.`}</MathBlock>
-        <p><strong>Check:</strong> three fine items only move the chance from 10% to 5.7%. Fine items are common in bad shipments too, so
-          each one is weak evidence.</p>
-      </>
+      <Solve
+        idea={<>Use odds, because each fine item then multiplies by the same factor. A fine item has the chance 0.8 in a bad shipment and 0.98 in a good one. So every fine item multiplies the odds of “bad” by <M>{r`\tfrac{0.8}{0.98}`}</M>, a little less than 1.</>}
+        steps={[
+          { do: <>The odds at the start: 10% to 90%.</>, math: r`\frac{0.1}{0.9} = \frac19` },
+          { do: <>Each fine item multiplies the odds by <M>{r`\frac{0.8}{0.98}`}</M>.</>, math: r`\frac19 \cdot \left(\frac{0.8}{0.98}\right)^3 = \frac19 \cdot 0.5440 \approx 0.0604` },
+          { do: <>Turn the odds back into a probability.</>, math: r`\frac{0.0604}{1 + 0.0604} \approx 0.0570` },
+          { do: <>Below 1% means odds below <M>{r`\tfrac{0.01}{0.99} = \tfrac{1}{99}`}</M>. So the factor must bring <M>{r`\tfrac19`}</M> down to <M>{r`\tfrac{1}{99}`}</M>.</>, math: r`\left(\frac{0.8}{0.98}\right)^n < \frac{9}{99} = \frac{1}{11}` },
+          { do: <>Take logarithms. <M>{r`\ln\tfrac{0.8}{0.98}`}</M> is negative, so the sign turns when you divide.</>, math: r`n > \frac{\ln 11}{\ln 1.225} = \frac{2.3979}{0.2029} \approx 11.8 \quad\Rightarrow\quad n = 12` },
+        ]}
+        check={<>Test 12 and 11: <M>{r`\left(\tfrac{0.8}{0.98}\right)^{12} \approx 0.0876`}</M>, below 0.0909, and for 11 it’s 0.1073, above. Each fine item is weak evidence, because fine items are common in bad shipments too.</>}
+      />
     ),
   },
 ];

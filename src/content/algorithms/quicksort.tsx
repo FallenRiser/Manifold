@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { CellRow, TreeDraw } from "@/components/drawings";
@@ -20,11 +22,13 @@ export const QUICK_PROBLEMS: Problem[] = [
     statement: <>Partition this list once, with the last item as the pivot. What are the seven numbers afterwards, in order? <div style={row}><CellRow cells={qA1.split(" ")} label="The list 6 3 8 1 9 2 5" /></div></>,
     answer: r`3,\ 1,\ 2,\ 5,\ 9,\ 8,\ 6`, verify: "3, 1, 2, 5, 9, 8, 6",
     solution: (
-      <>
-        <p>The pivot is 5. Each smaller item changes places with the first one that isn&rsquo;t.</p>
-        <MathBlock>{r`\begin{gathered} 6\,\mathbf 3\,8\,1\,9\,2\,5 \to 3\,6\,8\,\mathbf 1\,9\,2\,5 \to 3\,1\,8\,6\,9\,\mathbf 2\,5 \\ \to 3\,1\,2\,6\,9\,8\,\mathbf 5 \to 3\,1\,2\,\mathbf 5\,9\,8\,6 \end{gathered}`}</MathBlock>
-        <p><strong>Check:</strong> three items are smaller than 5, so it has to land in the fourth place. And 3, 1, 2 are in the order they had at the start.</p>
-      </>
+      <Solve
+        idea={<><strong>Partition</strong>: the last item is the pivot. Go through the others from the left. Each one that’s smaller than the pivot is swapped to the <strong>front part</strong>. At the end the pivot is swapped to just behind them.</>}
+        steps={[
+          { do: <>The pivot is 5. Smaller are 3, 1 and 2. Follow the swaps.</>, why: <><RowTable cols="step list" rows="start 6_3_8_1_9_2_5 | 3_with_6 3_6_8_1_9_2_5 | 1_with_6 3_1_8_6_9_2_5 | 2_with_8 3_1_2_6_9_8_5 | 5_with_6 3_1_2_5_9_8_6" /><MathBlock tight>{r`3, \ 1, \ 2, \ 5, \ 9, \ 8, \ 6`}</MathBlock></> },
+        ]}
+        check={<>Three items are smaller than 5, so it has to land in the fourth place. Everything before it is smaller, everything after it larger. Nothing more is promised: neither side is sorted yet.</>}
+      />
     ),
   },
   {
@@ -33,11 +37,14 @@ export const QUICK_PROBLEMS: Problem[] = [
       numbers?</>,
     answer: r`66,\ \ 66`, verify: "66, 66",
     solution: (
-      <>
-        <p>Sorted: the pivot is the largest, so everyone goes left. The next pass has 11 items, then 10, and so on: <M>{r`11 + 10 + \cdots + 1 = 66`}</M>.</p>
-        <p>Equal: nobody is <em>smaller</em> than the pivot, so everyone goes right. It&rsquo;s the same sum, 66.</p>
-        <p><strong>Check:</strong> 66 is the number of pairs, <M>{r`\binom{12}2`}</M>. In the worst case every pair is compared.</p>
-      </>
+      <Solve
+        idea={<>Each pass compares every other item once with the pivot: for <M>{r`n`}</M> items that’s <M>{r`n - 1`}</M>. Then it goes on with both sides. If one side is always <strong>empty</strong>, the size falls by only 1 each time.</>}
+        steps={[
+          { do: <>Sorted: the pivot is the largest, and everyone goes to the left.</>, math: r`11 + 10 + 9 + \cdots + 1 = \frac{12 \cdot 11}{2} = 66` },
+          { do: <>All equal: nobody is <strong>smaller</strong> than the pivot, so everyone goes to the right. The same sum.</>, math: r`66` },
+        ]}
+        check={<>66 is also the number of pairs, <M>{r`\binom{12}{2}`}</M>. So in the worst case every pair is compared, as with the simplest methods.</>}
+      />
     ),
   },
   {
@@ -46,10 +53,14 @@ export const QUICK_PROBLEMS: Problem[] = [
       first?</>,
     answer: r`3,\ \ 6`, verify: "3, 6",
     solution: (
-      <>
-        <p>Places 0 to 2 go left and places 4 to 9 go right. That&rsquo;s 3 and 6.</p>
-        <p><strong>Check:</strong> <M>{r`3 + 6 = 9`}</M>. The pivot is home and isn&rsquo;t passed on, which is why this always ends.</p>
-      </>
+      <Solve
+        idea={<>After the pass, the pivot is in its <strong>final</strong> place. Everything to its left goes to one call, everything to its right to the other. The pivot itself isn’t passed on.</>}
+        steps={[
+          { do: <>Before the pivot, at place 3, are the places 0, 1 and 2.</>, math: r`3` },
+          { do: <>Behind it are the places 4 to 9. Count both ends.</>, math: r`9 - 4 + 1 = 6` },
+        ]}
+        check={<><M>{r`3 + 6 = 9`}</M>, one fewer than 10. Because the pivot always drops out, the pieces get smaller every time, and the method must come to an end.</>}
+      />
     ),
   },
   {
@@ -62,12 +73,17 @@ export const QUICK_PROBLEMS: Problem[] = [
       <>after the first pass, the pivot never moves again</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><strong>A:</strong> a swap can carry an item past its twin. <strong>B:</strong> only the waiting calls take extra room. <strong>C:</strong> a sorted list takes{" "}
-          <M>{r`n(n-1)/2`}</M> comparisons. <strong>D:</strong> neither call that follows includes the pivot&rsquo;s place.</p>
-        <p><strong>Check:</strong> for A, sort just 5a 5b. The pivot is 5b, and 5a isn&rsquo;t smaller, so the pivot goes to the first place. They&rsquo;ve changed
-          places.</p>
-      </>
+      <Solve
+        idea={<>Quicksort swaps items over long distances, in the list itself. That makes it slim, but not careful with equal items. And its speed depends on the pivots.</>}
+        choices={[
+          <>The split swaps items over long distances. So an item can be carried past another one with the same value, and their order is lost.</>,
+          <>It works within the list. Only the waiting calls take extra room.</>,
+          <>On a list that’s already sorted, each split removes only one item. That makes <M>{r`\frac{n(n-1)}{2}`}</M> comparisons, far more than <M>{r`n \log n`}</M>.</>,
+          <>After the split everything smaller stands to its left and everything larger to its right. So it’s already at its final place, and both later calls leave it out.</>,
+        ]}
+        right="A, B, D"
+        check={<>For A sort just two equal items, 5a and 5b. The pivot is 5b, and 5a isn’t smaller. So the pivot goes to the first place, and they’ve changed places.</>}
+      />
     ),
   },
   {
@@ -80,12 +96,17 @@ export const QUICK_PROBLEMS: Problem[] = [
       <>first an empty side, then equal halves, and so on in turn</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Each level costs at most <M>n</M>, so only the number of levels matters.</p>
-        <p><strong>A:</strong> <M>{r`\log_2 n`}</M>. <strong>B:</strong> the long side shrinks by a tenth each time, about <M>{r`\log_{10/9} n`}</M> levels.{" "}
-          <strong>C:</strong> <M>n</M> levels, so <M>{r`n^2`}</M>. <strong>D:</strong> every second level halves, so at most twice as many levels as A.</p>
-        <p><strong>Check:</strong> a bad split now and then costs one extra level. It&rsquo;s only when <em>every</em> split is bad that things go wrong.</p>
-      </>
+      <Solve
+        idea={<>Every level costs at most <M>{r`n`}</M> steps. So only the <strong>number of levels</strong> matters: how often can you split like that until one item is left?</>}
+        choices={[
+          <>Each split halves the part, so after about <M>{r`\log_2 n`}</M> levels only single items are left. Each level costs about <M>{r`n`}</M> steps. Together that’s <M>{r`n \log n`}</M>.</>,
+          <>The longer side is nine tenths each time. That’s still about <M>{r`\log n`}</M> levels, with a larger factor.</>,
+          <>Each split removes only one item, so there are about <M>{r`n`}</M> levels. The work is <M>{r`n + (n - 1) + (n - 2) + \cdots`}</M>, and that grows like <M>{r`n^2`}</M>.</>,
+          <>Every second level halves. So at most twice as many levels as in A.</>,
+        ]}
+        right="A, B, D"
+        check={<>A bad split now and then costs one level more, nothing else. Only if <strong>every</strong> split is bad does it go wrong. That’s why random pivots are good enough.</>}
+      />
     ),
   },
   {
@@ -109,12 +130,14 @@ p, s = partition(v, 0, 7)
 print(p, s, v[-1])`,
     answer: r`4,\ \ 3,\ \ 9`, verify: "4, 3, 9",
     solution: (
-      <>
-        <p>The pivot is 5, and 1, 3, 2, 4 are smaller, so it lands at place 4.</p>
-        <p>1 and 3 are already at the edge: no swap. Then 2 changes places with 8, and 4 with 8 again: 1 3 2 4 9 8 7 5. Finally the pivot changes places with 9. That&rsquo;s 3
-          swaps, and 9 ends up last.</p>
-        <p><strong>Check:</strong> small items cost a swap only after the first big one has gone by. Two small ones come after the 8, plus one swap for the pivot.</p>
-      </>
+      <Solve
+        idea={<><code>i</code> marks the edge of the part with the small items. If a small item is found at <code>j</code> and <code>i == j</code>, it’s already at the edge: no swap. Otherwise it’s swapped there. The pivot is <code>v[hi]</code>, the 5.</>}
+        steps={[
+          { do: <>Go from left to right. Whatever is smaller than the pivot gets swapped to the edge of the small ones.</>, why: <><RowTable cols="j item smaller action" rows="0 1 yes at_the_edge | 1 3 yes at_the_edge | 2 8 no - | 3 2 yes swap_with_8 | 4 9 no - | 5 4 yes swap_with_8 | 6 7 no -" /><MathBlock tight>{r`1 \ 3 \ 2 \ 4 \ 9 \ 8 \ 7 \ 5`}</MathBlock></> },
+          { do: <>The pivot goes to place 4, and the 9 to the end.</>, math: r`4 \quad 3 \quad 9` },
+        ]}
+        check={<>Small items cost a swap only after the first large one has gone by: the 2 and the 4. Plus one for the pivot: 3. And four items are smaller than 5, so place 4 is right.</>}
+      />
     ),
   },
   {
@@ -124,12 +147,17 @@ print(p, s, v[-1])`,
     options: opts(<>2</>, <>5</>, <>8</>, <>9</>),
     verify: "B, D",
     solution: (
-      <>
-        <p>The pivot is bigger than everything before it and smaller than everything after it.</p>
-        <p>2 has a 1 after it. 8 has 6 and 7 after it. 5 has 2, 1, 4, 3 before it and 8, 6, 7, 9 after it, so it fits. 9 is the largest and stands last, so it fits
-          too.</p>
-        <p><strong>Check:</strong> if the pivot was 9, everybody went left and the pass changed very little. That&rsquo;s allowed. It&rsquo;s the bad case.</p>
-      </>
+      <Solve
+        idea={<>After a partition, everything <strong>before</strong> the pivot is smaller and everything <strong>after</strong> it is larger (or equal). So test each candidate against its neighbours on both sides.</>}
+        choices={[
+          <>After a partition, everything behind the pivot must be larger than it. Behind the 2 there’s a 1, so the 2 can’t have been the pivot.</>,
+          <>Before the 5 stand 2, 1, 4 and 3, all smaller. Behind it stand 8, 6, 7 and 9, all larger. So it could have been the pivot.</>,
+          <>Everything behind the 8 would have to be larger than 8. But 6 and 7 stand there. So it wasn’t the pivot.</>,
+          <>The 9 is the largest number and stands at the very end. Everything before it is smaller, and there’s nothing behind it. So it could have been the pivot.</>,
+        ]}
+        right="B, D"
+        check={<>If it was the 9, everybody went to the left, and the pass changed very little. That’s allowed: it’s the bad case. With the 5 the pass was useful.</>}
+      />
     ),
   },
   {
@@ -137,12 +165,14 @@ print(p, s, v[-1])`,
     statement: <>Quicksort runs on 15 different numbers. How many comparisons does it make if every pivot splits its part exactly in half? And how many in the worst case?</>,
     answer: r`34,\ \ 105`, verify: "34, 105",
     solution: (
-      <>
-        <p>Fifteen items split into 7 and 7, each 7 into 3 and 3, each 3 into 1 and 1. A pass costs one less than its size.</p>
-        <MathBlock>{r`14 + 2 \times 6 + 4 \times 2 = 34, \qquad 14 + 13 + \cdots + 1 = 105.`}</MathBlock>
-        <p><strong>Check:</strong> count by item: each item is compared once with every pivot above it. In the perfect tree 2 items have one above them, 4 have two and 8
-          have three: <M>{r`2 + 8 + 24 = 34`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A pass on <M>{r`m`}</M> items costs <M>{r`m - 1`}</M> comparisons. With perfect splits, 15 items become 7 and 7, then 3, 3, 3, 3, then single ones. In the worst case the size falls by 1 each time.</>}
+        steps={[
+          { do: <>In the best case each split halves the part. There’s 1 part of 15, then 2 of 7, then 4 of 3.</>, math: r`14 + 2 \cdot 6 + 4 \cdot 2 = 14 + 12 + 8 = 34` },
+          { do: <>In the worst case each split removes only the pivot.</>, math: r`14 + 13 + \cdots + 1 = \frac{15 \cdot 14}{2} = 105` },
+        ]}
+        check={<>Count by item: each is compared once with every pivot above it. 2 items have one above them, 4 have two, 8 have three: <M>{r`2 + 8 + 24 = 34`}</M>.</>}
+      />
     ),
   },
   {
@@ -151,12 +181,17 @@ print(p, s, v[-1])`,
     options: opts(<>1 2 3 4 5 6 7 8</>, <>8 7 6 5 4 3 2 1</>, <>5 5 5 5 5 5 5 5</>, <>2 1 4 3 7 8 6 5</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>28 means that every split leaves one side empty. In A each pivot is the largest left. In B the first pivot, 1, is the smallest and changes places with the 8.
-          What&rsquo;s left is 7 6 5 4 3 2 8, then 8 is the largest, and so it goes on. In C nobody is smaller than the pivot.</p>
-        <p>In D the pivot 5 has four smaller items, so the list splits 4 and 3 at once.</p>
-        <p><strong>Check:</strong> D takes <M>{r`7 + (3 + 1) + 2 = 13`}</M>, the fewest possible.</p>
-      </>
+      <Solve
+        idea={<>28 is <M>{r`7 + 6 + \cdots + 1`}</M>. So every split must leave one side <strong>empty</strong>: the pivot is always the largest or the smallest of what’s left (or all are equal). Follow the last item in each list.</>}
+        choices={[
+          <>The last item is always the largest of its part. So all the others go left, nothing goes right, and each round removes only one item: <M>{r`7 + 6 + 5 + 4 + 3 + 2 + 1 = 28`}</M>.</>,
+          <>The pivot 1 is the smallest and swaps with the 8. Then 7 6 5 4 3 2 8 is left, with 8 the largest. And so it goes on.</>,
+          <>Only <strong>strictly</strong> smaller items go left, and no 5 is smaller than 5. So all the others go to the right each time, and only one item is settled per round.</>,
+          <>The pivot 5 has four smaller items: it splits into 4 and 3 at once.</>,
+        ]}
+        right="A, B, C"
+        check={<>D takes <M>{r`7 + (3 + 1) + 2 = 13`}</M>, the fewest possible. So a list that looks disorderly can be the best case, and a tidy one the worst.</>}
+      />
     ),
   },
   {
@@ -165,12 +200,14 @@ print(p, s, v[-1])`,
       middle value. How many comparisons does that take in all?</>,
     answer: r`2026`, verify: "2026",
     solution: (
-      <>
-        <p>The sizes are 1023, 511, 255, …, 3, 1, ten of them. A pass costs one less than its size.</p>
-        <MathBlock>{r`1022 + 510 + 254 + 126 + 62 + 30 + 14 + 6 + 2 + 0 = 2026.`}</MathBlock>
-        <p><strong>Check:</strong> the sizes add to <M>{r`(2^{11} - 2) - 10 = 2036`}</M>, minus 10 passes. It&rsquo;s just under <M>{r`2n`}</M>. (For the smallest item a
-          plain scan needs 1022. Quickselect pays off for something in the middle.)</p>
-      </>
+      <Solve
+        idea={<><strong>Quickselect</strong> partitions like quicksort, but goes on with only <strong>one</strong> side. So the sizes halve and you add up only one branch. A pass costs one less than its size.</>}
+        steps={[
+          { do: <>Each partition takes out the pivot and leaves exactly half of the rest. Write down the sizes.</>, math: r`1023, \ 511, \ 255, \ 127, \ 63, \ 31, \ 15, \ 7, \ 3, \ 1` },
+          { do: <>A part with <M>{r`m`}</M> items costs <M>{r`m - 1`}</M> comparisons. Add these up.</>, math: r`1022 + 510 + 254 + 126 + 62 + 30 + 14 + 6 + 2 + 0 = 2026` },
+        ]}
+        check={<>The sizes add up to <M>{r`2^{11} - 2 - 10 = 2036`}</M>, minus one for each of the 10 passes. So it’s just under <M>{r`2n`}</M>: linear. (For the smallest item a plain scan needs only 1022. Quickselect pays off for something in the middle.)</>}
+      />
     ),
   },
   {
@@ -181,13 +218,14 @@ print(p, s, v[-1])`,
     answer: r`2/5,\ \ 1/5`, verify: "2/5, 1/5",
     technique: "ignore every pivot outside the group, and ask who in the group is chosen first",
     solution: (
-      <>
-        <p>Pivots like 1, 2, 8, 9 or 10 send 3 and 7 to the same side. The first pivot from 3 to 7 decides. If it&rsquo;s 3 or 7, they&rsquo;re compared. If it&rsquo;s 4, 5 or 6,
-          they part for ever.</p>
-        <MathBlock>{r`P(3, 7) = \frac25, \qquad P(1, 10) = \frac2{10} = \frac15.`}</MathBlock>
-        <p><strong>Check:</strong> neighbours such as 4 and 5 give <M>{r`2/2 = 1`}</M>. They&rsquo;re always compared, as they must be: nothing else could tell which is
-          bigger.</p>
-      </>
+      <Solve
+        idea={<>3 and 7 stay together as long as the pivots lie outside of them. The first pivot from <strong>3 to 7</strong> decides. If it’s 3 or 7, they’re compared. If it’s between them, they’re parted for ever.</>}
+        steps={[
+          { do: <>Five numbers, two of them good.</>, math: r`\frac25` },
+          { do: <>For 1 and 10 all ten numbers matter.</>, math: r`\frac{2}{10} = \frac15` },
+        ]}
+        check={<>Neighbours such as 4 and 5 give <M>{r`\frac22 = 1`}</M>: they’re always compared. It must be so, because nothing else could tell which of them is larger. In general it’s <M>{r`\frac{2}{j - i + 1}`}</M>.</>}
+      />
     ),
   },
   {
@@ -198,13 +236,15 @@ print(p, s, v[-1])`,
     answer: r`250\,000`, verify: "250000",
     technique: "after one good split only equal items are left, and each side is its worst case",
     solution: (
-      <>
-        <p>The first pass makes 999 comparisons and leaves 500 zeros and 499 ones. On equal items every split is empty, so each side is the worst case,{" "}
-          <M>{r`m(m-1)/2`}</M>.</p>
-        <MathBlock>{r`999 + \frac{500 \times 499}2 + \frac{499 \times 498}2 = 999 + 124\,750 + 124\,251 = 250\,000.`}</MathBlock>
-        <p><strong>Check:</strong> with 2 zeros and 2 ones, 0 1 0 1, it gives <M>{r`3 + 1 + 0 = 4 = 2^2`}</M>. In general <M>m</M> of each gives <M>{r`m^2`}</M>. That&rsquo;s why
-          good versions put items equal to the pivot in the middle and never touch them again.</p>
-      </>
+      <Solve
+        idea={<>The first pass splits zeros from ones. After that each side consists of <strong>equal</strong> numbers. And on equal numbers every split leaves one side empty: the worst case.</>}
+        steps={[
+          { do: <>The first pass, with a 1 as the pivot.</>, math: r`999` },
+          { do: <>The 500 zeros, and the 499 ones that are left.</>, math: r`\frac{500 \cdot 499}{2} = 124750, \qquad \frac{499 \cdot 498}{2} = 124251` },
+          { do: <>Add the first pass and the two later parts.</>, math: r`999 + 124750 + 124251 = 250000` },
+        ]}
+        check={<>A small case, 0 1 0 1: <M>{r`3 + 1 + 0 = 4 = 2^2`}</M>. In general <M>{r`m`}</M> of each give <M>{r`m^2`}</M>, and here <M>{r`500^2`}</M>. That’s why good versions put all items that equal the pivot in the middle and never touch them again.</>}
+      />
     ),
   },
   {
@@ -215,14 +255,14 @@ print(p, s, v[-1])`,
     answer: r`16`, verify: "16",
     technique: "the pivots form a search tree, and the comparisons are the sum of the depths",
     solution: (
-      <>
-        <p>5 is the root. The first smaller item, 2, is the pivot of the left part, and 8 of the right part. Carry on, and you&rsquo;ve inserted the list into a search
-          tree in the order it stands:</p>
-        <div style={row}><TreeDraw t={qC3tree} label="The pivots as a search tree with 5 at the root" /></div>
-        <p>Every item meets each pivot above it exactly once. Two items have one above them, four have two and two have three.</p>
-        <MathBlock>{r`2 \times 1 + 4 \times 2 + 2 \times 3 = 16.`}</MathBlock>
-        <p><strong>Check:</strong> by passes: 8 for the whole list, then 3 for 2 1 4 3 and 3 for 8 7 9 6, then 1 for 4 3 and 1 for 7 6. That&rsquo;s 16.</p>
-      </>
+      <Solve
+        idea={<>The first item is the pivot, and both sides keep their order. That’s just what happens when you insert the list into a <strong>search tree</strong>: the first is the root, and the rest is split into smaller and larger. So draw the tree. Each item was compared with every pivot <strong>above</strong> it.</>}
+        steps={[
+          { do: <>Draw the pivots as a tree: the first on top, and below it those of the two parts.</>, why: <><TreeDraw t={qC3tree} label="The pivots as a search tree with 5 at the root" /></> },
+          { do: <>Count by depth: 2 items have one above them, 4 have two, 2 have three.</>, math: r`2 \cdot 1 + 4 \cdot 2 + 2 \cdot 3 = 16` },
+        ]}
+        check={<>By passes: 8 for the whole list, 3 for 2 1 4 3, 3 for 8 7 9 6, then 1 for 4 3 and 1 for 7 6. <M>{r`8 + 3 + 3 + 1 + 1 = 16`}</M>.</>}
+      />
     ),
   },
   {
@@ -233,14 +273,15 @@ print(p, s, v[-1])`,
     answer: r`1/2,\ \ 2`, verify: "1/2, 2",
     technique: "you don't need the perfect pivot, only a decent one, and half of them are decent",
     solution: (
-      <>
-        <p>Rank <M>k</M> is good if <M>{r`k - 1 \ge 25`}</M> and <M>{r`100 - k \ge 25`}</M>, so from 26 to 75. That&rsquo;s 50 of the 100: probability{" "}
-          <M>{r`\tfrac12`}</M>. The average wait for something with probability <M>p</M> is <M>{r`1/p = 2`}</M>.</p>
-        <p>This is why random pivots work. Every second one, on average, cuts off at least a quarter, so the parts shrink to three quarters again and again, and the depth stays
-          of the order of <M>{r`\log n`}</M>.</p>
-        <p><strong>Check:</strong> let <M>w</M> be the average wait. One choice is always needed, and half the time you&rsquo;re back at the start:{" "}
-          <M>{r`w = 1 + \tfrac12 w`}</M>, so <M>{r`w = 2`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Sort the numbers in your mind and give them ranks 1 to 100. A pivot of rank <M>{r`k`}</M> sends <M>{r`k - 1`}</M> to one side and <M>{r`100 - k`}</M> to the other. Both must be at least 25. For the second question use: waiting for something with chance <M>{r`p`}</M> takes <M>{r`\frac1p`}</M> tries on average.</>}
+        steps={[
+          { do: <>From <M>{r`k - 1 \ge 25`}</M> and <M>{r`100 - k \ge 25`}</M>.</>, math: r`26 \le k \le 75` },
+          { do: <>So 50 of the 100 possible pivots are good ones, and the chance is</>, math: r`\frac12` },
+          { do: <>With the chance <M>{r`p`}</M> for each try, you wait <M>{r`\frac1p`}</M> tries on average.</>, math: r`\frac{1}{1/2} = 2` },
+        ]}
+        check={<>Another way for the wait <M>{r`w`}</M>: one choice is always needed, and half the time you’re back at the start. <M>{r`w = 1 + \frac12 w`}</M>, so <M>{r`w = 2`}</M>. That’s why random pivots work: about every second one cuts off at least a quarter.</>}
+      />
     ),
   },
 ];

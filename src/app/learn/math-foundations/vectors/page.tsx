@@ -87,7 +87,8 @@ export default function VectorsPage() {
 
         <LabFrame
           accent={LIME}
-          tryThis={<>Change the two amounts and watch where the mix lands. Then choose &ldquo;200 mixes&rdquo; and turn the box slowly. From which side do all the points fall into one thin line?
+          tryThis={<>Move the two sliders. The blue arrow is your amount of <M>{r`\mathbf u`}</M>, the orange one your amount of <M>{r`\mathbf v`}</M>: they grow, shrink, and turn round when
+            the amount is negative. The point is where both together take you. Then choose &ldquo;200 mixes&rdquo; and turn the box slowly. From which side do all the points fall into one thin line?
             Last, try the other two choices of <M>{r`\mathbf v`}</M>.</>}
           insight={<>At 120° and at 330° you look along the sheet. You see it from its edge, like paper held flat at eye level, so the whole sheet with all 200 points looks like one line. That&rsquo;s what
             flat means: no mix ever sticks out. <M>{r`(1, -1, 0)`}</M> gives the same
@@ -266,7 +267,7 @@ export default function VectorsPage() {
         <LabFrame
           accent={LIME}
           tryThis={<>Press &ldquo;Look along the sheet&rdquo; and look at the angle between <M>{r`\mathbf n`}</M> and the sheet. Then turn the box: on the screen the angle changes. Does the angle below change
-            too? Move the point around in the plane as well, and then try the other two planes.</>}
+            too? Move the sliders as well, and then try the other two planes.</>}
           insight={<>Seen along the sheet, you see the real 90°. From other sides it looks slanted, like the corner of a table in a photo. But the dot product stays 0, for every point you choose. With{" "}
             <M>{r`2x + 3y + z = 0`}</M> the arrow is only 37° from the <M>y</M>-axis, and still at 90° to the plane. Only for the floor are two of the axes at 90° as well.</>}
         >

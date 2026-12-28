@@ -52,6 +52,9 @@ def equations(path, wrong=()):
     those with a side that couldn't be read. `wrong` holds statements that are meant to be wrong, such as an option of a problem."""
     t, good, look = (mc.ROOT / path).read_text(encoding="utf-8"), 0, []
     for f in re.findall(r"r`([^`]*)`", t):
+        f = re.sub(r"\\begin\{(gathered|aligned)\}|\\end\{(gathered|aligned)\}", "", f) if re.search(r"\\begin\{(gathered|aligned)\}", f) else f
+        if "matrix}" not in f:                              # the rows of a gathered formula are equations of their own
+            f = f.replace(r"\\", r"\qquad ")
         for piece in re.split(r"\\qquad(?:\\text\{\w+\}\\qquad)?|\\Rightarrow|\\[lg]e\b|\\ne\b|\\to\b", re.sub(r"\\qquad\s*=", "=", f)):
             piece, vals = piece.strip(), []
             sides = [s.strip(" .,") for s in re.split(r"(?<![<>!])=", piece)]
@@ -188,7 +191,7 @@ def compute():
     # ---- band 2 ----
     G = grids(SET, 'id: "dt-b1"')
     out["dt-b1"] = [det(G[0])]
-    assert det(G[1]) == -26 and G[1] == G[0].extract([1, 3, 0, 2], range(4)) and det(G[0].extract([1, 3, 2, 0], range(4))) == 26
+    assert G[1] == G[0].extract([1, 3, 2, 0], range(4)) and det(G[1]) == 26 and det(G[0].extract([1, 3, 0, 2], range(4))) == -26
     G = grids(SET, 'id: "dt-b2"')
     A = G[0].subs(k, 2)
     out["dt-b2"] = sorted(sp.solve(det(G[0]), k))

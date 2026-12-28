@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { FactorTable, NetDraw, NetTables, SideBySide } from "@/components/netDraw";
 import type { Problem } from "@/components/Practice";
@@ -18,11 +19,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     </>,
     answer: r`1.4,\ \ 2`, verify: "1.4, 2",
     solution: (
-      <>
-        <MathBlock>{r`0.2 \cdot 3 + 0.8 \cdot 1 = 1.4, \qquad 0.5 \cdot 3 + 0.5 \cdot 1 = 2.`}</MathBlock>
-        <p>The numbers don&rsquo;t add up to 1, and they don&rsquo;t have to.</p>
-        <p><strong>Check:</strong> each answer is a weighted mean of 3 and 1, so it lies between them.</p>
-      </>
+      <Solve
+        idea={<>Multiply: each row of <M>{r`f`}</M> gets the number of <M>{r`g`}</M> that fits its B. <strong>Sum out</strong> B: for each A, add the row with B yes and the row with B no. What’s left is a table about A alone.</>}
+        steps={[
+          { do: <>A yes: the rows 0.2 (B yes) and 0.8 (B no).</>, math: r`0.2 \cdot 3 + 0.8 \cdot 1 = 0.6 + 0.8 = 1.4` },
+          { do: <>For A no, the rows of B are 0.5 and 0.5. Multiply and add in the same way.</>, math: r`0.5 \cdot 3 + 0.5 \cdot 1 = 1.5 + 0.5 = 2` },
+        ]}
+        check={<>Each answer is a weighted mean of 3 and 1, so it must lie between them. The two numbers don’t add up to 1, and they don’t have to: they’re only a step on the way.</>}
+      />
     ),
   },
   {
@@ -30,10 +34,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     statement: <>All variables are yes or no. There are four tables, about <M>AB</M>, <M>BCD</M>, <M>DE</M> and <M>BF</M>. You sum out <M>B</M>. How many rows does the table have that you build for it? And how many are left after adding up?</>,
     answer: r`32,\ \ 16`, verify: "32, 16",
     solution: (
-      <>
-        <p>Three tables mention <M>B</M>. Together they&rsquo;re about <M>A</M>, <M>B</M>, <M>C</M>, <M>D</M> and <M>F</M>: <M>{r`2^5 = 32`}</M> rows. Without <M>B</M>, 16 are left.</p>
-        <p><strong>Check:</strong> the table about <M>DE</M> isn&rsquo;t touched. It doesn&rsquo;t mention <M>B</M>.</p>
-      </>
+      <Solve
+        idea={<>To sum out B, first collect <strong>all</strong> tables that mention B, and multiply them. The new table is about every letter that appears in them. After adding up, B itself is gone, and the table is half as long.</>}
+        steps={[
+          { do: <>With B: the tables about AB, BCD and BF. The letters are A, B, C, D and F.</>, math: r`2^5 = 32` },
+          { do: <>Adding up over B removes one letter. So half of the rows are left.</>, math: r`2^4 = 16` },
+        ]}
+        check={<>The table about DE isn’t touched, because it doesn’t mention B. So the cost depends on the <strong>neighbours</strong> of B, not on the size of the whole network.</>}
+      />
     ),
   },
   {
@@ -45,11 +53,20 @@ export const SUMMING_PROBLEMS: Problem[] = [
     options: opts(<M>A</M>, <M>D</M>, <M>F</M>, <M>G</M>),
     verify: "B, C, D",
     solution: (
-      <>
-        <p>Keep <M>B</M> and <M>E</M>, and everything above them: <M>A</M> and <M>C</M>. The others are neither asked about nor seen, and lie only below.</p>
-        <p><strong>A</strong> is above both, and connects them. Without it there&rsquo;d be no answer.</p>
-        <p><strong>Check:</strong> cross them out from the bottom. <M>F</M> and <M>G</M> have no children. Once they&rsquo;re gone, neither has <M>D</M>.</p>
-      </>
+      <Solve
+        idea={<>Before you calculate, cross out what can’t matter: variables that aren’t asked about, haven’t been seen, and lie <strong>only below</strong> the interesting ones. Their tables add up to 1. Keep the question, what’s seen, and everything above them.</>}
+        steps={[
+          { do: <>Keep B and E. Above E is C, and above B and C is A. So keep A, B, C and E.</> },
+        ]}
+        choices={[
+          <>It lies above both and connects them. Without it there’d be no answer.</>,
+          <>D lies below B. Nobody asks about it, and neither it nor anything below it is seen. So its table adds up to 1 and drops out.</>,
+          <>F lies below D, and nobody has seen it. An unseen variable with nothing below it that’s seen adds up to 1, so you can cross it out at once.</>,
+          <>G lies below D and E. It isn’t asked about and hasn’t been seen, and there’s nothing below it. So it drops out at once.</>,
+        ]}
+        right="B, C, D"
+        check={<>Cross them out from the bottom: F and G have no children. Once they’re gone, neither has D. If G had been <strong>seen</strong>, it would be different: then D and G would have to stay.</>}
+      />
     ),
   },
   {
@@ -60,10 +77,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.4,\ \ 0.54`, verify: "0.4, 0.54",
     solution: (
-      <>
-        <MathBlock>{r`0.5 \cdot 0.6 + 0.5 \cdot 0.2 = 0.4, \qquad 0.4 \cdot 0.9 + 0.6 \cdot 0.3 = 0.54.`}</MathBlock>
-        <p><strong>Check:</strong> <M>C</M> must lie between 0.3 and 0.9, and nearer to 0.3, because <M>B</M> is no more often than yes.</p>
-      </>
+      <Solve
+        idea={<>Go along the chain. For each variable: the chance with the predecessor yes, plus the chance with the predecessor no. Summing out A leaves a table about B, summing out B one about C.</>}
+        steps={[
+          { do: <>B can be yes with A and without A. Add both ways.</>, math: r`0.5 \cdot 0.6 + 0.5 \cdot 0.2 = 0.3 + 0.1 = 0.4` },
+          { do: <>C. Now B yes has 0.4 and B no has 0.6.</>, math: r`0.4 \cdot 0.9 + 0.6 \cdot 0.3 = 0.36 + 0.18 = 0.54` },
+        ]}
+        check={<>C must lie between 0.3 and 0.9, and nearer to 0.3, because B is no more often than yes. 0.54 is a little below the middle, 0.6. Fine.</>}
+      />
     ),
   },
   {
@@ -72,11 +93,17 @@ export const SUMMING_PROBLEMS: Problem[] = [
     options: opts(<>It gives the exact chance, up to rounding.</>, <>Two different orders can give two different chances.</>, <>The numbers in the tables on the way don&rsquo;t have to add up to 1.</>, <>Two different orders can need very different amounts of memory.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>Every step only changes the order in which a finite sum is added up. So the result is exact, and it&rsquo;s the same for all orders. What changes is the size of the tables on the way.</p>
-        <p><strong>B</strong> contradicts that.</p>
-        <p><strong>Check:</strong> with the four patients in the lab, the largest table had 4 rows in one order and 32 in another.</p>
-      </>
+      <Solve
+        idea={<>Variable elimination adds up the same finite sum in a clever <strong>order</strong>. The order of adding never changes a sum. So the result is fixed, and only the size of the tables on the way changes.</>}
+        choices={[
+          <>The method only multiplies and adds the numbers from the tables, in a clever order. Nothing is drawn at random and nothing is estimated. So the result is exact, apart from rounding.</>,
+          <>The order only decides how large the tables get on the way. The sum itself is always the same, so the chance is too.</>,
+          <>On the way there are products and partial sums. They aren’t chances yet. Only at the end do you divide, so that everything adds up to 1.</>,
+          <>With the four patients in the lab, the largest table had 4 rows in one order and 32 in another.</>,
+        ]}
+        right="A, C, D"
+        check={<>So the art lies only in choosing the order. A good rule of thumb: take next the variable with the fewest neighbours.</>}
+      />
     ),
   },
   {
@@ -87,12 +114,16 @@ export const SUMMING_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.45,\ \ 0.35,\ \ \tfrac{27}{76}`, verify: "0.45, 0.35, 27/76",
     solution: (
-      <>
-        <p>Once <M>C</M> is fixed, its table is <M>{r`f(B)`}</M>: 0.5 and 0.25.</p>
-        <MathBlock>{r`0.8 \cdot 0.5 + 0.2 \cdot 0.25 = 0.45, \qquad 0.4 \cdot 0.5 + 0.6 \cdot 0.25 = 0.35.`}</MathBlock>
-        <p>Now multiply by the table of <M>A</M>: 0.135 and 0.245. So <M>{r`\tfrac{0.135}{0.38} = \tfrac{27}{76} \approx 0.355`}</M>.</p>
-        <p><strong>Check:</strong> it rose a little, from 0.3. <M>C</M> is only a weak sign of <M>A</M>: 0.45 against 0.35.</p>
-      </>
+      <Solve
+        idea={<>C is <strong>seen</strong>, so only its rows for yes matter. That leaves a small table about B: 0.5 and 0.25. Multiply it into the table of B and sum out B. What’s left says how well each A explains the C you’ve seen.</>}
+        steps={[
+          { do: <>For A yes: B yes or B no, each time multiplied by the chance of C.</>, math: r`0.8 \cdot 0.5 + 0.2 \cdot 0.25 = 0.4 + 0.05 = 0.45` },
+          { do: <>For A no, in the same way.</>, math: r`0.4 \cdot 0.5 + 0.6 \cdot 0.25 = 0.2 + 0.15 = 0.35` },
+          { do: <>Now the table of A itself: 0.3 and 0.7.</>, math: r`0.3 \cdot 0.45 = 0.135, \qquad 0.7 \cdot 0.35 = 0.245` },
+          { do: <>Divide by the sum, so that the two chances make 1.</>, math: r`\frac{0.135}{0.135 + 0.245} = \frac{0.135}{0.38} = \frac{27}{76} \approx 0.355` },
+        ]}
+        check={<>It rose only a little, from 0.3. That fits: C is a weak sign of A, 0.45 against 0.35. And 0.38 is the chance of seeing C at all.</>}
+      />
     ),
   },
   {
@@ -100,11 +131,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     statement: <>A hidden cause <M>F</M> has six yes/no results, and each result has its own test, which has been seen. You want the chance of the first result. How many rows does the first table have if you begin with <M>F</M>? And if you begin with the other five results and take <M>F</M> last, how many rows do you build in total?</>,
     answer: r`128,\ \ 24`, verify: "128, 24",
     solution: (
-      <>
-        <p>The seen tests only leave a small table about their own result. <M>F</M> stands in a table with each of the six results, so beginning with it builds a table about 7 variables: <M>{r`2^7 = 128`}</M>.</p>
-        <p>Each of the five results has only <M>F</M> as a neighbour: 4 rows each. Then <M>F</M> has only the first result left: 4 more. Together <M>{r`6 \cdot 4 = 24`}</M>.</p>
-        <p><strong>Check:</strong> with ten results it would be 2,048 against 40. One grows by doubling, the other by adding 4.</p>
-      </>
+      <Solve
+        idea={<>How large a table becomes depends on how many variables stand together with the one you sum out. F stands with <strong>all</strong> results. Each result stands only with F. So the order makes a big difference.</>}
+        steps={[
+          { do: <>Begin with F: a table about F and all six results. (The seen tests are only small tables about their own result.)</>, math: r`2^7 = 128` },
+          { do: <>Begin with the other five results: each stands only with F, so <M>{r`2^2 = 4`}</M> rows each. Then F stands only with the first result: 4 more.</>, math: r`5 \cdot 4 + 4 = 24` },
+        ]}
+        check={<>With ten results it would be <M>{r`2^{11} = 2048`}</M> against <M>{r`9 \cdot 4 + 4 = 40`}</M>. One grows by doubling, the other by adding 4. So never begin with the variable in the middle.</>}
+      />
     ),
   },
   {
@@ -112,11 +146,16 @@ export const SUMMING_PROBLEMS: Problem[] = [
     statement: <>Four variables with <em>three</em> values each. The tables are about <M>AB</M>, <M>BC</M>, <M>CD</M> and <M>DA</M>, a closed ring. You want <M>D</M> and sum out <M>A</M>, <M>B</M> and <M>C</M> in this order. How many rows does the first table have? And all three together?</>,
     answer: r`27,\ \ 63`, verify: "27, 63",
     solution: (
-      <>
-        <p><M>A</M> stands with <M>B</M> and <M>D</M>: <M>{r`3^3 = 27`}</M> rows, and a table about <M>BD</M> is left. Then <M>B</M> stands with <M>C</M> and <M>D</M>: 27 rows. At last <M>C</M> has only <M>D</M>: 9 rows.</p>
-        <MathBlock>{r`27 + 27 + 9 = 63.`}</MathBlock>
-        <p><strong>Check:</strong> no order does better on the first step, since everybody in a ring has two neighbours.</p>
-      </>
+      <Solve
+        idea={<>With three values for each variable, a table about <M>{r`k`}</M> variables has <M>{r`3^k`}</M> rows. In a ring everybody has two neighbours. Follow which letters stand together at each step.</>}
+        steps={[
+          { do: <>A stands with B and D.</>, math: r`3^3 = 27`, why: <>What’s left is a table about B and D.</> },
+          { do: <>Now B stands together with C and D. Three letters with three values each:</>, math: r`3^3 = 27` },
+          { do: <>C has only D left as a neighbour.</>, math: r`3^2 = 9` },
+          { do: <>Add the rows of all three tables.</>, math: r`27 + 27 + 9 = 63` },
+        ]}
+        check={<>The full table about all four variables would have <M>{r`3^4 = 81`}</M> rows. And no order does better on the first step, since everybody in a ring has two neighbours.</>}
+      />
     ),
   },
   {
@@ -128,11 +167,17 @@ export const SUMMING_PROBLEMS: Problem[] = [
     options: opts(<><M>A</M>, <M>B</M>, <M>E</M>, <M>D</M></>, <><M>E</M>, <M>A</M>, <M>D</M>, <M>B</M></>, <><M>B</M>, <M>A</M>, <M>E</M>, <M>D</M></>, <><M>D</M>, <M>E</M>, <M>A</M>, <M>B</M></>),
     verify: "A, B",
     solution: (
-      <>
-        <p>Always take an end of what&rsquo;s left. In A and B, each variable has only one neighbour when its turn comes.</p>
-        <p><strong>C</strong> begins with <M>B</M>, between <M>A</M> and <M>C</M>: 8 rows. <strong>D</strong> begins with <M>D</M>, between <M>C</M> and <M>E</M>: 8 rows as well.</p>
-        <p><strong>Check:</strong> better still, cross out <M>D</M> and <M>E</M> before you begin. They&rsquo;re below <M>C</M>, and nobody has seen them.</p>
-      </>
+      <Solve
+        idea={<>A table with 4 rows has two letters. So each variable may have only <strong>one</strong> neighbour when its turn comes. In a chain that means: always take an <strong>end</strong> of what’s left.</>}
+        choices={[
+          <>A is an end of the chain. When it’s gone, B is the end. On the other side E is an end, and then D. Each time there’s only one neighbour, so 4 rows.</>,
+          <>E is an end, then A is one, then D, then B. So each variable has only one neighbour when its turn comes, and no table has more than 4 rows.</>,
+          <>B comes first, and it stands between A and C. Its two tables are joined into one with A, B and C. Three letters make 8 rows, and that’s too many.</>,
+          <>D comes first, and it stands between C and E. Before D can be summed out, its two tables must be joined into one with C, D and E. Three letters make 8 rows, and that’s more than 4.</>,
+        ]}
+        right="A, B"
+        check={<>Better still: D and E lie below C, and nobody has seen them. So cross them out before you begin. Then only A and B are left to sum out.</>}
+      />
     ),
   },
   {
@@ -140,11 +185,15 @@ export const SUMMING_PROBLEMS: Problem[] = [
     statement: <>A chain of six yes/no variables, and you want the chance that the <em>last</em> one is yes. If you go through all combinations of the first five and multiply six numbers each time, how many multiplications is that? And if you sum out from left to right, with a full table for each of the variables 2 to 5, and only the &ldquo;yes&rdquo; row for the last?</>,
     answer: r`160,\ \ 18`, verify: "160, 18",
     solution: (
-      <>
-        <p>All combinations: <M>{r`2^5 = 32`}</M>, each with 5 multiplications: 160.</p>
-        <p>Left to right: for variables 2, 3, 4 and 5, each of the two numbers takes two multiplications. That&rsquo;s <M>{r`4 \cdot 4 = 16`}</M>. The last step needs 2 more: 18.</p>
-        <p><strong>Check:</strong> with one more variable it&rsquo;s <M>{r`64 \cdot 6 = 384`}</M> against 22.</p>
-      </>
+      <Solve
+        idea={<>Count the multiplications for both ways. All combinations: the number of cases doubles with every variable. Step by step along the chain: each step costs the same small amount.</>}
+        steps={[
+          { do: <>All combinations of the first five: 32 cases, and six numbers need 5 multiplications.</>, math: r`32 \cdot 5 = 160` },
+          { do: <>Left to right: for each of the variables 2 to 5 there are two numbers to compute (yes and no), each with two products.</>, math: r`4 \cdot 4 = 16` },
+          { do: <>The last one: only “yes”, so two products.</>, math: r`16 + 2 = 18` },
+        ]}
+        check={<>With one variable more: <M>{r`64 \cdot 6 = 384`}</M> against <M>{r`20 + 2 = 22`}</M>. One doubles, the other grows by 4. For 50 variables the first is hopeless and the second takes no time at all.</>}
+      />
     ),
   },
   {
@@ -155,12 +204,15 @@ export const SUMMING_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.62,\ \ 0.32,\ \ \tfrac{31}{47}`, verify: "0.62, 0.32, 31/47",
     solution: (
-      <>
-        <p>Summing out <M>Y</M> gives the chance of <M>Z</M>: <M>{r`0.4 \cdot 1 + 0.6 \cdot 0.5 = 0.7`}</M> with <M>X</M>, and <M>{r`0.4 \cdot 0.5 = 0.2`}</M> without.</p>
-        <MathBlock>{r`0.7 \cdot 0.8 + 0.3 \cdot 0.2 = 0.62, \qquad 0.2 \cdot 0.8 + 0.8 \cdot 0.2 = 0.32.`}</MathBlock>
-        <p>The table of <M>X</M> is one half for both, so it cancels: <M>{r`\tfrac{0.62}{0.94} = \tfrac{31}{47} \approx 0.66`}</M>.</p>
-        <p><strong>Check:</strong> if <M>Z</M> itself had been seen, it would be <M>{r`\tfrac{0.7}{0.9} \approx 0.78`}</M>. <M>T</M> is a weaker sign.</p>
-      </>
+      <Solve
+        idea={<>First sum out Y: that gives the chance of Z for each X. Then sum out Z with the seen T: only the rows for “T yes” matter. What’s left says how well each X explains T.</>}
+        steps={[
+          { do: <>Z, given X yes and X no. The rows of Z are: both 1, only X 0.5, only Y 0.5, neither 0.</>, math: r`0.4 \cdot 1 + 0.6 \cdot 0.5 = 0.7, \qquad 0.4 \cdot 0.5 + 0.6 \cdot 0 = 0.2` },
+          { do: <>Now sum out Z, with the row “T is yes” of its table.</>, math: r`0.7 \cdot 0.8 + 0.3 \cdot 0.2 = 0.62, \qquad 0.2 \cdot 0.8 + 0.8 \cdot 0.2 = 0.32` },
+          { do: <>X has one half for both, so that cancels.</>, math: r`\frac{0.62}{0.62 + 0.32} = \frac{0.62}{0.94} = \frac{31}{47} \approx 0.66` },
+        ]}
+        check={<>If Z itself had been seen, it would be <M>{r`\frac{0.7}{0.7 + 0.2} \approx 0.78`}</M>. T is only a sign of Z, so it moves X less: 0.66. That’s the right direction.</>}
+      />
     ),
   },
   {
@@ -171,11 +223,16 @@ export const SUMMING_PROBLEMS: Problem[] = [
     </>,
     answer: r`8,\ \ 32,\ \ 8`, verify: "8, 32, 8",
     solution: (
-      <>
-        <p>Count the neighbours, and don&rsquo;t forget that parents of a common child are neighbours too. <M>A</M>: <M>B</M> and <M>C</M>. <M>C</M>: <M>A</M>, <M>B</M>, <M>D</M> and <M>E</M>. <M>D</M>: <M>C</M> and <M>E</M>.</p>
-        <MathBlock>{r`2^{3} = 8, \qquad 2^{5} = 32, \qquad 2^{3} = 8.`}</MathBlock>
-        <p><strong>Check:</strong> from the tables: <M>C</M> stands in those of <M>C</M> (<M>ABC</M>), <M>D</M> (<M>CD</M>) and <M>E</M> (<M>CDE</M>). Together that&rsquo;s five letters.</p>
-      </>
+      <Solve
+        idea={<>Count for each variable all letters that stand together with it in some table. The table of a child contains the child <strong>and all its parents</strong>. So parents of a common child are neighbours too, even without an arrow between them.</>}
+        steps={[
+          { do: <>The tables are about A, B, ABC, CD, CDE and EF.</> },
+          { do: <>A stands in A and ABC: the letters A, B, C.</>, math: r`2^3 = 8` },
+          { do: <>C stands in ABC, CD and CDE: A, B, C, D, E.</>, math: r`2^5 = 32` },
+          { do: <>D stands in CD and CDE: C, D, E.</>, math: r`2^3 = 8` },
+        ]}
+        check={<>The mistake to avoid: looking only at the arrows. A has one arrow, to C, but also B as a neighbour, because they share the child C.</>}
+      />
     ),
   },
   {
@@ -184,11 +241,17 @@ export const SUMMING_PROBLEMS: Problem[] = [
     options: opts(<>Fixing a seen variable never makes a table larger.</>, <>If a variable is seen to be yes, its rows for &ldquo;no&rdquo; are set to 1.</>, <>Summing out a variable that has no children and hasn&rsquo;t been seen gives a table full of ones.</>, <>The total of the last table, before dividing, is the chance of what was seen.</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: rows are only deleted. C: such a variable stands only in its own table, and for each combination of its parents, yes and no add up to 1. D: the last table holds the chance of each answer together with what was seen.</p>
-        <p><strong>B</strong>: they&rsquo;re deleted, or set to 0. With ones, you&rsquo;d count worlds that didn&rsquo;t happen.</p>
-        <p><strong>Check:</strong> C is the reason why such variables can be crossed out before you start.</p>
-      </>
+      <Solve
+        idea={<>Go through the three operations: <strong>fixing</strong> what’s seen (rows are deleted), <strong>summing out</strong> (rows are added), and at the end <strong>dividing</strong> by the total.</>}
+        choices={[
+          <>Fixing a seen variable only crosses out the rows that don’t fit what was seen. Rows disappear, and none is added.</>,
+          <>The rows for “no” didn’t happen. They’re deleted, or set to 0. With ones you’d count worlds that didn’t happen.</>,
+          <>Such a variable stands only in its own table. For each combination of its parents, yes and no add up to 1.</>,
+          <>The last table holds the chance of each answer <strong>together with</strong> what was seen. Their sum is the chance of what was seen.</>,
+        ]}
+        right="A, C, D"
+        check={<>C is the reason why such variables can be crossed out before you start: multiplying by 1 changes nothing.</>}
+      />
     ),
   },
   {
@@ -198,11 +261,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     answer: r`4,\ \ 4`, verify: "4, 4",
     technique: "cross out, fix, and only then sum out",
     solution: (
-      <>
-        <p>Nothing seen: the other 19 results lie below the question and can be crossed out. <M>F</M> and the first result are left. Summing out <M>F</M> takes a table with 4 rows.</p>
-        <p>The 19 seen: each of their tables shrinks to one about <M>F</M> alone. Again only <M>F</M> has to be summed out, with the first result as its only neighbour: 4 rows.</p>
-        <p><strong>Check:</strong> summing out <M>F</M> <em>without</em> thinking would have built a table with <M>{r`2^{21}`}</M> rows, over two million.</p>
-      </>
+      <Solve
+        idea={<>Two clever moves. What lies below, unasked and unseen, can be crossed out. And a <strong>seen</strong> variable shrinks its table: only F is left in it. So in both cases F has hardly any company.</>}
+        steps={[
+          { do: <>Nothing seen: the other 19 results go. F and the first result are left.</>, math: r`2^2 = 4` },
+          { do: <>The 19 are seen: each of their tables is now one about F alone. Summing out F, only the first result stands with it.</>, math: r`2^2 = 4` },
+        ]}
+        check={<>Without thinking, summing out F at the beginning would have built a table about 21 variables: <M>{r`2^{21}`}</M> rows, over two million. Same answer, different work.</>}
+      />
     ),
   },
   {
@@ -214,11 +280,16 @@ export const SUMMING_PROBLEMS: Problem[] = [
     answer: r`8,\ \ 148`, verify: "8, 148",
     technique: "a narrow graph stays cheap, however long it is",
     solution: (
-      <>
-        <p><M>{r`P_1`}</M> stands with <M>{r`P_2`}</M> and <M>{r`Q_1`}</M>: 8 rows. Then <M>{r`Q_1`}</M> stands with <M>{r`P_2`}</M> and <M>{r`Q_2`}</M>: 8 rows. Then <M>{r`P_2`}</M> with <M>{r`Q_2`}</M> and <M>{r`P_3`}</M>, and so on. There are always two neighbours.</p>
-        <p>The last to go is <M>{r`P_{10}`}</M>, with <M>{r`Q_{10}`}</M> as its only neighbour: 4 rows. In total <M>{r`18 \cdot 8 + 4 = 148`}</M>.</p>
-        <p><strong>Check:</strong> the direct sum has <M>{r`2^{19}`}</M> terms, more than half a million. The width of the graph decides the cost, not its length.</p>
-      </>
+      <Solve
+        idea={<>Take the variables two by two from the left. At every step, look who stands together with the one that goes. The two chains are long, but they’re only <strong>two wide</strong>.</>}
+        steps={[
+          { do: <><M>{r`P_1`}</M> stands with <M>{r`P_2`}</M> and <M>{r`Q_1`}</M>.</>, math: r`2^3 = 8` },
+          { do: <>Then <M>{r`Q_1`}</M> stands with <M>{r`P_2`}</M> and <M>{r`Q_2`}</M>: 8 again. And so it goes on: always two neighbours.</> },
+          { do: <>The last to go is <M>{r`P_{10}`}</M>, with only <M>{r`Q_{10}`}</M> left: 4 rows. In all, 19 variables are summed out: 18 with 8 rows and one with 4.</>, math: r`18 \cdot 8 + 4 = 148` },
+          { do: <>So no table on the way has more than</>, math: r`8` },
+        ]}
+        check={<>The direct sum has <M>{r`2^{19}`}</M> terms, more than half a million. So the <strong>width</strong> of the graph decides the cost, not its length. With three chains side by side the tables would have 16 rows.</>}
+      />
     ),
   },
   {
@@ -228,11 +299,16 @@ export const SUMMING_PROBLEMS: Problem[] = [
     answer: r`0.6852,\ \ 0.75`, verify: "0.6852, 0.75",
     technique: "one step is a matrix, so follow the distance to its fixed point",
     solution: (
-      <>
-        <p>A step is <M>{r`p \mapsto 0.3 + 0.6p`}</M>. It leaves <M>{r`p = 0.75`}</M> alone. The distance from there shrinks by 0.6 each day. At the start it&rsquo;s −0.5, and four steps later</p>
-        <MathBlock>{r`0.75 - 0.5 \cdot 0.6^4 = 0.75 - 0.0648 = 0.6852.`}</MathBlock>
-        <p><strong>Check:</strong> step by step: 0.25, 0.45, 0.57, 0.642, 0.6852. The 0.6 is the second eigenvalue of the matrix with the rows 0.9, 0.1 and 0.3, 0.7. The first one is 1.</p>
-      </>
+      <Solve
+        idea={<>Turn one day into a formula: if it works with the chance <M>{r`p`}</M> today, what’s the chance tomorrow? Then look for the value that <strong>doesn’t change</strong>. The distance from it shrinks by the same factor every day.</>}
+        steps={[
+          { do: <>It works tomorrow if it works today and holds, or doesn’t work and is repaired.</>, math: r`0.9p + 0.3(1 - p) = 0.3 + 0.6p` },
+          { do: <>In the long run the chance no longer changes. So today and tomorrow are equal.</>, math: r`p = 0.3 + 0.6p \quad\Rightarrow\quad 0.4p = 0.3 \quad\Rightarrow\quad p = 0.75` },
+          { do: <>On day 1 the distance is <M>{r`0.25 - 0.75 = -0.5`}</M>. Each of the 4 days multiplies it by 0.6.</>, math: r`0.75 - 0.5 \cdot 0.6^4 = 0.75 - 0.5 \cdot 0.1296 = 0.6852` },
+          { do: <>After a very long time the distance is gone.</>, math: r`0.75` },
+        ]}
+        check={<>Step by step: 0.25, 0.45, 0.57, 0.642, 0.6852. And 0.6 is the second eigenvalue of the matrix with the rows 0.9, 0.1 and 0.3, 0.7. The first one is 1, and it belongs to the 0.75.</>}
+      />
     ),
   },
   {
@@ -242,10 +318,14 @@ export const SUMMING_PROBLEMS: Problem[] = [
     answer: r`2048,\ \ 1024`, verify: "2048, 1024",
     technique: "a table is never smaller than one family",
     solution: (
-      <>
-        <p>The table is about 11 variables: <M>{r`2^{11} = 2048`}</M>. With the result fixed, half of it is left, about all ten causes: 1,024 rows. Whichever cause goes first, it stands in this table.</p>
-        <p><strong>Check:</strong> no order helps, because all ten hang together from the start. If the result is something simple, such as &ldquo;at least one of them&rdquo;, use that: one minus the chance of none is a single product.</p>
-      </>
+      <Solve
+        idea={<>The table of the result is about all ten causes and the result itself: 11 variables. Fixing the seen result halves it. After that, every cause stands in this one large table.</>}
+        steps={[
+          { do: <>The whole table, with yes and no.</>, math: r`2^{11} = 2048` },
+          { do: <>The result is fixed: ten causes are left, whichever you take first.</>, math: r`2^{10} = 1024` },
+        ]}
+        check={<>No order helps here, because all ten hang together from the start. But if the result is something simple, such as “at least one of them”, use that: one minus the chance of none is a single product of ten numbers.</>}
+      />
     ),
   },
 ];

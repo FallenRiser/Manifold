@@ -1,3 +1,4 @@
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: F1 is for class 1 at the 0.5 threshold, 2TP/(2TP + FP + FN); the AUC is
 // the share of (positive, negative) pairs in which the positive scores higher, ties counting a half; a bootstrap
 // resample draws n of the n cases with replacement; a permutation p-value is (1 + k)/(1 + B); z = 1.96.
+
+const r = String.raw;
 
 export const RESAMPLE_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -21,17 +24,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.01785;\ \ 0.8150 \text{ to } 0.8850`,
     verify: "0.01785, 0.8150, 0.8850",
     solution: (
-      <>
-        <p>
-          A resample&rsquo;s number right is binomial: 400 draws, each right with probability{" "}
-          <M>{String.raw`\hat p = 0.85`}</M>, the share in the test set. So the resampled accuracy has standard deviation
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} \sqrt{\frac{\hat p(1 - \hat p)}{n}} = \sqrt{\frac{0.85 \times 0.15}{400}} = 0.01785, \\ 0.85 \pm 1.96 \times 0.01785 = 0.8150 \text{ to } 0.8850. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> this is the plug-in standard error from the page on accuracy intervals. For an
-          average of right and wrong, the bootstrap rediscovers the formula.
-        </p>
-      </>
+      <Solve
+        idea={<>The <strong>bootstrap</strong> draws new test sets from your own test set, with putting back. In each draw a case is right with the chance that the share in your set has, 0.85. So the number right in a resample is binomial, and you know its spread without drawing anything.</>}
+        steps={[
+          { do: <>First the share of right answers.</>, math: r`\frac{340}{400} = 0.85` },
+          { do: <>The standard deviation of the resampled accuracy.</>, math: r`\sqrt{\frac{0.85 \cdot 0.15}{400}} \approx 0.01785` },
+          { do: <>1.96 of them to both sides.</>, math: r`0.85 - 0.03499 \approx 0.8150, \qquad 0.85 + 0.03499 \approx 0.8850` },
+        ]}
+        check={<>That’s exactly the ordinary formula for the standard error of an accuracy. So for a simple share you don’t need the bootstrap. Its use begins where there’s no formula, like for F1 or the AUC.</>}
+      />
     ),
   },
   {
@@ -44,17 +45,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.8,\ 0.7273,\ 0.7619`,
     verify: "0.8, 0.7273, 0.7619",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{precision} = \frac{80}{100} = 0.8, \qquad \text{recall} = \frac{80}{110} = 0.7273, \\ F_1 = \frac{2 \times 80}{2 \times 80 + 20 + 30} = \frac{160}{210} = 0.7619. \end{gathered}`}</MathBlock>
-        <p>
-          The 120 true negatives appear nowhere. F1 is a ratio of two counts that both vary from test set to test set,
-          which is why it has no simple standard error.
-        </p>
-        <p>
-          <strong>Check:</strong> F1 is the harmonic mean of precision and recall:{" "}
-          <M>{String.raw`2 \times 0.8 \times 0.7273/(0.8 + 0.7273) = 0.7619`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<><strong>Precision</strong>: of those that the model called positive, how many are? <strong>Recall</strong>: of the real positives, how many did it find? <strong>F1</strong> combines the two into one number. The true negatives appear in none of them.</>}
+        steps={[
+          { do: <>Called positive: <M>{r`80 + 20 = 100`}</M>.</>, math: r`\frac{80}{100} = 0.8` },
+          { do: <>Really positive: <M>{r`80 + 30 = 110`}</M>.</>, math: r`\frac{80}{110} \approx 0.7273` },
+          { do: <>F1: twice the hits, over twice the hits plus both kinds of errors.</>, math: r`\frac{2 \cdot 80}{2 \cdot 80 + 20 + 30} = \frac{160}{210} \approx 0.7619` },
+        ]}
+        check={<>F1 is the harmonic mean of the two: <M>{r`\tfrac{2 \cdot 0.8 \cdot 0.7273}{0.8 + 0.7273} = 0.7619`}</M>. It lies between them, a little closer to the smaller one.</>}
+      />
     ),
   },
   {
@@ -67,16 +66,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`7/9 = 0.778`,
     verify: "7/9",
     solution: (
-      <>
-        <p>
-          There are 3 &times; 3 = 9 (positive, negative) pairs. The positive at 0.9 beats all three negatives; 0.7 beats
-          0.3 and 0.2; 0.4 beats 0.3 and 0.2. That is 3 + 2 + 2 = 7 pairs won, so the AUC is 7/9 = 0.778.
-        </p>
-        <p>
-          <strong>Check:</strong> ranked from lowest, the positives hold ranks 3, 4 and 6, sum 13. Subtracting the
-          smallest possible sum, 1 + 2 + 3 = 6, leaves 7 pairs won.
-        </p>
-      </>
+      <Solve
+        idea={<>The <strong>AUC</strong> is a chance: pick a random positive and a random negative case. How often does the positive one get the higher score? With few cases, just count all the pairs.</>}
+        steps={[
+          { do: <>Every positive case meets every negative one.</>, math: r`3 \cdot 3 = 9` },
+          { do: <>0.9 beats all three negatives (0.8, 0.3, 0.2). 0.7 beats 0.3 and 0.2. 0.4 beats 0.3 and 0.2.</>, math: r`3 + 2 + 2 = 7` },
+          { do: <>The AUC is the share of the pairs that are won.</>, math: r`\frac79 \approx 0.778` },
+        ]}
+        check={<>With ranks: sort all six from low to high: 0.2, 0.3, 0.4, 0.7, 0.8, 0.9. The positives have the ranks 3, 4 and 6, with the sum 13. Take away the smallest possible sum, <M>{r`1 + 2 + 3 = 6`}</M>: 7 pairs.</>}
+      />
     ),
   },
   {
@@ -89,17 +87,14 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.0038;\ \ 0.0001`,
     verify: "0.0038, 0.0001",
     solution: (
-      <>
-        <MathBlock>{String.raw`p = \frac{1 + 37}{1 + 10{,}000} = 0.0038, \qquad \frac{1 + 0}{10{,}001} = 0.0001.`}</MathBlock>
-        <p>
-          The observed arrangement is itself one of the arrangements the null allows, so it is counted: a random
-          permutation test never reports p = 0.
-        </p>
-        <p>
-          <strong>Check:</strong> 37/10,000 = 0.0037 without the added ones; with this many swaps the difference is in the
-          fourth decimal.
-        </p>
-      </>
+      <Solve
+        idea={<>A <strong>permutation test</strong> asks: if the labels (or the two models) could be swapped freely, how often would the lead be at least this large? The arrangement you really saw is one of the possible ones as well, so it counts too: 1 on top and 1 below.</>}
+        steps={[
+          { do: <>The observed lead counts as one more swap, on top and below.</>, math: r`\frac{1 + 37}{1 + 10000} = \frac{38}{10001} \approx 0.0038` },
+          { do: <>If none of the swaps reaches the lead, only the observed one is left on top.</>, math: r`\frac{1}{10001} \approx 0.0001` },
+        ]}
+        check={<>Without the added 1, the second would be 0, and a chance of exactly 0 can’t be true: at least the arrangement you saw is possible. So the smallest value that such a test can report is about one over the number of swaps.</>}
+      />
     ),
   },
   {
@@ -112,21 +107,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.58 \text{ to } 0.76;\ \ 0.64 \text{ to } 0.82`,
     verify: "0.64, 0.82",
     solution: (
-      <>
-        <p>
-          The percentile interval reads the two points directly: 0.58 to 0.76. The basic interval reflects them around
-          the estimate:
-        </p>
-        <MathBlock>{String.raw`2 \times 0.70 - 0.76 = 0.64, \qquad 2 \times 0.70 - 0.58 = 0.82.`}</MathBlock>
-        <p>
-          The resamples spread 0.12 below the estimate and 0.06 above it. The percentile interval keeps that shape; the
-          basic interval turns it over, reasoning that if resamples fall short of the sample by up to 0.12, the sample
-          may fall short of the truth by as much.
-        </p>
-        <p>
-          <strong>Check:</strong> both intervals are 0.18 wide; only their position differs.
-        </p>
-      </>
+      <Solve
+        idea={<>Two ways to turn bootstrap values into an interval. The <strong>percentile</strong> interval just reads off the two points. The <strong>basic</strong> interval reasons like this: if resamples stray by so much from my sample, then my sample strays by as much from the truth, in the <strong>opposite</strong> direction. So it mirrors the points.</>}
+        steps={[
+          { do: <>The percentile interval simply takes the two points as they are.</>, math: r`0.58 \quad \text{to} \quad 0.76` },
+          { do: <>Basic, lower end: mirror the upper point.</>, math: r`2 \cdot 0.70 - 0.76 = 0.64` },
+          { do: <>Basic, upper end: mirror the lower point.</>, math: r`2 \cdot 0.70 - 0.58 = 0.82` },
+        ]}
+        check={<>Both are 0.18 wide. The resamples reached 0.12 down and 0.06 up. The percentile interval keeps that shape, the basic one turns it over: 0.06 down and 0.12 up.</>}
+      />
     ),
   },
 
@@ -142,24 +131,16 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.5,\ 0.03544,\ 3.386`,
     verify: "0.5, 0.03544, 3.386",
     solution: (
-      <>
-        <p>
-          After shuffling, the number <M>K</M> of predicted-1 cases that are labelled 1 is hypergeometric: 100 draws from
-          200 cases of which 100 are class 1. The predicted-0 cases then have <M>{String.raw`100 - K`}</M> class-1 labels,
-          so the number right is <M>{String.raw`K + (100 - (100 - K)) = 2K`}</M> and the accuracy is{" "}
-          <M>{String.raw`K/100`}</M>.
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} E[K] = 100 \times \tfrac{100}{200} = 50, \qquad \text{Var}(K) = 100 \times \tfrac12 \times \tfrac12 \times \tfrac{100}{199} = 12.56, \\ \text{sd of the accuracy} = \frac{\sqrt{12.56}}{100} = 0.03544, \qquad \frac{0.62 - 0.5}{0.03544} = 3.386. \end{gathered}`}</MathBlock>
-        <p>
-          The test answers &ldquo;does the model use the features at all?&rdquo; Almost any model passes it, which is why
-          it says little about how good the model is.
-        </p>
-        <p>
-          <strong>Check:</strong> labels drawn independently, each 1 with probability one half, would give{" "}
-          <M>{String.raw`\text{Var}(K) = 25`}</M> and an sd of 0.05. A shuffle keeps exactly 100 ones, which roughly halves
-          the variance: the factor 100/199.
-        </p>
-      </>
+      <Solve
+        idea={<>If you shuffle the labels, any link between features and labels is gone. So the shuffled accuracy shows what pure chance gives. The number of matches is hypergeometric: drawing without putting back. Then see how far the real 124 is from that.</>}
+        steps={[
+          { do: <>Let <M>{r`K`}</M> be the predicted 1s that really are 1. By symmetry the number right is <M>{r`2K`}</M>, and the accuracy is <M>{r`\tfrac{2K}{200} = \tfrac{K}{100}`}</M>. <M>{r`K`}</M> has the mean</>, math: r`100 \cdot \frac{100}{200} = 50 \quad\Rightarrow\quad \text{mean accuracy } 0.5` },
+          { do: <>The variance of <M>{r`K`}</M>, with the factor for not putting back.</>, math: r`100 \cdot \frac12 \cdot \frac12 \cdot \frac{200 - 100}{200 - 1} = 25 \cdot \frac{100}{199} \approx 12.563` },
+          { do: <>The standard deviation of the accuracy.</>, math: r`\frac{\sqrt{12.563}}{100} \approx 0.03544` },
+          { do: <>See how many standard deviations 0.62 lies above the mean, 0.5.</>, math: r`\frac{0.62 - 0.5}{0.035444} \approx 3.386` },
+        ]}
+        check={<>3.4 standard deviations: the model does use the features. But that’s a low bar. Almost any model passes it, so it says little about how <strong>good</strong> the model is.</>}
+      />
     ),
   },
   {
@@ -174,17 +155,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`7.681,\ 2.474,\ 0.0134`,
     verify: "7.681, 2.474, 0.0134",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{sd}(2X - 59) = 2\sqrt{59 \times \tfrac14} = \sqrt{59} = 7.681, \\ z = \frac{39 - 20}{7.681} = 2.474, \qquad p = 2\Phi(-2.474) = 0.0134. \end{gathered}`}</MathBlock>
-        <p>
-          Only the 59 cases where the two disagree can change under a swap; on the other 441 swapping two equal
-          verdicts does nothing. The exact tail gives 0.0183, and the 10,000 random swaps in the cell gave 0.0164.
-        </p>
-        <p>
-          <strong>Check:</strong> with a continuity correction, <M>{String.raw`(19 - 1)/7.681 = 2.343`}</M> and p = 0.019,
-          next to the exact value.
-        </p>
-      </>
+      <Solve
+        idea={<>Swapping the two models on a case changes something only where they disagree. So only those 59 cases matter, and each swap is a coin flip. The lead is “heads minus tails” of 59 flips.</>}
+        steps={[
+          { do: <>The lead is <M>{r`2X - 59`}</M>. The factor 2 doubles the standard deviation.</>, math: r`2 \cdot \sqrt{59 \cdot \frac14} = \sqrt{59} \approx 7.681` },
+          { do: <>Divide the observed lead by its standard deviation.</>, math: r`z = \frac{39 - 20}{7.681} \approx 2.474` },
+          { do: <>Both directions count, so double the tail.</>, math: r`2\Phi(-2.4736) \approx 0.0134` },
+        ]}
+        check={<>This is McNemar’s test once more: <M>{r`\tfrac{c - b}{\sqrt{b + c}}`}</M>. The exact value is 0.0183, and 10,000 random swaps gave 0.0164. With the correction, <M>{r`\tfrac{18}{7.681} = 2.343`}</M> gives 0.019, very close.</>}
+      />
     ),
   },
   {
@@ -200,17 +179,16 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.0151`,
     verify: "0.0151",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} Q_1 = \frac{0.8854}{1.1146} = 0.7944, \quad Q_2 = \frac{2 \times 0.7839}{1.8854} = 0.8316, \quad A^2 = 0.7839, \\ \text{SE}^2 = \frac{0.1015 + 256 \times 0.0104 + 242 \times 0.0476}{257 \times 243} = \frac{14.31}{62{,}451} = 0.000229, \quad \text{SE} = 0.0151. \end{gathered}`}</MathBlock>
-        <p>
-          A formula exists after all, but <M>{String.raw`Q_1`}</M> and <M>{String.raw`Q_2`}</M> come from assuming the two
-          classes&rsquo; scores have exponential-shaped distributions. Here it lands 4% below the bootstrap.
-        </p>
-        <p>
-          <strong>Check:</strong> over fresh 500-case test sets the AUC&rsquo;s real spread is 0.0143; both estimates are
-          the right size.
-        </p>
-      </>
+      <Solve
+        idea={<>There is a formula for the standard error of an AUC. It looks long, but it’s only putting numbers in. Do it in small steps: <M>{r`A^2`}</M>, <M>{r`Q_1`}</M>, <M>{r`Q_2`}</M>, then the three terms on top.</>}
+        steps={[
+          { do: <>Put <M>{r`A = 0.8854`}</M> into the formulas for <M>{r`Q_1`}</M> and <M>{r`Q_2`}</M>.</>, math: r`A^2 \approx 0.78393, \qquad Q_1 = \frac{0.8854}{1.1146} \approx 0.79436, \qquad Q_2 = \frac{2 \cdot 0.78393}{1.8854} \approx 0.83158` },
+          { do: <>Now the three terms of the sum, one after the other.</>, math: r`0.8854 \cdot 0.1146 \approx 0.10147, \qquad 256 \cdot 0.01043 \approx 2.670, \qquad 242 \cdot 0.04765 \approx 11.531` },
+          { do: <>Add them, and divide by <M>{r`257 \cdot 243 = 62451`}</M>.</>, math: r`\frac{14.303}{62451} \approx 0.000229` },
+          { do: <>That was the squared standard error. Take the root.</>, math: r`\sqrt{0.000229} \approx 0.0151` },
+        ]}
+        check={<>The bootstrap gave 0.0158, and the real spread over fresh test sets is 0.0143. So both are the right size. The formula assumes a certain shape for the scores, and the bootstrap doesn’t.</>}
+      />
     ),
   },
   {
@@ -223,20 +201,14 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`7{,}600`,
     verify: "7600",
     solution: (
-      <>
-        <p>
-          Each permutation either reaches the observed statistic or does not, with probability <M>p</M>, so the share
-          that do has standard error <M>{String.raw`\sqrt{p(1 - p)/B}`}</M>:
-        </p>
-        <MathBlock>{String.raw`B = \frac{p(1 - p)}{\text{SE}^2} = \frac{0.05 \times 0.95}{0.0025^2} = 7{,}600.`}</MathBlock>
-        <p>
-          Then an estimate of 0.045 or 0.055 is two standard errors from 0.05. With 1,000 permutations the standard error is
-          0.0069, and a reported 0.04 says little about which side of 0.05 the test is on.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`\sqrt{0.0475/7600} = 0.0025`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>A permutation <M>{r`p`}</M>-value is itself a measured share: so many of <M>{r`B`}</M> swaps reached the lead. So it has a standard error, <M>{r`\sqrt{\tfrac{p(1 - p)}{B}}`}</M>. Set that to the target and solve for <M>{r`B`}</M>.</>}
+        steps={[
+          { do: <>The estimated p-value is a share of <M>{r`B`}</M> swaps. Square its standard error, and solve for <M>{r`B`}</M>.</>, math: r`B = \frac{p(1 - p)}{\text{SE}^2} = \frac{0.05 \cdot 0.95}{0.0025^2}` },
+          { do: <>Put in the numbers.</>, math: r`\frac{0.0475}{0.00000625} = 7600` },
+        ]}
+        check={<>Put it back: <M>{r`\sqrt{0.0475/7600} = 0.0025`}</M>. With only 1,000 swaps the standard error is 0.0069. Then a reported 0.04 could just as well be 0.05 or 0.03. So near the limit, use many swaps.</>}
+      />
     ),
   },
 
@@ -257,22 +229,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.9487;\ \ n \ge 51`,
     verify: "0.9487, 51",
     solution: (
-      <>
-        <p>
-          A resample draws <M>n</M> values independently from the sample, each with mean <M>{String.raw`\bar x`}</M> and
-          variance <M>{String.raw`\hat\sigma^2 = \tfrac1n\sum(x_i - \bar x)^2 = \tfrac{n - 1}{n}s^2`}</M>. So
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} \frac{\hat\sigma/\sqrt n}{s/\sqrt n} = \sqrt{\frac{n - 1}{n}} = \sqrt{0.9} = 0.9487 \text{ at } n = 10; \\ \sqrt{\frac{n - 1}{n}} \ge 0.99 \iff \frac1n \le 0.0199 \iff n \ge 50.25. \end{gathered}`}</MathBlock>
-        <p>
-          From <M>{String.raw`n = 51`}</M> on. The bootstrap is the plug-in principle: it treats the sample as the
-          population, so it inherits the plug-in variance with its divisor <M>n</M>, the estimator the page on bias
-          showed runs low. At the sizes of a test set the difference is negligible; at ten values it is 5%.
-        </p>
-        <p>
-          <strong>Check:</strong> at <M>{String.raw`n = 50`}</M>, <M>{String.raw`\sqrt{0.98} = 0.98995`}</M>, just short of
-          0.99.
-        </p>
-      </>
+      <Solve
+        idea={<>The bootstrap treats your sample as if it were the whole population. So its variance is the one that divides by <M>{r`n`}</M>, not by <M>{r`n - 1`}</M>. That’s a little too small, by a factor that depends only on <M>{r`n`}</M>.</>}
+        steps={[
+          { do: <>The ratio of the two variances is <M>{r`\tfrac{n - 1}{n}`}</M>. For the standard deviations take the root.</>, math: r`\sqrt{\frac{9}{10}} \approx 0.9487` },
+          { do: <>Less than 1% missing means that the root is above 0.99.</>, math: r`1 - \frac1n > 0.9801 \quad\Rightarrow\quad \frac1n < 0.0199 \quad\Rightarrow\quad n > 50.25` },
+          { do: <>The number must be larger than 50.25, so take the next whole one.</>, math: r`51` },
+        ]}
+        check={<>At 50 it’s <M>{r`\sqrt{0.98} = 0.98995`}</M>, just short. So with ten values the bootstrap is 5% too confident, and with a test set of hundreds you’ll never notice.</>}
+      />
     ),
   },
   {
@@ -289,18 +254,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.3675;\ \ 316.2`,
     verify: "0.3675, 316.2",
     solution: (
-      <>
-        <MathBlock>{String.raw`\Big(1 - \frac{1}{500}\Big)^{500} = e^{500 \ln 0.998} = e^{-1.001} = 0.3675, \qquad 500 \times (1 - 0.3675) = 316.2.`}</MathBlock>
-        <p>
-          The second step adds the 500 indicators &ldquo;case <M>i</M> is present&rdquo;, each with mean 0.6325; their sum
-          has mean 316.2 whatever the dependence between them. A resample holds about 63% of the cases, many of them
-          twice or more, and that duplication is what makes it vary like a fresh test set.
-        </p>
-        <p>
-          <strong>Check:</strong> as <M>n</M> grows, <M>{String.raw`(1 - 1/n)^n \to e^{-1} = 0.3679`}</M>; at 500 the value
-          is already within 0.0004 of it.
-        </p>
-      </>
+      <Solve
+        idea={<>A resample has 500 draws, and each misses a given case with chance <M>{r`\tfrac{499}{500}`}</M>. So the chance of missing it every time is that to the power 500. For the average number of different cases, add up the chances “is in” over all cases.</>}
+        steps={[
+          { do: <>One draw misses the case with the chance <M>{r`1 - \frac{1}{500}`}</M>. All 500 draws have to miss it.</>, math: r`\left(1 - \frac{1}{500}\right)^{500} \approx 0.3675` },
+          { do: <>So each case is present with the chance</>, math: r`1 - 0.3675 = 0.6325` },
+          { do: <>Means add up. So multiply by the 500 cases.</>, math: r`500 \cdot 0.63248 \approx 316.2` },
+        ]}
+        check={<>For large <M>{r`n`}</M> the first number goes to <M>{r`\tfrac1e = 0.3679`}</M>. So a bootstrap sample holds about 63% of the cases, some of them twice or more. Random forests use the other 37% as a free test set: the “out-of-bag” cases.</>}
+      />
     ),
   },
   {
@@ -319,20 +281,15 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.0597;\ \ 0.0231`,
     verify: "0.0597, 0.0231",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} A = 0.90:\ \ \text{SE}^2 = \frac{0.09 + 14(0.8182 - 0.81) + 14(0.8526 - 0.81)}{225} \\ = \frac{0.8014}{225}, \qquad \text{SE} = 0.0597; \\ A = 0.985:\ \ \text{SE}^2 = \frac{0.0148 + 14(0.97044 - 0.97023) + 14(0.97756 - 0.97023)}{225} \\ = \frac{0.1205}{225}, \qquad \text{SE} = 0.0231. \end{gathered}`}</MathBlock>
-        <p>
-          The spread of an AUC shrinks as it nears 1, because there is less room above it. A test set that happens to
-          rank its 30 cases almost perfectly also looks precise: its resamples spread about 0.023, so its interval runs
-          roughly from 0.94 to 1 and cannot reach 0.90. An unlucky test set at 0.78 gets a wide interval and still
-          covers. Misses therefore come almost all from the lucky side.
-        </p>
-        <p>
-          <strong>Check:</strong> over 2,000 test sets of 30, the luckiest tenth averaged AUC 0.985 with intervals 0.056
-          wide, the unluckiest tenth 0.783 with intervals 0.36 wide; 10.2% of intervals lay above the truth and 0.65%
-          below it. The same thing happens to the plug-in interval for an accuracy near 100%.
-        </p>
-      </>
+      <Solve
+        idea={<>Near 1 there’s little room above, so the AUC varies less there. A test set that was <strong>lucky</strong> and shows 0.985 therefore also looks <strong>precise</strong>. Its interval is short and can’t reach down to the truth. Work out both standard errors to see it.</>}
+        steps={[
+          { do: <>At <M>{r`A = 0.90`}</M>: <M>{r`A^2 = 0.81`}</M>, <M>{r`Q_1 = \tfrac{0.9}{1.1} \approx 0.81818`}</M>, <M>{r`Q_2 = \tfrac{1.62}{1.9} \approx 0.85263`}</M>.</>, math: r`\frac{0.09 + 14 \cdot 0.00818 + 14 \cdot 0.04263}{225} = \frac{0.80137}{225} \approx 0.0035616, \qquad \text{SE} \approx 0.0597` },
+          { do: <>At <M>{r`A = 0.985`}</M>: <M>{r`A^2 = 0.970225`}</M>, <M>{r`Q_1 \approx 0.970443`}</M>, <M>{r`Q_2 \approx 0.977557`}</M>.</>, math: r`\frac{0.014775 + 14 \cdot 0.000218 + 14 \cdot 0.007332}{225} = \frac{0.120475}{225} \approx 0.00053544, \qquad \text{SE} \approx 0.0231` },
+          { do: <>So the lucky test set has an interval of roughly 0.94 to 1. The truth, 0.90, is outside. An unlucky one, at 0.78, has a wide interval and still contains it.</> },
+        ]}
+        check={<>Over 2,000 test sets of 30 cases, 10.2% of the intervals lay above the truth and only 0.65% below. The same happens with an accuracy near 100%: a perfect score has no spread at all.</>}
+      />
     ),
   },
   {
@@ -352,22 +309,16 @@ export const RESAMPLE_PROBLEMS: Problem[] = [
     answer: String.raw`0.05;\ \ 1/11 = 0.0909`,
     verify: "0.05, 0.0909",
     solution: (
-      <>
-        <p>
-          Let <M>k</M> be how many permuted statistics are at least the observed one. By exchangeability the observed
-          value is equally likely to sit at any of the <M>{String.raw`B + 1`}</M> ranks, so <M>k</M> is uniform on{" "}
-          <M>{String.raw`0, 1, \dots, B`}</M>.
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} B = 99:\ \ \frac{1 + k}{100} \le 0.05 \iff k \le 4, \qquad P = \frac{5}{100} = 0.05; \\ B = 10:\ \ \frac{k}{10} \le 0.05 \iff k = 0, \qquad P = \frac{1}{11} = 0.0909. \end{gathered}`}</MathBlock>
-        <p>
-          The ones make the test exact: it rejects a true null with probability at most <M>{String.raw`\alpha`}</M> for any{" "}
-          <M>B</M>. Leaving them out lets a small <M>B</M> reject 9% of the time at a nominal 5%.
-        </p>
-        <p>
-          <strong>Check:</strong> with the ones and <M>{String.raw`B = 10`}</M>, <M>{String.raw`(1 + k)/11 \le 0.05`}</M>{" "}
-          never holds, since the smallest possible p is 1/11: ten permutations cannot reject at 5% at all.
-        </p>
-      </>
+      <Solve
+        idea={<>If nothing is going on, the real arrangement is just one of <M>{r`B + 1`}</M> equally likely ones. So the number <M>{r`k`}</M> of permuted values that reach it is equally likely to be 0, 1, up to <M>{r`B`}</M>. Count which <M>{r`k`}</M> lead to a rejection.</>}
+        steps={[
+          { do: <>With the ones and <M>{r`B = 99`}</M>.</>, math: r`\frac{1 + k}{100} \le 0.05 \quad\Rightarrow\quad k \le 4` },
+          { do: <>That’s 5 of the 100 possible values.</>, math: r`\frac{5}{100} = 0.05` },
+          { do: <>Without the ones and <M>{r`B = 10`}</M>.</>, math: r`\frac{k}{10} \le 0.05 \quad\Rightarrow\quad k = 0` },
+          { do: <>That’s 1 of the 11 possible places, so the chance is</>, math: r`\frac{1}{11} \approx 0.0909` },
+        ]}
+        check={<>So the added ones make the test exact, and leaving them out nearly doubles the false alarms with few swaps. With the ones and <M>{r`B = 10`}</M> the smallest possible value is <M>{r`\tfrac{1}{11} = 0.09`}</M>: ten swaps can never reject at 5%. That’s honest.</>}
+      />
     ),
   },
 ];

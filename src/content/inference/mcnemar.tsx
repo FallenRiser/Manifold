@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/two-models-one-test-set, to the standard in docs/math-pedagogy-plan.md §5.
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: b = cases only the model gets right, c = cases only the challenger gets
 // right, m = b + c; tests two-sided at 0.05; χ² = (c − b)²/m, corrected (|c − b| − 1)²/m, both on 1 df with 95% point
 // 3.8415; z₀.₀₂₅ = 1.96, z₀.₂ = 0.8416, z₀.₁ = 1.2816.
+
+const r = String.raw;
 
 export const MCNEMAR_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -22,16 +25,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`3.429,\ p = 0.064;\ \ 2.881,\ p = 0.090`,
     verify: "3.429, 0.064, 2.881, 0.090",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} X^2 = \frac{(27 - 15)^2}{42} = \frac{144}{42} = 3.429, \quad p = 0.064, \\ X^2_{\text{corr}} = \frac{(12 - 1)^2}{42} = \frac{121}{42} = 2.881, \quad p = 0.090. \end{gathered}`}</MathBlock>
-        <p>
-          Neither passes 3.8415, so neither rejects. The 400 cases enter nowhere: the cases where the two agree add the
-          same to both accuracies.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`\sqrt{3.429} = 1.852`}</M> and <M>{String.raw`2\big(1 - \Phi(1.852)\big) = 0.064`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Two models on the same cases: only the cases where they <strong>disagree</strong> can tell you which is better. If both are equally good, the disagreements split like coin flips. <strong>McNemar’s</strong> statistic compares the two sides: <M>{r`\tfrac{(c - b)^2}{b + c}`}</M>. The correction takes 1 off the difference first.</>}
+        steps={[
+          { do: <>There are <M>{r`15 + 27 = 42`}</M> disagreements. Without the correction.</>, math: r`\frac{(27 - 15)^2}{42} = \frac{144}{42} \approx 3.429` },
+          { do: <>With the correction, take 1 away from the difference before squaring.</>, math: r`\frac{(12 - 1)^2}{42} = \frac{121}{42} \approx 2.881` },
+          { do: <>The <M>{r`p`}</M>-values, from the root as a two-sided <M>{r`z`}</M>.</>, math: r`2\left(1 - \Phi(1.8516)\right) \approx 0.064, \qquad 2\left(1 - \Phi(1.6973)\right) \approx 0.090` },
+          { do: <>The cutoff is 3.8415. Neither reaches it.</> },
+        ]}
+        check={<>The number 400 wasn’t needed at all. The other 358 cases, where both are right or both wrong, add the same to both scores. In coins: 27 heads in 42 flips is <M>{r`\tfrac{27 - 21}{3.24} = 1.85`}</M> standard deviations too many.</>}
+      />
     ),
   },
   {
@@ -45,17 +48,15 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`\tfrac{9}{128};\ \ 4.5,\ p = 0.034`,
     verify: "9/128, 9/2, 0.034",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} m = 8{:}\quad P(X \le 1) = \frac{\binom{8}{0} + \binom{8}{1}}{2^8} = \frac{9}{256}, \\ p = 2 \times \frac{9}{256} = \frac{9}{128} = 0.070; \qquad X^2 = \frac{6^2}{8} = 4.5, \quad p = 0.034. \end{gathered}`}</MathBlock>
-        <p>
-          With 8 disagreements the binomial is too lumpy for the chi-squared curve, and the two disagree about the verdict.
-          Report the exact test: it is the one whose level is guaranteed.
-        </p>
-        <p>
-          <strong>Check:</strong> the most extreme split, 0 against 8, has probability{" "}
-          <M>{String.raw`2/256 = 0.0078`}</M> by itself; 1 against 7 adds <M>{String.raw`16/256`}</M> more.
-        </p>
-      </>
+      <Solve
+        idea={<>With only 8 disagreements, count exactly instead of using a curve. If the models are equally good, each disagreement is a coin flip. So how likely is a split of 1 to 7 or worse, in either direction?</>}
+        steps={[
+          { do: <>One side: 0 or 1 heads in 8 flips.</>, math: r`\frac{\binom80 + \binom81}{2^8} = \frac{1 + 8}{256} = \frac{9}{256}` },
+          { do: <>Both directions count, so double it.</>, math: r`p = 2 \cdot \frac{9}{256} = \frac{9}{128} \approx 0.070` },
+          { do: <>The chi-squared statistic, and its <M>{r`p`}</M>-value.</>, math: r`\frac{(7 - 1)^2}{8} = 4.5 = \frac92, \qquad p \approx 0.034` },
+        ]}
+        check={<>The two disagree: 0.070 is above 0.05 and 0.034 below. With so few flips the smooth curve doesn’t fit the lumpy counts. Report the exact one, because only its level is guaranteed.</>}
+      />
     ),
   },
   {
@@ -68,13 +69,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`0.022;\ \ 0.01008;\ \ (0.0023,\ 0.0417)`,
     verify: "0.022, 0.01008, 0.0023, 0.0417",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \hat\delta = \frac{62 - 40}{1000} = 0.022, \quad \text{SE} = \frac{\sqrt{102 - 22^2/1000}}{1000} = \frac{\sqrt{101.516}}{1000} = 0.01008, \\ 0.022 \pm 1.96 \times 0.01008 = 0.022 \pm 0.0198 = (0.0023,\ 0.0417). \end{gathered}`}</MathBlock>
-        <p>The interval just clears 0, so a test at 0.05 would just reject.</p>
-        <p>
-          <strong>Check:</strong> McNemar&rsquo;s <M>{String.raw`X^2 = 22^2/102 = 4.75`}</M>, above 3.8415: the test agrees.
-        </p>
-      </>
+      <Solve
+        idea={<>The lead is the difference of the two disagreement counts, divided by all cases. Its standard error also comes from the disagreements only, because on all other cases the difference is 0.</>}
+        steps={[
+          { do: <>The lead is the difference of the two counts, divided by all cases.</>, math: r`\frac{62 - 40}{1000} = 0.022` },
+          { do: <>Put the numbers into the formula for the paired standard error.</>, math: r`\frac{\sqrt{40 + 62 - \frac{22^2}{1000}}}{1000} = \frac{\sqrt{101.516}}{1000} \approx 0.01008` },
+          { do: <>Go 1.96 standard errors to each side.</>, math: r`0.022 \pm 1.96 \cdot 0.010076 = 0.022 \pm 0.01975` },
+          { do: <>So the interval runs from</>, math: r`0.0023 \quad \text{to} \quad 0.0417` },
+        ]}
+        check={<>The interval just misses 0, so a test should just reject. McNemar’s statistic is <M>{r`\tfrac{22^2}{102} \approx 4.745`}</M>, above 3.8415. They agree.</>}
+      />
     ),
   },
   {
@@ -87,17 +91,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`60;\ \ 770;\ \ 10`,
     verify: "60, 770, 10",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} k_B - k_A = c - b{:}\quad 830 - 800 = c - 30 \;\Rightarrow\; c = 60, \\ \text{both} = k_A - b = 800 - 30 = 770, \qquad X^2 = \frac{30^2}{90} = 10. \end{gathered}`}</MathBlock>
-        <p>
-          The two accuracies fix only the difference <M>{String.raw`c - b`}</M>; the overlap had to be given. The fourth
-          cell, both wrong, is <M>{String.raw`1000 - 770 - 30 - 60 = 140`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`770 + 30 = 800`}</M> right for A and <M>{String.raw`770 + 60 = 830`}</M>{" "}
-          for B.
-        </p>
-      </>
+      <Solve
+        idea={<>Draw a 2 by 2 table: both right, only A, only B, both wrong. The two scores tell you the row and column totals. One more number, “only A right”, and everything else can be filled in.</>}
+        steps={[
+          { do: <>A is right on 800 cases, B on 830. The cases that both have right cancel, so</>, math: r`c - b = 830 - 800 = 30` },
+          { do: <>The lead of 30 cases is <M>{r`c - b`}</M>. With <M>{r`b = 30`}</M> that gives</>, math: r`c = 60` },
+          { do: <>Both right: all of A’s right ones without the 30 that only A has.</>, math: r`800 - 30 = 770` },
+          { do: <>McNemar’s statistic is the squared difference, divided by the number of disagreements.</>, math: r`\frac{(60 - 30)^2}{90} = \frac{900}{90} = 10` },
+        ]}
+        check={<>B’s total: <M>{r`770 + 60 = 830`}</M>. Right. The fourth cell is <M>{r`1000 - 770 - 30 - 60 = 140`}</M>, both wrong. Without the overlap you couldn’t do the test: two accuracies alone are never enough.</>}
+      />
     ),
   },
   {
@@ -110,17 +113,15 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`5;\ \ 1.429`,
     verify: "5, 1.429",
     solution: (
-      <>
-        <MathBlock>{String.raw`\frac{(15 - 5)^2}{20} = 5, \qquad \frac{(40 - 30)^2}{70} = 1.429.`}</MathBlock>
-        <p>
-          The same 2-point lead is significant for the first pair and not for the second. Models that mostly agree make a
-          small lead convincing; models that disagree on many cases make the same lead easy to get by chance.
-        </p>
-        <p>
-          <strong>Check:</strong> the unpaired test sees only the two accuracies, so it gives both pairs the same answer:
-          z = 0.91, nowhere near significant.
-        </p>
-      </>
+      <Solve
+        idea={<>Same scores, same lead of 10 cases. What differs is <strong>how often</strong> the models disagree. If they rarely disagree, a lead of 10 cases is hard to get by chance. If they disagree often, it’s easy.</>}
+        steps={[
+          { do: <>First pair: 20 disagreements.</>, math: r`\frac{(15 - 5)^2}{20} = \frac{100}{20} = 5` },
+          { do: <>Second pair: 70 disagreements.</>, math: r`\frac{(40 - 30)^2}{70} = \frac{100}{70} \approx 1.429` },
+          { do: <>The cutoff is 3.8415. So the first lead is significant and the second isn’t.</> },
+        ]}
+        check={<>Think of coins: 15 of 20 heads is suspicious, 40 of 70 isn’t. An unpaired test would give both pairs the same answer, because it only sees 0.85 and 0.87. The information about the overlap is thrown away.</>}
+      />
     ),
   },
 
@@ -137,17 +138,17 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`0.1196;\ \ 0.3076;\ \ 2.572;\ \ 0.612`,
     verify: "0.1196, 0.3076, 2.572, 0.612",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} p_{10} = 0.80 - 0.75 = 0.05, \quad p_{01} = 0.07, \quad \psi = 0.12, \quad \delta = 0.02, \\ \psi - \delta^2 = 0.1196, \qquad 0.8 \times 0.2 + 0.82 \times 0.18 = 0.3076, \qquad \frac{0.3076}{0.1196} = 2.572, \\ \varphi = \frac{0.75 - 0.8 \times 0.82}{\sqrt{0.16 \times 0.1476}} = \frac{0.094}{0.15367} = 0.612. \end{gathered}`}</MathBlock>
-        <p>
-          The difference of the two variances is <M>{String.raw`0.188 = 2 \times 0.094`}</M>, twice the covariance: sharing
-          the cases removes it.
-        </p>
-        <p>
-          <strong>Check:</strong> the world on this page has <M>{String.raw`\varphi = 0.61`}</M> and a ratio of 2.54. Models
-          trained on the same data usually find the same cases hard.
-        </p>
-      </>
+      <Solve
+        idea={<>For one case, B’s lead is 1, 0 or <M>{r`-1`}</M>. Its variance is the disagreement rate minus the squared lead. With separate cases, the variances of the two scores simply add. Compare the two, and see where the difference comes from: the correlation.</>}
+        steps={[
+          { do: <>Take “both right” away from each model’s share. That gives the cases where only one is right.</>, math: r`p_{10} = 0.80 - 0.75 = 0.05, \qquad p_{01} = 0.82 - 0.75 = 0.07, \qquad \psi = 0.12` },
+          { do: <>The same cases, with the lead <M>{r`\delta = 0.02`}</M>.</>, math: r`0.12 - 0.02^2 = 0.1196` },
+          { do: <>On separate cases the two variances simply add.</>, math: r`0.8 \cdot 0.2 + 0.82 \cdot 0.18 = 0.16 + 0.1476 = 0.3076` },
+          { do: <>Divide the two variances. So this many times more cases are needed.</>, math: r`\frac{0.3076}{0.1196} \approx 2.572` },
+          { do: <>The correlation: covariance over both standard deviations.</>, math: r`\frac{0.75 - 0.8 \cdot 0.82}{\sqrt{0.16 \cdot 0.1476}} = \frac{0.094}{0.15367} \approx 0.612` },
+        ]}
+        check={<>The difference of the two variances is <M>{r`0.3076 - 0.1196 = 0.188`}</M>, exactly twice the covariance. So sharing the test cases is worth 2.6 times as many cases, for free.</>}
+      />
     ),
   },
   {
@@ -160,17 +161,15 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`1{,}960;\ \ 2{,}623`,
     verify: "1960, 2623",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} n = \frac{\big(1.96\sqrt{0.10} + 0.8416\sqrt{0.10 - 0.0004}\big)^2}{0.02^2} \\ = \frac{(0.61981 + 0.26560)^2}{0.0004} = 1959.9 \;\to\; 1{,}960, \\ n_{90} = \frac{(0.61981 + 1.2816 \times 0.31559)^2}{0.0004} = \frac{1.02427^2}{0.0004} = 2622.8 \;\to\; 2{,}623. \end{gathered}`}</MathBlock>
-        <p>
-          The cut-off uses the spread with no gap, <M>{String.raw`\sqrt\psi`}</M>; the curve the gap gives has spread{" "}
-          <M>{String.raw`\sqrt{\psi - \delta^2}`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> about 196 disagreements are expected in 1,960 cases, and a 2-point lead is 39 more for
-          the challenger: <M>{String.raw`39^2/196 = 7.8`}</M>, close to the 7.85 that 80% power needs.
-        </p>
-      </>
+      <Solve
+        idea={<>For 80% power, the lead must hold 1.96 standard errors plus 0.8416 more. The first part uses the spread <strong>without</strong> a gap, <M>{r`\sqrt\psi`}</M>, because that’s where the cutoff is set. The second uses the spread with the gap.</>}
+        steps={[
+          { do: <>Under the claim the spread is <M>{r`\sqrt\psi`}</M>. In truth it’s <M>{r`\sqrt{\psi - \delta^2}`}</M>.</>, math: r`\sqrt{0.10} \approx 0.31623, \qquad \sqrt{0.10 - 0.0004} \approx 0.31559` },
+          { do: <>For 80% power, take 1.96 for the level and 0.8416 for the power.</>, math: r`n = \left(\frac{1.96 \cdot 0.31623 + 0.8416 \cdot 0.31559}{0.02}\right)^2 = \left(\frac{0.88541}{0.02}\right)^2 \approx 1959.9 \quad\Rightarrow\quad 1960` },
+          { do: <>90% power: 1.2816 in place of 0.8416.</>, math: r`n = \left(\frac{0.61981 + 0.40446}{0.02}\right)^2 = \left(\frac{1.02427}{0.02}\right)^2 \approx 2622.8 \quad\Rightarrow\quad 2623` },
+        ]}
+        check={<>In 1,960 cases you expect 196 disagreements and a lead of about 39 cases. <M>{r`\tfrac{39.2^2}{196} \approx 7.84`}</M>, and 7.85 is what 80% power needs. With separate test sets you’d need several times as many cases.</>}
+      />
     ),
   },
   {
@@ -183,16 +182,17 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`\tfrac{11}{512} = 0.021;\ \ \tfrac{3}{256} = 0.012`,
     verify: "11/512, 3/256",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} m = 10{:}\ \ 2P(X \le 1) = \frac{2 \times 11}{1024} = 0.0215 \le 0.05, \quad 2P(X \le 2) = \frac{2 \times 56}{1024} = 0.109, \\ \text{reject } 0\text{–}10, 1\text{–}9 \text{ and their mirror images: } \frac{22}{1024} = \frac{11}{512}; \\ m = 11{:}\ \ 2P(X \le 1) = \frac{24}{2048} = 0.0117, \quad 2P(X \le 2) = \frac{2 \times 67}{2048} = 0.065, \quad \text{level } \frac{3}{256}. \end{gathered}`}</MathBlock>
-        <p>
-          The exact test never exceeds 0.05, but with few disagreements it falls well short of it. One more disagreement
-          lowered the level, because the split 2&ndash;9 just misses.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell on the page prints 0.0215 and 0.0117 for <M>m</M> = 10 and 11.
-        </p>
-      </>
+      <Solve
+        idea={<>The exact test only knows whole splits: 0 to 10, 1 to 9, 2 to 8, and so on. Add up their chances from the outside, and stop before the total passes 5%. What you’ve collected is the real level.</>}
+        steps={[
+          { do: <>10 disagreements: 0 or 1 on one side, in both directions.</>, math: r`2 \cdot \frac{1 + 10}{1024} = \frac{22}{1024} \approx 0.0215` },
+          { do: <>With 2 as well it would be too much.</>, math: r`2 \cdot \frac{1 + 10 + 45}{1024} \approx 0.109` },
+          { do: <>Add up the chances of these four results. So the real level is</>, math: r`\frac{22}{1024} = \frac{11}{512}` },
+          { do: <>11 disagreements, again 0 or 1.</>, math: r`2 \cdot \frac{1 + 11}{2048} = \frac{24}{2048} = \frac{3}{256} \approx 0.0117` },
+          { do: <>With 2: <M>{r`2 \cdot \tfrac{67}{2048} \approx 0.065`}</M>, too much.</> },
+        ]}
+        check={<>So the test promises 5% and uses only 2.1% or 1.2%. It never breaks its promise, but it’s timid with few disagreements. And one more disagreement can even make it stricter, because the steps don’t fit.</>}
+      />
     ),
   },
   {
@@ -206,17 +206,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     answer: String.raw`0.0574;\ \ 0.0352;\ \ 0.0325`,
     verify: "0.0574, 0.0352, 0.0325",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} 2^{14} = 16384{:}\quad \tbinom{14}{0} + \tbinom{14}{1} + \tbinom{14}{2} + \tbinom{14}{3} = 1 + 14 + 91 + 364 = 470, \\ p = \frac{940}{16384} = 0.0574, \qquad \text{mid-}p = \frac{2(106 + 182)}{16384} = 0.0352, \\ X^2 = \frac{8^2}{14} = 4.571, \quad p = 0.0325. \end{gathered}`}</MathBlock>
-        <p>
-          The exact test does not reject; the other two do. The mid-p value counts only half the probability of the split
-          that was seen, which brings its level close to 0.05 on average but lets it exceed 0.05 for some numbers of
-          disagreements.
-        </p>
-        <p>
-          <strong>Check:</strong> the exact p-value minus the mid-p value is <M>{String.raw`P(X = 3) = 364/16384 = 0.0222`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Three ways to turn a split of 3 to 11 into a <M>{r`p`}</M>-value. The exact one counts everything at least this extreme. The <strong>mid-p</strong> counts the split you saw only half. The chi-squared uses a smooth curve.</>}
+        steps={[
+          { do: <>14 flips have <M>{r`2^{14} = 16384`}</M> outcomes. With at most 3 on one side:</>, math: r`1 + 14 + 91 + 364 = 470` },
+          { do: <>Double the tail, because both directions count.</>, math: r`\frac{2 \cdot 470}{16384} = \frac{940}{16384} \approx 0.0574` },
+          { do: <>Mid-p: the 364 count half.</>, math: r`\frac{2 \cdot (106 + 182)}{16384} = \frac{576}{16384} \approx 0.0352` },
+          { do: <>For comparison, the chi-squared version without a correction.</>, math: r`\frac{(11 - 3)^2}{14} \approx 4.571, \qquad p \approx 0.0325` },
+        ]}
+        check={<>Exact minus mid-p is <M>{r`\tfrac{364}{16384} = 0.0222`}</M>, the chance of the split itself. The exact test doesn’t reject, the other two do. Mid-p comes closer to 5% on average, but it can go over. If the promise must hold, take the exact one.</>}
+      />
     ),
   },
 
@@ -238,18 +237,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     verify: "2.474, 2.489",
     technique: "one statistic, three readings: a binomial standardised, a paired z with the no-gap spread, a chi-squared on 1 df",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{(a)}\ \ \frac{c - m/2}{\sqrt{m}/2} = \frac{2c - b - c}{\sqrt m} = \frac{c - b}{\sqrt{b + c}}, \quad \text{squared: } \frac{(c - b)^2}{b + c}. \\ \text{(b)}\ \ \hat\delta = \frac{c - b}{n}, \quad \text{SE}_0 = \frac{\sqrt{\hat\psi}}{\sqrt n} = \frac{\sqrt{m/n}}{\sqrt n} = \frac{\sqrt{m}}{n}, \quad \frac{\hat\delta}{\text{SE}_0} = \frac{c - b}{\sqrt{b + c}}. \end{gathered}`}</MathBlock>
-        <p>(c) The two standard errors differ only by the <M>{String.raw`(c - b)^2/n`}</M> term:</p>
-        <MathBlock>{String.raw`\begin{gathered} \frac{19}{\sqrt{59}} = \frac{19}{7.6811} = 2.474, \\ \frac{19/500}{\sqrt{59 - 361/500}/500} = \frac{19}{\sqrt{58.278}} = \frac{19}{7.6340} = 2.489. \end{gathered}`}</MathBlock>
-        <p>
-          The test uses the spread with no gap, because that is the claim being tested; the interval uses the spread the
-          data show. The two agree to the first decimal whenever the lead is small beside the disagreements.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`2.474^2 = 6.119`}</M>, the X² the page&rsquo;s cell prints.
-        </p>
-      </>
+      <Solve
+        idea={<>McNemar’s statistic looks new, but it’s an old friend: a coin-flip count turned into a <M>{r`z`}</M> and squared. Then compare two versions of the standard error of the lead: the one that assumes no gap, and the one that uses the gap you saw.</>}
+        steps={[
+          { do: <>(a) If the models are equal, <M>{r`c`}</M> is binomial with <M>{r`m = b + c`}</M> flips: mean <M>{r`\tfrac m2`}</M>, standard deviation <M>{r`\tfrac{\sqrt m}{2}`}</M>.</>, math: r`\frac{c - \frac m2}{\frac{\sqrt m}{2}} = \frac{2c - m}{\sqrt m} = \frac{c - b}{\sqrt{b + c}}`, why: <>Squared, that’s McNemar’s statistic.</> },
+          { do: <>(b) Without a gap the standard error of the lead is <M>{r`\tfrac{\sqrt m}{n}`}</M>. The lead is <M>{r`\tfrac{c - b}{n}`}</M>. The <M>{r`n`}</M> cancels.</>, math: r`\frac{c - b}{n} : \frac{\sqrt m}{n} = \frac{c - b}{\sqrt{b + c}}` },
+          { do: <>(c) Your numbers, 20 and 39: the lead is 19, and there are 59 disagreements.</>, math: r`\frac{19}{\sqrt{59}} \approx 2.474` },
+          { do: <>With the standard error of the page: <M>{r`59 - \tfrac{361}{500} = 58.278`}</M>.</>, math: r`\frac{19}{\sqrt{58.278}} \approx 2.489` },
+        ]}
+        check={<><M>{r`2.4736^2 \approx 6.119`}</M>, the statistic that the page’s cell prints. The two versions differ only in the third digit. The test uses “no gap”, because that’s what it tests. The interval uses the gap you saw.</>}
+      />
     ),
   },
   {
@@ -269,17 +266,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     verify: "20, 22, 22",
     technique: "an integer statistic has a parity: c − b = m − 2b moves in steps of 2",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} (c - b)^2 \ge 384.15 \;\Leftrightarrow\; |c - b| \ge 19.6; \\ c - b = 100 - 2b \text{ is even} \;\Rightarrow\; 20, \\ (|c - b| - 1)^2 \ge 384.15 \;\Leftrightarrow\; |c - b| \ge 20.6 \;\Rightarrow\; 22, \\ \text{exact: } 2P(X \le 39) = 0.035 \le 0.05 < 2P(X \le 40) = 0.057 \\ \Rightarrow\; b \le 39,\ |c - b| \ge 100 - 78 = 22. \end{gathered}`}</MathBlock>
-        <p>
-          A lead of 20 cases, 60 against 40, passes the plain chi-squared test and fails the other two; a lead of 21 cannot
-          happen.
-        </p>
-        <p>
-          <strong>Check:</strong> 60 against 40 gives <M>{String.raw`X^2 = 400/100 = 4.0`}</M>, just above 3.8415, and an
-          exact p-value of <M>{String.raw`2 \times 0.0284 = 0.057`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Turn each rule into a condition on the lead <M>{r`c - b`}</M>. One detail matters: with 100 disagreements, <M>{r`c - b = 100 - 2b`}</M> is always <strong>even</strong>. So round up to the next even number.</>}
+        steps={[
+          { do: <>The plain test needs a statistic of at least 3.8415. Solve for the lead. It must be an even number.</>, math: r`\frac{(c - b)^2}{100} \ge 3.8415 \quad\Rightarrow\quad c - b \ge 19.6 \quad\Rightarrow\quad 20` },
+          { do: <>The corrected test takes 1 away first. So the lead has to be larger.</>, math: r`\frac{(c - b - 1)^2}{100} \ge 3.8415 \quad\Rightarrow\quad c - b \ge 20.6 \quad\Rightarrow\quad 22` },
+          { do: <>Exact: twice the tail must be at most 0.05.</>, math: r`2 \cdot 0.0176 = 0.0352 \text{ (fine)}, \qquad 2 \cdot 0.0284 = 0.0568 \text{ (too much)}` },
+          { do: <>So <M>{r`b`}</M> may be at most 39. Then <M>{r`c`}</M> is 61, and the lead is</>, math: r`c - b = 61 - 39 = 22` },
+        ]}
+        check={<>A split of 60 to 40 passes the plain test with <M>{r`\tfrac{400}{100} = 4.0`}</M>, and fails the other two. The corrected chi-squared is a good stand-in for the exact test here: both ask for 22.</>}
+      />
     ),
   },
   {
@@ -298,19 +294,16 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     verify: "0.02, 0.30, 391, 5885",
     technique: "Fréchet bounds: fixed margins leave one free cell, and its range bounds everything built on it",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \psi = 2p_{10} + 0.02, \\ 0 \le p_{10} \le \min(p_A,\ 1 - p_B) = 0.14 \;\Rightarrow\; 0.02 \le \psi \le 0.30, \\ \psi = 0.02{:}\ \ n = \frac{(1.96 \times 0.14142 + 0.8416 \times 0.14)^2}{0.0004} \\ = \frac{0.39501^2}{0.0004} = 390.1 \;\to\; 391, \\ \psi = 0.30{:}\ \ n = \frac{(1.96 \times 0.54772 + 0.8416 \times 0.54736)^2}{0.0004} \\ = \frac{1.53419^2}{0.0004} = 5884.4 \;\to\; 5{,}885. \end{gathered}`}</MathBlock>
-        <p>
-          At the low end every case B gets wrong, A gets wrong too: the models disagree only where B is right. At the high
-          end their errors never coincide. A fifteenfold range, so plan from a measured disagreement rate, not from the
-          accuracies.
-        </p>
-        <p>
-          <strong>Check:</strong> at the high end <M>{String.raw`\psi - \delta^2 = 0.2996`}</M> exceeds{" "}
-          <M>{String.raw`p_Aq_A + p_Bq_B = 0.2548`}</M>: errors that never coincide are negatively correlated. Even then the
-          shared cases beat separate ones, which need about 10,005 here, because each model is scored on all of them.
-        </p>
-      </>
+      <Solve
+        idea={<>The two accuracies fix only the <strong>difference</strong> of the disagreements: B alone is right 2 points more often than A alone. How often they disagree at all is open. Find its smallest and largest possible value, and see how much the needed test set depends on it.</>}
+        steps={[
+          { do: <>With <M>{r`p_{10}`}</M> for “only A right”:</>, math: r`\psi = p_{10} + (p_{10} + 0.02) = 2p_{10} + 0.02` },
+          { do: <><M>{r`p_{10}`}</M> is at least 0. And only A can be right only where B is wrong, so it’s at most <M>{r`1 - 0.86 = 0.14`}</M>.</>, math: r`0.02 \le \psi \le 0.30` },
+          { do: <>Cases at the low end, with <M>{r`\sqrt{0.02} = 0.14142`}</M> and <M>{r`\sqrt{0.02 - 0.0004} = 0.14`}</M>.</>, math: r`\left(\frac{1.96 \cdot 0.14142 + 0.8416 \cdot 0.14}{0.02}\right)^2 = \left(\frac{0.39501}{0.02}\right)^2 \approx 390.1 \quad\Rightarrow\quad 391` },
+          { do: <>At the high end, with <M>{r`\sqrt{0.30} = 0.54772`}</M> and <M>{r`\sqrt{0.2996} = 0.54736`}</M>.</>, math: r`\left(\frac{1.53419}{0.02}\right)^2 \approx 5884.4 \quad\Rightarrow\quad 5885` },
+        ]}
+        check={<>From 391 to 5,885: a factor of 15, with the same two accuracies. So you can’t plan a comparison from the scores alone. Run both models on a few hundred cases first, and count how often they disagree.</>}
+      />
     ),
   },
   {
@@ -331,21 +324,17 @@ export const MCNEMAR_PROBLEMS: Problem[] = [
     verify: "0.07738, 0.15476, 0.0018",
     technique: "count every covariance: a shared case correlates the two scores, and the variance of a difference subtracts twice it",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{(a)}\ \ \text{Var}(Y_B - Y_A) = p_Bq_B + p_Aq_A - 2\,\text{Cov}, \\ \text{Cov} = E[Y_AY_B] - p_Ap_B = p_{11} - p_Ap_B; \\ (Y_B - Y_A)^2 = 1 \text{ exactly when they disagree, so the variance is also } \psi - \delta^2. \\ \text{(b)}\ \ \text{Cov} = 0.79940 - 0.84293 \times 0.85656 = 0.79940 - 0.72202 = 0.07738, \\ 2\,\text{Cov} = 0.15476. \end{gathered}`}</MathBlock>
-        <p>
-          With equal accuracies <M>{String.raw`\bar p = 0.849745`}</M> and <M>{String.raw`\psi = 0.10069`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} \sqrt{\frac{2\bar p\bar q}{\psi}} = \sqrt{\frac{0.25536}{0.10069}} = 1.5925, \\ P(\text{reject}) = 2\Phi(-1.96 \times 1.5925) = 2\Phi(-3.121) = 0.0018. \end{gathered}`}</MathBlock>
-        <p>
-          The unpaired test thinks the lead is 1.59 times noisier than it is, so it raises a false alarm 0.18% of the time
-          instead of 5%, and it pays for that caution in power.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`0.25526 - 0.15476 = 0.10050`}</M>, the shared-case variance the page&rsquo;s
-          cell prints; the cell&rsquo;s no-gap world rejects 0.1&ndash;0.3% of the time with the unpaired test.
-        </p>
-      </>
+      <Solve
+        idea={<>The variance of a difference is both variances minus twice the covariance. But “B right minus A right” is only ever 1, 0 or <M>{r`-1`}</M>, and its square is 1 exactly when they disagree. So there are two formulas for the same thing. The unpaired test uses only the first two terms and is far too careful.</>}
+        steps={[
+          { do: <>(a) The variance of a difference is the sum of the variances minus twice the covariance.</>, math: r`\operatorname{Var} = p_Aq_A + p_Bq_B - 2\operatorname{Cov} = \psi - \delta^2, \qquad \operatorname{Cov} = p_{11} - p_Ap_B` },
+          { do: <>(b) The covariance is “both right” minus the product of the two accuracies.</>, math: r`0.79940 - 0.84293 \cdot 0.85656 = 0.79940 - 0.72202 = 0.07738` },
+          { do: <>What the unpaired test wrongly keeps.</>, math: r`2 \cdot 0.07738 = 0.15476` },
+          { do: <>With equal accuracies of 0.849745 and the disagreement rate <M>{r`\psi = 0.10069`}</M>, the unpaired standard error is too large by the factor</>, math: r`\sqrt{\frac{0.25536}{0.10069}} \approx 1.5925` },
+          { do: <>So its cutoff really lies this far out.</>, math: r`1.96 \cdot 1.5925 \approx 3.121, \qquad 2\Phi(-3.121) \approx 0.0018` },
+        ]}
+        check={<>0.18% false alarms instead of 5% sounds good, but it means that real differences are missed as well. The numbers fit together: <M>{r`0.25526 - 0.15476 = 0.1005`}</M>, the paired variance that the page’s cell prints.</>}
+      />
     ),
   },
 ];

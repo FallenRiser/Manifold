@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -12,10 +13,16 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     statement: <>A fair die is rolled 4 times. What is the chance of exactly two sixes? What is the expected number of sixes?</>,
     answer: r`\tfrac{25}{216},\ \ \tfrac23`, verify: "25/216, 2/3",
     solution: (
-      <>
-        <MathBlock>{r`\binom42 \left(\tfrac16\right)^2 \left(\tfrac56\right)^2 = \frac{6 \times 25}{1296} = \frac{25}{216}, \qquad 4 \times \tfrac16 = \tfrac23.`}</MathBlock>
-        <p><strong>Check:</strong> that&rsquo;s 11.6%. With an average of 0.67, two sixes should be uncommon and not rare.</p>
-      </>
+      <Solve
+        idea={<>A fixed number of independent tries with the same chance of success: that’s a <strong>binomial</strong> count. The chance of exactly <M>{r`k`}</M> successes has three parts: the number of ways to place the successes, times the chance of <M>{r`k`}</M> successes, times the chance that all others fail.</>}
+        steps={[
+          { do: <>Two sixes can fall on 2 of the 4 rolls.</>, math: r`\binom42 = 6` },
+          { do: <>One such order has the chance</>, math: r`\left(\frac16\right)^2 \cdot \left(\frac56\right)^2 = \frac{1}{36} \cdot \frac{25}{36} = \frac{25}{1296}` },
+          { do: <>Every order has the same chance. So multiply by their number.</>, math: r`6 \cdot \frac{25}{1296} = \frac{150}{1296} = \frac{25}{216}` },
+          { do: <>The average number of sixes is tries times chance.</>, math: r`4 \cdot \frac16 = \frac23` },
+        ]}
+        check={<>List all: 0 sixes <M>{r`\tfrac{625}{1296}`}</M>, 1 six <M>{r`\tfrac{500}{1296}`}</M>, 2 sixes <M>{r`\tfrac{150}{1296}`}</M>, 3 sixes <M>{r`\tfrac{20}{1296}`}</M>, 4 sixes <M>{r`\tfrac{1}{1296}`}</M>. The tops add up to 1296. If you forget the 6 orders, they don’t.</>}
+      />
     ),
   },
   {
@@ -23,10 +30,15 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     statement: <>A binomial variable has mean 6 and variance 4.2. Find <M>n</M> and <M>p</M>.</>,
     answer: r`20,\ \ 0.3`, verify: "20, 0.3",
     solution: (
-      <>
-        <MathBlock>{r`1 - p = \frac{4.2}{6} = 0.7, \qquad p = 0.3, \qquad n = \frac{6}{0.3} = 20.`}</MathBlock>
-        <p><strong>Check:</strong> <M>{r`20 \times 0.3 \times 0.7 = 4.2`}</M>. A binomial can never have a variance above its mean.</p>
-      </>
+      <Solve
+        idea={<>For a binomial count, the mean is <M>{r`np`}</M> and the variance is <M>{r`np(1 - p)`}</M>. So the variance is the mean times <M>{r`(1 - p)`}</M>. Divide the two given numbers, and <M>{r`n`}</M> drops out.</>}
+        steps={[
+          { do: <>The variance is <M>{r`np(1 - p)`}</M> and the mean is <M>{r`np`}</M>. Divide, and only <M>{r`1 - p`}</M> is left.</>, math: r`1 - p = \frac{4.2}{6} = 0.7` },
+          { do: <>So the chance of success is</>, math: r`p = 0.3` },
+          { do: <>Now the mean <M>{r`np = 6`}</M> gives the number of tries.</>, math: r`n \cdot 0.3 = 6 \quad\Rightarrow\quad n = 20` },
+        ]}
+        check={<>Put both back: <M>{r`20 \cdot 0.3 = 6`}</M> and <M>{r`20 \cdot 0.3 \cdot 0.7 = 4.2`}</M>. And remember: for a binomial the variance is always below the mean. If somebody gives you a larger one, it isn’t binomial.</>}
+      />
     ),
   },
   {
@@ -34,11 +46,14 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     statement: <><M>X</M> is equally likely to be any whole number from 1 to 9. Find its mean and variance.</>,
     answer: r`5,\ \ \tfrac{20}3`, verify: "5, 20/3",
     solution: (
-      <>
-        <MathBlock>{r`\frac{9 + 1}{2} = 5, \qquad \frac{9^2 - 1}{12} = \frac{80}{12} = \frac{20}3.`}</MathBlock>
-        <p><strong>Check:</strong> squared distances from 5 are 16, 9, 4, 1, 0, 1, 4, 9, 16. They add to 60, and{" "}
-          <M>{r`60/9 = 20/3`}</M>.</p>
-      </>
+      <Solve
+        idea={<>All whole numbers from 1 to <M>{r`n`}</M> equally likely: by symmetry the mean is in the middle, <M>{r`\tfrac{n + 1}{2}`}</M>. For the variance there’s the formula <M>{r`\tfrac{n^2 - 1}{12}`}</M>.</>}
+        steps={[
+          { do: <>Equally likely numbers have their mean in the middle.</>, math: r`\frac{9 + 1}{2} = 5` },
+          { do: <>For <M>{r`n`}</M> equally likely whole numbers in a row, the variance is <M>{r`\frac{n^2 - 1}{12}`}</M>.</>, math: r`\frac{9^2 - 1}{12} = \frac{80}{12} = \frac{20}{3}` },
+        ]}
+        check={<>Without the formula. The distances from 5 are 4, 3, 2, 1, 0, 1, 2, 3, 4. Their squares: <M>{r`16 + 9 + 4 + 1 + 0 + 1 + 4 + 9 + 16 = 60`}</M>. Shared among 9 values: <M>{r`\tfrac{60}{9} = \tfrac{20}{3}`}</M>.</>}
+      />
     ),
   },
   {
@@ -47,12 +62,17 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     options: opts(<>heads in 10 flips of a bent coin</>, <>aces in 5 cards dealt from a pack</>, <>flips until the first head</>, <>rainy days in the next 7, if each day is wet with chance 0.3, independently</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A and D have a fixed number of independent tries with the same chance. The coin may be bent, as long as it stays the
-          same.</p>
-        <p><strong>B:</strong> each card changes the pack. <strong>C:</strong> the number of flips isn&rsquo;t fixed.</p>
-        <p><strong>Check:</strong> for C there&rsquo;s no largest value. A binomial can never pass <M>n</M>.</p>
-      </>
+      <Solve
+        idea={<>Three questions decide whether a count is binomial. Is the <strong>number of tries fixed</strong> beforehand? Is the <strong>chance the same</strong> in every try? Are the tries <strong>independent</strong>? All three answers must be yes.</>}
+        choices={[
+          <>10 flips, always the same coin, independent. That the coin is bent only means that the chance isn’t a half.</>,
+          <>The cards aren’t put back. After an ace, the next ace is less likely. So the tries aren’t independent.</>,
+          <>The number of flips isn’t fixed. You stop when heads comes. That’s a geometric count.</>,
+          <>There’s a fixed number of tries, 7 days. Each has the same chance, 0.3, and they’re independent. You count the wet ones. That’s binomial.</>,
+        ]}
+        right="A, D"
+        check={<>A quick test for C: can the count be arbitrarily large? Yes, you may have to wait very long. A binomial count can never be above <M>{r`n`}</M>. For B: with 5 cards and 4 aces, “5 aces” is impossible, while a binomial with 5 tries would give it a small chance.</>}
+      />
     ),
   },
   {
@@ -60,10 +80,14 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     statement: <>For which <M>p</M> does a single yes-or-no try have the largest variance, and how large is it?</>,
     answer: r`\tfrac12,\ \ \tfrac14`, verify: "1/2, 1/4",
     solution: (
-      <>
-        <MathBlock>{r`p(1-p) = \tfrac14 - \left(p - \tfrac12\right)^2 \;\le\; \tfrac14, \quad\text{equal at } p = \tfrac12.`}</MathBlock>
-        <p><strong>Check:</strong> at <M>{r`p = 0`}</M> or 1 nothing is uncertain, and the formula gives 0.</p>
-      </>
+      <Solve
+        idea={<>A single yes-or-no try has the variance <M>{r`p(1 - p)`}</M>. That’s a parabola in <M>{r`p`}</M> that opens downwards, with zeros at 0 and 1. Its top is halfway between them.</>}
+        steps={[
+          { do: <><M>{r`p(1 - p)`}</M> is a parabola with zeros at 0 and 1. It’s highest halfway between them.</>, math: r`p = \frac12` },
+          { do: <>Put one half into <M>{r`p(1 - p)`}</M>.</>, math: r`\frac12 \cdot \frac12 = \frac14` },
+        ]}
+        check={<>Complete the square: <M>{r`p(1 - p) = \tfrac14 - \left(p - \tfrac12\right)^2`}</M>. Nothing is above <M>{r`\tfrac14`}</M>. It makes sense too: a fair coin is the hardest to predict, and with <M>{r`p = 0`}</M> or 1 nothing is uncertain. This <M>{r`\tfrac14`}</M> is useful as a worst case when you don’t know <M>{r`p`}</M>.</>}
+      />
     ),
   },
   {
@@ -72,11 +96,15 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
       decimal places.</>,
     answer: r`0.7560`, verify: "0.7560",
     solution: (
-      <>
-        <p>Two terms on one side, nine on the other. Take the two:</p>
-        <MathBlock>{r`1 - 0.75^{10} - 10(0.25)(0.75)^9 = 1 - 0.0563 - 0.1877 = 0.7560.`}</MathBlock>
-        <p><strong>Check:</strong> the average is 2.5 right, so getting 2 or more should be the usual case.</p>
-      </>
+      <Solve
+        idea={<>“At least two” would be nine cases: 2, 3, up to 10. Its opposite has only two: 0 or 1 right answer. Work those out and subtract from 1. Each guess is right with chance <M>{r`\tfrac14`}</M>.</>}
+        steps={[
+          { do: <>None right: all ten guesses miss, each with the chance <M>{r`\frac34`}</M>.</>, math: r`0.75^{10} \approx 0.0563` },
+          { do: <>Exactly one right: choose which question, one hit, nine misses.</>, math: r`10 \cdot 0.25 \cdot 0.75^9 \approx 0.1877` },
+          { do: <>“At least two” is everything except none and one.</>, math: r`1 - 0.0563 - 0.1877 = 0.7560` },
+        ]}
+        check={<>On average <M>{r`10 \cdot 0.25 = 2.5`}</M> answers are right. So getting 2 or more should be the normal case, and 76% fits. Don’t forget the factor 10 in the second step: the right answer can be on any of the ten questions.</>}
+      />
     ),
   },
   {
@@ -85,11 +113,15 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
       <M>{r`\tfrac1{64}`}</M>. Find <M>p</M> and the chance of exactly two successes.</>,
     answer: r`\tfrac34,\ \ \tfrac{27}{64}`, verify: "3/4, 27/64",
     solution: (
-      <>
-        <MathBlock>{r`(1-p)^3 = \tfrac1{64} \;\Rightarrow\; p = \tfrac34, \qquad 3 \left(\tfrac34\right)^2 \tfrac14 = \tfrac{27}{64}.`}</MathBlock>
-        <p><strong>Check:</strong> all four chances are <M>{r`\tfrac{1}{64}, \tfrac{9}{64}, \tfrac{27}{64}, \tfrac{27}{64}`}</M>. The last two tie because{" "}
-          <M>{r`(n+1)p = 3`}</M> is whole.</p>
-      </>
+      <Solve
+        idea={<>“No success in three tries” means three failures in a row, and their chances multiply. So take the third root to get the chance of one failure.</>}
+        steps={[
+          { do: <>No success means three failures in a row. Take the cube root.</>, math: r`(1 - p)^3 = \frac{1}{64} \quad\Rightarrow\quad 1 - p = \frac14` },
+          { do: <>So the chance of success is</>, math: r`p = \frac34` },
+          { do: <>Exactly two successes: 3 ways to place the failure.</>, math: r`3 \cdot \left(\frac34\right)^2 \cdot \frac14 = 3 \cdot \frac{9}{16} \cdot \frac14 = \frac{27}{64}` },
+        ]}
+        check={<>All four chances: <M>{r`\tfrac{1}{64}`}</M>, <M>{r`\tfrac{9}{64}`}</M>, <M>{r`\tfrac{27}{64}`}</M>, <M>{r`\tfrac{27}{64}`}</M> for 0, 1, 2 and 3 successes. They add up to <M>{r`\tfrac{64}{64}`}</M>.</>}
+      />
     ),
   },
   {
@@ -98,12 +130,14 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
       <M>b</M>.</>,
     answer: r`2,\ \ 12`, verify: "2, 12",
     solution: (
-      <>
-        <p>Only the number of values <M>m</M> affects the variance:</p>
-        <MathBlock>{r`\frac{m^2 - 1}{12} = 10 \;\Rightarrow\; m = 11.`}</MathBlock>
-        <p>Eleven values centred on 7 are 2 to 12.</p>
-        <p><strong>Check:</strong> from 2 to 12 there are <M>{r`12 - 2 + 1 = 11`}</M> values, not 10.</p>
-      </>
+      <Solve
+        idea={<>The variance depends only on <strong>how many</strong> values there are, not on where they lie, because moving everything changes no distance. With <M>{r`m`}</M> values in a row it’s <M>{r`\tfrac{m^2 - 1}{12}`}</M>. So first find <M>{r`m`}</M>, and then put the block of values so that its middle is the mean.</>}
+        steps={[
+          { do: <>Let <M>{r`m`}</M> be the number of values. The variance is <M>{r`\frac{m^2 - 1}{12}`}</M>, so solve for <M>{r`m`}</M>.</>, math: r`\frac{m^2 - 1}{12} = 10 \quad\Rightarrow\quad m^2 = 121 \quad\Rightarrow\quad m = 11` },
+          { do: <>11 values around the middle 7: five on each side.</>, math: r`7 - 5 = 2, \qquad 7 + 5 = 12` },
+        ]}
+        check={<>From 2 to 12 there are <M>{r`12 - 2 + 1 = 11`}</M> values, not 10. The mean is <M>{r`\tfrac{2 + 12}{2} = 7`}</M>, and the variance <M>{r`\tfrac{121 - 1}{12} = 10`}</M>.</>}
+      />
     ),
   },
   {
@@ -113,14 +147,16 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
       minute)? What is the chance that both jam in that same minute?</>,
     answer: r`2,\ \ \tfrac16`, verify: "2, 1/6",
     solution: (
-      <>
-        <p>A minute is quiet with probability <M>{r`\tfrac23 \times \tfrac34 = \tfrac12`}</M>. So the first jam is a geometric wait with chance{" "}
-          <M>{r`\tfrac12`}</M>, and takes 2 minutes on average.</p>
-        <p>Given that something jammed in that minute, both did with probability</p>
-        <MathBlock>{r`\frac{\frac13 \times \frac14}{\frac12} = \frac16.`}</MathBlock>
-        <p><strong>Check:</strong> only the first has <M>{r`\tfrac13 \cdot \tfrac34 = \tfrac14`}</M>, only the second{" "}
-          <M>{r`\tfrac23 \cdot \tfrac14 = \tfrac16`}</M>, both <M>{r`\tfrac1{12}`}</M>. Together that&rsquo;s one half.</p>
-      </>
+      <Solve
+        idea={<>“Until the first jam” is a wait. So find the chance that a single minute brings a jam, from either printer. The opposite is easier: a minute in which <strong>neither</strong> jams. For the second question, you know that something jammed in that minute, so it’s a conditional probability.</>}
+        steps={[
+          { do: <>In a quiet minute, neither of them jams.</>, math: r`\frac23 \cdot \frac34 = \frac12` },
+          { do: <>In every other minute at least one jams.</>, math: r`1 - \frac12 = \frac12` },
+          { do: <>The average wait is one over the chance.</>, math: r`\frac{1}{1/2} = 2` },
+          { do: <>Both jam in a minute with chance <M>{r`\tfrac13 \cdot \tfrac14 = \tfrac{1}{12}`}</M>. Given that something jammed:</>, math: r`\frac{1}{12} : \frac12 = \frac16` },
+        ]}
+        check={<>Split the minutes with a jam: only the first <M>{r`\tfrac13 \cdot \tfrac34 = \tfrac14`}</M>, only the second <M>{r`\tfrac23 \cdot \tfrac14 = \tfrac16`}</M>, both <M>{r`\tfrac{1}{12}`}</M>. Together <M>{r`\tfrac{3 + 2 + 1}{12} = \tfrac12`}</M>. And both is 1 part of those 6.</>}
+      />
     ),
   },
   {
@@ -130,13 +166,17 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`X + Y`}</M> is binomial with <M>{r`n + m`}</M> tries and chance <M>p</M></>, <><M>{r`n - X`}</M> is binomial with <M>n</M> tries and chance <M>{r`1 - p`}</M></>, <><M>{r`2X`}</M> is binomial with <M>{r`2n`}</M> tries and chance <M>p</M></>, <><M>{r`X - Y`}</M> is binomial</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: put the tries in one long row. B: count the failures.</p>
-        <p><strong>C fails:</strong> <M>{r`2X`}</M> is never odd. Its variance is <M>{r`4np(1-p)`}</M>, twice what <M>{r`2n`}</M> tries would have.{" "}
-          <strong>D fails:</strong> it can be negative.</p>
-        <p><strong>Check:</strong> A needs the <em>same</em> <M>p</M>. With two different chances the sum is a count of successes and still not
-          binomial.</p>
-      </>
+      <Solve
+        idea={<>A binomial variable counts successes in independent tries with the <strong>same</strong> chance. So for each expression, ask whether you can describe it as such a count. A quick test: can it take exactly the values 0, 1, up to the number of tries?</>}
+        choices={[
+          <>Put the <M>{r`n`}</M> tries and the <M>{r`m`}</M> tries in one long row. All are independent and have the same <M>{r`p`}</M>.</>,
+          <><M>{r`n - X`}</M> counts the failures. A failure has the chance <M>{r`1 - p`}</M>.</>,
+          <><M>{r`2X`}</M> is always even. A count of successes in <M>{r`2n`}</M> tries can be odd.</>,
+          <>A binomial variable counts successes, so it’s never below 0. But <M>{r`X - Y`}</M> can be negative. So it can’t be binomial.</>,
+        ]}
+        right="A, B"
+        check={<>Compare variances for C: <M>{r`\operatorname{Var}(2X) = 4np(1 - p)`}</M>, while <M>{r`2n`}</M> tries have <M>{r`2np(1 - p)`}</M>. Twice too much. And A needs the same <M>{r`p`}</M>: with two different chances, the sum counts successes, but it isn’t binomial.</>}
+      />
     ),
   },
   {
@@ -146,12 +186,17 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     options: opts(<><M>{r`E[X] = 1`}</M></>, <><M>{r`\operatorname{Var}(X) < 0.75`}</M></>, <>The third part you take is faulty with probability <M>{r`\tfrac14`}</M>.</>, <>Whether the third is faulty is independent of whether the first is.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>C: if you haven&rsquo;t looked at the others, the third part is as good as a random part from the box. Then A follows by adding four of those.</p>
-        <p><strong>D fails.</strong> If the first is faulty, the third is with probability <M>{r`\tfrac4{19}`}</M>, not <M>{r`\tfrac5{20}`}</M>.</p>
-        <p>B: with putting back, the variance would be <M>{r`4 \cdot \tfrac14 \cdot \tfrac34 = 0.75`}</M>, and without it&rsquo;s smaller. It comes to 0.632.</p>
-        <p><strong>Check:</strong> take all 20 and you get exactly 5 every time. The variance has shrunk all the way to 0.</p>
-      </>
+      <Solve
+        idea={<>Without putting back, the draws influence each other, so this isn’t a binomial. But the <strong>average</strong> doesn’t care about that. And each single part, before you’ve seen any of the others, is just a random part from the box. The influence shows up only in the variance: it gets smaller.</>}
+        choices={[
+          <>Each of the 4 parts is faulty with chance <M>{r`\tfrac{5}{20} = \tfrac14`}</M>. Averages add up: <M>{r`4 \cdot \tfrac14 = 1`}</M>.</>,
+          <>With putting back it would be <M>{r`4 \cdot \tfrac14 \cdot \tfrac34 = 0.75`}</M>. Without, multiply by <M>{r`\tfrac{20 - 4}{20 - 1} = \tfrac{16}{19}`}</M>: <M>{r`0.632`}</M>.</>,
+          <>You haven’t looked at the first two, so the third is as random as the first.</>,
+          <>If the first is faulty, 4 faulty ones are left among 19: <M>{r`\tfrac{4}{19}`}</M> instead of <M>{r`\tfrac{5}{20}`}</M>.</>,
+        ]}
+        right="A, B, C"
+        check={<>Go to the extreme for B: take all 20 parts. Then you get exactly 5 faulty ones every time, and the variance is 0. The more of the box you take, the less is left to chance.</>}
+      />
     ),
   },
   {
@@ -161,13 +206,17 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     options: opts(<M>{r`P(T > m + n \mid T > m) = P(T > n)`}</M>, <>The most likely value of <M>T</M> is 1.</>, <><M>T</M> is as likely to be even as odd.</>, <>If two people try separately with the same <M>p</M>, the smaller of their two values of <M>T</M> is also geometric.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A is <M>{r`\tfrac{q^{m+n}}{q^m} = q^n`}</M>. B: each value has <M>q</M> times the chance of the one before. D: count rounds in which somebody succeeds,
-          with chance <M>{r`1 - q^2`}</M> each time.</p>
-        <p><strong>C fails.</strong> Pair 1 with 2, 3 with 4 and so on. The odd one always has the larger chance, so odd wins:{" "}
-          <M>{r`P(\text{odd}) = \tfrac{1}{1 + q}`}</M>.</p>
-        <p><strong>Check:</strong> for a fair coin, odd has probability <M>{r`\tfrac12 + \tfrac18 + \tfrac1{32} + \cdots = \tfrac23`}</M>.</p>
-      </>
+      <Solve
+        idea={<><M>{r`T`}</M> is a wait for the first success. With <M>{r`q = 1 - p`}</M>, “longer than <M>{r`n`}</M>” means <M>{r`n`}</M> failures in a row, so <M>{r`P(T > n) = q^n`}</M>. Most questions about the geometric distribution can be answered with this one line.</>}
+        choices={[
+          <><M>{r`\tfrac{P(T > m + n)}{P(T > m)} = \tfrac{q^{m + n}}{q^m} = q^n`}</M>. The past doesn’t count.</>,
+          <><M>{r`P(T = k) = q^{k - 1}p`}</M>. Each value has <M>{r`q`}</M> times the chance of the one before, so the first is the largest.</>,
+          <>Pair 1 with 2, 3 with 4, and so on. In each pair the odd number is more likely. So odd wins.</>,
+          <>Watch both people round by round. Somebody succeeds in a round with chance <M>{r`1 - q^2`}</M>, always the same. So the first success of the two is a geometric wait as well.</>,
+        ]}
+        right="A, B, D"
+        check={<>For C with a fair coin: odd is <M>{r`\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \tfrac{1/2}{1 - 1/4} = \tfrac23`}</M>. For A with a die: <M>{r`P(T > 7 \mid T > 5) = \left(\tfrac56\right)^2 = P(T > 2)`}</M>.</>}
+      />
     ),
   },
   {
@@ -178,11 +227,15 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     answer: r`0.50512`, verify: "0.50512",
     technique: "add the expansions of (q + p) and (q - p) to the power n",
     solution: (
-      <>
-        <p>In <M>{r`(q - p)^n`}</M> every term with an odd number of heads has a minus sign. Adding cancels them and doubles the rest:</p>
-        <MathBlock>{r`P(\text{even}) = \frac{1 + (1 - 2p)^n}{2} = \frac{1 + 0.4^5}{2} = 0.50512.`}</MathBlock>
-        <p><strong>Check:</strong> directly, <M>{r`0.16807 + 0.3087 + 0.02835 = 0.50512`}</M> for 0, 2 and 4 heads.</p>
-      </>
+      <Solve
+        idea={<>You could add the chances of 0, 2 and 4 heads. For 5 flips that’s fine, but for 100 it isn’t. Trick: write down <M>{r`(q + p)^n = 1`}</M> and <M>{r`(q - p)^n`}</M>. In the second, every term with an odd number of heads has a minus. Add the two, and the odd ones cancel while the even ones double.</>}
+        steps={[
+          { do: <>The difference of the two chances.</>, math: r`q - p = 0.7 - 0.3 = 0.4` },
+          { do: <>Raise it to the number of flips.</>, math: r`0.4^5 = 0.01024` },
+          { do: <>The two chances add up to 1, and this is their difference. So add 1 and halve.</>, math: r`\frac{1 + 0.01024}{2} = 0.50512` },
+        ]}
+        check={<>Directly: 0 heads <M>{r`0.7^5 = 0.16807`}</M>, 2 heads <M>{r`10 \cdot 0.09 \cdot 0.343 = 0.3087`}</M>, 4 heads <M>{r`5 \cdot 0.0081 \cdot 0.7 = 0.02835`}</M>. Together 0.50512. The more flips, the closer to a half.</>}
+      />
     ),
   },
   {
@@ -193,13 +246,15 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     answer: r`0.2765,\ \ 0.7102`, verify: "0.2765, 0.7102",
     technique: "play the imaginary games too, and the length stops mattering",
     solution: (
-      <>
-        <p>All seven are needed when the score is 3 to 3: <M>{r`\binom63 (0.6)^3(0.4)^3 = 0.2765`}</M>.</p>
-        <p>Let them always play seven. Whoever was first to 4 wins still has at least 4 of the 7, so A wins the series exactly when a
-          binomial with 7 tries is at least 4:</p>
-        <MathBlock>{r`35(0.6)^4(0.4)^3 + 21(0.6)^5(0.4)^2 + 7(0.6)^6(0.4) + 0.6^7 = 0.7102.`}</MathBlock>
-        <p><strong>Check:</strong> by length, 4 to 7 games: <M>{r`0.1296 + 0.2074 + 0.2074 + 0.1659 = 0.7102`}</M>.</p>
-      </>
+      <Solve
+        idea={<>All 7 games are needed when it’s 3 to 3 after six. For the series, imagine that they <strong>always</strong> play all seven, even if it’s decided. That doesn’t change who wins: whoever was first to 4 has at least 4 of the 7. So it’s an ordinary binomial with 7 tries.</>}
+        steps={[
+          { do: <>All 7 games are needed exactly if it stands 3 to 3 after six.</>, math: r`\binom63 \cdot 0.6^3 \cdot 0.4^3 = 20 \cdot 0.216 \cdot 0.064 = 0.27648 \approx 0.2765` },
+          { do: <>A wins at least 4 of 7: add 4, 5, 6 and 7 wins.</>, math: r`\begin{gathered}35 \cdot 0.6^4 \cdot 0.4^3 = 0.29030\\ 21 \cdot 0.6^5 \cdot 0.4^2 = 0.26127\\ 7 \cdot 0.6^6 \cdot 0.4 = 0.13064\\ 0.6^7 = 0.02799\end{gathered}` },
+          { do: <>Add the four cases.</>, math: r`0.29030 + 0.26127 + 0.13064 + 0.02799 = 0.7102` },
+        ]}
+        check={<>Count by the length of the series. A wins in 4: <M>{r`0.6^4 = 0.1296`}</M>. In 5: <M>{r`4 \cdot 0.6^4 \cdot 0.4 = 0.20736`}</M>. In 6: <M>{r`10 \cdot 0.6^4 \cdot 0.4^2 = 0.20736`}</M>. In 7: <M>{r`20 \cdot 0.6^4 \cdot 0.4^3 = 0.16589`}</M>. Together 0.7102.</>}
+      />
     ),
   },
   {
@@ -210,13 +265,16 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     answer: r`14.4,\ \ \tfrac{15}{32}`, verify: "14.4, 15/32",
     technique: "let the factor slip into the binomial coefficient, then sum a shifted binomial",
     solution: (
-      <>
-        <p><M>{r`X(X-1)`}</M> counts ordered pairs of successes. There are <M>{r`10 \times 9`}</M> ordered pairs of tries, each a success twice with
-          chance 0.16: <M>{r`90 \times 0.16 = 14.4`}</M>.</p>
-        <MathBlock>{r`E\!\left[\frac1{Y+1}\right] = \frac18 \sum_{k=0}^3 \frac{1}{k+1}\binom3k = \frac18 \cdot \frac14 \sum_{k=0}^3 \binom4{k+1} = \frac{2^4 - 1}{32} = \frac{15}{32}.`}</MathBlock>
-        <p><strong>Check:</strong> <M>{r`\operatorname{Var}(X) + E[X]^2 - E[X] = 2.4 + 16 - 4 = 14.4`}</M>, and{" "}
-          <M>{r`\tfrac18\left(1 + \tfrac32 + 1 + \tfrac14\right) = \tfrac{15}{32}`}</M>.</p>
-      </>
+      <Solve
+        idea={<><M>{r`X(X - 1)`}</M> is the number of <strong>ordered pairs</strong> of successes. So instead of adding over all values, count pairs of tries: each pair is a double success with chance <M>{r`p^2`}</M>. For <M>{r`\tfrac{1}{Y + 1}`}</M> there are only four values, so just add them up.</>}
+        steps={[
+          { do: <>Count the ordered pairs of tries: 10 for the first, 9 for the second.</>, math: r`10 \cdot 9 = 90` },
+          { do: <>Each pair is a success twice with <M>{r`0.4^2`}</M>.</>, math: r`90 \cdot 0.16 = 14.4` },
+          { do: <>For <M>{r`Y`}</M>, the chances of 0, 1, 2, 3 heads are <M>{r`\tfrac18, \tfrac38, \tfrac38, \tfrac18`}</M>. Multiply each by <M>{r`\tfrac{1}{Y + 1}`}</M>.</>, math: r`\frac18 \cdot 1 + \frac38 \cdot \frac12 + \frac38 \cdot \frac13 + \frac18 \cdot \frac14` },
+          { do: <>Put everything over the common denominator 32.</>, math: r`\frac{4 + 6 + 4 + 1}{32} = \frac{15}{32}` },
+        ]}
+        check={<>For the first: <M>{r`E[X^2] - E[X]`}</M>, with <M>{r`E[X] = 4`}</M> and <M>{r`E[X^2] = \operatorname{Var} + 4^2 = 2.4 + 16 = 18.4`}</M>. So <M>{r`18.4 - 4 = 14.4`}</M>. And for the second, <M>{r`\tfrac{1}{E[Y] + 1} = 0.4`}</M> would be wrong: <M>{r`\tfrac{15}{32} = 0.469`}</M>.</>}
+      />
     ),
   },
   {
@@ -227,14 +285,16 @@ export const BINOMIAL_PROBLEMS: Problem[] = [
     answer: r`\tfrac35,\ \ 2.6`, verify: "3/5, 2.6",
     technique: "treat a whole round as one try",
     solution: (
-      <>
-        <p>With <M>w</M> for Ana&rsquo;s chance, <M>{r`w = \tfrac13 + \tfrac23 \cdot \tfrac23\, w`}</M>, so <M>{r`w = \tfrac{1/3}{5/9} = \tfrac35`}</M>.</p>
-        <p>A round fails with probability <M>{r`\tfrac49`}</M>. The number of failed rounds before the end has the same distribution whoever wins, with
-          average <M>{r`\tfrac{4/9}{5/9} = \tfrac45`}</M>. Each costs two shots, and Ana&rsquo;s winning shot is one more:</p>
-        <MathBlock>{r`2 \times \tfrac45 + 1 = 2.6.`}</MathBlock>
-        <p><strong>Check:</strong> if Ben wins it&rsquo;s one shot more, 3.6. Overall <M>{r`0.6(2.6) + 0.4(3.6) = 3`}</M>, which is{" "}
-          <M>{r`1/p`}</M>.</p>
-      </>
+      <Solve
+        idea={<>If both miss, the game starts again, exactly as before. So write an equation for Ana’s chance <M>{r`w`}</M> in which <M>{r`w`}</M> appears twice. For the number of shots, count in rounds: every round without a goal costs two shots, and Ana’s winning shot is one more.</>}
+        steps={[
+          { do: <>Ana scores at once, or both miss and it starts again.</>, math: r`w = \frac13 + \frac23 \cdot \frac23 \cdot w = \frac13 + \frac49w` },
+          { do: <>Bring the <M>{r`w`}</M> to one side, and solve.</>, math: r`\frac59w = \frac13 \quad\Rightarrow\quad w = \frac35` },
+          { do: <>A round without a goal has the chance <M>{r`\tfrac49`}</M>. How many of them come before the end, on average?</>, math: r`\frac{4/9}{5/9} = \frac45`, why: <>That number doesn’t depend on who wins in the end.</> },
+          { do: <>Two shots for each of them, plus the winning shot.</>, math: r`2 \cdot \frac45 + 1 = 2.6` },
+        ]}
+        check={<>If Ben wins, it’s one shot more: 3.6. Averaged over both: <M>{r`\tfrac35 \cdot 2.6 + \tfrac25 \cdot 3.6 = 1.56 + 1.44 = 3`}</M>. And the plain wait for a goal with chance <M>{r`\tfrac13`}</M> is 3 shots. It fits.</>}
+      />
     ),
   },
 ];

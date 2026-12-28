@@ -71,7 +71,7 @@ def compute():
     assert equal("σ[price > 6](Makes ⋈ Dish) = Makes ⋈ σ[price > 6](Dish)", KW) and equal("π[A](π[A, B](R)) = π[A](R)", W)
 
     T = lambda k: mc.tables(SET, f'id: "ra-{k}"')
-    E = lambda k: mc.algs(SET, f'id: "ra-{k}"')
+    E = lambda k: mc.algs(SET, f'id: "ra-{k}"', r"\n    solution: ")          # the question, not its solution
     out["ra-a1"] = [rows(x, T("a1")) for x in E("a1")]
     big = {"R": (["a", "b", "k"], [[i, 0, i] for i in range(6)]), "S": (["k", "x", "y", "z"], [[i, 0, 0, 0] for i in range(7)])}
     wide = lambda x: N(len(rel.algebra(x, big)[0]))

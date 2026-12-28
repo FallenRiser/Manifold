@@ -1,3 +1,5 @@
+import { M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
 import { BTreeDraw } from "@/components/btreeDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -31,11 +33,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: records hang on the leaves only, so every key with a record must be there. B: one key between each two neighbours. D: both searches go all the way down to a leaf, and all leaves are level.</p>
-        <p><strong>C</strong> describes the B-tree, without the plus. The tree <code>30</code> over <code>10 20</code> and <code>30 40</code> has a 30 in its root, and the record of 30 hangs on the second leaf.</p>
-        <p><strong>Check:</strong> for B, think of a fence. 6 panels have 5 posts between them.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>B+ tree</strong> the records hang on the leaves only. The nodes above hold <strong>signposts</strong>: keys that tell you which way to go. All leaves are on the same level. So every search walks from the root to a leaf, no more and no less.</>}
+        choices={[
+          <>Records hang only on the leaves, so a key with a record must stand in one.</>,
+          <>The keys stand between the children, like posts between panels. 5 posts separate 6 panels.</>,
+          <>That’s the B-tree, without the plus. Here the inner nodes only show the way.</>,
+          <>You find out only at the leaf whether the key is there. So both searches go all the way down.</>,
+        ]}
+        right="A, B, D"
+        check={<>Look at the small tree with the root 30 over the leaves 10, 20 and 30, 40. The 30 in the root is only a signpost. The record of 30 hangs on the second leaf, and there the 30 stands again.</>}
+      />
     ),
   },
   {
@@ -48,10 +56,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     answer: r`3,\ \ 30`, verify: "3, 30",
     solution: (
-      <>
-        <p>28 equals the root&rsquo;s key, so go right. 28 is below 41, so go left. The leaf is <code>30 33</code>: three nodes, and 28 isn&rsquo;t in the table.</p>
-        <p><strong>Check:</strong> the 28 in the root is legal all the same. Everything on its left is smaller, everything on its right is at least 28. The key was deleted at some point, and the signpost stayed.</p>
-      </>
+      <Solve
+        idea={<>Start at the root. Compare your key with the signposts, and take the child between them. A key <strong>equal</strong> to a signpost goes to the right. Repeat until you reach a leaf. Only the leaf tells you whether the record exists.</>}
+        steps={[
+          { do: <>The root is 28. Your key is 28 too, and equal goes right.</> },
+          { do: <>The node there is 41. 28 is smaller, so go left.</> },
+          { do: <>That’s the leaf 30, 33. You’re at the bottom.</>, math: r`3 \text{ nodes read}` },
+          { do: <>The smallest key in this leaf:</>, math: r`30`, why: <>28 isn’t in it. So there’s no record with the key 28.</> },
+        ]}
+        check={<>How can 28 be a signpost if it isn’t in the tree? It was there once and has been deleted. The signpost stayed, and it still does its job: everything on its left is smaller, everything on its right is at least 28.</>}
+      />
     ),
   },
   {
@@ -60,11 +74,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
       isn&rsquo;t the root, and the fewest children of a root that isn&rsquo;t a leaf.</>,
     answer: r`8,\ \ 4,\ \ 4,\ \ 2`, verify: "8, 4, 4, 2",
     solution: (
-      <>
-        <p>9 children have 8 keys between them. Half of 9, rounded up, is 5 children, and those have 4 keys between them. Half of 8 keys is 4. The root needs only 2 children.</p>
-        <p><strong>Check:</strong> halve the <em>children</em> of an inner node, then take 1 off. Halving the 8 keys happens to give 4 here as well. With at most 8 children it would go wrong: half of 7 keys, rounded up, is 4, but 4
-          children have only 3 keys.</p>
-      </>
+      <Solve
+        idea={<>Two rules to keep apart. For an <strong>inner node</strong> count the children: at least half of the maximum, rounded up. Its keys are always one fewer than its children. For a <strong>leaf</strong> count the keys: at least half, rounded up. The root is excused from being half full.</>}
+        steps={[
+          { do: <>Most keys in an inner node: 9 children have posts between them.</>, math: r`9 - 1 = 8` },
+          { do: <>Fewest: half of 9 children, rounded up, is 5. Those have</>, math: r`5 - 1 = 4 \text{ keys}` },
+          { do: <>Fewest keys in a leaf: half of 8.</>, math: r`4` },
+          { do: <>The root is the exception: it may be almost empty. Unless it’s a leaf, it needs only</>, math: r`2 \text{ children}` },
+        ]}
+        check={<>Halve the <strong>children</strong> first and take 1 off afterwards. Here you’d get 4 as well if you halved the 8 keys, but that’s luck. With at most 8 children: half is 4 children, so 3 keys, while half of 7 keys, rounded up, is 4. Wrong.</>}
+      />
     ),
   },
   {
@@ -73,11 +92,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     options: opts(<>18</>, <>19</>, <>25</>, <>26</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>All searches for 18 or less must go left, and all for 25 or more must go right. So the signpost is above 18 and at most 25. Both 19 and 25 do that.</p>
-        <p><strong>A</strong> would send a search for 18 to the right leaf, where it isn&rsquo;t. <strong>D</strong> would send a search for 25 to the left one.</p>
-        <p><strong>Check:</strong> directly after a split you&rsquo;d see 25 there. A 19 is what remains if the right leaf once began with 19 and has lost it.</p>
-      </>
+      <Solve
+        idea={<>The signpost between two leaves has to send every search to the right side. Everything in the left leaf must be <strong>smaller</strong> than it, and everything in the right leaf at least as <strong>large</strong>. So it must lie above 18 and be at most 25.</>}
+        choices={[
+          <>Equal goes right. A search for 18 would go to the right leaf, where it isn’t.</>,
+          <>18 is smaller, so it goes left. 25 is larger, so it goes right.</>,
+          <>The signpost says 25, and the rule is “equal goes right”. So the search for 25 goes to the right leaf, and there it is.</>,
+          <>25 is smaller than 26, so a search for 25 would go left, and it isn’t there.</>,
+        ]}
+        right="B, C"
+        check={<>Right after a split you’d see 25, because the first key of the right leaf is copied up. How could a 19 get there? The right leaf once began with 19, and that key was deleted later. The signpost stayed.</>}
+      />
     ),
   },
   {
@@ -90,11 +115,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     answer: r`30,\ \ 5`, verify: "30, 5",
     solution: (
-      <>
-        <p>30 belongs in the middle leaf, which becomes <code>20 25 30 40</code>. That&rsquo;s one too many, so it splits into <code>20 25</code> and <code>30 40</code>. The first key of the new leaf, 30, is copied up. The root now has the
-          keys 20 30 45 and 4 children, which is allowed.</p>
-        <p><strong>Check:</strong> 4 nodes before and one split make 5. The root&rsquo;s 3 keys fit its 4 children.</p>
-      </>
+      <Solve
+        idea={<>To insert: search for the place, put the key into the leaf in order. If the leaf now has one key too many, <strong>split</strong> it into two halves and <strong>copy</strong> the first key of the right half up into the parent. The copy is a new signpost.</>}
+        steps={[
+          { do: <>30 lies between 20 and 45, so it belongs into the middle leaf.</>, math: r`20, \ 25, \ 30, \ 40`, why: <>Four keys, and only three are allowed.</> },
+          { do: <>Five keys are one too many for the leaf. So split them, two on each side.</>, math: r`20, 25 \qquad \text{and} \qquad 30, 40` },
+          { do: <>Copy the first key of the right half up.</>, math: r`30`, why: <><BTreeDraw t="20 30 45(5 10|20 25|30 40|45 60)" label="After the insert: root 20 30 45; leaves 5 10, 20 25, 30 40, 45 60" /></> },
+          { do: <>Count the nodes: the root and four leaves.</>, math: r`5` },
+        ]}
+        check={<>Before there were 4 nodes, and each split adds exactly one. The root now has 3 keys and 4 children, which is allowed. If it had been full, it would have split as well.</>}
+      />
     ),
   },
   {
@@ -103,12 +133,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
       largest number of keys in a leaf, which also holds one pointer to the next leaf? And the largest number of children of a node in a B-tree, where each key has its record pointer beside it?</>,
     answer: r`50,\ \ 45,\ \ 34`, verify: "50, 45, 34",
     solution: (
-      <>
-        <p>1000 bytes are left. Inner node with p children: <code>8p + 12(p − 1) ≤ 1000</code>, so <code>20p ≤ 1012</code> and p = 50.</p>
-        <p>Leaf with m keys: <code>22m + 8 ≤ 1000</code>, so <code>22m ≤ 992</code> and m = 45.</p>
-        <p>B-tree: <code>8p + 22(p − 1) ≤ 1000</code>, so <code>30p ≤ 1022</code> and p = 34.</p>
-        <p><strong>Check:</strong> the B-tree node with 34 children takes <code>272 + 726 = 998</code> bytes, and with 35 it would take 1028. The record pointers cost it about a third of its children.</p>
-      </>
+      <Solve
+        idea={<>How many children fit into a block? Add up what a node needs and set it at most equal to the space. An inner node with <M>{r`p`}</M> children has <M>{r`p`}</M> pointers and <M>{r`p - 1`}</M> keys. A leaf has a key and a record pointer for each record, plus one pointer to the next leaf. A B-tree node carries record pointers as well.</>}
+        steps={[
+          { do: <>The space without the header.</>, math: r`1024 - 24 = 1000` },
+          { do: <>Inner node of the B+ tree.</>, math: r`8p + 12(p - 1) \le 1000 \quad\Rightarrow\quad 20p \le 1012 \quad\Rightarrow\quad p = 50` },
+          { do: <>A leaf holds a key and a record pointer for each entry, and one pointer to its neighbour.</>, math: r`(12 + 10)m + 8 \le 1000 \quad\Rightarrow\quad 22m \le 992 \quad\Rightarrow\quad m = 45` },
+          { do: <>B-tree node: every key brings its record pointer.</>, math: r`8p + (12 + 10)(p - 1) \le 1000 \quad\Rightarrow\quad 30p \le 1022 \quad\Rightarrow\quad p = 34` },
+        ]}
+        check={<>Put the last one back: 34 children need <M>{r`8 \cdot 34 + 22 \cdot 33 = 998`}</M> bytes, and 35 would need 1028. So the record pointers cost the B-tree a third of its children. That’s why the plus version is flatter.</>}
+      />
     ),
   },
   {
@@ -117,12 +151,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
       4 levels hold at most? A lone leaf counts as 1 level.</>,
     answer: r`161,\ \ 1080`, verify: "161, 1080",
     solution: (
-      <>
-        <p>Turn the first question round: how many keys does a <em>fifth</em> level need? At least 2 children for the root, 3 for the nodes on the next three levels, and 3 keys in each leaf: <code>2 · 3 · 3 · 3 · 3 = 162</code>. So up to
-          161 keys, there can&rsquo;t be a fifth level.</p>
-        <p>Full with 4 levels: <code>6 · 6 · 6 · 5 = 1080</code>.</p>
-        <p><strong>Check:</strong> in between it depends on the order of arrival and on the deletes. With 400 keys, a tree may have 4 levels or 5.</p>
-      </>
+      <Solve
+        idea={<>For “certain to have at most 4 levels”, think the other way round: how many keys does a tree with <strong>5</strong> levels need at least, if it’s as thin as allowed? One key fewer, and a fifth level is impossible. For the most keys, fill everything up.</>}
+        steps={[
+          { do: <>The thinnest nodes: the root has 2 children, all other inner nodes 3 (half of 6), and a leaf has 3 keys (half of 5, rounded up).</> },
+          { do: <>Five levels: the root, three more levels of inner nodes, and the leaves.</>, math: r`2 \cdot 3 \cdot 3 \cdot 3 \cdot 3 = 162` },
+          { do: <>One fewer isn’t enough for a fifth level.</>, math: r`161` },
+          { do: <>The fullest tree with 4 levels: 6 children on three levels, and 5 keys in each leaf.</>, math: r`6 \cdot 6 \cdot 6 \cdot 5 = 1080` },
+        ]}
+        check={<>Count the factors for the first: one for each step down (4 steps: 2, 3, 3, 3), and then the 3 keys per leaf. With 400 keys, a tree may have 4 or 5 levels. It depends on the order of the inserts and on the deletes.</>}
+      />
     ),
   },
   {
@@ -131,12 +169,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
       in rising order? If they come in falling order? And how many leaves are there if you pack the sorted list into full leaves instead?</>,
     answer: r`33,\ \ 49,\ \ 25`, verify: "33, 49, 25",
     solution: (
-      <>
-        <p>Rising: everything goes into the last leaf. The first split comes with key 5 and leaves 2 keys there. Then every third key splits again: 5, 8, 11, …, 98. That&rsquo;s 32 splits, so 33 leaves.</p>
-        <p>Falling: everything goes into the first leaf, which keeps 3 keys at a split. So every second arrival splits: number 5, 7, 9, …, 99. That&rsquo;s 48 splits and 49 leaves.</p>
-        <p>Packed: <code>100 / 4 = 25</code>.</p>
-        <p><strong>Check:</strong> count the keys. <code>32 · 3 + 4 = 100</code> and <code>48 · 2 + 4 = 100</code>.</p>
-      </>
+      <Solve
+        idea={<>Follow where the new keys go. If they arrive in rising order, all go into the <strong>last</strong> leaf. In falling order, all go into the <strong>first</strong>. Each split leaves a certain number of keys in the active leaf, and that decides how soon it splits again.</>}
+        steps={[
+          { do: <>Rising: the fifth key splits the leaf. 3 stay left, 2 go right, and the right one is active. It splits again when it has 5, so after 3 more keys.</>, math: r`5, 8, 11, \ldots, 98 \quad\Rightarrow\quad \frac{98 - 5}{3} + 1 = 32 \text{ splits}` },
+          { do: <>It began with one leaf, and each split adds one more.</>, math: r`32 + 1 = 33` },
+          { do: <>Falling: the left leaf is active and keeps 3. So it splits after 2 more keys.</>, math: r`5, 7, 9, \ldots, 99 \quad\Rightarrow\quad \frac{99 - 5}{2} + 1 = 48 \text{ splits}, \qquad 48 + 1 = 49 \text{ leaves}` },
+          { do: <>Packed full: 4 keys in each.</>, math: r`\frac{100}{4} = 25` },
+        ]}
+        check={<>Count the keys. Rising: 32 leaves with 3 and the last with 4 make <M>{r`96 + 4 = 100`}</M>. Falling: 48 leaves with 2 and the first with 4 make <M>{r`96 + 4 = 100`}</M>. If you have all the data at the start, sort and pack it: you save half of the leaves.</>}
+      />
     ),
   },
   {
@@ -150,12 +192,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: the 18 isn&rsquo;t in any leaf, and it doesn&rsquo;t have to be. It lies above 10 and not above 20, so every search ends in the right place. D: go through the leaves and compare each with the signposts around it. All
-          fits.</p>
-        <p><strong>B</strong> has a 20 to the left of the signpost 20. A search for 20 goes right and doesn&rsquo;t find it. <strong>C</strong> has a leaf with a single key, and half of 3, rounded up, is 2.</p>
-        <p><strong>Check:</strong> four questions settle any such tree: is each node full enough, is none too full, are all leaves level, and does every key sit between its signposts?</p>
-      </>
+      <Solve
+        idea={<>Four questions for every node. Is it <strong>full enough</strong>? Is it <strong>not too full</strong>? Are all leaves on the <strong>same level</strong>? And does every key lie between its <strong>signposts</strong>, with equal keys on the right? Here a leaf needs at least 2 keys (half of 3, rounded up).</>}
+        choices={[
+          <>The leaf with 5, 10 lies below 18, the one with 20, 25, 30 above it. Everything fits. That 18 isn’t in any leaf is allowed.</>,
+          <>The 20 stands in the left leaf, but the signpost is 20, and equal goes right. A search for 20 wouldn’t find it.</>,
+          <>The leaf in the middle holds only 15. One key is too few.</>,
+          <>Go through it: 5, 9 are below 12, then 12, 15 are below 18, then 18, 20 are below 25. On the right, 25, 30 are below 40, and 40, 50 aren’t. All leaves are on the third level.</>,
+        ]}
+        right="A, D"
+        check={<>The usual slip is to throw out A because of the 18. A signpost only has to separate. It may be the key of a record that was deleted long ago.</>}
+      />
     ),
   },
   {
@@ -168,11 +215,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     answer: r`5,\ \ 10`, verify: "5, 10",
     solution: (
-      <>
-        <p>Down to where 22 would be: root, <code>12 20</code>, leaf <code>20 25</code>. Then along the leaves: <code>30 35 40</code>, and <code>45 50 58</code>, where 50 says stop. That&rsquo;s <code>3 + 2 = 5</code> nodes.</p>
-        <p>The keys found are 25, 30, 35, 40 and 45. Five records in five blocks: <code>5 + 5 = 10</code>.</p>
-        <p><strong>Check:</strong> the step from the leaf <code>20 25</code> to the next one leads to another parent. The arrow between the leaves doesn&rsquo;t care, so nobody has to climb back to the root.</p>
-      </>
+      <Solve
+        idea={<>A range search has two parts. First walk down to the leaf where the range <strong>starts</strong>. Then follow the arrows from leaf to leaf until a key is past the end. You don’t go back up. The records themselves lie in other blocks, one read for each.</>}
+        steps={[
+          { do: <>Down for 22: at the root 22 is below 30, so left. Then it’s not below 20, so the third child.</>, math: r`30 \to 12, 20 \to \text{leaf } 20, 25 \qquad (3 \text{ nodes})` },
+          { do: <>Along the leaves: 30, 35, 40, and then 45, 50, 58. There 50 is past 47, so stop.</>, math: r`3 + 2 = 5 \text{ nodes}` },
+          { do: <>The keys in the range are 25, 30, 35, 40 and 45. Each record is in its own block.</>, math: r`5 \text{ more blocks}` },
+          { do: <>Add the 5 nodes of the tree and the 5 blocks with the records.</>, math: r`5 + 5 = 10` },
+        ]}
+        check={<>Why is the last leaf read although it has only one fitting key? Because you can’t know before you look. And the step from 20, 25 to 30, 35, 40 crosses to another parent. The arrow between the leaves doesn’t care.</>}
+      />
     ),
   },
   {
@@ -186,12 +238,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     answer: r`25,\ \ 35,\ \ 3`, verify: "25, 35, 3",
     solution: (
-      <>
-        <p>The leaf becomes <code>20 22 25 30</code> and splits into <code>20 22</code> and <code>25 30</code>. So 25 is copied up. The node above now has the keys <code>20 25 35 48</code> and 5 children.</p>
-        <p>Three children stay on the left, with the keys <code>20 25</code> between them. Two go right, with <code>48</code> between them. The 35 is left over and moves up. The root becomes <code>35 60</code> with 3 children, so nothing
-          else happens: still 3 levels.</p>
-        <p><strong>Check:</strong> 25 now stands in a leaf and in an inner node. 35 stands in the root and in its leaf <code>35 40</code>, but no longer in the middle row.</p>
-      </>
+      <Solve
+        idea={<>An insert can cause a chain of splits. A <strong>leaf</strong> split <strong>copies</strong> its key up: the key must stay in the leaf, because the record hangs there. An <strong>inner</strong> split <strong>moves</strong> its middle key up: it was only a signpost and isn’t needed below any more.</>}
+        steps={[
+          { do: <>22 goes into the leaf 20, 25, 30. That’s four keys, so it splits.</>, math: r`20, 22 \qquad \text{and} \qquad 25, 30` },
+          { do: <>The first key of the right half is copied up.</>, math: r`25` },
+          { do: <>The node above now has the signposts 20, 25, 35, 48 and 5 children. That’s one too many. Three children stay on the left with 20, 25 between them, two go right with 48 between them.</> },
+          { do: <>The signpost in the middle is left over and moves up.</>, math: r`35`, why: <><BTreeDraw t="35 60(20 25(5 15|20 22|25 30)|48(35 40|48 52)|75(60 70|75 80))" label="After the insert: root 35 60; below it 20 25, 48 and 75; leaves 5 15, 20 22, 25 30, 35 40, 48 52, 60 70, 75 80" /></> },
+          { do: <>The root has 3 children now, which is fine. So nothing else happens.</>, math: r`3 \text{ levels}` },
+        ]}
+        check={<>Look for the two keys afterwards. 25 stands in a leaf <strong>and</strong> in an inner node: copied. 35 stands in the root and in its leaf, but no longer in the middle row: moved.</>}
+      />
     ),
   },
   {
@@ -205,12 +262,16 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     answer: r`50,\ \ 4`, verify: "50, 4",
     solution: (
-      <>
-        <p>The leaf is left with 10 alone. Its only neighbour with the same parent, <code>20 30</code>, can&rsquo;t spare a key. So they merge into <code>10 20 30</code>, and the signpost 20 goes. Now their parent has only one child.</p>
-        <p>The neighbour of that parent has 3 children and can spare one. The loan goes through the root: 35 comes down, 50 goes up, and the leaf <code>35 45</code> changes sides.</p>
-        <BTreeDraw t={tB7end} label="Afterwards: root 50; below it 35 and 65; leaves 10 20 30, 35 45, 50 60, 65 70" />
-        <p><strong>Check:</strong> 5 leaves and one merge make 4. The tree keeps its 3 levels, because the root still has two children.</p>
-      </>
+      <Solve
+        idea={<>After a delete, a node may be too empty. First ask a neighbour with the same parent: can you <strong>spare</strong> one? If not, <strong>merge</strong> the two. A merge takes a child away from the parent, so the parent may become too empty as well, and the same question comes up one level higher.</>}
+        steps={[
+          { do: <>Delete 15. The leaf holds only 10, one too few. Its neighbour 20, 30 has just the minimum and can’t spare any. So merge.</>, math: r`10, 20, 30` },
+          { do: <>The signpost 20 between them goes. Their parent now has a single child. It needs 2.</> },
+          { do: <>The parent’s neighbour, 50, 65, has 3 children and can spare one. The loan goes through the root: 35 comes down, 50 goes up, and the leaf 35, 45 changes sides.</>, why: <><BTreeDraw t={tB7end} label="Afterwards: root 50; below it 35 and 65; leaves 10 20 30, 35 45, 50 60, 65 70" /></> },
+          { do: <>The key in the root, and the number of leaves.</>, math: r`50, \qquad 4` },
+        ]}
+        check={<>5 leaves before, one merge, so 4. Test the new tree: everything left of 50 is 10, 20, 30, 35, 45. Everything right of it is 50 or more. And the tree keeps its 3 levels, because the root still has two children.</>}
+      />
     ),
   },
   {
@@ -224,11 +285,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     ),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A: signposts are copies, and a B-tree needs none, since its keys do that job themselves. B: no record pointers in the inner nodes, so there&rsquo;s more room for children. C: a key in the root costs one read.</p>
-        <p><strong>D</strong>: with <code>20</code> over <code>10</code> and <code>30</code>, a search for 15 isn&rsquo;t over at the root. 15 could still be further down. Only at the bottom do you know that it isn&rsquo;t there.</p>
-        <p><strong>Check:</strong> C sounds like an advantage of the B-tree. But most keys stand in the bottom row anyway, and wider nodes can save a whole level.</p>
-      </>
+      <Solve
+        idea={<>The difference in one sentence: a <strong>B-tree</strong> puts every key with its record into just one place, somewhere in the tree. A <strong>B+ tree</strong> puts all records into the leaves and uses copies of keys as signposts. From that you can work out the rest.</>}
+        choices={[
+          <>Signposts are copies. A B-tree needs none, because its keys do the job themselves.</>,
+          <>No record pointers in the inner nodes, so more room for children.</>,
+          <>If the key happens to stand in the root, you’re done after one read.</>,
+          <>You must go down to the bottom before you can be sure. The key could still be further down.</>,
+        ]}
+        right="A, B, C"
+        check={<>For D take the tree with 20 on top and 10 and 30 below. Searching for 15: it isn’t in the root, but it could be on the left. Only the leaf 10 tells you no. And C sounds like a big advantage, but most keys stand in the bottom row anyway.</>}
+      />
     ),
   },
   {
@@ -239,12 +306,15 @@ export const BPLUS_PROBLEMS: Problem[] = [
     answer: "72", verify: "72",
     technique: "ask which arrivals can change the outcome",
     solution: (
-      <>
-        <p>The only split comes with the fourth key. The fifth finds a leaf with 2 keys and fits in. At the split, the third smallest of the first four is copied up. So all that matters is which key comes <em>last</em>.</p>
-        <p>If 10, 20 or 30 is last, only two of these three are among the first four, so the third smallest of the first four is 40. If 40 or 50 is last, it&rsquo;s 30.</p>
-        <p>3 choices for the last key, and the other four in any order: <code>3 · 24 = 72</code>.</p>
-        <p><strong>Check:</strong> the other <code>2 · 24 = 48</code> orders put 30 in the root, and <code>72 + 48 = 120</code>.</p>
-      </>
+      <Solve
+        idea={<>Five keys, and a leaf holds three. So there’s exactly one split: when the <strong>fourth</strong> key arrives. The fifth finds room. The key that’s copied up is the third smallest of the first four. So all that matters is which key comes <strong>last</strong>.</>}
+        steps={[
+          { do: <>If 10, 20 or 30 is last, two of these three are among the first four, together with 40 and 50. The third smallest is then</>, math: r`40` },
+          { do: <>If 40 or 50 is last, the first four contain 10, 20 and 30. The third smallest is</>, math: r`30` },
+          { do: <>So there are 3 good choices for the last key, and the other four can come in any order.</>, math: r`3 \cdot 4! = 3 \cdot 24 = 72` },
+        ]}
+        check={<>The other orders put 30 into the root: <M>{r`2 \cdot 24 = 48`}</M>. Together <M>{r`72 + 48 = 120`}</M>, all orders. Try one: 50, 40, 20, 10 and then 30. The first four sorted are 10, 20, 40, 50, and the split copies 40.</>}
+      />
     ),
   },
   {
@@ -254,12 +324,17 @@ export const BPLUS_PROBLEMS: Problem[] = [
     answer: r`56,\ \ 16`, verify: "56, 16",
     technique: "one signpost stands between each two neighbouring leaves",
     solution: (
-      <>
-        <p>Every node except the root is a child of exactly one inner node. So all inner nodes together have (all nodes − 1) children. Each has one key fewer than children, so the keys are (all nodes − 1) − (inner nodes). That&rsquo;s the
-          number of leaves − 1, which is 56, whatever the shape.</p>
-        <p>Fewest inner nodes: fill them up. <code>57 / 5</code> gives 12 nodes, <code>12 / 5</code> gives 3, and one root: <code>12 + 3 + 1 = 16</code>.</p>
-        <p><strong>Check:</strong> those 16 nodes have <code>57 + 12 + 3 = 72</code> children, and <code>72 − 16 = 56</code>. Or look at the leaves: between each two neighbours there&rsquo;s exactly one signpost that separates them.</p>
-      </>
+      <Solve
+        idea={<>Don’t try to draw it. Count children. Every node except the root is a child of exactly one inner node. And every inner node has one key fewer than children. Put the two together, and the shape of the tree drops out.</>}
+        steps={[
+          { do: <>Children of all inner nodes together: all nodes except the root. With <M>{r`I`}</M> inner nodes and 57 leaves:</>, math: r`I + 57 - 1` },
+          { do: <>Keys: one fewer for each inner node.</>, math: r`(I + 57 - 1) - I = 56` },
+          { do: <>For the fewest inner nodes, fill them up. Above 57 leaves you need</>, math: r`\lceil 57/5 \rceil = 12` },
+          { do: <>Above those 12, and above those 3.</>, math: r`\lceil 12/5 \rceil = 3, \qquad 1 \text{ root}` },
+          { do: <>Add up the three levels of inner nodes.</>, math: r`12 + 3 + 1 = 16` },
+        ]}
+        check={<>See the 56 directly: between each two neighbouring leaves there’s exactly one signpost that separates them, and 57 leaves have 56 gaps between them.</>}
+      />
     ),
   },
   {
@@ -270,11 +345,15 @@ export const BPLUS_PROBLEMS: Problem[] = [
     answer: r`13,\ \ 3`, verify: "13, 3",
     technique: "count what a split adds, and read the history off the shape",
     solution: (
-      <>
-        <p>It began with one leaf, and each leaf split adds one more. So 13 leaf splits.</p>
-        <p>There are 5 inner nodes. The tree went from 1 level to 3, so 2 of them appeared as a new root. The other 3 came from splitting an inner node.</p>
-        <p><strong>Check:</strong> each split adds a node, and so does each new root. <code>1 + 13 + 3 + 2 = 19</code> nodes, and <code>1 + 4 + 14 = 19</code>. In short: splits are nodes minus levels, <code>19 − 3 = 16</code>.</p>
-      </>
+      <Solve
+        idea={<>Count how nodes come into being. The tree starts as a single leaf. Every split adds one node on the same level. And when the root splits, a <strong>new root</strong> appears on top as well. So compare the numbers now with the start.</>}
+        steps={[
+          { do: <>Each split adds one leaf. So count how many were added.</>, math: r`14 - 1 = 13 \text{ leaf splits}` },
+          { do: <>There are <M>{r`1 + 4 = 5`}</M> inner nodes now. The tree grew from 1 level to 3, so twice a new root appeared on top.</>, math: r`5 - 2 = 3` },
+          { do: <>Those 3 came from splitting an inner node.</>, math: r`3` },
+        ]}
+        check={<>Count all nodes: the first leaf, 13 leaf splits, 3 inner splits and 2 new roots make <M>{r`1 + 13 + 3 + 2 = 19`}</M>. And now there are <M>{r`1 + 4 + 14 = 19`}</M>. A short rule: the number of splits is nodes minus levels, <M>{r`19 - 3 = 16 = 13 + 3`}</M>.</>}
+      />
     ),
   },
   {
@@ -290,18 +369,21 @@ export const BPLUS_PROBLEMS: Problem[] = [
     verify: "A, C",
     technique: "a level changes only at the root, and only after a chain that reaches it",
     solution: (
-      <>
-        <p>A: the root splits only if it was full and one of its children split. That child split only if it was full too, and so on down to the leaf. C: a level goes only when the root is left with one child. That child becomes the root, and it
-          needn&rsquo;t be half full, so nothing else follows.</p>
-        <p><strong>B</strong>: let a leaf hold 2 to 4 keys. Insert 5 into the first tree below, and its left leaf splits into <code>5 10 20</code> and <code>30 40</code>. Delete 5 again, and <code>10 20</code> is still half full. So nothing
-          merges, and you end with the second tree.</p>
-        <BTreeDraw t={tC4} label="Before: root 50; leaves 10 20 30 40 and 50 60" />
-        <div style={{ height: 14 }} />
-        <BTreeDraw t={tC4end} label="After inserting 5 and deleting it: root 30 50; leaves 10 20, 30 40 and 50 60" />
-        <p><strong>D</strong>: in the tree <code>20</code> over <code>5 10</code> and <code>20 30 40</code>, delete 20. Nothing is too empty, and the
-          signpost 20 stays without its key.</p>
-        <p><strong>Check:</strong> both false claims forget that a tree has a history. Its shape doesn&rsquo;t follow from its keys alone.</p>
-      </>
+      <Solve
+        idea={<>Follow the cause of each event. A new level needs a split of the root. That needs a full root <strong>and</strong> a child that split, and so on down. And remember that the shape of a tree depends on its <strong>history</strong>, not only on its keys.</>}
+        steps={[
+          { do: <>An example against B. Let a leaf hold 2 to 4 keys. Start with this tree and insert 5.</>, why: <><BTreeDraw t={tC4} label="Before: root 50; leaves 10 20 30 40 and 50 60" /></> },
+          { do: <>The left leaf becomes 5, 10, 20, 30, 40, too full. It splits. Now delete 5 again: 10, 20 is still half full, so nothing merges.</>, why: <><BTreeDraw t={tC4end} label="After inserting 5 and deleting it: root 30 50; leaves 10 20, 30 40 and 50 60" /></> },
+        ]}
+        choices={[
+          <>The root splits only if it’s full and gets another child. It gets one only if a child below split, and that was full as well. So it goes down to the leaf.</>,
+          <>In the example, inserting 5 splits a leaf. Deleting 5 again doesn’t merge the two halves. So you end with three leaves, and you started with two.</>,
+          <>A level disappears only when the root is left with one child. That child becomes the root, and the root needn’t be half full. So nothing more follows.</>,
+          <>Delete 20 from the tree with the root 20 over 5, 10 and 20, 30, 40. No node is too empty, so nothing changes above. The signpost 20 stays without its key.</>,
+        ]}
+        right="A, C"
+        check={<>Both wrong claims forget the history. B thinks that a delete undoes an insert, and D that a signpost must be a living key. Neither is true.</>}
+      />
     ),
   },
 ];

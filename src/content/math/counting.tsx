@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -14,12 +15,14 @@ export const COUNTING_PROBLEMS: Problem[] = [
       if dessert is optional?</>,
     answer: r`60,\ \ 80`, verify: "60, 80",
     solution: (
-      <>
-        <p>Choices that follow one another multiply:</p>
-        <MathBlock>{r`4 \times 5 \times 3 = 60.`}</MathBlock>
-        <p>Skipping dessert is a fourth option at the last step, so <M>{r`4 \times 5 \times (3 + 1) = 80`}</M>.</p>
-        <p><strong>Check:</strong> the extra 20 are the meals with no dessert, and there are <M>{r`4 \times 5 = 20`}</M> of those.</p>
-      </>
+      <Solve
+        idea={<>The <strong>multiplication rule</strong>: if you make one choice after another, and the number of options doesn’t depend on what you chose before, multiply the numbers of options. For something optional, “none” is just one more option.</>}
+        steps={[
+          { do: <>Three choices after another: 4 starters, 5 mains, 3 desserts.</>, math: r`4 \cdot 5 \cdot 3 = 60` },
+          { do: <>If dessert is optional, there are 4 options in the last step: three desserts, or none.</>, math: r`4 \cdot 5 \cdot 4 = 80` },
+        ]}
+        check={<>The difference is 20, and that should be the number of meals without a dessert: <M>{r`4 \cdot 5 = 20`}</M>. It fits. In a picture, each starter has 5 branches, and each of those has 3 (or 4) more.</>}
+      />
     ),
   },
   {
@@ -28,11 +31,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
       can three of the eight be picked for a relay team?</>,
     answer: r`336,\ \ 56`, verify: "336, 56",
     solution: (
-      <>
-        <p>Medals are different, so order matters. The relay team is just a set, so it doesn&rsquo;t:</p>
-        <MathBlock>{r`8 \times 7 \times 6 = 336, \qquad \binom83 = \frac{336}{3!} = 56.`}</MathBlock>
-        <p><strong>Check:</strong> each team of three can share out the medals in 6 ways, and <M>{r`56 \times 6 = 336`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Ask one question first: <strong>does the order matter?</strong> Gold for Asha and silver for Ben isn’t the same as the other way round, so medals are ordered. A team is just a group, so there it isn’t. For a group, count with order first, and then divide by the number of ways to order the same people.</>}
+        steps={[
+          { do: <>Medals: 8 runners can win gold, then 7 silver, then 6 bronze.</>, math: r`8 \cdot 7 \cdot 6 = 336` },
+          { do: <>For the team, each group of 3 has been counted in every order.</>, math: r`3! = 3 \cdot 2 \cdot 1 = 6` },
+          { do: <>So divide by the 6 orders of the same three.</>, math: r`\binom83 = \frac{336}{6} = 56` },
+        ]}
+        check={<>Go the other way: choose a team (56 ways), and then hand out the medals inside it (6 ways). <M>{r`56 \cdot 6 = 336`}</M>.</>}
+      />
     ),
   },
   {
@@ -40,13 +47,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
     statement: <>How many different strings can you make by rearranging all the letters of MODEL? And of LEVEL?</>,
     answer: r`120,\ \ 30`, verify: "120, 30",
     solution: (
-      <>
-        <p>MODEL has five different letters, so <M>{r`5! = 120`}</M>. LEVEL has two L&rsquo;s and two E&rsquo;s. Swapping
-          equal letters changes nothing, so every string has been counted <M>{r`2! \times 2!`}</M> times:</p>
-        <MathBlock>{r`\frac{5!}{2!\,2!} = \frac{120}{4} = 30.`}</MathBlock>
-        <p><strong>Check:</strong> place the V first (5 places), then the two L&rsquo;s among the 4 left (6 ways). The
-          E&rsquo;s take what remains: <M>{r`5 \times 6 = 30`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Five different things can be put in a row in <M>{r`5!`}</M> ways. If some letters are <strong>equal</strong>, swapping them gives the same string, so each string has been counted several times. Divide by the number of ways to swap equal letters.</>}
+        steps={[
+          { do: <>MODEL has five different letters.</>, math: r`5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120` },
+          { do: <>LEVEL has two Ls and two Es. The Ls can be swapped in 2 ways and the Es in 2 ways.</>, math: r`2! \cdot 2! = 4` },
+          { do: <>So each string was counted 4 times.</>, math: r`\frac{120}{4} = 30` },
+        ]}
+        check={<>Build LEVEL step by step: the V has 5 places. The two Ls take 2 of the 4 places left, <M>{r`\binom42 = 6`}</M> ways. The Es get the rest. <M>{r`5 \cdot 6 = 30`}</M>.</>}
+      />
     ),
   },
   {
@@ -55,12 +64,17 @@ export const COUNTING_PROBLEMS: Problem[] = [
     options: opts(<M>{r`10 \times \binom{9}{2}`}</M>, <M>{r`3 \times \binom{10}{3}`}</M>, <M>{r`10 \times 9 \times 8`}</M>, <M>{r`\binom{10}{3}`}</M>),
     verify: "A, B",
     solution: (
-      <>
-        <p>Two honest routes give the same number. Pick the captain, then two more: <M>{r`10 \times \binom92 = 360`}</M>.
-          Or pick the three, then the captain among them: <M>{r`\binom{10}3 \times 3 = 120 \times 3 = 360`}</M>.</p>
-        <p>C gives 720, because it also orders the two ordinary members. D gives 120, because it forgets the captain.</p>
-        <p><strong>Check:</strong> counting one thing two ways and getting the same answer is the best test there is.</p>
-      </>
+      <Solve
+        idea={<>A good test for counting: do it in two different orders. You may choose the captain first and then the others, or the team first and then the captain. If both are honest, they give the same number. Then look at what the wrong ones count too often, or forget.</>}
+        choices={[
+          <>Captain first: 10 ways. Then two ordinary members out of the 9 others: <M>{r`\binom92 = 36`}</M>. Together 360.</>,
+          <>Team first: <M>{r`\binom{10}{3} = 120`}</M>. Then one of the three becomes captain: <M>{r`120 \cdot 3 = 360`}</M>.</>,
+          <><M>{r`10 \cdot 9 \cdot 8 = 720`}</M>. This also puts the two ordinary members in an order, so it’s twice too much.</>,
+          <><M>{r`\binom{10}{3} = 120`}</M> counts the teams of three. But the captain hasn’t been chosen yet, so there are more possibilities.</>,
+        ]}
+        right="A, B"
+        check={<>Try it with 3 people and a team of 3. There’s one team and 3 ways to choose the captain. A: <M>{r`3 \cdot \binom22 = 3`}</M>. B: <M>{r`3 \cdot 1 = 3`}</M>. C: <M>{r`3 \cdot 2 \cdot 1 = 6`}</M>. D: 1.</>}
+      />
     ),
   },
   {
@@ -69,11 +83,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
       digits are different?</>,
     answer: r`0.504`, verify: "0.504",
     solution: (
-      <>
-        <p>Count both the favourable PINs and all of them, with order mattering in both:</p>
-        <MathBlock>{r`\frac{10 \times 9 \times 8 \times 7}{10^4} = \frac{5040}{10000} = 0.504.`}</MathBlock>
-        <p><strong>Check:</strong> multiply the chances of dodging the digits already used: <M>{r`1 \times 0.9 \times 0.8 \times 0.7 = 0.504`}</M>.</p>
-      </>
+      <Solve
+        idea={<>If all outcomes are equally likely, the probability is “good ones divided by all”. Count both in the same way: here with order, since 1234 and 4321 are different PINs.</>}
+        steps={[
+          { do: <>All PINs: 10 digits for each of the 4 places.</>, math: r`10^4 = 10000` },
+          { do: <>PINs with four different digits: 10 for the first place, then one fewer each time.</>, math: r`10 \cdot 9 \cdot 8 \cdot 7 = 5040` },
+          { do: <>Divide the good ones by all.</>, math: r`\frac{5040}{10000} = 0.504` },
+        ]}
+        check={<>Go digit by digit. The first is always fine. The second is new with chance 0.9, the third with 0.8, the fourth with 0.7. <M>{r`1 \cdot 0.9 \cdot 0.8 \cdot 0.7 = 0.504`}</M>.</>}
+      />
     ),
   },
   // ---- band 2 · Combine
@@ -83,12 +101,16 @@ export const COUNTING_PROBLEMS: Problem[] = [
       each other? If they must not be?</>,
     answer: r`48,\ \ 72`, verify: "48, 72",
     solution: (
-      <>
-        <p>Glue the pair together. Now four things are arranged, and the pair can face either way:</p>
-        <MathBlock>{r`4! \times 2 = 48, \qquad 5! - 48 = 72.`}</MathBlock>
-        <p><strong>Check:</strong> seat the other three first (6 ways). Asha and Ben go into two different gaps of the
-          four, in order: <M>{r`4 \times 3 = 12`}</M>. So <M>{r`6 \times 12 = 72`}</M>.</p>
-      </>
+      <Solve
+        idea={<>“Next to each other”: <strong>glue</strong> the two together and treat them as one thing. Then remember that the glued pair can face two ways. “Not next to each other” is the opposite, so count everything and subtract.</>}
+        steps={[
+          { do: <>With the pair glued there are 4 things to put in a row.</>, math: r`4! = 24` },
+          { do: <>Asha can be left or right of Ben.</>, math: r`24 \cdot 2 = 48` },
+          { do: <>All seatings, without any condition.</>, math: r`5! = 120` },
+          { do: <>“Not next to each other” is everything else. So subtract.</>, math: r`120 - 48 = 72` },
+        ]}
+        check={<>Count the second one directly. Seat the other three first: 6 ways. They leave 4 gaps, counting both ends. Asha and Ben go into two different gaps: <M>{r`4 \cdot 3 = 12`}</M> ways. <M>{r`6 \cdot 12 = 72`}</M>.</>}
+      />
     ),
   },
   {
@@ -96,13 +118,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
     statement: <>How many four-digit even numbers have four different digits? (A number can&rsquo;t start with 0.)</>,
     answer: r`2296`, verify: "2296",
     solution: (
-      <>
-        <p>Zero is trouble in two places, first and last, so split on the last digit.</p>
-        <MathBlock>{r`\begin{aligned} \text{ends in 0:}&\quad 9 \times 8 \times 7 = 504 \\ \text{ends in 2, 4, 6, 8:}&\quad 4 \times 8 \times 8 \times 7 = 1792 \end{aligned}`}</MathBlock>
-        <p>In the second line the first digit avoids 0 and the last digit, leaving 8. The total is 2296.</p>
-        <p><strong>Check:</strong> all four-digit numbers with different digits: <M>{r`9 \times 9 \times 8 \times 7 = 4536`}</M>.
-          A little over half being even is right, since 0 can end a number but never start one.</p>
-      </>
+      <Solve
+        idea={<>Two conditions fight over the 0: it can be last (that makes the number even), but it can’t be first. So split into two cases: the last digit is 0, or it isn’t. In each case fill the most restricted places first.</>}
+        steps={[
+          { do: <>Case 1: the last digit is 0. Then the first has 9 options, the second 8, the third 7.</>, math: r`9 \cdot 8 \cdot 7 = 504` },
+          { do: <>Case 2: the last digit is 2, 4, 6 or 8, so 4 options. The first can’t be 0 and can’t be the last digit: 8 options. The second may be 0 again: 8 options are left. The third: 7.</>, math: r`4 \cdot 8 \cdot 8 \cdot 7 = 1792` },
+          { do: <>The two cases have nothing in common. So add them.</>, math: r`504 + 1792 = 2296` },
+        ]}
+        check={<>Count the odd ones too: the last digit has 5 options, the first 8, then 8 and 7: <M>{r`5 \cdot 8 \cdot 8 \cdot 7 = 2240`}</M>. All numbers with four different digits: <M>{r`9 \cdot 9 \cdot 8 \cdot 7 = 4536`}</M>. And <M>{r`2296 + 2240 = 4536`}</M>.</>}
+      />
     ),
   },
   {
@@ -110,13 +134,16 @@ export const COUNTING_PROBLEMS: Problem[] = [
     statement: <>A panel of 5 is chosen from 6 women and 5 men. How many panels have at least two women?</>,
     answer: r`431`, verify: "431",
     solution: (
-      <>
-        <p>&ldquo;At least two&rdquo; is four cases. Its opposite is two, so count those and subtract:</p>
-        <MathBlock>{r`\binom{11}5 - \binom60\binom55 - \binom61\binom54 = 462 - 1 - 30 = 431.`}</MathBlock>
-        <p><strong>Check:</strong> the long way is <M>{r`150 + 200 + 75 + 6 = 431`}</M>, for 2, 3, 4 and 5 women.</p>
-        <p>The tempting <M>{r`\binom62\binom93 = 1260`}</M> (choose two women, then anyone) is bigger than all the panels
-          there are. It counts a panel with three women once for each pair you could have picked first.</p>
-      </>
+      <Solve
+        idea={<>“At least two” would be four cases: 2, 3, 4 or 5 women. Its opposite is only two cases: 0 or 1. So count all panels and take the opposite away.</>}
+        steps={[
+          { do: <>All panels: 5 out of 11 people.</>, math: r`\binom{11}{5} = 462` },
+          { do: <>Take away what’s not wanted. No woman at all: all 5 are men.</>, math: r`\binom60\binom55 = 1 \cdot 1 = 1` },
+          { do: <>Exactly one woman, and 4 men.</>, math: r`\binom61\binom54 = 6 \cdot 5 = 30` },
+          { do: <>Subtract both from all panels.</>, math: r`462 - 1 - 30 = 431` },
+        ]}
+        check={<>The long way: 2 women <M>{r`15 \cdot 10 = 150`}</M>, 3 women <M>{r`20 \cdot 10 = 200`}</M>, 4 women <M>{r`15 \cdot 5 = 75`}</M>, 5 women 6. Together <M>{r`150 + 200 + 75 + 6 = 431`}</M>. A tempting wrong route is “choose 2 women, then any 3 of the other 9”: that gives 1260, more than there are panels, because it counts a panel with three women three times.</>}
+      />
     ),
   },
   {
@@ -125,14 +152,17 @@ export const COUNTING_PROBLEMS: Problem[] = [
     options: opts(<M>{r`\binom nk = \binom n{n-k}`}</M>, <M>{r`\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k}`}</M>, <M>{r`k\binom nk = n\binom{n-1}{k-1}`}</M>, <M>{r`\binom nk = \frac nk \binom{n-1}{k}`}</M>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>Each true one is a sentence about choosing people.</p>
-        <p><strong>A.</strong> Choosing who goes is choosing who stays. <strong>B.</strong> Look at one person: they&rsquo;re
-          in (<M>{r`k-1`}</M> more to find) or out (<M>k</M> still to find). <strong>C.</strong> A team with a captain, counted
-          both ways.</p>
-        <p><strong>D fails.</strong> Try <M>{r`n = 3, k = 1`}</M>: the left side is 3, the right side is <M>{r`3 \times 2 = 6`}</M>.</p>
-        <p><strong>Check:</strong> one small case can kill a false identity. It can never prove a true one.</p>
-      </>
+      <Solve
+        idea={<><M>{r`\binom nk`}</M> is the number of ways to choose <M>{r`k`}</M> people out of <M>{r`n`}</M>. Try to read each formula as a sentence about choosing. If it doesn’t have a story, test it with small numbers such as <M>{r`n = 3`}</M>, <M>{r`k = 1`}</M>.</>}
+        choices={[
+          <>Choosing the <M>{r`k`}</M> who go is the same as choosing the <M>{r`n - k`}</M> who stay.</>,
+          <>Look at one person. Either they’re in, and you need <M>{r`k - 1`}</M> more from the others, or they’re out, and you need <M>{r`k`}</M> from the others.</>,
+          <>A team of <M>{r`k`}</M> with a captain. Left: team first, then captain. Right: captain first, then the other <M>{r`k - 1`}</M> from <M>{r`n - 1`}</M>.</>,
+          <>Try <M>{r`n = 3`}</M>, <M>{r`k = 1`}</M>. Left <M>{r`\binom31 = 3`}</M>. Right <M>{r`\tfrac31 \cdot \binom21 = 6`}</M>. It fails.</>,
+        ]}
+        right="A, B, C"
+        check={<>Test the true ones with <M>{r`n = 5`}</M>, <M>{r`k = 2`}</M>. A: <M>{r`\binom52 = 10 = \binom53`}</M>. B: <M>{r`\binom41 + \binom42 = 4 + 6 = 10`}</M>. C: <M>{r`2 \cdot 10 = 20`}</M> and <M>{r`5 \cdot \binom41 = 20`}</M>. One example can kill a formula, but not prove it. The stories do that.</>}
+      />
     ),
   },
   {
@@ -141,11 +171,16 @@ export const COUNTING_PROBLEMS: Problem[] = [
       decimal places.</>,
     answer: r`0.0399`, verify: "0.0399",
     solution: (
-      <>
-        <p>A hand has no order, so count sets above and below. Two of the 4 aces, and three of the 48 other cards:</p>
-        <MathBlock>{r`\frac{\binom42\binom{48}3}{\binom{52}5} = \frac{6 \times 17296}{2598960} = 0.0399.`}</MathBlock>
-        <p><strong>Check:</strong> &ldquo;exactly&rdquo; is why the other three come from 48 and not 50.</p>
-      </>
+      <Solve
+        idea={<>A hand of cards has no order, so count groups, below and on top. “Exactly two aces” means: 2 of the 4 aces <strong>and</strong> 3 of the other 48 cards. Both choices are made, so multiply.</>}
+        steps={[
+          { do: <>First count all hands of 5 cards.</>, math: r`\binom{52}{5} = 2598960` },
+          { do: <>Choose which two of the four aces you get.</>, math: r`\binom42 = 6` },
+          { do: <>Three cards that aren’t aces.</>, math: r`\binom{48}{3} = \frac{48 \cdot 47 \cdot 46}{6} = 17296` },
+          { do: <>Multiply the two choices, and divide by all hands.</>, math: r`\frac{6 \cdot 17296}{2598960} = \frac{103776}{2598960} \approx 0.0399` },
+        ]}
+        check={<>Go card by card. One order is ace, ace, other, other, other: <M>{r`\tfrac{4}{52} \cdot \tfrac{3}{51} \cdot \tfrac{48}{50} \cdot \tfrac{47}{49} \cdot \tfrac{46}{48} = 0.003993`}</M>. The two aces can be in <M>{r`\binom52 = 10`}</M> pairs of places: 0.0399. The word “exactly” is why the others come from 48 and not from 50.</>}
+      />
     ),
   },
   {
@@ -154,13 +189,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
       along one seat gives the same seating. How many seatings are there? In how many do Asha and Ben sit side by side?</>,
     answer: r`120,\ \ 48`, verify: "120, 48",
     solution: (
-      <>
-        <p>Hold one person still and arrange the other five: <M>{r`5! = 120`}</M>. For the second part, glue Asha and Ben
-          together. Now five things sit in a circle, and the pair can face either way:</p>
-        <MathBlock>{r`(5 - 1)! \times 2 = 24 \times 2 = 48.`}</MathBlock>
-        <p><strong>Check:</strong> hold Asha still. Ben is equally likely to be in any of the other 5 seats, and 2 of them are
-          next to Asha: <M>{r`\tfrac25 \times 120 = 48`}</M>.</p>
-      </>
+      <Solve
+        idea={<>At a round table, turning everybody by one seat changes nothing. So fix one person as the reference point, and arrange the others around them. For neighbours, glue the pair together, as in a row.</>}
+        steps={[
+          { do: <>Hold one person still. The other 5 can sit in any order.</>, math: r`5! = 120` },
+          { do: <>Glue Asha and Ben. Now there are 5 things round the table. Hold one still.</>, math: r`4! = 24` },
+          { do: <>The pair can face two ways.</>, math: r`24 \cdot 2 = 48` },
+        ]}
+        check={<>Hold Asha still. Ben is equally likely in any of the 5 other seats, and 2 of them are next to Asha. So the share is <M>{r`\tfrac25`}</M>, and <M>{r`\tfrac25 \cdot 120 = 48`}</M>.</>}
+      />
     ),
   },
   // ---- band 3 · Outsmart
@@ -172,13 +209,16 @@ export const COUNTING_PROBLEMS: Problem[] = [
     answer: r`76`, verify: "76",
     technique: "sort by structure: split on the number of pairs, then count unordered pairs",
     solution: (
-      <>
-        <p>With <M>j</M> handshakes, choose the <M>{r`2j`}</M> people involved and pair them up. Pairing 4 people can be done
-          3 ways, and pairing 6 people 15 ways (the first person has 5 partners, the next one left has 3, then 1).</p>
-        <MathBlock>{r`1 + \binom62 + \binom64 \times 3 + 15 = 1 + 15 + 45 + 15 = 76.`}</MathBlock>
-        <p><strong>Check:</strong> follow the last person instead. Either they shake no hands, or they shake one of 5. So
-          the count for 6 people is the count for 5, plus 5 times the count for 4: 1, 2, 4, 10, 26, 76.</p>
-      </>
+      <Solve
+        idea={<>A pattern is a set of pairs, and nobody is in two of them. So sort by the number of handshakes: 0, 1, 2 or 3. For each, choose the people involved, and then count the ways to pair them up.</>}
+        steps={[
+          { do: <>No handshake: 1 pattern. One handshake: choose 2 of 6.</>, math: r`1, \qquad \binom62 = 15` },
+          { do: <>Two handshakes: choose 4 of 6. Four people can be paired up in 3 ways (the first has 3 partners to choose from, and the rest is a pair).</>, math: r`\binom64 \cdot 3 = 15 \cdot 3 = 45` },
+          { do: <>Three handshakes: all six. The first person has 5 partners, the next one who’s left has 3, and the last two are a pair.</>, math: r`5 \cdot 3 \cdot 1 = 15` },
+          { do: <>Add the four cases.</>, math: r`1 + 15 + 45 + 15 = 76` },
+        ]}
+        check={<>Build it up person by person. The last person either shakes no hand (then it’s the count for one person fewer) or shakes one of the others (then it’s the count for two fewer). For 1, 2, 3, ... people: 1, 2, <M>{r`2 + 2 \cdot 1 = 4`}</M>, <M>{r`4 + 3 \cdot 2 = 10`}</M>, <M>{r`10 + 4 \cdot 4 = 26`}</M>, <M>{r`26 + 5 \cdot 10 = 76`}</M>.</>}
+      />
     ),
   },
   {
@@ -189,14 +229,16 @@ export const COUNTING_PROBLEMS: Problem[] = [
     answer: r`126,\ \ 60`, verify: "126, 60",
     technique: "turn it into a string: a route is a choice of which steps go up",
     solution: (
-      <>
-        <p>A route is nine steps, and it&rsquo;s fixed once you say which four go up:</p>
-        <MathBlock>{r`\binom94 = 126, \qquad \binom42 \times \binom52 = 6 \times 10 = 60.`}</MathBlock>
-        <p>For the second part, get to the middle point (4 steps, 2 up), then finish (5 steps, 2 up). The two halves
-          don&rsquo;t affect each other, so they multiply.</p>
-        <p><strong>Check:</strong> after four steps every route is at 0, 1, 2, 3 or 4 up. Adding the routes through each
-          gives <M>{r`5 + 40 + 60 + 20 + 1 = 126`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Every route has the same steps, 5 to the right and 4 up, only in a different order. So a route is fixed as soon as you know <strong>which</strong> of the 9 steps go up. A route through a given point is two shorter routes, one after the other, so multiply.</>}
+        steps={[
+          { do: <>Choose the 4 steps up among the 9.</>, math: r`\binom94 = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126` },
+          { do: <>To the point 2 right and 2 up: 4 steps, 2 of them up.</>, math: r`\binom42 = 6` },
+          { do: <>From there to the end: 3 right and 2 up, so 5 steps.</>, math: r`\binom52 = 10` },
+          { do: <>Each first part can be joined with each second part. So multiply.</>, math: r`6 \cdot 10 = 60` },
+        ]}
+        check={<>After 4 steps, every route is at 0, 1, 2, 3 or 4 up. The numbers of routes through these points are <M>{r`1 \cdot 5 = 5`}</M>, <M>{r`4 \cdot 10 = 40`}</M>, <M>{r`6 \cdot 10 = 60`}</M>, <M>{r`4 \cdot 5 = 20`}</M> and <M>{r`1 \cdot 1 = 1`}</M>. Together 126.</>}
+      />
     ),
   },
   {
@@ -207,15 +249,17 @@ export const COUNTING_PROBLEMS: Problem[] = [
     answer: r`9,\ \ 0.375`, verify: "9, 0.375",
     technique: "count the opposite, correcting for overlaps: subtract, add back, subtract",
     solution: (
-      <>
-        <p>If a chosen set of <M>j</M> letters is right, the rest can go anywhere: <M>{r`(4-j)!`}</M> ways. Correcting for
-          overlaps:</p>
-        <MathBlock>{r`4! - \binom41 3! + \binom42 2! - \binom43 1! + \binom44 0! = 24 - 24 + 12 - 4 + 1 = 9.`}</MathBlock>
-        <p>So the chance is <M>{r`9/24 = 0.375`}</M>.</p>
-        <p><strong>Check:</strong> letter 1 goes to one of 3 wrong envelopes, say number 2. Then letter 2 either goes to 1
-          (and the other two must swap: 1 way) or doesn&rsquo;t (2 ways). That&rsquo;s <M>{r`3 \times 3 = 9`}</M>.</p>
-        <p>The next page is about this kind of overlap.</p>
-      </>
+      <Solve
+        idea={<>Counting “no letter is right” directly is messy. Start with all ways and take away those with a given letter right. But then arrangements with two right letters have been taken away twice, so add them back, and so on. This is <strong>inclusion and exclusion</strong>.</>}
+        steps={[
+          { do: <>All ways to fill the envelopes.</>, math: r`4! = 24` },
+          { do: <>Take away: for each of the 4 letters, it’s right and the other 3 go anywhere.</>, math: r`\binom41 \cdot 3! = 24` },
+          { do: <>Add back the pairs, take away the triples, add back all four.</>, math: r`\binom42 \cdot 2! = 12, \qquad \binom43 \cdot 1! = 4, \qquad \binom44 \cdot 0! = 1` },
+          { do: <>Put them together.</>, math: r`24 - 24 + 12 - 4 + 1 = 9` },
+          { do: <>Divide by all 24 ways to fill the envelopes.</>, math: r`\frac{9}{24} = 0.375` },
+        ]}
+        check={<>Directly: letter 1 goes into one of the 3 wrong envelopes, say number 2. Now letter 2: if it goes into envelope 1, the last two must swap (1 way). If it goes into 3 or 4, the rest is forced (2 ways). So 3 ways each time, and <M>{r`3 \cdot 3 = 9`}</M>.</>}
+      />
     ),
   },
   {
@@ -225,13 +269,15 @@ export const COUNTING_PROBLEMS: Problem[] = [
     answer: r`144`, verify: "144",
     technique: "put the harmless ones down first, then drop the awkward ones into gaps; or build the count up from shorter strings",
     solution: (
-      <>
-        <MathBlock>{r`\sum_{k=0}^{5}\binom{11-k}{k} = 1 + 10 + 36 + 56 + 35 + 6 = 144.`}</MathBlock>
-        <p>There&rsquo;s a faster way. A good string ends in 0 (any good string one shorter, then 0) or in 01 (any good string
-          two shorter, then 01). So each count is the sum of the two before it:</p>
-        <MathBlock>{r`2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144.`}</MathBlock>
-        <p><strong>Check:</strong> length 2 gives 00, 01 and 10, which is 3. Two different routes to 144.</p>
-      </>
+      <Solve
+        idea={<>Build long strings from shorter good ones. Look at the <strong>end</strong>. A good string ends in 0, and then anything good may stand before it. Or it ends in 1, and then there must be a 0 in front of that 1, so it ends in 01. So each count is the sum of the two counts before it.</>}
+        steps={[
+          { do: <>The two starting values. Length 1: “0”, “1”. Length 2: “00”, “01”, “10”.</>, math: r`2, \quad 3` },
+          { do: <>Add the last two, again and again, up to length 10.</>, math: r`2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144` },
+          { do: <>The tenth number is the answer.</>, math: r`144` },
+        ]}
+        check={<>Count by the number of 1s: <M>{r`k`}</M> ones that aren’t neighbours fit into 10 places in <M>{r`\binom{11 - k}{k}`}</M> ways. <M>{r`1 + 10 + 36 + 56 + 35 + 6 = 144`}</M>. The numbers are the Fibonacci numbers.</>}
+      />
     ),
   },
 ];

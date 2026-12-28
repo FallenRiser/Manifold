@@ -6,6 +6,7 @@ import { Choose, LabBox, Slider, doIt, row, say, signed } from "@/components/lab
 
 // What two vectors reach in space: the sheet through 0, cut out of a glass box that you can turn. Mixes are really worked
 // out as a·u + b·v, and the sheet is where the plane of u and v meets the box. Seen along the sheet, all of it is one line.
+// The sliders move the arrows themselves: the bold ones are a·u and b·v, the pale ones u and v. Nothing stays behind.
 // With `normal`, three planes given by an equation, and the arrow made of its coefficients: at 90° to every mix, and not to the axes.
 
 type V3 = [number, number, number];
@@ -66,16 +67,33 @@ function cut(n: V3): V3[] {
   const e = pts[0], f = cross(n, e);
   return pts.sort((p, q) => Math.atan2(dot(p, f) / Math.sqrt(dot(f, f)), dot(p, e) / Math.sqrt(dot(e, e))) - Math.atan2(dot(q, f) / Math.sqrt(dot(f, f)), dot(q, e) / Math.sqrt(dot(e, e))));
 }
+type Spot = [number, number];
+/** half the width and half the height a name takes up on the screen */
+const roomOf = (text: string): Spot => [4 + text.length * 5, 9];
+const amount = (x: number, letter: string) => `${short(x)}${letter}`;
+/** what gets a name: u and v, and the bold arrows as well when they're not just u and v */
+function toName(a: number, b: number, u: V3, v: V3, n?: V3): [string, V3][] {
+  const own = (x: number) => x !== 0 && x !== 1;
+  return [
+    ...(own(a) ? [[amount(a, "u"), mix(v, a, 0, u)]] : []), ...(own(b) ? [[amount(b, "v"), mix(v, 0, b, u)]] : []),
+    ["u", u], ["v", v], ...(n ? [["n", n]] : []), ["x", [B, 0, 0]], ["y", [0, B, 0]], ["z", [0, 0, B]],
+  ] as [string, V3][];
+}
 /** where the names go: just past their tips, and a step aside when another name, a tip or the black point is in the way */
-function placeNames(see: (q: V3) => [number, number], v: V3, point: V3, u: V3 = U, n?: V3): [string, [number, number]][] {
-  const [x0, y0] = see([0, 0, 0]), taken: [number, number][] = [see(point), see(u), see(v), ...(n ? [see(n), see([n[0] * 0.8, n[1] * 0.8, n[2] * 0.8]), see([n[0] * 0.6, n[1] * 0.6, n[2] * 0.6])] : [])], done: [string, [number, number]][] = [];
-  for (const [text, tip] of [["u", u], ["v", v], ...(n ? [["n", n]] : []), ["x", [B, 0, 0]], ["y", [0, B, 0]], ["z", [0, 0, B]]] as [string, V3][]) {
-    const [x, y] = see(tip), way = Math.atan2(y - y0, x - x0);
-    const spots = [17, 28, 40].flatMap((gap) => [0, 0.7, -0.7, 1.4, -1.4].map((side) => [x + gap * Math.cos(way + side), y + gap * Math.sin(way + side)] as [number, number]));
-    const room = (s: [number, number]) => Math.min(...taken.map(([p, q]) => Math.hypot(p - s[0], q - s[1])));
-    const spot = spots.find((s) => room(s) >= 16.5 && s[0] > 10 && s[0] < W - 10 && s[1] > 12 && s[1] < H - 12) ?? spots.reduce((a, b) => (room(b) > room(a) ? b : a));
-    taken.push(spot);
-    done.push([text, spot]);
+function placeNames(see: (q: V3) => Spot, wanted: [string, V3][], keep: V3[]): [string, Spot][] {
+  const [x0, y0] = see([0, 0, 0]), tips = keep.map(see), done: [string, Spot][] = [];
+  for (const [text, tip] of wanted) {
+    const [x, y] = see(tip), way = Math.atan2(y - y0, x - x0), [w, h] = roomOf(text);
+    const spots = [10, 20, 32, 46].flatMap((gap) => [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2].map((side) => {
+      const c = Math.cos(way + side), s = Math.sin(way + side);
+      return [Math.max(w + 2, Math.min(W - w - 2, x + (gap + w) * c)), Math.max(h + 2, Math.min(H - h - 2, y + (gap + h) * s))] as Spot;
+    }));
+    // how far apart the boxes are: below 0 they overlap
+    const room = (s: Spot) => Math.min(
+      ...tips.map(([p, q]) => Math.max(Math.abs(p - s[0]) - w - 5, Math.abs(q - s[1]) - h - 5)),
+      ...done.map(([other, [p, q]]) => Math.max(Math.abs(p - s[0]) - w - roomOf(other)[0], Math.abs(q - s[1]) - h - roomOf(other)[1])),
+    );
+    done.push([text, spots.find((s) => room(s) >= 1) ?? spots.reduce((p, q) => (room(q) > room(p) ? q : p))]);
   }
   return done;
 }
@@ -90,7 +108,6 @@ export function SpanPlaneLab({ normal = false }: { normal?: boolean }) {
   const [which, setWhich] = useState<"sheet" | "leaning" | "floor">("sheet");
   const [turn, setTurn] = useState(normal ? 25 : OPEN);
   const [tilt, setTilt] = useState(TILT);
-  const [seen, setSeen] = useState<string[]>([]);
   const last = useRef<[number, number] | null>(null), run = useRef(0);
   useEffect(() => () => cancelAnimationFrame(run.current), []);
 
@@ -98,15 +115,8 @@ export function SpanPlaneLab({ normal = false }: { normal?: boolean }) {
   const n = useMemo(() => (normal ? PLANES[which][2] : cross(U, VS[k])), [k, normal, which]), flat = dot(n, n) < 1e-9;
   const { c, see } = eyeOf(turn, tilt), P = (q: V3) => see(q).join(" ");
   const seg = (p: V3, q: V3) => `M${P(p)}L${P(q)}`;
-  const mine = mix(v, a, b, u), sheet = show === "all" && !flat;
+  const mine = mix(v, a, b, u), au = mix(v, a, 0, u), bv = mix(v, 0, b, u), sheet = show === "all" && !flat;
 
-  // leave a mark at every step the slider passed
-  const go = (second: 0 | 1, to: number) => {
-    const from = second ? b : a, steps = Math.round(Math.abs(to - from) / STEP);
-    const passed = Array.from({ length: steps + 1 }, (_, i) => { const x = from + Math.sign(to - from) * i * STEP; return second ? `${a},${x}` : `${x},${b}`; });
-    if (!normal) setSeen((s) => [...new Set([...s, ...passed])]);
-    (second ? setB : setA)(to);
-  };
   const edgeOn = () => {
     const there = along(n), goal = there.turns.sort((p, q) => Math.abs(p - turn) - Math.abs(q - turn))[0] ?? turn, down = there.tilt;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setTurn(goal); setTilt(down); return; }
@@ -136,23 +146,25 @@ export function SpanPlaneLab({ normal = false }: { normal?: boolean }) {
     </g>
   );
   const lines = sheet ? [-3, -2, -1, 0, 1, 2, 3].flatMap((g) => [clip(mix(v, g, 0, u), v), clip(mix(v, 0, g, u), u)]).filter((x): x is [V3, V3] => !!x) : [];
-  const arrow = (to: V3, ink: string, dashes?: string) => {
-    const [x1, y1] = see([0, 0, 0]), [x2, y2] = see(to), d = Math.hypot(x2 - x1, y2 - y1);
-    if (d < 6) return <circle cx={x2} cy={y2} r={5} fill={ink} />;
-    const ux = (x2 - x1) / d, uy = (y2 - y1) / d, L = Math.min(14, d * 0.6);
-    return <g><line x1={x1} y1={y1} x2={r1(x2 - ux * L * 0.8)} y2={r1(y2 - uy * L * 0.8)} stroke={ink} strokeWidth={4} strokeDasharray={dashes} /><path d={`M${x2} ${y2}L${r1(x2 - ux * L - uy * L * 0.5)} ${r1(y2 - uy * L + ux * L * 0.5)}L${r1(x2 - ux * L + uy * L * 0.5)} ${r1(y2 - uy * L - ux * L * 0.5)}Z`} fill={ink} /></g>;
+  // `side` moves an arrow a few pixels aside, for the case where v lies on the line of u
+  const arrow = (to: V3, ink: string, { dashes, pale, side = 0 }: { dashes?: string; pale?: boolean; side?: number } = {}) => {
+    const [x0, y0] = see([0, 0, 0]), [x9, y9] = see(to), d = Math.hypot(x9 - x0, y9 - y0);
+    if (d < 6) return null;
+    const ux = (x9 - x0) / d, uy = (y9 - y0) / d, L = Math.min(pale ? 10 : 14, d * 0.6);
+    const [x1, y1, x2, y2] = [x0 - uy * side, y0 + ux * side, x9 - uy * side, y9 + ux * side];
+    return <g opacity={pale ? 0.5 : 1}><line x1={r1(x1)} y1={r1(y1)} x2={r1(x2 - ux * L * 0.8)} y2={r1(y2 - uy * L * 0.8)} stroke={ink} strokeWidth={pale ? 2 : 4.5} strokeDasharray={dashes} /><path d={`M${r1(x2)} ${r1(y2)}L${r1(x2 - ux * L - uy * L * 0.5)} ${r1(y2 - uy * L + ux * L * 0.5)}L${r1(x2 - ux * L + uy * L * 0.5)} ${r1(y2 - uy * L - ux * L * 0.5)}Z`} fill={ink} /></g>;
   };
-  const names = placeNames(see, v, mine, u, normal ? n : undefined);
+  const names = placeNames(see, toName(a, b, u, v, normal ? n : undefined), [mine, u, v, au, bv, ...(normal ? [n] : [])]);
   // the small square that marks a right angle, between the normal and a direction in the plane
   const corner = (d: V3) => { const p = 0.42 / Math.sqrt(dot(n, n)), q = 0.42 / Math.sqrt(dot(d, d)); return `M${P(at([0, 0, 0], n, p))}L${P(at(at([0, 0, 0], n, p), d, q))}L${P(at([0, 0, 0], d, q))}`; };
   const name = (text: string, [x, y]: [number, number], ink = "var(--ink)", size = 19) => <text key={text} x={r1(x)} y={r1(y + size * 0.34)} fontSize={size} fontWeight={700} textAnchor="middle" fill={ink} style={{ paintOrder: "stroke", stroke: "var(--ground, var(--surface))", strokeWidth: 5, strokeLinejoin: "round" }}>{text}</text>;
-  const marks = [...(show === "many" ? AMOUNTS.map(([p, q]) => mix(v, p, q)) : []), ...seen.map((s) => { const [p, q] = s.split(",").map(Number); return mix(v, p, q); })];
+  const marks = show === "many" ? AMOUNTS.map(([p, q]) => mix(v, p, q)) : [];
 
   return (
     <LabBox accent="var(--c-fundamentals)">
       <div style={{ display: "grid", gap: 10 }}>
         {normal ? <Choose label="the plane" options={EQUATIONS} value={which} onChange={setWhich} /> : <>
-          <Choose label="the second vector" options={NAMES} value={k} onChange={(x) => { setK(x); setSeen([]); }} />
+          <Choose label="the second vector" options={NAMES} value={k} onChange={setK} />
           <Choose label="what to draw" options={SHOW} value={show} onChange={setShow} />
         </>}
       </div>
@@ -173,22 +185,25 @@ export function SpanPlaneLab({ normal = false }: { normal?: boolean }) {
         {show === "all" && flat && <path d={seg([-B, 0, -B], [B, 0, B])} stroke={SI} strokeWidth={7} strokeLinecap="round" />}
         {wire(true)}
         <g fill={SI} stroke="var(--surface)" strokeWidth={0.8}>{marks.map((q, i) => { const [x, y] = see(q); return <circle key={i} cx={x} cy={y} r={3.6} />; })}</g>
-        <path d={seg([0, 0, 0], mix(v, a, 0, u))} stroke={UI} strokeWidth={2.4} strokeDasharray="6 5" />
-        <path d={seg(mix(v, a, 0, u), mine)} stroke={VI} strokeWidth={2.4} strokeDasharray="6 5" />
-        {normal && <path d={corner(u) + corner(v)} fill="none" stroke="var(--ink)" strokeWidth={1.8} />}
-        {arrow(u, UI)}{arrow(v, VI)}{normal && arrow(n, NI, dot(c, n) > -0.01 ? undefined : "3 5")}
+        {!flat && <path d={seg(au, mine)} stroke={VI} strokeWidth={2.2} strokeDasharray="6 5" />}
+        {!flat && <path d={seg(bv, mine)} stroke={UI} strokeWidth={2.2} strokeDasharray="6 5" />}
+        {normal && <path d={corner(mix(v, a || 1, 0, u)) + corner(mix(v, 0, b || 1, u))} fill="none" stroke="var(--ink)" strokeWidth={1.8} />}
+        {a !== 1 && arrow(u, UI, { pale: true })}{b !== 1 && arrow(v, VI, { pale: true })}
+        {arrow(au, UI, { side: flat ? 4 : 0 })}{arrow(bv, VI, { side: flat ? (a * b < 0 ? -4 : 4) : 0 })}
+        {normal && arrow(n, NI, { dashes: dot(c, n) > -0.01 ? undefined : "3 5" })}
         <circle cx={see(mine)[0]} cy={see(mine)[1]} r={7.5} fill="var(--ink)" stroke="var(--surface)" strokeWidth={2.2} />
-        {names.map(([text, spot]) => name(text, spot, text === "u" ? UI : text === "v" ? VI : text === "n" ? NI : "var(--muted)", text < "w" ? 20 : 18))}
+        {names.map(([text, spot]) => name(text, spot, text.endsWith("u") ? UI : text.endsWith("v") ? VI : text === "n" ? NI : "var(--muted)", text.length > 1 ? 18 : 19))}
       </svg>
       <div style={{ ...row, gap: "6px 22px", marginTop: 8 }}>
-        <Slider label="How much of u" show={short(a)} value={a} min={-most} max={most} step={STEP} onChange={(x) => go(0, x)} />
-        <Slider label="How much of v" show={short(b)} value={b} min={-most} max={most} step={STEP} onChange={(x) => go(1, x)} />
+        <Slider label="How much of u" show={short(a)} value={a} min={-most} max={most} step={STEP} onChange={setA} />
+        <Slider label="How much of v" show={short(b)} value={b} min={-most} max={most} step={STEP} onChange={setB} />
       </div>
       <div style={{ ...row, gap: "6px 22px", marginTop: 6, alignItems: "end" }}>
         <Slider label="Turn the box (or drag it)" show={`${Math.round(turn) % 360}°`} value={turn} min={0} max={355} step={5} onChange={(x) => { cancelAnimationFrame(run.current); setTurn(x); setTilt(TILT); }} />
         <button style={{ ...doIt, opacity: flat ? 0.45 : 1 }} disabled={flat} onClick={edgeOn}>Look along the sheet</button>
       </div>
       <div style={say} role="status">
+        <span style={{ color: "var(--muted)" }}>Bold arrows: your amounts of u and v. Pale arrows: u and v themselves.</span><br />
         {short(a)} · <b style={{ color: "var(--c-regression)" }}>u</b> {b < 0 ? "−" : "+"} {short(Math.abs(b))} · <b style={{ color: "var(--c-neural)" }}>v</b> = <b style={{ fontVariantNumeric: "tabular-nums" }}>{say3(mine)}</b>
         {normal && <><br /><b style={{ color: "var(--c-clustering)" }}>n</b> · {say3(mine)} = {n.map((x, i) => `${short(x)}·${mine[i] < 0 ? `(${short(mine[i])})` : short(mine[i])}`).join(" + ").replace(/\+ \u2212/g, "\u2212 ")} = <b>{short(dot(n, mine))}</b>{dot(mine, mine) > 0 ? <>, so the angle is <b>{angle(n, mine)}°</b></> : ""}
           <br />Angles between <b style={{ color: "var(--c-clustering)" }}>n</b> and the axes: <b>{angle(n, [1, 0, 0])}°</b> to x, <b>{angle(n, [0, 1, 0])}°</b> to y, <b>{angle(n, [0, 0, 1])}°</b> to z</>}

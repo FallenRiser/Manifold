@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { TreeDraw } from "@/components/drawings";
 import { opts } from "@/components/opts";
@@ -18,13 +20,15 @@ export const BST_PROBLEMS: Problem[] = [
       have?</>,
     answer: r`3,\ \ 4`, verify: "3, 4",
     solution: (
-      <>
-        <p>Each key walks down from the root, left if smaller, right if larger, and stops at the first empty place. 6 goes right of 5, left of 8, left of 7: depth
-          3, the deepest.</p>
-        <TreeDraw t="5(3(1,4),8(7(6),9))" label="5 at the root; 3 and 8 below; 1 and 4 under 3; 7 and 9 under 8; 6 under 7" />
-        <p>The leaves are 1, 4, 6 and 9.</p>
-        <p><strong>Check:</strong> read it left to right: 1 3 4 5 6 7 8 9. Sorted, so nothing is misplaced.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>search tree</strong> everything smaller is on the left and everything larger on the right, at every node. To insert, walk down from the root, turning left or right at each node, and stop at the first empty place.</>}
+        steps={[
+          { do: <>5 is the root. 8 goes right, 3 left. 7 goes right of 5, then left of 8. 1 goes left of 3. 9 goes right of 8. 4 goes left of 5, right of 3. And 6: right of 5, left of 8, left of 7.</>, why: <><TreeDraw t="5(3(1,4),8(7(6),9))" label="5 at the root; 3 and 8 below; 1 and 4 under 3; 7 and 9 under 8; 6 under 7" /></> },
+          { do: <>The deepest is 6, three edges below the root.</>, math: r`3` },
+          { do: <>The leaves: 1, 4, 6 and 9.</>, math: r`4` },
+        ]}
+        check={<>Read the tree from left to right: 1 3 4 5 6 7 8 9. Sorted, so nothing has gone to the wrong place.</>}
+      />
     ),
   },
   {
@@ -32,11 +36,14 @@ export const BST_PROBLEMS: Problem[] = [
     statement: <>A search tree holds 1,000 different keys. What is the smallest height it can have? The largest?</>,
     answer: r`9,\ \ 999`, verify: "9, 999",
     solution: (
-      <>
-        <p>Height 8 holds at most <M>{r`2^9 - 1 = 511`}</M> keys and height 9 at most 1023, so 9 is the least. The worst is a line: 999.</p>
-        <p><strong>Check:</strong> a search looks at one more node than the edges it walks. So the hardest search takes 10 looks in the best tree and 1,000 in the
-          worst.</p>
-      </>
+      <Solve
+        idea={<>A tree is flattest if every level is full: 1, 2, 4, 8 and so on. It’s highest if each node has only one child: a line. Heights are counted in edges.</>}
+        steps={[
+          { do: <>How many keys fit at height <M>{r`h`}</M>? <M>{r`2^{h+1} - 1`}</M>.</>, math: r`2^9 - 1 = 511, \qquad 2^{10} - 1 = 1023`, why: <>Height 8 is too small for 1,000 keys, height 9 is enough.<MathBlock tight>{r`9`}</MathBlock></> },
+          { do: <>In a line each node hangs below the one before. So there’s one edge fewer than nodes.</>, math: r`999 \text{ edges}` },
+        ]}
+        check={<>A search looks at one node more than the edges it walks. So the hardest search takes 10 looks in the best tree and 1,000 in the worst. That’s why people keep search trees balanced.</>}
+      />
     ),
   },
   {
@@ -45,13 +52,17 @@ export const BST_PROBLEMS: Problem[] = [
     options: opts(<code>1 2 3 4 5</code>, <code>5 1 4 2 3</code>, <code>3 1 2 4 5</code>, <code>1 5 4 2 3</code>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Height 4 with 5 keys is a line, so no node may have two children. That needs every key to be smaller than <em>all</em> the later ones or larger than
-          all of them.</p>
-        <p><strong>B:</strong> 5 is above everything later, 1 is below, 4 above, 2 below. It zigzags, but it&rsquo;s a line. <strong>D</strong> works the same way.{" "}
-          <strong>C</strong> fails at once: 3 has keys on both sides.</p>
-        <p><strong>Check:</strong> C gives 3 with 1 and 4 below it, and 2 and 5 below those. Height 2.</p>
-      </>
+      <Solve
+        idea={<>Height 4 with 5 keys means a <strong>line</strong>: no node has two children. So each key that arrives must have all later ones on <strong>one</strong> side: it’s smaller than all of them or larger than all.</>}
+        choices={[
+          <>Each key is smaller than all later ones. A line to the right.</>,
+          <>5 is above all later ones, 1 below, 4 above, 2 below. It zigzags, but it’s a line.</>,
+          <>3 has smaller and larger keys behind it. It gets two children.</>,
+          <>5 is the root. 1 goes left. 4 goes right of 1, then 2 goes left of 4, and 3 goes right of 2. Each has only one child, so it’s a line.</>,
+        ]}
+        right="A, B, D"
+        check={<>Draw C: 3 on top, 1 and 4 below, then 2 under 1 and 5 under 4. Height 2. So a mixed order makes a flat tree, and a sorted order is the worst.</>}
+      />
     ),
   },
   {
@@ -65,12 +76,17 @@ export const BST_PROBLEMS: Problem[] = [
     ),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A left child would be even smaller, so the smallest key has none. In the same way the largest has no <em>right</em> child. But it can have a left one:
-          insert 2, then 1, and the largest is the root.</p>
-        <p>Inserting walks down until it falls off the tree, and puts the key there.</p>
-        <p><strong>Check:</strong> the largest key is always found by going right until you can&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>The rule “smaller left, larger right” holds at every node. So ask where the smallest and the largest key must be. A left child is always smaller, a right child always larger.</>}
+        choices={[
+          <>Left side first, then the node, then the right side. That’s sorted.</>,
+          <>Everything on the left of a node is smaller than it. If the smallest key had a left child, that child would be smaller still. That can’t be.</>,
+          <>Nothing is larger, so it has no <strong>right</strong> child. But it may well have a left child with a smaller key, and then it isn’t a leaf.</>,
+          <>Walk down until you fall off the tree. There the new key goes.</>,
+        ]}
+        right="A, B, D"
+        check={<>For C insert 2 and then 1: the largest key, 2, is the root and has a left child. To find the largest key, go right until you can’t.</>}
+      />
     ),
   },
   {
@@ -92,10 +108,14 @@ def f(t, x):
 print(f(t, 5), f(t, 13))`,
     answer: r`4,\ \ 2`, verify: "4, 2",
     solution: (
-      <>
-        <p>It counts the nodes looked at. For 5: 9, 4, 7, 5. For 13: 9, then 12, then nothing on the right, so it stops after 2 without finding it.</p>
-        <p><strong>Check:</strong> a key that isn&rsquo;t there can be cheaper to look for than one that is. The search only ends early where the tree ends.</p>
-      </>
+      <Solve
+        idea={<>The loop walks down like any search and <strong>counts the nodes it looks at</strong>. It stops when it has found the key (<code>break</code>) or fallen off the tree (<code>t</code> is <code>None</code>). A node is (key, left, right), so <code>t[1]</code> is the left side and <code>t[2]</code> the right.</>}
+        steps={[
+          { do: <>Look for 5: at each node compare, and go left if 5 is smaller and right if it’s larger.</>, why: <><RowTable cols="look key go" rows="1 9 left | 2 4 right | 3 7 left | 4 5 found" /><MathBlock tight>{r`4`}</MathBlock></> },
+          { do: <>Look for 13 in the same way. The search ends where there’s no child to go to.</>, why: <><RowTable cols="look key go" rows="1 9 right | 2 12 right_(empty)" /><MathBlock tight>{r`2`}</MathBlock></> },
+        ]}
+        check={<>13 isn’t in the tree, and it was cheaper to look for than 5. A failed search only ends where the tree ends, and here that’s early.</>}
+      />
     ),
   },
   {
@@ -120,12 +140,14 @@ def f(t, lo, hi):
 print(f(t, 14, 26), seen)`,
     answer: r`3,\ \ 5`, verify: "3, 5",
     solution: (
-      <>
-        <p>It counts the keys from 14 to 26: 16, 20 and 25. The two <code>if</code>s skip any side that can&rsquo;t hold such a key.</p>
-        <p>At 20 it goes both ways. At 12 it skips the left side, since everything there is below 12. At 30 it skips the right. So it looks at 20, 12, 16, 30 and
-          25, and never at 7 or 41.</p>
-        <p><strong>Check:</strong> looks are the 3 keys it wants, plus the ones just outside on the way down: 12 and 30.</p>
-      </>
+      <Solve
+        idea={<><code>f</code> counts the keys between <code>lo</code> and <code>hi</code>. The clever part are the two <code>if</code>s: go left only if the left side <strong>can</strong> hold a fitting key, and right likewise. So whole branches are skipped. <code>seen</code> counts the nodes looked at.</>}
+        steps={[
+          { do: <>Follow it with lo = 14 and hi = 26.</>, why: <><RowTable cols="node counts left right" rows="20 yes go go | 12 no skip go | 16 yes empty empty | 30 no go skip | 25 yes empty empty" />At 12 the left side is skipped: everything there is below 12. At 30 the right side is.</> },
+          { do: <>Counted: 16, 20 and 25. Looked at: five nodes.</>, math: r`3, \qquad 5` },
+        ]}
+        check={<>The keys 7 and 41 were never looked at. The five are the 3 keys it wants, plus the two just outside on the way down, 12 and 30. That’s why searching for a range is quick in a tree.</>}
+      />
     ),
   },
   {
@@ -134,12 +156,17 @@ print(f(t, 14, 26), seen)`,
     options: opts(<code>80 20 60 30 50 45</code>, <code>10 90 30 70 25 45</code>, <code>50 12 48 14 45</code>, <code>60 40 55 65 45</code>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Keep a window. Going left lowers the top, going right raises the bottom, and every later key must be inside.</p>
-        <p><strong>A:</strong> below 80, above 20, below 60, above 30, below 50. All fit. <strong>B:</strong> after 30 everything must be above 30, and 25
-          isn&rsquo;t. <strong>C</strong> fits. <strong>D:</strong> after 60 everything must be below 60, and 65 isn&rsquo;t.</p>
-        <p><strong>Check:</strong> split a list into keys above 45 and keys below. The ones above must fall, the ones below must rise. In A: 80 60 50 and 20 30.</p>
-      </>
+      <Solve
+        idea={<>During a search keep a <strong>window</strong>: where can 45 still be? Going left lowers the top, going right raises the bottom. Every later key must lie inside the window. If one doesn’t, the list is impossible.</>}
+        choices={[
+          <>Below 80, above 20, below 60, above 30, below 50. Each next key lies inside.</>,
+          <>At 30 the search went right, to 70. From then on, every key must be larger than 30. But later comes 25, so this can’t be a search path.</>,
+          <>The search goes left at 50, right at 12, left at 48 and right at 14. So the rest must lie between 14 and 48, and 45 does.</>,
+          <>At 60 the search went left, to 40. From then on, every key must be below 60. But later comes 65, so this can’t be a search path.</>,
+        ]}
+        right="A, C"
+        check={<>A quick test: split the list into keys above 45 and keys below. The ones above must <strong>fall</strong>, the ones below must <strong>rise</strong>. In A: 80 60 50 and 20 30. In B, below 45 stand 10 30 25: that doesn’t rise.</>}
+      />
     ),
   },
   {
@@ -147,12 +174,15 @@ print(f(t, 14, 26), seen)`,
     statement: <>The preorder of a search tree is <code>20 10 5 15 30 25</code>. What is its postorder?</>,
     answer: r`5,\ 15,\ 10,\ 25,\ 30,\ 20`, verify: "5, 15, 10, 25, 30, 20",
     solution: (
-      <>
-        <p>One list is enough here, because the inorder is known: it&rsquo;s the sorted keys. The root is 20. The smaller keys, 10 5 15, are the left side and the
-          larger ones, 30 25, the right.</p>
-        <p>Left side: root 10, with 5 and 15. Right side: root 30, with 25 on its left. So the postorder is 5 15 10, then 25 30, then 20.</p>
-        <p><strong>Check:</strong> insert the keys in preorder and you get the same tree, since every parent arrives before its children.</p>
-      </>
+      <Solve
+        idea={<><strong>Preorder</strong>: root, left, right. <strong>Postorder</strong>: left, right, root. For a search tree the preorder is enough to rebuild it: the first key is the root, and the smaller ones after it are the left side.</>}
+        steps={[
+          { do: <>Root 20. Smaller: 10 5 15. Larger: 30 25.</> },
+          { do: <>Left side: root 10, with 5 on the left and 15 on the right. Right side: root 30, with 25 on the left.</> },
+          { do: <>Write it down in postorder: left side, right side, root.</>, math: r`5 \ 15 \ 10 \quad 25 \ 30 \quad 20` },
+        ]}
+        check={<>Insert the keys in the order of the preorder, and you get this very tree, because every parent arrives before its children. And the postorder must end with the root: 20.</>}
+      />
     ),
   },
   {
@@ -160,13 +190,14 @@ print(f(t, 14, 26), seen)`,
     statement: <>How many different search trees hold the keys 1 to 6 with 3 at the root? In how many of those is 4 a leaf?</>,
     answer: r`10,\ \ 4`, verify: "10, 4",
     solution: (
-      <>
-        <p>The keys 1 and 2 go left and 4, 5, 6 go right, whatever happens. Two keys can take 2 shapes and three can take 5: <M>{r`2 \times 5 = 10`}</M>.</p>
-        <p>On the right, 4 is the smallest, so it never has a left child. It&rsquo;s a leaf if it has no right child either. If 4 is at the top of its side, it has
-          one. If 5 is, 4 is a leaf. If 6 is, then 4 and 5 are to its left, and 4 is a leaf only when 5 is on top. That&rsquo;s 2 shapes of the 5:{" "}
-          <M>{r`2 \times 2 = 4`}</M>.</p>
-        <p><strong>Check:</strong> the 5 shapes on the right split by their top key as <M>{r`2 + 1 + 2`}</M>, for 4, 5 and 6.</p>
-      </>
+      <Solve
+        idea={<>With 3 at the root, the keys 1 and 2 must go left and 4, 5, 6 right. The two sides are independent, so <strong>multiply</strong> their numbers of shapes. Two keys have 2 shapes, three keys have 5.</>}
+        steps={[
+          { do: <>Choose a shape for the left side and one for the right. Every pair is possible, so multiply.</>, math: r`2 \cdot 5 = 10` },
+          { do: <>When is 4 a leaf? On the right side it’s the smallest, so it never has a left child. It must not have a right one either. Go by the top key of the right side.</>, why: <><RowTable cols="top shapes good" rows="4 2 0 | 5 1 1 | 6 2 1" />With 4 on top it has the others below it. With 5 on top it’s a leaf. With 6 on top, 4 and 5 are on the left, and 4 is a leaf only if 5 is above it.<MathBlock tight>{r`2 \cdot (0 + 1 + 1) = 4`}</MathBlock></> },
+        ]}
+        check={<>The shapes on the right add up: <M>{r`2 + 1 + 2 = 5`}</M>. And the 2 in front stands for the two shapes on the left, which have nothing to do with 4.</>}
+      />
     ),
   },
   {
@@ -175,13 +206,14 @@ print(f(t, 14, 26), seen)`,
       What is the height?<TreeDraw t={tB5} label="50 at the root; 30 and 70 below; 20 and 40 under 30; 60 and 80 under 70; 65 on the right of 60" /></>,
     answer: r`65,\ \ 2`, verify: "65, 2",
     solution: (
-      <>
-        <p>The next key after 50 is the smallest on its right side: go right to 70, then left to 60. It moves to the root, and its only child, 65, takes its old
-          place under 70.</p>
-        <p>The next key after 60 is now 65, a leaf. It moves up and nothing needs repairing.</p>
-        <TreeDraw t="65(30(20,40),70(,80))" label="65 at the root; 30 and 70 below; 20 and 40 under 30; 80 on the right of 70" />
-        <p><strong>Check:</strong> left to right it reads 20 30 40 65 70 80: the old keys in order, without 50 and 60.</p>
-      </>
+      <Solve
+        idea={<>When you delete a node with two children, the <strong>next larger</strong> key takes its place, so that the order stays. You find it by going right once and then left as long as you can. If that key has a child, the child moves into its old place.</>}
+        steps={[
+          { do: <>Delete 50. The next larger: right to 70, left to 60. 60 moves to the root, and its child 65 takes the place under 70.</> },
+          { do: <>Delete 60. The next larger: right to 70, left to 65. It’s a leaf, so it simply moves up.</>, why: <><TreeDraw t="65(30(20,40),70(,80))" label="65 at the root; 30 and 70 below; 20 and 40 under 30; 80 on the right of 70" /><MathBlock tight>{r`65, \qquad \text{height } 2`}</MathBlock></> },
+        ]}
+        check={<>Left to right it reads 20 30 40 65 70 80. The old keys in order, without 50 and 60. So the order is still right.</>}
+      />
     ),
   },
   {
@@ -192,15 +224,16 @@ print(f(t, 14, 26), seen)`,
     answer: r`\tfrac14`, verify: "1/4",
     technique: "only the order among the keys from 2 to 5 matters: whichever of them arrives first decides",
     solution: (
-      <>
-        <p>The keys 2, 3, 4 and 5 all take the same turns until the first of <em>them</em> arrives, because keys outside that range are smaller than all four or
-          larger than all four.</p>
-        <p>If the first is 2, then 5 will go below it, and a search for 5 passes 2. If it&rsquo;s 5, then 2 ends up below 5. If it&rsquo;s 3 or 4, they go to
-          different sides. So 2 has to be the first of four, and each is equally likely:</p>
-        <MathBlock>{r`P = \frac14.`}</MathBlock>
-        <p><strong>Check:</strong> for neighbours, such as 4 and 5, it gives <M>{r`\frac12`}</M>. That&rsquo;s right: nothing can separate them, so one of them is
-          always above the other.</p>
-      </>
+      <Solve
+        idea={<>2 is on the way to 5 exactly if 2 stands <strong>above</strong> 5 in the tree. The keys 2, 3, 4 and 5 all take the same turns until the first of <strong>them</strong> arrives, because every other key is smaller than all four or larger than all four. So everything depends on which of the four comes first.</>}
+        steps={[
+          { do: <>If 2 is first: 5 goes below it. Good.</> },
+          { do: <>If 5 is first: 2 goes below 5. Not good.</> },
+          { do: <>If 3 or 4 is first: 2 and 5 go to different sides.</> },
+          { do: <>So 2 must be the first of four, and each is equally likely.</>, math: r`\frac14` },
+        ]}
+        check={<>For neighbours, such as 4 and 5, it gives <M>{r`\frac12`}</M>. That’s right: nothing can separate them, so one of them always stands above the other.</>}
+      />
     ),
   },
   {
@@ -210,13 +243,13 @@ print(f(t, 14, 26), seen)`,
     answer: r`32`, verify: "32",
     technique: "every arrival must be the smallest or the largest of what's left",
     solution: (
-      <>
-        <p>A root with keys on both sides has two children. So the first key must be the smallest or the largest. The same goes for the next one among the
-          remaining keys, and so on. Two choices each time, until the last key, which has no choice:</p>
-        <MathBlock>{r`2^5 = 32.`}</MathBlock>
-        <p><strong>Check:</strong> with 3 keys that gives 4 orders of the 6. The other two, 2 1 3 and 2 3 1, make the tree of height 1. As a share, 32 of 720 is
-          about 4%: a random order rarely does this badly.</p>
-      </>
+      <Solve
+        idea={<>A line means that no node has two children. So each arriving key must be the <strong>smallest or the largest</strong> of all that are still to come (itself included). Count the choices from the first key to the last.</>}
+        steps={[
+          { do: <>Two choices for each of the first five keys, one for the last.</>, math: r`2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 1 = 32` },
+        ]}
+        check={<>With 3 keys it gives <M>{r`2 \cdot 2 = 4`}</M> of the 6 orders. The other two, 2 1 3 and 2 3 1, make the flat tree. As a share, 32 of 720 is about 4%: a random order rarely does this badly.</>}
+      />
     ),
   },
   {
@@ -226,13 +259,14 @@ print(f(t, 14, 26), seen)`,
     answer: r`14,\ \ 2`, verify: "14, 2",
     technique: "match the lists one to one with the trees, and count the trees",
     solution: (
-      <>
-        <p>A search tree has one preorder, and the preorder gives the tree back, since the inorder is always the sorted list. So possible orders and trees come in
-          pairs, and there are 14 trees with 4 keys.</p>
-        <p>Starting with 3 means 3 is the root: 1 and 2 on the left (2 shapes), 4 on the right (1 shape). That&rsquo;s 2.</p>
-        <p><strong>Check:</strong> the orders that fail are the ones where, after some key, a larger key comes and then a smaller one than the first. In 2 3 1 4,
-          once 3 has gone right of 2, it&rsquo;s too late for 1. And <M>{r`5 + 2 + 2 + 5 = 14`}</M> by first number.</p>
-      </>
+      <Solve
+        idea={<>A search tree has exactly one preorder, and the preorder gives the tree back. So orders that work and trees come in <strong>pairs</strong>. Count the trees with 4 keys, by the key at the root.</>}
+        steps={[
+          { do: <>Root 1: 0 keys left, 3 right. Root 2: 1 and 2. Root 3: 2 and 1. Root 4: 3 and 0. The numbers of shapes for 0, 1, 2, 3 keys are 1, 1, 2, 5.</>, math: r`1 \cdot 5 + 1 \cdot 2 + 2 \cdot 1 + 5 \cdot 1 = 14` },
+          { do: <>Starting with 3 means root 3.</>, math: r`2 \cdot 1 = 2` },
+        ]}
+        check={<>Which orders fail? Those where after some key a larger one comes and then a smaller one than the first. Such as 2 3 1 4: once 3 has gone to the right of 2, it’s too late for 1.</>}
+      />
     ),
   },
   {
@@ -244,13 +278,17 @@ print(f(t, 14, 26), seen)`,
     verify: "A, B, D",
     technique: "only parents before children; keys in different branches don't care about each other",
     solution: (
-      <>
-        <p>The first key becomes the root. After that the left and right sides never meet, so their arrivals can be mixed in any way. Inside each side, the same
-          again.</p>
-        <p>So check three things: 5 first, 2 before 1 and 3, and 8 before 7 and 9. <strong>C</strong> has 3 before 2, which puts 3 on top of that side.</p>
-        <p><strong>Check:</strong> how many orders are there in all? After 5, choose which 3 of the 6 places go to the left side, and order 1, 3 and 7, 9 freely:{" "}
-          <M>{r`\binom63 \times 2 \times 2 = 80`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The first key becomes the root. After that, the left side (1, 2, 3) and the right side (7, 8, 9) never meet, so their arrivals can be <strong>mixed</strong> in any way. Inside each side the same again: 2 before 1 and 3, and 8 before 7 and 9.</>}
+        choices={[
+          <>5 comes first and becomes the root. On the right, 8 comes before 9 and 7. On the left, 2 comes before 3 and 1. So the same tree is built.</>,
+          <>5 comes first. On the left, 2 comes before 1 and 3. On the right, 8 comes before 9 and 7. So it’s the same tree again.</>,
+          <>3 comes before 2. Then 3 stands on top of the left side.</>,
+          <>5 comes first. 8 comes before 7 and 9, and 2 comes before 3 and 1. So this order builds the same tree too.</>,
+        ]}
+        right="A, B, D"
+        check={<>How many orders make this tree? After 5, choose which 3 of the 6 places belong to the left side, and swap 1 with 3 and 7 with 9 freely: <M>{r`\binom63 \cdot 2 \cdot 2 = 80`}</M>.</>}
+      />
     ),
   },
 ];

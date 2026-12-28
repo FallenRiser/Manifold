@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/the-logic-of-a-test, to the standard in docs/math-pedagogy-plan.md §5.
@@ -9,6 +10,8 @@ import type { Problem } from "@/components/Practice";
 // Binomial(n, p₀) if the claim is true; one-sided p-values are P(K ≤ k) or P(K ≥ k); the two-sided exact
 // p-value is 2 min(P(K ≤ k), P(K ≥ k)), capped at 1; the score statistic is (p̂ − p₀)/√(p₀(1 − p₀)/n), read
 // against the standard normal; reject when p ≤ α.
+
+const r = String.raw;
 
 export const LOGIC_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -22,15 +25,16 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.0464;\ \text{rejected at 0.05, not at 0.01}`,
     verify: "0.0464",
     solution: (
-      <>
-        <p>The p-value is the chance of 9 or more right if the accuracy is 0.6:</p>
-        <MathBlock>{String.raw`P(K \ge 9) = 10 \times 0.6^9 \times 0.4 + 0.6^{10} = 0.040311 + 0.006047 = 0.0464.`}</MathBlock>
-        <p>It is below 0.05 and above 0.01.</p>
-        <p>
-          <strong>Check:</strong> under the claim the most likely count is 6. Nine or more right turns up a little less
-          than one time in twenty.
-        </p>
-      </>
+      <Solve
+        idea={<>A <strong><M>{r`p`}</M>-value</strong> answers one question: if the claim were true, how often would you see a result at least this extreme? Here the claim is an accuracy of 0.6, and “at least this extreme” means 9 or 10 right out of 10. The number right is binomial, so add two terms.</>}
+        steps={[
+          { do: <>Exactly 9 right: choose the one that’s wrong, 10 ways.</>, math: r`10 \cdot 0.6^9 \cdot 0.4 \approx 0.0403` },
+          { do: <>All 10 right: ten times a success with the chance 0.6.</>, math: r`0.6^{10} \approx 0.0060` },
+          { do: <>“At least 9 right” means 9 or 10, so add the two.</>, math: r`0.040311 + 0.006047 \approx 0.0464` },
+          { do: <>Compare with the two levels: it’s below 0.05, so rejected there. It’s above 0.01, so not rejected there.</> },
+        ]}
+        check={<>If the accuracy were 0.6, you’d expect about 6 right. 9 or more would happen in less than one of twenty tries. So the claim looks doubtful, but not hopeless.</>}
+      />
     ),
   },
   {
@@ -44,13 +48,14 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.0179;\ \ 0.0357`,
     verify: "0.0179, 0.0357",
     solution: (
-      <>
-        <MathBlock>{String.raw`\Phi(-2.1) = 1 - \Phi(2.1) = 1 - 0.9821 = 0.0179, \qquad 2 \times 0.0179 = 0.0357.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`|z| = 2.1`}</M> is past 1.96, so the two-sided p-value must be under
-          0.05, and it is.
-        </p>
-      </>
+      <Solve
+        idea={<>The one-sided <M>{r`p`}</M>-value is the area in <strong>one</strong> tail, in the direction you saw. The two-sided one counts results that are equally extreme on the other side too, so it’s twice as large. The bell curve is symmetric.</>}
+        steps={[
+          { do: <>In the direction of the observation: the area below <M>{r`-2.1`}</M>. By symmetry it’s the area above 2.1.</>, math: r`\Phi(-2.1) = 1 - \Phi(2.1) = 1 - 0.98214 \approx 0.0179` },
+          { do: <>For the two-sided value, both directions count. So double it.</>, math: r`2 \cdot 0.017864 \approx 0.0357` },
+        ]}
+        check={<>The two-sided cutoff for 5% is 1.96, and 2.1 is just beyond. So the two-sided value must be just below 0.05. It is.</>}
+      />
     ),
   },
   {
@@ -63,14 +68,16 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.0328`,
     verify: "0.0328",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} P(K \le 5) = \sum_{j=0}^{5}\binom{10}{j}0.8^j\,0.2^{10-j} \\ = 0.026424 + 0.005505 + 0.000786 + 0.000074 + 0.000004 + 0.0000001 = 0.0328. \end{gathered}`}</MathBlock>
-        <p>That is the rule&rsquo;s type I error rate.</p>
-        <p>
-          <strong>Check:</strong> the count 5 alone carries 0.0264 of it. The rule is a test at level 0.05, and it is
-          also a test at any level down to 0.0328.
-        </p>
-      </>
+      <Solve
+        idea={<>A rule that rejects too easily raises false alarms. The <strong>type I error</strong> is: rejecting a claim that’s true. So assume that the claim is true (accuracy 0.8), and work out how often the rule “5 or fewer right” is met.</>}
+        steps={[
+          { do: <>Exactly 5 right: choose which 5, and multiply the chances.</>, math: r`\binom{10}{5} \cdot 0.8^5 \cdot 0.2^5 = 252 \cdot 0.32768 \cdot 0.00032 \approx 0.0264` },
+          { do: <>Exactly 4 right goes in the same way.</>, math: r`\binom{10}{4} \cdot 0.8^4 \cdot 0.2^6 = 210 \cdot 0.4096 \cdot 0.000064 \approx 0.0055` },
+          { do: <>3, 2, 1 and 0 right add very little.</>, math: r`0.000786 + 0.000074 + 0.000004 + 0.0000001 \approx 0.0009` },
+          { do: <>Add the chances of all results that lead to a rejection.</>, math: r`0.026424 + 0.005505 + 0.000864 \approx 0.0328` },
+        ]}
+        check={<>With a true accuracy of 0.8 you’d expect 8 right with a standard deviation of 1.26. 5 is 2.4 standard deviations below. So a small number like 3% fits.</>}
+      />
     ),
   },
   {
@@ -83,17 +90,14 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.75\ \text{and}\ 0.97`,
     verify: "0.75, 0.97",
     solution: (
-      <>
-        <p>
-          Wilson&rsquo;s interval is exactly the set of claims the score test does not reject at 0.05. 0.80 and 0.95
-          are inside it; 0.75 and 0.97 are outside, so those two are rejected.
-        </p>
-        <p>
-          <strong>Check:</strong> at 0.97,{" "}
-          <M>{String.raw`z = (0.9 - 0.97)/\sqrt{0.97 \times 0.03/50} = -0.07/0.0241 = -2.90`}</M>, past &minus;1.96. At
-          0.95, <M>{String.raw`z = -0.05/0.0308 = -1.62`}</M>, inside.
-        </p>
-      </>
+      <Solve
+        idea={<>An interval and a test belong together. Wilson’s 95% interval is exactly the list of claims that the score test does <strong>not</strong> reject at 5%. So you only have to look which claims lie inside.</>}
+        steps={[
+          { do: <>The interval runs from 0.7864 to 0.9565. Inside are 0.80 and 0.95.</> },
+          { do: <>Outside are</>, math: r`0.75 \quad \text{and} \quad 0.97`, why: <>Those two are rejected.</> },
+        ]}
+        check={<>Test two of them with the score test. For 0.97: <M>{r`\tfrac{0.9 - 0.97}{\sqrt{0.97 \cdot 0.03/50}} = \tfrac{-0.07}{0.024125} \approx -2.90`}</M>, beyond <M>{r`-1.96`}</M>. For 0.95: <M>{r`\tfrac{-0.05}{0.030822} \approx -1.62`}</M>, not beyond. It fits.</>}
+      />
     ),
   },
   {
@@ -107,13 +111,14 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`10;\ \ 40`,
     verify: "10, 40",
     solution: (
-      <>
-        <MathBlock>{String.raw`200 \times 0.05 = 10, \qquad 200 \times (0.6 - 0.4) = 40.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> ten rejections of a claim that is true, by luck alone. The exact test on 500 cases
-          gave 4.3% rather than 5%, since a count moves in steps.
-        </p>
-      </>
+      <Solve
+        idea={<>If the claim is true, every <M>{r`p`}</M>-value between 0 and 1 is <strong>equally likely</strong>. So the share that falls into a stretch is just the length of the stretch.</>}
+        steps={[
+          { do: <>Below 0.05 is a stretch of length 0.05.</>, math: r`200 \cdot 0.05 = 10` },
+          { do: <>From 0.4 to 0.6 is a stretch of length 0.2.</>, math: r`200 \cdot 0.2 = 40` },
+        ]}
+        check={<>So 10 true claims are rejected, just by bad luck. That’s what “level 5%” means, and it’s why a single <M>{r`p`}</M> below 0.05 among many tests says very little.</>}
+      />
     ),
   },
 
@@ -129,18 +134,15 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`K \le 23;\ \ 0.0258`,
     verify: "23, 0.0258",
     solution: (
-      <>
-        <p>The test rejects at count <M>k</M> when <M>{String.raw`P(K \le k) \le 0.05`}</M> under the claim:</p>
-        <MathBlock>{String.raw`P(K \le 23) = 0.0258, \qquad P(K = 24) = 0.0474, \qquad P(K \le 24) = 0.0732.`}</MathBlock>
-        <p>
-          So it rejects for 23 or fewer, and a true claim is rejected 2.58% of the time, not 5%: no cut-off gives 5%
-          exactly.
-        </p>
-        <p>
-          <strong>Check:</strong> the count most likely under the claim is 27. Rejecting at 24 would push the false
-          alarms to 7.3%, over the level.
-        </p>
-      </>
+      <Solve
+        idea={<>The claim is 0.9, and you reject if there are too <strong>few</strong> right. Add up the chances from the bottom under the claim, and stop before the total passes 5%. The count is a whole number, so you usually can’t hit 5% exactly.</>}
+        steps={[
+          { do: <>With 30 cases and accuracy 0.9, a computer gives</>, math: r`P(K \le 23) \approx 0.0258, \qquad P(K = 24) \approx 0.0474` },
+          { do: <>Taking 24 in as well would be too much.</>, math: r`0.0258 + 0.0474 = 0.0732 > 0.05` },
+          { do: <>So the largest rejecting count is 23, and the true false alarm rate is</>, math: r`0.0258` },
+        ]}
+        check={<>You’d expect 27 right with a standard deviation of <M>{r`\sqrt{30 \cdot 0.9 \cdot 0.1} \approx 1.64`}</M>. 23 is 2.4 below. The test is stricter than its label: 2.6% instead of 5%, because the next step would jump over the limit.</>}
+      />
     ),
   },
   {
@@ -153,17 +155,14 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.3930;\ \ 0.6070`,
     verify: "0.3930, 0.6070",
     solution: (
-      <>
-        <MathBlock>{String.raw`P(K \le 23 \mid p = 0.8) = \sum_{j=0}^{23}\binom{30}{j}0.8^j\,0.2^{30-j} = 0.3930, \qquad 1 - 0.3930 = 0.6070.`}</MathBlock>
-        <p>
-          A model 10 points worse than claimed slips through 61% of the time.
-        </p>
-        <p>
-          <strong>Check:</strong> at 0.8 the average count is 24 with a standard deviation of{" "}
-          <M>{String.raw`\sqrt{30 \times 0.8 \times 0.2} = 2.19`}</M>. The cut-off 23 sits just below the middle, so
-          somewhat under half the counts fall at or below it.
-        </p>
-      </>
+      <Solve
+        idea={<>Now the claim is <strong>wrong</strong>: the model is really 0.8 accurate. The rule stays the same, reject at 23 or fewer. How often does it notice? And how often does it miss? Missing a wrong claim is the <strong>type II error</strong>.</>}
+        steps={[
+          { do: <>With 30 cases and accuracy 0.8, a computer adds up the chances of 0 to 23.</>, math: r`P(K \le 23) \approx 0.3930` },
+          { do: <>It misses in all other cases.</>, math: r`1 - 0.3930 = 0.6070` },
+        ]}
+        check={<>At 0.8 you’d expect 24 right with a standard deviation of <M>{r`\sqrt{30 \cdot 0.8 \cdot 0.2} \approx 2.19`}</M>. The limit 23 is just below the middle, so somewhat less than half of the results fall there. A model that’s 10 points worse than claimed slips through in 61% of cases. 30 cases are too few.</>}
+      />
     ),
   },
   {
@@ -177,18 +176,15 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`0.0359;\ \ 0.0719;\ \ 0.10`,
     verify: "0.0359, 0.0719, 0.10",
     solution: (
-      <>
-        <MathBlock>{String.raw`P(Z \ge 1.8) = 0.0359, \qquad 2 \times 0.0359 = 0.0719.`}</MathBlock>
-        <p>
-          Their habit rejects whenever either tail is at most 0.05, that is whenever{" "}
-          <M>{String.raw`|Z| \ge 1.645`}</M>, which has chance <M>{String.raw`2 \times 0.05 = 0.10`}</M>. It is a
-          two-sided test at 0.10 labelled 0.05, and its honest p-value here is 0.0719: not rejected.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell measured the same habit on the exact test at 500 cases: 8.7% false alarms
-          against 4.3% for the two-sided test.
-        </p>
-      </>
+      <Solve
+        idea={<>Looking at both tails and reporting the smaller one is a trick, even if it’s not meant as one. If either side can trigger a rejection, both sides count. So the honest value is the two-sided one, and the habit has twice the false alarms.</>}
+        steps={[
+          { do: <>The analyst reports only the tail in the direction that came out.</>, math: r`P(Z \ge 1.8) = 1 - \Phi(1.8) \approx 0.0359` },
+          { do: <>The honest two-sided value.</>, math: r`2 \cdot 0.03593 \approx 0.0719` },
+          { do: <>The habit rejects if either tail is at most 5%. Under a true claim that’s</>, math: r`2 \cdot 0.05 = 0.10` },
+        ]}
+        check={<>0.0359 looks significant, 0.0719 doesn’t. The same data. The page’s cell measures the habit on the exact test: 8.7% false alarms against 4.3% for the honest version. Decide the direction before you look.</>}
+      />
     ),
   },
   {
@@ -203,17 +199,15 @@ export const LOGIC_PROBLEMS: Problem[] = [
     answer: String.raw`t = -2.855;\ \text{rejected}`,
     verify: "-2.855",
     solution: (
-      <>
-        <MathBlock>{String.raw`t = \frac{0.8300 - 0.86}{0.0235/\sqrt 5} = \frac{-0.03}{0.01051} = -2.855, \qquad |t| > 2.776.`}</MathBlock>
-        <p>
-          The claim is rejected, and it lies just outside the t-interval, which stops at 0.8592. The interval is the set
-          of claims this t-test does not reject.
-        </p>
-        <p>
-          <strong>Check:</strong> the interval&rsquo;s upper end is <M>{String.raw`0.83 + 2.776 \times 0.01051`}</M>, the
-          claim at which <M>{String.raw`t = -2.776`}</M> exactly. 0.86 is past it by 0.0008.
-        </p>
-      </>
+      <Solve
+        idea={<>How many standard errors is the measured mean away from the claim? The standard error of the mean of five folds is <M>{r`\tfrac{s}{\sqrt5}`}</M>. If the distance is more than the cutoff 2.776, the claim is rejected.</>}
+        steps={[
+          { do: <>The standard error of the mean is the spread divided by the root of 5.</>, math: r`\frac{0.0235}{\sqrt5} \approx 0.01051` },
+          { do: <>The statistic is the distance from the claim in standard errors.</>, math: r`t = \frac{0.8300 - 0.86}{0.0105095} \approx -2.855` },
+          { do: <>Compare the size.</>, math: r`2.855 > 2.776`, why: <>Rejected, but only just.</> },
+        ]}
+        check={<>The interval says the same: it stops at 0.8592, and 0.86 lies just outside. The upper end is <M>{r`0.83 + 2.776 \cdot 0.01051 = 0.8592`}</M>, exactly the claim at which <M>{r`t`}</M> would be <M>{r`-2.776`}</M>.</>}
+      />
     ),
   },
 
@@ -234,17 +228,16 @@ export const LOGIC_PROBLEMS: Problem[] = [
     verify: "0.03125, 0.1875",
     technique: "a p-value is a function of the count: list the counts, then add the chances of those with a small enough p-value",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} k = 5{:}\ \tfrac{1}{32} = 0.03125, \quad k = 4{:}\ \tfrac{6}{32} = 0.1875, \quad k = 3{:}\ \tfrac{16}{32}, \quad k = 2{:}\ \tfrac{26}{32}, \quad \dots \\ P(p \le 0.05) = P(K = 5) = 0.03125, \qquad P(p \le 0.2) = P(K \ge 4) = 0.1875. \end{gathered}`}</MathBlock>
-        <p>
-          The p-value takes only six values, so it cannot be uniform. The chance of <M>{String.raw`p \le u`}</M> equals{" "}
-          <M>u</M> when <M>u</M> is one of those values and falls short of <M>u</M> everywhere else.
-        </p>
-        <p>
-          <strong>Check:</strong> a test &ldquo;at 0.05&rdquo; on 5 cases rejects a true claim 3.1% of the time. At 0.01
-          it never rejects: no count gives a p-value that small.
-        </p>
-      </>
+      <Solve
+        idea={<>With 5 cases there are only six possible results, so there are only six possible <M>{r`p`}</M>-values. They can’t be spread evenly over 0 to 1. List them, and see how much probability lies at or below each level.</>}
+        steps={[
+          { do: <>All 5 right, and 4 or more right.</>, math: r`P(K \ge 5) = \frac{1}{32} = 0.03125, \qquad P(K \ge 4) = \frac{6}{32} = 0.1875` },
+          { do: <>The next one is already large.</>, math: r`P(K \ge 3) = \frac{16}{32} = 0.5` },
+          { do: <>A <M>{r`p`}</M>-value of at most 0.05 happens only for <M>{r`K = 5`}</M>.</>, math: r`P(K = 5) = 0.03125` },
+          { do: <>At most 0.2 happens for <M>{r`K = 4`}</M> or 5.</>, math: r`P(K \ge 4) = 0.1875` },
+        ]}
+        check={<>For a continuous statistic you’d get exactly 0.05 and 0.2. Here you get less. So an exact test on a few cases is stricter than its label. At a level of 1% it could never reject at all.</>}
+      />
     ),
   },
   {
@@ -263,16 +256,16 @@ export const LOGIC_PROBLEMS: Problem[] = [
     verify: "0.7943",
     technique: "invert the test: a one-sided test gives a one-sided bound",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{centre} = \frac{0.824 + 2.706025/1000}{1 + 2.706025/500} = \frac{0.826706}{1.005412} = 0.82226, \\ \text{half-width} = \frac{1.645}{1.005412}\sqrt{\frac{0.824 \times 0.176}{500} + \frac{2.706025}{10^6}} \\ = 1.63614 \times 0.017110 = 0.02799, \qquad 0.82226 - 0.02799 = 0.7943. \end{gathered}`}</MathBlock>
-        <p>
-          Every claim from 0.7943 up survives; claims below it are rejected. One-sided tests give one-sided bounds.
-        </p>
-        <p>
-          <strong>Check:</strong> the exact one-sided bound, from the binomial tail, is 0.7936. The truth, 0.84293, is
-          well above both.
-        </p>
-      </>
+      <Solve
+        idea={<>A one-sided test gives a one-sided bound: the smallest claim that isn’t rejected. For the score test there’s a formula like Wilson’s, with 1.645 in place of 1.96. The centre is pulled a little towards a half, and then you go down by the half-width. <M>{r`1.645^2 = 2.706`}</M>.</>}
+        steps={[
+          { do: <>Solving the condition for <M>{r`p`}</M> gives an interval. Its centre is</>, math: r`\frac{0.824 + \frac{2.706}{2 \cdot 500}}{1 + \frac{2.706}{500}} = \frac{0.826706}{1.005412} \approx 0.82226` },
+          { do: <>The root in the half-width.</>, math: r`\sqrt{\frac{0.824 \cdot 0.176}{500} + \frac{2.706}{4 \cdot 500^2}} = \sqrt{0.000290048 + 0.000002706} \approx 0.017110` },
+          { do: <>The half-width is the root times 1.645, divided by the same number as in the centre.</>, math: r`\frac{1.645}{1.005412} \cdot 0.017110 \approx 0.02799` },
+          { do: <>Only the lower end is wanted, so go down from the centre.</>, math: r`0.82226 - 0.02799 \approx 0.7943` },
+        ]}
+        check={<>The exact bound from the binomial is 0.7936, very close. In words: with 95% confidence the model is at least 79.4% accurate. The truth in this world is 0.843, well above.</>}
+      />
     ),
   },
   {
@@ -291,16 +284,14 @@ export const LOGIC_PROBLEMS: Problem[] = [
     verify: "0.0975, 0.2262",
     technique: "under a true claim each p-value is uniform; independent tries multiply the chances of not rejecting",
     solution: (
-      <>
-        <MathBlock>{String.raw`1 - 0.95^2 = 0.0975, \qquad 1 - 0.95^5 = 0.2262.`}</MathBlock>
-        <p>
-          The p-value from the try that finally rejected is below 0.05, but the procedure rejects a true claim 22.6% of
-          the time. Fourteen tries take it past one half: <M>{String.raw`1 - 0.95^{14} = 0.512`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> with one try the formula gives 0.05, the level the team thinks it is using.
-        </p>
-      </>
+      <Solve
+        idea={<>The team stops at the first success. So look at the opposite: they end <strong>without</strong> a rejection only if every single try stays above 0.05. Each try does that with a chance of 0.95, independently.</>}
+        steps={[
+          { do: <>The team makes no mistake only if both tests stay quiet. So take that chance away from 1.</>, math: r`1 - 0.95^2 = 1 - 0.9025 = 0.0975` },
+          { do: <>With five tries, all five have to stay quiet.</>, math: r`1 - 0.95^5 = 1 - 0.77378 \approx 0.2262` },
+        ]}
+        check={<>One try gives <M>{r`1 - 0.95 = 0.05`}</M>, the level they believe they’re using. With 14 tries it passes one half: <M>{r`1 - 0.95^{14} \approx 0.512`}</M>. So “we repeated it until it worked” turns a careful test into a coin flip.</>}
+      />
     ),
   },
   {
@@ -319,18 +310,16 @@ export const LOGIC_PROBLEMS: Problem[] = [
     verify: "4.743, 1.936, 3.873",
     technique: "a z is the gap divided by the standard error: n moves it as much as the gap does",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} z_A = \frac{0.03}{\sqrt{0.16/4000}} = \frac{0.03}{0.006325} = 4.743, \qquad z_B = \frac{0.10}{\sqrt{0.16/60}} = \frac{0.10}{0.05164} = 1.936, \\ z_{60/60} = \frac{0.2}{0.05164} = 3.873. \end{gathered}`}</MathBlock>
-        <p>
-          A&rsquo;s p-value is about <M>{String.raw`10^{-6}`}</M>, B&rsquo;s 0.026, though B&rsquo;s gap is more than
-          three times A&rsquo;s. No score on 60 cases can match A&rsquo;s p-value: even a perfect one gives{" "}
-          <M>{String.raw`z = 3.873`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> to match <M>{String.raw`z = 4.743`}</M> on 60 cases the gap would have to be{" "}
-          <M>{String.raw`4.743 \times 0.05164 = 0.245`}</M>, an accuracy of 1.045.
-        </p>
-      </>
+      <Solve
+        idea={<>A <M>{r`p`}</M>-value mixes two things: how large the gap is, and how many cases there are. <M>{r`z`}</M> is the gap divided by the standard error, and the standard error shrinks with <M>{r`\sqrt n`}</M>. So a tiny gap with many cases can beat a large gap with few.</>}
+        steps={[
+          { do: <>Model A: the standard error, and then <M>{r`z`}</M>.</>, math: r`\sqrt{\frac{0.16}{4000}} \approx 0.0063246, \qquad \frac{0.83 - 0.80}{0.0063246} \approx 4.743` },
+          { do: <>Model B: the same, but the standard error is far larger with 60 cases.</>, math: r`\sqrt{\frac{0.16}{60}} \approx 0.05164, \qquad \frac{0.90 - 0.80}{0.05164} \approx 1.936` },
+          { do: <>A perfect score on 60 cases.</>, math: r`\frac{1 - 0.80}{0.05164} \approx 3.873` },
+          { do: <>The larger <M>{r`z`}</M> has the smaller <M>{r`p`}</M>-value, so that’s A’s.</> },
+        ]}
+        check={<>B’s gap is more than three times as large as A’s, and still its <M>{r`p`}</M>-value (0.026) is far larger than A’s (about 0.000001). Even a perfect score couldn’t beat A. So never compare models by their <M>{r`p`}</M>-values. Compare the gaps, with intervals.</>}
+      />
     ),
   },
 ];

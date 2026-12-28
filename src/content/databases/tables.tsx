@@ -1,8 +1,12 @@
-import { ErDraw, Outline } from "@/components/dbDraw";
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { RowTable, ErDraw, Outline } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for /learn/databases/from-diagram-to-tables. Recomputed in scripts/alg_cases/ertables.py.
+
+const r = String.raw;
 
 export const TABLE_PROBLEMS: Problem[] = [
   {
@@ -11,10 +15,14 @@ export const TABLE_PROBLEMS: Problem[] = [
       have?</>,
     answer: String.raw`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p>Student, Course and the links. A student has many courses and a course many students, so only the pair is unique.</p>
-        <p><strong>Check:</strong> with <code>student</code> alone as the key, each student could take one course only.</p>
-      </>
+      <Solve
+        idea={<>Each entity gets a table. A <strong>many-to-many</strong> relationship gets one too, because neither side has room for several partners in one cell. Its rows are pairs, and only the pair is unique.</>}
+        steps={[
+          { do: <>Student, Course and the links.</>, math: r`3 \text{ tables}` },
+          { do: <>The key of the links: student and course together.</>, math: r`2 \text{ columns}` },
+        ]}
+        check={<>Try <code>student</code> alone as the key: then each student could appear only once, so take one course only. With <code>course</code> alone, each course would have one student. So both are needed.</>}
+      />
     ),
   },
   {
@@ -23,10 +31,17 @@ export const TABLE_PROBLEMS: Problem[] = [
     options: opts(<>into Employee</>, <>into Department</>, <>into both</>, <>into a table of its own, always</>),
     verify: "A",
     solution: (
-      <>
-        <p>The key of the relationship is the employee, because each appears once. So it moves in with Employee.</p>
-        <p><strong>Check:</strong> a cell in Department would have to hold all its employees.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>one-to-many</strong> relationship the foreign key goes to the “many” side. There, each row has only <strong>one</strong> partner, and one value fits into one cell.</>}
+        choices={[
+          <>Each employee has exactly one department. One cell is enough.</>,
+          <>A department has many employees. One cell can’t hold them all.</>,
+          <>Then the same fact would be stored twice, and the two could contradict each other.</>,
+          <>You <strong>can</strong> do that, but you don’t have to: a column on the “many” side does the same. So “always” makes it wrong.</>,
+        ]}
+        right="A"
+        check={<>Ask for each side: “how many partners can one row have?” Where the answer is one, the foreign key fits in.</>}
+      />
     ),
   },
   {
@@ -35,10 +50,15 @@ export const TABLE_PROBLEMS: Problem[] = [
       does the table Customer get, and how many tables are there in all?</>,
     answer: String.raw`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p><code>Customer(id, first, last)</code> and <code>Phone(customer, number)</code>.</p>
-        <p><strong>Check:</strong> the name itself gets no column, only its parts do. The age gets none at all.</p>
-      </>
+      <Solve
+        idea={<>Four kinds of attributes. A simple one becomes a column. A <strong>composite</strong> one: a column for each part, none for the whole. A <strong>derived</strong> one: nothing, it’s worked out. A <strong>multivalued</strong> one: a table of its own, with the owner’s key.</>}
+        steps={[
+          { do: <>Go through the attributes.</>, why: <><RowTable cols="attribute kind becomes" rows="id key 1_column | name composite 2_columns | age derived nothing | phone multivalued own_table" /></> },
+          { do: <>Columns of Customer: id, first, last.</>, math: r`3` },
+          { do: <>Tables: Customer and Phone.</>, math: r`2` },
+        ]}
+        check={<>Phone has the columns customer and number, and both together are the key: one customer can have several numbers, and two people may share one.</>}
+      />
     ),
   },
   {
@@ -47,10 +67,14 @@ export const TABLE_PROBLEMS: Problem[] = [
       how many of them form its primary key?</>,
     answer: String.raw`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p><code>Room(building, number, size)</code>, with <code>building</code> and <code>number</code> as the key. <code>building</code> is a foreign key too.</p>
-        <p><strong>Check:</strong> a column can be part of the primary key and a foreign key at the same time.</p>
-      </>
+      <Solve
+        idea={<>A <strong>weak entity</strong> borrows the key of its owner. So its table contains the owner’s key as a foreign key, and the primary key is that plus the partial key.</>}
+        steps={[
+          { do: <>The weak entity gets its own columns and the key of its owner:</>, math: r`\text{building, number, size} \quad\Rightarrow\quad 3` },
+          { do: <>Its number repeats from building to building. So the key needs both:</>, math: r`\text{building, number} \quad\Rightarrow\quad 2` },
+        ]}
+        check={<><code>building</code> does two jobs: it’s part of the primary key and it’s a foreign key. That’s allowed. And if a building is torn down, its rooms should go too, so ON DELETE CASCADE fits here.</>}
+      />
     ),
   },
   {
@@ -59,10 +83,17 @@ export const TABLE_PROBLEMS: Problem[] = [
     options: opts(<>A many-to-many relationship always needs its own table.</>, <>A composite attribute becomes one column for each part.</>, <>A derived attribute needs a table of its own.</>, <>The table for a multivalued attribute contains the key of its owner.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><strong>C</strong> mixes up derived and multivalued. A derived attribute isn&rsquo;t stored at all.</p>
-        <p><strong>Check D:</strong> without the owner&rsquo;s key you&rsquo;d have a list of phone numbers and no idea whose they are.</p>
-      </>
+      <Solve
+        idea={<>Go through the rules for turning a diagram into tables, and check each sentence. The guiding question is always: how many values does a cell have to hold?</>}
+        choices={[
+          <>Both sides can have several partners, so neither has room for a foreign key.</>,
+          <>A cell can only hold one simple value. So a name made of first and last name becomes two columns.</>,
+          <>A derived attribute isn’t stored at all. It’s the multivalued one that needs its own table.</>,
+          <>Without the owner’s key you’d have a list of phone numbers and no idea whose they are.</>,
+        ]}
+        right="A, B, D"
+        check={<>C mixes up two words that both have a special oval: dashed for derived, double for multivalued.</>}
+      />
     ),
   },
   {
@@ -81,10 +112,14 @@ export const TABLE_PROBLEMS: Problem[] = [
     ),
     answer: String.raw`4,\ \ 3`, verify: "4, 3",
     solution: (
-      <>
-        <Outline tables={["Customer: id*", "Order: number*, customer>Customer", "Product: code*", "Contains: order*>Order, product*>Product, quantity"]} />
-        <p><strong>Check:</strong> three rectangles and one many-to-many. The one-to-many costs no table.</p>
-      </>
+      <Solve
+        idea={<>Read the diagram piece by piece. Three entities make three tables. One-to-many: a foreign key on the “many” side. Many-to-many: a table with two foreign keys, and the attribute of the link goes in there too.</>}
+        steps={[
+          { do: <>Each entity gets a table, and the many-to-many link gets one more.</>, why: <><Outline tables={["Customer: id*", "Order: number*, customer>Customer", "Product: code*", "Contains: order*>Order, product*>Product, quantity"]} /><MathBlock tight>{r`3 + 1 = 4`}</MathBlock></> },
+          { do: <>The foreign keys: one in Order, two in Contains.</>, math: r`1 + 2 = 3` },
+        ]}
+        check={<>Why does <code>quantity</code> belong in Contains? It says how many pieces of <strong>this</strong> product are in <strong>this</strong> order. In Product it would be the same for all orders, and in Order the same for all products.</>}
+      />
     ),
   },
   {
@@ -93,11 +128,15 @@ export const TABLE_PROBLEMS: Problem[] = [
       Person with only the first? With only the second?</>,
     answer: String.raw`1,\ \ 2`, verify: "1, 2",
     solution: (
-      <>
-        <Outline tables={["Person: id*, name, manager?>Person", "Knows: person*>Person, other*>Person"]} />
-        <p>The first is one-to-many, so it&rsquo;s a column that points back at the same table. The second is many-to-many and gets its own.</p>
-        <p><strong>Check:</strong> the person at the top has no manager. That&rsquo;s the empty cell.</p>
-      </>
+      <Solve
+        idea={<>A table can point at itself. The rules stay the same: “at most one” fits into a column, “many” on both sides needs a table of its own.</>}
+        steps={[
+          { do: <>With only the manager: each person has at most one, so it’s a column that points back at Person.</>, math: r`1 \text{ table}` },
+          { do: <>With only “knows”: pairs of people, in a table of their own.</>, math: r`2 \text{ tables}` },
+          { do: <>Here are both side by side.</>, why: <><Outline tables={["Person: id*, name, manager?>Person", "Knows: person*>Person, other*>Person"]} /></> },
+        ]}
+        check={<>The person at the top has no manager. That’s the empty cell the question allows. In Knows both foreign keys point at Person, so they need two different names: <code>person</code> and <code>other</code>.</>}
+      />
     ),
   },
   {
@@ -106,10 +145,14 @@ export const TABLE_PROBLEMS: Problem[] = [
       takes exactly one course instead, how many columns does the table Student gain?</>,
     answer: String.raw`4,\ \ 3`, verify: "4, 3",
     solution: (
-      <>
-        <p><code>Takes(student, course, grade, year)</code> has 4. In the second case the link moves into Student: <code>course</code>, <code>grade</code> and <code>year</code>.</p>
-        <p><strong>Check:</strong> one fewer, because the student&rsquo;s key is there already.</p>
-      </>
+      <Solve
+        idea={<>The table of a many-to-many relationship has both keys and all attributes of the link. If the relationship becomes one-to-many, everything moves into the “many” side. But that side’s own key is there already.</>}
+        steps={[
+          { do: <>Many-to-many needs a table of pairs. It takes both keys and the two attributes of the link:</>, math: r`\text{student, course, grade, year} \quad\Rightarrow\quad 4` },
+          { do: <>Each student has exactly one course: the link moves into Student.</>, math: r`\text{course, grade, year} \quad\Rightarrow\quad 3` },
+        ]}
+        check={<>One fewer, because the student’s key needn’t be written again. And the attributes of the link move along: with only one course for each student, there’s only one grade and one year.</>}
+      />
     ),
   },
   {
@@ -118,11 +161,17 @@ export const TABLE_PROBLEMS: Problem[] = [
     options: opts(<>Passport gets a column <code>person</code>.</>, <>Person gets a column <code>passport</code>.</>, <>One table holds persons and passports together.</>, <>Three tables: Person, Passport, and one for the links.</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: every passport has its person. D works too, with one table more than needed.</p>
-        <p><strong>B and C</strong> leave cells empty for everyone without a passport.</p>
-        <p><strong>Check:</strong> in A, the column <code>person</code> must also be unique. Otherwise one person could hold two.</p>
-      </>
+      <Solve
+        idea={<>One-to-one, but with a difference: every passport has a person, and not every person has a passport. So put the foreign key where it’s <strong>never empty</strong>.</>}
+        choices={[
+          <>Every passport has exactly one person. No cell is empty.</>,
+          <>Then everyone without a passport has an empty cell in Person. The question wants a design without empty cells.</>,
+          <>The same: for everyone without a passport all passport columns are empty.</>,
+          <>Only real links are stored. Nothing is empty. One table more than needed, but it was only asked for no blanks and no repeats.</>,
+        ]}
+        right="A, D"
+        check={<>In A the column <code>person</code> must also be <strong>unique</strong>. Otherwise one person could have two passports, and the one-to-one would be lost.</>}
+      />
     ),
   },
   {
@@ -130,10 +179,15 @@ export const TABLE_PROBLEMS: Problem[] = [
     statement: <>One table holds 100 vehicles. Of these, 60 are cars, with 2 attributes that only cars have. The other 40 are trucks, with 3 attributes that only trucks have. How many cells are always empty?</>,
     answer: "260", verify: "260",
     solution: (
-      <>
-        <p>Each car leaves the 3 truck columns empty: 180. Each truck leaves the 2 car columns empty: 80. Together 260.</p>
-        <p><strong>Check:</strong> the 5 special columns have 500 cells, and <code>60 × 2 + 40 × 3 = 240</code> are filled.</p>
-      </>
+      <Solve
+        idea={<>One table for everything has a column for each special attribute. Every vehicle leaves the columns of the <strong>other</strong> kind empty.</>}
+        steps={[
+          { do: <>Each of the 60 cars leaves the 3 truck columns empty.</>, math: r`60 \cdot 3 = 180` },
+          { do: <>Each of the 40 trucks leaves the 2 car columns empty.</>, math: r`40 \cdot 2 = 80` },
+          { do: <>Add up the empty cells.</>, math: r`180 + 80 = 260` },
+        ]}
+        check={<>Count the filled ones: <M>{r`60 \cdot 2 + 40 \cdot 3 = 240`}</M>. And all special cells are <M>{r`100 \cdot 5 = 500 = 240 + 260`}</M>. More than half are empty. Separate tables would avoid that and cost a join.</>}
+      />
     ),
   },
   {
@@ -142,11 +196,17 @@ export const TABLE_PROBLEMS: Problem[] = [
     options: opts(<>A person who&rsquo;s neither has no place.</>, <>The name of a person who&rsquo;s both is stored twice.</>, <>To list all persons you have to read both tables.</>, <>A student&rsquo;s salary stays empty.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>So this design suits a total and disjoint specialisation. Then only C is left.</p>
-        <p><strong>D</strong> belongs to the design with a single table. Here Student has no salary column.</p>
-        <p><strong>Check:</strong> each of the three designs has its own price: joins, repeats or blanks.</p>
-      </>
+      <Solve
+        idea={<>There’s no table Person here. So go through the kinds of people: neither, only one, both. And ask where each fact about them is stored.</>}
+        choices={[
+          <>There are only the tables Student and Teacher. Somebody who’s neither fits in none of them, so they can’t be stored.</>,
+          <>They have a row in Student and one in Teacher, each with the name.</>,
+          <>The names are spread over two tables. To see everybody, you have to read both and put the lists together.</>,
+          <>Student has no salary column at all. That problem belongs to the design with <strong>one</strong> table.</>,
+        ]}
+        right="A, B, C"
+        check={<>If everybody is exactly one of the two (total and disjoint), A and B can’t happen, and only C is left. So this design suits that case. Each of the three designs has its price: joins, repeats or blanks.</>}
+      />
     ),
   },
   {
@@ -155,10 +215,14 @@ export const TABLE_PROBLEMS: Problem[] = [
       single supplier?</>,
     answer: String.raw`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p>Without a limit, only the triple is unique. With the limit, part and project fix the supplier, so <code>(part, project)</code> is the key and the supplier is an ordinary foreign key.</p>
-        <p><strong>Check:</strong> it&rsquo;s the same as one-to-many: a side with a 1 drops out of the key.</p>
-      </>
+      <Solve
+        idea={<>A ternary relationship becomes a table with three foreign keys. Its key is the smallest part that’s surely unique. Without limits that’s the whole triple. A rule “these two fix the third” takes the third out of the key.</>}
+        steps={[
+          { do: <>No limits: supplier, part and project.</>, math: r`3` },
+          { do: <>Part and project fix the supplier.</>, math: r`(\text{part, project}) \to \text{supplier} \quad\Rightarrow\quad 2` },
+        ]}
+        check={<>It’s the same as with two entities. In one-to-many, the side with the 1 drops out of the key. Here the supplier is that side. It’s still in the table, as an ordinary foreign key.</>}
+      />
     ),
   },
   {
@@ -167,10 +231,14 @@ export const TABLE_PROBLEMS: Problem[] = [
       gets its own?</>,
     answer: String.raw`100,\ \ 900`, verify: "100, 900",
     solution: (
-      <>
-        <p>One cell for each of the 100 without a department. The table of links has one row for each of the 900 others.</p>
-        <p><strong>Check:</strong> <code>100 + 900 = 1000</code>. The own table avoids blanks and costs a second copy of 900 employee keys.</p>
-      </>
+      <Solve
+        idea={<>Two designs for the same link. As a column, everybody has a cell, also those without a department. As a table of its own, only real links are stored.</>}
+        steps={[
+          { do: <>The column in Employee: one empty cell for each without a department.</>, math: r`100` },
+          { do: <>The table of links: one row for everyone else.</>, math: r`1000 - 100 = 900` },
+        ]}
+        check={<>Which is better? The column costs 100 blanks. The table costs 900 rows, each with a second copy of the employee key, and a join for every question. With so few blanks, most people would take the column.</>}
+      />
     ),
   },
   {
@@ -181,10 +249,16 @@ export const TABLE_PROBLEMS: Problem[] = [
     answer: "4", verify: "4",
     technique: "count the different keys",
     solution: (
-      <>
-        <p>Keys: that of A and B together, that of C, that of D, and the pair (C, D). Four different keys, four tables.</p>
-        <p><strong>Check:</strong> every merge is safe, because all the participations that matter are total.</p>
-      </>
+      <Solve
+        idea={<>Facts with the <strong>same key</strong> can share a table. So count the different keys. Merging is only allowed if no cell stays empty, and that’s what the total participations guarantee.</>}
+        steps={[
+          { do: <>A and B, one-to-one and both total: they always come together, so one table.</> },
+          { do: <>C with its B: a foreign key in C, never empty, because every C takes part.</> },
+          { do: <>D has nobody to go together with, so it gets its own table.</> },
+          { do: <>C and D, many-to-many: a table of pairs.</>, math: r`1 + 1 + 1 + 1 = 4` },
+        ]}
+        check={<>List the keys: that of A and B, that of C, that of D, and the pair (C, D). Four different keys, four tables. If B weren’t total towards A, merging the two would leave blanks, and you’d need one more table.</>}
+      />
     ),
   },
   {
@@ -195,10 +269,14 @@ export const TABLE_PROBLEMS: Problem[] = [
     answer: String.raw`14,\ \ 13`, verify: "14, 13",
     technique: "price each relationship, and add up",
     solution: (
-      <>
-        <p>Tables: <code>10 + 4 = 14</code>. Foreign keys: <code>4 × 2 + 5 × 1 = 13</code>.</p>
-        <p><strong>Check:</strong> which entity is linked to which makes no difference.</p>
-      </>
+      <Solve
+        idea={<>You don’t need to see the diagram. Each kind of relationship costs a fixed amount: many-to-many one table with two foreign keys, one-to-many no table and one foreign key.</>}
+        steps={[
+          { do: <>Tables: 10 entities and 4 many-to-many.</>, math: r`10 + 4 = 14` },
+          { do: <>Each many-to-many table has two foreign keys, and each one-to-many link adds one:</>, math: r`4 \cdot 2 + 5 \cdot 1 = 13` },
+        ]}
+        check={<>Why “with the many side total”? Then the foreign key column is never empty, so nobody needs an extra table to avoid blanks. Which entity is linked to which makes no difference.</>}
+      />
     ),
   },
   {
@@ -214,11 +292,17 @@ export const TABLE_PROBLEMS: Problem[] = [
     verify: "A, B, C",
     technique: "not empty is total, unique is at most one",
     solution: (
-      <>
-        <p>A: the key of Works is the pair. B: one cell, never empty. C: one leader for each project, and unique means that nobody leads two.</p>
-        <p><strong>D:</strong> nothing stops a project from having no row in Works. Total participation on a many-to-many can&rsquo;t be seen in the tables.</p>
-        <p><strong>Check:</strong> the same goes for the 1 side of a one-to-many. A department without employees is fine here.</p>
-      </>
+      <Solve
+        idea={<>Now go from the tables back to the diagram. A foreign key column says “one”, and “never empty” says “at least one”. A unique column says “at most one” from the other side. A table with a pair as key is many-to-many. What can’t be seen in the tables, you don’t know.</>}
+        choices={[
+          <>The key of Works is the pair of employee and project. So many-to-many.</>,
+          <>Each employee has one cell <code>dept</code>, so there can’t be two departments. The cell may not be empty, so there’s at least one. Together: exactly one.</>,
+          <>One cell <code>lead</code>, never empty: each project has exactly one leader. Unique: nobody leads two.</>,
+          <>A project may simply have no row in Works. Nothing stops that.</>,
+        ]}
+        right="A, B, C"
+        check={<>The same goes for departments: one without employees is fine here. “At least one” on the side without a foreign key can’t be read off the tables. It has to be checked in another way.</>}
+      />
     ),
   },
   {
@@ -229,10 +313,15 @@ export const TABLE_PROBLEMS: Problem[] = [
     answer: String.raw`4,\ \ 10`, verify: "4, 10",
     technique: "a weak entity inherits the owner's whole key",
     solution: (
-      <>
-        <p>1, 2, 3 and 4 columns: the key grows by one at each step. Together <code>1 + 2 + 3 + 4 = 10</code>.</p>
-        <p><strong>Check:</strong> &ldquo;Main Street&rdquo; needs its city, state and country. There&rsquo;s a Springfield in many states.</p>
-      </>
+      <Solve
+        idea={<>Each weak entity takes over the <strong>whole</strong> key of its owner and adds its own partial key. So the key gets one column longer at each step down.</>}
+        steps={[
+          { do: <>Each weak entity takes over the whole key of its owner and adds a column of its own.</>, why: <><RowTable cols="entity key columns" rows="Country country 1 | State country,_state 2 | City country,_state,_city 3 | Street country,_state,_city,_street 4" /></> },
+          { do: <>At the end of the chain, the key of Street has this many columns.</>, math: r`4` },
+          { do: <>Add up the key columns of all four tables.</>, math: r`1 + 2 + 3 + 4 = 10` },
+        ]}
+        check={<>“Main Street” needs its city, and “Springfield” needs its state, because there’s a Springfield in many states. Such long keys are clumsy, and that’s why people often give each table a plain number as its key.</>}
+      />
     ),
   },
 ];

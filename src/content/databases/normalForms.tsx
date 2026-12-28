@@ -1,3 +1,5 @@
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
 import { Fds, RowTable } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -23,11 +25,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     ),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>These are the insert, the delete and the update trouble, in this order. All three come from <Fds>{"market -> town"}</Fds>, a fact about the market alone that stands in rows about pairs.</p>
-        <p><strong>D</strong> is one more row: Altmarkt, Jan, Graz, cheese. The key allows it.</p>
-        <p><strong>Check:</strong> give the towns a table <code>Market(market, town)</code>, and A, B and C are gone.</p>
-      </>
+      <Solve
+        idea={<>The town is a fact about the <strong>market</strong> alone. But the rows are about pairs of market and trader. So the town is written once for each trader. That causes three kinds of trouble: with <strong>inserting</strong>, <strong>deleting</strong> and <strong>updating</strong>. Look for each of them.</>}
+        choices={[
+          <>A row needs a trader, because the trader is part of the key. So the new market can’t be stored. Insert trouble.</>,
+          <>The last row about the Altmarkt takes its town along. Delete trouble.</>,
+          <>The Kornplatz has two rows, and both have to change. If you forget one, the table contradicts itself. Update trouble.</>,
+          <>That’s just one more row: Altmarkt, Jan, Graz, cheese. The key allows it.</>,
+        ]}
+        right="A, B, C"
+        check={<>Give the towns a table of their own, <code>Market(market, town)</code>. Then a new market is one row, deleting Mia’s stall loses no town, and a move changes one cell. All three are gone.</>}
+      />
     ),
   },
   {
@@ -36,11 +44,14 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
       Boyce-Codd.)</>,
     answer: r`1,\ \ 1`, verify: "1, 1",
     solution: (
-      <>
-        <p>No rule gives A or B, so both are in every key. And <code>AB</code> gives C and D. One key. The ordinary columns are C and D.</p>
-        <p>D depends on B, which is only a part of the key. So second normal form fails, and the table stays in first.</p>
-        <p><strong>Check:</strong> two rows may share B and differ in A. Then D is written twice.</p>
-      </>
+      <Solve
+        idea={<>First the keys. Then go up the ladder. <strong>Second</strong> form: no ordinary column depends on a <strong>part</strong> of a key. <strong>Third</strong>: no ordinary column depends on something that isn’t a superkey. <strong>Boyce-Codd</strong>: every left side is a superkey. (Ordinary means: in no key.)</>}
+        steps={[
+          { do: <>No rule gives A or B, so both are in every key. AB gives C and D. That’s the only key.</>, math: r`1` },
+          { do: <>The ordinary columns are C and D. In <Fds>{"B -> D"}</Fds> the left side is a part of the key, and D is ordinary. Second form fails.</>, math: r`1` },
+        ]}
+        check={<>See the harm: two rows with the same B and different As both store the D. For example B is a course, A a student, and D the course’s room. The room is written once for each student.</>}
+      />
     ),
   },
   {
@@ -49,11 +60,15 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
       Boyce-Codd.)</>,
     answer: r`1,\ \ 2`, verify: "1, 2",
     solution: (
-      <>
-        <p>A gives everything and nothing gives A. So A is the only key, and the only prime column.</p>
-        <p>A key of one column has no smaller part, so second normal form holds. But C and D depend on B, which isn&rsquo;t a superkey, and they aren&rsquo;t prime. Third fails.</p>
-        <p><strong>Check:</strong> split the table into <code>AB</code> and <code>BCD</code>, and in both of them every left side is a key.</p>
-      </>
+      <Solve
+        idea={<>Find the keys first, because “prime” and “part of a key” depend on them. Then test the forms from below: second (no part of a key gives an ordinary column), third (nothing but a superkey gives an ordinary column).</>}
+        steps={[
+          { do: <>A gives B, and B gives C and D. Nothing gives A. So A is the only key, and the only prime column.</>, math: r`1` },
+          { do: <>Second form: a key of one column has no smaller part. So it can’t fail.</> },
+          { do: <>Third form: <Fds>{"B -> CD"}</Fds>. B isn’t a superkey, and C and D aren’t prime. It fails.</>, math: r`2` },
+        ]}
+        check={<>The repair: split into <code>AB</code> and <code>BCD</code>. In the first the key is A, in the second it’s B, and every left side is a key. Notice the general rule: if all keys are single columns, second form is free.</>}
+      />
     ),
   },
   {
@@ -62,11 +77,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"order -> date"}</Fds>, <Fds>{"item -> price"}</Fds>, <Fds>{"date -> weekday"}</Fds>, <Fds>{"order item -> amount"}</Fds>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A and B have a part of the key on the left, and an ordinary column on the right.</p>
-        <p><strong>C</strong> has an ordinary column on the left, not a part of the key. It breaks third normal form. <strong>D</strong> has the whole key on the left, as it should be.</p>
-        <p><strong>Check:</strong> ask of each left side: is it a piece of a key, a whole key, or neither?</p>
-      </>
+      <Solve
+        idea={<>Second normal form is about one thing: does an ordinary column depend on <strong>a part</strong> of the key? So look at each left side and ask: is it a part of <code>{"{order, item}"}</code>, the whole key, or neither?</>}
+        choices={[
+          <><code>order</code> is a part of the key, and <code>date</code> is ordinary. It breaks second form.</>,
+          <><code>item</code> is a part of the key, and <code>price</code> is ordinary. It breaks second form.</>,
+          <><code>date</code> isn’t part of the key. It’s an ordinary column that gives another one. That breaks <strong>third</strong> form.</>,
+          <>The amount depends on the whole key, on the order <strong>and</strong> the item. That’s how it should be, so nothing is wrong here.</>,
+        ]}
+        right="A, B"
+        check={<>The repair follows the arrows: a table for orders (with the date), one for items (with the price), one for dates and weekdays, and one with order, item and amount.</>}
+      />
     ),
   },
   {
@@ -75,11 +96,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"A -> BC"}</Fds>, <Fds>{"AB -> C, C -> A"}</Fds>, <Fds>{"A -> B, B -> C, C -> A"}</Fds>, <>No rules at all</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: the left side is the key. C: each column gives the next, so each is a key alone, and every left side is a superkey. D: there&rsquo;s no dependency that could break anything.</p>
-        <p><strong>B</strong> has <Fds>{"C -> A"}</Fds>, and C doesn&rsquo;t give B. So C isn&rsquo;t a superkey.</p>
-        <p><strong>Check:</strong> in B two rows such as <code>a1 b1 c1</code> and <code>a1 b2 c1</code> obey both rules, and store &ldquo;c1 goes with a1&rdquo; twice.</p>
-      </>
+      <Solve
+        idea={<><strong>Boyce-Codd</strong> has one simple rule: every left side must be a superkey. So for each rule work out the closure of the left side, and see whether it reaches everything.</>}
+        choices={[
+          <>From A you reach B and C, so A is a key. The left side of the only rule is a key, and that’s all that Boyce-Codd asks for.</>,
+          <>AB gives everything. But C gives only A. <code>(C)⁺ = AC</code>, and B is missing. Not fine.</>,
+          <>A gives B, B gives C, C gives A. Each column alone reaches everything. Fine.</>,
+          <>A normal form is only broken by a rule with a bad left side. Without any rules there’s nothing that could break it.</>,
+        ]}
+        right="A, C, D"
+        check={<>In B, two rows such as a1 b1 c1 and a1 b2 c1 obey both rules, and both store that c1 goes with a1. That repeat is just what Boyce-Codd forbids. In A, C and D no fact can be stored twice.</>}
+      />
     ),
   },
   {
@@ -93,12 +120,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     ),
     answer: r`0,\ \ 2,\ \ 3`, verify: "0, 2, 3",
     solution: (
-      <>
-        <p>The keys first: <code>{"{flight, date}"}</code>, and since gate and date give the flight, <code>{"{gate, date}"}</code> too. Prime: flight, date and gate.</p>
-        <p><Fds>{"gate date -> flight"}</Fds> has a key on the left: 0. In <Fds>{"gate -> terminal"}</Fds> the left side is a part of the second key, and terminal isn&rsquo;t prime: 2. A pilot is no part of any key, and
-          the licence isn&rsquo;t prime: 3.</p>
-        <p><strong>Check:</strong> whoever looks only at the key <code>{"{flight, date}"}</code> gets 3 for the terminal.</p>
-      </>
+      <Solve
+        idea={<>Find <strong>all</strong> keys first. That’s the trap here: with two keys, more columns are parts of a key than you’d think. Then ask of each rule: is the left side a superkey (fine), a part of some key (second form broken), or something else (third broken)? And is the right side prime?</>}
+        steps={[
+          { do: <>Keys: flight and date give gate and pilot, and then the rest. Gate and date give the flight, and then everything too.</>, math: r`\{\text{flight, date}\}, \quad \{\text{gate, date}\}` },
+          { do: <>Prime: flight, date, gate.</> },
+          { do: <><Fds>{"gate date -> flight"}</Fds>: a key stands on the left.</>, math: r`0` },
+          { do: <><Fds>{"gate -> terminal"}</Fds>: gate is a part of the second key, and terminal is ordinary.</>, math: r`2` },
+          { do: <><Fds>{"pilot -> licence"}</Fds>: pilot is in no key, and licence is ordinary.</>, math: r`3` },
+        ]}
+        check={<>Whoever only finds the key <code>{"{flight, date}"}</code> gets 3 for the terminal. So always look for all keys before you talk about parts of keys.</>}
+      />
     ),
   },
   {
@@ -112,11 +144,15 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     ),
     answer: r`6,\ \ 2,\ \ 1`, verify: "6, 2, 1",
     solution: (
-      <>
-        <p><code>3 + 1 + 2 = 6</code> rows. Alba now stands in three of them, so the key grows to <code>{"{boat, person}"}</code>.</p>
-        <p>The harbour depends on the boat alone, a part of the key. So it&rsquo;s first normal form and no more.</p>
-        <p><strong>Check:</strong> that&rsquo;s typical. Pulling a list apart gives you one value in each cell, and repeats everything that stood beside the list. A second table for the crew avoids both.</p>
-      </>
+      <Solve
+        idea={<><strong>First normal form</strong> wants one value in each cell. So a list has to be pulled apart: one row for each person. But everything beside the list is repeated then. So the key has to grow, and new trouble appears.</>}
+        steps={[
+          { do: <>One row for each boat and person.</>, why: <><RowTable cols="boat harbour person" rows="Alba Kiel Ana | Alba Kiel Ben | Alba Kiel Cem | Brisa Riga Dee | Corsa Kiel Ana | Corsa Kiel Dee" /><MathBlock tight>{r`3 + 1 + 2 = 6`}</MathBlock></> },
+          { do: <>Alba stands in three rows, Ana in two. So neither alone is a key. The pair is.</>, math: r`2 \text{ columns}` },
+          { do: <>The harbour depends on the boat alone, a part of the key. Second form fails.</>, math: r`1` },
+        ]}
+        check={<>That’s typical: pulling a list apart cures first form and breaks second. The better way is two tables: <code>Boat(boat, harbour)</code> with 3 rows and <code>Crew(boat, person)</code> with 6. Then nothing is repeated.</>}
+      />
     ),
   },
   {
@@ -130,12 +166,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     ),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: a single column has no smaller part to depend on. C: third allows more than Boyce-Codd only for a prime column on the right, and that takes a second key.</p>
-        <p><strong>B</strong> gives third, not more. In <code>ABC</code> with <Fds>{"AB -> C, C -> A"}</Fds> every column is prime, and C is no superkey.</p>
-        <p><strong>D</strong> forgets the parts of the key. In <code>ABC</code> with <Fds>{"A -> C"}</Fds> the key is <code>AB</code>, and the table isn&rsquo;t even in second.</p>
-        <p><strong>Check:</strong> three columns are enough for both counterexamples. Try three first.</p>
-      </>
+      <Solve
+        idea={<>To prove a claim, use the definitions. To knock one out, look for a counterexample with few columns. Try three columns first: that’s nearly always enough.</>}
+        choices={[
+          <>A single column has no smaller part. So nothing can depend on a part of a key.</>,
+          <>Third form follows, but not more. In <code>ABC</code> with <Fds>{"AB -> C, C -> A"}</Fds> all columns are prime, and C is no superkey.</>,
+          <>Third form is more generous than Boyce-Codd only if a <strong>prime</strong> column stands on the right of a left side that’s no superkey. For that you need a second key. With one key they’re the same.</>,
+          <>It forgets the parts of the key. In <code>ABC</code> with <Fds>{"A -> C"}</Fds> the key is <code>AB</code>, and C depends on a part of it. Not even second form.</>,
+        ]}
+        right="A, C"
+        check={<>Look at D again: “ordinary depends on ordinary” is only one way to break third form. “Ordinary depends on a part of a key” is the other. Third form contains second.</>}
+      />
     ),
   },
   {
@@ -144,12 +185,16 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
       for Boyce-Codd.)</>,
     answer: r`3,\ \ 1`, verify: "3, 1",
     solution: (
-      <>
-        <p>Nothing gives E, so it&rsquo;s in every key. E alone gives nothing. With B: C, D and A follow. With C: D, B and A. With D: B, C and A. With A: nothing new. So the keys are <code>BE</code>, <code>CE</code> and{" "}
-          <code>DE</code>, and A is the only ordinary column.</p>
-        <p>Now the parts of the keys: C gives D, then B, and with <code>BC</code> also A. So A depends on C, a part of the key <code>CE</code>. Second fails.</p>
-        <p><strong>Check:</strong> none of the four rules shows it. Only <Fds>{"BC -> A"}</Fds> has an ordinary column on the right, and <code>BC</code> isn&rsquo;t a part of a key.</p>
-      </>
+      <Solve
+        idea={<>E is on no right side, so it’s in every key. Try E with each other column. Then look for parts of keys that give ordinary columns, and work with <strong>closures</strong>, because the written rules don’t show everything.</>}
+        steps={[
+          { do: <>E is on no right side, so it’s in every key. Try it with one other column.</>, why: <><RowTable cols="set way result" rows="BE C,_then_D_and_A key | CE D,_then_B,_then_A key | DE B,_then_C_and_A key | AE nothing stuck" /><MathBlock tight>{r`3 \text{ keys: } BE, CE, DE`}</MathBlock></> },
+          { do: <>Prime: B, C, D and E. Ordinary: only A.</> },
+          { do: <>Parts of the keys: B, C, D, E alone. Work out C.</>, math: r`(C)^+ = CDBA` },
+          { do: <>So C, a part of the key CE, gives the ordinary column A. Second form fails.</>, math: r`1` },
+        ]}
+        check={<>None of the four written rules shows it. Only <Fds>{"BC -> A"}</Fds> has an ordinary column on the right, and BC isn’t a part of a key. But C gives D and D gives B, so C has B with it anyway. That’s why you work out closures.</>}
+      />
     ),
   },
   {
@@ -159,11 +204,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     options: opts(<>The table is in Boyce-Codd normal form.</>, <>The table is in fourth normal form.</>, <>A club with 3 coaches and 5 days takes 15 rows.</>, <>One more day for that club takes one more row.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: no column depends on others, so the key is all three, and nothing can break the form. C: every coach with every day, <code>3 × 5 = 15</code>.</p>
-        <p><strong>B</strong> fails: <code>club ↠ coach</code> holds, and club isn&rsquo;t a superkey. <strong>D</strong> takes 3 rows, one for each coach.</p>
-        <p><strong>Check:</strong> split into club and coach, and club and day, that&rsquo;s <code>3 + 5 = 8</code> rows, and one more day is one more row.</p>
-      </>
+      <Solve
+        idea={<>Here nothing depends on anything in the usual sense: a club has several coaches and several days. But coaches and days have nothing to do with each other, so the table must store <strong>every combination</strong>. That’s a <strong>multivalued dependency</strong>, club ↠ coach. Fourth normal form forbids it unless the left side is a superkey.</>}
+        choices={[
+          <>There are no rules <Fds>{"X -> Y"}</Fds> at all, so the key is all three columns, and nothing can break Boyce-Codd.</>,
+          <>club ↠ coach holds, and club isn’t a superkey. So fourth form fails.</>,
+          <>Coaches and days are independent, so every coach has to be written down with every day. That’s <M>{r`3 \cdot 5 = 15`}</M> rows.</>,
+          <>The new day has to be stored with each of the 3 coaches. Three rows.</>,
+        ]}
+        right="A, C"
+        check={<>Split into (club, coach) and (club, day): that’s <M>{r`3 + 5 = 8`}</M> rows instead of 15, and a new day is one row. So Boyce-Codd isn’t always enough.</>}
+      />
     ),
   },
   {
@@ -173,11 +224,20 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"C -> D"}</Fds>, <Fds>{"C -> B"}</Fds>, <Fds>{"A -> D"}</Fds>, <Fds>{"CD -> A"}</Fds>),
     verify: "B, D",
     solution: (
-      <>
-        <p>None of the new left sides is a superkey, so Boyce-Codd is lost each time. Third survives if the right side is prime. That&rsquo;s so for B and for A, which are both in the key <code>AB</code>.</p>
-        <p><strong>A</strong> puts D, an ordinary column, behind C. It ends in second. <strong>C</strong> puts D behind a part of the key. It ends in first.</p>
-        <p><strong>Check:</strong> in B and D a second key appears, <code>AC</code> and <code>BCD</code>. A table with only one key can&rsquo;t be in third without being in Boyce-Codd.</p>
-      </>
+      <Solve
+        idea={<>Third form forgives a left side that’s no superkey if the right side is <strong>prime</strong>. So for each new rule: is the left side a superkey? (Then Boyce-Codd stays.) If not: is what it gives in some key?</>}
+        steps={[
+          { do: <>None of the new left sides reaches everything: C, C, A, CD. So Boyce-Codd is lost each time. Now look at the right side. The key is AB, so A and B are prime.</> },
+        ]}
+        choices={[
+          <>D is ordinary, and C isn’t a part of a key. Third fails. The table drops to second.</>,
+          <>C alone isn’t a key, so Boyce-Codd fails. But B is part of the key AB, so it’s prime, and the third form allows that.</>,
+          <>D is ordinary, and A is a part of the key. Even second fails.</>,
+          <>CD gives A, but it never reaches B. So it isn’t a key, and Boyce-Codd fails. But A is part of the key AB, so it’s prime, and the third form allows that.</>,
+        ]}
+        right="B, D"
+        check={<>In B and D a second key appears: AC in B (C gives B), and BCD in D (CD gives A). That’s no accident: with only one key, third form and Boyce-Codd are the same thing.</>}
+      />
     ),
   },
   {
@@ -186,11 +246,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     options: opts(<><code>{"{patient, ward}"}</code> is a candidate key.</>, <><code>{"{patient, doctor}"}</code> is a candidate key.</>, <>The table is in Boyce-Codd normal form.</>, <>The ward of one doctor can appear in many rows.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>The rules are <Fds>{"patient ward -> doctor, doctor -> ward"}</Fds>. A is the first one. B: the doctor gives the ward. D: a doctor with 20 patients has 20 rows, and each repeats the ward.</p>
-        <p><strong>C</strong> fails, since a doctor alone isn&rsquo;t a superkey. The table is in third, because ward is prime.</p>
-        <p><strong>Check:</strong> C and D can&rsquo;t both be true. Boyce-Codd means that no left side can repeat.</p>
-      </>
+      <Solve
+        idea={<>Write the two sentences as rules, one after the other: <Fds>{"patient ward -> doctor, doctor -> ward"}</Fds>. The first says “in each ward a patient has one doctor”, the second “every doctor works in one ward only”. Then find the keys, and test the left sides.</>}
+        choices={[
+          <>Patient and ward give the doctor, so the two reach all three columns. Neither can be left out, so the pair is a candidate key.</>,
+          <>The doctor gives the ward. So patient and doctor give everything.</>,
+          <>In <Fds>{"doctor -> ward"}</Fds> the left side is no superkey: a doctor has many patients. It fails.</>,
+          <>A doctor with 20 patients has 20 rows, and each repeats the ward.</>,
+        ]}
+        right="A, B, D"
+        check={<>The table is still in third form, because the ward is prime. This is the standard example of a table in third form that isn’t in Boyce-Codd. And C and D can’t both be true: Boyce-Codd means that no such fact is repeated.</>}
+      />
     ),
   },
   {
@@ -199,10 +265,15 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
       price everywhere. In how many rows do you find the town of one shop? In how many the price of one product? And how many rows does a separate table of shops and towns need?</>,
     answer: r`150,\ \ 120,\ \ 4`, verify: "150, 120, 4",
     solution: (
-      <>
-        <p>One shop: 5 products on 30 days, 150 rows. One product: 4 shops on 30 days, 120 rows. A table of shops has 4 rows.</p>
-        <p><strong>Check:</strong> all rows together are <code>4 × 5 × 30 = 600</code>, and <code>600 / 4 = 150</code>, <code>600 / 5 = 120</code>.</p>
-      </>
+      <Solve
+        idea={<>The table has one row for each combination of shop, product and day. A fact about the shop alone is repeated for every product and day. So count the rows that belong to <strong>one</strong> shop, and those of <strong>one</strong> product.</>}
+        steps={[
+          { do: <>One shop: 5 products on 30 days.</>, math: r`5 \cdot 30 = 150` },
+          { do: <>One product: 4 shops on 30 days.</>, math: r`4 \cdot 30 = 120` },
+          { do: <>A table of shops has one row for each.</>, math: r`4` },
+        ]}
+        check={<>All rows are <M>{r`4 \cdot 5 \cdot 30 = 600`}</M>. A quarter of them belong to one shop, 150, and a fifth to one product, 120. If a price changes, 120 cells must change, and with a separate table only one.</>}
+      />
     ),
   },
   {
@@ -218,11 +289,16 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     answer: r`7,\ \ 4`, verify: "7, 4",
     technique: "a circle through all columns makes each of them a key",
     solution: (
-      <>
-        <p>A gives E, then C, F, G, B, D, and D gives A again. The circle runs through all seven columns. So each one alone gives everything: 7 candidate keys, and a longer set can&rsquo;t be one.</p>
-        <p>So every left side is a superkey, those of the two long rules as well. Boyce-Codd, without testing a single rule.</p>
-        <p><strong>Check:</strong> no two different rows can agree in any column here. So nothing can be written twice.</p>
-      </>
+      <Solve
+        idea={<>Don’t be frightened by nine rules. Start with one column and see how far it gets. If it comes round to itself, all columns on the way are equal partners.</>}
+        steps={[
+          { do: <>Start with A and follow the rules from one column to the next.</>, math: r`A \to E \to C \to F \to G \to B \to D \to A` },
+          { do: <>That’s a ring through all seven. So each column alone gives everything.</>, math: r`7 \text{ keys}` },
+          { do: <>A longer key can’t exist, because it would contain one of these.</> },
+          { do: <>Every left side contains at least one column, so every left side is a superkey. The long ones, <Fds>{"BE -> G"}</Fds> and <Fds>{"ACD -> F"}</Fds>, too.</>, math: r`4 \text{ (Boyce-Codd)}` },
+        ]}
+        check={<>What does this mean for the rows? No two different rows can agree in any column. So nothing can ever be written twice, and that’s the whole purpose of normal forms.</>}
+      />
     ),
   },
   {
@@ -233,12 +309,15 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     answer: r`2,\ \ 3`, verify: "2, 3",
     technique: "let the shape of the keys decide, not the rules",
     solution: (
-      <>
-        <p>First table: a single column has no parts, so second holds. Now suppose third held too. As Boyce-Codd fails, some left side that&rsquo;s no superkey gives a prime column. But a prime column is a whole key here, and gives
-          everything. So the left side would be a superkey after all. Third can&rsquo;t hold: 2.</p>
-        <p>Second table: every right side is prime, so nothing can break third: 3.</p>
-        <p><strong>Check:</strong> <Fds>{"A -> B, B -> C"}</Fds> is a table of the first kind, <Fds>{"AB -> C, C -> A"}</Fds> one of the second.</p>
-      </>
+      <Solve
+        idea={<>Use the definitions, without any example. For the first table: single columns have no parts. For the second: a prime right side can’t break third form. And compare third form with Boyce-Codd.</>}
+        steps={[
+          { do: <>First table. Second form holds, because a single column has no smaller part.</> },
+          { do: <>Suppose third form held as well. Boyce-Codd fails, so some left side is no superkey, and by third form it gives a <strong>prime</strong> column. But here a prime column is a whole key, and gives everything. Then the left side would be a superkey after all. A contradiction.</>, math: r`2` },
+          { do: <>Second table. Every right side is prime, so nothing can break third form. Boyce-Codd fails, as given.</>, math: r`3` },
+        ]}
+        check={<>One example for each. <Fds>{"A -> B, B -> C"}</Fds> has the only key A and breaks third form. <Fds>{"AB -> C, C -> A"}</Fds> has the keys AB and BC, all columns prime, and is in third form only.</>}
+      />
     ),
   },
   {
@@ -249,14 +328,21 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     verify: "A, B",
     technique: "swap the column for the left side that gives it",
     solution: (
-      <>
-        <p>X isn&rsquo;t a superkey and b is prime, so b is in some key K. K has other columns too, or X would give a whole key. Replace b in K by X. That set gives b, so it gives everything, and it holds a candidate key without b. So
-          there are two keys: A.</p>
-        <p>The new key must share a column with K. If it lay inside X alone, X would be a superkey. So B holds as well.</p>
-        <p><strong>C</strong> speaks of all keys, and only these two need several columns. In <code>ABCD</code> with <Fds>{"D -> ABC, AB -> D, C -> A"}</Fds> the column D is a key alone, and C still breaks Boyce-Codd.</p>
-        <p><strong>D</strong>: in <code>ABCD</code> with <Fds>{"AB -> CD, C -> B"}</Fds> the keys are <code>AB</code> and <code>AC</code>, and D is in neither.</p>
-        <p><strong>Check:</strong> all of it at once in a real table: patient, ward and doctor from above, with <code>{"{patient, ward}"}</code> and <code>{"{patient, doctor}"}</code>.</p>
-      </>
+      <Solve
+        idea={<>Boyce-Codd fails, so there’s a rule <M>{r`X \to b`}</M> where X isn’t a superkey. Third form holds, so b is prime: it’s in some key K. Now play with K.</>}
+        steps={[
+          { do: <>K has other columns besides b. Otherwise b alone would be a key, and X, which gives b, would be a superkey.</> },
+          { do: <>Take b out of K and put X in. This set gives b back, so it gives everything. So it contains a candidate key without b.</> },
+        ]}
+        choices={[
+          <>K is one key. The steps above build a second one that doesn’t contain b. So there are at least two.</>,
+          <>The new key has a column from K. If it lay completely inside X, then X would be a superkey. So the two share a column.</>,
+          <>Only these two keys need several columns. A third one may be single. In <code>ABCD</code> with <Fds>{"D -> ABC, AB -> D, C -> A"}</Fds> the column D alone is a key.</>,
+          <>Other columns may be ordinary. In <code>ABCD</code> with <Fds>{"AB -> CD, C -> B"}</Fds> the keys are AB and AC, and D is in neither.</>,
+        ]}
+        right="A, B"
+        check={<>See A and B in a real table: patient, ward and doctor. The keys are <code>{"{patient, ward}"}</code> and <code>{"{patient, doctor}"}</code>. Two keys, and they share the patient.</>}
+      />
     ),
   },
   {
@@ -267,11 +353,17 @@ export const NORMAL_FORM_PROBLEMS: Problem[] = [
     verify: "A, C",
     technique: "a rule is harmless once its left side is a superkey",
     solution: (
-      <>
-        <p>A: now A gives everything, so it&rsquo;s the key, and both rules start from it. C: A gives <code>CD</code>, and <code>CD</code> gives the rest. So A and <code>CD</code> are both keys.</p>
-        <p><strong>B</strong> makes B the only key. A still isn&rsquo;t one, and C and D depend on it: second. <strong>D</strong> makes A the key, but C gives B and isn&rsquo;t a superkey: second as well.</p>
-        <p><strong>Check:</strong> a rule more, and less trouble. It&rsquo;s the same table with fewer possible rows, and here the rows that repeated something are the ones that are gone.</p>
-      </>
+      <Solve
+        idea={<>One more rule can <strong>lift</strong> a table, if it turns the troublesome left side into a key. Here the trouble is <Fds>{"A -> CD"}</Fds>: A isn’t a superkey, because B is missing. So ask after each new rule: is A a superkey now, and is the new left side one too?</>}
+        choices={[
+          <>Now A gives everything. A is the key, and both rules start from it. Boyce-Codd.</>,
+          <>B gives A, and then C and D. So B is the key. A still isn’t one, and the ordinary C and D depend on it. Second form.</>,
+          <>A gives CD, and CD gives A and B. So A and CD are both keys. Boyce-Codd.</>,
+          <>A gives C, and C gives B. So A is the key. But C isn’t a superkey, and it gives the ordinary B. Second form.</>,
+        ]}
+        right="A, C"
+        check={<>One rule more and less trouble: how can that be? A rule forbids some rows. In A and C, it forbids just those rows that would have repeated a fact.</>}
+      />
     ),
   },
 ];

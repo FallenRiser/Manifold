@@ -133,7 +133,7 @@ export function Worked({
   );
 }
 
-function Steps({ steps }: { steps: WorkedStep[] }) {
+export function Steps({ steps }: { steps: WorkedStep[] }) {
   return (
     <ol style={{ margin: 0, paddingLeft: "1.25em", display: "flex", flexDirection: "column", gap: 10, color: "var(--muted)" }}>
       {steps.map((s, i) => (

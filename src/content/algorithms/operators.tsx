@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -13,10 +15,15 @@ export const OPERATOR_PROBLEMS: Problem[] = [
     code: `print(17 - 2 * 3 ** 2 // 4)`,
     answer: r`13`, verify: "13",
     solution: (
-      <>
-        <p>Power first: <M>{r`3^2 = 9`}</M>. Then left to right: <M>{r`2 \times 9 = 18`}</M> and <M>{r`18 \mathbin{//} 4 = 4`}</M>. Then <M>{r`17 - 4 = 13`}</M>.</p>
-        <p><strong>Check:</strong> the minus is the weakest here, so everything to its right is one block, worth 4.</p>
-      </>
+      <Solve
+        idea={<>Which sign is stronger? First powers, then <code>*</code>, <code>/</code>, <code>//</code> and <code>%</code> from left to right, and last <code>+</code> and <code>-</code>. So everything to the right of the minus is one block.</>}
+        steps={[
+          { do: <>The power binds most tightly, so it’s done first.</>, math: r`3^2 = 9` },
+          { do: <><code>*</code> and <code>//</code> have the same rank, so go from left to right. <M>{r`\frac{18}{4} = 4.5`}</M> is rounded down to 4.</>, math: r`2 \cdot 9 = 18, \qquad 18 \mathbin{//} 4 = 4` },
+          { do: <>The minus has the lowest rank, so it comes last.</>, math: r`17 - 4 = 13` },
+        ]}
+        check={<>With all brackets: <code>17 - ((2 * (3 ** 2)) // 4)</code>. If you’re ever unsure in your own code, write the brackets.</>}
+      />
     ),
   },
   {
@@ -25,11 +32,17 @@ export const OPERATOR_PROBLEMS: Problem[] = [
     options: opts(<code>{"14 // 5"}</code>, <code>{"-5 // 2"}</code>, <code>17 % 5</code>, <code>int(-2.9)</code>),
     verify: "A, C",
     solution: (
-      <>
-        <p><strong>A:</strong> 2.8 rounded down is 2. <strong>B:</strong> <M>{r`-2.5`}</M> rounded down is <M>{r`-3`}</M>. <strong>C:</strong> <M>{r`17 = 3 \times 5 + 2`}</M>.{" "}
-          <strong>D:</strong> <code>int</code> cuts towards zero, so it&rsquo;s <M>{r`-2`}</M>.</p>
-        <p><strong>Check:</strong> B and D go in opposite directions from a negative number. That&rsquo;s the difference between rounding down and cutting off.</p>
-      </>
+      <Solve
+        idea={<><code>//</code> rounds <strong>down</strong>, so towards minus infinity. <code>%</code> gives the remainder. <code>int</code> cuts the fraction off, so it goes towards <strong>zero</strong>.</>}
+        choices={[
+          <><code>//</code> divides and rounds <strong>down</strong>. 14 divided by 5 is 2.8, and rounded down that’s 2.</>,
+          <>−5 divided by 2 is −2.5. Rounding down means going to the next smaller whole number, and that’s −3, not −2.</>,
+          <><code>%</code> gives the remainder. 5 fits into 17 three times, that’s 15, and 2 are left over: <M>{r`17 = 3 \cdot 5 + 2`}</M>.</>,
+          <><code>int</code> cuts off the fraction, so −2.9 becomes −2. That’s nearer to 0, not a rounding down. And −2 isn’t 2.</>,
+        ]}
+        right="A, C"
+        check={<>From a negative number B and D go in opposite directions: rounding down makes it smaller, cutting off makes it larger. For positive numbers there’s no difference.</>}
+      />
     ),
   },
   {
@@ -38,11 +51,15 @@ export const OPERATOR_PROBLEMS: Problem[] = [
     code: `print(-13 // 4, -13 % 4, 13 % -4)`,
     answer: r`-4,\ \ 3,\ \ -3`, verify: "-4, 3, -3",
     solution: (
-      <>
-        <p><M>{r`-13/4 = -3.25`}</M>, down to <M>{r`-4`}</M>. The rest is <M>{r`-13 - 4 \times (-4) = 3`}</M>.</p>
-        <p>For the last, <M>{r`13/(-4) = -3.25`}</M> goes down to <M>{r`-4`}</M> again, and <M>{r`13 - (-4)(-4) = -3`}</M>.</p>
-        <p><strong>Check:</strong> the remainder always has the sign of the number you divide <em>by</em>.</p>
-      </>
+      <Solve
+        idea={<><code>//</code> rounds down, and the remainder makes the sum right: number = divisor · quotient + remainder. So first find the quotient, and then see what’s missing.</>}
+        steps={[
+          { do: <><M>{r`-13/4 = -3.25`}</M>, rounded down.</>, math: r`-4` },
+          { do: <>What’s missing from <M>{r`4 \cdot (-4) = -16`}</M> to −13?</>, math: r`3` },
+          { do: <><M>{r`13/(-4) = -3.25`}</M>, down to −4 again. <M>{r`(-4) \cdot (-4) = 16`}</M>. What’s missing to 13?</>, math: r`-3` },
+        ]}
+        check={<>The remainder always has the sign of the number you divide <strong>by</strong>: 4 gives 3, and −4 gives −3. That’s Python’s rule. Some other languages do it differently.</>}
+      />
     ),
   },
   {
@@ -51,11 +68,17 @@ export const OPERATOR_PROBLEMS: Problem[] = [
     options: opts(<code>[] or 0</code>, <code>&quot;0&quot;</code>, <code>not (3 and 0)</code>, <code>0.0 or &quot;&quot;</code>),
     verify: "B, C",
     solution: (
-      <>
-        <p><strong>A</strong> hands back 0 and <strong>D</strong> hands back an empty string. Both count as false. <strong>B</strong> is a string with one character in it, so it isn&rsquo;t empty.{" "}
-          <strong>C:</strong> <code>3 and 0</code> is 0, and <code>not 0</code> is <code>True</code>.</p>
-        <p><strong>Check:</strong> only zero, <code>None</code> and empty things are false. The string <code>&quot;0&quot;</code> is neither.</p>
-      </>
+      <Solve
+        idea={<>In a condition, only a few things count as false: zero, <code>None</code>, and everything <strong>empty</strong>. All others count as true. And <code>or</code> and <code>and</code> don’t give True or False, they hand back one of the two values.</>}
+        choices={[
+          <><code>or</code> hands back the first value that counts as true, or else the last one. <code>[]</code> is empty and counts as false, so you get the 0. And 0 counts as false too.</>,
+          <>A text counts as false only if it’s <strong>empty</strong>. This one has a character in it, and it doesn’t matter that it’s a zero.</>,
+          <><code>3 and 0</code> gives the 0, because the 3 counts as true and the decision falls to the right side. And <code>not 0</code> is True.</>,
+          <>0.0 counts as false, so <code>or</code> hands back the right side, the empty text. That counts as false too.</>,
+        ]}
+        right="B, C"
+        check={<>The trap is B: <code>{"\"0\""}</code> looks like zero, but it’s a text of length 1. The same goes for <code>[0]</code>: a list with one item isn’t empty.</>}
+      />
     ),
   },
   {
@@ -64,11 +87,16 @@ export const OPERATOR_PROBLEMS: Problem[] = [
     code: `print(sum([5 > 3 > 1, (5 > 3) > 1, 5 > 3 == True]))`,
     answer: r`1`, verify: "1",
     solution: (
-      <>
-        <p>The first chain means <code>5 &gt; 3 and 3 &gt; 1</code>: true. The second compares <code>True</code>, which is 1, with 1: false. The third is a chain as well,{" "}
-          <code>5 &gt; 3 and 3 == True</code>, and 3 isn&rsquo;t 1: false.</p>
-        <p><strong>Check:</strong> <code>True</code> counts 1 in a sum, so the answer is the number of true ones.</p>
-      </>
+      <Solve
+        idea={<>Python reads <code>{"a > b > c"}</code> as a <strong>chain</strong>: <code>{"a > b and b > c"}</code>. With brackets it’s no chain any more: the bracket gives True or False, and those count as 1 and 0.</>}
+        steps={[
+          { do: <><code>{"5 > 3 > 1"}</code>: 5 &gt; 3 and 3 &gt; 1.</>, math: r`\text{True}` },
+          { do: <><code>{"(5 > 3) > 1"}</code>: True &gt; 1, so 1 &gt; 1.</>, math: r`\text{False}` },
+          { do: <><code>{"5 > 3 == True"}</code>: a chain too: 5 &gt; 3 and 3 == True. But 3 isn’t 1.</>, math: r`\text{False}` },
+          { do: <>In a sum, True counts as 1 and False as 0. Only one of the three is True.</>, math: r`1` },
+        ]}
+        check={<>So never write <code>== True</code>. It’s superfluous, and as you see it can even change the meaning.</>}
+      />
     ),
   },
   {
@@ -81,11 +109,13 @@ a = a ^ b
 print(a, b)`,
     answer: r`5,\ \ 12`, verify: "5, 12",
     solution: (
-      <>
-        <p>Call the starting values <M>x</M> and <M>y</M>. After the first line <code>a</code> is <M>{r`x \oplus y`}</M>. Then <code>b</code> becomes <M>{r`x \oplus y \oplus y = x`}</M>, and{" "}
-          <code>a</code> becomes <M>{r`x \oplus y \oplus x = y`}</M>. They&rsquo;ve changed places.</p>
-        <p><strong>Check:</strong> in binary, <M>{r`1100 \oplus 0101 = 1001`}</M>, then <M>{r`1001 \oplus 0101 = 1100`}</M>, then <M>{r`1001 \oplus 1100 = 0101`}</M>.</p>
-      </>
+      <Solve
+        idea={<><code>^</code> (xor) has two handy properties: a number with itself gives 0, and a number with 0 stays. So something that’s been mixed in can be taken <strong>out again</strong> by mixing it in a second time. Call the starting values <M>{r`x = 12`}</M> and <M>{r`y = 5`}</M>.</>}
+        steps={[
+          { do: <>Go line by line. Write what’s in <code>a</code> and <code>b</code>, not as numbers but with x and y.</>, why: <><RowTable cols="line a b" rows="start x y | first x^y y | second x^y x^y^y_=_x | third x^y^x_=_y x" /><MathBlock tight>{r`5 \quad 12`}</MathBlock></> },
+        ]}
+        check={<>In binary: 12 is 1100 and 5 is 0101. <M>{r`1100 \oplus 0101 = 1001`}</M>. Then <M>{r`1001 \oplus 0101 = 1100`}</M>. Then <M>{r`1001 \oplus 1100 = 0101`}</M>. They’ve changed places without a third name.</>}
+      />
     ),
   },
   {
@@ -103,16 +133,16 @@ for i in range(6):
 print(calls)`,
     answer: r`14`, verify: "14",
     solution: (
-      <>
-        <p>It depends on the remainder of <code>i</code>.</p>
-        <ul>
-          <li><strong>Remainder 0:</strong> <code>f(i)</code> is 0, so the <code>and</code> stops. The <code>or</code> needs its right side. 2 calls.</li>
-          <li><strong>Remainder 1:</strong> 1, then 2. Both count as true, so the <code>or</code> stops. 2 calls.</li>
-          <li><strong>Remainder 2:</strong> 2, then 0. The <code>or</code> has to go on. 3 calls.</li>
-        </ul>
-        <p>Each remainder turns up twice: <M>{r`2 \times (2 + 2 + 3) = 14`}</M>.</p>
-        <p><strong>Check:</strong> without the shortcuts there would be 18. Four were skipped, one each time <code>i</code> has remainder 0 or 1.</p>
-      </>
+      <Solve
+        idea={<><code>and</code> and <code>or</code> stop as soon as the result is certain. <code>f(i) and f(i + 1)</code>: if the first is 0, the second isn’t called. <code>… or f(i + 2)</code>: only if the left side is false. It all depends on the remainder of <code>i</code> by 3.</>}
+        steps={[
+          { do: <>Remainder 0: f(i) is 0, so <code>and</code> stops. <code>or</code> needs its right side.</>, math: r`2 \text{ calls}` },
+          { do: <>Remainder 1: 1, then 2. Both true, so <code>or</code> stops.</>, math: r`2 \text{ calls}` },
+          { do: <>Remainder 2: 2, then 0. So <code>or</code> has to go on.</>, math: r`3 \text{ calls}` },
+          { do: <>Each remainder comes up twice for i = 0 to 5.</>, math: r`2 \cdot (2 + 2 + 3) = 14` },
+        ]}
+        check={<>Without the shortcuts there would be <M>{r`6 \cdot 3 = 18`}</M> calls. Four were skipped: one each time the remainder is 0 or 1.</>}
+      />
     ),
   },
   {
@@ -121,10 +151,17 @@ print(calls)`,
     options: opts(<code>{"a == (a // b) * b + a % b"}</code>, <code>{"0 <= a % b < b"}</code>, <code>{"a // b == int(a / b)"}</code>, <code>{"(-a) // b == -(a // b)"}</code>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A and B are the two halves of the rule for dividing. C and D fail for negative numbers, because one side rounds down and the other cuts towards zero.</p>
-        <p><strong>Check:</strong> take <code>a = -7</code>, <code>b = 2</code>. <strong>C:</strong> <M>{r`-4`}</M> against <M>{r`-3`}</M>. <strong>D:</strong> 3 against 4.</p>
-      </>
+      <Solve
+        idea={<>The rule for whole division: <M>{r`a = q \cdot b + r`}</M>, with a remainder from 0 to <M>{r`b - 1`}</M>. That’s what Python promises, also for negative <M>{r`a`}</M>. For the others, test a negative number.</>}
+        choices={[
+          <>Python defines <code>//</code> and <code>%</code> so that this always holds: the full groups of <M>{r`b`}</M>, plus what’s left over, give back <M>{r`a`}</M>. That’s true for negative <M>{r`a`}</M> as well.</>,
+          <>For a positive <M>{r`b`}</M> the remainder is always between 0 and <M>{r`b - 1`}</M>, also if <M>{r`a`}</M> is negative. For example, <code>-7 % 3</code> is 2, because <M>{r`-7 = -3 \cdot 3 + 2`}</M>.</>,
+          <>Take a = −7 and b = 2: <code>-7 // 2</code> is −4, but <code>int(-3.5)</code> is −3.</>,
+          <>Try <M>{r`a = 7`}</M> and <M>{r`b = 2`}</M>. The left side is <code>-7 // 2</code>, and that’s −4. The right side is <code>-(7 // 2)</code>, and that’s −3. They differ, because <code>//</code> always rounds down.</>,
+        ]}
+        right="A, B"
+        check={<>C and D fail because one side rounds <strong>down</strong> and the other cuts towards zero. For <M>{r`a \ge 0`}</M> C would be true. So whenever you see “always”, try a negative number.</>}
+      />
     ),
   },
   {
@@ -137,10 +174,13 @@ while n > 0:
 print(m)`,
     answer: r`1704`, verify: "1704",
     solution: (
-      <>
-        <p>Each round takes the last digit off <code>n</code> and puts it at the end of <code>m</code>: 1, 17, 170, 1704. The digits come out reversed.</p>
-        <p><strong>Check:</strong> four digits, four rounds. A number ending in 0 would lose it, since <code>m</code> can&rsquo;t start with a zero.</p>
-      </>
+      <Solve
+        idea={<><code>n % 10</code> is the last digit, <code>n // 10</code> is the number without it. <code>m * 10 + digit</code> puts the digit at the end of m. So digits are taken off one number and put onto the other.</>}
+        steps={[
+          { do: <>In each round, <code>% 10</code> takes the last digit, and <code>// 10</code> cuts it off.</>, why: <><RowTable cols="round n digit m" rows="1 4071 1 1 | 2 407 7 17 | 3 40 0 170 | 4 4 4 1704" /><MathBlock tight>{r`1704`}</MathBlock></> },
+        ]}
+        check={<>The digits come out reversed. Four digits, four rounds. A number that ends in 0 would lose it: 120 becomes 21, because m can’t begin with a zero.</>}
+      />
     ),
   },
   {
@@ -149,12 +189,17 @@ print(m)`,
     options: opts(<code>x and 1 / x</code>, <code>1 / x and x</code>, <code>x == 0 or 1 / x &gt; 2</code>, <code>x != 0 or 1 / x &gt; 2</code>),
     verify: "B, D",
     solution: (
-      <>
-        <p>The left side is always worked out. The right side only if it&rsquo;s still needed.</p>
-        <p><strong>A:</strong> 0 settles the <code>and</code>. <strong>B:</strong> the division is on the left, so it happens. <strong>C:</strong> true settles the <code>or</code>.{" "}
-          <strong>D:</strong> false doesn&rsquo;t settle an <code>or</code>, so the division happens.</p>
-        <p><strong>Check:</strong> to guard a division, write <code>x != 0 and …</code>. D is that line with the wrong word in it.</p>
-      </>
+      <Solve
+        idea={<>The <strong>left</strong> side is always worked out. The right side only if it’s still needed: after <code>and</code> if the left was true, after <code>or</code> if it was false. x is 0, so ask: is the division reached?</>}
+        choices={[
+          <><code>and</code> stops as soon as the result is certain. <code>x</code> is 0 and counts as false, so the right side is never looked at. No division, no error: the result is 0.</>,
+          <>The division stands on the left, so it’s done first. Nothing can stop it, and dividing by 0 is a <code>ZeroDivisionError</code>.</>,
+          <><code>x == 0</code> is True. For an <code>or</code>, one true side is enough, so the right side is never looked at. No division, no error.</>,
+          <><code>x != 0</code> is False. For an <code>or</code> that decides nothing yet, so the right side is worked out as well, and it divides by 0.</>,
+        ]}
+        right="B, D"
+        check={<>To guard a division, write <code>{"x != 0 and 1 / x > 2"}</code>. D is that line with the wrong word in it, and it does the exact opposite: it divides <strong>only</strong> if x is 0.</>}
+      />
     ),
   },
   {
@@ -165,11 +210,15 @@ print(m)`,
     answer: r`3`, verify: "3",
     technique: "only the last digit matters at each step, and last digits have to repeat",
     solution: (
-      <>
-        <p>Multiplying by 7 changes the last digit in a way that depends only on the last digit: <M>{r`7 \to 9 \to 3 \to 1 \to 7`}</M>. The cycle has length 4, and{" "}
-          <M>{r`2027 = 4 \times 506 + 3`}</M>. The third in the cycle is 3.</p>
-        <p><strong>Check:</strong> <M>{r`7^4 = 2401`}</M> ends in 1, so multiplying by it again and again never changes the last digit.</p>
-      </>
+      <Solve
+        idea={<>Only the last digit matters, and the last digit of a product depends only on the last digits. So multiply by 7 again and again, and watch the last digit. Soon it <strong>repeats</strong>.</>}
+        steps={[
+          { do: <>Only the last digit matters. Write down the last digits of 7, 49, 343 and so on until they repeat.</>, math: r`7 \to 9 \to 3 \to 1 \to 7 \to \cdots` },
+          { do: <>It has the length 4. What’s left of the exponent?</>, math: r`2027 = 4 \cdot 506 + 3` },
+          { do: <>So look at the third number of the cycle.</>, math: r`3` },
+        ]}
+        check={<><M>{r`7^4 = 2401`}</M> ends in 1, so multiplying by it changes nothing about the last digit. And <M>{r`7^3 = 343`}</M> ends in 3. (<code>**</code> is stronger than <code>%</code>, so no brackets are needed.)</>}
+      />
     ),
   },
   {
@@ -180,10 +229,13 @@ print(m)`,
     answer: r`10`, verify: "10",
     technique: "turn the bit condition into words: exactly one 1 means a power of two",
     solution: (
-      <>
-        <p>So the sum counts the powers of 2 from 1 to 1000: 1, 2, 4, …, 512. That&rsquo;s <M>{r`2^0`}</M> to <M>{r`2^9`}</M>, ten of them.</p>
-        <p><strong>Check:</strong> for <M>{r`n = 6`}</M>: <M>{r`110 \mathbin{\&} 101 = 100`}</M>, not zero. For <M>{r`n = 8`}</M>: <M>{r`1000 \mathbin{\&} 0111 = 0`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Taking 1 from a number turns its last 1 into a 0, and all the zeros behind it into ones. So <code>{"n & (n - 1)"}</code> removes the <strong>last 1</strong>. If nothing is left, there was only one 1: n is a power of 2.</>}
+        steps={[
+          { do: <>Which powers of 2 lie between 1 and 1000?</>, math: r`1, \ 2, \ 4, \ 8, \ 16, \ 32, \ 64, \ 128, \ 256, \ 512`, why: <><MathBlock tight>{r`10`}</MathBlock></> },
+        ]}
+        check={<>Test two: 6 is 110 and 5 is 101. Together 100, not 0. And 8 is 1000, 7 is 0111. Together 0. (In Python <code>==</code> is weaker than <code>{"&"}</code>, so the line needs no brackets.)</>}
+      />
     ),
   },
   {
@@ -197,11 +249,14 @@ print(x)`,
     answer: r`100`, verify: "100",
     technique: "exclusive or cancels in groups of four",
     solution: (
-      <>
-        <p><M>{r`4 \oplus 5 = 1`}</M> and <M>{r`6 \oplus 7 = 1`}</M>, so the four together give 0. The same goes for every block <M>{r`4k, 4k+1, 4k+2, 4k+3`}</M>. The blocks from 4 to 99 all vanish.</p>
-        <p>Left over: <M>{r`1 \oplus 2 \oplus 3 = 0`}</M> and the last number, 100.</p>
-        <p><strong>Check:</strong> try it up to 8: 1, 3, 0, 4, 1, 7, 0, 8. After every multiple of 4 you get that multiple itself.</p>
-      </>
+      <Solve
+        idea={<>Look for a pattern in small pieces. Two neighbours that differ only in the last bit, such as 4 and 5, give <M>{r`4 \oplus 5 = 1`}</M>. Then <M>{r`6 \oplus 7 = 1`}</M> too. So a block of four, starting at a multiple of 4, gives 0.</>}
+        steps={[
+          { do: <>All blocks from 4 to 99 vanish: 4–7, 8–11, …, 96–99.</> },
+          { do: <>Left over are 1, 2, 3 and 100. The first three cancel, because 1 and 2 mixed give 3.</>, math: r`1 \oplus 2 \oplus 3 = 0`, why: <><MathBlock tight>{r`0 \oplus 100 = 100`}</MathBlock></> },
+        ]}
+        check={<>Follow it up to 8: 1, 3, 0, 4, 1, 7, 0, 8. After every multiple of 4 you get that multiple itself. And 100 is one.</>}
+      />
     ),
   },
   {
@@ -212,13 +267,17 @@ print(x)`,
     verify: "B, C, D",
     technique: "split on one variable; two smaller questions replace eight cases",
     solution: (
-      <>
-        <p>The original is <code>a or (b and c)</code>, which is <strong>C</strong>. If <code>a</code> is true it&rsquo;s true. If not, it&rsquo;s <code>b and c</code>.</p>
-        <p><strong>B:</strong> <code>a</code> true makes both brackets true. <code>a</code> false leaves <code>b and c</code>. The same. <strong>D:</strong> push the outer <code>not</code> in: it
-          becomes <code>a or (b and c)</code>. <strong>A:</strong> with <code>a</code> true and <code>c</code> false it&rsquo;s false. Different.</p>
-        <p><strong>Check:</strong> A is what you get if you read the original from left to right without knowing which word is stronger.</p>
-        <MathBlock>{r`a \lor (b \land c) \;=\; (a \lor b) \land (a \lor c)`}</MathBlock>
-      </>
+      <Solve
+        idea={<><code>and</code> is stronger than <code>or</code>. So <code>a or b and c</code> means <code>a or (b and c)</code>. Test each option by splitting: what if a is true, what if it’s false?</>}
+        choices={[
+          <>With a true and c false it’s false. The original is true.</>,
+          <>a true makes both brackets true. a false leaves <code>b and c</code>. The same.</>,
+          <><code>and</code> binds more tightly than <code>or</code>. So Python reads the original just as if these brackets stood there.</>,
+          <>Push the outer <code>not</code> in: <code>a or not (not b or not c)</code>, so <code>a or (b and c)</code>. The same.</>,
+        ]}
+        right="B, C, D"
+        check={<>A is what you get if you read from left to right without knowing which word is stronger. It’s the same as with numbers: <M>{r`2 + 3 \cdot 4`}</M> isn’t <M>{r`(2 + 3) \cdot 4`}</M>.</>}
+      />
     ),
   },
 ];

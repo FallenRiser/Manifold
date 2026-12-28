@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { GraphDraw } from "@/components/drawings";
@@ -23,10 +25,13 @@ export const TOPO_PROBLEMS: Problem[] = [
       <GraphDraw g={gA1} at={{ 2: [0, 0.6], 1: [1, 0], 4: [1, 1.2], 5: [2, 0], 3: [2, 1.2], 6: [3, 0] }} label="Arrows: 2 to 1, 2 to 4, 1 to 5, 4 to 5, 4 to 3, 5 to 6" /></>,
     answer: r`2,\ 4,\ 3,\ 1,\ 5,\ 6`, verify: "2, 4, 3, 1, 5, 6",
     solution: (
-      <>
-        <p>Only 2 is ready. It frees 1 and 4, so take 4. That frees 3, but 5 still waits for 1. Ready: 1 and 3, so take 3. Then 1, which frees 5, then 6.</p>
-        <p><strong>Check:</strong> all six arrows point to the right: 2→1, 2→4, 1→5, 4→5, 4→3, 5→6.</p>
-      </>
+      <Solve
+        idea={<>A <strong>topological order</strong> lines the tasks up so that every arrow points forwards. A task is <strong>ready</strong> if everything before it is done. Here always take the largest ready number.</>}
+        steps={[
+          { do: <>Step by step.</>, why: <><RowTable cols="ready take frees" rows="2 2 1,_4 | 1,_4 4 3 | 1,_3 3 nothing | 1 1 5 | 5 5 6 | 6 6 -" />After 4, task 5 still waits for 1.<MathBlock tight>{r`2, \ 4, \ 3, \ 1, \ 5, \ 6`}</MathBlock></> },
+        ]}
+        check={<>Go through all six arrows: 2→1, 2→4, 1→5, 4→5, 4→3, 5→6. In the line each points to the right.</>}
+      />
     ),
   },
   {
@@ -36,11 +41,17 @@ export const TOPO_PROBLEMS: Problem[] = [
     options: opts(<>1, 2, 3, 5, 4, 6</>, <>3, 5, 1, 2, 6, 4</>, <>1, 4, 3, 5, 6, 2</>, <>3, 1, 5, 4, 2, 6</>),
     verify: "B, D",
     solution: (
-      <>
-        <p><strong>A</strong> has 2 before 3, against the arrow 3→2. <strong>C</strong> has 6 before 2, against 2→6. In <strong>B</strong> and <strong>D</strong>{" "}
-          all six arrows point forward. It&rsquo;s fine for 4 to come last in B, because nothing waits for it.</p>
-        <p><strong>Check:</strong> one broken arrow is enough to throw an option out. So look for the breakable arrows, the ones into 2 and 6, first.</p>
-      </>
+      <Solve
+        idea={<>An order is right if <strong>every</strong> arrow points forwards. One broken arrow is enough to throw it out. So look first at the tasks that wait for two others: 2 (for 1 and 3) and 6 (for 2 and 5).</>}
+        choices={[
+          <>Every arrow must point from an earlier place to a later one. Here 2 stands before 3, but there’s the arrow 3→2. So it’s no topological order.</>,
+          <>Go through all six arrows, 1→2, 1→4, 3→2, 3→5, 2→6 and 5→6. Each time the first number stands before the second. So the order fits.</>,
+          <>Here 6 stands before 2, but there’s the arrow 2→6. That arrow would point backwards.</>,
+          <>Check all six arrows: 1→2, 1→4, 3→2, 3→5, 2→6 and 5→6. Each time the first number stands before the second in 3, 1, 5, 4, 2, 6. So it fits.</>,
+        ]}
+        right="B, D"
+        check={<>That 4 comes last in B is fine: nothing waits for it. So a graph usually has many right orders, not just one.</>}
+      />
     ),
   },
   {
@@ -49,10 +60,15 @@ export const TOPO_PROBLEMS: Problem[] = [
       <GraphDraw g={gA3} at={{ 1: [0, 0], 2: [1.2, 0], 3: [2.4, 0], 4: [0, 1.1], 5: [1.2, 1.1], 6: [2.4, 1.1], 7: [1.2, 2.2] }} unit={70} label="Arrows: 1 to 4, 2 to 4, 2 to 5, 3 to 5, 3 to 6, 4 to 7, 5 to 7, 6 to 7" /></>,
     answer: r`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p>At the start 1, 2 and 3 have no arrow coming in. After 1 and 2, task 4 has nothing left to wait for. Task 5 still waits for 3. So 3 and 4 are ready.</p>
-        <p><strong>Check:</strong> count what each waits for after the two are gone: 3 has 0, 4 has 0, 5 has 1, 6 has 1, 7 has 3.</p>
-      </>
+      <Solve
+        idea={<>Count for each task how many arrows <strong>come in</strong>. Ready are those with 0. When a task is done, take 1 off everybody it points to.</>}
+        steps={[
+          { do: <>Count the arrows that come in.</>, why: <><RowTable cols="task 1 2 3 4 5 6 7" rows="at_the_start 0 0 0 2 2 1 3" /></> },
+          { do: <>Ready at the start: 1, 2 and 3.</>, math: r`3` },
+          { do: <>After 1 and 2: 4 loses both of its arrows, 5 loses one.</>, why: <><RowTable cols="task 3 4 5 6 7" rows="waits_for 0 0 1 1 3" /><MathBlock tight>{r`3 \text{ and } 4: \quad 2`}</MathBlock></> },
+        ]}
+        check={<>The arrows coming in add up to <M>{r`2 + 2 + 1 + 3 = 8`}</M>, the number of arrows in the picture. A good check before you begin.</>}
+      />
     ),
   },
   {
@@ -62,11 +78,20 @@ export const TOPO_PROBLEMS: Problem[] = [
     options: opts(<>4→3</>, <>5→1</>, <>4→1</>, <>2→5</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>An arrow <M>{r`u \to v`}</M> closes a loop exactly when there&rsquo;s already a route from <M>v</M> to <M>u</M>. From 1 you can reach 5 and you can
-          reach 4, so B and C close loops. From 3 you can&rsquo;t reach 4, and from 5 you can&rsquo;t reach 2.</p>
-        <p><strong>Check:</strong> with 4→3 added, 1, 2, 4, 3, 5 still works. With 2→5 added, 1, 2, 3, 4, 5 does.</p>
-      </>
+      <Solve
+        idea={<>A graph has no topological order exactly if it has a <strong>loop</strong>. A new arrow <M>{r`u \to v`}</M> closes a loop if there’s already a way from <M>{r`v`}</M> back to <M>{r`u`}</M>.</>}
+        steps={[
+          { do: <>From 1 you reach 2, 3, 4 and 5. From 2 only 4. From 3 only 5.</> },
+        ]}
+        choices={[
+          <>A new arrow 4→3 makes a loop only if there’s already a way from 3 to 4. From 3 you only get to 5, and there it ends. So no loop, and an order still exists.</>,
+          <>There’s already a way from 1 to 5: 1→3→5. The new arrow leads from 5 back to 1 and closes the loop. In a loop nobody can be first.</>,
+          <>There’s already a way from 1 to 4: 1→2→4. The arrow 4→1 leads back and closes a loop, so no order is left.</>,
+          <>From 5 no arrow leads on, so there’s no way from 5 to 2. The new arrow 2→5 closes no loop, and an order still exists.</>,
+        ]}
+        right="B, C"
+        check={<>For A and D give an order: with 4→3 it’s 1, 2, 4, 3, 5. With 2→5 it’s 1, 2, 3, 4, 5. So they’re harmless.</>}
+      />
     ),
   },
   {
@@ -90,12 +115,14 @@ while ready:
 print(done)`,
     answer: r`2`, verify: "2",
     solution: (
-      <>
-        <p>Only 1 has nothing coming in. Taking it frees 5, and lowers 2&rsquo;s count from 2 to 1. Taking 5 lowers 6&rsquo;s count from 2 to 1. Nothing else is
-          ever ready.</p>
-        <p><strong>Check:</strong> 2, 3 and 4 form a loop, so none of them can go first. Task 6 isn&rsquo;t in the loop, but it waits for 4, so it&rsquo;s stuck
-          too. That leaves 1 and 5.</p>
-      </>
+      <Solve
+        idea={<>The program counts for each node how many arrows come in, and takes those with 0 one after the other. If there’s a <strong>loop</strong>, nobody in it ever gets to 0. And whoever waits for the loop is stuck as well.</>}
+        steps={[
+          { do: <>For each task, count the arrows that point at it. Whoever has 0 may start.</>, why: <><RowTable cols="node 1 2 3 4 5 6" rows="arrows_in 0 2 1 1 1 2" /></> },
+          { do: <>Take 1: 5 falls to 0, 2 falls to 1. Take 5: 6 falls to 1. Nobody else is ready.</>, math: r`2` },
+        ]}
+        check={<>2 → 3 → 4 → 2 is a loop. 6 isn’t in it, but waits for 4. So only 1 and 5 are done. If <code>done</code> is smaller than the number of nodes, there’s a loop: that’s how a program finds out.</>}
+      />
     ),
   },
   {
@@ -104,12 +131,14 @@ print(done)`,
       <GraphDraw g={gB1} at={{ 1: [0, 0], 2: [1, 0], 3: [2, 0], 4: [0, 0.9], 5: [1, 0.9] }} label="Arrows: 1 to 2, 2 to 3, 4 to 5" /></>,
     answer: r`10,\ \ 6`, verify: "10, 6",
     solution: (
-      <>
-        <p>Inside each chain the order is fixed. So an order is only a choice of which 2 of the 5 places go to 4 and 5: <M>{r`\binom52 = 10`}</M>.</p>
-        <p>With 1→4, task 1 has to be first, since everything now comes after it. The chains 2, 3 and 4, 5 mix freely in the other four places:{" "}
-          <M>{r`\binom42 = 6`}</M>.</p>
-        <p><strong>Check:</strong> the ones that were lost start with 4. Then 1, 2, 3 and 5 follow with 5 in any of 4 places. <M>{r`10 - 4 = 6`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Two chains that have nothing to do with each other. Inside a chain the order is fixed. So an order is only a choice of <strong>places</strong>: which two of the five places belong to 4 and 5?</>}
+        steps={[
+          { do: <>First without the extra arrow: choose the places of the two tasks of one row among the five.</>, math: r`\binom52 = 10` },
+          { do: <>With 1→4 everything comes after 1, so 1 is first. The chains 2, 3 and 4, 5 mix in the other four places.</>, math: r`\binom42 = 6` },
+        ]}
+        check={<>Which ones were lost? Those that begin with 4. Then 1, 2, 3 follow, and 5 can stand in any of 4 places. <M>{r`10 - 4 = 6`}</M>.</>}
+      />
     ),
   },
   {
@@ -120,12 +149,14 @@ print(done)`,
       <GraphDraw g={gB2} at={{ 1: [0, 0.9], 2: [1, 0.2], 3: [1, 1.6], 4: [2, 0.8], 5: [3, 0.7], 6: [2, 2], 7: [4, 1.2] }} unit={74} label="Arrows: 1 to 2, 1 to 3, 2 to 4, 3 to 4, 3 to 6, 4 to 5, 5 to 7, 6 to 7" /></>,
     answer: r`5,\ \ 6`, verify: "5, 6",
     solution: (
-      <>
-        <p>The longest chains are 1, 2, 4, 5, 7 and 1, 3, 4, 5, 7. Five courses each, so five terms. The rounds are 1; then 2 and 3; then 4 and 6; then 5; then
-          7.</p>
-        <p>Course 6 runs in term 3, but the course that waits for it, 7, runs in term 5. So it can wait one term.</p>
-        <p><strong>Check:</strong> every other course lies on one of the two longest chains, where there&rsquo;s no slack at all.</p>
-      </>
+      <Solve
+        idea={<>Take each course as early as possible: one term after the last thing it waits for. The number of terms is the length of the <strong>longest chain</strong>. A course can wait only if it isn’t on a longest chain.</>}
+        steps={[
+          { do: <>A course can be taken one term after its last requirement. Fill that in from the front.</>, why: <><RowTable cols="term 1 2 3 4 5" rows="courses 1 2,_3 4,_6 5 7" /><MathBlock tight>{r`5`}</MathBlock></> },
+          { do: <>Who can wait? Course 6 is taken in term 3. What waits for it, course 7, runs in term 5. So 6 can also be in term 4.</>, math: r`6` },
+        ]}
+        check={<>The longest chains are 1, 2, 4, 5, 7 and 1, 3, 4, 5, 7. All other courses are on one of them, so there’s no slack at all.</>}
+      />
     ),
   },
   {
@@ -139,14 +170,17 @@ print(done)`,
     ),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><strong>A</strong> and <strong>B:</strong> the first dot of any order has nothing coming in, and the last has nothing going out.{" "}
-          <strong>C:</strong> two dots with no arrow already have two orders.</p>
-        <p><strong>D:</strong> suppose there&rsquo;s no route from <M>u</M> to <M>v</M>. Then <M>u</M> isn&rsquo;t among the things <M>v</M> needs. Line those up
-          first, then <M>v</M>, then everything else. That&rsquo;s a valid order with <M>v</M> before <M>u</M>.</p>
-        <p><strong>Check:</strong> D says that &ldquo;always before&rdquo; is never an accident. Test it on 1→2, 1→3: 2 is before 3 in one order and after it in the
-          other, and there&rsquo;s no route between them.</p>
-      </>
+      <Solve
+        idea={<>A graph without loops has a topological order. Look at its first and its last element. For the other two claims, try very small graphs.</>}
+        choices={[
+          <>Look at the dot that comes first in the order. An arrow into it would have to come from an earlier dot, and there’s none.</>,
+          <>Look at the dot that comes last in the order. An arrow out of it would have to go to a later dot, and there’s none.</>,
+          <>Take two dots without any arrow. Both orders are allowed, so there are already two.</>,
+          <>Suppose there’s no route from u to v. Then u isn’t among the things v needs. Line those up first, then v, then the rest: a right order with v <strong>before</strong> u.</>,
+        ]}
+        right="A, B, D"
+        check={<>Test D with 1→2 and 1→3: 2 stands before 3 in one order and behind it in the other, and there’s no route between them. So “always before” is never an accident.</>}
+      />
     ),
   },
   {
@@ -161,11 +195,13 @@ def f(u):
 print(f(1), f(3))`,
     answer: r`13,\ \ 10`, verify: "13, 10",
     solution: (
-      <>
-        <p><code>f(u)</code> is the longest chain that starts at <code>u</code>, in days. Work from the end: <M>{r`f(6) = 2`}</M>, <M>{r`f(4) = 5`}</M>,{" "}
-          <M>{r`f(5) = 9`}</M>, <M>{r`f(2) = 6 + 5 = 11`}</M>, <M>{r`f(3) = 1 + 9 = 10`}</M>, <M>{r`f(1) = 2 + 11 = 13`}</M>.</p>
-        <p><strong>Check:</strong> there are only three chains from 1: 1, 2, 4, 6 takes 13 days, 1, 3, 4, 6 takes 8, and 1, 3, 5, 6 takes 12.</p>
-      </>
+      <Solve
+        idea={<><code>f(u)</code> is the time for u itself plus the <strong>longest</strong> chain behind it. Work from the end: first the tasks after which nothing comes. Then each value uses only what you already have.</>}
+        steps={[
+          { do: <>Start with the last tasks. Each needs its own days plus the longest way behind it.</>, why: <><RowTable cols="task 6 4 5 2 3 1" rows="days 2 3 7 6 1 2 | longest_after 0 2 2 5 9 11 | f 2 5 9 11 10 13" /><MathBlock tight>{r`13 \quad 10`}</MathBlock></> },
+        ]}
+        check={<>There are only three chains from 1: 1, 2, 4, 6 with <M>{r`2 + 6 + 3 + 2 = 13`}</M>, then 1, 3, 4, 6 with 8, then 1, 3, 5, 6 with 12. The longest is 13.</>}
+      />
     ),
   },
   {
@@ -178,12 +214,17 @@ print(f(1), f(3))`,
     options: opts(<>5→3</>, <>3→4</>, <>1→5</>, <>6→2</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>Without loops, the dot an arrow points to always finishes <em>first</em>. So compare finish times. 5→3: 12 and 4, fine. 3→4: 4 and 7, impossible. 1→5: 8
-          and 12, impossible. 6→2: 11 and 5, fine.</p>
-        <p><strong>Check:</strong> for the impossible ones, think of the search itself. When it stood at 3, dot 4 hadn&rsquo;t been started. An arrow 3→4 would have
-          taken it there at once, and 4 would have started inside 3.</p>
-      </>
+      <Solve
+        idea={<>In a graph without loops, the end of an arrow always <strong>finishes before</strong> its start: the search goes there first and comes back later. So compare the finish times.</>}
+        choices={[
+          <>Without loops, every arrow goes from a later finish to an earlier one. 5 finishes at 12 and 3 at 4. That fits.</>,
+          <>3 finishes at 4, but 4 finishes only at 7. With an arrow 3→4, the search would have finished 4 before it finished 3. So the arrow can’t be there.</>,
+          <>1 finishes at 8, but 5 finishes only at 12. With an arrow 1→5, 5 would have been finished before 1. So the arrow can’t be there.</>,
+          <>6 finishes at 11 and 2 at 5. The arrow goes from the later finish to the earlier one, so it fits.</>,
+        ]}
+        right="A, D"
+        check={<>Think of the search itself for B: when it stood at 3, dot 4 hadn’t been started. An arrow 3→4 would have taken it there at once. And so the finish times, read backwards, give a topological order: 5, 6, 1, 4, 2, 3.</>}
+      />
     ),
   },
   {
@@ -201,12 +242,14 @@ print(a, b)`,
     answer: r`90,\ \ 120`, verify: "90, 120",
     technique: "symmetry: k chosen items are equally likely to appear in any of their k! orders",
     solution: (
-      <>
-        <MathBlock>{r`\frac{720}{2 \times 2 \times 2} = 90, \qquad \frac{720}{3!} = 120.`}</MathBlock>
-        <p>Both numbers count topological orders. The first graph is three separate arrows. The second is a chain of three, with three loose tasks.</p>
-        <p><strong>Check:</strong> the other way round, choose places. For the pairs: <M>{r`\binom62\binom42\binom22 = 15 \times 6 \times 1 = 90`}</M>. For the chain,
-          choose 3 of 6 places and arrange the rest: <M>{r`20 \times 6 = 120`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The program goes through all <M>{r`6! = 720`}</M> line-ups and counts those that keep certain rules. A rule “0 before 1” keeps exactly <strong>half</strong>. Rules about different numbers don’t influence each other.</>}
+        steps={[
+          { do: <>In each of three pairs, only one of the two orders is allowed. So halve three times.</>, math: r`\frac{720}{2 \cdot 2 \cdot 2} = 90` },
+          { do: <>A chain of three: only one of the <M>{r`3! = 6`}</M> orders of 0, 1, 2 is right.</>, math: r`\frac{720}{6} = 120` },
+        ]}
+        check={<>The other way: choose places. For the pairs <M>{r`\binom62 \binom42 \binom22 = 15 \cdot 6 \cdot 1 = 90`}</M>. For the chain choose 3 of 6 places and arrange the rest freely: <M>{r`20 \cdot 6 = 120`}</M>.</>}
+      />
     ),
   },
   {
@@ -217,13 +260,14 @@ print(a, b)`,
     answer: r`28,\ \ 7`, verify: "28, 7",
     technique: "fix the line-up first, then count the pairs it allows or needs",
     solution: (
-      <>
-        <p>There&rsquo;s an order, so number the tasks along it. Every arrow goes from a smaller number to a larger one, and every such pair is allowed:{" "}
-          <M>{r`\binom82 = 28`}</M>.</p>
-        <p>For a single order, each task needs an arrow to the next one in the line. Otherwise those two could swap. That&rsquo;s 7 arrows, and a chain of 7 is
-          enough.</p>
-        <p><strong>Check:</strong> try three tasks. At most 1→2, 1→3, 2→3, which is <M>{r`\binom32 = 3`}</M>. And 1→2, 2→3 alone already fix the order.</p>
-      </>
+      <Solve
+        idea={<>Without loops there’s an order. Number the tasks along it: then every arrow goes from a smaller number to a larger one. So there’s at most one arrow for each pair. For a <strong>single</strong> order, neighbours in the line mustn’t be able to swap.</>}
+        steps={[
+          { do: <>The most arrows: from each task to every later one. So one for each pair.</>, math: r`\binom82 = 28` },
+          { do: <>For one order: each task needs an arrow to the next one.</>, math: r`8 - 1 = 7`, why: <>And a chain of 7 arrows is enough.</> },
+        ]}
+        check={<>With three tasks: at most 1→2, 1→3, 2→3, so <M>{r`\binom32 = 3`}</M>. And 1→2, 2→3 alone already fix the order.</>}
+      />
     ),
   },
   {
@@ -235,13 +279,14 @@ print(a, b)`,
     answer: r`4,\ \ 6`, verify: "4, 6",
     technique: "find a limit that can't be beaten, then show a plan that reaches it",
     solution: (
-      <>
-        <p><strong>Fastest.</strong> Eight tasks for two people is at least 4 days, and the chain 1, 2, 3, 4 also needs 4. A plan that takes 4: one person does the
-          chain, the other does 5, 6, 7, 8. Task 5 is done long before 4 needs it.</p>
-        <p><strong>Slowest.</strong> Do 5 and 6 on the first day, then 7 and 8. Only the chain is left, and nobody can help with a chain: 4 more days, 6 in all.</p>
-        <p><strong>Check:</strong> it can&rsquo;t be 7. At the start 1, 5, 6 and 8 are all ready, so the first two days are always full. That leaves 4 tasks, so at most 4
-          more days.</p>
-      </>
+      <Solve
+        idea={<>Two lower limits: the amount of <strong>work</strong> (8 tasks for 2 people) and the longest <strong>chain</strong> (nobody can speed it up). For the slowest plan, begin with tasks that nobody is waiting for urgently, and leave the chain for last.</>}
+        steps={[
+          { do: <>The fastest: at least <M>{r`8/2 = 4`}</M> days, and the chain 1, 2, 3, 4 needs 4 as well. One person does the chain, the other 5, 6, 7, 8.</>, math: r`4` },
+          { do: <>The slowest: day 1 with 5 and 6, day 2 with 7 and 8. Then only the chain is left: 4 more days.</>, math: r`6` },
+        ]}
+        check={<>Can it be 7? At the start 1, 5, 6 and 8 are ready, so the first two days are always full. That leaves 4 tasks, so at most 4 more days. So never more than 6.</>}
+      />
     ),
   },
   {
@@ -252,14 +297,13 @@ print(a, b)`,
     answer: r`120`, verify: "120",
     technique: "in a tree, divide n! by the size of every branch",
     solution: (
-      <>
-        <p>Task 1 has to be first of 7, task 2 first of its 3 (2, 5, 6), and task 3 first of its 2 (3, 7). In a random line-up those have chances{" "}
-          <M>{r`\frac17`}</M>, <M>{r`\frac13`}</M> and <M>{r`\frac12`}</M>. They don&rsquo;t affect each other, because knowing who&rsquo;s first in a group says
-          nothing about how the rest of it is arranged.</p>
-        <MathBlock>{r`\frac{5040}{7 \times 3 \times 2} = 120.`}</MathBlock>
-        <p><strong>Check:</strong> after 1, three branches of sizes 3, 2 and 1 are mixed in 6 places: <M>{r`\frac{6!}{3!\,2!\,1!} = 60`}</M> ways. Tasks 5 and 6 can go
-          either way round, which doubles it.</p>
-      </>
+      <Solve
+        idea={<>The graph is a tree. In a random line-up of the 7 tasks, 1 must be the first of all 7, 2 the first of its group (2, 5, 6), and 3 the first of its group (3, 7). These have nothing to do with each other, so <strong>multiply</strong> the chances.</>}
+        steps={[
+          { do: <>The chances are <M>{r`\frac17`}</M>, <M>{r`\frac13`}</M> and <M>{r`\frac12`}</M>.</>, math: r`\frac{5040}{7 \cdot 3 \cdot 2} = 120` },
+        ]}
+        check={<>After 1, three branches with 3, 2 and 1 tasks are mixed in 6 places: <M>{r`\frac{6!}{3! \cdot 2! \cdot 1!} = 60`}</M> ways. And 5 and 6 can stand either way round, which doubles it: 120.</>}
+      />
     ),
   },
 ];

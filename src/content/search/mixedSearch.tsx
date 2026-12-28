@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { GraphDraw } from "@/components/drawings";
@@ -20,10 +22,14 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>A robot vacuum cleaner is in one of six rooms, and each room is clean or dirty. How many states are there? And how many of them are goals, if the robot may end up anywhere and everything has to be clean?</>,
     answer: r`384,\ \ 6`, verify: "384, 6",
     solution: (
-      <>
-        <p><M>{r`6 \cdot 2^6 = 384`}</M>. In a goal, all rooms are clean, and the robot is in any of the six.</p>
-        <p><strong>Check:</strong> one more room gives <M>{r`7 \cdot 2^7 = 896`}</M>. Yes-or-no facts double the states, places only multiply them.</p>
-      </>
+      <Solve
+        idea={<>A <strong>state</strong> has to say everything that matters: where the robot is, and for each room whether it’s clean. Independent facts multiply.</>}
+        steps={[
+          { do: <>The place: 6 choices. Each room: clean or dirty.</>, math: r`6 \cdot 2^6 = 6 \cdot 64 = 384` },
+          { do: <>The goals: all rooms clean (1 way), the robot anywhere.</>, math: r`6 \cdot 1 = 6` },
+        ]}
+        check={<>One more room gives <M>{r`7 \cdot 2^7 = 896`}</M>, more than twice as many. Yes-or-no facts <strong>double</strong> the states, places only multiply them a little.</>}
+      />
     ),
   },
   {
@@ -34,10 +40,15 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`9,\ \ 6,\ \ 8`, verify: "9, 6, 8",
     solution: (
-      <>
-        <p>Breadth-first: G can be reached in two steps, over C or D. C comes first and adds G, so it&rsquo;s <M>{r`4 + 5 = 9`}</M>. Uniform cost: S, A, B, G costs <M>{r`1 + 2 + 3 = 6`}</M>. Greedy: D has the smallest guess, then G: <M>{r`2 + 6 = 8`}</M>.</p>
-        <p><strong>Check:</strong> the guesses are never too high, so A* would find the 6 as well. Fewest steps, smallest guess and lowest cost are three different things here.</p>
-      </>
+      <Solve
+        idea={<>Three searches, three questions. Breadth-first: fewest <strong>steps</strong>. Uniform cost: lowest <strong>cost</strong>. Greedy: smallest <strong>guess</strong>. Follow each on the same graph.</>}
+        steps={[
+          { do: <>Breadth-first: G is two steps away, over C or over D. C comes first in the alphabet and adds G.</>, math: r`4 + 5 = 9` },
+          { do: <>Uniform cost: it takes S, then A (1), D (2), B (3), C (4), and then G over B.</>, math: r`1 + 2 + 3 = 6` },
+          { do: <>Greedy: D has the smallest guess among A, C and D. Then G.</>, math: r`2 + 6 = 8` },
+        ]}
+        check={<>The ways to G are 6 (over A and B), 9 (over C) and 8 (over D). Only uniform cost search finds the cheapest. The guesses here are never too high, so A* would find the 6 as well.</>}
+      />
     ),
   },
   {
@@ -46,11 +57,17 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<Fo>{"all x (Key(x) <-> x = ana)"}</Fo>, <Fo>{"Key(ana) & all x (Key(x) -> x = ana)"}</Fo>, <Fo>{"some x (Key(x) & x = ana)"}</Fo>, <Fo>{"Key(ana) & ~some x (Key(x) & x != ana)"}</Fo>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A says both halves at once: whoever is Ana has it, and whoever has it is Ana. B and D write the halves next to each other.</p>
-        <p><strong>C</strong> only says that Ana has the key. Ben may have one too.</p>
-        <p><strong>Check:</strong> without <Fo>{"Key(ana)"}</Fo>, B and D would also be true if nobody had the key.</p>
-      </>
+      <Solve
+        idea={<>The sentence has two halves: <strong>Ana has it</strong>, and <strong>nobody else has it</strong>. A formula must say both. The double arrow <Fo>{"<->"}</Fo> can do it in one stroke.</>}
+        choices={[
+          <>Whoever is Ana has it, and whoever has it is Ana. Both halves.</>,
+          <>The first half says that Ana has the key. The second says that whoever has it is Ana. That’s exactly the two halves of the sentence.</>,
+          <>This only says that somebody has the key and is Ana. Ben could have one as well. The second half of the sentence is missing.</>,
+          <>Ana has it, and there’s no one different from Ana who has it.</>,
+        ]}
+        right="A, B, D"
+        check={<>Test with a world in which Ana and Ben both have a key: A, B and D are false, C is true. And with nobody having the key, the second halves of B and D alone would be true. That’s why <Fo>{"Key(ana)"}</Fo> has to be there.</>}
+      />
     ),
   },
   {
@@ -58,10 +75,14 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>Every node has 5 children, and the goal is the last node at depth 2. How many nodes does iterative deepening take in all its rounds together, the goal included? And breadth-first search?</>,
     answer: r`38,\ \ 31`, verify: "38, 31",
     solution: (
-      <>
-        <MathBlock>{r`1 + (1 + 5) + (1 + 5 + 25) = 38, \qquad 1 + 5 + 25 = 31.`}</MathBlock>
-        <p><strong>Check:</strong> the repeated work is small, because most nodes are at the bottom, and those are taken only once.</p>
-      </>
+      <Solve
+        idea={<>Iterative deepening starts again with a larger limit each time. So add up the trees of all rounds: down to depth 0, 1 and 2. Breadth-first search takes the last one just once.</>}
+        steps={[
+          { do: <>The levels have 1, 5 and 25 nodes. The rounds.</>, math: r`1 + (1 + 5) + (1 + 5 + 25) = 1 + 6 + 31 = 38` },
+          { do: <>Breadth-first search takes every node once, level by level.</>, math: r`1 + 5 + 25 = 31` },
+        ]}
+        check={<>By levels: the 25 at the bottom are taken once, the 5 twice, the root three times: <M>{r`25 + 10 + 3 = 38`}</M>. The repeated work is small, because most nodes are at the bottom.</>}
+      />
     ),
   },
   {
@@ -72,11 +93,15 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`4,\ \ 6`, verify: "4, 6",
     solution: (
-      <>
-        <p>D is worth the average, 4. MIN makes B worth 3 and C worth 1. So MAX takes the coin toss: 4.</p>
-        <p>With <M>x</M> instead of 8, D is worth <M>{r`\tfrac x2`}</M>. That&rsquo;s below 3 when <M>x</M> is below 6.</p>
-        <p><strong>Check:</strong> C contains the largest number, 9, and it&rsquo;s the worst move. MIN will never hand it over.</p>
-      </>
+      <Solve
+        idea={<>Three kinds of nodes: at MAX take the largest, at MIN the smallest, at a coin toss the average. Work from the bottom up. For the second question, call the end <M>{r`x`}</M> and compare.</>}
+        steps={[
+          { do: <>MIN takes the smaller end at B and at C. At D, take the average.</>, math: r`B = \min(5, 3) = 3, \qquad C = \min(9, 1) = 1, \qquad D = 0.5 \cdot 8 + 0.5 \cdot 0 = 4` },
+          { do: <>MAX chooses the largest of the three.</>, math: r`4` },
+          { do: <>With <M>{r`x`}</M> in place of the 8, D is worth <M>{r`x/2`}</M>. MAX leaves it when that’s below B.</>, math: r`\frac{x}{2} < 3 \quad\Rightarrow\quad x < 6` },
+        ]}
+        check={<>C contains the largest number of all, 9, and it’s the worst move. MIN will never hand the 9 over. A coin doesn’t try to hurt you, an opponent does.</>}
+      />
     ),
   },
   {
@@ -88,12 +113,21 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<Ind key="a" of="A E" />, <Ind key="b" of="A E | D" />, <Ind key="c" of="A E | B D" />, <Ind key="d" of="D E | B" />),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>The only way from A to E goes over C and B: <M>{r`A \to C \leftarrow B \to E`}</M>. At C two arrows meet. With nothing seen, that blocks. If D is seen, it opens. If B is seen as well, B blocks instead.</p>
-        <p>From D to E: <M>{r`D \leftarrow C \leftarrow B \to E`}</M>. B is a fork, and seen: blocked.</p>
-        <p><strong>B</strong> is the one that fails: D lies below the meeting point.</p>
-        <p><strong>Check:</strong> C shows once more that seeing more can separate again.</p>
-      </>
+      <Solve
+        idea={<>List the ways between the two variables, and look at each node on them. A collider (two arrows meet) is closed until it or something below it is seen. All other nodes are open until they’re seen.</>}
+        steps={[
+          { do: <>From A to E: A → C ← B → E. C is a collider, B a fork.</> },
+          { do: <>From D to E: D ← C ← B → E. C is a chain, B a fork.</> },
+        ]}
+        choices={[
+          <>The way from A to E goes over the collider C. Neither C nor D below it is seen, so it’s closed. So A and E are independent.</>,
+          <>D lies below C and is seen. So C opens, and B is unseen and open. Connected.</>,
+          <>C is open because of D, but the fork B is seen and closed.</>,
+          <>The only way from D to E goes over the fork B, and B is seen. A seen fork is closed, so D and E are independent.</>,
+        ]}
+        right="A, C, D"
+        check={<>Compare B and C: first a look connects, then another look separates again. Seeing more doesn’t always connect more.</>}
+      />
     ),
   },
   {
@@ -101,11 +135,15 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>You know <Fo>{"A | B"}</Fo>, <Fo>{"~(A & B)"}</Fo>, <Fo>{"C -> A"}</Fo> and <Fo>{"D <-> B"}</Fo>. In how many of the 16 rows are all four true? In how many of these is D true? And does <Fo>{"C -> ~D"}</Fo> follow? (Write 1 for yes and 0 for no.)</>,
     answer: r`3,\ \ 1,\ \ 1`, verify: "3, 1, 1",
     solution: (
-      <>
-        <p>Exactly one of A and B is true. With A: B and D are false, and C is free: 2 rows. With B: D is true, A is false, and so is C: 1 row.</p>
-        <p>In each of the three rows, C and D aren&rsquo;t both true. So it follows.</p>
-        <p><strong>Check:</strong> by steps: C gives A, A excludes B, and without B there&rsquo;s no D.</p>
-      </>
+      <Solve
+        idea={<>The first two sentences together say: <strong>exactly one</strong> of A and B. That gives two cases. In each, the other two sentences fix or free the remaining letters.</>}
+        steps={[
+          { do: <>A true, B false: D equals B, so false. <Fo>{"C -> A"}</Fo> is satisfied, so C is free. 2 rows.</> },
+          { do: <>B true, A false: D is true. C would need A, so C is false. 1 row.</>, why: <><RowTable cols="A B C D" rows="1 0 0 0 | 1 0 1 0 | 0 1 0 1" /><MathBlock tight>{r`3 \text{ rows}, \qquad D \text{ true in } 1`}</MathBlock></> },
+          { do: <><Fo>{"C -> ~D"}</Fo> fails only if C and D are both true. That’s in none of the three.</>, math: r`1` },
+        ]}
+        check={<>In steps: C gives A, A excludes B, and without B there’s no D. So the chain proves it without any table.</>}
+      />
     ),
   },
   {
@@ -115,11 +153,15 @@ export const MIXED_SEARCH: Problem[] = [
     answer: r`5,\ \ 8`, verify: "5, 8",
     technique: "look for what no step can change",
     solution: (
-      <>
-        <p>7 is odd, so the last step took 3 away from 10. That&rsquo;s twice 5, and 5 is 8 less 3. So <M>{r`2, 4, 8, 5, 10, 7`}</M>: five steps, and no shorter way.</p>
-        <p>A number that isn&rsquo;t divisible by 3 never becomes one, neither by doubling nor by taking away 3. So 3, 6, 9 and 12 are out. The other eight can all be reached.</p>
-        <p><strong>Check:</strong> 1 is 4 less 3, 11 is 14 less 3, and 14 is twice 7.</p>
-      </>
+      <Solve
+        idea={<>It’s easier to think <strong>backwards</strong> from 7: which number could stand before it? Doubling gives even numbers, so an odd number must come from taking 3 away. For the second question look for something that never changes.</>}
+        steps={[
+          { do: <>7 came from 10. And 10 from 5 (doubled) or from 13. 5 came from 8, and 8 from 4 or from 11. 4 from 2.</>, math: r`2 \to 4 \to 8 \to 5 \to 10 \to 7 \quad\Rightarrow\quad 5` },
+          { do: <>Is a number divisible by 3? Doubling and taking away 3 don’t change the answer. 2 isn’t divisible by 3. So 3, 6, 9 and 12 can never come up.</> },
+          { do: <>The others can: 1 is 4 less 3, 11 is 14 less 3, and 14 is twice 7.</>, math: r`12 - 4 = 8` },
+        ]}
+        check={<>Forwards it’s also 5: with exactly four steps you get to 32, 13, 10, 2 and 4, for example, but not to 7. A property that never changes tells you at once what can’t be reached, without any search.</>}
+      />
     ),
   },
   {
@@ -127,11 +169,16 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>The clauses are <Fo>{"P | Q"}</Fo>, <Fo>{"~P | R"}</Fo>, <Fo>{"~Q | R"}</Fo> and <Fo>{"~R"}</Fo>. How many resolution steps do you need at least to reach the empty clause? How many of the four clauses do you need?</>,
     answer: r`3,\ \ 4`, verify: "3, 4",
     solution: (
-      <>
-        <p>First and second give <Fo>{"Q | R"}</Fo>. With the third, that gives <Fo>{"R"}</Fo>. And with the fourth, the empty clause: 3 steps.</p>
-        <p>Without any one of them, there&rsquo;s a row in which the other three are true. So all four are needed. Four clauses can&rsquo;t be brought together in fewer than three steps.</p>
-        <p><strong>Check:</strong> it&rsquo;s a proof by cases. P or Q, both lead to R, and so R holds.</p>
-      </>
+      <Solve
+        idea={<><strong>Resolution</strong> joins two clauses that contain a letter once plain and once with “not”, and removes it. The empty clause means: a contradiction. Look for the shortest way there.</>}
+        steps={[
+          { do: <>Resolve the first with the second on <M>{r`P`}</M>. What’s left is</>, math: r`Q \lor R` },
+          { do: <>That with the third, on <M>{r`Q`}</M>.</>, math: r`R` },
+          { do: <>That with the fourth: the empty clause.</>, math: r`3 \text{ steps}` },
+          { do: <>Leave any one of the four out, and there’s a row in which the other three are true. So all are needed.</>, math: r`4` },
+        ]}
+        check={<>Four clauses can’t be joined into one in fewer than three steps, because each step joins two. In words it’s a proof by cases: P or Q, both lead to R, so R holds, and <Fo>{"~R"}</Fo> contradicts it.</>}
+      />
     ),
   },
   {
@@ -139,10 +186,14 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>What you&rsquo;ve seen has a chance of 2%. You draw 5,000 worlds and throw away what doesn&rsquo;t fit. How many are left, on average? The chance you&rsquo;re after is about 0.2. What&rsquo;s the standard error of your estimate?</>,
     answer: r`100,\ \ 0.04`, verify: "100, 0.04",
     solution: (
-      <>
-        <MathBlock>{r`5000 \cdot 0.02 = 100, \qquad \sqrt{\frac{0.2 \cdot 0.8}{100}} = 0.04.`}</MathBlock>
-        <p><strong>Check:</strong> so the estimate will typically be between 0.16 and 0.24. For an error of 0.01, you&rsquo;d need 16 times as many draws.</p>
-      </>
+      <Solve
+        idea={<>Rejection keeps only the draws that fit. How many are left decides how accurate the estimate is. The standard error of a share is <M>{r`\sqrt{p(1 - p)/N}`}</M>, with the number of <strong>kept</strong> draws.</>}
+        steps={[
+          { do: <>Multiply the number of draws by the chance that one fits.</>, math: r`5000 \cdot 0.02 = 100` },
+          { do: <>The standard error of a share, with the 100 draws that are left.</>, math: r`\sqrt{\frac{0.2 \cdot 0.8}{100}} = \sqrt{0.0016} = 0.04` },
+        ]}
+        check={<>So the estimate will typically lie between 0.16 and 0.24. For an error of 0.01 you’d need 16 times as many draws, 80,000. The 4,900 draws thrown away count for nothing.</>}
+      />
     ),
   },
   {
@@ -150,10 +201,15 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>The things are the numbers 1, 2, 3 and 4, and <Fo>{"D(x, y)"}</Fo> means that <M>x</M> divides <M>y</M>. True (1) or false (0)? <Fo>{"all x some y D(x, y)"}</Fo>, <Fo>{"some x all y D(x, y)"}</Fo>, <Fo>{"some y all x D(x, y)"}</Fo>.</>,
     answer: r`1,\ \ 1,\ \ 0`, verify: "1, 1, 0",
     solution: (
-      <>
-        <p>Every number divides itself: true. One number divides all: the 1. True. The third asks for a number that all four divide. The smallest one is 12, and it isn&rsquo;t among the things: false.</p>
-        <p><strong>Check:</strong> the second and the third only differ in who comes first inside the bracket. Read them aloud before you decide.</p>
-      </>
+      <Solve
+        idea={<>Read the quantifiers from left to right. “For all x there’s some y”: the y may be a different one each time. “There’s some x for all y”: one x must do for everybody. The order decides.</>}
+        steps={[
+          { do: <><Fo>{"all x some y D(x, y)"}</Fo>: does each number divide something? Yes, itself.</>, math: r`1` },
+          { do: <><Fo>{"some x all y D(x, y)"}</Fo>: is there one that divides all? Yes, the 1.</>, math: r`1` },
+          { do: <><Fo>{"some y all x D(x, y)"}</Fo>: is there one that <strong>all</strong> divide? It must be divisible by 1, 2, 3 and 4. The smallest such number is 12, and it isn’t among the things.</>, math: r`0` },
+        ]}
+        check={<>The second and the third look almost the same. They differ in who comes first inside the bracket: “x divides all” against “all divide y”. Read them aloud before you decide.</>}
+      />
     ),
   },
   {
@@ -164,10 +220,15 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`0.52,\ \ \tfrac{12}{13}`, verify: "0.52, 12/13",
     solution: (
-      <>
-        <p><M>{r`P(Y) = 0.5 \cdot 0.9 + 0.5 \cdot 0.3 = 0.6`}</M>. Then <M>{r`P(Z) = 0.6 \cdot 0.8 + 0.4 \cdot 0.1 = 0.48 + 0.04 = 0.52`}</M>. The share with Y: <M>{r`\tfrac{0.48}{0.52} = \tfrac{12}{13}`}</M>.</p>
-        <p><strong>Check:</strong> the odds of Y were 3 to 2, and Z is 8 times as likely with Y as without. So 12 to 1.</p>
-      </>
+      <Solve
+        idea={<>Follow the chain from the top: first Y, then Z. For the backward question, use the two parts of which Z consists: with Y and without Y. The share of the first is the answer.</>}
+        steps={[
+          { do: <>Y can be yes with X and without X. Add both ways.</>, math: r`0.5 \cdot 0.9 + 0.5 \cdot 0.3 = 0.6` },
+          { do: <>Now Z, again in two parts: with Y and without Y.</>, math: r`0.6 \cdot 0.8 + 0.4 \cdot 0.1 = 0.48 + 0.04 = 0.52` },
+          { do: <>Take the part with Y, and divide by the whole.</>, math: r`\frac{0.48}{0.52} = \frac{12}{13}` },
+        ]}
+        check={<>With odds: Y had 3 to 2, and Z is 8 times as likely with Y as without. So <M>{r`\frac32 \cdot 8 = 12`}</M> to 1, and that’s 12 of 13.</>}
+      />
     ),
   },
   {
@@ -178,11 +239,16 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`4,\ \ 8`, verify: "4, 8",
     solution: (
-      <>
-        <p>B is worth 5. At C, the 2 doesn&rsquo;t decide anything, but the 7 does: C is worth at least 7, and MIN already has 5. So the 1 is skipped. At D, nothing above 5 turns up, so all three are looked at: D is worth 4.</p>
-        <p>In all <M>{r`3 + 2 + 3 = 8`}</M> ends, and MIN chooses D.</p>
-        <p><strong>Check:</strong> had D come first, B would have been cut at the 5, and C at the 7: <M>{r`3 + 2 + 2 = 7`}</M> ends.</p>
-      </>
+      <Solve
+        idea={<>MIN is at the root, so MIN is sure of something first, and that’s <M>{r`\beta`}</M>. The MAX nodes stop as soon as they have <strong>more</strong> than MIN is sure of, because then MIN won’t go there.</>}
+        steps={[
+          { do: <>B: 3, 5, 4. All three are needed.</>, math: r`B = 5, \qquad \beta = 5` },
+          { do: <>C: the 2 doesn’t decide anything. The 7 is above 5. Stop, and skip the 1.</>, math: r`2 \text{ ends}` },
+          { do: <>D: 4, 1, 3. Nothing above 5 turns up, so all three are looked at.</>, math: r`D = 4` },
+          { do: <>MIN chooses the smallest, and count the ends.</>, math: r`4, \qquad 3 + 2 + 3 = 8` },
+        ]}
+        check={<>Had D come first, <M>{r`\beta`}</M> would have been 4 at once. B would have been cut at the 5, and C at the 7: <M>{r`3 + 2 + 2 = 7`}</M> ends. The order matters.</>}
+      />
     ),
   },
   {
@@ -191,11 +257,17 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<>Kim got no dessert, so Kim didn&rsquo;t finish the soup.</>, <>Lee got dessert, so Lee finished the soup.</>, <>Mia left some soup, so Mia got no dessert.</>, <>Noa finished the soup, so Noa got dessert.</>),
     verify: "B, C",
     solution: (
-      <>
-        <p>The sentence says: dessert, then soup finished. B uses it forwards, C uses the contrapositive.</p>
-        <p><strong>A</strong> and <strong>D</strong> read it as &ldquo;if&rdquo;. Finishing the soup is necessary, and nobody said it&rsquo;s enough. Perhaps there wasn&rsquo;t any dessert left.</p>
-        <p><strong>Check:</strong> only one person breaks the rule: somebody with dessert and an unfinished soup.</p>
-      </>
+      <Solve
+        idea={<>“Dessert <strong>only if</strong> soup finished” means: dessert → soup finished. The soup is <strong>necessary</strong>. Nobody says that it’s enough. So there’s one single case that breaks the rule: dessert, but soup left.</>}
+        choices={[
+          <>No dessert: the rule says nothing then. Kim may have finished the soup, and there was no dessert left.</>,
+          <>The rule says: if you got dessert, you had finished the soup. Lee got dessert. So Lee finished the soup.</>,
+          <>Turn the rule round: whoever hasn’t finished the soup gets no dessert. Mia left some, so Mia got none. That’s the contrapositive, and it always holds.</>,
+          <>That reads it as “if”. Finishing the soup promises nothing.</>,
+        ]}
+        right="B, C"
+        check={<>Compare “you get dessert <strong>if</strong> you finish your soup”: then D would be right, and B wouldn’t. The small word “only” turns the arrow round.</>}
+      />
     ),
   },
   {
@@ -203,11 +275,15 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>All variables are yes or no. The tables are about <M>ABC</M>, <M>CD</M>, <M>DE</M> and <M>E</M>, and you want <M>A</M>. How many rows does the first table have that you build if you begin with <M>C</M>? And if you begin with <M>E</M>? How large is the largest table in the order <M>E</M>, <M>D</M>, <M>C</M>, <M>B</M>?</>,
     answer: r`16,\ \ 4,\ \ 8`, verify: "16, 4, 8",
     solution: (
-      <>
-        <p>C stands with A, B and D: 4 letters, 16 rows. E stands only with D: 4 rows.</p>
-        <p>In the order E, D, C, B: tables about <M>DE</M>, <M>CD</M>, <M>ABC</M> and <M>AB</M>. The largest has 8 rows, and it was there from the start.</p>
-        <p><strong>Check:</strong> no order can do better than 8, because <M>ABC</M> is given.</p>
-      </>
+      <Solve
+        idea={<>To sum out a variable, multiply <strong>all</strong> tables that mention it. The new table is about all letters in them. So the size depends on how many neighbours the variable has at that moment.</>}
+        steps={[
+          { do: <>C stands in ABC and CD: the letters A, B, C and D.</>, math: r`2^4 = 16` },
+          { do: <>E stands in DE and E: the letters D and E.</>, math: r`2^2 = 4` },
+          { do: <>The order E, D, C, B: tables about DE, then CD, then ABC, then AB.</>, math: r`4, \ 4, \ 8, \ 4 \quad\Rightarrow\quad \text{largest } 8` },
+        ]}
+        check={<>No order can do better than 8, because the table ABC is given from the start. A good rule: always take the variable with the fewest neighbours next.</>}
+      />
     ),
   },
   {
@@ -218,10 +294,14 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`3,\ \ 4`, verify: "3, 4",
     solution: (
-      <>
-        <p>Wrong are 1, 2 and 3. The 2 and the 3 are one step away from their places, the 1 is two steps away: <M>{r`1 + 1 + 2 = 4`}</M>.</p>
-        <p><strong>Check:</strong> the second number can never be smaller than the first, because each wrong tile is at least one step away. Both are admissible, so the larger one is the better guess.</p>
-      </>
+      <Solve
+        idea={<>Two guesses for the same puzzle. Count the tiles in the wrong place. Or add up for each tile how many rows and columns it is away from its place.</>}
+        steps={[
+          { do: <>Wrong are 1, 2 and 3 in the first row.</>, math: r`3` },
+          { do: <>The 2 and the 3 are one place too far left, the 1 two places too far right.</>, math: r`1 + 1 + 2 = 4` },
+        ]}
+        check={<>The second number can never be smaller than the first, because each wrong tile is at least 1 away. Both are never too high, so the larger one is the better guess.</>}
+      />
     ),
   },
   {
@@ -231,10 +311,15 @@ export const MIXED_SEARCH: Problem[] = [
     answer: r`2,\ \ 5`, verify: "2, 5",
     technique: "work backwards from the end, and look for the rhythm",
     solution: (
-      <>
-        <p>Lost are 1, 5, 9, 13 and 17: from there, every move leads to a heap from which the other one can reach the next lost number. That&rsquo;s 5 heaps. From 15, take 2 and leave 13.</p>
-        <p><strong>Check:</strong> whatever the other one takes, you can always make it 4 together. So from 13 it goes to 9, 5 and 1, and they have to take the last coin.</p>
-      </>
+      <Solve
+        idea={<>Here the one who takes the <strong>last</strong> coin loses. So a single coin is lost for whoever has to move. Work upwards: a number is lost if every move leads to a number that’s won for the other one.</>}
+        steps={[
+          { do: <>1 is lost: you have to take it. From 2, 3 and 4 you can leave 1, so they’re won.</> },
+          { do: <>From 5 you can only get to 4, 3 and 2, all won for the other one. So 5 is lost. It goes on in steps of 4.</>, math: r`1, \ 5, \ 9, \ 13, \ 17 \quad\Rightarrow\quad 5 \text{ heaps}` },
+          { do: <>13 is a lost heap. So leave your opponent 13 of the 15 coins.</>, math: r`15 - 13 = 2` },
+        ]}
+        check={<>Why steps of 4? Whatever the other one takes (1 to 3), you can always make it 4 together. So from 13 it goes to 9, 5 and 1, and they have to take the last coin.</>}
+      />
     ),
   },
   {
@@ -242,10 +327,13 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>You know the facts A and B, and the rules <Fo>{"(A & B) -> C"}</Fo>, <Fo>{"B -> E"}</Fo>, <Fo>{"C -> D"}</Fo> and <Fo>{"(D & E) -> F"}</Fo>. In each round, all rules are applied whose conditions are known at the start of that round. How many new facts are found? And after how many rounds is F known?</>,
     answer: r`4,\ \ 3`, verify: "4, 3",
     solution: (
-      <>
-        <p>Round 1: C and E. Round 2: D. Round 3: F. That&rsquo;s 4 new facts in 3 rounds.</p>
-        <p><strong>Check:</strong> the longest chain to F has three rules: C, D, F. E was ready early and had to wait.</p>
-      </>
+      <Solve
+        idea={<><strong>Forward chaining</strong> goes from the facts to the conclusions. In each round, apply every rule whose conditions were all known when the round began. Write down round by round what’s new.</>}
+        steps={[
+          { do: <>In each round, look which rules have all their conditions fulfilled.</>, why: <><RowTable cols="round new because" rows="1 C,_E A_and_B_give_C,_B_gives_E | 2 D C_gives_D | 3 F D_and_E_give_F" /><MathBlock tight>{r`2 + 1 + 1 = 4 \text{ new facts}, \qquad 3 \text{ rounds}`}</MathBlock></> },
+        ]}
+        check={<>The longest chain to F has three rules: C, D, F. That’s why it takes three rounds. E was ready early and had to wait for D.</>}
+      />
     ),
   },
   {
@@ -254,11 +342,17 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<Fo>{"some x (S(x) & all y (B(y) -> ~R(x, y)))"}</Fo>, <Fo>{"some x (S(x) & ~some y (B(y) & R(x, y)))"}</Fo>, <Fo>{"some x (S(x) -> all y ~R(x, y))"}</Fo>, <Fo>{"all x (S(x) -> ~some y (B(y) & R(x, y)))"}</Fo>),
     verify: "A, B",
     solution: (
-      <>
-        <p>False means that there&rsquo;s a student who has read none. B says it directly. A pushes the &ldquo;not&rdquo; further in: every book is unread by them.</p>
-        <p><strong>C</strong> has an arrow after &ldquo;some&rdquo;, and is already true if somebody isn&rsquo;t a student. <strong>D</strong> says that <em>no</em> student has read any book, which is much more.</p>
-        <p><strong>Check:</strong> the negation of &ldquo;all, then&rdquo; is &ldquo;some, and not&rdquo;.</p>
-      </>
+      <Solve
+        idea={<>To negate, walk the “not” from the left to the right. It turns “all” into “some” and “some” into “all”. And the negation of “if S then X” is “S <strong>and not</strong> X”. In words: some student has read no book.</>}
+        choices={[
+          <>In words: there’s a student, and for this student every book is one they haven’t read. That’s just what the negation should say.</>,
+          <>There’s a student for whom there’s no book they’ve read. The same.</>,
+          <>An arrow after “some”: it’s already true if somebody isn’t a student.</>,
+          <>No student has read any book. That’s much more than “not every student has”.</>,
+        ]}
+        right="A, B"
+        check={<>Test with two students, one who reads and one who doesn’t. The original is false, so its negation must be true: A and B are. D is false there. So D is wrong.</>}
+      />
     ),
   },
   {
@@ -269,10 +363,14 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`3,\ \ 1`, verify: "3, 1",
     solution: (
-      <>
-        <p>B has the parent A, the child D, and C is the other parent of D: 3. E has only its parent D.</p>
-        <p><strong>Check:</strong> B and C have no arrow between them, and still belong to each other&rsquo;s blanket.</p>
-      </>
+      <Solve
+        idea={<>The <strong>Markov blanket</strong> of a variable: its parents, its children, and the other parents of its children.</>}
+        steps={[
+          { do: <>B: the parent A, the child D, and C, which is the other parent of D.</>, math: r`3` },
+          { do: <>E: the parent D. No children, so nothing more.</>, math: r`1` },
+        ]}
+        check={<>B and C have no arrow between them and still belong to each other’s blanket. The reason is D: once D is known, B and C tell something about each other.</>}
+      />
     ),
   },
   {
@@ -282,10 +380,14 @@ export const MIXED_SEARCH: Problem[] = [
     answer: r`0.84,\ \ 0.68`, verify: "0.84, 0.68",
     technique: "take away the one row in which it's false",
     solution: (
-      <>
-        <MathBlock>{r`1 - 0.2 \cdot 0.8 = 0.84, \qquad 0.2 \cdot 0.2 + 0.8 \cdot 0.8 = 0.68.`}</MathBlock>
-        <p><strong>Check:</strong> don&rsquo;t mix up the first with <M>{r`P(Q \mid P) = 0.2`}</M>. The arrow is mostly true because P is mostly false.</p>
-      </>
+      <Solve
+        idea={<>Each row of the truth table has a chance: multiply 0.2 for a true letter and 0.8 for a false one. The chance of a formula is the sum over the rows in which it’s true. If it fails in only one row, take that away from 1.</>}
+        steps={[
+          { do: <><Fo>{"P -> Q"}</Fo> fails only for P true and Q false.</>, math: r`1 - 0.2 \cdot 0.8 = 0.84` },
+          { do: <><Fo>{"P <-> Q"}</Fo> holds if both are true or both false.</>, math: r`0.2 \cdot 0.2 + 0.8 \cdot 0.8 = 0.04 + 0.64 = 0.68` },
+        ]}
+        check={<>Don’t mix up the first with <M>{r`P(Q \mid P)`}</M>, which is 0.2 here. The arrow is mostly true because P is mostly <strong>false</strong>, and then nothing is promised.</>}
+      />
     ),
   },
   {
@@ -294,11 +396,17 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<>breadth-first search</>, <>greedy search with an admissible <M>h</M></>, <>iterative deepening</>, <>A* with <M>{r`h = 0`}</M> everywhere</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A and C go through the graph depth by depth. D is uniform cost search, and with equal costs that&rsquo;s depth by depth again.</p>
-        <p><strong>B</strong> only looks at the guess, and forgets how far it has come. An admissible guess doesn&rsquo;t change that.</p>
-        <p><strong>Check:</strong> if the steps had different costs, A and C would only promise the fewest steps, and D still the lowest cost.</p>
-      </>
+      <Solve
+        idea={<>“Shortest” means fewest steps, since each costs 1. Ask for each search in which order it takes the states. If it finishes everything nearer before it goes further, it’s safe.</>}
+        choices={[
+          <>Breadth-first search takes all states that are one step away, then those with two steps, and so on. So the first time it meets the goal, it has come by a shortest way.</>,
+          <>It only looks at the guess, and forgets how far it has come. A good guess doesn’t change that.</>,
+          <>Each round searches one level deeper, and the earlier rounds have shown that nothing is nearer.</>,
+          <>That’s uniform cost search. With equal costs it goes level by level as well.</>,
+        ]}
+        right="A, C, D"
+        check={<>If the steps had different costs, A and C would only promise the fewest steps. D would still promise the lowest cost. So D is the strongest of the three.</>}
+      />
     ),
   },
   {
@@ -309,10 +417,14 @@ export const MIXED_SEARCH: Problem[] = [
     </>,
     answer: r`0.5,\ \ \tfrac37`, verify: "0.5, 3/7",
     solution: (
-      <>
-        <MathBlock>{r`\frac{2 \cdot 0.75}{2 \cdot 0.75 + 6 \cdot 0.25} = \frac{1.5}{3} = 0.5, \qquad \frac{0.2 \cdot 0.75}{0.2 \cdot 0.75 + 0.8 \cdot 0.25} = \frac{0.15}{0.35} = \frac37.`}</MathBlock>
-        <p><strong>Check:</strong> on average, 1.6 of 8 draws have X. With 2, the estimate had to come out a little high.</p>
-      </>
+      <Solve
+        idea={<>Likelihood weighting: only X is drawn, and each draw weighs as much as the chance of E with that X. The estimate is the weight with X, divided by all the weight. The exact answer uses the same formula with the true shares of X in place of the counts.</>}
+        steps={[
+          { do: <>The draws: 2 with yes, 6 with no.</>, math: r`\frac{2 \cdot 0.75}{2 \cdot 0.75 + 6 \cdot 0.25} = \frac{1.5}{3} = 0.5` },
+          { do: <>For the exact chance, multiply the share of X by its table entry, and divide by the sum.</>, math: r`\frac{0.2 \cdot 0.75}{0.2 \cdot 0.75 + 0.8 \cdot 0.25} = \frac{0.15}{0.35} = \frac37` },
+        ]}
+        check={<><M>{r`\frac37 \approx 0.43`}</M>. On average 1.6 of 8 draws have X. Here it was 2, so the estimate had to come out a little high.</>}
+      />
     ),
   },
   {
@@ -320,10 +432,14 @@ export const MIXED_SEARCH: Problem[] = [
     statement: <>Every position has 3 moves, and the game ends after 4 moves. How many ends does minimax look at? And how many does alpha-beta look at if the best move always comes first?</>,
     answer: r`81,\ \ 17`, verify: "81, 17",
     solution: (
-      <>
-        <MathBlock>{r`3^4 = 81, \qquad 3^2 + 3^2 - 1 = 17.`}</MathBlock>
-        <p><strong>Check:</strong> with the same 81 looks, alpha-beta could go almost twice as deep: <M>{r`3^4 + 3^4 - 1 = 161`}</M> ends for depth 8.</p>
-      </>
+      <Solve
+        idea={<>Minimax looks at all ends. Alpha-beta with the best order needs two proofs: one that MAX can get the value, one that MIN can hold it. Each needs one move at its own levels and all moves at the other’s.</>}
+        steps={[
+          { do: <>Minimax looks at every end: 3 choices on each of 4 levels.</>, math: r`3^4 = 81` },
+          { do: <>The two proofs have 9 ends each, and share one.</>, math: r`3^2 + 3^2 - 1 = 17` },
+        ]}
+        check={<>With the same 81 looks alpha-beta gets almost twice as deep: for depth 7 it needs <M>{r`3^4 + 3^3 - 1 = 107`}</M> ends and for depth 6 it needs <M>{r`27 + 27 - 1 = 53`}</M>. So depth 6 is safe, against 4.</>}
+      />
     ),
   },
   {
@@ -332,11 +448,20 @@ export const MIXED_SEARCH: Problem[] = [
     options: opts(<>0</>, <>14</>, <>20</>, <>21</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>What&rsquo;s still to come costs exactly <M>{r`20 - g`}</M>, and <M>h</M> never guesses more. So <M>{r`f \le 20`}</M>. Everything from 0 to 20 is possible: with <M>{r`h = 0`}</M> at the start, f is 0.</p>
-        <p><strong>D</strong> would mean that <M>h</M> guesses too much.</p>
-        <p><strong>Check:</strong> that&rsquo;s the core of why A* works. As long as the goal hasn&rsquo;t been taken, some state with <M>{r`f \le 20`}</M> is waiting. So a way that costs more is never taken first.</p>
-      </>
+      <Solve
+        idea={<>The state lies <strong>on</strong> the cheapest way. So what’s still to come costs exactly <M>{r`20 - g`}</M>. An admissible guess is at most that. Add <M>{r`g`}</M> on both sides.</>}
+        steps={[
+          { do: <>An admissible guess is at most the true rest, and that’s <M>{r`20 - g`}</M>. Add <M>{r`g`}</M> on both sides.</>, math: r`h \le 20 - g \quad\Rightarrow\quad f = g + h \le 20` },
+        ]}
+        choices={[
+          <>At the start <M>{r`g = 0`}</M>, and <M>{r`h = 0`}</M> is an admissible guess. So <M>{r`f = 0 + 0 = 0`}</M> is possible.</>,
+          <>Take a state with <M>{r`g = 4`}</M> and <M>{r`h = 10`}</M>. The true rest is <M>{r`20 - 4 = 16`}</M>, so the guess 10 isn’t too high. And <M>{r`f = 4 + 10 = 14`}</M>.</>,
+          <>If the guess is exactly right, <M>{r`h = 20 - g`}</M>, and then <M>{r`f = g + h = 20`}</M>. An admissible guess may be exact, so 20 is possible.</>,
+          <><M>{r`f = 21`}</M> would mean <M>{r`h = 21 - g`}</M>. But the true rest is only <M>{r`20 - g`}</M>, so the guess would be too high. An admissible one never is.</>,
+        ]}
+        right="A, B, C"
+        check={<>That’s the core of why A* works. As long as the goal hasn’t been taken, some state with <M>{r`f \le 20`}</M> is waiting. So a way that costs more is never taken first.</>}
+      />
     ),
   },
 ];

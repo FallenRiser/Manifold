@@ -134,13 +134,17 @@ for (let v = 10; v <= 85; v += 5) { const m = lab("NuSvrLab", { 0: true, 1: v / 
       const flat = g.AMOUNTS.map(([a, b]) => g.mix(v, a, b, u)).filter((q) => Math.hypot(eye(q)[0] - x0, eye(q)[1] - y0) > 25);
       yes(`normal: ${k} seen along the plane at ${t} is at 90 degrees on the screen`, flat.length > 50 && flat.every((q) => Math.abs(Math.cos(way(q) - way(m))) < 0.02));
     }
-    // every name stays clear of the others, all the way round
-    let worst = 99;
-    for (let t = 0; t < 360; t += 5) for (const tilt of [5, 20, 45]) for (const [a, b] of [[1, 1], [-1, 1], [0, 0], [1, -0.5], [0.5, 1]]) {
-      const names = g.placeNames(g.eyeOf(t, tilt).see, v, g.mix(v, a, b, u), u, m);
-      names.forEach(([, p], i) => names.slice(i + 1).forEach(([, q]) => { worst = Math.min(worst, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+  }
+  // every name stays clear of the others, all the way round, for every mix of amounts
+  const cases = [...Object.entries(g.PLANES).map(([k, [u, v, m]]) => [`normal ${k}`, u, v, m, [-1, -0.5, 0, 0.25, 1]]), ...["own", "inside"].map((k) => [k, g.U, g.VS[k], undefined, [-1.5, -1, -0.25, 0, 0.5, 1, 1.5]])];
+  for (const [k, u, v, m, amounts] of cases) {
+    let worst = 99, where = "";
+    for (let t = 0; t < 360; t += 15) for (const tilt of [5, 20, 45]) for (const a of amounts) for (const b of amounts) {
+      const keep = [g.mix(v, a, b, u), u, v, g.mix(v, a, 0, u), g.mix(v, 0, b, u), ...(m ? [m] : [])];
+      const names = g.placeNames(g.eyeOf(t, tilt).see, g.toName(a, b, u, v, m), keep);
+      names.forEach(([p, x], i) => names.slice(i + 1).forEach(([q, y]) => { const [w, h] = g.roomOf(p), [e, f] = g.roomOf(q), gap = Math.max(Math.abs(x[0] - y[0]) - w - e, Math.abs(x[1] - y[1]) - h - f); if (gap < worst) { worst = gap; where = `${p} and ${q} at ${t}, ${tilt}, ${a}, ${b}`; } }));
     }
-    yes(`normal: ${k} names at least 15 apart (${worst.toFixed(1)})`, worst >= 15);
+    yes(`names clear for ${k} (${worst.toFixed(1)}: ${where})`, worst >= 0);
   }
   shows("SpanPlaneLab", {}, "1·1 + 1·1 - 1·2 = 0, so the angle is 90°", { normal: true }); }
 

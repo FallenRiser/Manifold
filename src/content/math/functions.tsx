@@ -1,4 +1,6 @@
-import { M, MathBlock } from "@/components/Math";
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
@@ -11,10 +13,14 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>What is the smallest number you may put into <M>{r`\dfrac{\sqrt{x - 2}}{x - 5}`}</M>, and which larger number is forbidden?</>,
     answer: r`2,\ \ 5`, verify: "2, 5",
     solution: (
-      <>
-        <p>The root needs <M>{r`x \ge 2`}</M>, and the fraction line needs <M>{r`x \ne 5`}</M>.</p>
-        <p><strong>Check:</strong> at 2 the value is <M>{r`0/(-3) = 0`}</M>, which is fine. Zero on top is no problem.</p>
-      </>
+      <Solve
+        idea={<>The <strong>domain</strong> is the set of numbers you may put in. Two things are forbidden with real numbers: a negative number under a square root, and a 0 below a fraction line. So write down both conditions.</>}
+        steps={[
+          { do: <>Under the root there must be 0 or more.</>, math: r`x - 2 \ge 0 \quad\Rightarrow\quad x \ge 2`, why: <>So the smallest allowed number is 2.</> },
+          { do: <>The bottom must not be 0.</>, math: r`x - 5 \ne 0 \quad\Rightarrow\quad x \ne 5`, why: <>5 is larger than 2, so it’s the forbidden number inside the allowed range.</> },
+        ]}
+        check={<>Try 2 itself: <M>{r`\tfrac{\sqrt 0}{2 - 5} = \tfrac{0}{-3} = 0`}</M>. That’s fine: a 0 on top is no problem, only below. And at 1 you’d need <M>{r`\sqrt{-1}`}</M>.</>}
+      />
     ),
   },
   {
@@ -22,10 +28,16 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <><M>{r`f(x) = x^2 + 1`}</M> and <M>{r`g(x) = 2x - 3`}</M>. Find <M>{r`f(g(2))`}</M> and <M>{r`g(f(2))`}</M>.</>,
     answer: r`2,\ \ 7`, verify: "2, 7",
     solution: (
-      <>
-        <MathBlock>{r`g(2) = 1, \; f(1) = 2, \qquad f(2) = 5, \; g(5) = 7.`}</MathBlock>
-        <p><strong>Check:</strong> the inner function always goes first, and the two orders give different results.</p>
-      </>
+      <Solve
+        idea={<><M>{r`f(g(2))`}</M> is read <strong>from the inside out</strong>: first <M>{r`g`}</M> works on 2, and then <M>{r`f`}</M> works on the result. In <M>{r`g(f(2))`}</M> it’s the other way round. The order usually changes the result.</>}
+        steps={[
+          { do: <><M>{r`f(g(2))`}</M>: first the inside.</>, math: r`g(2) = 2 \cdot 2 - 3 = 1` },
+          { do: <>Then put that 1 into <M>{r`f`}</M>.</>, math: r`f(1) = 1^2 + 1 = 2` },
+          { do: <><M>{r`g(f(2))`}</M>: first the inside.</>, math: r`f(2) = 2^2 + 1 = 5` },
+          { do: <>Then put that 5 into <M>{r`g`}</M>.</>, math: r`g(5) = 2 \cdot 5 - 3 = 7` },
+        ]}
+        check={<>Write the formulas out: <M>{r`f(g(x)) = (2x - 3)^2 + 1`}</M> is <M>{r`1 + 1 = 2`}</M> at 2. <M>{r`g(f(x)) = 2(x^2 + 1) - 3 = 2x^2 - 1`}</M> is <M>{r`8 - 1 = 7`}</M>. Two different functions.</>}
+      />
     ),
   },
   {
@@ -34,11 +46,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     options: opts(<M>{r`x^3 - x`}</M>, <M>{r`x^2\sin x`}</M>, <M>{r`|x|`}</M>, <><M>{r`\ln\dfrac{1 + x}{1 - x}`}</M> on <M>{r`(-1, 1)`}</M></>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: only odd powers. B: even times odd. D: putting in <M>{r`-x`}</M> turns the fraction upside down, and <M>{r`\ln(1/u) = -\ln u`}</M>.</p>
-        <p><strong>C is even:</strong> a distance doesn&rsquo;t care about direction.</p>
-        <p><strong>Check:</strong> an odd function that&rsquo;s defined at 0 must be 0 there. All three are.</p>
-      </>
+      <Solve
+        idea={<><strong>Odd</strong> means <M>{r`f(-x) = -f(x)`}</M>: turn the sign of the input, and the sign of the output turns too. <strong>Even</strong> means <M>{r`f(-x) = f(x)`}</M>: nothing changes. Odd powers and the sine are odd. For products count like with signs: even times odd is odd, odd times odd is even.</>}
+        choices={[
+          <>Put in <M>{r`-x`}</M>: <M>{r`(-x)^3 - (-x) = -x^3 + x = -(x^3 - x)`}</M>. The whole function gets a minus, so it’s odd.</>,
+          <><M>{r`x^2`}</M> is even and <M>{r`\sin x`}</M> is odd. Even times odd is odd: <M>{r`(-x)^2\sin(-x) = -x^2\sin x`}</M>.</>,
+          <>Put in <M>{r`-x`}</M>: <M>{r`|-x| = |x|`}</M>. Nothing changes, so the function is even.</>,
+          <>Putting in <M>{r`-x`}</M> gives <M>{r`\ln\tfrac{1 - x}{1 + x}`}</M>, the fraction upside down. And <M>{r`\ln\tfrac1u = -\ln u`}</M>. So the sign turns: odd.</>,
+        ]}
+        right="A, B, D"
+        check={<>An odd function that’s defined at 0 must be 0 there, because <M>{r`f(0) = -f(0)`}</M>. A: <M>{r`0 - 0 = 0`}</M>. B: 0. D: <M>{r`\ln 1 = 0`}</M>. All fit. And try D at <M>{r`x = 0.5`}</M>: <M>{r`\ln 3`}</M>. At <M>{r`-0.5`}</M>: <M>{r`\ln\tfrac13 = -\ln 3`}</M>.</>}
+      />
     ),
   },
   {
@@ -46,10 +64,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>Find <M>{r`\lfloor 2.7 \rfloor + \lfloor -2.7 \rfloor`}</M>. For how many whole numbers <M>x</M> is <M>{r`\lfloor x/3 \rfloor = 4`}</M>?</>,
     answer: r`-1,\ \ 3`, verify: "-1, 3",
     solution: (
-      <>
-        <p><M>{r`2 + (-3) = -1`}</M>. And <M>{r`4 \le x/3 < 5`}</M> means <M>{r`12 \le x < 15`}</M>: 12, 13 and 14.</p>
-        <p><strong>Check:</strong> floor goes down, not towards zero. That&rsquo;s why −2.7 becomes −3.</p>
-      </>
+      <Solve
+        idea={<><M>{r`\lfloor u \rfloor`}</M>, the <strong>floor</strong>, is the largest whole number that isn’t above <M>{r`u`}</M>. On the number line: go down (to the left) to the next whole number. For negative numbers that’s not the same as cutting off the decimals.</>}
+        steps={[
+          { do: <>The floor goes down to the next whole number. 2.7 goes down to 2.</>, math: r`\lfloor 2.7 \rfloor = 2` },
+          { do: <><M>{r`-2.7`}</M> goes down to <M>{r`-3`}</M>, not to <M>{r`-2`}</M>, because <M>{r`-2`}</M> is above <M>{r`-2.7`}</M>.</>, math: r`\lfloor -2.7 \rfloor = -3` },
+          { do: <>Add them.</>, math: r`2 + (-3) = -1` },
+          { do: <><M>{r`\lfloor x/3 \rfloor = 4`}</M> means that <M>{r`x/3`}</M> is at least 4 and still below 5.</>, math: r`4 \le \frac x3 < 5 \quad\Rightarrow\quad 12 \le x < 15` },
+          { do: <>List the whole numbers.</>, math: r`12, 13, 14 \quad\Rightarrow\quad 3 \text{ numbers}` },
+        ]}
+        check={<><M>{r`12/3 = 4`}</M>, <M>{r`13/3 = 4.33`}</M> and <M>{r`14/3 = 4.67`}</M> all go down to 4. <M>{r`15/3 = 5`}</M> doesn’t, and <M>{r`11/3 = 3.67`}</M> goes down to 3.</>}
+      />
     ),
   },
   {
@@ -57,11 +82,16 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>Solve <M>{r`|2x - 3| = 7`}</M> (smaller solution first). What is the smallest value of <M>{r`|x - 3| + |x - 7|`}</M>?</>,
     answer: r`-2,\ \ 5,\ \ 4`, verify: "-2, 5, 4",
     solution: (
-      <>
-        <p><M>{r`2x - 3 = \pm7`}</M> gives 5 and −2.</p>
-        <p>The sum is the distance from <M>x</M> to 3 plus the distance to 7. Anywhere between them it&rsquo;s exactly 4, and outside it&rsquo;s more.</p>
-        <p><strong>Check:</strong> at <M>{r`x = 3`}</M> it&rsquo;s <M>{r`0 + 4`}</M>, and at 8 it&rsquo;s <M>{r`5 + 1`}</M>.</p>
-      </>
+      <Solve
+        idea={<><M>{r`|u|`}</M> is the size of <M>{r`u`}</M> without its sign. So <M>{r`|u| = 7`}</M> has two solutions, <M>{r`u = 7`}</M> and <M>{r`u = -7`}</M>. And <M>{r`|x - 3|`}</M> can be read as a <strong>distance</strong>: how far <M>{r`x`}</M> is from 3 on the number line.</>}
+        steps={[
+          { do: <>The first equation splits into two.</>, math: r`2x - 3 = 7 \Rightarrow x = 5, \qquad 2x - 3 = -7 \Rightarrow x = -2` },
+          { do: <>The smaller one first.</>, math: r`-2, \quad 5` },
+          { do: <>The sum <M>{r`|x - 3| + |x - 7|`}</M> is the way from <M>{r`x`}</M> to 3 plus the way from <M>{r`x`}</M> to 7. If <M>{r`x`}</M> stands between them, the two ways together are exactly the distance from 3 to 7.</>, math: r`7 - 3 = 4` },
+          { do: <>If <M>{r`x`}</M> stands outside, you walk a piece twice, so it’s more. The smallest value is 4.</> },
+        ]}
+        check={<>Test a few: at <M>{r`x = 3`}</M> it’s <M>{r`0 + 4 = 4`}</M>, at 5 it’s <M>{r`2 + 2 = 4`}</M>, at 8 it’s <M>{r`5 + 1 = 6`}</M>. And the first equation: <M>{r`|10 - 3| = 7`}</M> and <M>{r`|-4 - 3| = 7`}</M>.</>}
+      />
     ),
   },
   {
@@ -69,10 +99,14 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <><M>{r`f(x) = x^3 + x + 1`}</M>. Find <M>{r`f^{-1}(11)`}</M> and <M>{r`f^{-1}(1)`}</M>.</>,
     answer: r`2,\ \ 0`, verify: "2, 0",
     solution: (
-      <>
-        <p>No formula is needed. Which <M>x</M> gives 11? <M>{r`8 + 2 + 1 = 11`}</M>, so 2. And <M>{r`f(0) = 1`}</M>.</p>
-        <p><strong>Check:</strong> <M>f</M> only rises, so each value comes from just one <M>x</M>, and there&rsquo;s nothing more to find.</p>
-      </>
+      <Solve
+        idea={<>The inverse answers the question backwards: <M>{r`f^{-1}(11)`}</M> is the <M>{r`x`}</M> for which <M>{r`f(x) = 11`}</M>. You don’t need a formula for the inverse. Try small whole numbers.</>}
+        steps={[
+          { do: <>Look for an <M>{r`x`}</M> with <M>{r`x^3 + x + 1 = 11`}</M>.</>, math: r`f(1) = 3, \qquad f(2) = 8 + 2 + 1 = 11`, why: <>So <M>{r`f^{-1}(11) = 2`}</M>.</> },
+          { do: <>Look for an <M>{r`x`}</M> with <M>{r`x^3 + x + 1 = 1`}</M>.</>, math: r`f(0) = 0 + 0 + 1 = 1`, why: <>So <M>{r`f^{-1}(1) = 0`}</M>.</> },
+        ]}
+        check={<>Could there be a second <M>{r`x`}</M> with the same value? No: <M>{r`x^3`}</M> and <M>{r`x`}</M> both rise, so <M>{r`f`}</M> only rises, and each height is passed exactly once. That’s also why the inverse exists. And don’t confuse it with <M>{r`\tfrac{1}{f(11)}`}</M>.</>}
+      />
     ),
   },
   {
@@ -80,11 +114,16 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>Find the period of <M>{r`\sin 3x`}</M> and of <M>{r`\sin 2x + \cos 3x`}</M>, to four decimal places.</>,
     answer: r`2.0944,\ \ 6.2832`, verify: "2.0944, 6.2832",
     solution: (
-      <>
-        <p><M>{r`2\pi/3 = 2.0944`}</M>. In the sum, the parts repeat after <M>{r`\pi`}</M> and after <M>{r`2\pi/3`}</M>. The first length that holds a whole number of both is{" "}
-          <M>{r`2\pi = 2 \cdot \pi = 3 \cdot \tfrac{2\pi}3`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`\pi`}</M> alone isn&rsquo;t enough, because <M>{r`\cos 3x`}</M> turns into its opposite there.</p>
-      </>
+      <Solve
+        idea={<>The <strong>period</strong> is the shortest step after which everything repeats. <M>{r`\sin x`}</M> repeats after <M>{r`2\pi`}</M>. In <M>{r`\sin 3x`}</M> everything runs 3 times as fast, so it repeats after a third of that. A sum repeats when <strong>both</strong> parts are back at their start at the same time.</>}
+        steps={[
+          { do: <><M>{r`\sin 3x`}</M> runs three times as fast. So its period is a third of <M>{r`2\pi`}</M>.</>, math: r`\frac{2\pi}{3} \approx 2.0944` },
+          { do: <>In the sum, <M>{r`\sin 2x`}</M> repeats after</>, math: r`\frac{2\pi}{2} = \pi` },
+          { do: <>and <M>{r`\cos 3x`}</M> after <M>{r`\tfrac{2\pi}{3}`}</M>. Look for the shortest length that holds a whole number of both.</>, math: r`2 \cdot \pi = 2\pi, \qquad 3 \cdot \frac{2\pi}{3} = 2\pi` },
+          { do: <>So the sum repeats after</>, math: r`2\pi \approx 6.2832` },
+        ]}
+        check={<>Would <M>{r`\pi`}</M> be enough? <M>{r`\sin 2x`}</M> is back by then. But <M>{r`\cos 3(x + \pi) = \cos(3x + 3\pi) = -\cos 3x`}</M>. It has turned into its opposite, so no.</>}
+      />
     ),
   },
   {
@@ -93,11 +132,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     options: opts(<M>{r`1.01^x`}</M>, <M>{r`x^2\ln x`}</M>, <M>{r`100x^2`}</M>, <M>{r`x^{2.1}`}</M>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Divide by <M>{r`x^2`}</M>. A is an exponential over a power, B leaves <M>{r`\ln x`}</M>, and D leaves <M>{r`x^{0.1}`}</M>. All three grow without limit.</p>
-        <p><strong>C</strong> leaves 100 for ever. A constant factor isn&rsquo;t faster growth.</p>
-        <p><strong>Check:</strong> A is behind for a long time. At <M>{r`x = 1000`}</M> it&rsquo;s about 21,000 against a million.</p>
-      </>
+      <Solve
+        idea={<>To compare growth, divide by <M>{r`x^2`}</M> and look at what’s left. If that grows without limit, the function is faster. If it settles on a number, both grow at the same speed. The order to remember: logarithms, then powers, then exponentials.</>}
+        choices={[
+          <>An exponential with a base above 1 beats every power, even with 1.01. The ratio goes to infinity.</>,
+          <>The ratio is <M>{r`\ln x`}</M>. That grows slowly, but without limit.</>,
+          <>The ratio is 100 for ever. A constant factor doesn’t make the growth faster.</>,
+          <>Divide it by <M>{r`x^2`}</M>, and <M>{r`x^{0.1}`}</M> is left. That grows very slowly, but without any limit. So in the end <M>{r`x^{2.1}`}</M> wins.</>,
+        ]}
+        right="A, B, D"
+        check={<>Be patient with A. At <M>{r`x = 1000`}</M>, <M>{r`1.01^x`}</M> is about 21,000 while <M>{r`x^2`}</M> is a million, so it’s still far behind. At <M>{r`x = 2000`}</M> it’s about 440 million against 4 million. “In the long run” can take a while.</>}
+      />
     ),
   },
   {
@@ -105,11 +150,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>Solve <M>{r`4^x - 6 \cdot 2^x + 8 = 0`}</M>, smaller solution first. Then solve <M>{r`\log_2 x + \log_2(x - 2) = 3`}</M>.</>,
     answer: r`1,\ \ 2,\ \ 4`, verify: "1, 2, 4",
     solution: (
-      <>
-        <p>With <M>{r`u = 2^x`}</M> the first is <M>{r`u^2 - 6u + 8 = (u-2)(u-4)`}</M>, so <M>{r`2^x = 2`}</M> or 4.</p>
-        <p>The second says <M>{r`x(x - 2) = 8`}</M>, so <M>{r`x = 4`}</M> or −2. Only 4 may go into the logs.</p>
-        <p><strong>Check:</strong> <M>{r`\log_2 4 + \log_2 2 = 2 + 1`}</M>. Always test solutions of log equations against the domain.</p>
-      </>
+      <Solve
+        idea={<>Look for a hidden quadratic equation. <M>{r`4^x = (2^2)^x = (2^x)^2`}</M>, so with <M>{r`u = 2^x`}</M> the first is an ordinary one. For the second, put the two logarithms together: a sum of logs is the log of the product. At the end test the solutions, because a logarithm only takes positive numbers.</>}
+        steps={[
+          { do: <>Put <M>{r`u = 2^x`}</M> into the first equation.</>, math: r`u^2 - 6u + 8 = (u - 2)(u - 4) = 0 \quad\Rightarrow\quad u = 2 \text{ or } u = 4` },
+          { do: <>Both solutions for <M>{r`u`}</M> are positive. Go back from <M>{r`u = 2^x`}</M> to <M>{r`x`}</M>.</>, math: r`2^x = 2 \Rightarrow x = 1, \qquad 2^x = 4 \Rightarrow x = 2` },
+          { do: <>Put the logs of the second one together.</>, math: r`\log_2\big(x(x - 2)\big) = 3 \quad\Rightarrow\quad x(x - 2) = 2^3 = 8` },
+          { do: <>Solve <M>{r`x^2 - 2x - 8 = 0`}</M>. Product <M>{r`-8`}</M> and sum 2:</>, math: r`(x - 4)(x + 2) = 0 \quad\Rightarrow\quad x = 4 \text{ or } x = -2` },
+          { do: <><M>{r`-2`}</M> can’t go into <M>{r`\log_2 x`}</M>. Only 4 is left.</>, math: r`x = 4` },
+        ]}
+        check={<>First: <M>{r`4^1 - 6 \cdot 2 + 8 = 0`}</M> and <M>{r`4^2 - 6 \cdot 4 + 8 = 0`}</M>. Second: <M>{r`\log_2 4 + \log_2 2 = 2 + 1 = 3`}</M>.</>}
+      />
     ),
   },
   {
@@ -117,11 +168,15 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     statement: <>Find the smallest and the largest value of <M>{r`\dfrac{x}{x^2 + 1}`}</M>.</>,
     answer: r`-\tfrac12,\ \ \tfrac12`, verify: "-1/2, 1/2",
     solution: (
-      <>
-        <p>Which <M>y</M> have a solution? <M>{r`yx^2 - x + y = 0`}</M> needs <M>{r`1 - 4y^2 \ge 0`}</M>, so <M>{r`-\tfrac12 \le y \le \tfrac12`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`x = 1`}</M> gives <M>{r`\tfrac12`}</M> and <M>{r`x = -1`}</M> gives <M>{r`-\tfrac12`}</M>. The function is odd, so the range had to be
-          symmetric.</p>
-      </>
+      <Solve
+        idea={<>Turn the question round: for which heights <M>{r`y`}</M> is there an <M>{r`x`}</M> with <M>{r`\tfrac{x}{x^2 + 1} = y`}</M>? That gives a quadratic equation for <M>{r`x`}</M> with <M>{r`y`}</M> in it. It has a real solution only if the number under the root isn’t negative. The <M>{r`y`}</M> that pass this test are exactly the values the function takes.</>}
+        steps={[
+          { do: <>Multiply by <M>{r`x^2 + 1`}</M> and bring everything to one side.</>, math: r`yx^2 - x + y = 0` },
+          { do: <>The number under the root is <M>{r`b^2 - 4ac`}</M>, with <M>{r`a = y`}</M>, <M>{r`b = -1`}</M>, <M>{r`c = y`}</M>.</>, math: r`1 - 4y^2 \ge 0` },
+          { do: <>The number under the root is <M>{r`1 - 4y^2`}</M>, and it may not be negative.</>, math: r`y^2 \le \frac14 \quad\Rightarrow\quad -\frac12 \le y \le \frac12` },
+        ]}
+        check={<>Both ends are reached: at <M>{r`x = 1`}</M> it’s <M>{r`\tfrac12`}</M> and at <M>{r`x = -1`}</M> it’s <M>{r`-\tfrac12`}</M>. Around it: at 2 it’s <M>{r`\tfrac25`}</M> and at 0.5 it’s <M>{r`0.4`}</M>, both smaller. The function is odd, so the range had to be symmetric.</>}
+      />
     ),
   },
   {
@@ -130,11 +185,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     options: opts(<M>{r`x^3 + x`}</M>, <M>{r`x^2`}</M>, <M>{r`e^{-x}`}</M>, <M>{r`x + \sin x`}</M>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A only rises and C only falls. D has slope <M>{r`1 + \cos x \ge 0`}</M>, which is 0 only at separate points, so it never goes back down.</p>
-        <p><strong>B</strong> gives 9 for 3 and for −3.</p>
-        <p><strong>Check D:</strong> between any two different points the slope is positive almost everywhere. So the values can&rsquo;t be equal.</p>
-      </>
+      <Solve
+        idea={<><strong>One to one</strong> means: different inputs always give different outputs. In a picture, no horizontal line meets the graph twice. A function that only rises, or only falls, has this property for sure. To rule one out, find two inputs with the same output.</>}
+        choices={[
+          <>Both <M>{r`x^3`}</M> and <M>{r`x`}</M> only rise from left to right, so their sum does too. A function that only rises never takes a value twice.</>,
+          <><M>{r`3^2 = 9`}</M> and <M>{r`(-3)^2 = 9`}</M>. Two inputs with the same output.</>,
+          <><M>{r`e^{-x}`}</M> falls all the way from left to right. A function that only falls never comes back to a height it has already had. So no value is taken twice.</>,
+          <>The slope is <M>{r`1 + \cos x`}</M>, and it’s never negative. It’s 0 only at single points (<M>{r`x = \pi`}</M>, <M>{r`3\pi`}</M>, and so on), where the graph is flat for a moment and rises again. It never comes back to an old height.</>,
+        ]}
+        right="A, C, D"
+        check={<>For D try the neighbourhood of a flat point: at 3 it’s <M>{r`3 + 0.1411 = 3.1411`}</M>, at <M>{r`\pi`}</M> it’s <M>{r`3.1416`}</M> and at 3.3 it’s <M>{r`3.3 - 0.1577 = 3.1423`}</M>. Slow, but always rising.</>}
+      />
     ),
   },
   {
@@ -143,12 +204,17 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     options: opts(<>The graph of <M>{r`f^{-1}`}</M> is the graph of <M>f</M> mirrored in the line <M>{r`y = x`}</M>.</>, <M>{r`f^{-1}(x) = \tfrac1{f(x)}`}</M>, <>If <M>f</M> is increasing, so is <M>{r`f^{-1}`}</M>.</>, <M>{r`(f \circ g)^{-1} = f^{-1} \circ g^{-1}`}</M>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: the pair <M>{r`(a, b)`}</M> becomes <M>{r`(b, a)`}</M>. C: larger outputs came from larger inputs.</p>
-        <p><strong>B</strong> mixes up two uses of −1. <strong>D</strong> has the wrong order: the last thing done must be undone first.</p>
-        <p><strong>Check D:</strong> <M>{r`f(x) = 2x`}</M>, <M>{r`g(x) = x + 1`}</M>. Then <M>{r`f(g(x)) = 2x + 2`}</M> has inverse <M>{r`\tfrac x2 - 1`}</M>, not{" "}
-          <M>{r`\tfrac{x - 1}2`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The inverse undoes the function: if <M>{r`f`}</M> takes <M>{r`a`}</M> to <M>{r`b`}</M>, then <M>{r`f^{-1}`}</M> takes <M>{r`b`}</M> back to <M>{r`a`}</M>. So every pair <M>{r`(a, b)`}</M> becomes <M>{r`(b, a)`}</M>. And the <M>{r`-1`}</M> in <M>{r`f^{-1}`}</M> isn’t an exponent. To undo two steps, undo the <strong>last</strong> one first.</>}
+        choices={[
+          <>The pair <M>{r`(a, b)`}</M> becomes <M>{r`(b, a)`}</M>. In a picture that’s the mirror image in the line <M>{r`y = x`}</M>.</>,
+          <>That confuses two meanings of <M>{r`-1`}</M>. For <M>{r`f(x) = 2x`}</M> the inverse is <M>{r`\tfrac x2`}</M>, while <M>{r`\tfrac{1}{f(x)} = \tfrac{1}{2x}`}</M>.</>,
+          <>If <M>{r`f`}</M> rises, larger outputs came from larger inputs. So the inverse rises as well.</>,
+          <>The order is wrong. In <M>{r`f \circ g`}</M> first <M>{r`g`}</M> works and then <M>{r`f`}</M>. So <M>{r`f`}</M> has to be undone first: <M>{r`(f \circ g)^{-1} = g^{-1} \circ f^{-1}`}</M>.</>,
+        ]}
+        right="A, C"
+        check={<>Test D with <M>{r`f(x) = 2x`}</M> and <M>{r`g(x) = x + 1`}</M>. <M>{r`f(g(x)) = 2x + 2`}</M>, with the inverse <M>{r`\tfrac x2 - 1`}</M>. The wrong order gives <M>{r`f^{-1}(g^{-1}(x)) = \tfrac{x - 1}{2}`}</M>, and the right one <M>{r`g^{-1}(f^{-1}(x)) = \tfrac x2 - 1`}</M>.</>}
+      />
     ),
   },
   {
@@ -158,11 +224,15 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     answer: r`-1`, verify: "-1",
     technique: "use the equation twice, and get two equations for two unknowns",
     solution: (
-      <>
-        <MathBlock>{r`f(2) + 2f(\tfrac12) = 6, \qquad f(\tfrac12) + 2f(2) = \tfrac32.`}</MathBlock>
-        <p>Twice the second minus the first: <M>{r`3f(2) = 3 - 6`}</M>, so <M>{r`f(2) = -1`}</M>.</p>
-        <p><strong>Check:</strong> in general <M>{r`f(x) = \tfrac2x - x`}</M>, and <M>{r`f(\tfrac12) = \tfrac72`}</M>. Then <M>{r`-1 + 7 = 6`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The equation links the value at 2 with the value at <M>{r`\tfrac12`}</M>. If you put in <M>{r`x = 2`}</M>, you get one equation with two unknowns. Put in <M>{r`x = \tfrac12`}</M> as well, and the same two unknowns appear again, because <M>{r`\tfrac{1}{1/2} = 2`}</M>. Two equations for two unknowns.</>}
+        steps={[
+          { do: <>Put in <M>{r`x = 2`}</M>, and then <M>{r`x = \tfrac12`}</M>. Call the unknowns <M>{r`p = f(2)`}</M> and <M>{r`q = f\left(\tfrac12\right)`}</M>.</>, math: r`\begin{cases}p + 2q = 6 & \quad(1)\\ q + 2p = \tfrac32 & \quad(2)\end{cases}` },
+          { do: <>Take 2 times (2) minus (1). The <M>{r`q`}</M> cancels.</>, math: r`4p - p = 3 - 6 \quad\Rightarrow\quad 3p = -3` },
+          { do: <><M>{r`p`}</M> was <M>{r`f(2)`}</M>. So</>, math: r`f(2) = p = -1` },
+        ]}
+        check={<>Find <M>{r`q`}</M> as well: from (1), <M>{r`q = \tfrac{6 + 1}{2} = \tfrac72`}</M>. Test (2): <M>{r`\tfrac72 + 2 \cdot (-1) = \tfrac32`}</M>. Both equations hold.</>}
+      />
     ),
   },
   {
@@ -172,11 +242,16 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     answer: r`3,\ \ 6`, verify: "3, 6",
     technique: "count changes of leader",
     solution: (
-      <>
-        <p>At <M>{r`x = -1`}</M> the square leads, 1 against <M>{r`\tfrac12`}</M>. At 0 the exponential does. At 3 the square leads again, 9 against 8. At 5 the exponential does, for good.
-          That makes three crossings. The positive ones are 2 and 4, as you can test: 6.</p>
-        <p><strong>Check:</strong> the negative one is near −0.767. On the left the square falls and the exponential rises, so they cross only once.</p>
-      </>
+      <Solve
+        idea={<>No formula solves <M>{r`2^x = x^2`}</M>. But you can count crossings: work out both sides at a few places, and look where the lead changes. Each change of the lead means that the graphs have crossed.</>}
+        steps={[
+          { do: <>Compare the two sides at some places, and watch where the larger one changes.</>, why: <><RowTable cols="x 2ˣ x²" rows="−1 1/2 1 | 0 1 0 | 1 2 1 | 3 8 9 | 5 32 25" /></> },
+          { do: <>From <M>{r`-1`}</M> to 0 the lead changes from the square to the exponential. From 1 to 3 it changes back. From 3 to 5 it changes again. After that the exponential stays ahead.</>, math: r`3 \text{ solutions}` },
+          { do: <>The positive ones lie between 1 and 3, and between 3 and 5. Try 2 and 4.</>, math: r`2^2 = 4 = 2^2, \qquad 2^4 = 16 = 4^2` },
+          { do: <>The two positive solutions are 2 and 4. Add them.</>, math: r`2 + 4 = 6` },
+        ]}
+        check={<>On the left of 0 there can be only one crossing: the square falls and the exponential rises as you walk to the right. It’s near <M>{r`-0.767`}</M>: <M>{r`2^{-0.767} = 0.588`}</M> and <M>{r`0.767^2 = 0.588`}</M>. That’s the solution people forget.</>}
+      />
     ),
   },
   {
@@ -186,11 +261,16 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     answer: r`625`, verify: "625",
     technique: "group by value instead of by position",
     solution: (
-      <>
-        <p><M>m</M> appears <M>{r`2m + 1`}</M> times, for <M>m</M> from 1 to 9, and 10 appears once:</p>
-        <MathBlock>{r`\sum_{m=1}^{9} m(2m+1) + 10 = 2(285) + 45 + 10 = 625.`}</MathBlock>
-        <p><strong>Check:</strong> the average is 6.25, close to the average of <M>{r`\sqrt x`}</M>, about 6.7, minus half a step.</p>
-      </>
+      <Solve
+        idea={<>The floor of the root stays the same for a long stretch. It’s 1 for 1, 2, 3. It’s 2 for 4 up to 8. It’s <M>{r`m`}</M> from <M>{r`m^2`}</M> up to just before <M>{r`(m + 1)^2`}</M>. So count how often each value appears, and add “value times how often”.</>}
+        steps={[
+          { do: <>How many numbers are there from <M>{r`m^2`}</M> up to <M>{r`(m + 1)^2 - 1`}</M>?</>, math: r`(m + 1)^2 - m^2 = 2m + 1` },
+          { do: <>So for <M>{r`m`}</M> from 1 to 9 each value appears <M>{r`2m + 1`}</M> times. The value 10 appears once, for the number 100.</>, math: r`\sum_{m=1}^{9} m(2m + 1) + 10 = 2\sum_{m=1}^{9} m^2 + \sum_{m=1}^{9} m + 10` },
+          { do: <>Use the formulas for the two sums.</>, math: r`\sum_{m=1}^{9} m^2 = \frac{9 \cdot 10 \cdot 19}{6} = 285, \qquad \sum_{m=1}^{9} m = \frac{9 \cdot 10}{2} = 45` },
+          { do: <>Put in 285 and 45, and add the 10 from <M>{r`\sqrt{100}`}</M>.</>, math: r`570 + 45 + 10 = 625` },
+        ]}
+        check={<>Do the numbers 1 to 8 by hand: <M>{r`1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 = 13`}</M>, and the formula says <M>{r`1 \cdot 3 + 2 \cdot 5 = 13`}</M>. For all 100 numbers, the average is 6.25. The average of <M>{r`\sqrt x`}</M> is about 6.7, and cutting off the decimals takes away about a half.</>}
+      />
     ),
   },
   {
@@ -200,12 +280,15 @@ export const FUNCTION_PROBLEMS: Problem[] = [
     answer: r`5,\ \ 20`, verify: "5, 20",
     technique: "pair the distances, and stand in the middle",
     solution: (
-      <>
-        <p><M>{r`|x - 1| + |x - 9|`}</M> is smallest anywhere between 1 and 9, with value 8. The other pairs give 6, 4 and 2. The point 5 lies in all of them, and there the last term{" "}
-          <M>{r`|x - 5|`}</M> is 0:</p>
-        <MathBlock>{r`8 + 6 + 4 + 2 = 20.`}</MathBlock>
-        <p><strong>Check:</strong> 5 is the median of the nine numbers. The median always makes the total distance smallest.</p>
-      </>
+      <Solve
+        idea={<>Read it as distances again: the sum of the ways from <M>{r`x`}</M> to nine houses at 1, 2, up to 9. Pair the outermost houses, 1 and 9. As long as <M>{r`x`}</M> stands between them, their two ways add up to 8. The same works for 2 and 8, 3 and 7, 4 and 6. So stand where you’re inside all pairs at once.</>}
+        steps={[
+          { do: <>The smallest values of the pairs are their distances.</>, math: r`9 - 1 = 8, \qquad 8 - 2 = 6, \qquad 7 - 3 = 4, \qquad 6 - 4 = 2` },
+          { do: <>To be inside all four pairs, <M>{r`x`}</M> must lie between 4 and 6. The house in the middle, 5, is left over. Its distance is 0 only at 5.</>, math: r`x = 5` },
+          { do: <>At <M>{r`x = 5`}</M> all four pairs are at their smallest, and the middle one gives 0. Add everything.</>, math: r`8 + 6 + 4 + 2 + 0 = 20` },
+        ]}
+        check={<>Directly at 5: <M>{r`4 + 3 + 2 + 1 + 0 + 1 + 2 + 3 + 4 = 20`}</M>. One step aside, at 6: <M>{r`5 + 4 + 3 + 2 + 1 + 0 + 1 + 2 + 3 = 21`}</M>. The number 5 is the <strong>median</strong> of the nine, and the median always makes the total distance smallest.</>}
+      />
     ),
   },
 ];

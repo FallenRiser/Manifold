@@ -1,3 +1,5 @@
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
 import { RowTable, Tables } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -18,10 +20,17 @@ export const KEY_PROBLEMS: Problem[] = [
     options: opts(<>A</>, <>B</>, <>C</>, <>D</>),
     verify: "A",
     solution: (
-      <>
-        <p>B repeats x, C repeats 7 and D repeats v. One repeat is enough to rule a column out.</p>
-        <p><strong>Check:</strong> A <em>could</em> be a key. Whether it is one depends on the rows still to come.</p>
-      </>
+      <Solve
+        idea={<>A <strong>key</strong> never repeats. So one repeated value is enough to rule a column out. Go through each column and look for a repeat. (Rows can rule a key out. They can never prove one.)</>}
+        choices={[
+          <>The values are 1, 2, 3 and 4. None comes twice, so these rows don’t speak against A as a key.</>,
+          <>The value x stands in row 1 and in row 3. So B doesn’t tell the two rows apart, and it can’t be a key.</>,
+          <>The value 7 stands in row 1 and in row 2. A key may never repeat, so C is out.</>,
+          <>The value v stands in row 2 and in row 4. So D is out as well.</>,
+        ]}
+        right="A"
+        check={<>A <strong>could</strong> be a key. Whether it is one depends on the rows still to come: if a second 1 may arrive tomorrow, it isn’t. That’s a decision about the meaning, not about the data.</>}
+      />
     ),
   },
   {
@@ -29,10 +38,14 @@ export const KEY_PROBLEMS: Problem[] = [
     statement: <>A table has 4 columns. How many superkeys does it have if one column is its only candidate key? If a pair of columns is its only candidate key?</>,
     answer: r`8,\ \ 4`, verify: "8, 4",
     solution: (
-      <>
-        <p>3 free columns give <code>2 × 2 × 2 = 8</code>, and 2 free columns give 4.</p>
-        <p><strong>Check:</strong> the smallest superkey is the key itself, with no free column added. It&rsquo;s counted too.</p>
-      </>
+      <Solve
+        idea={<>A <strong>superkey</strong> is any set of columns that contains a key. The columns of the key have to be in. All others are free: in or out. So count two choices for each free column.</>}
+        steps={[
+          { do: <>Key with 1 column: 3 are free.</>, math: r`2 \cdot 2 \cdot 2 = 8` },
+          { do: <>Key with 2 columns: 2 are free.</>, math: r`2 \cdot 2 = 4` },
+        ]}
+        check={<>List the second case, with the key AB in ABCD: AB, ABC, ABD, ABCD. Four. The key itself counts too, with no free column added.</>}
+      />
     ),
   },
   {
@@ -41,11 +54,17 @@ export const KEY_PROBLEMS: Problem[] = [
     options: opts(<>2</>, <>3</>, <>NULL</>, <>5, in several rows</>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A foreign key must find its partner or be NULL. It doesn&rsquo;t have to be unique, since a customer may have many orders.</p>
-        <p><strong>B</strong> points at nobody.</p>
-        <p><strong>Check:</strong> if every order must have a customer, add NOT NULL.</p>
-      </>
+      <Solve
+        idea={<>A <strong>foreign key</strong> points at a row of another table. The rule: the value must exist there, or be NULL, which means “points at nobody”. Nothing is said about repeats.</>}
+        choices={[
+          <>A foreign key may only hold values that exist as a key in the other table. There’s a customer 2, so that’s fine.</>,
+          <>There’s no customer 3. The arrow would point at nothing.</>,
+          <>NULL is allowed as long as nobody forbids it. The order just has no customer.</>,
+          <>One customer can have many orders. That’s the normal case.</>,
+        ]}
+        right="A, C, D"
+        check={<>Two extra rules would change the answers. With NOT NULL, C would go. With UNIQUE, D would go, and each customer could have only one order.</>}
+      />
     ),
   },
   {
@@ -61,10 +80,14 @@ export const KEY_PROBLEMS: Problem[] = [
     ),
     answer: r`5,\ \ 3`, verify: "5, 3",
     solution: (
-      <>
-        <p>SET NULL never deletes a child. Orders 10, 11 and 14 stay and lose their customer.</p>
-        <p><strong>Check:</strong> with CASCADE, 2 orders would be left and none would be empty.</p>
-      </>
+      <Solve
+        idea={<>When a parent row is deleted, its children would point at nobody. The setting says what to do. <strong>CASCADE</strong>: delete the children too. <strong>SET NULL</strong>: keep them, but empty the pointer. <strong>RESTRICT</strong>: refuse the delete.</>}
+        steps={[
+          { do: <>SET NULL deletes no order.</>, math: r`5 \text{ orders are left}` },
+          { do: <>Which ones pointed at customer 1? 10, 11 and 14.</>, why: <><RowTable cols="number customer" rows="10 NULL | 11 NULL | 12 2 | 13 3 | 14 NULL" /><MathBlock tight>{r`3 \text{ are empty}`}</MathBlock></> },
+        ]}
+        check={<>Compare the other settings. With CASCADE, only 12 and 13 would be left, and none would be empty. With RESTRICT nothing would happen at all, because customer 1 has orders.</>}
+      />
     ),
   },
   {
@@ -73,11 +96,17 @@ export const KEY_PROBLEMS: Problem[] = [
     options: opts(<>inserting an order</>, <>deleting an order</>, <>changing the customer of an order</>, <>changing the date of an order</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>Orders is a child of Customer and the parent of Line. As a child, A and C may name a customer who doesn&rsquo;t exist. As a parent, B may leave lines behind.</p>
-        <p><strong>D</strong> touches no key at all.</p>
-        <p><strong>Check:</strong> ask for each arrow on its own: does it start here, or does it end here?</p>
-      </>
+      <Solve
+        idea={<>A foreign key is an <strong>arrow</strong> from the child to the parent. It breaks if its start points somewhere wrong, or if its end disappears. Orders has both: an arrow starts here (to Customer), and arrows end here (from Line). Check each change for both.</>}
+        choices={[
+          <>The new order may name a customer who doesn’t exist. The start is wrong.</>,
+          <>Lines may still point at the deleted order. The end disappears.</>,
+          <>The order now points at another customer. If that customer doesn’t exist, the arrow leads nowhere, and the foreign key is broken.</>,
+          <>The date isn’t part of any key, and nothing points at it. So you may change it as you like.</>,
+        ]}
+        right="A, B, C"
+        check={<>A rule to remember: in the <strong>child</strong>, inserting and changing are dangerous. In the <strong>parent</strong>, deleting and changing the key are. Orders is both, so all three kinds can hurt.</>}
+      />
     ),
   },
   {
@@ -96,11 +125,14 @@ INSERT INTO Player VALUES (1, 30, NULL);
 INSERT INTO Player VALUES (5, 30, NULL);`,
     answer: "3", verify: "3",
     solution: (
-      <>
-        <p>In: 1, 3 (the age is unknown, so the check isn&rsquo;t false) and 5 (no team is fine).</p>
-        <p>Refused: 2 is too young, 4 names a team that doesn&rsquo;t exist, and the second 1 repeats a primary key.</p>
-        <p><strong>Check:</strong> each of the three refusals comes from a different rule.</p>
-      </>
+      <Solve
+        idea={<>Run the statements one after the other, and test each against all three rules. The primary key mustn’t repeat. A CHECK refuses only if the test is clearly <strong>false</strong>: with NULL it’s “unknown”, and that passes. A foreign key must exist or be NULL.</>}
+        steps={[
+          { do: <>Go through the rows one by one. A single broken rule keeps a row out.</>, why: <><RowTable cols="row verdict reason" rows="(1,_20,_1) in all_fine | (2,_15,_1) out 15_is_below_16 | (3,_NULL,_1) in age_unknown,_not_false | (4,_18,_2) out no_team_2 | (1,_30,_NULL) out 1_is_there_already | (5,_30,_NULL) in no_team_is_allowed" /></> },
+          { do: <>Rows in the table: 1, 3 and 5.</>, math: r`3` },
+        ]}
+        check={<>Each of the three refusals comes from a different rule. The surprising one is row 3. If an unknown age should be refused, write <code>NOT NULL</code> in addition to the CHECK.</>}
+      />
     ),
   },
   {
@@ -113,10 +145,14 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     ),
     answer: r`3,\ \ 0`, verify: "3, 0",
     solution: (
-      <>
-        <p>With 2 go 4 and 5, and with 4 goes 6. Left: 1, 3 and 7. With 1 goes everyone.</p>
-        <p><strong>Check:</strong> draw it as a tree. A cascade removes the whole branch below the deleted node.</p>
-      </>
+      <Solve
+        idea={<>A table may point at <strong>itself</strong>: each employee has a boss, who’s also an employee. That makes a tree. CASCADE deletes the children, and then the children’s children, down to the bottom.</>}
+        steps={[
+          { do: <>Delete 2. Its children are 4 and 5. The child of 4 is 6.</>, math: r`\text{gone: } 2, 4, 5, 6 \qquad \text{left: } 1, 3, 7 \quad\Rightarrow\quad 3` },
+          { do: <>Delete 1. That’s the root, and everybody hangs below it.</>, math: r`0` },
+        ]}
+        check={<>Draw the tree: 1 on top, below it 2 and 3, below 2 the 4 and 5, below 4 the 6, below 3 the 7. A cascade cuts off a whole branch. That’s convenient and dangerous: one line can empty a table.</>}
+      />
     ),
   },
   {
@@ -125,11 +161,17 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     options: opts(<>Every candidate key is a superkey.</>, <>Every superkey contains a candidate key.</>, <>A table can have several candidate keys.</>, <>A primary key is a single column.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>B: drop columns from a superkey as long as it stays one. You end at a candidate key.</p>
-        <p><strong>D</strong> fails for every many-to-many table, where the key is a pair.</p>
-        <p><strong>Check:</strong> a table without any key can&rsquo;t exist in theory, since all columns together are a superkey.</p>
-      </>
+      <Solve
+        idea={<>Three words. <strong>Superkey</strong>: no two rows agree on it. <strong>Candidate key</strong>: a superkey in which no column is spare. <strong>Primary key</strong>: the candidate key that somebody has chosen. Test each sentence with these definitions.</>}
+        choices={[
+          <>A candidate key determines everything, so it’s a superkey. It has one more property: no column can be left out.</>,
+          <>Take a superkey and drop columns as long as it stays one. When you can’t go on, you have a candidate key.</>,
+          <>For example the student number and the email. Either one would do.</>,
+          <>In a table that links students and courses, the key is the pair.</>,
+        ]}
+        right="A, B, C"
+        check={<>Does every table have a key at all? If no row is stored twice, all columns together are a superkey. By B it contains a candidate key. So yes.</>}
+      />
     ),
   },
   {
@@ -137,10 +179,16 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     statement: <>A table has the six columns A to F. Its candidate keys are AB and BC. How many superkeys does it have?</>,
     answer: "24", verify: "24",
     solution: (
-      <>
-        <p>Contains AB: <code>16</code>. Contains BC: <code>16</code>. Contains ABC: <code>8</code>. So <code>16 + 16 − 8 = 24</code>.</p>
-        <p><strong>Check:</strong> B must be there, and A or C or both. That&rsquo;s <code>3 × 8 = 24</code>, with D, E and F free.</p>
-      </>
+      <Solve
+        idea={<>A superkey has to contain AB or BC (or both). Count those with AB, count those with BC, add, and take away what you’ve counted twice. That’s the rule for overlapping sets.</>}
+        steps={[
+          { do: <>With AB: C, D, E and F are free.</>, math: r`2^4 = 16` },
+          { do: <>With BC: A, D, E and F are free.</>, math: r`2^4 = 16` },
+          { do: <>With both, so with ABC: D, E and F are free.</>, math: r`2^3 = 8` },
+          { do: <>The sets with ABC were counted twice, so take them away once.</>, math: r`16 + 16 - 8 = 24` },
+        ]}
+        check={<>Another way: B must be in, and A or C or both, which is 3 choices. D, E and F are free. So <M>{r`3 \cdot 8 = 24`}</M>.</>}
+      />
     ),
   },
   {
@@ -149,11 +197,17 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     options: opts(<code>UNIQUE</code>, <code>CHECK (x &gt; 0)</code>, <code>PRIMARY KEY</code>, <code>REFERENCES Customer(id)</code>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: NULL never equals another NULL. B: the test is unknown, not false. D: it points nowhere, which is allowed.</p>
-        <p><strong>C</strong> includes NOT NULL. That&rsquo;s entity integrity.</p>
-        <p><strong>Check:</strong> so PRIMARY KEY is UNIQUE plus NOT NULL.</p>
-      </>
+      <Solve
+        idea={<>NULL means “unknown”. So go through the rules and ask what each does with an unknown value. The pattern: a rule refuses only what’s clearly <strong>wrong</strong>, and unknown isn’t clearly wrong.</>}
+        choices={[
+          <>NULL never equals another NULL. So even several NULLs aren’t repeats.</>,
+          <>“Unknown &gt; 0” is neither true nor false, it’s unknown. And <code>CHECK</code> refuses a row only if the condition is <strong>false</strong>. So NULL gets in.</>,
+          <>A primary key has to name its row, so it may never be unknown. NOT NULL is built in.</>,
+          <>A NULL in a foreign key says “there’s no partner, or we don’t know it”. It points nowhere, so it can’t point wrongly, and it’s allowed.</>,
+        ]}
+        right="A, B, D"
+        check={<>So PRIMARY KEY is UNIQUE plus NOT NULL. One warning: a few database systems treat NULL in a UNIQUE column differently. The standard is as above.</>}
+      />
     ),
   },
   {
@@ -162,10 +216,14 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
       updates?</>,
     answer: r`4,\ \ 0`, verify: "4, 0",
     solution: (
-      <>
-        <p>With CASCADE the customer and the three orders get the new number. Without it the update is refused, because the orders would point at nobody.</p>
-        <p><strong>Check:</strong> a key that never changes, such as a plain number, saves you the question.</p>
-      </>
+      <Solve
+        idea={<>If the key of a parent changes, all children would point at the old number. <strong>ON UPDATE CASCADE</strong> changes them along with it. Without a setting, the database refuses, because the arrows would break.</>}
+        steps={[
+          { do: <>With CASCADE: the customer, and three orders.</>, math: r`1 + 3 = 4` },
+          { do: <>Without: the update is refused, and nothing changes.</>, math: r`0` },
+        ]}
+        check={<>Best of all is a key that never changes. That’s why many tables use a plain number without any meaning, and not a name or an email. Then the question never comes up.</>}
+      />
     ),
   },
   {
@@ -178,10 +236,14 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     ),
     answer: r`6,\ \ 3`, verify: "6, 3",
     solution: (
-      <>
-        <p>Course x still has students, so the delete is refused and all 6 rows stay. Deleting student 1 takes the three rows of 1 along.</p>
-        <p><strong>Check:</strong> the two foreign keys of one table may have different settings. Only the one that points at the deleted row counts.</p>
-      </>
+      <Solve
+        idea={<>Each foreign key has its own setting, and only the one that points at the <strong>deleted</strong> row counts. RESTRICT refuses the delete as long as there are children. CASCADE takes them along.</>}
+        steps={[
+          { do: <>Delete course x. The rows (1, x) and (2, x) point at it, with RESTRICT. Refused.</>, math: r`6` },
+          { do: <>Delete student 1. The rows (1, x), (1, y) and (1, z) point there, with CASCADE. They go.</>, why: <><RowTable cols="student course" rows="2 x | 3 y | 3 z" /><MathBlock tight>{r`6 - 3 = 3`}</MathBlock></> },
+        ]}
+        check={<>Why might someone choose this? A student who leaves takes the enrolments along. But a course with students shouldn’t vanish by accident. Could you delete course y now? No, student 3 is still in it.</>}
+      />
     ),
   },
   {
@@ -195,11 +257,20 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     options: opts(<>AB</>, <>AC</>, <>BC</>, <>ABC</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>No single column is a key: each has a repeat. AB, AC and BC all have four different pairs, and none of them can be shortened.</p>
-        <p><strong>D</strong> is a superkey that can be shortened, so it&rsquo;s no candidate key.</p>
-        <p><strong>Check BC:</strong> 11, 22, 12, 23.</p>
-      </>
+      <Solve
+        idea={<>Two tests. Do all rows differ in these columns? And is the set as small as possible, so that no part of it already does? First look at the single columns, because they decide about the second test.</>}
+        steps={[
+          { do: <>Single columns: A is 1, 1, 2, 2. B is 1, 2, 1, 2. C is 1, 2, 2, 3. Each repeats. So none is a key.</> },
+        ]}
+        choices={[
+          <>The pairs are 11, 12, 21, 22. All different, and neither column alone is enough.</>,
+          <>Read A and C together, row by row: 11, 12, 22 and 23. All four are different, so AC could be a key. And neither A nor C can do it alone.</>,
+          <>Read B and C together: 11, 22, 12 and 23. All four are different, and neither column can do it alone.</>,
+          <>All rows differ, but AB is enough. So a column is spare, and it isn’t a <strong>candidate</strong> key.</>,
+        ]}
+        right="A, B, C"
+        check={<>“Judging only by these rows” matters. A fifth row 1 1 5 would knock out AB. So the rows only tell you what’s still possible.</>}
+      />
     ),
   },
   {
@@ -209,10 +280,14 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     answer: r`6,\ \ 10`, verify: "6, 10",
     technique: "no key contains another, so take the middle size",
     solution: (
-      <>
-        <p>All pairs out of 4 columns: 6. All pairs, or all triples, out of 5: 10.</p>
-        <p><strong>Check:</strong> all single columns would give only 4 and 5. The proof on this page shows that mixing sizes doesn&rsquo;t help.</p>
-      </>
+      <Solve
+        idea={<>No candidate key may contain another one, because then the larger would have a spare column. So the question is: how many sets can you take so that none lies inside another? The best is to take all sets of the <strong>middle</strong> size.</>}
+        steps={[
+          { do: <>Take all pairs out of 4 columns. No pair contains another.</>, math: r`\binom42 = \frac{4 \cdot 3}{2} = 6` },
+          { do: <>5 columns: all pairs, or all triples.</>, math: r`\binom52 = \binom53 = 10` },
+        ]}
+        check={<>Compare the other sizes for 4 columns: all single columns give 4, all triples 4, the whole table 1. The middle wins. That mixing sizes can’t beat it is proved on this page.</>}
+      />
     ),
   },
   {
@@ -224,11 +299,17 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     verify: "A, B",
     technique: "break the circle: let one value wait, or let the check wait",
     solution: (
-      <>
-        <p>A: insert the department without a head, then the employee, then update the head. B: insert both, and by the time anyone checks, everything fits.</p>
-        <p><strong>C</strong> fails since the head doesn&rsquo;t exist yet. <strong>D</strong> adds a rule, and rules never let more in.</p>
-        <p><strong>Check:</strong> it&rsquo;s the diagram with two total participations. The diagram has no order in time, and inserts do.</p>
-      </>
+      <Solve
+        idea={<>Whichever row you insert first, it needs a row in the other table that isn’t there yet. A chicken and an egg. There are two ways out: let one pointer be <strong>empty</strong> for a moment, or let the database check <strong>later</strong>.</>}
+        choices={[
+          <>Insert the department without a head, then the employee, then fill in the head.</>,
+          <>Insert both within one transaction. When it’s checked at the end, both are there.</>,
+          <>The head doesn’t exist yet. The very first statement is refused.</>,
+          <><code>UNIQUE</code> is one more rule on top of the old ones. A rule can only forbid something, never allow it. So the first row still doesn’t get in.</>,
+        ]}
+        right="A, B"
+        check={<>The diagram with two double lines looks harmless, because a diagram has no order in time. Inserts do. In real databases B is written as <code>DEFERRABLE INITIALLY DEFERRED</code>.</>}
+      />
     ),
   },
   {
@@ -238,10 +319,15 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     answer: "26", verify: "26",
     technique: "count what isn't one, and subtract",
     solution: (
-      <>
-        <p>Not a superkey: no A, no B, and not both C and D. That leaves nothing, C or D, and E is free: <code>3 × 2 = 6</code>. So <code>32 − 6 = 26</code>.</p>
-        <p><strong>Check:</strong> the long way: <code>16 + 16 + 8 − 8 − 4 − 4 + 2 = 26</code>.</p>
-      </>
+      <Solve
+        idea={<>With three overlapping keys, it’s easier to count the <strong>opposite</strong>: the sets that contain none of them. Then subtract from all sets.</>}
+        steps={[
+          { do: <>Each of the 5 columns is in or out.</>, math: r`2^5 = 32` },
+          { do: <>No key inside means: no A, no B, and not C and D together. For C and D that leaves three options: neither, only C, only D. And E is free.</>, math: r`3 \cdot 2 = 6` },
+          { do: <>Take the sets without a key away from all sets.</>, math: r`32 - 6 = 26` },
+        ]}
+        check={<>The long way: with A 16, with B 16, with CD 8. Minus the double ones: AB 8, ACD 4, BCD 4. Plus the triple one: ABCD 2. So <M>{r`16 + 16 + 8 - 8 - 4 - 4 + 2 = 26`}</M>.</>}
+      />
     ),
   },
   {
@@ -251,11 +337,15 @@ INSERT INTO Player VALUES (5, 30, NULL);`,
     answer: "4", verify: "4",
     technique: "one repeat for each pair, and check how they can share rows",
     solution: (
-      <>
-        <p>With three rows, rows 1 and 2 would agree on AB, rows 1 and 3 on AC, and rows 2 and 3 on BC. Then row 3 has the same C as row 1 and as row 2. But rows 1 and 2 differ in C. So it takes 4:</p>
-        <RowTable cols="A B C" rows="0 0 0 | 1 0 0 | 0 1 0 | 0 0 1" />
-        <p><strong>Check:</strong> the first row agrees with each of the others in exactly two columns.</p>
-      </>
+      <Solve
+        idea={<>To show that a pair is <strong>not</strong> a key, you need two rows that agree on this pair. They still have to differ somewhere, so they differ in the third column. There are three pairs: AB, AC and BC. If you show that no pair is a key, no single column is one either.</>}
+        steps={[
+          { do: <>Try three rows. Then each pair of rows has to do one job: rows 1 and 2 agree on AB, rows 1 and 3 on AC, rows 2 and 3 on BC.</> },
+          { do: <>But then row 3 has the same C as row 1 <strong>and</strong> the same C as row 2. So rows 1 and 2 would agree on C as well, and they’d be equal. Three rows aren’t enough.</> },
+          { do: <>Four are: let one row agree with each of the others in two columns.</>, why: <><RowTable cols="A B C" rows="0 0 0 | 1 0 0 | 0 1 0 | 0 0 1" /><MathBlock tight>{r`4`}</MathBlock></> },
+        ]}
+        check={<>Row 1 and row 2 agree on BC, row 1 and row 3 on AC, row 1 and row 4 on AB. All three pairs are knocked out, and all four rows are different.</>}
+      />
     ),
   },
 ];

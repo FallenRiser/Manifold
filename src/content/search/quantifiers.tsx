@@ -1,3 +1,4 @@
+import { Solve } from "@/components/Solve";
 import { M } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { RowTable } from "@/components/dbDraw";
@@ -17,10 +18,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     </>,
     answer: r`1,\ 0,\ 0,\ 1`, verify: "1, 0, 0, 1",
     solution: (
-      <>
-        <p>Everybody appears in the first column, so everybody trusts somebody: true. Is there one whom all three trust? Ben is trusted by Ana and Cem, but not by himself. False. Is everybody trusted by somebody? Nobody trusts Ana. False. And Cem trusts himself: true.</p>
-        <p><strong>Check:</strong> in a grid with a row for each <M>x</M>, the first asks for a mark in every row, the second for a full column, and the third for a mark in every column.</p>
-      </>
+      <Solve
+        idea={<>Picture a grid: a row for each <M>{r`x`}</M> (who trusts) and a column for each <M>{r`y`}</M> (who’s trusted), with a mark for each pair in the table. Then each sentence asks for a pattern of marks.</>}
+        steps={[
+          { do: <>Draw the grid: a mark in row x and column y means that x trusts y.</>, why: <><RowTable cols="x ana ben cem" rows="ana . x . | ben . . x | cem . x x" /></> },
+          { do: <><Fo>{"all x some y"}</Fo>: a mark in every <strong>row</strong>. Yes.</>, math: r`1` },
+          { do: <><Fo>{"some y all x"}</Fo>: a <strong>full column</strong>. Ben’s column lacks Ben himself, Cem’s lacks Ana.</>, math: r`0` },
+          { do: <><Fo>{"all y some x"}</Fo>: a mark in every <strong>column</strong>. Ana’s column is empty.</>, math: r`0` },
+          { do: <><Fo>{"some x T(x, x)"}</Fo>: a mark on the diagonal. Cem trusts himself.</>, math: r`1` },
+        ]}
+        check={<>A full column gives a mark in every row, so the second implies the first. Here the first is true and the second isn’t, so the reverse doesn’t hold.</>}
+      />
     ),
   },
   {
@@ -29,11 +37,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<Fo>{"some x all y ~Likes(x, y)"}</Fo>, <Fo>{"some x ~some y Likes(x, y)"}</Fo>, <Fo>{"all x some y ~Likes(x, y)"}</Fo>, <Fo>{"~some x all y Likes(x, y)"}</Fo>),
     verify: "A, B",
     solution: (
-      <>
-        <p>Not everybody likes somebody: so there&rsquo;s someone who likes nobody. B says that directly, and A pushes the &ldquo;not&rdquo; one step further in.</p>
-        <p><strong>C</strong> says that everybody has someone they don&rsquo;t like. That can be true together with the original. <strong>D</strong> says that nobody likes everybody, and it can also be true together with it.</p>
-        <p><strong>Check:</strong> the &ldquo;not&rdquo; walks from left to right, and turns round every quantifier it passes.</p>
-      </>
+      <Solve
+        idea={<>To negate, let the “not” walk from left to right. Each quantifier it passes turns round: “all” becomes “some”, “some” becomes “all”. In words: “somebody likes nobody”.</>}
+        choices={[
+          <>There’s an <M>{r`x`}</M> who doesn’t like any <M>{r`y`}</M>. The “not” has walked all the way.</>,
+          <>There’s an <M>{r`x`}</M> for whom there’s no <M>{r`y`}</M>. The “not” is halfway.</>,
+          <>Everybody has someone they <strong>don’t</strong> like. That can be true together with the original.</>,
+          <>Nobody likes everybody. That can be true together with it as well.</>,
+        ]}
+        right="A, B"
+        check={<>Test C and D with two people who like only themselves: the original is true, and so are C and D. So they aren’t opposites of it.</>}
+      />
     ),
   },
   {
@@ -42,11 +56,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<><Fo>{"all x all y L(x, y)"}</Fo> and <Fo>{"all y all x L(x, y)"}</Fo></>, <><Fo>{"all x some y L(x, y)"}</Fo> and <Fo>{"some y all x L(x, y)"}</Fo></>, <><Fo>{"some x some y L(x, y)"}</Fo> and <Fo>{"some y some x L(x, y)"}</Fo></>, <><Fo>{"all x P(x)"}</Fo> and <Fo>{"all y P(y)"}</Fo></>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: the whole grid is full, however you read it. C: there&rsquo;s a mark somewhere. D: the name of the variable doesn&rsquo;t matter.</p>
-        <p><strong>B</strong>: let everybody like only themselves, with at least two people. Then the first is true and the second false.</p>
-        <p><strong>Check:</strong> two quantifiers of the same kind may change places. Two of different kinds may not.</p>
-      </>
+      <Solve
+        idea={<>Two quantifiers of the <strong>same</strong> kind may change places. Two of <strong>different</strong> kinds may not. And the name of a bound variable doesn’t matter.</>}
+        choices={[
+          <>Two times “all”: the whole grid is full, however you read it.</>,
+          <>“All, some” and “some, all” are different. Let everybody like only themselves, with two people: the first is true, the second false.</>,
+          <>Both sentences say that there’s at least one mark somewhere in the grid. In which order you look for row and column doesn’t matter.</>,
+          <><M>{r`x`}</M> and <M>{r`y`}</M> are only names for “whoever we’re talking about”. Whether you say “each x” or “each y”, the claim is the same.</>,
+        ]}
+        right="A, C, D"
+        check={<>For B, one direction does hold: from “some y for all x” follows “for all x some y”. But “same truth value” needs both directions.</>}
+      />
     ),
   },
   {
@@ -54,10 +74,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     statement: <>You remove the &ldquo;some&rdquo; from <Fo>{"all x all y some z S(x, y, z)"}</Fo> with a Skolem function. On how many variables does it depend? And in <Fo>{"some x all y T(x, y)"}</Fo>?</>,
     answer: r`2,\ \ 0`, verify: "2, 0",
     solution: (
-      <>
-        <p>The first: <M>z</M> may be different for every <M>x</M> and <M>y</M>, so it becomes <Fo>{"f(x, y)"}</Fo>. In the second, nothing stands in front of the &ldquo;some&rdquo;. One thing has to do for all, and it gets a name: a constant <M>c</M>, which depends on nothing.</p>
-        <p><strong>Check:</strong> count the &ldquo;alls&rdquo; to the left of the &ldquo;some&rdquo;. Those to the right don&rsquo;t matter.</p>
-      </>
+      <Solve
+        idea={<>A <strong>Skolem function</strong> replaces a “some”: in place of “there’s a z”, you write a name for it. If “alls” stand to its <strong>left</strong>, the choice may depend on them, so the name needs these variables.</>}
+        steps={[
+          { do: <><Fo>{"all x all y some z"}</Fo>: <M>{r`z`}</M> may be different for each <M>{r`x`}</M> and <M>{r`y`}</M>. So it becomes <Fo>{"f(x, y)"}</Fo>.</>, math: r`2` },
+          { do: <><Fo>{"some x all y"}</Fo>: nothing stands before the “some”. One thing must do for everybody. It gets a plain name, a constant.</>, math: r`0` },
+        ]}
+        check={<>Test with meaning: “for all x and y there’s a z that’s their sum”. The sum depends on both. “There’s an x that’s smaller than all y”: one fixed x. Count only the “alls” to the left of the “some”.</>}
+      />
     ),
   },
   {
@@ -66,11 +90,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<><Fo>{"P(x, ben)"}</Fo> and <Fo>{"P(ana, y)"}</Fo></>, <><Fo>{"P(x, x)"}</Fo> and <Fo>{"P(ana, ben)"}</Fo></>, <><Fo>{"P(f(x), y)"}</Fo> and <Fo>{"P(y, f(ana))"}</Fo></>, <><Fo>{"P(x)"}</Fo> and <Fo>{"P(f(x))"}</Fo></>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: <M>x</M> becomes Ana, <M>y</M> becomes Ben. C: <M>y</M> must be <Fo>{"f(x)"}</Fo>, and then also <Fo>{"f(ana)"}</Fo>, so <M>x</M> is Ana.</p>
-        <p><strong>B</strong>: <M>x</M> can&rsquo;t be Ana and Ben at once. <strong>D</strong>: <M>x</M> would have to be <Fo>{"f(x)"}</Fo>, so <Fo>{"f(f(x))"}</Fo>, and so on without end.</p>
-        <p><strong>Check:</strong> in C, both sides become <Fo>{"P(f(ana), f(ana))"}</Fo>.</p>
-      </>
+      <Solve
+        idea={<><strong>Unify</strong> means: put something in for the variables so that both sides become equal. Go place by place, and put in what you’ve found before you go on. Two constants can never become equal.</>}
+        choices={[
+          <>The first places are <M>{r`x`}</M> and Ana, so put Ana for <M>{r`x`}</M>. The second places are Ben and <M>{r`y`}</M>, so put Ben for <M>{r`y`}</M>. Then both are <Fo>{"P(ana, ben)"}</Fo>.</>,
+          <>The same <M>{r`x`}</M> stands in both places. It would have to be Ana in the first and Ben in the second, and one variable can only be one person.</>,
+          <>First place: <M>{r`y`}</M> is <Fo>{"f(x)"}</Fo>. Second place: <Fo>{"f(x)"}</Fo> must be <Fo>{"f(ana)"}</Fo>, so <M>{r`x`}</M> is Ana.</>,
+          <><M>{r`x`}</M> would have to be <Fo>{"f(x)"}</Fo>, so <Fo>{"f(f(x))"}</Fo>, and so on without end.</>,
+        ]}
+        right="A, C"
+        check={<>Put the answer of C in: both sides become <Fo>{"P(f(ana), f(ana))"}</Fo>. The rule that forbids D is called the occurs check: a variable must not appear inside what you put in for it.</>}
+      />
     ),
   },
   {
@@ -78,11 +108,15 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     statement: <>A world has three people, and <Fo>{"L(x, y)"}</Fo> can be chosen in <M>{r`2^9 = 512`}</M> ways. For how many of them is <Fo>{"all x some y L(x, y)"}</Fo> true? And for how many is <Fo>{"some y all x L(x, y)"}</Fo> true?</>,
     answer: r`343,\ \ 169`, verify: "343, 169",
     solution: (
-      <>
-        <p>The first: each of the three rows needs a mark. A row can be filled in 8 ways, 7 of them with a mark: <M>{r`7^3 = 343`}</M>.</p>
-        <p>The second: some column is full. The opposite is easier: each column has a gap, again <M>{r`7^3 = 343`}</M>. So <M>{r`512 - 343 = 169`}</M>.</p>
-        <p><strong>Check:</strong> 169 is less than 343, as it must be: a full column puts a mark into every row.</p>
-      </>
+      <Solve
+        idea={<>Think of a 3 by 3 grid of marks. The first sentence needs a mark in every <strong>row</strong>. The rows are independent, so multiply. The second needs a <strong>full column</strong>, and the opposite is easier: every column has a gap.</>}
+        steps={[
+          { do: <>A row can be filled in <M>{r`2^3 = 8`}</M> ways, and only the empty one is bad.</>, math: r`7^3 = 343` },
+          { do: <>A column has a gap in 7 of 8 ways. Every column has one:</>, math: r`7^3 = 343` },
+          { do: <>The opposite of “every column has a gap” is that some column is full.</>, math: r`512 - 343 = 169` },
+        ]}
+        check={<>169 is less than 343, as it must be: a full column puts a mark into every row, so the second sentence implies the first.</>}
+      />
     ),
   },
   {
@@ -91,11 +125,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<>from <Fo>{"all x (P(x) -> Q(x))"}</Fo> to <Fo>{"all x P(x) -> all x Q(x)"}</Fo></>, <>from <Fo>{"all x P(x) -> all x Q(x)"}</Fo> to <Fo>{"all x (P(x) -> Q(x))"}</Fo></>, <>from <Fo>{"all x (P(x) -> Q(x))"}</Fo> to <Fo>{"some x P(x) -> some x Q(x)"}</Fo></>, <>from <Fo>{"some x P(x) -> some x Q(x)"}</Fo> to <Fo>{"all x (P(x) -> Q(x))"}</Fo></>),
     verify: "A, C",
     solution: (
-      <>
-        <p>If each thing with <M>P</M> also has <M>Q</M>, then: if all have <M>P</M>, all have <M>Q</M> (A). And if one has <M>P</M>, that same one has <M>Q</M> (C).</p>
-        <p><strong>B</strong>: two people, and only the first has <M>P</M>. Not all have <M>P</M>, so the arrow on the left is true at no cost. If nobody has <M>Q</M>, the right side is false. <strong>D</strong>: one of them has <M>P</M>, and the other one has <M>Q</M>.</p>
-        <p><strong>Check:</strong> the first formula in A and C ties <M>P</M> to <M>Q</M> thing by thing. Once each has its own quantifier, that tie is lost, and nothing brings it back.</p>
-      </>
+      <Solve
+        idea={<><Fo>{"all x (P(x) -> Q(x))"}</Fo> ties <M>{r`P`}</M> to <M>{r`Q`}</M> <strong>thing by thing</strong>. The others only compare whole statements: “if all have P, all have Q”. The first is much stronger. For the ones that fail, two people are enough.</>}
+        choices={[
+          <>Suppose everybody has <M>{r`P`}</M>. The rule gives each of them <M>{r`Q`}</M>. So everybody has <M>{r`Q`}</M>, and the arrow holds.</>,
+          <>Let only the first have <M>{r`P`}</M>, and nobody <M>{r`Q`}</M>. “All have P” is false, so the arrow is true at no cost. But the first person breaks the right side.</>,
+          <>Suppose somebody has <M>{r`P`}</M>. The rule gives this same person <M>{r`Q`}</M>. So somebody has <M>{r`Q`}</M>, and the arrow holds.</>,
+          <>One of them has <M>{r`P`}</M>, the other one has <M>{r`Q`}</M>. “Some, then some” is true. But the first person breaks the right side.</>,
+        ]}
+        right="A, C"
+        check={<>Once each has its own quantifier, the tie is lost, and nothing brings it back. Think of “if all pay, all get in” against “whoever pays gets in”.</>}
+      />
     ),
   },
   {
@@ -103,10 +143,16 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     statement: <>The things are the whole numbers 0, 1, 2, 3 and so on, and <Fo>{"Less(x, y)"}</Fo> means <M>{r`x < y`}</M>. True (1) or false (0)? <Fo>{"all x some y Less(x, y)"}</Fo>, <Fo>{"some y all x Less(x, y)"}</Fo>, <Fo>{"some x all y ~Less(y, x)"}</Fo>, <Fo>{"all x some y Less(y, x)"}</Fo>.</>,
     answer: r`1,\ 0,\ 1,\ 0`, verify: "1, 0, 1, 0",
     solution: (
-      <>
-        <p>For every number there&rsquo;s a larger one, <M>{r`x + 1`}</M>: true. Is there one that&rsquo;s larger than all? No, and it would have to be larger than itself. Is there one with nothing below it? Yes, 0. So the last one is false: 0 has nothing below it.</p>
-        <p><strong>Check:</strong> the third and the fourth are each other&rsquo;s negation. And if the negative numbers were there too, both would change.</p>
-      </>
+      <Solve
+        idea={<>Take each sentence as a game. For “all x some y”: somebody gives you an <M>{r`x`}</M>, and you must find a <M>{r`y`}</M>. For “some y all x”: you must fix <M>{r`y`}</M> first. The things here are 0, 1, 2, 3 and so on, <strong>without</strong> negative numbers.</>}
+        steps={[
+          { do: <>For each number there’s a larger one: take <M>{r`x + 1`}</M>.</>, math: r`1` },
+          { do: <>One number larger than all? It would have to be larger than itself.</>, math: r`0` },
+          { do: <>One number with nothing below it? Yes, 0.</>, math: r`1` },
+          { do: <>For each number a smaller one? Not for 0.</>, math: r`0` },
+        ]}
+        check={<>The third and the fourth are each other’s negation, so exactly one of them must be true. If the negative numbers were there too, both would change.</>}
+      />
     ),
   },
   {
@@ -115,11 +161,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<><Fo>{"all x (C | P(x))"}</Fo> and <Fo>{"C | all x P(x)"}</Fo></>, <><Fo>{"all x (P(x) -> C)"}</Fo> and <Fo>{"all x P(x) -> C"}</Fo></>, <><Fo>{"all x (P(x) -> C)"}</Fo> and <Fo>{"some x P(x) -> C"}</Fo></>, <><Fo>{"some x (C & P(x))"}</Fo> and <Fo>{"C & some x P(x)"}</Fo></>),
     verify: "A, C, D",
     solution: (
-      <>
-        <p>A: if <M>C</M> is true, both are. If it&rsquo;s false, it drops out on both sides. D works the same way. C: &ldquo;for each one, if they cheat, the test is void&rdquo; is the same as &ldquo;if anybody cheats, the test is void&rdquo;.</p>
-        <p><strong>B</strong>: &ldquo;if <em>all</em> cheat, the test is void&rdquo; is much weaker. With one cheater among many and a valid test, the first is false, and the second true.</p>
-        <p><strong>Check:</strong> the left side of an arrow hides a &ldquo;not&rdquo;. So a quantifier that comes out from there turns round.</p>
-      </>
+      <Solve
+        idea={<><M>{r`C`}</M> doesn’t contain <M>{r`x`}</M>, so it’s simply true or false. Try both cases. And be careful with the <strong>left side</strong> of an arrow: it hides a “not”, so a quantifier that comes out from there turns round.</>}
+        choices={[
+          <>If <M>{r`C`}</M> is true, both are. If it’s false, it drops out on both sides.</>,
+          <>The first says that anybody with <M>{r`P`}</M> gives <M>{r`C`}</M>. The second says it only if <strong>all</strong> have <M>{r`P`}</M>. With one of many having <M>{r`P`}</M> and <M>{r`C`}</M> false, the first is false and the second true.</>,
+          <>“For each one, if they cheat, the test is void” is the same as “if anybody cheats, the test is void”.</>,
+          <>If <M>{r`C`}</M> is true, it drops out of the “and” on both sides, and the same is left. If <M>{r`C`}</M> is false, both sides are false. So they always agree.</>,
+        ]}
+        right="A, C, D"
+        check={<>So the partner of B is C: <Fo>{"all x (P(x) -> C)"}</Fo> goes together with <Fo>{"some x P(x) -> C"}</Fo>. “All” outside, “some” inside.</>}
+      />
     ),
   },
   {
@@ -127,11 +179,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     statement: <>The things are 1, 2 and 3. All of them have <M>P</M>, and only 2 has <M>Q</M>. For how many of the three values of the free variable <M>x</M> is <Fo>{"all x P(x) & Q(x)"}</Fo> true? And is <Fo>{"all x (P(x) & Q(x))"}</Fo> true (1) or false (0)?</>,
     answer: r`1,\ \ 0`, verify: "1, 0",
     solution: (
-      <>
-        <p>Without the bracket, the quantifier only reaches <Fo>{"P(x)"}</Fo>. The <M>x</M> in <Fo>{"Q(x)"}</Fo> is another one, and it&rsquo;s free. The first part is true, so everything depends on <Fo>{"Q(x)"}</Fo>: true for 2 only.</p>
-        <p>With the bracket, there&rsquo;s nothing free. 1 doesn&rsquo;t have <M>Q</M>, so it&rsquo;s false.</p>
-        <p><strong>Check:</strong> rename to see it: <Fo>{"all y P(y) & Q(x)"}</Fo> is the first formula, in clearer clothes.</p>
-      </>
+      <Solve
+        idea={<>A quantifier only reaches as far as its <strong>bracket</strong>. In <Fo>{"all x P(x) & Q(x)"}</Fo> it reaches only <Fo>{"P(x)"}</Fo>. The <M>{r`x`}</M> in <Fo>{"Q(x)"}</Fo> is another one, and it’s <strong>free</strong>: you have to put something in.</>}
+        steps={[
+          { do: <><Fo>{"all x P(x)"}</Fo> is true. So everything depends on <Fo>{"Q(x)"}</Fo>, and that’s true for 2 only.</>, math: r`1 \text{ value}` },
+          { do: <><Fo>{"all x (P(x) & Q(x))"}</Fo>: now both are inside. 1 doesn’t have <M>{r`Q`}</M>.</>, math: r`0` },
+        ]}
+        check={<>Rename to see it: <Fo>{"all y P(y) & Q(x)"}</Fo> is the first formula in clearer clothes. That’s a good habit whenever the same letter appears twice.</>}
+      />
     ),
   },
   {
@@ -140,11 +195,21 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<Fo>{"x = ana"}</Fo>, <Fo>{"y = father(ana)"}</Fo>, <Fo>{"y = ana"}</Fo>, <Fo>{"x = father(y)"}</Fo>),
     verify: "A, B",
     solution: (
-      <>
-        <p>First places: <M>x</M> is Ana. Second places: <M>y</M> is <Fo>{"father(x)"}</Fo>, and with what we already know, <Fo>{"father(ana)"}</Fo>. Both sides become <Fo>{"Knows(ana, father(ana))"}</Fo>.</p>
-        <p><strong>C</strong> would make Ana her own father. <strong>D</strong> would make Ana the father of <M>y</M>, and it&rsquo;s the other way round.</p>
-        <p><strong>Check:</strong> always put what you&rsquo;ve found into the rest before you go on. Otherwise you&rsquo;d end with <M>y</M> as the father of an unknown <M>x</M>.</p>
-      </>
+      <Solve
+        idea={<>Unify place by place. What you find in the first place must be <strong>put in</strong> before you look at the second. <Fo>{"father(x)"}</Fo> is a thing that depends on <M>{r`x`}</M>.</>}
+        steps={[
+          { do: <>First places: <M>{r`x`}</M> and Ana. So <M>{r`x`}</M> is Ana.</> },
+          { do: <>Second places: <Fo>{"father(x)"}</Fo> and <M>{r`y`}</M>. Put in Ana: <M>{r`y`}</M> is <Fo>{"father(ana)"}</Fo>.</> },
+        ]}
+        choices={[
+          <>Compare the first places: <M>{r`x`}</M> on one side and Ana on the other. They become equal only if <M>{r`x`}</M> is Ana.</>,
+          <>The second places are <Fo>{"father(x)"}</Fo> and <M>{r`y`}</M>. From the first places we know that <M>{r`x`}</M> is Ana. So <M>{r`y`}</M> must be <Fo>{"father(ana)"}</Fo>.</>,
+          <>The second place holds the father of <M>{r`x`}</M>, so <M>{r`y`}</M> must be the father of Ana. With <M>{r`y`}</M> = Ana, she would be her own father.</>,
+          <>That would make Ana the father of <M>{r`y`}</M>. But in the sentence <M>{r`y`}</M> is the father of Ana. It’s the wrong way round.</>,
+        ]}
+        right="A, B"
+        check={<>Put both in: each side becomes <Fo>{"Knows(ana, father(ana))"}</Fo>. In words: Ana knows her father.</>}
+      />
     ),
   },
   {
@@ -153,11 +218,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     options: opts(<Fo>{"some x (Key(x) & all y (Door(y) -> Opens(x, y)))"}</Fo>, <Fo>{"all y (Door(y) -> some x (Key(x) & Opens(x, y)))"}</Fo>, <Fo>{"some x all y (Key(x) & (Door(y) -> Opens(x, y)))"}</Fo>, <Fo>{"some x all y ((Key(x) & Door(y)) -> Opens(x, y))"}</Fo>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: one key, and it opens them all. C is the same, with &ldquo;all <M>y</M>&rdquo; pulled forward over a part in which there&rsquo;s no <M>y</M>.</p>
-        <p><strong>B</strong> says that every door can be opened by some key, perhaps a different one each time. <strong>D</strong> is true as soon as something isn&rsquo;t a key, for instance a door.</p>
-        <p><strong>Check:</strong> two doors, two keys, and each key fits one door: B and D are true, A and C false.</p>
-      </>
+      <Solve
+        idea={<>“There’s a key that opens every door”: <strong>one</strong> key for all doors. So “some key” comes first, then “all doors”. Inside, “some” goes with “and”, “all” goes with the arrow.</>}
+        choices={[
+          <>Read it from left to right: there’s one <M>{r`x`}</M> that’s a key, and for every door, this same <M>{r`x`}</M> opens it. That’s one key for all doors.</>,
+          <>For every door there’s some key, perhaps a different one each time.</>,
+          <>The same as A. The “all y” has only been pulled over a part that doesn’t mention <M>{r`y`}</M>.</>,
+          <>An arrow after “some x”: it’s true as soon as something isn’t a key, for instance a door.</>,
+        ]}
+        right="A, C"
+        check={<>Test with two doors and two keys, each key fitting one door. There’s no key for both, so the sentence is false. A and C are false, B and D true.</>}
+      />
     ),
   },
   {
@@ -165,11 +236,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     statement: <>Four people, and a grid of who likes whom. How many marks do you need at least, so that everybody likes somebody and everybody is liked by somebody? And how many at least, so that somebody likes everybody and somebody is liked by everybody?</>,
     answer: r`4,\ \ 7`, verify: "4, 7",
     solution: (
-      <>
-        <p>A mark in every row and in every column: four are enough, for instance along the diagonal. Fewer can&rsquo;t reach four rows.</p>
-        <p>A full row and a full column: <M>{r`4 + 4 - 1 = 7`}</M>, because they share one field.</p>
-        <p><strong>Check:</strong> the second state implies the first. A full column touches every row, and a full row touches every column.</p>
-      </>
+      <Solve
+        idea={<>Picture a 4 by 4 grid. “Everybody likes somebody”: a mark in every row. “Everybody is liked by somebody”: a mark in every column. The second pair of sentences: a full row and a full column.</>}
+        steps={[
+          { do: <>Fewer than 4 marks can’t reach 4 rows. And 4 are enough: along the diagonal.</>, math: r`4` },
+          { do: <>A full row and a full column share one field.</>, math: r`4 + 4 - 1 = 7` },
+        ]}
+        check={<>The second state contains the first: a full column touches every row, and a full row touches every column. So 7 must be at least 4.</>}
+      />
     ),
   },
   {
@@ -179,10 +253,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     answer: r`3,\ \ 6`, verify: "3, 6",
     technique: "marks in rows, gaps in columns",
     solution: (
-      <>
-        <p>Three rows need at least 3 marks, and with the diagonal, no column is full. At the other end, every column needs a gap, so at least 3 gaps and at most 6 marks. If the gaps lie on the diagonal, every row still has marks.</p>
-        <p><strong>Check:</strong> the two answers mirror each other. Exchange marks and gaps and turn the grid on its side, and the two conditions change places.</p>
-      </>
+      <Solve
+        idea={<>Translate both conditions into the grid: every row has a mark, and no column is full, so every column has a <strong>gap</strong>. Then ask for the fewest and the most marks, and check that they can be reached.</>}
+        steps={[
+          { do: <>Three rows need at least 3 marks. On the diagonal no column is full.</>, math: r`3` },
+          { do: <>Three columns need at least 3 gaps, so at most <M>{r`9 - 3`}</M> marks. With the gaps on the diagonal every row still has two marks.</>, math: r`6` },
+        ]}
+        check={<>The two answers mirror each other. Exchange marks and gaps and turn the grid on its side, and the two conditions change places. So <M>{r`3 + 6 = 9`}</M> is no accident.</>}
+      />
     ),
   },
   {
@@ -192,11 +270,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     answer: r`32,\ \ 2`, verify: "32, 2",
     technique: "choose the witness that makes the arrow idle",
     solution: (
-      <>
-        <p>The first is always true. If everybody drinks, take anyone. If somebody doesn&rsquo;t, take that one: the left side of the arrow is false.</p>
-        <p>The second says: if anybody drinks, everybody does. That&rsquo;s true if nobody drinks and if all do: 2 worlds.</p>
-        <p><strong>Check:</strong> the first sounds like magic: &ldquo;there&rsquo;s someone such that, if they drink, everybody drinks&rdquo;. But the person isn&rsquo;t the reason. It&rsquo;s only a witness, chosen after a look around the bar.</p>
-      </>
+      <Solve
+        idea={<>The bracket makes all the difference. In the first formula one person has to fit the whole arrow. In the second, “somebody drinks” stands alone on the left.</>}
+        steps={[
+          { do: <>First: does everybody drink? Then take anyone. Is there somebody who doesn’t? Take that one: the left side is false, so the arrow is true. So it’s true in every world.</>, math: r`32` },
+          { do: <>Second: “if anybody drinks, everybody does”. True if nobody drinks, and if all do.</>, math: r`2` },
+        ]}
+        check={<>The first sounds like magic: “there’s someone such that, if they drink, everybody drinks”. But the person isn’t the <strong>reason</strong>. It’s only a witness, chosen after a look around the bar.</>}
+      />
     ),
   },
   {
@@ -207,11 +288,17 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     verify: "A, B, D",
     technique: "all means also the one you just named",
     solution: (
-      <>
-        <p>Everybody likes <M>c</M>. A: so everybody has someone they like, always the same one. B: put in <M>c</M> for <M>x</M>, and <M>c</M> likes <M>c</M>. D follows from either.</p>
-        <p><strong>C</strong>: the others don&rsquo;t have to like themselves. Only the column of <M>c</M> is full.</p>
-        <p><strong>Check:</strong> in a grid, a full column crosses the diagonal in one place. That&rsquo;s B.</p>
-      </>
+      <Solve
+        idea={<>Call the popular person <M>{r`c`}</M>: everybody likes <M>{r`c`}</M>. In the grid, the column of <M>{r`c`}</M> is full. Nothing else is known. So test each sentence on that picture.</>}
+        choices={[
+          <>Everybody likes <M>{r`c`}</M>. So everybody has somebody they like, namely <M>{r`c`}</M>.</>,
+          <>“Everybody likes <M>{r`c`}</M>” includes <M>{r`c`}</M>. So <M>{r`c`}</M> likes <M>{r`c`}</M>, and there’s somebody who likes themselves.</>,
+          <>The others don’t have to like themselves. Only the column of <M>{r`c`}</M> is full.</>,
+          <>It follows from A or from B, as long as there’s anybody at all.</>,
+        ]}
+        right="A, B, D"
+        check={<>In the grid, a full column crosses the diagonal in exactly one place. That’s B. And it’s only one place, so C fails.</>}
+      />
     ),
   },
   {
@@ -224,10 +311,14 @@ export const QUANTIFIER_PROBLEMS: Problem[] = [
     answer: r`6,\ \ 1`, verify: "6, 1",
     technique: "a function chooses row by row, a constant once",
     solution: (
-      <>
-        <p>Maths has 2 teachers, logic 3 and art 1: <M>{r`2 \cdot 3 \cdot 1 = 6`}</M> functions. Only Ben can teach all three: 1 constant.</p>
-        <p><strong>Check:</strong> every constant is also a function, one that always gives the same answer. So the 1 is among the 6. That&rsquo;s once more why &ldquo;some, all&rdquo; implies &ldquo;all, some&rdquo;.</p>
-      </>
+      <Solve
+        idea={<>A Skolem function chooses for <strong>each</strong> course one teacher who can teach it. The choices are independent, so multiply. A constant has to be the same teacher for all courses.</>}
+        steps={[
+          { do: <>Teachers for each course: maths 2, logic 3, art 1.</>, math: r`2 \cdot 3 \cdot 1 = 6` },
+          { do: <>Who can teach all three? Ana lacks art, Cem lacks two. Only Ben.</>, math: r`1` },
+        ]}
+        check={<>Every constant is also a function, one that always gives the same answer. So the 1 is among the 6. That’s once more why “some, all” implies “all, some”, and not the other way round.</>}
+      />
     ),
   },
 ];

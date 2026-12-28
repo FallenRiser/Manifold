@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -17,10 +19,14 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
       8?</>,
     answer: r`9,\ \ 12`, verify: "9, 12",
     solution: (
-      <>
-        <MathBlock>{r`\min(12,\ 5 + 4) = 9, \qquad \min(12,\ 5 + 8) = 12.`}</MathBlock>
-        <p><strong>Check:</strong> an entry can only go down or stay. It never goes up.</p>
-      </>
+      <Solve
+        idea={<>The <strong>Floyd–Warshall</strong> method keeps a table of the best distances found so far. In round <M>{r`k`}</M>, node <M>{r`k`}</M> becomes a new allowed stop. So for each pair ask: is the way <strong>over <M>{r`k`}</M></strong> shorter than what I have?</>}
+        steps={[
+          { do: <>Over <M>{r`k`}</M> it’s <M>{r`d[i][k] + d[k][j]`}</M>.</>, math: r`5 + 4 = 9, \qquad \min(12, 9) = 9` },
+          { do: <>Now with 8 in place of 4: the detour costs 13, and the old way is better, so it stays.</>, math: r`5 + 8 = 13, \qquad \min(12, 13) = 12` },
+        ]}
+        check={<>An entry can only go down or stay, never up, because the old way is still there. In the second case the detour is longer, so nothing changes.</>}
+      />
     ),
   },
   {
@@ -28,10 +34,14 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     statement: <>A graph has 100 nodes and 300 edges. How many times does the innermost line of the three loops run? How many numbers does the table hold?</>,
     answer: r`1\,000\,000,\ \ 10\,000`, verify: "1000000, 10000",
     solution: (
-      <>
-        <p><M>{r`100^3`}</M> and <M>{r`100^2`}</M>. The 300 edges don&rsquo;t matter.</p>
-        <p><strong>Check:</strong> that&rsquo;s its weakness. With so few edges, a search from each node would be much quicker, about <M>{r`100 \times 400`}</M> steps without weights.</p>
-      </>
+      <Solve
+        idea={<>The method has three loops inside each other, and each runs over <strong>all</strong> nodes. So the innermost line runs <M>{r`V \cdot V \cdot V`}</M> times. The table has a row and a column for each node.</>}
+        steps={[
+          { do: <>Three loops inside each other, each over 100 nodes: the innermost line runs this often.</>, math: r`100^3 = 1000000` },
+          { do: <>The table has 100 rows and 100 columns, one cell for each pair.</>, math: r`100^2 = 10000` },
+        ]}
+        check={<>The 300 edges don’t appear anywhere. That’s the weakness of the method: with so few edges, a search from each node would be much quicker. Without weights that’s about <M>{r`100 \cdot 400 = 40000`}</M> steps.</>}
+      />
     ),
   },
   {
@@ -40,11 +50,17 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     options: opts(<>negative edges are allowed, as long as no loop has a negative total</>, <>it works when edges have directions</>, <>the loop over the stop <M>k</M> may just as well be the innermost</>, <>a negative number on the diagonal at the end means there&rsquo;s a negative loop</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>The rule &ldquo;use the new stop or don&rsquo;t&rdquo; never asks for signs or directions, so A and B hold. A distance below 0 from a place to itself is a loop that makes money, which is D. <strong>C</strong> breaks the method:
-          each round has to be finished for all pairs before the next stop is allowed.</p>
-        <p><strong>Check:</strong> the other two loops, <M>i</M> and <M>j</M>, may be swapped. They only go through the pairs.</p>
-      </>
+      <Solve
+        idea={<>The rule in every round is only: “use the new stop, or don’t”. Look at each claim with that in mind. And remember what a number on the <strong>diagonal</strong> means: the best way from a node back to itself.</>}
+        choices={[
+          <>The rule never asks whether a number is negative. Only a loop with a negative total is trouble, because then going round for ever pays.</>,
+          <>The entries <M>{r`d[i][j]`}</M> and <M>{r`d[j][i]`}</M> are separate, so directions are no problem.</>,
+          <>Each round must be finished for <strong>all</strong> pairs before the next stop is allowed. So <M>{r`k`}</M> must be the outermost loop.</>,
+          <>A distance below 0 from a node to itself is a loop that makes money.</>,
+        ]}
+        right="A, B, D"
+        check={<>The other two loops, <M>{r`i`}</M> and <M>{r`j`}</M>, may be swapped. They only go through the pairs, and the order of the pairs doesn’t matter within a round.</>}
+      />
     ),
   },
   {
@@ -58,10 +74,15 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     ),
     answer: r`9,\ \ 3,\ \ 5`, verify: "9, 3, 5",
     solution: (
-      <>
-        <p>The largest entry is 9. The largest in each row: 9, 6, 5, 9. The smallest of those is 5, in the row of town 3.</p>
-        <p><strong>Check:</strong> the diameter, 9, is at most twice 5.</p>
-      </>
+      <Solve
+        idea={<>Three questions about one table. The largest entry of all is the <strong>diameter</strong>. The largest in a <strong>row</strong> says how far the farthest town is from there. The row where that’s smallest is the best <strong>centre</strong>.</>}
+        steps={[
+          { do: <>Look through the whole table for its largest number. That’s the diameter.</>, math: r`9` },
+          { do: <>Now go row by row. The largest number in a row says how far away the farthest town is.</>, why: <><RowTable cols="town 1 2 3 4" rows="farthest 9 6 5 9" /></> },
+          { do: <>The smallest of these is in the row of town 3.</>, math: r`\text{town } 3, \qquad 5` },
+        ]}
+        check={<>The diameter, 9, is at most twice the 5: from any town you can go over town 3, and that’s at most 5 in and 5 out. So <M>{r`9 \le 10`}</M>. It fits.</>}
+      />
     ),
   },
   {
@@ -70,11 +91,17 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     options: opts(<>one breadth-first search</>, <>a breadth-first search from every node</>, <>Floyd&ndash;Warshall</>, <>one depth-first search</>),
     verify: "B",
     solution: (
-      <>
-        <p>One breadth-first search gives the distances from one start. Doing it <M>V</M> times costs <M>{r`V(V + E)`}</M>, which for few edges is about <M>{r`V^2`}</M>. The three loops always cost <M>{r`V^3`}</M>. Depth-first search
-          doesn&rsquo;t find shortest routes at all.</p>
-        <p><strong>Check:</strong> the table has <M>{r`V^2`}</M> entries, so nothing can be much quicker than that.</p>
-      </>
+      <Solve
+        idea={<>Without weights, <strong>breadth-first search</strong> gives all distances from <strong>one</strong> start, in <M>{r`V + E`}</M> steps. For all pairs, repeat it from every node. Then compare with the three loops, which always cost <M>{r`V^3`}</M>.</>}
+        choices={[
+          <>One search starts at one node and gives the distances from there only. For all pairs you need the distances from every node.</>,
+          <>Each search costs <M>{r`V + E`}</M> steps, and there are <M>{r`V`}</M> of them. With few edges, <M>{r`E`}</M> is about as large as <M>{r`V`}</M>, so that’s only about <M>{r`V^2`}</M> in all.</>,
+          <>The three loops always run <M>{r`V \cdot V \cdot V`}</M> times, however few edges there are. With few edges, that’s far more than B needs.</>,
+          <>Depth-first search runs down one way as far as it can. So it often reaches a node by a detour first, and its depths aren’t shortest distances.</>,
+        ]}
+        right="B"
+        check={<>The table has <M>{r`V^2`}</M> entries, and you have to write each of them once. So nothing can be much quicker than B when there are few edges.</>}
+      />
     ),
   },
   {
@@ -87,11 +114,15 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     ),
     answer: r`10,\ \ -1`, verify: "10, -1",
     solution: (
-      <>
-        <p>To get to 5 you have to come from 4, and to 4 from 3. The best way to 3 is <M>{r`4 + 1 = 5`}</M>, not 7. So <M>{r`5 + 3 + 2 = 10`}</M>.</p>
-        <p>From 4 to 3 by way of 2: <M>{r`-2 + 1 = -1`}</M>.</p>
-        <p><strong>Check:</strong> the loop 2, 3, 4, 2 has a total of <M>{r`1 + 3 - 2 = 2`}</M>. That&rsquo;s positive, so going round it never pays and the distances make sense.</p>
-      </>
+      <Solve
+        idea={<>Look backwards: which node comes <strong>before</strong> the target? Here there’s only one way into 5 and one into 4. So find the best way to node 3 first and go on from there.</>}
+        steps={[
+          { do: <>To 3: directly 7, or over 2.</>, math: r`\min(7, \ 4 + 1) = 5` },
+          { do: <>To get to 4, first go to 3 and then one more step. From 4 it’s one more step to 5.</>, math: r`5 + 3 = 8, \qquad 8 + 2 = 10` },
+          { do: <>From 4 to 3: over 2, with the negative arrow.</>, math: r`-2 + 1 = -1` },
+        ]}
+        check={<>Is there a loop that makes money? 2, 3, 4, 2 has <M>{r`1 + 3 - 2 = 2`}</M>. That’s positive, so going round never pays, and the distances make sense. A single negative arrow does no harm.</>}
+      />
     ),
   },
   {
@@ -100,12 +131,20 @@ export const ALLPAIRS_PROBLEMS: Problem[] = [
     options: opts(<>1&ndash;3</>, <>3&ndash;6</>, <>1&ndash;7</>, <>4&ndash;7</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Every piece of a shortest path is a shortest path. So 1 and 3 are 2 apart, which rules out <strong>A</strong>. For <strong>C</strong>: 7 is next to 5. With the edge 1&ndash;7 you&rsquo;d get from 1 to 5 in 2 steps, but it takes
-          4.</p>
-        <p>3 and 6 are both 1 step from 2, and 4 and 7 are both 1 step from 5. Edges between equals shorten nothing.</p>
-        <p><strong>Check:</strong> write each node&rsquo;s distance from 1: 0, 1, 2, 3, 4 along the first path, and 2 and 3 for nodes 6 and 7. An edge may only join numbers that differ by at most one. 1&ndash;7 joins 0 and 3.</p>
-      </>
+      <Solve
+        idea={<>Two facts. Every <strong>piece</strong> of a shortest path is a shortest path itself. And an edge joins two nodes whose distances from the start differ by <strong>at most one</strong>. So write the distances from node 1 beside the nodes.</>}
+        steps={[
+          { do: <>Along the first path, and for 6 and 7 (which follow 2).</>, why: <><RowTable cols="node 1 2 3 4 5 6 7" rows="distance 0 1 2 3 4 2 3" /></> },
+        ]}
+        choices={[
+          <>Node 1 has the distance 0 and node 3 has 2. With this edge, node 3 would be only one step from node 1. Then the path 1–2–3 wouldn’t be shortest.</>,
+          <>Nodes 3 and 6 are both 2 steps from node 1, so the edge joins 2 and 2. That difference is 0, and up to 1 is allowed. The edge may be there.</>,
+          <>Node 1 has the distance 0 and node 7 has 3. With this edge you’d reach 5 by 1–7–5 in 2 steps, but we were told that 4 is the shortest.</>,
+          <>Nodes 4 and 7 are both 3 steps from node 1, so the edge joins 3 and 3. It makes no way shorter, so it may be there.</>,
+        ]}
+        right="A, C"
+        check={<>Edges between equal distances never shorten anything. That’s a quick test: it’s exactly the rings of a breadth-first search from node 1.</>}
+      />
     ),
   },
   {
@@ -123,11 +162,15 @@ for k in range(5):
 print(sum(map(sum, r)), r[0][0], r[3][3])`,
     answer: r`16,\ \ 1,\ \ 0`, verify: "16, 1, 0",
     solution: (
-      <>
-        <p>It&rsquo;s the same three loops with yes and no: at the end, <code>r[i][j]</code> says whether there&rsquo;s a route from <code>i</code> to <code>j</code> with at least one arrow. The arrows are 0 → 1 → 2 → 0, 2 → 3 and 3 → 4.</p>
-        <p>0, 1 and 2 are on a loop, so each reaches all five, itself included: 15. Node 3 reaches only 4: 1 more. Node 4 reaches nobody. Total 16.</p>
-        <p><strong>Check:</strong> <code>r[0][0]</code> is 1 because you can leave 0 and come back. From 3 you can&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>The same three loops, but with yes and no in place of distances: at the end, <code>r[i][j]</code> is 1 if there’s a route from <code>i</code> to <code>j</code> with <strong>at least one</strong> arrow. So don’t trace the loops. Draw the arrows and ask who reaches whom.</>}
+        steps={[
+          { do: <>The arrows: 0 → 1 → 2 → 0 is a ring. Then 2 → 3 and 3 → 4.</>, why: <><RowTable cols="from reaches number" rows="0 0,_1,_2,_3,_4 5 | 1 0,_1,_2,_3,_4 5 | 2 0,_1,_2,_3,_4 5 | 3 4 1 | 4 nobody 0" /><MathBlock tight>{r`5 + 5 + 5 + 1 + 0 = 16`}</MathBlock></> },
+          { do: <><code>r[0][0]</code>: can you leave 0 and come back? Yes, round the ring.</>, math: r`1` },
+          { do: <><code>r[3][3]</code>: from 3 there’s no way back.</>, math: r`0` },
+        ]}
+        check={<>Notice that a node reaches <strong>itself</strong> only if it lies on a cycle. That’s how this table finds cycles: look for a 1 on the diagonal.</>}
+      />
     ),
   },
   {
@@ -136,10 +179,17 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
     options: opts(<>Floyd&ndash;Warshall takes about <M>{r`V^3`}</M> steps, whatever <M>E</M> is</>, <>Dijkstra with a heap from every node takes about <M>{r`V(V + E)\log V`}</M></>, <>if <M>E</M> is about <M>V</M>, repeated Dijkstra is quicker for large <M>V</M></>, <>if nearly every pair is joined, repeated Dijkstra with a heap grows more slowly</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>With <M>{r`E \approx V`}</M>, B gives about <M>{r`V^2\log V`}</M>, which is far below <M>{r`V^3`}</M>: C is true. With <M>{r`E \approx V^2/2`}</M> it gives about <M>{r`V^3\log V`}</M>, which is above it: D is false.</p>
-        <p><strong>Check:</strong> for <M>{r`V = 1000`}</M> the first case is about 20 million against a billion.</p>
-      </>
+      <Solve
+        idea={<>Two methods for the same table. The three loops always cost <M>{r`V^3`}</M>. <strong>Dijkstra</strong> from every node costs about <M>{r`V(V + E)\log V`}</M>. So which one wins depends on the number of edges. Put in the two extreme cases.</>}
+        choices={[
+          <>The method is three loops inside each other, and each goes over all nodes. The number of edges, <M>{r`E`}</M>, doesn’t appear anywhere.</>,
+          <>One search with a heap costs <M>{r`(V + E)\log V`}</M>, and there are <M>{r`V`}</M> of them.</>,
+          <>With <M>{r`E \approx V`}</M>, Dijkstra from every node costs about <M>{r`V^2 \log V`}</M>. For large <M>{r`V`}</M> that’s far below the <M>{r`V^3`}</M> of the three loops.</>,
+          <>With <M>{r`E \approx V^2/2`}</M> it’s about <M>{r`V^3 \log V`}</M>. That’s <strong>above</strong> <M>{r`V^3`}</M>, not below.</>,
+        ]}
+        right="A, B, C"
+        check={<>For <M>{r`V = 1000`}</M> and few edges: about <M>{r`2 \cdot 10^7`}</M> steps against <M>{r`10^9`}</M>. With nearly all pairs joined, the plain three loops win, and they’re also much easier to write.</>}
+      />
     ),
   },
   {
@@ -148,11 +198,14 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
       built between 1 and 4. What are <M>{r`d(2,4)`}</M> and <M>{r`d(1,3)`}</M> now?</>,
     answer: r`5,\ \ 5`, verify: "5, 5",
     solution: (
-      <>
-        <MathBlock>{r`\begin{aligned} d(2,4) &= \min(6,\ d(2,1) + 2) = \min(6,\ 5) = 5, \\ d(1,3) &= \min(5,\ 2 + d(4,3)) = \min(5,\ 6) = 5. \end{aligned}`}</MathBlock>
-        <p>The first gets shorter. For the second, the new way is longer than the old one.</p>
-        <p><strong>Check:</strong> the triangle inequality still holds: <M>{r`d(2,4) = 5 \le d(2,3) + d(3,4) = 6`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A new road can only make things <strong>shorter</strong>. For each pair ask: is the way over the new road shorter than the old distance? Walk to one end of it, cross it, and go on.</>}
+        steps={[
+          { do: <>From 2 to 4: go to 1, then take the new road.</>, math: r`\min(6, \ 3 + 2) = 5` },
+          { do: <>From 1 to 3: take the new road to 4, then go on.</>, math: r`\min(5, \ 2 + 4) = 5` },
+        ]}
+        check={<>The first gets shorter, the second doesn’t. Test the triangle rule with the new numbers: <M>{r`d(2, 4) = 5`}</M> is at most <M>{r`d(2, 3) + d(3, 4) = 2 + 4 = 6`}</M>. Fine.</>}
+      />
     ),
   },
   {
@@ -162,11 +215,14 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
     answer: r`50,\ \ 2500`, verify: "50, 2500",
     technique: "when all nodes look alike, one row tells you the whole table",
     solution: (
-      <>
-        <p>The node straight across is 50 away. The others come in pairs at distances 1 to 49:</p>
-        <MathBlock>{r`2(1 + 2 + \cdots + 49) + 50 = 2450 + 50 = 2500.`}</MathBlock>
-        <p><strong>Check:</strong> a ring of 4: distances 1, 1, 2, which add to 4, and <M>{r`(4/2)^2 = 4`}</M>. Here <M>{r`50^2 = 2500`}</M>.</p>
-      </>
+      <Solve
+        idea={<>In a ring you can go either way, and you take the shorter one. So nobody is further than half the ring. All nodes look the same, so every row has the same numbers. List them for one node.</>}
+        steps={[
+          { do: <>The farthest node lies straight across the ring, half of the 100 steps away.</>, math: r`\frac{100}{2} = 50` },
+          { do: <>All others come in pairs, one to the left and one to the right, at the distances 1 to 49.</>, math: r`2(1 + 2 + \cdots + 49) + 50 = 2450 + 50 = 2500` },
+        ]}
+        check={<>Try a ring of 4: the distances are 1, 1 and 2, together 4, and that’s <M>{r`(4/2)^2`}</M>. Here <M>{r`50^2 = 2500`}</M>. For an even ring it’s always half the ring, squared.</>}
+      />
     ),
   },
   {
@@ -177,11 +233,14 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
     answer: r`5,\ \ 20`, verify: "5, 20",
     technique: "after round k the table is right for routes that stop only at 1 to k",
     solution: (
-      <>
-        <p>From 1 to 6 along the row you stop at 2, 3, 4 and 5. All allowed: 5.</p>
-        <p>From 1 to 10 along the row you&rsquo;d stop at 6, 7, 8 and 9 as well, and those aren&rsquo;t allowed yet. All it has is the direct arrow: 20.</p>
-        <p><strong>Check:</strong> 1 to 10 keeps the value 20 until round 9, when the last missing stop is allowed. Then it drops straight to 9.</p>
-      </>
+      <Solve
+        idea={<>After the rounds 1 to 5, the table holds the best ways that use only the nodes 1 to 5 as <strong>stops in between</strong>. The start and the end don’t count as stops. So ask for each pair which stops the good way needs.</>}
+        steps={[
+          { do: <>From 1 to 6 along the row you stop at 2, 3, 4 and 5. All are allowed.</>, math: r`5` },
+          { do: <>From 1 to 10 along the row you’d also stop at 6, 7, 8 and 9. Those aren’t allowed yet. So all it has is the direct arrow.</>, math: r`20` },
+        ]}
+        check={<>When does the entry for 1 to 10 fall to 9? Only in round 9, when the last missing stop is allowed. So in between, the table isn’t wrong, it answers a smaller question.</>}
+      />
     ),
   },
   {
@@ -197,11 +256,17 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
     verify: "A, C, D",
     technique: "the triangle inequality is the only thing to test: a table that obeys it is its own graph",
     solution: (
-      <>
-        <p>All four are symmetric with zeros on the diagonal. In <strong>B</strong>, 1 to 3 is 7, but by way of 2 it&rsquo;s <M>{r`3 + 2 = 5`}</M>. So 7 can&rsquo;t be the shortest.</p>
-        <p>In the others no detour is shorter. Take the numbers themselves as roads, and the three loops change nothing: the table is right.</p>
-        <p><strong>Check:</strong> in A, 5 equals the detour <M>{r`3 + 2`}</M> exactly. Equal is fine.</p>
-      </>
+      <Solve
+        idea={<>A table of shortest distances must have zeros on the diagonal, be symmetric (roads go both ways), and obey the <strong>triangle rule</strong>: no detour is shorter than the entry. Here all four are symmetric, so test the detours.</>}
+        choices={[
+          <>From 1 to 3 the table says 5. Over node 2 it’s <M>{r`3 + 2 = 5`}</M> as well. Equal is fine, because no detour is <strong>shorter</strong> than the entry.</>,
+          <>1 to 3 is 7, but over 2 it’s only <M>{r`3 + 2 = 5`}</M>. So 7 can’t be the shortest.</>,
+          <>Between two nodes the table says 4. A detour over the third node costs <M>{r`4 + 4 = 8`}</M>, which is longer, so the 4 really is the shortest. A triangle with three edges of length 4 gives exactly this table.</>,
+          <>The detours are <M>{r`1 + 2 = 3`}</M>, <M>{r`2 + 2 = 4`}</M> and <M>{r`2 + 1 = 3`}</M>. All longer.</>,
+        ]}
+        right="A, C, D"
+        check={<>Why is passing the test enough? Take the numbers themselves as roads. No detour is shorter, so the three loops change nothing, and the table is the right one for this graph.</>}
+      />
     ),
   },
   {
@@ -216,11 +281,14 @@ print(sum(map(sum, r)), r[0][0], r[3][3])`,
     answer: r`0.72,\ \ 0.45`, verify: "0.72, 0.45",
     technique: "keep the three loops and change what they combine: multiply along a route, keep the largest",
     solution: (
-      <>
-        <p>From 1 to 3 by way of 2: <M>{r`0.9 \times 0.8 = 0.72`}</M>, better than the direct 0.6. From 1 to 4 by way of 2: <M>{r`0.9 \times 0.5 = 0.45`}</M>. By way of 2 and 3 it&rsquo;s <M>{r`0.72 \times 0.5 = 0.36`}</M>.</p>
-        <p>It works because a longer route can never be better than its own beginning: every factor is at most 1. That plays the part of &ldquo;no negative roads&rdquo;.</p>
-        <p><strong>Check:</strong> take <M>{r`-\log`}</M> of every number. Products turn into sums, largest into smallest, and it&rsquo;s an ordinary shortest-path problem.</p>
-      </>
+      <Solve
+        idea={<>All connections on the way must work. They’re independent, so <strong>multiply</strong>. You want the largest product. A longer way can never be better than its own beginning, because every factor is at most 1. So the shortest-path methods work here too.</>}
+        steps={[
+          { do: <>From 1 to 3: directly, or over 2.</>, math: r`0.6, \qquad 0.9 \cdot 0.8 = 0.72` },
+          { do: <>From 1 to 4: over 2, or over 2 and 3.</>, math: r`0.9 \cdot 0.5 = 0.45, \qquad 0.72 \cdot 0.5 = 0.36`, why: <>So 0.72 and 0.45.</> },
+        ]}
+        check={<>Turn it into an ordinary problem: take <M>{r`-\log`}</M> of every number. Products become sums, “largest” becomes “smallest”, and “at most 1” becomes “never negative”.</>}
+      />
     ),
   },
 ];

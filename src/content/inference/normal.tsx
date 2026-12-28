@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/the-standard-normal, to the standard in
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: Z is standard normal with CDF Φ; standardising is
 // z = (x − μ)/σ; a quantile of N(μ, σ²) is μ + σΦ⁻¹(u). Φ values are quoted to four or five places,
 // and answers are computed from unrounded z.
+
+const r = String.raw;
 
 export const NORMAL_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -22,15 +25,15 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.0668,\ \ 0.0668,\ \ 0.8664`,
     verify: "0.0668, 0.0668, 0.8664",
     solution: (
-      <>
-        <p>The upper tail is the complement, and symmetry turns the left tail into the same upper tail:</p>
-        <MathBlock>{String.raw`\begin{gathered} P(Z > 1.5) = 1 - \Phi(1.5) = 0.0668, \\ P(Z \le -1.5) = \Phi(-1.5) = 1 - \Phi(1.5) = 0.0668, \\ P(-1.5 < Z \le 1.5) = \Phi(1.5) - \Phi(-1.5) = 2\Phi(1.5) - 1 = 0.8664. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the three pieces, left tail, middle and right tail, add to{" "}
-          <M>{String.raw`0.0668 + 0.8664 + 0.0668 = 1`}</M>. One value of <M>{String.raw`\Phi`}</M> at a positive{" "}
-          <M>z</M> answers every question about <M>{String.raw`\pm z`}</M>, which is why printed tables stop at 0.
-        </p>
-      </>
+      <Solve
+        idea={<><M>{r`\Phi(z)`}</M> is the area under the bell curve to the <strong>left</strong> of <M>{r`z`}</M>. Two facts turn one value into many. The whole area is 1, so the right tail is <M>{r`1 - \Phi(z)`}</M>. And the curve is symmetric, so the left tail beyond <M>{r`-1.5`}</M> is as large as the right tail beyond 1.5.</>}
+        steps={[
+          { do: <>The table gives the area on the left. So take it away from 1.</>, math: r`P(Z > 1.5) = 1 - 0.9332 = 0.0668` },
+          { do: <>The left tail is its mirror image.</>, math: r`P(Z \le -1.5) = 0.0668` },
+          { do: <>The middle is what’s left.</>, math: r`1 - 0.0668 - 0.0668 = 0.8664` },
+        ]}
+        check={<>The three pieces make <M>{r`0.0668 + 0.8664 + 0.0668 = 1`}</M>. So one value of <M>{r`\Phi`}</M> answers every question about <M>{r`-1.5`}</M> and 1.5. That’s why printed tables only list positive <M>{r`z`}</M>.</>}
+      />
     ),
   },
   {
@@ -43,16 +46,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.9332,\ \ 0.8275`,
     verify: "0.9332, 0.8275",
     solution: (
-      <>
-        <p>Standardise each endpoint, then read <M>{String.raw`\Phi`}</M>:</p>
-        <MathBlock>{String.raw`\begin{gathered} z_{62} = \frac{62 - 50}{8} = 1.5, \qquad z_{40} = \frac{40 - 50}{8} = -1.25, \\ P(T \le 62) = \Phi(1.5) = 0.93319, \\ P(40 < T \le 62) = \Phi(1.5) - \Phi(-1.25) = 0.93319 - 0.10565 = 0.82754. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> 40 is 1.25 standard deviations below the mean and 62 is 1.5 above, so the interval
-          is a little more than the 68% within one standard deviation each way and a little less than the 95% within
-          two. Rounding each <M>{String.raw`\Phi`}</M> to four places first gives 0.8276; carry a fifth place when you
-          subtract two of them.
-        </p>
-      </>
+      <Solve
+        idea={<>Every normal distribution is the standard one, moved and stretched. So turn each time into a <M>{r`z`}</M>-score, “how many standard deviations from the mean”, and read the standard table. For a range, subtract two readings.</>}
+        steps={[
+          { do: <>Take away the mean, and divide by the standard deviation. First for 62:</>, math: r`\frac{62 - 50}{8} = 1.5` },
+          { do: <>The same for 40. It lies below the mean, so it’s negative.</>, math: r`\frac{40 - 50}{8} = -1.25` },
+          { do: <>Look up the area on the left of 1.5.</>, math: r`\Phi(1.5) = 0.93319 \approx 0.9332` },
+          { do: <>Between the two: the area on the left of 62 minus the area on the left of 40.</>, math: r`\Phi(1.5) - \Phi(-1.25) = 0.93319 - 0.10565 \approx 0.8275` },
+        ]}
+        check={<>One standard deviation to each side holds 68%, two hold 95%. Here it’s 1.25 down and 1.5 up, so something in between. 83% fits. (When you subtract two table values, carry one digit more than you want in the end.)</>}
+      />
     ),
   },
   {
@@ -65,18 +68,14 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.8036,\ \ 0.8396`,
     verify: "0.8036, 0.8396",
     solution: (
-      <>
-        <p>
-          A quantile of <M>{String.raw`N(\mu, \sigma^2)`}</M> is the standard one, stretched and shifted:{" "}
-          <M>{String.raw`Q(u) = \mu + \sigma\,\Phi^{-1}(u)`}</M>. With <M>{String.raw`\Phi^{-1}(0.05) = -1.6449`}</M> and{" "}
-          <M>{String.raw`\Phi^{-1}(0.975) = 1.96`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} Q(0.05) = 0.82 - 1.6449 \times 0.01 = 0.8036, \\ Q(0.975) = 0.82 + 1.96 \times 0.01 = 0.8396. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`\Phi^{-1}(0.05)`}</M> is negative by symmetry, the mirror image of{" "}
-          <M>{String.raw`\Phi^{-1}(0.95) = 1.6449`}</M>; a 5th percentile must sit below the mean.
-        </p>
-      </>
+      <Solve
+        idea={<>A percentile goes the other way: from an area to a value. First find the <M>{r`z`}</M> that belongs to the area in the standard table. Then stretch and move it: <M>{r`\text{value} = \mu + z\sigma`}</M>. A 5th percentile lies below the mean, so its <M>{r`z`}</M> is negative.</>}
+        steps={[
+          { do: <>5% to the left: <M>{r`z = -1.6449`}</M>.</>, math: r`0.82 - 1.6449 \cdot 0.01 = 0.82 - 0.0164 = 0.8036` },
+          { do: <>97.5% to the left: <M>{r`z = 1.96`}</M>.</>, math: r`0.82 + 1.96 \cdot 0.01 = 0.82 + 0.0196 = 0.8396` },
+        ]}
+        check={<>The first is a bit more than 1.6 standard deviations below the mean, the second almost 2 above. So 5% of the retrainings score below 0.8036, although nothing about the model has changed except luck.</>}
+      />
     ),
   },
   {
@@ -89,15 +88,15 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`2,\ \ -1,\ \ 55`,
     verify: "2, -1, 55",
     solution: (
-      <>
-        <MathBlock>{String.raw`z_{61} = \frac{61 - 37}{12} = 2, \qquad z_{25} = \frac{25 - 37}{12} = -1, \qquad x = 37 + 1.5 \times 12 = 55.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> undo the first: <M>{String.raw`37 + 2 \times 12 = 61`}</M>. A z-score is a
-          position measured in standard deviations from the mean, and the map back is the same line read the other
-          way. This is what scikit-learn&rsquo;s <code>StandardScaler</code> does to every column, with the
-          training rows&rsquo; mean and standard deviation, and it does it to the test rows too.
-        </p>
-      </>
+      <Solve
+        idea={<>A <M>{r`z`}</M>-score measures a value in standard deviations from the mean: subtract the mean, divide by the standard deviation. To go back, do the opposite: multiply by the standard deviation, add the mean.</>}
+        steps={[
+          { do: <>For age 61, take away the mean and divide by the standard deviation.</>, math: r`\frac{61 - 37}{12} = \frac{24}{12} = 2` },
+          { do: <>For age 25, the same. It’s below the mean.</>, math: r`\frac{25 - 37}{12} = \frac{-12}{12} = -1` },
+          { do: <>Now backwards: go 1.5 standard deviations up from the mean.</>, math: r`37 + 1.5 \cdot 12 = 37 + 18 = 55` },
+        ]}
+        check={<>Undo the first: <M>{r`37 + 2 \cdot 12 = 61`}</M>. This is exactly what a <code>StandardScaler</code> does to every column. And it uses the mean and standard deviation of the training rows for the test rows too.</>}
+      />
     ),
   },
   {
@@ -110,14 +109,15 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`-1.166;\ \ 405.56\ \text{to}\ 437.37`,
     verify: "-1.166, 405.56, 437.37",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} z = \frac{412 - 421.465}{8.116} = -1.166, \\ 421.465 \pm 1.96 \times 8.116 = 421.465 \pm 15.907 = 405.56\ \text{to}\ 437.37. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the page&rsquo;s first cell prints the same z, and finds that 95.16% of test sets
-          score from 406 to 437, the whole numbers inside the range. Your 412 sits well inside: by the normal, about
-          one test set in eight scores 412 or lower, and the exact count on the last page said 13.5%.
-        </p>
-      </>
+      <Solve
+        idea={<>The number of right answers is nearly normal, with a known mean and standard deviation. The <M>{r`z`}</M>-score says how unusual 412 is. And 95% of all test sets land within 1.96 standard deviations of the mean.</>}
+        steps={[
+          { do: <>How far is 412 from the mean?</>, math: r`\frac{412 - 421.465}{8.116} = \frac{-9.465}{8.116} \approx -1.166` },
+          { do: <>95% of the area lies within 1.96 standard deviations. That’s this distance:</>, math: r`1.96 \cdot 8.116 \approx 15.907` },
+          { do: <>Down and up from the mean.</>, math: r`421.465 - 15.907 \approx 405.56, \qquad 421.465 + 15.907 \approx 437.37` },
+        ]}
+        check={<>412 lies well inside this range, so it’s an ordinary result. A <M>{r`z`}</M> of <M>{r`-1.17`}</M> or lower comes up in about 12% of test sets: one in eight.</>}
+      />
     ),
   },
 
@@ -133,18 +133,14 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.1611\ \text{(half step)},\ \ 0.1465\ \text{(without)}`,
     verify: "0.1611, 0.1465",
     solution: (
-      <>
-        <p>
-          <M>K</M> is a whole number, so <M>{String.raw`K \ge 430`}</M> is the same event as{" "}
-          <M>{String.raw`K > 429.5`}</M>: the bars from 430 up begin at 429.5. Standardise that edge:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} 1 - \Phi\!\left(\frac{429.5 - 421.465}{8.116}\right) = 1 - \Phi(0.990) = 0.1611, \\ 1 - \Phi\!\left(\frac{430 - 421.465}{8.116}\right) = 1 - \Phi(1.052) = 0.1465. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the exact value is <M>{String.raw`1 - F(429)`}</M>, read off the last page&rsquo;s
-          table: <M>{String.raw`1 - 0.8389 = 0.1611`}</M>. With the half step the normal matches to four places;
-          without it, the answer drops the whole bar at 430 and is off by a tenth of itself.
-        </p>
-      </>
+      <Solve
+        idea={<>The count takes whole numbers, and the normal curve is continuous. Give each whole number a bar of width 1: the bar of 430 runs from 429.5 to 430.5. “At least 430” starts at the <strong>left</strong> edge of that bar. That’s the half step.</>}
+        steps={[
+          { do: <>With the half step, “at least 430” begins at 429.5.</>, math: r`z = \frac{429.5 - 421.465}{8.116} = 0.990, \qquad 1 - \Phi(0.990) \approx 0.1611` },
+          { do: <>Without it, you start at 430 and lose half a bar.</>, math: r`z = \frac{430 - 421.465}{8.116} = 1.0516, \qquad 1 - \Phi(1.0516) \approx 0.1465` },
+        ]}
+        check={<>The exact value is 0.1611, so the half step gets it right to four places. Without it you cut the bar of 430 in half and lose about 0.015, a tenth of the answer.</>}
+      />
     ),
   },
   {
@@ -158,24 +154,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.3293;\ \ 0.1884`,
     verify: "0.3293, 0.1884",
     solution: (
-      <>
-        <p>
-          Look at the difference <M>{String.raw`D = \hat A - \hat B`}</M>. For independent normals the means subtract
-          and the variances add, so <M>D</M> is normal with mean 0.01 and standard deviation{" "}
-          <M>{String.raw`\sqrt{0.016^2 + 0.016^2} = 0.02263`}</M>. B measures higher when <M>{String.raw`D < 0`}</M>:
-        </p>
-        <MathBlock>{String.raw`P(D < 0) = \Phi\!\left(\frac{0 - 0.01}{0.02263}\right) = \Phi(-0.442) = 0.3293.`}</MathBlock>
-        <p>
-          Four times the cases halves each standard deviation, so the difference&rsquo;s halves to 0.01131:
-        </p>
-        <MathBlock>{String.raw`P(D < 0) = \Phi(-0.884) = 0.1884.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the variance of a difference is a sum, never a difference: subtracting the
-          variances would give 0 and the absurd answer that B never wins. With a one-point gap and 500-case test sets,
-          the worse model comes out ahead one time in three, and quadrupling the test set still leaves it ahead nearly
-          one time in five.
-        </p>
-      </>
+      <Solve
+        idea={<>“B measures higher than A” is a question about the <strong>difference</strong> of the two scores. The difference of two independent normals is normal: the means subtract, and the variances <strong>add</strong>. So find the chance that the difference is below 0.</>}
+        steps={[
+          { do: <>The mean of the difference A minus B.</>, math: r`0.85 - 0.84 = 0.01` },
+          { do: <>For independent scores the variances add. Take the root of the sum.</>, math: r`\sqrt{0.016^2 + 0.016^2} \approx 0.02263` },
+          { do: <>How far is 0 below the mean?</>, math: r`z = \frac{0 - 0.01}{0.02263} \approx -0.442, \qquad \Phi(-0.442) \approx 0.3293` },
+          { do: <>Four times the cases halve every standard deviation.</>, math: r`\frac{0.02263}{2} \approx 0.01131, \qquad \Phi(-0.884) \approx 0.1884` },
+        ]}
+        check={<>So the worse model wins one time in three with 500 cases, and still one time in five with 2,000. A tempting mistake is to subtract the variances: that would give 0, and B could never win.</>}
+      />
     ),
   },
   {
@@ -189,20 +177,15 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.0228;\ \ 400`,
     verify: "0.0228, 400",
     solution: (
-      <>
-        <p>
-          The average of <M>n</M> independent values has mean 80 and standard deviation{" "}
-          <M>{String.raw`40/\sqrt n`}</M>, and by the central limit theorem it is approximately normal even though one
-          response is not:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} \frac{40}{\sqrt{100}} = 4, \qquad P(\bar X > 88) \approx 1 - \Phi\!\left(\frac{88 - 80}{4}\right) = 1 - \Phi(2) = 0.0228, \\ \frac{40}{\sqrt n} = 2 \;\Rightarrow\; n = 400. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> halving the standard deviation from 4 to 2 takes four times the responses, the
-          square-root law from the first page. With a long right tail, the true share above 88 is likely a little
-          more than 0.0228: the page&rsquo;s mean loss on 100 cases put 3.6% above the normal&rsquo;s upper 2.5%
-          point.
-        </p>
-      </>
+      <Solve
+        idea={<>Single response times aren’t normal: they have a long tail. But the <strong>average</strong> of 100 of them nearly is, by the central limit theorem. Its mean is 80, and its standard deviation is 40 divided by <M>{r`\sqrt{100}`}</M>.</>}
+        steps={[
+          { do: <>The standard deviation of the average.</>, math: r`\frac{40}{\sqrt{100}} = 4` },
+          { do: <>How far is 88 above the mean?</>, math: r`z = \frac{88 - 80}{4} = 2, \qquad 1 - \Phi(2) \approx 0.0228` },
+          { do: <>For a standard deviation of 2, solve.</>, math: r`\frac{40}{\sqrt n} = 2 \quad\Rightarrow\quad \sqrt n = 20 \quad\Rightarrow\quad n = 400` },
+        ]}
+        check={<>Half the spread needs four times the data: <M>{r`100 \cdot 4 = 400`}</M>. Because of the long tail to the right, the true chance to be above 88 is probably a little larger than 0.0228.</>}
+      />
     ),
   },
   {
@@ -215,18 +198,15 @@ export const NORMAL_PROBLEMS: Problem[] = [
     answer: String.raw`0.0249;\ \ 0.0490`,
     verify: "0.0249, 0.0490",
     solution: (
-      <>
-        <p>
-          A continuous variable gives any single value probability 0, so give the whole number <M>k</M> the bar that
-          stands over it, from <M>{String.raw`k - \tfrac12`}</M> to <M>{String.raw`k + \tfrac12`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} P(K = 412) \approx \Phi\!\left(\frac{412.5 - 421.465}{8.116}\right) - \Phi\!\left(\frac{411.5 - 421.465}{8.116}\right) \\ = \Phi(-1.105) - \Phi(-1.228) = 0.0249, \\ P(K = 421) \approx \Phi(0.0043) - \Phi(-0.1189) = 0.0490. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> a bar of width 1 has area close to its height, the density at its centre:{" "}
-          <M>{String.raw`\varphi(-1.166)/8.116 = 0.0249`}</M>. The exact values are 0.0243 and 0.0489. Near the centre
-          the approximation is almost perfect; out at 412 it is about 3% high.
-        </p>
-      </>
+      <Solve
+        idea={<>A continuous curve gives any single point the probability 0. So give the whole number <M>{r`k`}</M> its bar, from <M>{r`k - 0.5`}</M> to <M>{r`k + 0.5`}</M>, and take the area of the curve over that bar.</>}
+        steps={[
+          { do: <>The bar of 412 runs from 411.5 to 412.5.</>, math: r`z = \frac{411.5 - 421.465}{8.116} \approx -1.2278, \qquad z = \frac{412.5 - 421.465}{8.116} \approx -1.1046` },
+          { do: <>Take the area left of the lower edge away from that left of the upper edge.</>, math: r`0.13466 - 0.10976 \approx 0.0249` },
+          { do: <>The bar of 421, from 420.5 to 421.5.</>, math: r`z \approx -0.1189 \text{ to } 0.0043, \qquad 0.50172 - 0.45268 \approx 0.0490` },
+        ]}
+        check={<>A bar of width 1 has nearly the area of its height: <M>{r`\varphi(-1.166)/8.116 = \tfrac{0.2022}{8.116} \approx 0.0249`}</M>. The exact values are 0.0243 and 0.0489. In the middle the curve fits almost perfectly, and further out it’s a little off.</>}
+      />
     ),
   },
 
@@ -246,20 +226,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     verify: "0.8174, 0.0259, 0.1041",
     technique: "every normal quantile is μ + σΦ⁻¹(u): two known quantiles pin down μ and σ",
     solution: (
-      <>
-        <p>
-          &ldquo;A quarter below 0.80&rdquo; says <M>{String.raw`Q(0.25) = 0.80`}</M>, and &ldquo;5% above 0.86&rdquo; says{" "}
-          <M>{String.raw`Q(0.95) = 0.86`}</M>. With <M>{String.raw`\Phi^{-1}(0.25) = -0.6745`}</M> and{" "}
-          <M>{String.raw`\Phi^{-1}(0.95) = 1.6449`}</M>, these are two straight-line equations:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} \mu - 0.6745\,\sigma = 0.80, \qquad \mu + 1.6449\,\sigma = 0.86, \\ \sigma = \frac{0.06}{2.3194} = 0.0259, \qquad \mu = 0.80 + 0.6745 \times 0.0259 = 0.8174. \end{gathered}`}</MathBlock>
-        <MathBlock>{String.raw`P(\text{score} > 0.85) = 1 - \Phi\!\left(\frac{0.85 - 0.8174}{0.0259}\right) = 1 - \Phi(1.258) = 0.1041.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> 0.85 lies between the 75th and the 95th percentile, and 0.1041 lies between 0.25 and
-          0.05. On normal probability paper, where the axis is stretched so that <M>{String.raw`\Phi^{-1}(u)`}</M> is
-          even, every normal&rsquo;s quantiles fall on a straight line, and any two points fix it.
-        </p>
-      </>
+      <Solve
+        idea={<>Each statement about a share is a statement about a percentile. “A quarter below 0.80” is the 25th percentile, “5% above 0.86” is the 95th. Each gives an equation <M>{r`\mu + z\sigma = \text{value}`}</M>. Two equations, two unknowns.</>}
+        steps={[
+          { do: <>The <M>{r`z`}</M> values from the table are <M>{r`-0.6745`}</M> and <M>{r`1.6449`}</M>.</>, math: r`\begin{cases}\mu - 0.6745\sigma = 0.80 & \quad(1)\\ \mu + 1.6449\sigma = 0.86 & \quad(2)\end{cases}` },
+          { do: <>Subtract (1) from (2). The <M>{r`\mu`}</M> disappears.</>, math: r`2.3194\sigma = 0.06 \quad\Rightarrow\quad \sigma \approx 0.0259` },
+          { do: <>Put this <M>{r`\sigma`}</M> into (1), and solve for <M>{r`\mu`}</M>.</>, math: r`\mu = 0.80 + 0.6745 \cdot 0.02587 \approx 0.8174` },
+          { do: <>See how many standard deviations 0.85 lies above the mean, and take the area beyond.</>, math: r`z = \frac{0.85 - 0.81745}{0.02587} \approx 1.258, \qquad 1 - \Phi(1.258) \approx 0.1041` },
+        ]}
+        check={<>0.85 lies between the 75th and the 95th percentile, so between 25% and 5% of the runs should be above it. 10.4% fits.</>}
+      />
     ),
   },
   {
@@ -277,21 +253,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     verify: "9604, 6147",
     technique: "p(1 − p) ≤ 1/4 for a worst case; on p ≥ 0.8 it is largest at the boundary",
     solution: (
-      <>
-        <p>The requirement is <M>{String.raw`1.96\sqrt{p(1-p)/n} \le 0.01`}</M>, that is</p>
-        <MathBlock>{String.raw`n \ge \left(\frac{1.96}{0.01}\right)^2 p(1-p) = 38{,}416\, p(1 - p).`}</MathBlock>
-        <p>
-          The parabola <M>{String.raw`p(1-p)`}</M> peaks at <M>{String.raw`p = \tfrac12`}</M> with value{" "}
-          <M>{String.raw`\tfrac14`}</M>, so <M>{String.raw`n \ge 9{,}604`}</M> covers every possible accuracy. For{" "}
-          <M>{String.raw`p \ge 0.8`}</M> the parabola is falling, so its largest value is at the boundary,{" "}
-          <M>{String.raw`0.8 \times 0.2 = 0.16`}</M>, and <M>{String.raw`n \ge 6{,}146.6`}</M>, so 6,147 cases.
-        </p>
-        <p>
-          <strong>Check:</strong> at the world&rsquo;s own accuracy, <M>{String.raw`p(1-p) = 0.1324`}</M> and 5,087
-          cases would do. Knowing the accuracy is high saves more than a third of the worst-case test set. Both are
-          far beyond the 500 most test sets have: on 500 cases the 95% margin is 3.2 points.
-        </p>
-      </>
+      <Solve
+        idea={<>“Within one point with 95%” means that 1.96 standard errors must fit into 0.01. The standard error of an accuracy is <M>{r`\sqrt{\tfrac{p(1 - p)}{n}}`}</M>, and it depends on the unknown <M>{r`p`}</M>. So use the <strong>worst</strong> <M>{r`p`}</M> that’s possible.</>}
+        steps={[
+          { do: <>Solve <M>{r`1.96\sqrt{\tfrac{p(1 - p)}{n}} \le 0.01`}</M> for <M>{r`n`}</M>.</>, math: r`n \ge \left(\frac{1.96}{0.01}\right)^2 p(1 - p) = 38416 \cdot p(1 - p)` },
+          { do: <>Without any knowledge, <M>{r`p(1 - p)`}</M> is largest at <M>{r`\tfrac12`}</M>, where it’s <M>{r`\tfrac14`}</M>.</>, math: r`\frac{38416}{4} = 9604` },
+          { do: <>If <M>{r`p`}</M> is at least 0.8, the largest value is at 0.8 itself, since the parabola falls there.</>, math: r`38416 \cdot 0.8 \cdot 0.2 = 38416 \cdot 0.16 = 6146.56` },
+          { do: <>The number of cases must be whole, and enough. So round up.</>, math: r`6147` },
+        ]}
+        check={<>Knowing that the model is good saves more than a third of the cases. Both numbers are far more than the 500 that many test sets have. With 500 cases at 0.84 the margin is <M>{r`1.96 \cdot 0.0164 \approx 0.032`}</M>, so 3 points.</>}
+      />
     ),
   },
   {
@@ -310,19 +281,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     verify: "0.3973, 1.824",
     technique: "the maximum of n is at most z only if every one is: its CDF is Φⁿ",
     solution: (
-      <>
-        <p>
-          The best is at most <M>z</M> exactly when every one of the twenty is, and they are independent, so its CDF is{" "}
-          <M>{String.raw`\Phi(z)^{20}`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} P(\text{best} > 1.96) = 1 - \Phi(1.96)^{20} = 1 - 0.975^{20} = 0.3973, \\ \Phi(z)^{20} = 0.5 \;\Rightarrow\; \Phi(z) = 0.5^{1/20} = 0.96594 \;\Rightarrow\; z = 1.824. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> a single configuration exceeds 1.96 only 2.5% of the time; the best of twenty does
-          so 40% of the time, and half the time it looks at least 1.82 standard deviations better than it is. This is
-          the winner&rsquo;s curse: the score of a configuration chosen <em>because</em> it scored highest is biased
-          upward, and only an untouched test set measures it fairly. The many-comparisons page returns to it.
-        </p>
-      </>
+      <Solve
+        idea={<>The best of twenty is at most <M>{r`z`}</M> only if <strong>all twenty</strong> are. They’re independent, so the CDFs multiply: <M>{r`\Phi(z)^{20}`}</M>. That works for both questions.</>}
+        steps={[
+          { do: <>All twenty are at most 1.96.</>, math: r`0.975^{20} \approx 0.6027` },
+          { do: <>So the best is above it with</>, math: r`1 - 0.6027 = 0.3973` },
+          { do: <>The median of the best: set <M>{r`\Phi(z)^{20} = 0.5`}</M> and take the 20th root.</>, math: r`\Phi(z) = 0.5^{1/20} \approx 0.96594` },
+          { do: <>Find the <M>{r`z`}</M> with this area on its left.</>, math: r`z \approx 1.824` },
+        ]}
+        check={<>A single setting is above 1.96 in only 2.5% of cases, the best of twenty in 40%. So the winner of a search looks good partly because it was lucky. That’s the winner’s curse, and only a fresh test set shows how good it really is.</>}
+      />
     ),
   },
   {
@@ -342,19 +310,16 @@ export const NORMAL_PROBLEMS: Problem[] = [
     verify: "0.2436, 2.576, 0.5160",
     technique: "shift, then standardise: an effect moves the whole curve while the cutoffs stay put",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} p = 2\,\Phi(-1.166) = 2 \times 0.1218 = 0.2436, \\ 2(1 - \Phi(c)) = 0.01 \;\Rightarrow\; \Phi(c) = 0.995 \;\Rightarrow\; c = 2.576. \end{gathered}`}</MathBlock>
-        <p>
-          With the effect the statistic is <M>{String.raw`2 + Z`}</M>, and it lands beyond <M>{String.raw`\pm 1.96`}</M>{" "}
-          in either tail:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} P(2 + Z > 1.96) + P(2 + Z < -1.96) = \Phi(0.04) + \Phi(-3.96) \\ = 0.51595 + 0.00004 = 0.5160. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the effect puts the centre of the curve almost exactly on the cutoff 1.96, so about
-          half of it falls beyond: a real effect of two standard errors is detected only about half the time. The power
-          page builds on this picture: two curves, one cutoff.
-        </p>
-      </>
+      <Solve
+        idea={<>A two-sided <M>{r`p`}</M>-value counts both tails, so it’s twice the smaller one. Going backwards from a <M>{r`p`}</M>-value, halve it first. In the last part there’s a real effect: the curve is centred at 2 instead of 0, but the cutoffs stay where they are.</>}
+        steps={[
+          { do: <>The <M>{r`p`}</M>-value of <M>{r`-1.166`}</M>.</>, math: r`2 \cdot \Phi(-1.166) = 2 \cdot 0.1218 = 0.2436` },
+          { do: <>A <M>{r`p`}</M>-value of 0.01 means 0.005 in each tail, so 0.995 to the left.</>, math: r`\Phi(c) = 0.995 \quad\Rightarrow\quad c \approx 2.576` },
+          { do: <>With the effect: above 1.96 means that the noise is above <M>{r`1.96 - 2 = -0.04`}</M>.</>, math: r`\Phi(0.04) \approx 0.5160` },
+          { do: <>The other side is <M>{r`\Phi(-3.96)`}</M>, almost nothing.</>, math: r`0.51595 + 0.00004 \approx 0.5160` },
+        ]}
+        check={<>The centre of the shifted curve lies almost exactly on the cutoff, so about half of it falls beyond. That means: a real effect of two standard errors is found only every second time. The page on power is about exactly this.</>}
+      />
     ),
   },
 ];

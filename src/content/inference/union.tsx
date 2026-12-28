@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/many-comparisons, to the standard in docs/math-pedagogy-plan.md §5.
@@ -9,6 +10,8 @@ import type { Problem } from "@/components/Practice";
 // Bonferroni rejects p <= alpha/m; Holm compares the i-th smallest p with alpha/(m - i + 1) and stops at the first
 // failure; "independent" means the tests' verdicts are independent; E max of m independent standard normals is
 // 0.5642 (m = 2), 1.5388 (m = 10) and 1.8675 (m = 20).
+
+const r = String.raw;
 
 export const UNION_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -22,16 +25,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.2262;\ \ 0.01`,
     verify: "0.2262, 0.01",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} 1 - 0.95^5 = 1 - 0.7738 = 0.2262, \\ \alpha/m = 0.05/5 = 0.01. \end{gathered}`}</MathBlock>
-        <p>
-          Each test alone keeps its 5%; five of them together raise a false alarm more than one time in five.
-        </p>
-        <p>
-          <strong>Check:</strong> the union bound gives <M>{String.raw`5 \times 0.05 = 0.25`}</M>, a little above 0.2262,
-          as it must be: it counts the overlaps twice.
-        </p>
-      </>
+      <Solve
+        idea={<>“At least one false alarm” is the opposite of “no false alarm in any of the five”. Independent chances multiply. And <strong>Bonferroni’s</strong> remedy is simple: share the 5% among all the tests.</>}
+        steps={[
+          { do: <>No false alarm in five tests.</>, math: r`0.95^5 \approx 0.7738` },
+          { do: <>“At least one” is the opposite of “none”.</>, math: r`1 - 0.7738 = 0.2262` },
+          { do: <>Bonferroni divides the family level by the number of tests.</>, math: r`\frac{0.05}{5} = 0.01` },
+        ]}
+        check={<>With 0.01 each: <M>{r`1 - 0.99^5 = 0.049`}</M>, just below 5%. It works. And a rough estimate for the first: <M>{r`5 \cdot 0.05 = 0.25`}</M> is a little more than 0.2262, because it counts double alarms twice.</>}
+      />
     ),
   },
   {
@@ -44,20 +46,16 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`1;\ \ 2`,
     verify: "1, 2",
     solution: (
-      <>
-        <p>
-          Bonferroni compares every p-value with <M>{String.raw`0.05/5 = 0.01`}</M>: only 0.004 is below. Holm walks up
-          the sorted list with thresholds <M>{String.raw`0.05/5, 0.05/4, 0.05/3, \dots`}</M>:
-        </p>
-        <MathBlock>{String.raw`\begin{gathered} 0.004 \le 0.01 \ \checkmark, \qquad 0.011 \le 0.0125 \ \checkmark, \\ 0.020 > 0.0167 \ \text{stop.} \end{gathered}`}</MathBlock>
-        <p>
-          Holm rejects two. Once the first hypothesis is rejected, only four remain that could be true, so the second
-          test is held to <M>{String.raw`0.05/4`}</M> instead of <M>{String.raw`0.05/5`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> Holm&rsquo;s first threshold is Bonferroni&rsquo;s, so it can never reject fewer.
-        </p>
-      </>
+      <Solve
+        idea={<><strong>Bonferroni</strong> compares every <M>{r`p`}</M>-value with <M>{r`\tfrac{0.05}{5}`}</M>. <strong>Holm</strong> goes step by step from the smallest: the first against <M>{r`\tfrac{0.05}{5}`}</M>, the next against <M>{r`\tfrac{0.05}{4}`}</M>, then <M>{r`\tfrac{0.05}{3}`}</M>, and it stops at the first failure. It’s allowed to be milder, because after each rejection fewer claims are left.</>}
+        steps={[
+          { do: <>Bonferroni with 0.01: only 0.004 is below.</>, math: r`1` },
+          { do: <>Holm: first and second step.</>, math: r`0.004 \le 0.01 \text{ (yes)}, \qquad 0.011 \le 0.0125 \text{ (yes)}` },
+          { do: <>For the third step, divide 0.05 by the 3 hypotheses that are left.</>, math: r`0.020 \le 0.0167 \text{ (no, stop)}` },
+          { do: <>The first two have passed, and at the third Holm stops. So it rejects</>, math: r`2` },
+        ]}
+        check={<>Holm’s first step is the same as Bonferroni’s, and all later ones are milder. So Holm never rejects fewer, and it keeps the same guarantee. There’s no reason not to use it.</>}
+      />
     ),
   },
   {
@@ -70,16 +68,14 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`1;\ \ 0.3585`,
     verify: "1, 0.3585",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} E[\text{false rejections}] = 20 \times 0.05 = 1, \\ P(\text{none}) = 0.95^{20} = 0.3585. \end{gathered}`}</MathBlock>
-        <p>
-          The expected number needs no independence: expectation adds whatever the dependence. The chance of none
-          does need it.
-        </p>
-        <p>
-          <strong>Check:</strong> a Poisson with mean 1 gives <M>{String.raw`e^{-1} = 0.3679`}</M> for none, close to 0.3585.
-        </p>
-      </>
+      <Solve
+        idea={<>Averages add up, whether the tests are independent or not. So the expected number is just 20 times 0.05. The chance of <strong>none</strong> at all does need independence: then you multiply.</>}
+        steps={[
+          { do: <>Multiply the number of tests by the chance of a false alarm.</>, math: r`20 \cdot 0.05 = 1` },
+          { do: <>No alarm in any of the twenty.</>, math: r`0.95^{20} \approx 0.3585` },
+        ]}
+        check={<>So with twenty tests of nothing, you find something in 64% of cases. Compare with a Poisson count with mean 1: its chance of 0 is <M>{r`e^{-1} = 0.368`}</M>. Very close.</>}
+      />
     ),
   },
   {
@@ -92,17 +88,14 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.068;\ \text{no}`,
     verify: "0.068",
     solution: (
-      <>
-        <MathBlock>{String.raw`20 \times 0.0034 = 0.068 > 0.05.`}</MathBlock>
-        <p>
-          It does not. An adjusted p-value is the smallest family level at which the test would be rejected, so it can
-          be read against 0.05 directly, the same comparison as <M>{String.raw`0.0034 > 0.05/20 = 0.0025`}</M>.
-        </p>
-        <p>
-          <strong>Check:</strong> for the smallest p-value, Holm&rsquo;s adjustment is the same <M>{String.raw`mp`}</M>, so
-          Holm does not rescue it either.
-        </p>
-      </>
+      <Solve
+        idea={<>Instead of dividing the 5% by the number of tests, you can multiply the <M>{r`p`}</M>-value by it. Then you compare the result with 0.05 directly. That’s the <strong>adjusted</strong> <M>{r`p`}</M>-value.</>}
+        steps={[
+          { do: <>Multiply the best p-value by the number of configurations.</>, math: r`20 \cdot 0.0034 = 0.068` },
+          { do: <>Compare.</>, math: r`0.068 > 0.05`, why: <>It doesn’t survive.</> },
+        ]}
+        check={<>The other way round: <M>{r`0.0034 > \tfrac{0.05}{20} = 0.0025`}</M>. The same verdict. On its own 0.0034 looks impressive. As the best of twenty, it isn’t.</>}
+      />
     ),
   },
   {
@@ -115,15 +108,14 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`50`,
     verify: "50",
     solution: (
-      <>
-        <MathBlock>{String.raw`\frac{0.05}{m} \ge 0.001 \iff m \le 50.`}</MathBlock>
-        <p>
-          Fifty. Every extra test makes all the others harder to pass: the price of a family is paid by each member.
-        </p>
-        <p>
-          <strong>Check:</strong> at <M>{String.raw`m = 51`}</M> the level is <M>{String.raw`0.00098`}</M>, under 0.001.
-        </p>
-      </>
+      <Solve
+        idea={<>Bonferroni’s level for each test is <M>{r`\tfrac{0.05}{m}`}</M>. That mustn’t fall below 0.001. Solve for <M>{r`m`}</M>.</>}
+        steps={[
+          { do: <>Each of <M>{r`m`}</M> tests gets the level <M>{r`\frac{0.05}{m}`}</M>. That mustn’t fall below 0.001.</>, math: r`\frac{0.05}{m} \ge 0.001` },
+          { do: <>Multiply by <M>{r`m`}</M>, and divide by 0.001.</>, math: r`m \le \frac{0.05}{0.001} = 50` },
+        ]}
+        check={<>With 51 tests the level would be 0.00098, just too low. So every extra test makes all the others harder to pass. That’s a good reason to test only what you really want to know.</>}
+      />
     ),
   },
 
@@ -139,18 +131,16 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.03,\ 0.04,\ 0.04;\ \text{all three}`,
     verify: "0.03, 0.04, 0.04",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \tilde p_{(1)} = 3 \times 0.01 = 0.03, \qquad \tilde p_{(2)} = \max(0.03,\ 2 \times 0.02) = 0.04, \\ \tilde p_{(3)} = \max(0.04,\ 1 \times 0.03) = 0.04. \end{gathered}`}</MathBlock>
-        <p>
-          All three are at most 0.05, so all three fall. The running maximum keeps the adjusted values in the same
-          order as the raw ones: without it the third would be 0.03, below the second, and the procedure&rsquo;s
-          &ldquo;stop at the first failure&rdquo; would be broken.
-        </p>
-        <p>
-          <strong>Check:</strong> step by step, <M>{String.raw`0.01 \le 0.05/3`}</M>, <M>{String.raw`0.02 \le 0.05/2`}</M>,{" "}
-          <M>{String.raw`0.03 \le 0.05`}</M>. Bonferroni (threshold 0.0167) would reject only the first.
-        </p>
-      </>
+      <Solve
+        idea={<>Holm’s adjusted values: multiply the smallest by 3, the next by 2, the last by 1. Then make sure that they never go <strong>down</strong>: each must be at least as large as the one before. That’s the “running maximum”, and it mirrors the rule “stop at the first failure”.</>}
+        steps={[
+          { do: <>The smallest is multiplied by the number of all tests, 3.</>, math: r`3 \cdot 0.01 = 0.03` },
+          { do: <>The second is multiplied by 2. And it may not be below the first.</>, math: r`\max(0.03,\ 2 \cdot 0.02) = 0.04` },
+          { do: <>The third would be <M>{r`1 \cdot 0.03 = 0.03`}</M>, but it mustn’t be below the second.</>, math: r`\max(0.04,\ 0.03) = 0.04` },
+          { do: <>All three are at most 0.05, so all three are rejected.</> },
+        ]}
+        check={<>Step by step: <M>{r`0.01 \le \tfrac{0.05}{3}`}</M>, <M>{r`0.02 \le \tfrac{0.05}{2}`}</M>, <M>{r`0.03 \le 0.05`}</M>. All pass. Bonferroni, with 0.0167 for each, would reject only the first.</>}
+      />
     ),
   },
   {
@@ -164,18 +154,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.02;\ \ +3.078 \text{ points}`,
     verify: "0.02, 3.078",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \text{SE} = \sqrt{\frac{0.8 \times 0.2}{400}} = 0.02, \\ E[\max] - 0.80 = 1.5388 \times 0.02 = 0.03078. \end{gathered}`}</MathBlock>
-        <p>
-          Each score is <M>{String.raw`0.80 + 0.02\,Z_i`}</M> with independent standard normals, so the best is{" "}
-          <M>{String.raw`0.80 + 0.02 \max Z_i`}</M>. The winner reports about 83.1% for a configuration that is 80%
-          accurate, and nothing about the winner is better than the other nine.
-        </p>
-        <p>
-          <strong>Check:</strong> the expected maximum grows slowly, roughly like <M>{String.raw`\sqrt{2\ln m}`}</M>: 2.15
-          for ten, an overestimate, but the right size.
-        </p>
-      </>
+      <Solve
+        idea={<>All ten are equally good, so their scores differ only by luck. The best of ten lucky draws lies above the truth on average. The table says that the largest of ten standard normals averages 1.5388. Multiply by the standard error.</>}
+        steps={[
+          { do: <>The standard error of one score.</>, math: r`\sqrt{\frac{0.8 \cdot 0.2}{400}} = 0.02` },
+          { do: <>The average head start of the best.</>, math: r`1.5388 \cdot 0.02 \approx 0.03078` },
+          { do: <>In points, that’s a hundred times as much.</>, math: r`3.078` },
+        ]}
+        check={<>So the winner reports about 83% although it’s 80% accurate, just like the other nine. Whenever you choose the best on a test set, its score on that set is too good. Report it on fresh cases.</>}
+      />
     ),
   },
   {
@@ -188,15 +175,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`14;\ \ 0.5123`,
     verify: "14, 0.5123",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} 1 - 0.95^m > \tfrac12 \iff m > \frac{\ln 0.5}{\ln 0.95} = 13.51, \\ 1 - 0.95^{14} = 0.5123. \end{gathered}`}</MathBlock>
-        <p>
-          Fourteen tests: a coin flip&rsquo;s chance of at least one &ldquo;significant&rdquo; result from pure noise.
-        </p>
-        <p>
-          <strong>Check:</strong> at 13, <M>{String.raw`1 - 0.95^{13} = 0.4867`}</M>, still under a half.
-        </p>
-      </>
+      <Solve
+        idea={<>You look for the smallest <M>{r`m`}</M> with <M>{r`1 - 0.95^m`}</M> above one half. So <M>{r`0.95^m`}</M> must fall below one half. Take logarithms: the exponent comes down. <M>{r`\ln 0.95`}</M> is negative, so the sign turns when you divide.</>}
+        steps={[
+          { do: <>No false alarm in <M>{r`m`}</M> tests must be less likely than one half. Take logarithms on both sides.</>, math: r`0.95^m < 0.5 \quad\Rightarrow\quad m > \frac{\ln 0.5}{\ln 0.95} = \frac{0.693147}{0.051293} \approx 13.51` },
+          { do: <>The number of tests must be whole. So take the next one.</>, math: r`14` },
+          { do: <>With this number, the chance of at least one false alarm is</>, math: r`1 - 0.95^{14} \approx 0.5123` },
+        ]}
+        check={<>With 13 tests it’s <M>{r`1 - 0.95^{13} \approx 0.4867`}</M>, just below. So fourteen looks at pure noise, and it’s more likely than not that you’ll “find” something.</>}
+      />
     ),
   },
   {
@@ -210,16 +197,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.005116 \text{ against } 0.005`,
     verify: "0.005116",
     solution: (
-      <>
-        <MathBlock>{String.raw`1 - 0.95^{1/10} = 1 - e^{\ln(0.95)/10} = 0.005116.`}</MathBlock>
-        <p>
-          Bonferroni&rsquo;s 0.005 is 2.3% stricter. The gain is too small to matter in practice, and Šidák&rsquo;s
-          level is exact only for independent tests; Bonferroni&rsquo;s holds for any dependence.
-        </p>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`(1 - 0.005116)^{10} = 0.9500`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Bonferroni is slightly too strict, because it counts overlaps double. For <strong>independent</strong> tests you can find the exact level: choose it so that the chance of no alarm is exactly 0.95. That’s Šidák’s version.</>}
+        steps={[
+          { do: <>The condition for each test’s level <M>{r`a`}</M>.</>, math: r`(1 - a)^{10} = 0.95` },
+          { do: <>Take the tenth root on both sides.</>, math: r`1 - a = 0.95^{0.1} \approx 0.994884` },
+          { do: <>So the level for each test is</>, math: r`a \approx 0.005116` },
+        ]}
+        check={<>Bonferroni says 0.005, only 2.3% less. The gain is tiny, and Šidák’s level is exact only for independent tests. Bonferroni’s works always. That’s why people keep using the simple one.</>}
+      />
     ),
   },
 
@@ -239,23 +225,14 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.0025;\ \ 0.004994`,
     verify: "0.0025, 0.004994",
     solution: (
-      <>
-        <p>
-          (i) Every copy is run at <M>{String.raw`0.0025`}</M> and they all reject or all keep, so the family errs
-          exactly when the one test does: 0.0025. (ii) The family errs when either of the two different tests rejects:
-        </p>
-        <MathBlock>{String.raw`1 - (1 - 0.0025)^2 = 0.004994.`}</MathBlock>
-        <p>
-          Bonferroni divides by the number of tests, but the family-wise error depends on how many <em>different</em>{" "}
-          tests there are. With strongly dependent tests it is far stricter than it needs to be. This is why the
-          lab&rsquo;s Bonferroni intervals on a shared test set miss together only 1.2 to 1.4% of the time: twenty forests
-          on one test set behave like a handful of different tests, not twenty.
-        </p>
-        <p>
-          <strong>Check:</strong> twenty independent tests give <M>{String.raw`1 - 0.9975^{20} = 0.0488`}</M>, the case
-          the bound was built for.
-        </p>
-      </>
+      <Solve
+        idea={<>Bonferroni divides by the number of tests, 20. But what counts is how many <strong>different</strong> tests there are. If they’re copies of each other, they raise their alarms together, and dividing by 20 is far too strict.</>}
+        steps={[
+          { do: <>(i) Twenty copies: they all reject or none does. So it’s one test at</>, math: r`\frac{0.05}{20} = 0.0025` },
+          { do: <>(ii) Two different tests, ten copies each. At least one of the two:</>, math: r`1 - (1 - 0.0025)^2 = 1 - 0.99500625 \approx 0.004994` },
+        ]}
+        check={<>For twenty <strong>independent</strong> tests it’s <M>{r`1 - 0.9975^{20} = 0.0488`}</M>, close to the promised 5%. That’s the case the rule was made for. Twenty forests on the same test set behave like only a few different tests, so there Bonferroni is overly careful.</>}
+      />
     ),
   },
   {
@@ -275,16 +252,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.5642;\ \ 0.1954`,
     verify: "0.5642, 0.1954",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} E[\max(X_1, X_2)] = \tfrac12 E[X_1 + X_2] + \tfrac12 E|X_1 - X_2| = 0 + \tfrac12\sqrt{\frac{2 \cdot 2(1 - \rho)}{\pi}} = \sqrt{\frac{1 - \rho}{\pi}}, \\ \rho = 0:\ \frac{1}{\sqrt\pi} = 0.5642, \qquad \rho = 0.88:\ \sqrt{\frac{0.12}{\pi}} = 0.1954. \end{gathered}`}</MathBlock>
-        <p>
-          Only the difference between the two scores can make one of them look better, and a shared test set makes
-          that difference small. The common part moves both scores together and cannot be selected for.
-        </p>
-        <p>
-          <strong>Check:</strong> at <M>{String.raw`\rho = 1`}</M> the formula gives 0: two identical scores have no best.
-        </p>
-      </>
+      <Solve
+        idea={<>The larger of two numbers is their average plus half of their distance: <M>{r`\max(a, b) = \tfrac{a + b}{2} + \tfrac{|a - b|}{2}`}</M>. The averages are 0 here. So only the <strong>distance</strong> matters, and that’s small when the two are strongly correlated.</>}
+        steps={[
+          { do: <>The difference is normal with the variance <M>{r`1 + 1 - 2\rho = 2(1 - \rho)`}</M>. The average size of a normal variable with standard deviation <M>{r`s`}</M> is <M>{r`s\sqrt{\tfrac2\pi}`}</M>.</>, math: r`\frac12\sqrt{\frac{2 \cdot 2(1 - \rho)}{\pi}} = \sqrt{\frac{1 - \rho}{\pi}}` },
+          { do: <>For <M>{r`\rho = 0`}</M>, the formula gives</>, math: r`\sqrt{\frac{1}{\pi}} \approx 0.5642` },
+          { do: <>For <M>{r`\rho = 0.88`}</M>, <M>{r`1 - \rho = 0.12`}</M> stands on top.</>, math: r`\sqrt{\frac{0.12}{\pi}} \approx 0.1954` },
+        ]}
+        check={<>With <M>{r`\rho = 1`}</M> the formula gives 0: two identical scores have no winner. So sharing a test set makes the winner’s curse smaller. The luck that both share lifts both, and you can’t choose for it.</>}
+      />
     ),
   },
   {
@@ -301,22 +277,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`0.05;\ \ 0.025`,
     verify: "0.05, 0.025",
     solution: (
-      <>
-        <p>
-          Holm&rsquo;s first step needs <M>{String.raw`0.02 \le 0.05/2 = 0.025`}</M>, which holds. Its second needs{" "}
-          <M>{String.raw`p_{(2)} \le 0.05/1 = 0.05`}</M>. Bonferroni needs both at or below 0.025.
-        </p>
-        <MathBlock>{String.raw`\text{Holm: } p_{(2)} \le 0.05, \qquad \text{Bonferroni: } p_{(2)} \le 0.025.`}</MathBlock>
-        <p>
-          Holm&rsquo;s last test is run at the full <M>{String.raw`\alpha`}</M>. This is safe: if the first hypothesis was
-          rightly rejected, only one hypothesis remains that could be true, and a single test at 0.05 is fine. If the
-          first was wrongly rejected, the family has already erred, and nothing done afterwards changes that.
-        </p>
-        <p>
-          <strong>Check:</strong> with <M>{String.raw`p = (0.02, 0.04)`}</M>, Holm rejects both and Bonferroni only the
-          first.
-        </p>
-      </>
+      <Solve
+        idea={<>With two tests, Holm needs the smaller <M>{r`p`}</M> to be at most <M>{r`\tfrac{0.05}{2}`}</M>, and after that the other only at most 0.05. Bonferroni needs both at most 0.025.</>}
+        steps={[
+          { do: <>Holm compares the smaller p-value with half of the family level.</>, math: r`0.02 \le 0.025 \text{ (passes)}` },
+          { do: <>So the second may be as large as</>, math: r`\frac{0.05}{1} = 0.05` },
+          { do: <>Bonferroni asks the same of both. So the larger one may be at most</>, math: r`\frac{0.05}{2} = 0.025` },
+        ]}
+        check={<>Is Holm’s milder second step safe? If the first claim was rightly rejected, only one claim is left that could be true, and a single test at 5% is fine. If the first was wrongly rejected, the family has already made its error, and nothing later can make it worse.</>}
+      />
     ),
   },
   {
@@ -336,20 +305,15 @@ export const UNION_PROBLEMS: Problem[] = [
     answer: String.raw`12{,}555;\ \ 1{,}507`,
     verify: "12555, 1507",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} 1.8675\sqrt{\frac{0.09}{n}} \le 0.005 \iff n \ge \Big(\frac{1.8675 \times 0.3}{0.005}\Big)^2 = 12{,}554.9, \\ \text{shared: } n \ge 0.12 \times 12{,}554.9 = 1{,}506.6. \end{gathered}`}</MathBlock>
-        <p>
-          12,555 cases each, or 1,507 shared. Write each score as{" "}
-          <M>{String.raw`\sqrt\rho\, Z_0 + \sqrt{1 - \rho}\, Z_i`}</M> (times <M>{String.raw`\sigma`}</M>): the maximum is{" "}
-          <M>{String.raw`\sqrt\rho\, Z_0 + \sqrt{1 - \rho}\,\max Z_i`}</M>, whose mean is{" "}
-          <M>{String.raw`\sqrt{1 - \rho}`}</M> times the independent one. A shared test set cuts the optimism, but it does
-          not remove the noise <M>{String.raw`Z_0`}</M> that every score carries.
-        </p>
-        <p>
-          <strong>Check:</strong> the required size scales as the square of the optimism you will tolerate: a quarter
-          point would need four times the cases.
-        </p>
-      </>
+      <Solve
+        idea={<>The winner’s head start is <M>{r`1.8675`}</M> standard errors for twenty independent scores (from the table). Set it to half a point and solve for <M>{r`n`}</M>. If all share one test set, the common part of the luck cancels in the comparison, and only the share <M>{r`1 - \rho`}</M> of the variance is left.</>}
+        steps={[
+          { do: <>With test sets of their own, the head start is 1.8675 standard errors. It must be at most half a point.</>, math: r`1.8675 \cdot \sqrt{\frac{0.9 \cdot 0.1}{n}} \le 0.005` },
+          { do: <>Solve for <M>{r`n`}</M>: bring the root to one side, and square.</>, math: r`n \ge \left(\frac{1.8675 \cdot 0.3}{0.005}\right)^2 = 112.05^2 \approx 12555` },
+          { do: <>With a shared test set, the head start gets the factor <M>{r`\sqrt{1 - 0.88}`}</M>. So <M>{r`n`}</M> gets the factor 0.12.</>, math: r`0.12 \cdot 12555.2 \approx 1506.6 \quad\Rightarrow\quad 1507` },
+        ]}
+        check={<>One shared test set with 1,507 cases instead of twenty with 12,555 each. But careful: sharing removes the head start, not the uncertainty. If the shared set is easy, <strong>all</strong> twenty scores are too high.</>}
+      />
     ),
   },
 ];

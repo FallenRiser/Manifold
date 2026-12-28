@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -22,10 +24,13 @@ t = Tank(10)
 print(t.use(4), t.use(8), t.use(6), t.litres)`,
     answer: r`4,\ \ 0,\ \ 6,\ \ 0`, verify: "4, 0, 6, 0",
     solution: (
-      <>
-        <p>After using 4, there are 6 left. 8 is too much, so nothing changes and it returns 0. Then 6 fits exactly, and the tank is empty.</p>
-        <p><strong>Check:</strong> what was taken and what&rsquo;s left add up to the start: <M>{r`4 + 0 + 6 + 0 = 10`}</M>.</p>
-      </>
+      <Solve
+        idea={<>An <strong>object</strong> carries its own data, here <code>litres</code>. The method <code>use</code> takes something out if there’s enough, and returns how much it gave. Follow <code>t.litres</code> through the calls, from left to right.</>}
+        steps={[
+          { do: <>Go call by call. Is there enough? Then take it away. If not, nothing changes.</>, why: <><RowTable cols="call enough returns left" rows="use(4) yes 4 6 | use(8) no 0 6 | use(6) yes 6 0" /><MathBlock tight>{r`4 \quad 0 \quad 6 \quad 0`}</MathBlock></> },
+        ]}
+        check={<>What was taken and what’s left must add up to the start: <M>{r`4 + 0 + 6 + 0 = 10`}</M>. And the third call works because the test is <code>{"<="}</code>: exactly 6 are enough.</>}
+      />
     ),
   },
   {
@@ -34,11 +39,17 @@ print(t.use(4), t.use(8), t.use(6), t.litres)`,
     options: opts(<><code>a.bark()</code> does the same as <code>Dog.bark(a)</code></>, <><code>__init__</code> has to return the new object</>, <><code>self</code> is a reserved word in Python</>, <>two dogs can hold different values under the same name</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A is what the dot means. D is the point of having objects. <strong>B:</strong> <code>__init__</code> fills an object that exists already, and returns nothing. <strong>C:</strong>{" "}
-          <code>self</code> is only a habit. Any name would work for the first parameter.</p>
-        <p><strong>Check:</strong> returning something other than <code>None</code> from <code>__init__</code> is even an error.</p>
-      </>
+      <Solve
+        idea={<>A <strong>class</strong> is a plan, an object is one thing built from it. The dot in <code>a.bark()</code> means: look up <code>bark</code> in the class, and hand over <code>a</code> as the first value. That’s what <code>self</code> is.</>}
+        choices={[
+          <>That’s just what the dot does: Python looks up <code>bark</code> in the class and puts <code>a</code> in as the first value, <code>self</code>. So both lines run the same function with the same object.</>,
+          <><code>__init__</code> fills an object that exists already. It returns nothing.</>,
+          <><code>self</code> is only a habit. Any name would work for the first parameter.</>,
+          <>Each object has a bag of its own. That’s the point of having objects.</>,
+        ]}
+        right="A, D"
+        check={<>For B, returning something other than <code>None</code> from <code>__init__</code> is even an error. And do keep writing <code>self</code>: everybody who reads your code expects it.</>}
+      />
     ),
   },
   {
@@ -54,10 +65,15 @@ c = P()
 print(a.x, b.x, c.x)`,
     answer: r`5,\ \ 7,\ \ 7`, verify: "5, 7, 7",
     solution: (
-      <>
-        <p>a has an <code>x</code> of its own now. b and c have none, so they find the one in the class, which is 7 at the time of printing.</p>
-        <p><strong>Check:</strong> b was made <em>before</em> the class changed and still sees 7. Nothing was copied when it was made.</p>
-      </>
+      <Solve
+        idea={<>When you <strong>read</strong> <code>a.x</code>, Python looks in the object first, and then in the class. When you <strong>write</strong> <code>a.x = …</code>, it always goes into the object. So a gets an x of its own, and the others go on using the one in the class.</>}
+        steps={[
+          { do: <><code>a.x = 5</code>: a has its own now.</> },
+          { do: <><code>P.x = 7</code>: the class changes.</> },
+          { do: <>b and c have none of their own, so they find the 7.</>, math: r`5 \quad 7 \quad 7` },
+        ]}
+        check={<>b was made <strong>before</strong> the class changed, and still sees 7. Nothing was copied when it was made: it looks each time.</>}
+      />
     ),
   },
   {
@@ -79,11 +95,13 @@ e.v *= 10
 print(a.v, d.v)`,
     answer: r`40,\ \ 4`, verify: "40, 4",
     solution: (
-      <>
-        <p><code>b</code> is another name for the same box as <code>a</code>, so its value goes to 4. <code>c</code> is pointed at a new box, and the old one, <code>d</code>, never hears about it. Then{" "}
-          <code>e</code> is <code>a</code> again: <M>{r`4 \times 10 = 40`}</M>.</p>
-        <p><strong>Check:</strong> only three boxes were ever made, and only two are left at the end.</p>
-      </>
+      <Solve
+        idea={<>Again boxes and arrows. In <code>change</code>, <code>b</code> is a second name for the box a, and <code>c</code> for the box d. <code>b.v += 1</code> changes the box. <code>c = Box(100)</code> only moves the name <code>c</code>.</>}
+        steps={[
+          { do: <>Go line by line, and always ask which of the two objects is meant.</>, why: <><RowTable cols="line a.v d.v" rows="at_the_start 3 4 | b.v_+=_1 4 4 | c_=_Box(100) 4 4 | c.v_+=_1 4 4 | e_=_a 4 4 | e.v_*=_10 40 4" /><MathBlock tight>{r`40 \quad 4`}</MathBlock></> },
+        ]}
+        check={<>The new box went from 100 to 101, and nobody ever saw it. <code>e</code> is just another name for a, so <M>{r`4 \cdot 10 = 40`}</M> shows up in <code>a.v</code>.</>}
+      />
     ),
   },
   {
@@ -92,10 +110,17 @@ print(a.v, d.v)`,
     options: opts(<code>isinstance(c, Animal)</code>, <code>isinstance(c, Cat)</code>, <code>type(c) == Animal</code>, <code>issubclass(Animal, Cat)</code>),
     verify: "A, B",
     solution: (
-      <>
-        <p>Every cat is an animal, so A and B hold. The exact type of c is <code>Cat</code>, so C is false. D says that every animal is a cat.</p>
-        <p><strong>Check:</strong> <code>isinstance</code> follows the parents upwards. <code>type</code> doesn&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<><code>class Cat(Animal)</code> means: every cat <strong>is an</strong> animal. <code>isinstance</code> follows this upwards. <code>type</code> asks for the exact class and doesn’t look up.</>}
+        choices={[
+          <><code>isinstance</code> also counts the classes above. <code>Cat</code> was built from <code>Animal</code>, so every cat is an animal too.</>,
+          <><code>c</code> was made by calling <code>Cat</code>, so it’s a cat in the most direct sense.</>,
+          <><code>type(c)</code> gives the exact class, and that’s <code>Cat</code>. <code>Cat</code> and <code>Animal</code> are two different classes, so the comparison is False.</>,
+          <>This asks “is every animal a cat?”, and that’s the wrong way round. <code>issubclass(Cat, Animal)</code> would be True.</>,
+        ]}
+        right="A, B"
+        check={<><code>issubclass(Cat, Animal)</code> would be True. In practice use <code>isinstance</code>: it still works if somebody later makes a class <code>Kitten(Cat)</code>.</>}
+      />
     ),
   },
   {
@@ -119,10 +144,16 @@ b = B()
 print(b.add(3), b.add(1), A().n)`,
     answer: r`11,\ \ 13,\ \ 1`, verify: "11, 13, 1",
     solution: (
-      <>
-        <p>Making b runs the parent&rsquo;s <code>__init__</code> first, so <code>n</code> is 1, then 5. <code>add(3)</code> adds 6: 11. <code>add(1)</code> adds 2: 13. A fresh A starts at 1.</p>
-        <p><strong>Check:</strong> without the <code>super().__init__()</code> line, <code>self.n *= 5</code> would fail, since there&rsquo;s no <code>n</code> yet.</p>
-      </>
+      <Solve
+        idea={<>B inherits from A and <strong>extends</strong> its methods: <code>super()</code> calls the version of the parent. Follow <code>n</code> through the constructor and the two calls. The third value uses a fresh object of class A.</>}
+        steps={[
+          { do: <>Making b: the parent’s <code>__init__</code> sets n to 1, then <code>n *= 5</code>.</>, math: r`n = 5` },
+          { do: <><code>add(3)</code>: the parent adds <M>{r`2 \cdot 3`}</M>.</>, math: r`5 + 6 = 11` },
+          { do: <><code>add(1)</code>: it adds <M>{r`2 \cdot 1`}</M>.</>, math: r`11 + 2 = 13` },
+          { do: <><code>A()</code> makes a new object of the parent class. It has nothing to do with b, so its n is</>, math: r`1` },
+        ]}
+        check={<>Without the line <code>super().__init__()</code>, <code>self.n *= 5</code> would fail: there’s no <code>n</code> yet. Python doesn’t call the parent’s constructor by itself.</>}
+      />
     ),
   },
   {
@@ -141,11 +172,15 @@ b.add(5)
 print(a.total, b.total, C.total)`,
     answer: r`7,\ \ 105,\ \ 100`, verify: "7, 105, 100",
     solution: (
-      <>
-        <p>a&rsquo;s first <code>add</code> reads 0 from the class and writes 3 into a. From then on a uses its own: 7. b hasn&rsquo;t written anything yet when the class changes, so it reads 100 and writes 105 into itself.
-          The class keeps 100.</p>
-        <p><strong>Check:</strong> <code>self.total += k</code> is short for <code>self.total = self.total + k</code>. The right side searches, the left side doesn&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<><code>self.total += k</code> means <code>self.total = self.total + k</code>. The right side <strong>reads</strong>: first in the object, then in the class. The left side <strong>writes</strong>, always into the object. So the first <code>add</code> gives the object a total of its own.</>}
+        steps={[
+          { do: <>a.add(3): reads 0 from the class, writes 3 into a. a.add(4): reads 3, writes 7.</> },
+          { do: <><code>C.total = 100</code> changes the class only.</> },
+          { do: <>b.add(5): b has none yet, so it reads 100 and writes 105 into b.</>, math: r`7 \quad 105 \quad 100` },
+        ]}
+        check={<>So a value in the class works like a starting value, until the object writes its own. If you want one counter for all, write <code>C.total += k</code>.</>}
+      />
     ),
   },
   {
@@ -154,10 +189,17 @@ print(a.total, b.total, C.total)`,
     options: opts(<code>a == b</code>, <code>a == c</code>, <code>a is c</code>, <code>a.x == b.x</code>),
     verify: "B, C, D",
     solution: (
-      <>
-        <p>Without an <code>__eq__</code>, <code>==</code> asks whether it&rsquo;s the same object. a and c are, a and b aren&rsquo;t. D compares two numbers, and those are equal.</p>
-        <p><strong>Check:</strong> add <code>def __eq__(self, o): return self.x == o.x</code> and A becomes true as well. C can never be changed like that.</p>
-      </>
+      <Solve
+        idea={<>Without an <code>__eq__</code>, a class doesn’t know what “equal” should mean. Then <code>==</code> asks the same as <code>is</code>: is it the <strong>same object</strong>? But <code>.x</code> gives numbers, and numbers know how to compare.</>}
+        choices={[
+          <>Without an <code>__eq__</code>, <code>==</code> asks whether it’s the same object. <code>P(1)</code> was called twice, so <code>a</code> and <code>b</code> are two objects. The answer is False, although both hold a 1.</>,
+          <><code>c = a</code> makes no new object, it only gives the old one a second name. An object is always equal to itself, so this is True.</>,
+          <><code>is</code> asks whether both names stand for the same object. They do, since <code>c = a</code> copied nothing.</>,
+          <>Now you compare the two numbers inside, not the two objects. Both are 1, and <code>1 == 1</code> is True.</>,
+        ]}
+        right="B, C, D"
+        check={<>Add <code>def __eq__(self, o): return self.x == o.x</code>, and A becomes True as well. C can never be changed like that: <code>is</code> can’t be redefined.</>}
+      />
     ),
   },
   {
@@ -181,11 +223,13 @@ class Drink(Item):
 print(sum(x.tax() for x in [Item(50), Book(80), Drink(30), Drink(5)]))`,
     answer: r`14`, verify: "14",
     solution: (
-      <>
-        <p>The tax formula is in <code>Item</code>, but <code>self.rate</code> is found in the object&rsquo;s own class. Item: <M>{r`50 \times 10 \mathbin{//} 100 = 5`}</M>. Book: 0. Drinks:{" "}
-          <M>{r`6 + 1 = 7`}</M> and <M>{r`1 + 1 = 2`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`5 + 0 + 7 + 2 = 14`}</M>. The loop never asks what kind of item it has. That&rsquo;s the benefit.</p>
-      </>
+      <Solve
+        idea={<>The formula stands once, in <code>Item</code>. But <code>self.rate</code> is looked up in the object’s <strong>own</strong> class first. So each kind brings its own rate, and <code>Drink</code> also changes the formula a little.</>}
+        steps={[
+          { do: <>Take the items one at a time, with the rate of their own class, and add up the taxes.</>, why: <><RowTable cols="item rate tax" rows="Item(50) 10 5 | Book(80) 0 0 | Drink(30) 20 6_+_1 | Drink(5) 20 1_+_1" /><MathBlock tight>{r`5 + 0 + 7 + 2 = 14`}</MathBlock></> },
+        ]}
+        check={<>The loop never asks what kind of item it has. If you add a class <code>Toy</code> tomorrow, the loop stays as it is. That’s what classes are good for.</>}
+      />
     ),
   },
   {
@@ -203,11 +247,15 @@ b = Bag("1213")
 print(len(b), b[0], b[3], int(bool(Bag(""))))`,
     answer: r`3,\ \ 3,\ \ 1,\ \ 0`, verify: "3, 3, 1, 0",
     solution: (
-      <>
-        <p><code>len</code> counts different items: 1, 2, 3. The square brackets count from the back: <code>b[0]</code> is <code>v[-1]</code>, 3, and <code>b[3]</code> is <code>v[-4]</code>, the first, 1. An object
-          whose length is 0 counts as false.</p>
-        <p><strong>Check:</strong> four items are stored and <code>len</code> says 3. The class decides what its length means, sensible or not.</p>
-      </>
+      <Solve
+        idea={<>The names with two underscores say what the ordinary signs do for this class: <code>len(b)</code> calls <code>__len__</code>, <code>b[i]</code> calls <code>__getitem__</code>. So look into the class to see what they mean <strong>here</strong>.</>}
+        steps={[
+          { do: <><code>len</code> counts the <strong>different</strong> items of 1, 2, 1, 3.</>, math: r`3` },
+          { do: <><code>b[i]</code> counts from the back: <code>b[0]</code> is <code>v[-1]</code>, <code>b[3]</code> is <code>v[-4]</code>.</>, math: r`3, \qquad 1` },
+          { do: <>An object with the length 0 counts as false.</>, math: r`0` },
+        ]}
+        check={<>Four items are stored, and <code>len</code> says 3. The class decides what its length means, sensible or not. The first <code>3</code> is a number, the second a letter; printed they look the same.</>}
+      />
     ),
   },
   {
@@ -233,12 +281,14 @@ print(B().f(), D().f())`,
     answer: r`2,\ \ 22`, verify: "2, 22",
     technique: "super() is the next class in the object's own line, not always the parent",
     solution: (
-      <>
-        <p>For a plain B the line is B, A, so <M>{r`2 \times 1 = 2`}</M>.</p>
-        <p>For a D object it&rsquo;s D, B, C, A. D has no <code>f</code>, so B&rsquo;s is used. Its <code>super()</code> leads to C, and C&rsquo;s leads to A:</p>
-        <MathBlock>{r`2 \times (10 + 1) = 22.`}</MathBlock>
-        <p><strong>Check:</strong> A&rsquo;s <code>f</code> runs once, although two classes ask for it. That&rsquo;s what the single line is for.</p>
-      </>
+      <Solve
+        idea={<>With two parents Python puts all classes into <strong>one line</strong>, in which every class stands before its parents. <code>super()</code> means: the next one <strong>in this line</strong>, and that needn’t be the parent.</>}
+        steps={[
+          { do: <>For a B object the line is B, A.</>, math: r`2 \cdot 1 = 2` },
+          { do: <>For a D object the line is D, B, C, A. D has no <code>f</code>, so B’s is used. Its <code>super()</code> leads to C, and C’s to A.</>, math: r`2 \cdot (10 + 1) = 22` },
+        ]}
+        check={<>A’s <code>f</code> runs only once, although two classes ask for it. That’s what the single line is for. You can look at it with <code>D.__mro__</code>.</>}
+      />
     ),
   },
   {
@@ -259,11 +309,14 @@ print(A().n, B().n)`,
     answer: r`1,\ \ 7`, verify: "1, 7",
     technique: "ask what kind of object self is before you follow a method call",
     solution: (
-      <>
-        <p>A plain A: <code>start</code> gives 1. For B, A&rsquo;s <code>__init__</code> runs and calls <code>self.start()</code>, which finds B&rsquo;s. That makes a new A, whose <code>n</code> is 1, and returns{" "}
-          <M>{r`2 \times 1 + 5 = 7`}</M>.</p>
-        <p><strong>Check:</strong> with <code>B().n</code> instead of <code>A().n</code> in that line, it would call itself for ever.</p>
-      </>
+      <Solve
+        idea={<>A’s <code>__init__</code> calls <code>self.start()</code>. Which <code>start</code>? The one of the object’s <strong>own</strong> class. So if a B is being made, A’s constructor uses B’s version, although A knows nothing of B.</>}
+        steps={[
+          { do: <>A plain A: <code>start</code> gives 1.</>, math: r`n = 1` },
+          { do: <>A B: B’s <code>start</code> makes a new A (with n = 1) and works out</>, math: r`2 \cdot 1 + 5 = 7` },
+        ]}
+        check={<>With <code>B().n</code> in place of <code>A().n</code> in that line, making a B would need another B, and so on for ever. Python would stop with a <code>RecursionError</code>.</>}
+      />
     ),
   },
   {
@@ -281,11 +334,15 @@ print(T.made)`,
     answer: r`1024`, verify: "1024",
     technique: "turn the code into a recurrence and subtract neighbouring lines",
     solution: (
-      <>
-        <p>The first few are 1, 2, 4, 8. In general <M>{r`c(n)`}</M> has one term more than <M>{r`c(n-1)`}</M>, namely <M>{r`c(n-1)`}</M> itself. So it doubles each time:</p>
-        <MathBlock>{r`c(n) = 2^n, \qquad c(10) = 1024.`}</MathBlock>
-        <p><strong>Check:</strong> <M>{r`c(3) = 1 + 1 + 2 + 4 = 8`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Let <M>{r`c(n)`}</M> be the number of objects that <code>T(n)</code> makes: itself, and everything its children make. It has the children <code>T(0)</code>, <code>T(1)</code>, …, <code>T(n - 1)</code>. Write out the first few and look for the pattern.</>}
+        steps={[
+          { do: <><code>T(0)</code> has no kids, so it makes only itself.</>, math: r`c(0) = 1` },
+          { do: <>Each next one makes itself and then all the smaller ones.</>, math: r`c(1) = 1 + 1 = 2, \quad c(2) = 1 + 1 + 2 = 4, \quad c(3) = 1 + 1 + 2 + 4 = 8` },
+          { do: <>Each has one term more than the one before, namely <M>{r`c(n - 1)`}</M> itself. So it doubles.</>, math: r`c(10) = 2^{10} = 1024` },
+        ]}
+        check={<>Why does it double? <M>{r`c(n) = [1 + c(0) + \cdots + c(n-2)] + c(n-1)`}</M>, and the bracket is <M>{r`c(n-1)`}</M>. All of them count in the class: <code>T.made</code>, not <code>self.made</code>.</>}
+      />
     ),
   },
   {
@@ -296,11 +353,17 @@ print(T.made)`,
     verify: "A, B, D",
     technique: "reading searches upwards; writing and deleting stay at the object",
     solution: (
-      <>
-        <p>If it isn&rsquo;t in the object, it was found in the class or above: <strong>A</strong>. Any other object of that class searches the same places: <strong>D</strong>. Deleting works on a&rsquo;s own bag, and
-          there&rsquo;s nothing there to delete: <strong>B</strong>. And <strong>C</strong> is false, because writing puts a new <code>x</code> into a and leaves the class alone.</p>
-        <p><strong>Check:</strong> after <code>a.x = 1</code>, <code>del a.x</code> works. Then <code>a.x</code> gives the old value again.</p>
-      </>
+      <Solve
+        idea={<>Reading looks in the object first, then in its class, then in the parents. Writing and deleting work <strong>only</strong> on the object’s own bag. So if <code>a.x</code> gives something and a has no x, it came from above.</>}
+        choices={[
+          <>If the object itself doesn’t have <code>x</code>, Python looks in its class and then in the classes above. There’s nowhere else it could have come from.</>,
+          <><code>del a.x</code> only looks in the object’s own bag. There’s no <code>x</code> in it, so there’s nothing to delete, and you get an <code>AttributeError</code>.</>,
+          <>Writing always goes into the object itself. So <code>a</code> gets an <code>x</code> of its own that hides the one in the class. The class stays as it was.</>,
+          <>If <code>x</code> isn’t in the object’s own bag, Python finds it in the class or in a class above. Another object of the same class searches in exactly these places, so it finds the same <code>x</code>.</>,
+        ]}
+        right="A, B, D"
+        check={<>After <code>a.x = 1</code>, <code>del a.x</code> works. Then <code>a.x</code> gives the old value from the class again. So an entry in the object only <strong>covers</strong> the one in the class.</>}
+      />
     ),
   },
 ];

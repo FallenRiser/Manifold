@@ -1,3 +1,4 @@
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { Outline, RowTable } from "@/components/dbDraw";
@@ -13,11 +14,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>a number that points at the shop</>, <>how many copies were sold</>, <>the name of the book&rsquo;s author</>, <>the city of the shop</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>The fact table holds one row for each event: pointers to the dimensions (A) and what was measured (B).</p>
-        <p><strong>C</strong> describes a book and <strong>D</strong> describes a shop. Both belong in dimension tables, where they&rsquo;re written once for each book or shop and not once for each sale.</p>
-        <p><strong>Check:</strong> ask &ldquo;would I add this up?&rdquo; Copies, yes. Cities, no. You group by them.</p>
-      </>
+      <Solve
+        idea={<>A <strong>star schema</strong> has one <strong>fact table</strong> in the middle: one row for each event, with pointers and with what was <strong>measured</strong>. Around it stand the <strong>dimension tables</strong>: they describe the shop, the book, the day. The test: would you add it up, or group by it?</>}
+        choices={[
+          <>A pointer to a dimension. That’s how the fact table is linked.</>,
+          <>The number of copies is something you measure for each sale, and you want to add it up later. Such numbers are what a fact table is for.</>,
+          <>It describes the book. It belongs in the dimension for books.</>,
+          <>It describes the shop. It belongs in the dimension for shops.</>,
+        ]}
+        right="A, B"
+        check={<>Imagine a million sales and 50 shops. In the fact table, the city would be written a million times, in the dimension 50 times. That’s the reason for the split.</>}
+      />
     ),
   },
   {
@@ -25,10 +32,14 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     statement: <>A fact table has one row for each day, shop and product for which something was sold. There are 30 days, 10 shops and 20 products. How many rows can it have at most? And how many does it have if only 5% of all combinations occur?</>,
     answer: r`6000,\ \ 300`, verify: "6000, 300",
     solution: (
-      <>
-        <MathBlock>{r`30 \cdot 10 \cdot 20 = 6000, \qquad 6000 \cdot 0.05 = 300.`}</MathBlock>
-        <p><strong>Check:</strong> the three pointers together are the key, so no combination can appear twice. The dimension tables have only 60 rows together. Nearly everything in a warehouse is facts.</p>
-      </>
+      <Solve
+        idea={<>One row for each combination that occurs. At most, every day meets every shop and every product, so multiply. Then take the share that really happens.</>}
+        steps={[
+          { do: <>If every combination happened, there’d be this many rows.</>, math: r`30 \cdot 10 \cdot 20 = 6000` },
+          { do: <>But only 5% of them really happen.</>, math: r`6000 \cdot 0.05 = 300` },
+        ]}
+        check={<>The three pointers together are the key, so no combination appears twice. The dimension tables have only <M>{r`30 + 10 + 20 = 60`}</M> rows. In a real warehouse there are millions of facts and a few thousand descriptions.</>}
+      />
     ),
   },
   {
@@ -37,12 +48,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>the sum</>, <>the average</>, <>the largest value</>, <>the median</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>The sum of the sums is the sum, and the largest of the largest values is the largest. That&rsquo;s what <em>distributive</em> means.</p>
-        <p><strong>B</strong>: the parts (10) and (20, 20, 20) report 10 and 20. The true average is 17.5. If the second part were just (20), the reports would be the same, and the average 15.</p>
-        <p><strong>D</strong>: (1, 2, 3) and (7) have the medians 2 and 7. So have (2, 2, 2) and (7). The medians of the whole are 2.5 and 2.</p>
-        <p><strong>Check:</strong> the average can be saved by reporting two numbers, sum and count. For the median, no fixed handful of such totals will do.</p>
-      </>
+      <Solve
+        idea={<>Can you get the total from the <strong>parts’ results</strong> alone? If so, the measure is called <strong>distributive</strong>. To show that a measure isn’t, find two tables whose parts report the same and whose totals differ.</>}
+        choices={[
+          <>Add the sums of the parts. Every row is in exactly one part, so it’s counted exactly once.</>,
+          <>The parts (10) and (20, 20, 20) report 10 and 20, and the true average is 17.5. The parts (10) and (20) report the same, and it’s 15.</>,
+          <>The largest value of the whole table is the largest value of some part. So take the largest of the reported numbers.</>,
+          <>(1, 2, 3) and (7) report 2 and 7, with the median 2.5 in all. (2, 2, 2) and (7) report the same, with the median 2.</>,
+        ]}
+        right="A, C"
+        check={<>The average can be rescued: let each part report <strong>two</strong> numbers, sum and count. For the median no fixed handful of numbers will do.</>}
+      />
     ),
   },
   {
@@ -50,11 +66,15 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     statement: <>Shop A had 30 customers, who spent 20 euros on average. Shop B had 10 customers, who spent 40 on average. What did a customer spend on average in both shops together? And what would the average of the two averages be?</>,
     answer: r`25,\ \ 30`, verify: "25, 30",
     solution: (
-      <>
-        <MathBlock>{r`\frac{30 \cdot 20 + 10 \cdot 40}{40} = \frac{1000}{40} = 25, \qquad \frac{20 + 40}2 = 30.`}</MathBlock>
-        <p>Go back to sums and counts first, then divide.</p>
-        <p><strong>Check:</strong> three quarters of the customers were in the cheaper shop, so the answer is three quarters of the way from 40 down to 20.</p>
-      </>
+      <Solve
+        idea={<>The average for both shops is all the money divided by all the customers. So go back from the averages to the sums first. Averaging the averages would treat both shops as equally large.</>}
+        steps={[
+          { do: <>To get the true average, first go back to the money: average times number of customers.</>, math: r`30 \cdot 20 + 10 \cdot 40 = 600 + 400 = 1000` },
+          { do: <>Now divide all the money by all the customers.</>, math: r`\frac{1000}{30 + 10} = 25` },
+          { do: <>The average of the averages.</>, math: r`\frac{20 + 40}{2} = 30` },
+        ]}
+        check={<>Three quarters of the customers were in the cheaper shop. So the true average lies three quarters of the way from 40 down to 20: that’s 25.</>}
+      />
     ),
   },
   {
@@ -63,11 +83,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>New rows come in batches, and old ones are hardly ever changed.</>, <>A query reads millions of rows and returns a few totals.</>, <>The tables are fully normalised, so that thousands of small changes a minute stay safe.</>, <>It keeps many years of history.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A warehouse is there to look back. Data is loaded, say every night, and then read again and again.</p>
-        <p><strong>C</strong> describes the cash desk. Every change should touch one row, so each fact is written down once. A warehouse accepts repeated text in its dimensions to save joins.</p>
-        <p><strong>Check:</strong> the two jobs disturb each other. One long report would slow down every cash desk, and that&rsquo;s why the data is copied to a second place.</p>
-      </>
+      <Solve
+        idea={<>Two very different jobs. The <strong>cash desk</strong> makes thousands of small changes a minute, each to one row. The <strong>warehouse</strong> looks back: it’s loaded now and then, and read in large pieces. Ask for each sentence which job it helps.</>}
+        choices={[
+          <>Loaded in batches, say every night. History doesn’t change.</>,
+          <>“Revenue by region and year” reads millions of rows and returns a few numbers.</>,
+          <>That’s the cash desk. If each fact stands in one place, a change touches one row.</>,
+          <>A warehouse is there to compare this year with earlier ones. So it keeps the old rows and doesn’t overwrite them.</>,
+        ]}
+        right="A, B, D"
+        check={<>Why two copies at all? One long report would slow down every cash desk. So the data is copied to a second place and arranged there for reading. A warehouse accepts repeated text, because it saves joins.</>}
+      />
     ),
   },
   {
@@ -75,11 +101,15 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     statement: <><p style={{ margin: "0 0 8px" }}>Three parts of a table report the number of their rows, the sum, and the sum of the squares. What are the mean and the standard deviation of the whole table? (Divide by <M>n</M>.)</p><RowTable cols="part* count sum squares" rows="1 2 10 58 | 2 3 12 50 | 3 5 28 232" /></>,
     answer: r`5,\ \ 3`, verify: "5, 3",
     solution: (
-      <>
-        <p>All three columns can be added: 10 rows, the sum 50, and the squares 340.</p>
-        <MathBlock>{r`\text{mean} = \tfrac{50}{10} = 5, \qquad s^2 = \tfrac{340}{10} - 5^2 = 9, \qquad s = 3.`}</MathBlock>
-        <p><strong>Check:</strong> the first part could be 3 and 7, the second 3, 4 and 5, and the third 0, 4, 6, 6 and 12. Their squared distances from 5 add up to <M>{r`8 + 5 + 77 = 90`}</M>, and <M>{r`90/10 = 9`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Counts, sums and sums of <strong>squares</strong> can simply be added. And from these three you get the mean and the standard deviation of the whole: the variance is “mean of the squares minus square of the mean”.</>}
+        steps={[
+          { do: <>Counts, sums and sums of squares may simply be added.</>, math: r`n = 2 + 3 + 5 = 10, \qquad 10 + 12 + 28 = 50, \qquad 58 + 50 + 232 = 340` },
+          { do: <>The mean is the total sum divided by the total number.</>, math: r`\frac{50}{10} = 5` },
+          { do: <>The variance, and its root.</>, math: r`s^2 = \frac{340}{10} - 5^2 = 34 - 25 = 9 \quad\Rightarrow\quad s = 3` },
+        ]}
+        check={<>Rows that fit: 3, 7 and 3, 4, 5 and 0, 4, 6, 6, 12. Their squared distances from 5 are <M>{r`8 + 5 + 77 = 90`}</M>, and <M>{r`90/10 = 9`}</M>. So three numbers for each part are enough, however long the parts are.</>}
+      />
     ),
   },
   {
@@ -88,12 +118,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>units sold</>, <>units on the shelves at closing time</>, <>share of sold units that were returned, in percent</>, <>number of units that were returned</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>A and D count events. Every event happens in one shop on one day, so no unit is counted twice.</p>
-        <p><strong>B</strong> can be added over the shops, but not over the days. A shirt that hangs there all week would be counted seven times.</p>
-        <p><strong>C</strong> can&rsquo;t be added at all. 5% and 10% aren&rsquo;t 15% of anything.</p>
-        <p><strong>Check:</strong> C comes back from A and D, at every level: returned units divided by sold units. So store the two counts, not the percentage.</p>
-      </>
+      <Solve
+        idea={<>You may add up numbers that count <strong>events</strong>: each event happens in one shop on one day, so nothing is counted twice. A <strong>stock</strong> is a state, not an event: it’s there again the next day. And percentages can’t be added at all.</>}
+        choices={[
+          <>Each sold unit is one event: it happens once, in one shop, on one day. So nothing is counted twice when you add.</>,
+          <>You can add the shelves of all shops. But over the days, a shirt that hangs there all week would be counted seven times.</>,
+          <>If one shop has 5% and another 10%, the two together don’t have 15%. The true share lies somewhere between them and depends on how much each shop sold.</>,
+          <>Each returned unit is one event as well, with one day and one shop. So you may add these numbers in both directions.</>,
+        ]}
+        right="A, D"
+        check={<>You can still get C at every level: returned units divided by sold units. So store the two counts, D and A, and not the percentage.</>}
+      />
     ),
   },
   {
@@ -101,10 +136,15 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     statement: <>Shop A took 200 euros and had costs of 150. Shop B took 800 and had costs of 400. The margin is what&rsquo;s left, as a percentage of what was taken. Find it for A, for B, and for both together.</>,
     answer: r`25,\ \ 50,\ \ 45`, verify: "25, 50, 45",
     solution: (
-      <>
-        <MathBlock>{r`\tfrac{50}{200} = 25\%, \qquad \tfrac{400}{800} = 50\%, \qquad \tfrac{50 + 400}{200 + 800} = 45\%.`}</MathBlock>
-        <p><strong>Check:</strong> the average of 25 and 50 would be 37.5. The true margin is closer to B&rsquo;s, because B brings in four fifths of the money: <M>{r`\tfrac15 \cdot 25 + \tfrac45 \cdot 50 = 45`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A <strong>margin</strong> is a share: what’s left, divided by what was taken. For both shops together, add what’s left and add what was taken, and only then divide.</>}
+        steps={[
+          { do: <>For shop A, divide the profit by the sales.</>, math: r`\frac{200 - 150}{200} = \frac{50}{200} = 25\%` },
+          { do: <>For shop B, do the same.</>, math: r`\frac{800 - 400}{800} = \frac{400}{800} = 50\%` },
+          { do: <>For both together, first add up profits and sales, and only then divide.</>, math: r`\frac{50 + 400}{200 + 800} = \frac{450}{1000} = 45\%` },
+        ]}
+        check={<>The average of 25 and 50 would be 37.5, and that’s wrong. B brings in four fifths of the money, so it counts four times as much: <M>{r`\frac15 \cdot 25 + \frac45 \cdot 50 = 5 + 40 = 45`}</M>.</>}
+      />
     ),
   },
   {
@@ -113,16 +153,14 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
       want the revenue for each region name and each year, only for the category &ldquo;tea&rdquo;. How many joins do you need? And how many in a star schema, where each dimension is a single table?</p></>,
     answer: r`7,\ \ 3`, verify: "7, 3",
     solution: (
-      <>
-        <p>Follow the arrows from <code>Sales</code> to each name you need:</p>
-        <ul>
-          <li>category name: Product, Category (2 joins)</li>
-          <li>region name: Shop, City, Region (3 joins)</li>
-          <li>year: Day, Month (2 joins)</li>
-        </ul>
-        <p>That&rsquo;s 7. In a star, the category, the region and the year stand directly in the three dimension tables, so 3.</p>
-        <p><strong>Check:</strong> 8 tables are 7 joins, and this query needs every one of them.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>snowflake</strong> the dimensions are split up further, so you walk along several tables to reach a name. Each step along an arrow is one join. In a <strong>star</strong> everything about a dimension stands in one table.</>}
+        steps={[
+          { do: <>From Sales to each name you need.</>, why: <><RowTable cols="needed way joins" rows="category Product,_Category 2 | region Shop,_City,_Region 3 | year Day,_Month 2" /><MathBlock tight>{r`2 + 3 + 2 = 7`}</MathBlock></> },
+          { do: <>In a star, one table for each of the three dimensions.</>, math: r`3` },
+        ]}
+        check={<>Count tables: Sales and 7 others are 8 tables, and connecting 8 tables takes 7 joins. This query needs every one of them. That’s the price of a snowflake, and what you get is that each name is stored once.</>}
+      />
     ),
   },
   {
@@ -131,11 +169,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>It&rsquo;s at most the sum of the reports.</>, <>It&rsquo;s at least as large as the largest report.</>, <>It equals the sum if every customer goes to one shop only.</>, <>It can be worked out from the reports and the number of shops.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A: in the sum everybody is counted at least once, and some several times. B: the customers of the largest shop are all customers of the chain. C: then nobody is counted twice.</p>
-        <p><strong>D</strong>: two shops report 3 each. If they&rsquo;re the same three people, the answer is 3, and if they&rsquo;re all different it&rsquo;s 6.</p>
-        <p><strong>Check:</strong> A and B are the two ends of what&rsquo;s possible, 3 and 6 in this example. Everything between them can happen too.</p>
-      </>
+      <Solve
+        idea={<>“Different customers” can’t be added: whoever goes to two shops is in both reports. But you can say between which limits the truth lies. Think of the smallest and the largest possible overlap.</>}
+        choices={[
+          <>In the sum everybody is counted at least once. So the truth can’t be larger.</>,
+          <>The customers of the largest shop are all customers of the chain.</>,
+          <>The sum counts somebody twice only if they show up in two reports. If everybody goes to one shop only, that never happens, and the sum is right.</>,
+          <>Two shops report 3 each. If they’re the same three people it’s 3, and if they’re all different it’s 6. The reports can’t tell.</>,
+        ]}
+        right="A, B, C"
+        check={<>In the example of D, the limits from A and B are 6 and 3. Everything between them can happen as well: with one common customer it’s 5.</>}
+      />
     ),
   },
   {
@@ -143,10 +187,15 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     statement: <>One part of a table holds 1, 5 and 6. Another one holds 2, 3, 100, 101 and 102. What are their medians, and what&rsquo;s the median of all eight values?</>,
     answer: r`5,\ \ 100,\ \ 5.5`, verify: "5, 100, 5.5",
     solution: (
-      <>
-        <p>The middle of the first is 5, and the middle of the second is 100. All together, sorted: 1, 2, 3, 5, 6, 100, 101, 102. The two in the middle are 5 and 6, so the median is 5.5.</p>
-        <p><strong>Check:</strong> the medians 5 and 100, even with the sizes 3 and 5, give no hint that the answer is 5.5. If 2 and 3 had been 98 and 99, the reports would be the same, and the median 98.5.</p>
-      </>
+      <Solve
+        idea={<>The <strong>median</strong> is the middle of the sorted values, or halfway between the two middle ones. From the medians of the parts you can’t work out the median of the whole. This question shows how far off you’d be.</>}
+        steps={[
+          { do: <>The parts are sorted already. Take the middle of each.</>, math: r`1, \mathbf{5}, 6 \qquad\qquad 2, 3, \mathbf{100}, 101, 102` },
+          { do: <>For the true median, all eight values have to be sorted together.</>, math: r`1, \ 2, \ 3, \ \mathbf{5}, \ \mathbf{6}, \ 100, \ 101, \ 102` },
+          { do: <>Halfway between the fourth and the fifth.</>, math: r`\frac{5 + 6}{2} = 5.5` },
+        ]}
+        check={<>Change 2 and 3 into 98 and 99. Both parts still report 5 and 100, but now the whole has the median <M>{r`(98 + 99)/2 = 98.5`}</M>. So the reports 5 and 100 say almost nothing.</>}
+      />
     ),
   },
   {
@@ -155,11 +204,14 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
       shrink?</>,
     answer: r`200{,}000,\ \ 7.5`, verify: "200000, 7.5",
     solution: (
-      <>
-        <MathBlock>{r`100 \cdot 2000 = 200{,}000, \qquad \frac{1{,}500{,}000}{200{,}000} = 7.5.`}</MathBlock>
-        <p><strong>Check:</strong> 7.5 is how often a product is sold in a shop on a day, on average. The price of the smaller table: you can never again ask which products were bought <em>together</em>. That&rsquo;s why you choose the finest
-          grain you can afford.</p>
-      </>
+      <Solve
+        idea={<>The <strong>grain</strong> of a fact table says what one row stands for. Here you go from “one receipt line” to “one product in one shop on one day”. So all lines with the same product, shop and day fall together.</>}
+        steps={[
+          { do: <>Each of the 100 shops sells about 2,000 different things a day, and each is one row.</>, math: r`100 \cdot 2000 = 200000` },
+          { do: <>The receipts have 1,500,000 lines a day. Divide by the new number of rows, and you have the factor.</>, math: r`\frac{1500000}{200000} = 7.5` },
+        ]}
+        check={<>7.5 is also how often a product is sold in a shop on a day, on average. The price for the smaller table: you can never again ask which products were bought <strong>together</strong>. So choose the finest grain you can afford.</>}
+      />
     ),
   },
   {
@@ -168,12 +220,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     options: opts(<>In a star schema, dimension tables are often not in third normal form.</>, <>A snowflake schema needs fewer joins than a star.</>, <>Two fact tables that share dimension tables form a constellation.</>, <>In a star schema, each dimension table has a foreign key to the fact table.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A: a product table with <code>category</code> and <code>department</code> in it repeats the department for every product of a category. That&rsquo;s a dependency through another column, and a star accepts it on purpose. C is the definition.</p>
-        <p><strong>B</strong>: it&rsquo;s the other way round. A snowflake splits the dimensions, and each split has to be joined again.</p>
-        <p><strong>D</strong>: the arrows point outwards. Each sale has one product, but a product has many sales, so the pointer must stand in the fact table.</p>
-        <p><strong>Check:</strong> draw the arrows. In a star they all start in the middle.</p>
-      </>
+      <Solve
+        idea={<>Picture the star: the fact table in the middle, arrows to the dimensions. A snowflake is a star whose dimensions are split up further. Several stars that share dimensions form a constellation.</>}
+        choices={[
+          <>A product table with <code>category</code> and <code>department</code> repeats the department for each product. That breaks third form, and a star accepts it on purpose.</>,
+          <>It’s the other way round. A snowflake splits the dimension tables further, and each extra table has to be joined again.</>,
+          <>That’s how a constellation is defined: several stars that share some of their dimension tables, for example the calendar.</>,
+          <>A product has many sales, so its row can’t point at one of them. The pointer stands in the fact table.</>,
+        ]}
+        right="A, C"
+        check={<>Draw the arrows. In a star they all <strong>start</strong> in the middle. For D, ask as always: on which side does each row have only one partner?</>}
+      />
     ),
   },
   {
@@ -183,10 +240,15 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     answer: r`30,\ \ 10`, verify: "30, 10",
     technique: "a weighted average divides the distance",
     solution: (
-      <>
-        <p>25 is 5 away from 20 and 15 away from 40. The average lies closer to the larger group, in exactly that ratio: 3 to 1. So 30 and 10.</p>
-        <p><strong>Check:</strong> <M>{r`30 \cdot 20 + 10 \cdot 40 = 1000 = 40 \cdot 25`}</M>. Two equations would do it too, but the picture is faster.</p>
-      </>
+      <Solve
+        idea={<>The overall average lies between the two averages, and <strong>closer to the larger group</strong>. More exactly: the distances are in the opposite ratio to the sizes. Like a seesaw, where the heavier child sits nearer to the middle.</>}
+        steps={[
+          { do: <>The average 25 lies nearer to the 20. Measure its distance from both.</>, math: r`25 - 20 = 5, \qquad 40 - 25 = 15` },
+          { do: <>So the first group is 3 times as large as the second.</>, math: r`15 : 5 = 3 : 1` },
+          { do: <>Share 40 customers in this ratio.</>, math: r`30 \text{ and } 10` },
+        ]}
+        check={<>All the money: <M>{r`30 \cdot 20 + 10 \cdot 40 = 1000`}</M>, and <M>{r`1000/40 = 25`}</M>. With two equations, <M>{r`a + b = 40`}</M> and <M>{r`20a + 40b = 1000`}</M>, you get the same.</>}
+      />
     ),
   },
   {
@@ -196,11 +258,16 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     answer: r`10,\ \ 12.5`, verify: "10, 12.5",
     technique: "what lies between the groups counts too",
     solution: (
-      <>
-        <MathBlock>{r`s^2 = pd^2 - (pd)^2 = p(1 - p)\,d^2 = 25.`}</MathBlock>
-        <p>For <M>{r`p = \tfrac12`}</M> that&rsquo;s <M>{r`d^2/4 = 25`}</M>, so <M>{r`d = 10`}</M>. For <M>{r`p = \tfrac15`}</M> it&rsquo;s <M>{r`\tfrac4{25}d^2 = 25`}</M>, so <M>{r`d = 5 \cdot \tfrac52 = 12.5`}</M>.</p>
-        <p><strong>Check:</strong> both shops report a standard deviation of 0, and the whole has 5. So standard deviations can&rsquo;t be averaged. They need the means as well.</p>
-      </>
+      <Solve
+        idea={<>Within each shop nothing varies. All the spread comes from the <strong>difference of the two prices</strong>. Call the difference <M>{r`d`}</M>, and let a share <M>{r`p`}</M> of the baskets come from the dearer shop. Measure prices from the cheaper one: so they’re 0 and <M>{r`d`}</M>.</>}
+        steps={[
+          { do: <>The mean, and the mean of the squares.</>, math: r`pd, \qquad pd^2` },
+          { do: <>The variance is the second minus the square of the first.</>, math: r`s^2 = pd^2 - (pd)^2 = p(1 - p)d^2 = 25` },
+          { do: <>Equally many: <M>{r`p = \frac12`}</M>.</>, math: r`\frac14 d^2 = 25 \quad\Rightarrow\quad d = 10` },
+          { do: <>Four times as many: <M>{r`p = \frac15`}</M>.</>, math: r`\frac{4}{25} d^2 = 25 \quad\Rightarrow\quad d^2 = \frac{625}{4} \quad\Rightarrow\quad d = 12.5` },
+        ]}
+        check={<>In the first case every basket lies exactly 5 from the middle. Fine. And with <M>{r`p = \frac45`}</M> you’d get the same as with <M>{r`\frac15`}</M>, so it doesn’t matter which shop is the larger. Both shops report a spread of 0, and the whole has 5: standard deviations can’t be averaged.</>}
+      />
     ),
   },
   {
@@ -211,12 +278,17 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     verify: "A, C",
     technique: "easy to add isn't always easy to take away",
     solution: (
-      <>
-        <p>A: subtract the value. C: turn the average back into a sum, subtract, and divide by one row less.</p>
-        <p><strong>B</strong>: 3, 8, 9 and 3, 4, 9 both have the largest value 9. Delete the 9, and it&rsquo;s 8 in one and 4 in the other. Nothing you kept tells you which.</p>
-        <p><strong>D</strong>: 1, 5, 9 and 4, 5, 9 both have the median 5. Delete the 9, and the medians are 3 and 4.5.</p>
-        <p><strong>Check:</strong> so there are two questions about a measure. The largest value is distributive when tables are <em>put together</em>. For corrections, sums and counts are better, because they can be undone.</p>
-      </>
+      <Solve
+        idea={<>Adding a row is easy for many measures. <strong>Taking one away</strong> is harder: can you undo it? For a sum yes. For a largest value you’d have to know the second largest. To show that it fails, find two columns with the same stored numbers and different answers.</>}
+        choices={[
+          <>Take the value of the deleted row away from the old sum. You don’t need to see any other row for that.</>,
+          <>3, 8, 9 and 3, 4, 9 both have the largest value 9. Delete the 9, and it’s 8 in one and 4 in the other.</>,
+          <>Average times number gives the sum. Subtract the value, and divide by one row less.</>,
+          <>1, 5, 9 and 4, 5, 9 both have the median 5. Delete the 9, and the medians are 3 and 4.5.</>,
+        ]}
+        right="A, C"
+        check={<>So there are two questions about a measure: can parts be <strong>put together</strong>, and can a row be <strong>taken out</strong>? The largest value passes the first and fails the second. Sum and count pass both.</>}
+      />
     ),
   },
   {
@@ -227,11 +299,14 @@ export const WAREHOUSE_PROBLEMS: Problem[] = [
     answer: r`5,\ \ 6`, verify: "5, 6",
     technique: "count the sums in the formula",
     solution: (
-      <>
-        <p>The formula uses <M>n</M>, <M>{r`\sum x`}</M>, <M>{r`\sum y`}</M>, <M>{r`\sum xy`}</M> and <M>{r`\sum x^2`}</M>. All five can be added up over the machines.</p>
-        <p>The correlation divides by both standard deviations, so it also needs <M>{r`\sum y^2`}</M>. That&rsquo;s 6.</p>
-        <p><strong>Check:</strong> the slope is an algebraic measure: a formula of a fixed number of sums, however many rows there are. The average of 1,000 separate slopes would be something else, and usually wrong.</p>
-      </>
+      <Solve
+        idea={<>The formula looks complicated, but it’s built from a few <strong>sums</strong>. Sums can be added up over the machines. So list the different ones. Then see what the correlation needs in addition.</>}
+        steps={[
+          { do: <>In the slope: the number of rows, and four sums.</>, math: r`n, \quad \sum x, \quad \sum y, \quad \sum xy, \quad \sum x^2`, why: <><MathBlock tight>{r`5`}</MathBlock></> },
+          { do: <>The correlation divides by the spread of <M>{r`x`}</M> <strong>and</strong> of <M>{r`y`}</M>. So it also needs</>, math: r`\sum y^2`, why: <><MathBlock tight>{r`5 + 1 = 6`}</MathBlock></> },
+        ]}
+        check={<>Six numbers from each machine, whether it holds a hundred rows or a billion. The average of 1,000 separate slopes would be something else, and usually wrong.</>}
+      />
     ),
   },
 ];

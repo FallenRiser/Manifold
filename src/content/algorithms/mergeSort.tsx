@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -12,11 +14,14 @@ export const MERGE_PROBLEMS: Problem[] = [
     statement: <>How many comparisons does it take to join the sorted lists 4 6 13 15 and 2 5 7 8?</>,
     answer: r`6`, verify: "6",
     solution: (
-      <>
-        <p>The second list ends in 8, so it runs out first. At that point 13 and 15 are still waiting and get copied. The other six items took one comparison each:{" "}
-          <M>{r`8 - 2 = 6`}</M>.</p>
-        <p><strong>Check:</strong> the items leave in the order 2, 4, 5, 6, 7, 8. That&rsquo;s six.</p>
-      </>
+      <Solve
+        idea={<>To <strong>join</strong> two sorted lists, compare the two front items and take the smaller one. Do that until one list is empty. What’s left of the other is copied <strong>without</strong> comparisons.</>}
+        steps={[
+          { do: <>Which list runs out first? The one with the smaller last item: 2 5 7 8.</> },
+          { do: <>By then the items 2, 4, 5, 6, 7, 8 have left, each after one comparison. 13 and 15 are copied.</>, math: r`8 - 2 = 6` },
+        ]}
+        check={<>Step by step: 4-2, 4-5, 6-5, 6-7, 13-7, 13-8. Six comparisons.</>}
+      />
     ),
   },
   {
@@ -24,11 +29,14 @@ export const MERGE_PROBLEMS: Problem[] = [
     statement: <>You join a sorted list of 5 items with a sorted list of 8. What are the fewest and the most comparisons it can take?</>,
     answer: r`5,\ \ 12`, verify: "5, 12",
     solution: (
-      <>
-        <p>Fewest: the whole short list goes first, after 5 comparisons, and the other 8 items are copied. Most: only one item is left to copy, so{" "}
-          <M>{r`13 - 1 = 12`}</M>.</p>
-        <p><strong>Check:</strong> it can&rsquo;t be fewer than 5, because a list only runs out after all its items have left, and the shorter one has 5.</p>
-      </>
+      <Solve
+        idea={<>Every comparison sends out one item. When one list is empty, the rest is free. <strong>Fewest</strong>: the shorter list goes out completely first. <strong>Most</strong>: only one item is left to copy.</>}
+        steps={[
+          { do: <>Fewest: the 5 items of the short list.</>, math: r`5` },
+          { do: <>Most comparisons: every item but the last costs one.</>, math: r`5 + 8 - 1 = 12` },
+        ]}
+        check={<>It can’t be fewer than 5, because a list is only empty after all its items have left, and the shorter one has 5. And at least one item is always left over, so never 13.</>}
+      />
     ),
   },
   {
@@ -36,10 +44,14 @@ export const MERGE_PROBLEMS: Problem[] = [
     statement: <>Merge sort without recursion joins runs of 1, then runs of 2, and so on. It starts with 7 2 9 4 3 8 1 6. What is the list after two passes?</>,
     answer: r`2,\ 4,\ 7,\ 9,\ 1,\ 3,\ 6,\ 8`, verify: "2, 4, 7, 9, 1, 3, 6, 8",
     solution: (
-      <>
-        <p>After one pass: 2 7 · 4 9 · 3 8 · 1 6. After two: 2 4 7 9 · 1 3 6 8.</p>
-        <p><strong>Check:</strong> the shortcut is to sort each block of four on its own. Nothing has crossed from one block to the other yet.</p>
-      </>
+      <Solve
+        idea={<>Pass 1 joins neighbours to pairs. Pass 2 joins neighbouring pairs to fours. Within a block everything is sorted then, but nothing has crossed from one block to the next.</>}
+        steps={[
+          { do: <>The first pass sorts neighbours in pairs.</>, math: r`2\ 7 \mid 4\ 9 \mid 3\ 8 \mid 1\ 6` },
+          { do: <>The second pass joins two pairs each time to a sorted block of four.</>, math: r`2\ 4\ 7\ 9 \mid 1\ 3\ 6\ 8` },
+        ]}
+        check={<>The shortcut: after two passes each block of four is simply sorted. 7 2 9 4 gives 2 4 7 9, and 3 8 1 6 gives 1 3 6 8. The third pass would finish it.</>}
+      />
     ),
   },
   {
@@ -52,11 +64,17 @@ export const MERGE_PROBLEMS: Problem[] = [
       <>it makes fewer comparisons than insertion sort on every list</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p><strong>A:</strong> it always splits to the bottom. <strong>B:</strong> the last join writes the whole list out. <strong>C:</strong> that&rsquo;s what{" "}
-          <code>&lt;=</code> is for. <strong>D:</strong> on a sorted list, insertion sort makes only <M>{r`n - 1`}</M> comparisons.</p>
-        <p><strong>Check:</strong> for D, take 8 sorted items. Merge sort makes 12 comparisons, insertion sort 7.</p>
-      </>
+      <Solve
+        idea={<>Merge sort splits in the middle, whatever the list looks like. So its work is nearly the same for every list. The joining needs a second list. Hold the claims against that.</>}
+        choices={[
+          <>It always splits down to single items and joins them all again.</>,
+          <>The last join writes all <M>{r`n`}</M> items into a new list. During that time both the old and the new places are needed, so there’s extra room for <M>{r`n`}</M> items.</>,
+          <>On a tie the item from the first list goes first. So equal items keep their order.</>,
+          <>On a sorted list insertion sort makes only <M>{r`n - 1`}</M> comparisons.</>,
+        ]}
+        right="A, B, C"
+        check={<>For D take 8 sorted items: merge sort makes 12 comparisons, insertion sort 7. So for lists that are nearly in order, the simple method wins.</>}
+      />
     ),
   },
   {
@@ -65,12 +83,17 @@ export const MERGE_PROBLEMS: Problem[] = [
     options: opts(<>1 3 10</>, <>6 7 8</>, <>10 11 12</>, <>1 3 4</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>Five comparisons means that only one item was copied at the end. So the two largest of all six must be in different lists.</p>
-        <p><strong>A:</strong> 9 and 10, different. <strong>B:</strong> 8 and 9, different. <strong>C:</strong> 11 and 12 are together. <strong>D:</strong> 5 and 9
-          are together.</p>
-        <p><strong>Check:</strong> C copies all three of its items and takes only 3. D copies 5 and 9 and takes 4.</p>
-      </>
+      <Solve
+        idea={<>6 items and 5 comparisons: so only <strong>one</strong> item was left to copy. That happens exactly if the two largest of all six are in <strong>different</strong> lists. Then one of them has to wait for the other.</>}
+        choices={[
+          <>The two largest numbers of all are 9 and 10. The 9 is in one list and the 10 in the other, so neither runs out before the end. That takes 5 comparisons.</>,
+          <>The two largest numbers of all are 8 and 9. The 8 is in this list and the 9 in the other. So neither list runs out before the very end, and that’s what 5 comparisons need.</>,
+          <>11 and 12 are in the same list. At least two are copied.</>,
+          <>Here the two largest numbers are 5 and 9, and both are in the list 2 5 9. So 1 3 4 runs out early, and the 5 and the 9 are copied without a comparison. That’s fewer than 5.</>,
+        ]}
+        right="A, B"
+        check={<>Count C: 2, 5 and 9 go out first, then 10, 11 and 12 are copied: only 3 comparisons. D: 1, 2, 3, 4 go out, then 5 and 9 are copied: 4.</>}
+      />
     ),
   },
   {
@@ -78,12 +101,14 @@ export const MERGE_PROBLEMS: Problem[] = [
     statement: <>Merge sort runs on 16 different numbers. What are the most and the fewest comparisons it can make?</>,
     answer: r`49,\ \ 32`, verify: "49, 32",
     solution: (
-      <>
-        <p>Use the values for 8 from the page, 17 and 12, and add one more join.</p>
-        <MathBlock>{r`\text{most: } 17 + 17 + 15 = 49, \qquad \text{fewest: } 12 + 12 + 8 = 32.`}</MathBlock>
-        <p><strong>Check:</strong> by levels, the fewest is 8 on each of 4 levels, which is 32. The most is 16 on each level minus one per join, and there are 15
-          joins: <M>{r`64 - 15 = 49`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Merge sort on 16 is two sorts of 8, and then one join of 8 with 8. That join takes 15 comparisons at most and 8 at least. For 8 the page gives 17 and 12.</>}
+        steps={[
+          { do: <>Most: each half of 8 numbers can need 17 comparisons, and the last join needs 15.</>, math: r`17 + 17 + 15 = 49` },
+          { do: <>Fewest: each half needs at least 12, and in the last join one half can be used up after 8.</>, math: r`12 + 12 + 8 = 32` },
+        ]}
+        check={<>By levels: the fewest is half of 16 on each of 4 levels, <M>{r`4 \cdot 8 = 32`}</M>. The most is 16 on each level, minus one for each of the 15 joins: <M>{r`64 - 15 = 49`}</M>.</>}
+      />
     ),
   },
   {
@@ -105,12 +130,14 @@ sort(list(range(10)))
 print(calls, copied)`,
     answer: r`19,\ \ 34`, verify: "19, 34",
     solution: (
-      <>
-        <p>Every call on two or more items splits in two, and it ends in 10 single items. A tree with 10 leaves has 9 splits, so <M>{r`10 + 9 = 19`}</M> calls.</p>
-        <p>For the copies, add up the sizes: 10, then 5 and 5, then 2, 3, 2, 3, then each 3 still has a 2 inside it. That&rsquo;s{" "}
-          <M>{r`10 + 10 + 10 + 4 = 34`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`10 \log_2 10 \approx 33.2`}</M>. The true count is just above it, as it should be when the splits aren&rsquo;t even.</p>
-      </>
+      <Solve
+        idea={<>Think of the calls as a tree: every call on two or more items splits into two, and at the bottom are the 10 single items. A tree with 10 leaves has 9 splits. For <code>copied</code>, add the sizes of all calls that split.</>}
+        steps={[
+          { do: <>Every item ends as a call of its own, 10 of them. Above them are 9 calls that split.</>, math: r`10 + 9 = 19` },
+          { do: <>The sizes, level by level.</>, why: <><RowTable cols="level sizes sum" rows="1 10 10 | 2 5,_5 10 | 3 2,_3,_2,_3 10 | 4 2,_2 4" />Each 3 splits into 1 and 2, and the 2 has to be split once more.<MathBlock tight>{r`10 + 10 + 10 + 4 = 34`}</MathBlock></> },
+        ]}
+        check={<><M>{r`10 \cdot \log_2 10 \approx 33.2`}</M>. The true number is just above it, as it should be when the splits aren’t quite even.</>}
+      />
     ),
   },
   {
@@ -119,11 +146,17 @@ print(calls, copied)`,
     options: opts(<>9 3 5 8 7 2 1 6</>, <>8 5 9 3 6 1 2 7</>, <>3 5 1 2 8 9 6 7</>, <>5 3 9 8 2 1 7 6</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>Two passes sort each block of four on its own. So the first four must have been 3, 5, 8 and 9 in any order, and the last four 1, 2, 6 and 7. That holds for
-          A, B and D. In C the 1 and 2 start in the first block, and nothing could have moved them out.</p>
-        <p><strong>Check:</strong> C would read 1 2 3 5 6 7 8 9 after two passes. It&rsquo;d be sorted already.</p>
-      </>
+      <Solve
+        idea={<>After two passes each block of <strong>four</strong> has been sorted for itself. Nothing has crossed the middle. So the first four of the starting list must be the numbers 3, 5, 8, 9 in any order, and the last four 1, 2, 6, 7.</>}
+        choices={[
+          <>Two passes sort each block of four by itself. The first block is 9 3 5 8 and becomes 3 5 8 9. The second is 7 2 1 6 and becomes 1 2 6 7. It fits.</>,
+          <>The first block 8 5 9 3 becomes 3 5 8 9, and the second, 6 1 2 7, becomes 1 2 6 7. It fits as well.</>,
+          <>3 5 1 2: the 1 and the 2 are in the first block. Nothing could have moved them out.</>,
+          <>The first block 5 3 9 8 becomes 3 5 8 9, and the second, 2 1 7 6, becomes 1 2 6 7. So this one fits too.</>,
+        ]}
+        right="A, B, D"
+        check={<>What would C read after two passes? 1 2 3 5 and 6 7 8 9: it would be sorted already.</>}
+      />
     ),
   },
   {
@@ -132,13 +165,14 @@ print(calls, copied)`,
       to end up with a single file?</>,
     answer: r`163`, verify: "163",
     solution: (
-      <>
-        <p>Always join the two smallest that are left.</p>
-        <MathBlock>{r`5 + 8 = 13, \quad 12 + 13 = 25, \quad 20 + 25 = 45, \quad 35 + 45 = 80.`}</MathBlock>
-        <p>Total: <M>{r`13 + 25 + 45 + 80 = 163`}</M>.</p>
-        <p><strong>Check:</strong> count by file. 5 and 8 are copied four times, 12 three times, 20 twice and 35 once:{" "}
-          <M>{r`52 + 36 + 40 + 35 = 163`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Rows that are joined early get copied again and again. So let the <strong>small</strong> files be the ones that are copied often: always join the two smallest that are left.</>}
+        steps={[
+          { do: <>Always join the two shortest lists that are left. Each join costs the sum of their lengths.</>, math: r`\begin{gathered}5 + 8 = 13\\ 12 + 13 = 25\\ 20 + 25 = 45\\ 35 + 45 = 80\end{gathered}` },
+          { do: <>Every join copies all its rows.</>, math: r`13 + 25 + 45 + 80 = 163` },
+        ]}
+        check={<>Count by file: 5 and 8 are copied four times, 12 three times, 20 twice, 35 once. <M>{r`20 + 32 + 36 + 40 + 35 = 163`}</M>. It’s the same method as in Huffman’s code.</>}
+      />
     ),
   },
   {
@@ -151,16 +185,17 @@ print(calls, copied)`,
       <>split in half, but use a clumsy join that takes <M>{r`n^2`}</M> steps</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Ask two things: what does one level cost, and how many levels are there?</p>
-        <ul>
-          <li><strong>A:</strong> <M>n</M> a level, <M>{r`\log_3 n`}</M> levels. Yes.</li>
-          <li><strong>B:</strong> the size drops by 1 each time, so there are <M>n</M> levels: <M>{r`n^2`}</M>.</li>
-          <li><strong>C:</strong> at most <M>n</M> a level, and the longest branch has <M>{r`\log_{4/3} n`}</M> levels. Yes.</li>
-          <li><strong>D:</strong> the top join alone costs <M>{r`n^2`}</M>.</li>
-        </ul>
-        <p><strong>Check:</strong> B with the single item taken from the front is insertion sort in disguise.</p>
-      </>
+      <Solve
+        idea={<>Two questions decide: what does <strong>one level</strong> cost, and how <strong>many</strong> levels are there? <M>{r`n`}</M> for each level and about <M>{r`\log n`}</M> levels is good.</>}
+        choices={[
+          <>Joining three lists in one walk still costs about <M>{r`n`}</M> steps for each level. There are <M>{r`\log_3 n`}</M> levels, and that’s only a fixed factor less than <M>{r`\log_2 n`}</M>.</>,
+          <>The size falls by only 1 each time, so there are about <M>{r`n`}</M> levels. Each costs up to <M>{r`n`}</M> steps for the join. That grows like <M>{r`n^2`}</M>.</>,
+          <>At most <M>{r`n`}</M> for each level. The longest branch shrinks to three quarters each time: still about <M>{r`\log n`}</M> levels.</>,
+          <>The very last join puts the whole list together. If a join takes <M>{r`n^2`}</M> steps, this one alone costs <M>{r`n^2`}</M>, and that’s already more than <M>{r`n \log n`}</M>.</>,
+        ]}
+        right="A, C"
+        check={<>So the split needn’t be even, as C shows. It only mustn’t be <strong>extremely</strong> uneven, as in B. And B, with the single item taken from the end, is insertion sort in disguise.</>}
+      />
     ),
   },
   {
@@ -170,13 +205,14 @@ print(calls, copied)`,
     answer: r`5120`, verify: "5120",
     technique: "ask who runs out first: when one side is entirely smaller, half of the items are copied for free",
     solution: (
-      <>
-        <p>In every join, all the items of one side are smaller than all of the other side. The smaller side runs out after exactly <em>half</em> as many comparisons as
-          there are items. So each level costs <M>{r`1024/2 = 512`}</M>, and there are 10 levels.</p>
-        <MathBlock>{r`512 \times 10 = 5120.`}</MathBlock>
-        <p><strong>Check:</strong> that&rsquo;s the <em>fewest</em> possible, the same as for a sorted list. With 8 items it gives <M>{r`4 \times 3 = 12`}</M>, as in the
-          table on the page.</p>
-      </>
+      <Solve
+        idea={<>The list is in exactly the wrong order. So in every join, <strong>all</strong> items of the right half are smaller than all of the left half. The right half runs out after as many comparisons as it has items: half of all.</>}
+        steps={[
+          { do: <>Each level costs half of the items.</>, math: r`\frac{1024}{2} = 512` },
+          { do: <>There are <M>{r`\log_2 1024 = 10`}</M> levels.</>, math: r`512 \cdot 10 = 5120` },
+        ]}
+        check={<>That’s the <strong>fewest</strong> possible, just as for a sorted list. So “the worst order” isn’t the worst for merge sort. With 8 items it’s <M>{r`4 \cdot 3 = 12`}</M>, as in the table on the page.</>}
+      />
     ),
   },
   {
@@ -187,12 +223,17 @@ print(calls, copied)`,
     verify: "C",
     technique: "a join is at its worst exactly when its two largest items come from different sides",
     solution: (
-      <>
-        <p>A and D fail at the last join: 7 and 8 are in the same half. B passes that one, but its left half joins 1 3 with 5 7, where the two largest are together.</p>
-        <p>C passes everywhere. Last join: 7 on the left, 8 on the right. Left half: 5 and 7 in different pairs. Right half: 6 and 8 in different pairs.</p>
-        <p><strong>Check:</strong> build it backwards. Deal a sorted list alternately to two halves, and do the same with each half. From 1 to 8 you get 1 3 5 7 and
-          2 4 6 8, then 1 5 3 7 and 2 6 4 8.</p>
-      </>
+      <Solve
+        idea={<>Merge sort works hardest if <strong>every</strong> join takes the most comparisons. For that, the two largest items of each join must come from different halves. Check that at the last join, and then inside both halves.</>}
+        choices={[
+          <>7 and 8 are both in the left half. The last join is easy.</>,
+          <>The last join is fine. But in the left half 1 3 is joined with 5 7: the two largest, 5 and 7, are together.</>,
+          <>7 left and 8 right. In 1 5 3 7, the 5 and the 7 are in different pairs. In 2 6 4 8 the 6 and the 8 are too.</>,
+          <>In the last join, the left half is 5 6 7 8 and the right half 1 2 3 4. After 4 comparisons the right half is used up, and the rest is only copied. For the most comparisons, 7 and 8 would have to be in <strong>different</strong> halves.</>,
+        ]}
+        right="C"
+        check={<>Build it backwards: deal a sorted list alternately to two halves, and do the same with each half. 1 to 8 gives 1 3 5 7 and 2 4 6 8, and then 1 5 3 7 and 2 6 4 8. That’s C.</>}
+      />
     ),
   },
   {
@@ -203,12 +244,14 @@ print(calls, copied)`,
     answer: r`7,\ \ 8`, verify: "7, 8",
     technique: "c yes-or-no answers can separate at most 2ᶜ cases",
     solution: (
-      <>
-        <p>There are <M>{r`5! = 120`}</M> orders, and <M>{r`2^6 = 64 < 120 \le 128 = 2^7`}</M>. So at least 7.</p>
-        <p>Merge sort: 1 for the pair, <M>{r`1 + 2 = 3`}</M> for the three, and 4 for the last join. That&rsquo;s 8.</p>
-        <p><strong>Check:</strong> for 4 items both give 5: <M>{r`2^4 < 24 \le 2^5`}</M>, and <M>{r`1 + 1 + 3 = 5`}</M>. At 5 items merge sort is one above the limit. (A
-          cleverer method does reach 7.)</p>
-      </>
+      <Solve
+        idea={<>Each comparison has two answers. So with <M>{r`k`}</M> comparisons you can tell apart at most <M>{r`2^k`}</M> orders. There are <M>{r`5!`}</M> orders, and each needs its own answers. Then count what merge sort needs at worst.</>}
+        steps={[
+          { do: <>Five numbers have 120 orders. Each comparison can only halve what’s possible, so find the power of 2.</>, math: r`5! = 120, \qquad 2^6 = 64 < 120 \le 128 = 2^7 \quad\Rightarrow\quad 7` },
+          { do: <>Merge sort: the 2 take 1. The 3 take 1 for the pair inside and 2 for the join. The last join of 2 and 3 takes 4.</>, math: r`1 + (1 + 2) + 4 = 8` },
+        ]}
+        check={<>For 4 items both give 5: <M>{r`2^4 < 24 \le 2^5`}</M>, and <M>{r`1 + 1 + 3 = 5`}</M>. At 5 items merge sort is one above the limit. A cleverer method does reach 7.</>}
+      />
     ),
   },
   {
@@ -219,12 +262,15 @@ print(calls, copied)`,
     answer: r`1\,000\,019,\ \ 400`, verify: "1000019, 400",
     technique: "when one side is tiny, search for its places instead of walking past everything",
     solution: (
-      <>
-        <MathBlock>{r`1\,000\,000 + 20 - 1 = 1\,000\,019, \qquad 20 \times 20 = 400.`}</MathBlock>
-        <p>A new number can go into any of 1,000,001 gaps, and <M>{r`2^{20} = 1\,048\,576`}</M> covers them all.</p>
-        <p><strong>Check:</strong> with two equal halves it turns round. Half a million searches of 19 looks each would cost far more than one walk. Joining is the right
-          tool for lists of similar size. (Either way, the items still have to be copied.)</p>
-      </>
+      <Solve
+        idea={<>Joining walks through <strong>both</strong> lists. If one is tiny and the other huge, that’s a waste. Then it’s better to look up each new number’s place by binary search.</>}
+        steps={[
+          { do: <>An ordinary join, at most.</>, math: r`1000000 + 20 - 1 = 1000019` },
+          { do: <>Binary search: a new number can go into any of 1,000,001 gaps.</>, math: r`2^{19} = 524288 < 1000001 \le 1048576 = 2^{20} \quad\Rightarrow\quad 20` },
+          { do: <>Each of the 20 new numbers needs up to 20 comparisons to find its place.</>, math: r`20 \cdot 20 = 400` },
+        ]}
+        check={<>With two equal halves it turns round: half a million searches of 19 looks each would cost far more than one walk. So joining is the right tool for lists of similar size. (Either way, the items still have to be copied.)</>}
+      />
     ),
   },
 ];

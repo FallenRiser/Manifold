@@ -1,3 +1,4 @@
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -11,10 +12,15 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>For some data, <M>{r`X^\top X = \begin{pmatrix}4&2\\2&3\end{pmatrix}`}</M> and <M>{r`X^\top\mathbf y = (10, 9)`}</M>. Find the two least squares weights.</>,
     answer: r`1.5,\ \ 2`, verify: "1.5, 2",
     solution: (
-      <>
-        <p>Solve <M>{r`4w_1 + 2w_2 = 10`}</M> and <M>{r`2w_1 + 3w_2 = 9`}</M>. Twice the second minus the first is <M>{r`4w_2 = 8`}</M>, so <M>{r`w_2 = 2`}</M> and <M>{r`w_1 = 1.5`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`2 \cdot 1.5 + 3 \cdot 2 = 9`}</M>. You never saw a single row of the data. These two tables of sums hold everything that least squares wants to know.</p>
-      </>
+      <Solve
+        idea={<>Least squares needs only two tables of sums: <M>{r`X^\top X`}</M> and <M>{r`X^\top \mathbf y`}</M>. The weights solve the <strong>normal equations</strong> <M>{r`X^\top X \mathbf w = X^\top \mathbf y`}</M>. Here that’s two equations with two unknowns.</>}
+        steps={[
+          { do: <>Write the matrix equation as two ordinary equations.</>, math: r`4w_1 + 2w_2 = 10, \qquad 2w_1 + 3w_2 = 9` },
+          { do: <>Twice the second minus the first.</>, math: r`4w_2 = 8 \quad\Rightarrow\quad w_2 = 2` },
+          { do: <>That gave <M>{r`w_2 = 2`}</M>. Put it into the first equation.</>, math: r`4w_1 = 10 - 4 = 6 \quad\Rightarrow\quad w_1 = 1.5` },
+        ]}
+        check={<>The second equation: <M>{r`2 \cdot 1.5 + 3 \cdot 2 = 9`}</M>. Right. And you never saw a single row of the data: the sums hold everything that least squares wants to know.</>}
+      />
     ),
   },
   {
@@ -22,10 +28,14 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>One feature, with both columns centred: <M>{r`S_{xy} = 30`}</M> and <M>{r`S_{xx} = 10`}</M>. What&rsquo;s the least squares slope? And the ridge slope with <M>{r`\lambda = 5`}</M>?</>,
     answer: r`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <MathBlock>{r`\frac{30}{10} = 3, \qquad \frac{30}{10 + 5} = 2.`}</MathBlock>
-        <p><strong>Check:</strong> the factor is <M>{r`\tfrac{10}{15} = \tfrac23`}</M>. With ten times as much data, <M>{r`S_{xx} = 100`}</M>, it would be <M>{r`\tfrac{100}{105}`}</M>. The more the data says, the less the penalty matters.</p>
-      </>
+      <Solve
+        idea={<>With one centred feature, least squares gives <M>{r`\frac{S_{xy}}{S_{xx}}`}</M>. <strong>Ridge</strong> adds the penalty below the line. So the slope gets smaller, but never exactly 0.</>}
+        steps={[
+          { do: <>With one centred feature, the slope is <M>{r`\frac{S_{xy}}{S_{xx}}`}</M>.</>, math: r`\frac{30}{10} = 3` },
+          { do: <>Ridge adds <M>{r`\lambda`}</M> below, and that makes the slope smaller.</>, math: r`\frac{30}{10 + 5} = 2` },
+        ]}
+        check={<>The factor is <M>{r`\frac{10}{15} = \frac23`}</M>. With ten times as much data <M>{r`S_{xx}`}</M> would be 100, and the factor <M>{r`\frac{100}{105}`}</M>. So the more the data says, the less the penalty matters.</>}
+      />
     ),
   },
   {
@@ -34,11 +44,17 @@ export const RIDGE_PROBLEMS: Problem[] = [
     options: opts(<>Two columns are exactly the same.</>, <>There are 10 features and only 8 rows.</>, <>There&rsquo;s an intercept, and a yes-or-no column for each of the three colours a car can have.</>, <>Two columns have the correlation 0.9.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>In each of these, some column is a combination of the others. A is plain. B: ten columns with only 8 entries each can&rsquo;t be independent. C: every car has exactly one colour, so the three columns add up to the column of ones.</p>
-        <p><strong>D</strong>: 0.9 is close, but not the same. There&rsquo;s one answer. It&rsquo;s only very shaky, because a small change in the data moves it a lot.</p>
-        <p><strong>Check:</strong> the test is whether <M>{r`X\mathbf w = \mathbf 0`}</M> has a solution other than 0. In A it&rsquo;s (1, −1), in C it&rsquo;s (1, −1, −1, −1).</p>
-      </>
+      <Solve
+        idea={<>There’s a single answer exactly if the columns of X are <strong>independent</strong>. If one column is a combination of the others, you can shift weight between them without changing any prediction.</>}
+        choices={[
+          <>If both columns are the same, only the sum of their two weights matters. You can take 1 away from one weight and add it to the other, and every prediction stays. So there are endlessly many best answers.</>,
+          <>Ten columns with only 8 entries each can’t be independent.</>,
+          <>Every car has exactly one colour. So the three columns add up to the column of ones.</>,
+          <>Close, but not the same. There’s one answer, only a very shaky one.</>,
+        ]}
+        right="A, B, C"
+        check={<>The test: is there a combination of the columns, not all weights 0, that gives 0 everywhere? In A it’s (1, −1), in C it’s (1, −1, −1, −1). For C, leave one colour out, and all is well.</>}
+      />
     ),
   },
   {
@@ -47,10 +63,15 @@ export const RIDGE_PROBLEMS: Problem[] = [
       noise?</>,
     answer: r`5,\ \ 5,\ \ 95`, verify: "5, 5, 95",
     solution: (
-      <>
-        <p>The column of ones counts, so there are 5 columns, and <M>{r`X^\top X`}</M> is 5 by 5. The hat matrix is 100 by 100, but it projects onto a space of dimension 5, so its trace is 5. The residuals live in what&rsquo;s left: <M>{r`100 - 5 = 95`}</M>.</p>
-        <p><strong>Check:</strong> if there were 5 rows, the fit would go through all points, and nothing would be left to tell you about the noise: <M>{r`5 - 5 = 0`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The intercept is a column of ones, so it counts. The <strong>hat matrix</strong> turns the targets into predictions. It projects onto the space of the columns, and its trace is the dimension of that space. What’s left for the residuals is the rest.</>}
+        steps={[
+          { do: <>Columns, so rows of <M>{r`X^\top X`}</M>.</>, math: r`4 + 1 = 5` },
+          { do: <>The trace of the hat matrix is the number of columns:</>, math: r`5` },
+          { do: <>For the variance of the noise divide by</>, math: r`100 - 5 = 95` },
+        ]}
+        check={<>Think of 5 rows only: the fit would pass through all points, and nothing would be left to tell you about the noise: <M>{r`5 - 5 = 0`}</M>. So every weight uses up one row, so to speak.</>}
+      />
     ),
   },
   {
@@ -59,12 +80,17 @@ export const RIDGE_PROBLEMS: Problem[] = [
     options: opts(<>The squared error on the training rows never gets smaller.</>, <>The length of the weight vector never gets larger.</>, <>Each single weight never gets larger in size.</>, <>From some <M>{r`\lambda`}</M> on, all weights are exactly 0.</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>A larger <M>{r`\lambda`}</M> makes length more expensive. So the best answer gets shorter (B) and pays for it with a worse fit (A).</p>
-        <p><strong>C</strong>: only the length as a whole is promised. With <M>{r`X^\top X = \begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}`}</M> and the plain weights (2, −0.5), the second weight first rises through 0 and becomes positive.</p>
-        <p><strong>D</strong>: a weight like <M>{r`\tfrac{30}{10 + \lambda}`}</M> gets as small as you like, and it&rsquo;s never 0.</p>
-        <p><strong>Check:</strong> for C, two alike columns share the work under a penalty. Before, one of them had been used to correct the other.</p>
-      </>
+      <Solve
+        idea={<>A larger penalty makes length more expensive. So the best answer gets <strong>shorter</strong> and pays for it with a worse fit. That’s a promise about the length as a whole, not about each weight.</>}
+        choices={[
+          <>At <M>{r`\lambda = 0`}</M> the method looks only at the squared error and finds the smallest possible. A higher penalty makes it look more at the weights and less at the error. So the error on the training rows can only grow or stay.</>,
+          <>A higher <M>{r`\lambda`}</M> makes long weight vectors more expensive. So the method never chooses a longer one than before, and the length can only fall or stay.</>,
+          <>Two alike columns share the work under a penalty. Then the smaller weight can grow.</>,
+          <>A weight such as <M>{r`\frac{30}{10 + \lambda}`}</M> gets as small as you like, and it’s never 0.</>,
+        ]}
+        right="A, B"
+        check={<>For C: with the matrix <M>{r`\begin{pmatrix} 1 & 0.9 \\ 0.9 & 1 \end{pmatrix}`}</M> and the plain weights (2, −0.5) the second weight first rises through 0 and becomes positive. For exact zeros you need the lasso.</>}
+      />
     ),
   },
   {
@@ -72,11 +98,13 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>Three columns: (1, 1, 1, 1), (1, 1, −1, −1) and (1, −1, 1, −1), and <M>{r`\mathbf y = (10, 6, 4, 0)`}</M>. Find the three least squares weights.</>,
     answer: r`5,\ \ 3,\ \ 2`, verify: "5, 3, 2",
     solution: (
-      <>
-        <p>The columns are perpendicular, so <M>{r`X^\top X = 4I`}</M>, and each weight can be found alone: a dot product with <M>{r`\mathbf y`}</M>, divided by 4.</p>
-        <MathBlock>{r`\tfrac{10 + 6 + 4 + 0}4 = 5, \qquad \tfrac{10 + 6 - 4 - 0}4 = 3, \qquad \tfrac{10 - 6 + 4 - 0}4 = 2.`}</MathBlock>
-        <p><strong>Check:</strong> the predictions are 10, 6, 4 and 0, a perfect fit. And if you dropped the third column, the other two weights wouldn&rsquo;t change. With columns that aren&rsquo;t perpendicular, they would.</p>
-      </>
+      <Solve
+        idea={<>Look at the columns first: every two of them have the dot product 0. So <M>{r`X^\top X`}</M> is diagonal, 4 on the diagonal, and each weight can be found <strong>alone</strong>: the dot product with y, divided by 4.</>}
+        steps={[
+          { do: <>The columns are at right angles. So each weight can be found alone: dot product with <M>{r`\mathbf y`}</M>, divided by the squared length.</>, math: r`\frac{10 + 6 + 4 + 0}{4} = 5`, why: <><MathBlock tight>{r`\frac{10 + 6 - 4 - 0}{4} = 3`}</MathBlock><MathBlock tight>{r`\frac{10 - 6 + 4 - 0}{4} = 2`}</MathBlock></> },
+        ]}
+        check={<>The predictions: <M>{r`5 + 3 + 2 = 10`}</M>, <M>{r`5 + 3 - 2 = 6`}</M>, <M>{r`5 - 3 + 2 = 4`}</M>, <M>{r`5 - 3 - 2 = 0`}</M>. A perfect fit. And if you dropped the third column, the other two weights wouldn’t change.</>}
+      />
     ),
   },
   {
@@ -84,13 +112,14 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>Let <M>{r`X^\top X = \begin{pmatrix}3&1\\1&3\end{pmatrix}`}</M> and <M>{r`X^\top\mathbf y = (13, 7)`}</M>. Find the two least squares weights, and then the two ridge weights for <M>{r`\lambda = 1`}</M>.</>,
     answer: r`4,\ \ 1,\ \ 3,\ \ 1`, verify: "4, 1, 3, 1",
     solution: (
-      <>
-        <p>Plain: the determinant is 8.</p>
-        <MathBlock>{r`\mathbf w = \tfrac18(3 \cdot 13 - 7,\ 3 \cdot 7 - 13) = \tfrac18(32, 8) = (4, 1).`}</MathBlock>
-        <p>Ridge: put 4 on the diagonal instead of 3. The determinant is 15.</p>
-        <MathBlock>{r`\mathbf w = \tfrac1{15}(4 \cdot 13 - 7,\ 4 \cdot 7 - 13) = \tfrac1{15}(45, 15) = (3, 1).`}</MathBlock>
-        <p><strong>Check:</strong> only the first weight changed. The penalty shortens the vector from <M>{r`\sqrt{17}`}</M> to <M>{r`\sqrt{10}`}</M>, but it doesn&rsquo;t shrink every weight by the same share.</p>
-      </>
+      <Solve
+        idea={<>Ridge solves nearly the same equations: only <M>{r`\lambda`}</M> is added to the <strong>diagonal</strong>. So solve twice, with 3 and with 4 on the diagonal. For a 2 by 2 matrix the inverse is quick: swap the diagonal, negate the others, divide by the determinant.</>}
+        steps={[
+          { do: <>Plain: the determinant is <M>{r`9 - 1 = 8`}</M>.</>, math: r`w_1 = \frac{3 \cdot 13 - 7}{8} = 4, \qquad w_2 = \frac{3 \cdot 7 - 13}{8} = 1` },
+          { do: <>Ridge: the determinant is <M>{r`16 - 1 = 15`}</M>.</>, math: r`w_1 = \frac{4 \cdot 13 - 7}{15} = 3, \qquad w_2 = \frac{4 \cdot 7 - 13}{15} = 1` },
+        ]}
+        check={<>Put the last one in: <M>{r`4 \cdot 3 + 1 = 13`}</M> and <M>{r`3 + 4 = 7`}</M>. Right. Only the first weight changed. So the penalty shortens the vector as a whole, but it doesn’t shrink every weight by the same share.</>}
+      />
     ),
   },
   {
@@ -99,12 +128,17 @@ export const RIDGE_PROBLEMS: Problem[] = [
     options: opts(<>The residuals are <M>{r`(I - H)\mathbf y`}</M>.</>, <>Its trace is the number of weights.</>, <>If an entry <M>{r`h_{ii}`}</M> is almost 1, the fit passes almost exactly through point <M>i</M>, whatever its <M>y</M> is.</>, <><M>H</M> changes when you measure <M>{r`\mathbf y`}</M> again.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A: <M>{r`\mathbf y - \hat{\mathbf y} = \mathbf y - H\mathbf y`}</M>. B: <M>H</M> is a projection, and its trace is the dimension it projects onto. C: <M>{r`\hat y_i = h_{ii}y_i`}</M> plus the other terms. In a projection the squares of row <M>i</M> add up to <M>{r`h_{ii}`}</M>, so if <M>{r`h_{ii}`}</M> is almost
-          1, the rest of the row is almost 0.</p>
-        <p><strong>D</strong>: there&rsquo;s no <M>{r`\mathbf y`}</M> in the formula. <M>H</M> depends only on where you measured.</p>
-        <p><strong>Check:</strong> so you can find the points with the most pull before you&rsquo;ve seen a single result.</p>
-      </>
+      <Solve
+        idea={<>The <strong>hat matrix</strong> H gives the predictions: <M>{r`\hat{\mathbf y} = H \mathbf y`}</M>. It’s a projection, and it’s built from X alone. The entries on its diagonal are the leverages.</>}
+        choices={[
+          <>The residuals are what’s left over: the measured values minus the predictions. So <M>{r`\mathbf y - H \mathbf y = (I - H) \mathbf y`}</M>.</>,
+          <>The trace of a projection is the dimension it projects onto.</>,
+          <>In a projection the squares of row i add up to <M>{r`h_{ii}`}</M>. If that’s almost 1, the rest of the row is almost 0. So the prediction is nearly <M>{r`y_i`}</M> itself.</>,
+          <>Look at the formula: only X stands in it. If you measure again at the same places, X is the same, so H is the same.</>,
+        ]}
+        right="A, B, C"
+        check={<>So you can find the points with the most pull <strong>before</strong> you’ve seen a single result. They depend only on where you measured.</>}
+      />
     ),
   },
   {
@@ -113,11 +147,15 @@ export const RIDGE_PROBLEMS: Problem[] = [
       after very many steps?</>,
     answer: r`1.3,\ \ \tfrac{10}7`, verify: "1.3, 10/7",
     solution: (
-      <>
-        <MathBlock>{r`\frac{dL}{dw} = -2x(y - wx) + 2\lambda w = -4 \cdot 3 + 6 \cdot 1 = -6, \qquad w = 1 + 0.05 \cdot 6 = 1.3.`}</MathBlock>
-        <p>It stops where the slope is 0: <M>{r`w = \frac{xy}{x^2 + \lambda} = \frac{10}{4 + 3} = \frac{10}7`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`\tfrac{10}7 \approx 1.43`}</M>, and the step went towards it. Without the penalty the goal would be 2.5, and the first step would lead to 1.6.</p>
-      </>
+      <Solve
+        idea={<>The derivative has two parts: one from the error and one from the penalty. Take one step against it. In the end the walk stops where the derivative is 0, and that you can solve directly.</>}
+        steps={[
+          { do: <>The derivative at w = 1. The residual is <M>{r`5 - 2 = 3`}</M>.</>, math: r`-2 \cdot 2 \cdot 3 + 2 \cdot 3 \cdot 1 = -12 + 6 = -6` },
+          { do: <>Go against the derivative, with the learning rate 0.05.</>, math: r`1 + 0.05 \cdot 6 = 1.3` },
+          { do: <>The end: the ridge formula.</>, math: r`\frac{xy}{x^2 + \lambda} = \frac{10}{4 + 3} = \frac{10}{7}` },
+        ]}
+        check={<><M>{r`\frac{10}{7} \approx 1.43`}</M>, and the step went towards it. Without the penalty the goal would be 2.5, and the first step would lead to 1.6.</>}
+      />
     ),
   },
   {
@@ -125,11 +163,16 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>One centred feature with <M>{r`S_{xx} = 2`}</M>. The true weight is 2, and the noise in <M>y</M> has the variance 8. What&rsquo;s the variance of the least squares weight? For ridge with <M>{r`\lambda = 2`}</M>, what are the squared bias and the variance of the weight?</>,
     answer: r`4,\ \ 1,\ \ 1`, verify: "4, 1, 1",
     solution: (
-      <>
-        <p>Least squares: <M>{r`\sigma^2/S_{xx} = \tfrac82 = 4`}</M>.</p>
-        <p>Ridge multiplies that weight by <M>{r`\frac{S_{xx}}{S_{xx} + \lambda} = \tfrac12`}</M>. On average it&rsquo;s 1 instead of 2, so the squared bias is 1. The variance is multiplied by <M>{r`(\tfrac12)^2`}</M>, so it&rsquo;s 1 too.</p>
-        <p><strong>Check:</strong> together 2, against 4 without a penalty. A wrong aim with a steady hand is better here than a true aim with a shaky one.</p>
-      </>
+      <Solve
+        idea={<>Ridge multiplies the least squares weight by a factor below 1. So on average it’s <strong>too small</strong>: that’s the bias. But it also jumps about less: the variance falls by the square of the factor.</>}
+        steps={[
+          { do: <>The variance of the least squares weight is the noise divided by <M>{r`S_{xx}`}</M>.</>, math: r`\frac{\sigma^2}{S_{xx}} = \frac82 = 4` },
+          { do: <>Ridge multiplies this weight by a fixed factor.</>, math: r`\frac{2}{2 + 2} = \frac12` },
+          { do: <>The squared bias: on average 1 in place of 2.</>, math: r`(1 - 2)^2 = 1` },
+          { do: <>A factor comes out of a variance squared.</>, math: r`\left(\frac12\right)^2 \cdot 4 = 1` },
+        ]}
+        check={<>Together 2, against 4 without a penalty. A wrong aim with a steady hand is better here than a true aim with a shaky one.</>}
+      />
     ),
   },
   {
@@ -138,11 +181,17 @@ export const RIDGE_PROBLEMS: Problem[] = [
     options: opts(<>The two weights are equal.</>, <>Their sum is less than 5.</>, <>The predictions are the same as with least squares.</>, <>As <M>{r`\lambda`}</M> goes to 0, both weights go to 2.5.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A: for a fixed sum, the predictions are fixed, and <M>{r`w_1^2 + w_2^2`}</M> is smallest when both are equal. B: the penalty pulls the sum down as well. D: the shrinking vanishes with <M>{r`\lambda`}</M>, and the equal split stays.</p>
-        <p><strong>C</strong>: the predictions use the sum, and that&rsquo;s smaller now.</p>
-        <p><strong>Check:</strong> let each column have the squared length <M>s</M>. Then both equations read <M>{r`s(w_1 + w_2) + \lambda w_i = 5s`}</M>. Subtract them, and <M>{r`w_1 = w_2`}</M>. The sum is <M>{r`\frac{10s}{2s + \lambda}`}</M>.</p>
-      </>
+      <Solve
+        idea={<>With two equal columns only the <strong>sum</strong> of the weights matters for the predictions. Ridge also looks at the squares. For a fixed sum, two squares are smallest when both weights are equal.</>}
+        choices={[
+          <>Only the sum of the two weights matters for the predictions. For a given sum, the squares are smallest when both weights are equal. For a sum of 4, <M>{r`2^2 + 2^2 = 8`}</M>, but <M>{r`1^2 + 3^2 = 10`}</M>.</>,
+          <>Least squares gives the sum 5. The penalty makes every weight a little dearer, so it also pulls the sum down a bit.</>,
+          <>The predictions use the sum of the two weights. That’s smaller than 5 now, so the predictions change as well.</>,
+          <>The shrinking vanishes with <M>{r`\lambda`}</M>, and the equal split stays.</>,
+        ]}
+        right="A, B, D"
+        check={<>In formulas, if each column has the squared length s: <M>{r`s(w_1 + w_2) + \lambda w_i = 5s`}</M> for both. Subtract: <M>{r`w_1 = w_2`}</M>. The sum is <M>{r`\frac{10s}{2s + \lambda}`}</M>, below 5.</>}
+      />
     ),
   },
   {
@@ -150,11 +199,15 @@ export const RIDGE_PROBLEMS: Problem[] = [
     statement: <>A line with an intercept is fitted at <M>{r`x = 0, 1, 2, 3, 9`}</M>. What&rsquo;s the leverage of the point at 9? And of the point at 3?</>,
     answer: r`0.92,\ \ 0.2`, verify: "0.92, 0.2",
     solution: (
-      <>
-        <p>The mean is 3, and <M>{r`S_{xx} = 9 + 4 + 1 + 0 + 36 = 50`}</M>.</p>
-        <MathBlock>{r`h = \frac1n + \frac{(x - \bar x)^2}{S_{xx}}: \qquad 0.2 + \tfrac{36}{50} = 0.92, \qquad 0.2 + 0 = 0.2.`}</MathBlock>
-        <p><strong>Check:</strong> all five are 0.38, 0.28, 0.22, 0.2 and 0.92. They add up to 2, the number of weights. The point at 9 has used up nearly one of the two alone.</p>
-      </>
+      <Solve
+        idea={<>The <strong>leverage</strong> says how much a point pulls the line towards itself. It has two parts: <M>{r`\frac1n`}</M>, the same for all, and a part that grows with the squared distance from the mean of x.</>}
+        steps={[
+          { do: <>The mean is <M>{r`\frac{0 + 1 + 2 + 3 + 9}{5} = 3`}</M>. The sum of the squares.</>, math: r`9 + 4 + 1 + 0 + 36 = 50` },
+          { do: <>The point at 9 is 6 away from the mean, and <M>{r`6^2 = 36`}</M>. Put that into the formula for the leverage.</>, math: r`\frac15 + \frac{36}{50} = 0.2 + 0.72 = 0.92` },
+          { do: <>The point at 3 stands at the mean.</>, math: r`0.2` },
+        ]}
+        check={<>All five are 0.38, 0.28, 0.22, 0.2 and 0.92. They add up to 2, the number of weights. So the point at 9 has used up nearly one of the two alone.</>}
+      />
     ),
   },
   {
@@ -163,11 +216,14 @@ export const RIDGE_PROBLEMS: Problem[] = [
       decimals.)</>,
     answer: r`0.5,\ \ 0.9999`, verify: "0.5, 0.9999",
     solution: (
-      <>
-        <p>In metres: <M>{r`\frac{100}{100 + 100} = 0.5`}</M>.</p>
-        <p>In centimetres each <M>x</M> is 100 times as large, so <M>{r`S_{xx} = 1{,}000{,}000`}</M>, and the factor is <M>{r`\frac{1000000}{1000100} \approx 0.9999`}</M>.</p>
-        <p><strong>Check:</strong> least squares wouldn&rsquo;t have noticed the change of units. Ridge does, because a slope for each centimetre is a small number and costs nearly nothing. So bring all columns to the same scale before you use a penalty.</p>
-      </>
+      <Solve
+        idea={<>The factor is <M>{r`\frac{S_{xx}}{S_{xx} + \lambda}`}</M>. In centimetres every x is 100 times as large, so <M>{r`S_{xx}`}</M> is <strong>10,000</strong> times as large. The same penalty then hardly counts.</>}
+        steps={[
+          { do: <>In metres, <M>{r`S_{xx}`}</M> is 100. The factor is <M>{r`\frac{S_{xx}}{S_{xx} + \lambda}`}</M>.</>, math: r`\frac{100}{100 + 100} = 0.5` },
+          { do: <>In centimetres every length is 100 times as large, so <M>{r`S_{xx}`}</M> is 10,000 times as large.</>, math: r`\frac{1000000}{1000000 + 100} \approx 0.9999` },
+        ]}
+        check={<>Least squares wouldn’t have noticed the change of units. Ridge does, because a slope for each centimetre is a small number and costs nearly nothing. So bring all columns to the same scale before you use a penalty.</>}
+      />
     ),
   },
   {
@@ -178,12 +234,14 @@ export const RIDGE_PROBLEMS: Problem[] = [
     answer: r`3,\ \ \tfrac{15}{14}`, verify: "3, 15/14",
     technique: "a penalty is a few extra rows",
     solution: (
-      <>
-        <p>The row adds <M>{r`x^2w^2`}</M> to the error, and the penalty is <M>{r`9w^2`}</M>. So <M>{r`x = 3`}</M>.</p>
-        <MathBlock>{r`w = \frac{1 \cdot 3 + 2 \cdot 6 + 3 \cdot 0}{1 + 4 + 9} = \frac{15}{14}.`}</MathBlock>
-        <p><strong>Check:</strong> the ridge formula has the same numbers: <M>{r`\frac{15}{5 + 9}`}</M>. With several features you add one such row for each, <M>{r`\sqrt\lambda`}</M> in its own column and 0 elsewhere. That also shows why ridge always has a single answer: those rows make the
-          columns independent.</p>
-      </>
+      <Solve
+        idea={<>An extra row with the target 0 adds <M>{r`(0 - xw)^2 = x^2 w^2`}</M> to the squared error. That looks just like the penalty <M>{r`\lambda w^2`}</M>. So choose x so that they’re equal.</>}
+        steps={[
+          { do: <>A row with x and target 0 adds <M>{r`w^2x^2`}</M> to the error. For the penalty <M>{r`9w^2`}</M>, <M>{r`x^2`}</M> must be 9.</>, math: r`x = 3` },
+          { do: <>Plain least squares with three rows.</>, math: r`w = \frac{1 \cdot 3 + 2 \cdot 6 + 3 \cdot 0}{1 + 4 + 9} = \frac{15}{14}` },
+        ]}
+        check={<>The ridge formula has the same numbers: <M>{r`\frac{15}{5 + 9}`}</M>. With several features you add one such row for each. That also shows why ridge always has a single answer: these rows make the columns independent.</>}
+      />
     ),
   },
   {
@@ -193,11 +251,14 @@ export const RIDGE_PROBLEMS: Problem[] = [
     answer: r`3`, verify: "3",
     technique: "one shrunken slope reveals how much data there is",
     solution: (
-      <>
-        <MathBlock>{r`\frac{S_{xx}}{S_{xx} + 10} = \frac23 \;\Rightarrow\; S_{xx} = 20, \qquad 6 \cdot \frac{20}{20 + 20} = 3.`}</MathBlock>
-        <p>The slope falls from 6 to 4 to 3, not by the same amount each time.</p>
-        <p><strong>Check:</strong> look at <M>{r`1/w`}</M>: <M>{r`\tfrac16, \tfrac14, \tfrac13`}</M>, that&rsquo;s <M>{r`\tfrac2{12}, \tfrac3{12}, \tfrac4{12}`}</M>. The reciprocal grows evenly with <M>{r`\lambda`}</M>, and then you don&rsquo;t even need <M>{r`S_{xx}`}</M>.</p>
-      </>
+      <Solve
+        idea={<>From two slopes you can work out <M>{r`S_{xx}`}</M>, because the factor <M>{r`\frac{S_{xx}}{S_{xx} + \lambda}`}</M> is known for one <M>{r`\lambda`}</M>. Then use it for the other one.</>}
+        steps={[
+          { do: <>Ridge multiplies the slope by <M>{r`\frac{S_{xx}}{S_{xx} + \lambda}`}</M>. Here 6 has become 4, so solve for <M>{r`S_{xx}`}</M>.</>, math: r`\frac{S_{xx}}{S_{xx} + 10} = \frac46 = \frac23 \quad\Rightarrow\quad 3S_{xx} = 2S_{xx} + 20 \quad\Rightarrow\quad S_{xx} = 20` },
+          { do: <>Now put in <M>{r`\lambda = 20`}</M>.</>, math: r`6 \cdot \frac{20}{20 + 20} = 3` },
+        ]}
+        check={<>The slope falls from 6 to 4 to 3, not by equal amounts. But the <strong>reciprocals</strong> grow evenly: <M>{r`\frac{2}{12}, \frac{3}{12}, \frac{4}{12}`}</M>. So you don’t even need <M>{r`S_{xx}`}</M>.</>}
+      />
     ),
   },
   {
@@ -208,12 +269,17 @@ export const RIDGE_PROBLEMS: Problem[] = [
     verify: "A, C, D",
     technique: "the old answer is still on offer",
     solution: (
-      <>
-        <p>A: the old fit is one of the new candidates, so the best new one is at least as good. D: a random column is hardly ever exactly perpendicular to the residuals, so it always helps a little on the training rows.</p>
-        <p>C: a weight <M>u</M> used to cost <M>{r`\lambda u^2`}</M>. Split over two copies it costs <M>{r`2\lambda(u/2)^2 = \tfrac12\lambda u^2`}</M>. So this feature now gets away with half the penalty and shrinks less.</p>
-        <p><strong>B</strong>: a copy brings no new direction. The column space is the same, and so is the nearest point in it.</p>
-        <p><strong>Check:</strong> D is why a smaller training error proves nothing. It&rsquo;s what A promises for any column, useful or not.</p>
-      </>
+      <Solve
+        idea={<>A new column gives <strong>more</strong> candidates: the old fit is still possible, with the weight 0 for the new one. So the training error can’t rise. For a copy ask: does it bring a new direction? And what does it do to the penalty?</>}
+        choices={[
+          <>Give the new column the weight 0, and you have the old fit again. So the best new fit is at least as good on the training rows.</>,
+          <>A copy brings no new direction. So the nearest point stays.</>,
+          <>A weight u, split over two copies, costs <M>{r`2 \cdot (\frac u2)^2 = \frac12 u^2`}</M>. Half the penalty, so this feature shrinks less.</>,
+          <>A random column is hardly ever exactly perpendicular to the residuals. So it always helps a little on the training rows.</>,
+        ]}
+        right="A, C, D"
+        check={<>D is why a smaller training error proves nothing. It’s just what A promises for any column, useful or not.</>}
+      />
     ),
   },
   {
@@ -223,11 +289,15 @@ export const RIDGE_PROBLEMS: Problem[] = [
     answer: r`1,\ \ 4.5`, verify: "1, 4.5",
     technique: "the best penalty is noise over signal",
     solution: (
-      <>
-        <p>By the proof on this page, the best <M>{r`\lambda`}</M> is the variance of the noise over the squared weight, <M>{r`\tfrac99 = 1`}</M>. Then</p>
-        <MathBlock>{r`\frac{9 + 9}{(1 + 1)^2} = 4.5.`}</MathBlock>
-        <p><strong>Check:</strong> at <M>{r`\lambda = 0`}</M> it&rsquo;s 9, at <M>{r`\lambda = \tfrac12`}</M> it&rsquo;s 5, and at <M>{r`\lambda = 2`}</M> it&rsquo;s 5 again. The catch: you&rsquo;d have to know the true weight. That&rsquo;s why <M>{r`\lambda`}</M> is chosen by testing on held-out rows.</p>
-      </>
+      <Solve
+        idea={<>From the proof on this page: the best <M>{r`\lambda`}</M> is the variance of the noise divided by the squared true weight. Then put it into “squared bias plus variance”.</>}
+        steps={[
+          { do: <>The best penalty is the noise variance divided by the squared true weight.</>, math: r`\lambda = \frac{9}{3^2} = 1` },
+          { do: <>The factor is <M>{r`\frac{1}{1 + 1} = \frac12`}</M>. The squared bias, and the variance.</>, math: r`(1.5 - 3)^2 = 2.25, \qquad \frac14 \cdot 9 = 2.25` },
+          { do: <>Add the squared bias and the variance.</>, math: r`4.5` },
+        ]}
+        check={<>Try neighbours: at 0 it’s 9, at <M>{r`\frac12`}</M> it’s 5, at 2 it’s 5 again. So 1 is the lowest. The catch: you’d have to know the true weight. That’s why <M>{r`\lambda`}</M> is chosen by testing on held-out rows.</>}
+      />
     ),
   },
 ];

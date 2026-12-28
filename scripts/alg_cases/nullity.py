@@ -198,7 +198,7 @@ def compute():
     table = lambda f, n: M(n, n, lambda i, j: f(i + 1, j + 1))
     fs = (lambda i, j: i + j, lambda i, j: (i + j) ** 2, lambda i, j: 2 ** (i + j))
     out["nu-c1"] = [one(rank(table(f, n)) for n in (5, 8, 12)) for f in fs]
-    assert grids(SET, 'id: "nu-c1"')[0] == table(fs[1], 3) and table(fs[1], 3).det() == -8
+    assert table(fs[1], 3) in grids(SET, 'id: "nu-c1"') and table(fs[1], 3).det() == -8
     push = M(6, 6, lambda i, j: int(j == i + 1 and i != 2))
     assert rank(push) == 4
     for _ in range(12):

@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -15,10 +17,14 @@ export const HEAP_PROBLEMS: Problem[] = [
       its right child.</>,
     answer: r`5,\ \ 23,\ \ 24`, verify: "5, 23, 24",
     solution: (
-      <>
-        <MathBlock>{r`\lfloor (11 - 1)/2 \rfloor = 5, \qquad 2 \times 11 + 1 = 23, \qquad 2 \times 11 + 2 = 24.`}</MathBlock>
-        <p><strong>Check:</strong> go back down from the parent. The children of 5 are 11 and 12, and 11 is one of them.</p>
-      </>
+      <Solve
+        idea={<>A heap is a tree that’s stored row by row in a list. So family can be <strong>calculated</strong>: with counting from 0, the children of <M>{r`i`}</M> are at <M>{r`2i + 1`}</M> and <M>{r`2i + 2`}</M>, and the parent is at <M>{r`(i - 1)/2`}</M>, rounded down.</>}
+        steps={[
+          { do: <>For the parent, take away 1, halve, and round down.</>, math: r`\left\lfloor \frac{11 - 1}{2} \right\rfloor = 5` },
+          { do: <>For the children, double the index and add 1, or 2.</>, math: r`2 \cdot 11 + 1 = 23, \qquad 2 \cdot 11 + 2 = 24` },
+        ]}
+        check={<>Go back down from the parent: the children of 5 are 11 and 12, and 11 is one of them. A left child always has an odd index.</>}
+      />
     ),
   },
   {
@@ -27,13 +33,17 @@ export const HEAP_PROBLEMS: Problem[] = [
     options: opts(<code>[1, 4, 2, 9, 5, 3, 8]</code>, <code>[2, 3, 6, 7, 4, 5, 9]</code>, <code>[1, 2, 3, 4, 5, 6, 7]</code>, <code>[3, 5, 4, 6, 5, 2, 8]</code>),
     verify: "A, C",
     solution: (
-      <>
-        <p>With 7 items only indices 0, 1 and 2 are parents, so there are three small families to check in each list.</p>
-        <p><strong>A:</strong> 1 over 4 and 2, 4 over 9 and 5, 2 over 3 and 8. Fine. <strong>B:</strong> index 2 holds 6, and its left child at index 5 holds 5. Broken.{" "}
-          <strong>C:</strong> fine. <strong>D:</strong> index 2 holds 4 and index 5 holds 2. Broken.</p>
-        <p><strong>Check:</strong> C is sorted, and a sorted list is always a min-heap, because a child sits further right than its parent. A shows that a heap
-          needn&rsquo;t be sorted.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>min-heap</strong> every parent is at most as large as its children. Nothing else is asked: brothers may stand in any order. With 7 items only the indices 0, 1 and 2 are parents, so there are three small families to check.</>}
+        choices={[
+          <>1 over 4 and 2. 4 over 9 and 5. 2 over 3 and 8. All fine.</>,
+          <>Index 2 holds 6, and its left child at index 5 holds 5. Broken.</>,
+          <>The 1 stands above 2 and 3, the 2 above 4 and 5, and the 3 above 6 and 7. Every parent is smaller than its children, so it’s a heap.</>,
+          <>Index 2 holds the 4, and its left child, at index 5, holds the 2. The child is smaller than its parent, so it’s no heap.</>,
+        ]}
+        right="A, C"
+        check={<>C is sorted, and a sorted list is always a min-heap, because a child stands further to the right than its parent. A shows that a heap needn’t be sorted.</>}
+      />
     ),
   },
   {
@@ -46,12 +56,15 @@ export const HEAP_PROBLEMS: Problem[] = [
     ),
     answer: r`3,\ \ 4`, verify: "3, 4",
     solution: (
-      <>
-        <p>The next free place is the right child of 10. From there 3 swaps with 10, then with 6, then with 4, and it&rsquo;s at the top. Everything it passed has
-          moved down one level, so 4 is now the left child of the root.</p>
-        <p><strong>Check:</strong> the new place is three levels below the root, so three swaps is the most there could be. A new smallest number always goes all
-          the way.</p>
-      </>
+      <Solve
+        idea={<>Adding to a heap: put the new number at the next free place at the bottom. Then let it <strong>rise</strong>: as long as it’s smaller than its parent, swap the two. Follow the 3.</>}
+        steps={[
+          { do: <>The next free place is the right child of 10. Its way up is 10, 6, 4.</> },
+          { do: <>It’s smaller than all three, so it swaps with each.</>, math: r`3 \text{ swaps}` },
+          { do: <>Each number it passed has moved down one level. So the 4 is now where the 6 was: the left child of the root.</>, math: r`4` },
+        ]}
+        check={<>The new place is three levels below the root, so 3 is the most there could be. A new smallest number always goes all the way to the top.</>}
+      />
     ),
   },
   {
@@ -59,13 +72,14 @@ export const HEAP_PROBLEMS: Problem[] = [
     statement: <>A min-heap holds 100 numbers. How many of them have no children? And at most how many swaps can taking the smallest cause?</>,
     answer: r`50,\ \ 6`, verify: "50, 6",
     solution: (
-      <>
-        <p>Item number <M>i</M>, counting from 1, has a child when <M>{r`2i \le 100`}</M>. So items 1 to 50 have one, and the other 50 don&rsquo;t.</p>
-        <p>After the smallest leaves there are 99 items. Since <M>{r`2^6 = 64 \le 99 < 128`}</M>, the tree has 6 levels below the root, and the item at the top can
-          sink at most one level per swap.</p>
-        <p><strong>Check:</strong> the levels hold 1, 2, 4, 8, 16, 32 and then the last 37 of the 100. The last level&rsquo;s 37, plus the 13 childless ones above it,
-          make 50.</p>
-      </>
+      <Solve
+        idea={<>Number the items from 1. Then item <M>{r`i`}</M> has a child exactly if <M>{r`2i`}</M> exists. So the last half has no children. When the smallest is taken, the last item goes to the top and <strong>sinks</strong>, at most one level for each swap.</>}
+        steps={[
+          { do: <>Items with <M>{r`2i \le 100`}</M> are 1 to 50. The other</>, math: r`100 - 50 = 50 \text{ have no children}` },
+          { do: <>After taking one there are 99 items. How many levels below the root?</>, math: r`2^6 = 64 \le 99 < 128 = 2^7 \quad\Rightarrow\quad 6` },
+        ]}
+        check={<>The levels hold 1, 2, 4, 8, 16, 32 and then the last 37 of the 100. The 37 at the bottom have no children, and 13 of the level above have none either. <M>{r`37 + 13 = 50`}</M>.</>}
+      />
     ),
   },
   {
@@ -74,11 +88,17 @@ export const HEAP_PROBLEMS: Problem[] = [
     options: opts(<>the smallest is at index 0</>, <>the largest is at index 19</>, <>the second smallest is at index 1 or 2</>, <>the number at index 1 is smaller than the one at index 2</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>The top beats everything. The second smallest can only have the smallest above it, so it&rsquo;s one of the top&rsquo;s two children. The largest is
-          somewhere among the items without children, and that&rsquo;s ten places, not one. Brothers and sisters are never compared, so D can go either way.</p>
-        <p><strong>Check:</strong> <code>[1, 3, 2]</code> is a heap that breaks B and D at once.</p>
-      </>
+      <Solve
+        idea={<>The heap rule only speaks about <strong>parents and children</strong>. So ask: what must stand above a number? Everything above it must be smaller. Numbers in different branches are never compared.</>}
+        choices={[
+          <>Each parent is smaller than its children. Go up from any item, and the numbers only get smaller. So the smallest of all stands at the top, index 0.</>,
+          <>The largest is somewhere among the items without children. That’s ten places, not one.</>,
+          <>Only the smallest can stand above the second smallest. So it’s a child of the top.</>,
+          <>The items at index 1 and 2 are the two children of the root. A heap only compares a parent with its children, never two children with each other. So either of them may be the smaller.</>,
+        ]}
+        right="A, C"
+        check={<><code>[1, 3, 2]</code> is a heap, and it breaks B and D at once: the largest isn’t at the end, and index 1 holds more than index 2.</>}
+      />
     ),
   },
   {
@@ -87,13 +107,14 @@ export const HEAP_PROBLEMS: Problem[] = [
       list order?</>,
     answer: r`3,\ 4,\ 6,\ 9,\ 5,\ 10`, verify: "3, 4, 6, 9, 5, 10",
     solution: (
-      <>
-        <p><strong>First.</strong> 1 goes, and the last item, 10, takes its place. It swaps with 2 (smaller than 4), then with 3 (smaller than 6):{" "}
-          <code>[2, 4, 3, 9, 5, 6, 10]</code>.</p>
-        <p><strong>Second.</strong> 2 goes, and 10 takes its place again. It swaps with 3, then with 6, now its only child:{" "}
-          <code>[3, 4, 6, 9, 5, 10]</code>.</p>
-        <p><strong>Check:</strong> 1 and 2 are gone and 3 is on top. The families are 3 over 4 and 6, 4 over 9 and 5, 6 over 10. All fine.</p>
-      </>
+      <Solve
+        idea={<>Taking the smallest: remove the top, put the <strong>last</strong> item there, and let it sink. At each step it swaps with the <strong>smaller</strong> of its children, as long as that one is smaller than itself. Do it twice.</>}
+        steps={[
+          { do: <>First: 1 goes, 10 comes to the top. It swaps with 2 (smaller than 4), then with 3 (smaller than 6).</>, math: r`2, \ 4, \ 3, \ 9, \ 5, \ 6, \ 10` },
+          { do: <>Second: 2 goes, 10 comes to the top. It swaps with 3 (smaller than 4), then with 6, now its only child.</>, math: r`3, \ 4, \ 6, \ 9, \ 5, \ 10` },
+        ]}
+        check={<>1 and 2 are gone, and 3 is on top. The families: 3 over 4 and 6, 4 over 9 and 5, 6 over 10. All fine. Why the smaller child? Otherwise the larger one would stand above its brother.</>}
+      />
     ),
   },
   {
@@ -109,11 +130,13 @@ for x in [7, 2, 9, 4, 1, 8, 6, 3]:
 print(h[0], len(h))`,
     answer: r`7,\ \ 3`, verify: "7, 3",
     solution: (
-      <>
-        <p>Say what the loop does before tracing it. It never keeps more than three numbers, and whenever there are four it throws away the smallest. So what stays is
-          the three largest: 7, 8 and 9. The top of a min-heap is the smallest of those.</p>
-        <p><strong>Check:</strong> so <code>h[0]</code> is the third largest of the whole list. Sorted: 1 2 3 4 6 <strong>7</strong> 8 9.</p>
-      </>
+      <Solve
+        idea={<>Before tracing, say what the loop <strong>does</strong>: it adds a number, and as soon as there are four, it throws the smallest away. So what’s left at the end are the three <strong>largest</strong> of all. The top of a min-heap is the smallest of those.</>}
+        steps={[
+          { do: <>Sorted: 1 2 3 4 6 7 8 9. The three largest are 7, 8 and 9.</>, math: r`h[0] = 7, \qquad \text{length } 3` },
+        ]}
+        check={<>Trace a bit: after 7, 2, 9 the heap is full. 4 comes, 2 goes. 1 comes, 1 goes. 8 comes, 4 goes. 6 comes, 6 goes. 3 comes, 3 goes. Left: 7, 9, 8. So <code>h[0]</code> is the third largest of the list.</>}
+      />
     ),
   },
   {
@@ -122,13 +145,17 @@ print(h[0], len(h))`,
     options: opts(<>the largest is at index 60</>, <>the largest is at index 40</>, <>the third smallest is at index 5</>, <>the third smallest is at index 8</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>The largest can&rsquo;t have children. Index 60 would have children at 121 and 122, which don&rsquo;t exist, so A is possible. Index 40 has children at 81 and
-          82, so B isn&rsquo;t.</p>
-        <p>The third smallest can have at most two numbers above it on its path. Index 5 has two (indices 2 and 0). Index 8 has three (3, 1 and 0), so D would need three
-          smaller numbers.</p>
-        <p><strong>Check:</strong> for C, put the three smallest at indices 0, 2 and 5, in that order. Nothing below or beside them objects.</p>
-      </>
+      <Solve
+        idea={<>For the largest: it can’t have children, because they’d have to be larger. For the third smallest: everything above it is smaller, and there are only <strong>two</strong> smaller numbers. So count how many stand above it.</>}
+        choices={[
+          <>Its children would be at 121 and 122. They don’t exist. Possible.</>,
+          <>The children of index 40 would be at 81 and 82, and those places exist. They’d have to be larger than the largest number. That’s impossible.</>,
+          <>Above it are the indices 2 and 0. Two numbers. Possible.</>,
+          <>Above it are 3, 1 and 0. Three smaller numbers would be needed.</>,
+        ]}
+        right="A, C"
+        check={<>For C put the three smallest at the indices 0, 2 and 5, in this order. Nothing beside or below them objects.</>}
+      />
     ),
   },
   {
@@ -137,12 +164,17 @@ print(h[0], len(h))`,
     options: opts(<>taking out the smallest</>, <>finding the largest</>, <>making the number at index <M>i</M> smaller and repairing the heap</>, <>finding out whether 17 is in it</>),
     verify: "A, C",
     solution: (
-      <>
-        <p><strong>A</strong> follows one path down. <strong>C</strong> follows one path up, the same repair as after adding. <strong>B</strong> has to look at every
-          item without children, which is half of them. <strong>D</strong> has no direction to follow: 17 may be in either branch, at any depth below a smaller
-          number.</p>
-        <p><strong>Check:</strong> the jobs that are quick either look at the top or repair one path. Anything that <em>searches</em> is slow.</p>
-      </>
+      <Solve
+        idea={<>A heap has about <M>{r`\log_2 n`}</M> levels. So everything that follows <strong>one path</strong> up or down is quick. Everything that has to <strong>search</strong> is slow, because the heap gives no direction.</>}
+        choices={[
+          <>The last item goes to the top and sinks to its place. It only moves along one path from top to bottom, and that path has about <M>{r`\log_2 n`}</M> steps.</>,
+          <>The largest may be any of the items without children, half of the heap.</>,
+          <>A smaller number may be too small for its place, so it rises. It moves along one path up, and that’s at most about <M>{r`\log_2 n`}</M> steps.</>,
+          <>17 may be in either branch, at any depth below a smaller number.</>,
+        ]}
+        right="A, C"
+        check={<>Compare with a search tree: there “smaller left, larger right” gives a direction, so D is quick. A heap knows only “above and below”. In return it’s simpler and never gets out of balance.</>}
+      />
     ),
   },
   {
@@ -152,13 +184,15 @@ print(h[0], len(h))`,
       at that moment?</>,
     answer: r`8,\ 7,\ 2,\ 4,\ 6,\ 9`, verify: "8, 7, 2, 4, 6, 9",
     solution: (
-      <>
-        <p><strong>Build.</strong> Index 2: 2 swaps with 8. Index 1: 9 beats 7 and 6 and stays. Index 0: 4 swaps with 9, then with 7. Now{" "}
-          <code>[9, 7, 8, 4, 6, 2]</code>.</p>
-        <p><strong>One round.</strong> Swap the ends: <code>[2, 7, 8, 4, 6 | 9]</code>. Sift 2 down among the first five. It swaps with 8, and there it has no children
-          left: <code>[8, 7, 2, 4, 6 | 9]</code>.</p>
-        <p><strong>Check:</strong> the largest is in its final place at the end, and the next largest is waiting on top.</p>
-      </>
+      <Solve
+        idea={<>Two phases. First <strong>build</strong> a max-heap: go from the last parent to the first and let each item sink. Then <strong>take out</strong>: swap the top with the last item, shrink the heap by one, and let the new top sink. In a max-heap the item swaps with its <strong>larger</strong> child.</>}
+        steps={[
+          { do: <>Build. The last parent is at index 2.</>, why: <><RowTable cols="index does list" rows="2 2_swaps_with_8 4,9,8,7,6,2 | 1 9_stays_above_7_and_6 4,9,8,7,6,2 | 0 4_swaps_with_9,_then_with_7 9,7,8,4,6,2" /></> },
+          { do: <>Swap the ends: 9 goes to the last place and is finished.</>, math: r`2, \ 7, \ 8, \ 4, \ 6, \ 9` },
+          { do: <>Let 2 sink among the first five. It swaps with 8. There it has no children left.</>, math: r`8, \ 7, \ 2, \ 4, \ 6, \ 9` },
+        ]}
+        check={<>The largest stands at the end, in its final place. And the next largest, 8, is waiting on top. Repeat that, and the list fills up sorted from the right.</>}
+      />
     ),
   },
   {
@@ -168,14 +202,16 @@ print(h[0], len(h))`,
     answer: r`20`, verify: "20",
     technique: "the top is forced, so split the rest between the two sides and multiply",
     solution: (
-      <>
-        <p>The number 1 has to be on top. The other five split into three for the left side and two for the right:{" "}
-          <M>{r`\binom53 = 10`}</M> ways.</p>
-        <p>On the left, the smallest of the three goes on top and the other two can sit either way round: 2 ways. On the right, the smaller goes on top: 1 way.</p>
-        <MathBlock>{r`10 \times 2 \times 1 = 20.`}</MathBlock>
-        <p><strong>Check:</strong> another count. Of all <M>{r`6! = 720`}</M> arrangements, the root must be the smallest of 6, the left parent the smallest of 3 and the
-          right parent the smallest of 2. That&rsquo;s <M>{r`720 / (6 \times 3 \times 2) = 20`}</M>.</p>
-      </>
+      <Solve
+        idea={<>The smallest has to be on top. The other five are shared out: a heap of six has 3 places on the left and 2 on the right. The two sides don’t influence each other. So count choices and multiply.</>}
+        steps={[
+          { do: <>Which three go to the left?</>, math: r`\binom53 = 10` },
+          { do: <>On the left the smallest of the three is on top, and the other two can sit either way.</>, math: r`2` },
+          { do: <>On the right the smaller one is on top.</>, math: r`1` },
+          { do: <>The choices don’t depend on each other, so multiply.</>, math: r`10 \cdot 2 \cdot 1 = 20` },
+        ]}
+        check={<>Another way: of all <M>{r`6! = 720`}</M> arrangements, the root must be the smallest of 6, the left parent the smallest of 3, the right one the smallest of 2. So <M>{r`\frac{720}{6 \cdot 3 \cdot 2} = 20`}</M>.</>}
+      />
     ),
   },
   {
@@ -186,14 +222,13 @@ print(h[0], len(h))`,
     answer: r`994`, verify: "994",
     technique: "to add up heights, count the nodes that reach each height",
     solution: (
-      <>
-        <p>Counting from 1, node <M>i</M> has something <M>j</M> levels below it exactly when <M>{r`2^j i \le 1000`}</M>. So{" "}
-          <M>{r`\lfloor 1000/2^j \rfloor`}</M> nodes have height at least <M>j</M>. A node of height 3 is counted three times, once for each <M>j</M>, so adding the counts
-          adds the heights:</p>
-        <MathBlock>{r`\begin{gathered} 500 + 250 + 125 + 62 + 31 \\ {} + 15 + 7 + 3 + 1 = 994. \end{gathered}`}</MathBlock>
-        <p>A list can be built where every item sinks all the way, so 994 is really reached.</p>
-        <p><strong>Check:</strong> the halving sum stays below 1000, so it&rsquo;s fewer swaps than items. That&rsquo;s the linear time, in one number.</p>
-      </>
+      <Solve
+        idea={<>When an item sinks, it makes at most as many swaps as there are levels <strong>below</strong> it: its height. So add up all heights. A trick: count how many nodes have height at least 1, at least 2, at least 3, and so on.</>}
+        steps={[
+          { do: <>Counting from 1, node <M>{r`i`}</M> has something <M>{r`j`}</M> levels below it exactly if <M>{r`2^j \cdot i \le 1000`}</M>. So that’s <M>{r`\lfloor 1000/2^j \rfloor`}</M> nodes.</>, math: r`500 + 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 994`, why: <>A node of height 3 is counted three times, for <M>{r`j = 1, 2, 3`}</M>. So adding the counts adds the heights.</> },
+        ]}
+        check={<>There’s a list in which every item sinks all the way, so 994 is really reached. And it’s fewer swaps than items: building a heap is <strong>linear</strong>. Adding the 1,000 numbers one by one could take several thousand swaps.</>}
+      />
     ),
   },
   {
@@ -212,15 +247,13 @@ for x in [5, 2, 8, 1, 9, 7, 3]:
     answer: r`5,\ 2,\ 5,\ 2,\ 5,\ 5,\ 5`, verify: "5, 2, 5, 2, 5, 5, 5",
     technique: "find what stays true after every round, and read the answer off that",
     solution: (
-      <>
-        <p>Every round sends the largest of <code>low</code> over to <code>high</code>, so nothing in <code>low</code> is ever larger than anything in <code>high</code>.
-          The last two lines keep <code>low</code> the same size, or one bigger. So the top of <code>low</code> is the <strong>middle</strong> of the numbers so far, and
-          the lower of the two middles when there&rsquo;s an even number.</p>
-        <p>Now sort each beginning of the list and take the middle: 5 · 2 5 · 2 5 8 · 1 2 5 8 · 1 2 5 8 9 · 1 2 5 7 8 9 · 1 2 3 5 7 8 9. The middles are 5, 2, 5, 2, 5,
-          5, 5.</p>
-        <p><strong>Check:</strong> after 7 numbers the middle is the fourth smallest: 1, 2, 3, <strong>5</strong>. Each round costs a few logarithms, where sorting again
-          every time would cost far more.</p>
-      </>
+      <Solve
+        idea={<>Two heaps. <code>low</code> holds the smaller half (as negatives, so its top is the largest), <code>high</code> the larger half. Every number goes through <code>low</code>, and its largest is passed on to <code>high</code>. The last two lines keep <code>low</code> equal or one larger. So the top of <code>low</code> is the <strong>middle</strong> of the numbers so far.</>}
+        steps={[
+          { do: <>So sort each beginning of the list and take the middle (the lower one if there are two).</>, why: <><RowTable cols="numbers sorted middle" rows="1 5 5 | 2 2,_5 2 | 3 2,_5,_8 5 | 4 1,_2,_5,_8 2 | 5 1,_2,_5,_8,_9 5 | 6 1,_2,_5,_7,_8,_9 5 | 7 1,_2,_3,_5,_7,_8,_9 5" /><MathBlock tight>{r`5 \ 2 \ 5 \ 2 \ 5 \ 5 \ 5`}</MathBlock></> },
+        ]}
+        check={<>After 7 numbers the middle is the fourth smallest: 1, 2, 3, 5. Each round costs only a few logarithms. Sorting again every time would cost far more.</>}
+      />
     ),
   },
   {
@@ -231,13 +264,14 @@ for x in [5, 2, 8, 1, 9, 7, 3]:
     answer: r`499,\ \ 1`, verify: "499, 1",
     technique: "use the order to shrink the list of candidates before comparing anything",
     solution: (
-      <>
-        <p>The largest has to be an item without children. Items 501 to 1000 are the ones without (counting from 1), so there are 500 candidates. Every
-          comparison knocks out one, so 499 comparisons leave the winner.</p>
-        <p>The second smallest is one of the top&rsquo;s two children: 1 comparison.</p>
-        <p><strong>Check:</strong> 499 can&rsquo;t be improved. Any childless item that never lost a comparison might still be the largest. A plain list would need 999, so
-          the heap saves you half and no more.</p>
-      </>
+      <Solve
+        idea={<>The largest has no children. So only the items without children are candidates. Each comparison knocks out <strong>one</strong> candidate. The second smallest is a child of the top.</>}
+        steps={[
+          { do: <>Items 501 to 1000 (counting from 1) have no children: 500 candidates. All but one must lose.</>, math: r`500 - 1 = 499` },
+          { do: <>The second smallest is one of the top’s two children.</>, math: r`1` },
+        ]}
+        check={<>Can the first be done with less? No: a childless item that never lost a comparison might still be the largest. In a plain list you’d need 999. So the heap saves you half, and no more.</>}
+      />
     ),
   },
 ];

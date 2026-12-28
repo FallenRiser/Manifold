@@ -136,6 +136,7 @@ Every page, in this order. Skip a step only when the topic has nothing for it.
 | Worked example | `Worked` | given, read, plan, `steps` or `parts`, answer, check, trap |
 | The quick way to solve it | `FastRoute` | `moves` (what you see, what to do), `heart` (know by heart), `careful` (what goes wrong), `sheet` |
 | Problem set | `Practice` | `problems` in three bands |
+| Solution of a problem | `Solve` | `idea`, `steps`, `choices` with `right`, `check` |
 | Jargon in a sentence | `Term` | `def` |
 | Links to other pages | `Backlinks` | `items` |
 | A tree, a graph or a row of cells | `TreeDraw`, `GraphDraw`, `CellRow` | a short string, and which parts to colour. `noteSize` 15 if the notes beside the nodes matter |
@@ -237,6 +238,13 @@ Applies to math foundations, learning theory, model selection and statistical in
 | Combine | Two ideas, or one in disguise | 4 to 5 |
 | Outsmart | Brute force works but is a trap. One observation collapses it | 3 to 4 |
 
+- **A solution teaches.** It's for someone who got stuck, so it explains the idea from the start and then solves the whole thing by hand. `Solve` has four parts:
+  - *The idea*: the rule this problem needs, in full sentences, with the reason it holds. No "as before", no name without its meaning.
+  - *Step by step*: one move per step, and every number visible. The line above a formula is a sentence that says what's done and why. "The half-width." is a label, "The half-width is half the distance between the two ends." is a step. Tables for anything that goes round by round: a loop, a search, a queue, a stack of cards.
+  - *One choice at a time*: why each choice is right or wrong, the wrong ones too, in full sentences. "Both even." is a note to oneself. Always for questions where several can be right.
+  - *Check it another way*: a second route to the same answer, or what goes wrong if you make the usual slip.
+- Before you write a line about a program or a story, read the question again. Guessing from the formula alone went wrong about once in twenty times.
+- If you can't solve a problem by hand from its own numbers, the problem is wrong. One question on networks fell that way: its perceptron couldn't have stopped where the text said.
 - Hints come in two steps: first the region, then the technique.
 - Name the technique only after the solution is shown.
 - A problem never asks for a number that the page has already worked out.
@@ -460,6 +468,7 @@ The site's credibility is one broken number away from gone.
 | `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, and the shape its dots take |
 | `node scripts/palette.mjs --check` | Colour contrast, and that the palette file is current |
 | `python scripts/math_check.py` | Recomputes every maths answer |
+| `node scripts/solutions_check.cjs` | Is every practice solution a lesson: an idea, steps or a word on every choice, a check, and the right letters. Add a folder such as `math/` to check only that one |
 | `python scripts/steps_check.py` | Works out every equality between numbers in the formulas of pages and problems, 6 seconds. Add part of an address to check only that page |
 | `python scripts/cells_regen.py --check` | Runs the code cells of the exam tracks and compares them with the printed output |
 | `python scripts/sheet_facts.py` | Tries out the rules on the one-page summaries |
@@ -704,6 +713,7 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 - [ ] Every number measured, with a script behind it
 - [ ] Claims checked over several runs
 - [ ] Every step in a worked example can be followed with a calculator, and `steps_check.py` is clean
+- [ ] Every practice solution explains its idea, shows every step and says why the wrong choices are wrong, and `solutions_check.cjs` is clean
 - [ ] Code run in the browser and compared with the printed output
 - [ ] Choices explained, with the alternatives
 

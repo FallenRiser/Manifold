@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import { NetDraw, NetTables } from "@/components/netDraw";
@@ -16,11 +18,14 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.04,\ \ 0.12`, verify: "0.04, 0.12",
     solution: (
-      <>
-        <MathBlock>{r`0.4 \cdot 0.5 \cdot 0.2 = 0.04, \qquad 0.6 \cdot 0.5 \cdot (1 - 0.6) = 0.12.`}</MathBlock>
-        <p>In the second, <M>C</M> is no. The table only gives the chance of yes, so take it from 1.</p>
-        <p><strong>Check:</strong> the four combinations of <M>A</M> and <M>B</M> have the chances 0.2, 0.2, 0.3 and 0.3. No answer can be larger than its combination, and neither is.</p>
-      </>
+      <Solve
+        idea={<>In a <strong>Bayesian network</strong>, the chance of a complete case is a product: one factor for each variable, taken from its table, in the row that fits its <strong>parents</strong>. The tables give only the chance of yes. For no, take it from 1.</>}
+        steps={[
+          { do: <>A yes, B no, C yes. A has 0.4. B no has <M>{r`1 - 0.5`}</M>. C uses the row “A yes, B no”: 0.2.</>, math: r`0.4 \cdot 0.5 \cdot 0.2 = 0.04` },
+          { do: <>A no, B yes, C no. C uses the row “A no, B yes”: 0.6 for yes, so 0.4 for no.</>, math: r`0.6 \cdot 0.5 \cdot (1 - 0.6) = 0.12` },
+        ]}
+        check={<>The combination of A and B alone has the chances <M>{r`0.4 \cdot 0.5 = 0.2`}</M> and <M>{r`0.6 \cdot 0.5 = 0.3`}</M>. With C in addition it can only be less, and it is.</>}
+      />
     ),
   },
   {
@@ -31,11 +36,14 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`14,\ \ 63`, verify: "14, 63",
     solution: (
-      <>
-        <MathBlock>{r`1 + 1 + 4 + 2 + 2 + 4 = 14, \qquad 2^6 - 1 = 63.`}</MathBlock>
-        <p>Two for each parent, multiplied: <M>C</M> and <M>F</M> have two parents and so 4 combinations.</p>
-        <p><strong>Check:</strong> go through the letters, and count the arrows that arrive: 0, 0, 2, 1, 1 and 2. That&rsquo;s all six arrows.</p>
-      </>
+      <Solve
+        idea={<>Each variable needs one number (the chance of yes) for <strong>every combination of its parents</strong>. With <M>{r`k`}</M> yes/no parents that’s <M>{r`2^k`}</M> numbers. The full joint table needs one for each case, except the last, which follows from “all add up to 1”.</>}
+        steps={[
+          { do: <>Count the arrows that arrive.</>, why: <><RowTable cols="variable A B C D E F" rows="parents 0 0 2 1 1 2 | numbers 1 1 4 2 2 4" /><MathBlock tight>{r`1 + 1 + 4 + 2 + 2 + 4 = 14`}</MathBlock></> },
+          { do: <>The full table has <M>{r`2^6`}</M> rows. They add up to 1, so one of them follows.</>, math: r`2^6 - 1 = 63` },
+        ]}
+        check={<>The arrows add up: <M>{r`0 + 0 + 2 + 1 + 1 + 2 = 6`}</M>, and the drawing has six. That’s the whole point of such a network: 14 numbers instead of 63, and the gap grows quickly with more variables.</>}
+      />
     ),
   },
   {
@@ -47,11 +55,17 @@ export const NETWORK_PROBLEMS: Problem[] = [
     options: opts(<M>{r`P(s)\,P(t \mid s)\,P(v)\,P(x \mid t, v)`}</M>, <M>{r`P(v)\,P(s)\,P(t \mid s)\,P(x \mid v, t)`}</M>, <M>{r`P(s)\,P(t \mid s)\,P(v)\,P(x \mid t)\,P(x \mid v)`}</M>, <M>{r`P(s)\,P(t \mid s)\,P(v \mid t)\,P(x \mid t, v)`}</M>),
     verify: "A, B",
     solution: (
-      <>
-        <p>One factor for each variable, given its parents. The order of the factors and of the parents doesn&rsquo;t matter, so A and B are the same product.</p>
-        <p><strong>C</strong> has two factors for <M>x</M>. Two parents belong in <em>one</em> table, and not in two. <strong>D</strong> has an arrow from <M>T</M> to <M>V</M>.</p>
-        <p><strong>Check:</strong> four variables, so four factors.</p>
-      </>
+      <Solve
+        idea={<>The rule: <strong>one factor for each variable</strong>, given exactly its parents. So the product must have <M>{r`P(s)`}</M>, <M>{r`P(t \mid s)`}</M>, <M>{r`P(v)`}</M> and <M>{r`P(x \mid t, v)`}</M>. The order of factors doesn’t matter.</>}
+        choices={[
+          <>Every node gives one factor: its chance, given its parents. S and V have no parents, T has the parent S, and X has the parents T and V. That’s exactly this product.</>,
+          <>The same four in another order, and the parents of X in another order too.</>,
+          <>X appears twice. Two parents belong into <strong>one</strong> table, not into two.</>,
+          <>Here V has the parent T. But the graph has no arrow from T to V, so the factor of V has to be <M>{r`P(v)`}</M> alone.</>,
+        ]}
+        right="A, B"
+        check={<>Count: four variables, so four factors. C has five, so it’s out at once. D has four, but one of them has the wrong parent.</>}
+      />
     ),
   },
   {
@@ -62,10 +76,15 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.5,\ \ 0.4`, verify: "0.5, 0.4",
     solution: (
-      <>
-        <MathBlock>{r`P(B) = 0.25 \cdot 0.8 + 0.75 \cdot 0.4 = 0.2 + 0.3 = 0.5, \qquad P(A \mid B) = \frac{0.2}{0.5} = 0.4.`}</MathBlock>
-        <p><strong>Check:</strong> <M>B</M> is twice as likely with <M>A</M> as without. So the odds of <M>A</M> double: from 1 to 3 to 2 to 3, and that&rsquo;s 0.4.</p>
-      </>
+      <Solve
+        idea={<>Two steps. The chance of B: go through both cases of A, and add. Then turn round with <strong>Bayes</strong>: of all the B cases, which share came with A?</>}
+        steps={[
+          { do: <>B is yes together with A, or without A. Work out both.</>, math: r`0.25 \cdot 0.8 = 0.2, \qquad 0.75 \cdot 0.4 = 0.3` },
+          { do: <>Add them, and you have B in all.</>, math: r`0.2 + 0.3 = 0.5` },
+          { do: <>Take the part with A, and divide by the whole.</>, math: r`\frac{0.2}{0.5} = 0.4` },
+        ]}
+        check={<>With odds: A starts with 1 to 3. B is twice as likely with A as without, so the odds double: 2 to 3, and that’s <M>{r`\frac25 = 0.4`}</M>.</>}
+      />
     ),
   },
   {
@@ -74,11 +93,17 @@ export const NETWORK_PROBLEMS: Problem[] = [
     options: opts(<>Following the arrows, you never get back to where you started.</>, <>In the table of <M>{r`P(J \mid R, W)`}</M>, the four chances of &ldquo;yes&rdquo; add up to 1.</>, <>For each combination of the parents, the chances of a variable&rsquo;s values add up to 1.</>, <>An arrow from <M>A</M> to <M>B</M> means that <M>A</M> causes <M>B</M>.</>),
     verify: "A, C",
     solution: (
-      <>
-        <p>A is part of the definition. C: if the parents are fixed, the variable must take one of its values.</p>
-        <p><strong>B</strong>: these four answer four different questions. They could all be 0.9. <strong>D</strong>: drawing causes first is a good habit, and nothing in the mathematics demands it.</p>
-        <p><strong>Check:</strong> for the jam, the four numbers were 0.9, 0.6, 0.5 and 0.05. Their sum is over 2.</p>
-      </>
+      <Solve
+        idea={<>What does the definition demand? No way round in a circle, and for each variable a table given its parents. In a table, each <strong>row</strong> (a fixed combination of parents) must add up to 1 over the variable’s values. Nothing else is promised.</>}
+        choices={[
+          <>That’s part of the definition: a Bayesian network has no loops. With a loop, a variable would be its own cause in the end, and the product of the tables would no longer give proper chances.</>,
+          <>Those four numbers answer four different questions. They could all be 0.9.</>,
+          <>If the parents are fixed, the variable must take one of its values.</>,
+          <>It’s a good habit to draw causes first, but nothing in the mathematics demands it.</>,
+        ]}
+        right="A, C"
+        check={<>For the jam on this page the four numbers were 0.9, 0.6, 0.5 and 0.05. Their sum is over 2, and nobody minds. What must add up to 1 is “yes” and “no” in the same row.</>}
+      />
     ),
   },
   {
@@ -90,12 +115,16 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.64,\ \ \tfrac{3}{14}`, verify: "0.64, 3/14",
     solution: (
-      <>
-        <p>Both on, with and without the fault: <M>{r`0.1 \cdot 0.8 \cdot 0.6 = 0.048`}</M> and <M>{r`0.9 \cdot 0.3 \cdot 0.1 = 0.027`}</M>. So</p>
-        <MathBlock>{r`P(S \mid A, B) = \frac{0.048}{0.075} = 0.64.`}</MathBlock>
-        <p><M>A</M> alone has the chance <M>{r`0.08 + 0.27 = 0.35`}</M>, so <M>{r`P(B \mid A) = \tfrac{0.075}{0.35} = \tfrac{3}{14} \approx 0.21`}</M>.</p>
-        <p><strong>Check:</strong> without knowing anything, <M>B</M> is on with <M>{r`0.06 + 0.09 = 0.15`}</M>. One lamp makes the other more likely, although neither influences the other.</p>
-      </>
+      <Solve
+        idea={<>S is hidden and drives both lamps. Work with the two weights: how likely is what you see <strong>together with</strong> a fault, and together with no fault? Then divide. For the second question divide “both on” by “A on”.</>}
+        steps={[
+          { do: <>Both on, with and without the fault.</>, math: r`0.1 \cdot 0.8 \cdot 0.6 = 0.048, \qquad 0.9 \cdot 0.3 \cdot 0.1 = 0.027` },
+          { do: <>Take the part with the fault, and divide by the whole.</>, math: r`\frac{0.048}{0.048 + 0.027} = \frac{0.048}{0.075} = 0.64` },
+          { do: <>Now only A is known. A is on with</>, math: r`0.1 \cdot 0.8 + 0.9 \cdot 0.3 = 0.08 + 0.27 = 0.35` },
+          { do: <>“Both on”, divided by “A on”. So the chance of B, given A, is</>, math: r`\frac{0.075}{0.35} = \frac{3}{14} \approx 0.21` },
+        ]}
+        check={<>Without knowing anything, B is on with <M>{r`0.1 \cdot 0.6 + 0.9 \cdot 0.1 = 0.15`}</M>. So one lamp makes the other more likely, although neither influences the other. The common cause does that.</>}
+      />
     ),
   },
   {
@@ -107,11 +136,15 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`\tfrac13,\ \ \tfrac15`, verify: "1/3, 1/5",
     solution: (
-      <>
-        <p><M>Z</M> is no only if both are no: <M>{r`P(Z) = 1 - 0.8 \cdot 0.5 = 0.6`}</M>. If <M>X</M> is yes, <M>Z</M> is certain. So <M>{r`P(X \mid Z) = \tfrac{0.2}{0.6} = \tfrac13`}</M>.</p>
-        <p>Once you know <M>Y</M>, <M>Z</M> was bound to happen anyway, and it says nothing more about <M>X</M>. Back to <M>{r`\tfrac15`}</M>.</p>
-        <p><strong>Check:</strong> had you learnt that <M>Y</M> is <em>no</em>, <M>X</M> would be certain. The two cases average out: <M>{r`\tfrac56 \cdot \tfrac15 + \tfrac16 \cdot 1 = \tfrac13`}</M>, because <M>{r`P(Y \mid Z) = \tfrac56`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Two causes, one result. Seeing the result makes both causes more likely. Learning that <strong>one</strong> of them is true “explains” the result, and the other falls back. That’s called explaining away.</>}
+        steps={[
+          { do: <>Z is no only if both are no.</>, math: r`P(Z) = 1 - 0.8 \cdot 0.5 = 0.6` },
+          { do: <>If X is yes, Z is certain. So the cases with X and Z are all cases with X.</>, math: r`P(X \mid Z) = \frac{0.2}{0.6} = \frac13` },
+          { do: <>Now Y is yes. Then Z was bound to happen anyway, and it says nothing about X any more.</>, math: r`P(X \mid Z, Y) = 0.2 = \frac15` },
+        ]}
+        check={<>Had you learnt that Y is <strong>no</strong>, X would be certain. The two cases average out to the <M>{r`\frac13`}</M>: given Z, Y is yes with <M>{r`\frac{0.5}{0.6} = \frac56`}</M>, and <M>{r`\frac56 \cdot \frac15 + \frac16 \cdot 1 = \frac13`}</M>.</>}
+      />
     ),
   },
   {
@@ -125,11 +158,17 @@ export const NETWORK_PROBLEMS: Problem[] = [
     ),
     verify: "A, B",
     solution: (
-      <>
-        <p>In A and B, every two variables are joined. Then the product is the chain rule in one of its orders, and that always holds.</p>
-        <p><strong>C</strong> claims that <M>A</M> tells you nothing about <M>C</M> once you know <M>B</M>. <strong>D</strong> claims that <M>A</M> and <M>B</M> are independent. Many distributions don&rsquo;t obey that.</p>
-        <p><strong>Check:</strong> count the numbers. A joint table for three yes/no variables has 7 free ones. A and B have <M>{r`1 + 2 + 4 = 7`}</M>, C has 5 and D has 6. With too few numbers, you can&rsquo;t describe everything.</p>
-      </>
+      <Solve
+        idea={<>A <strong>missing arrow</strong> is a promise of independence. If every two variables are joined, nothing is promised, and every distribution fits. So look for pairs without a line.</>}
+        choices={[
+          <>All three pairs are joined. The product is the chain rule, and that always holds.</>,
+          <>All three pairs are joined by an arrow, only in another order than before. No arrow is missing, so nothing is promised, and every distribution fits.</>,
+          <>A and C aren’t joined. It claims that A tells you nothing about C once you know B.</>,
+          <>A and B aren’t joined. It claims that they’re independent.</>,
+        ]}
+        right="A, B"
+        check={<>Count the numbers. A joint table for three yes/no variables has 7 free ones. A and B have <M>{r`1 + 2 + 4 = 7`}</M>, C has <M>{r`1 + 2 + 2 = 5`}</M>, D has <M>{r`1 + 1 + 4 = 6`}</M>. With too few numbers you can’t describe everything.</>}
+      />
     ),
   },
   {
@@ -140,11 +179,14 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`33,\ \ 143`, verify: "33, 143",
     solution: (
-      <>
-        <MathBlock>{r`\begin{array}{c|ccccc} & A & B & C & D & E \\ \hline \text{own} - 1 & 2 & 1 & 3 & 1 & 2 \\ \text{rows} & 1 & 1 & 6 & 4 & 4 \\ \text{numbers} & 2 & 1 & 18 & 4 & 8 \end{array}`}</MathBlock>
-        <p>Together 33. The full table: <M>{r`3 \cdot 2 \cdot 4 \cdot 2 \cdot 3 - 1 = 143`}</M>.</p>
-        <p><strong>Check:</strong> if you forget the &ldquo;minus one&rdquo;, you count numbers that follow from the others. In a row of <M>C</M>, the fourth chance is whatever is missing to 1.</p>
-      </>
+      <Solve
+        idea={<>With more than two values: in each row a variable needs <strong>one number fewer</strong> than it has values, because they add up to 1. And the number of rows is the product of the parents’ numbers of values. Multiply the two.</>}
+        steps={[
+          { do: <>Go through the variables.</>, why: <><RowTable cols="variable A B C D E" rows="values 3 2 4 2 3 | own 2 1 3 1 2 | rows 1 1 6 4 4 | numbers 2 1 18 4 8" />“own” is the number of values minus 1. C has the parents A and B, so <M>{r`3 \cdot 2 = 6`}</M> rows. E has B and D, so <M>{r`2 \cdot 2 = 4`}</M>.<MathBlock tight>{r`2 + 1 + 18 + 4 + 8 = 33`}</MathBlock></> },
+          { do: <>The full joint table: multiply the numbers of values, and take 1 away.</>, math: r`3 \cdot 2 \cdot 4 \cdot 2 \cdot 3 - 1 = 144 - 1 = 143` },
+        ]}
+        check={<>If you forget the “minus 1”, you count numbers that follow from the others. In a row of C, the fourth chance is whatever is missing to 1.</>}
+      />
     ),
   },
   {
@@ -152,11 +194,14 @@ export const NETWORK_PROBLEMS: Problem[] = [
     statement: <>It rains or not, <M>R</M>, and three sensors each report rain or no rain. Given the weather, their mistakes have nothing to do with each other. How many numbers does the network need if you add <M>R</M> first and then the sensors? And how many if you add the three sensors first and <M>R</M> last?</>,
     answer: r`7,\ \ 15`, verify: "7, 15",
     solution: (
-      <>
-        <p>With <M>R</M> first, each sensor has one parent: <M>{r`1 + 3 \cdot 2 = 7`}</M>.</p>
-        <p>With the sensors first, they do have something to do with each other, since you don&rsquo;t know the weather. The second needs an arrow from the first, the third from both, and <M>R</M> has all three as parents: <M>{r`1 + 2 + 4 + 8 = 15`}</M>.</p>
-        <p><strong>Check:</strong> 15 is <M>{r`2^4 - 1`}</M>. In the bad order, the network saves nothing at all.</p>
-      </>
+      <Solve
+        idea={<>The order in which you add the variables decides how many arrows you need. Each new one needs an arrow from every earlier one that it <strong>still depends on</strong>. Causes first makes a slim network.</>}
+        steps={[
+          { do: <>Rain first: each sensor depends only on the weather.</>, math: r`1 + 3 \cdot 2 = 7` },
+          { do: <>Sensors first: they do tell something about each other, as long as nobody knows the weather. So the second needs an arrow from the first, the third from both, and the rain has all three as parents.</>, math: r`1 + 2 + 4 + 8 = 15` },
+        ]}
+        check={<>15 is <M>{r`2^4 - 1`}</M>, as many as the full joint table. In the bad order, the network saves nothing at all. The world is the same in both, only the bookkeeping differs.</>}
+      />
     ),
   },
   {
@@ -168,12 +213,15 @@ export const NETWORK_PROBLEMS: Problem[] = [
     </>,
     answer: r`0.585,\ \ \tfrac{83}{117}`, verify: "0.585, 83/117",
     solution: (
-      <>
-        <p>Day by day: <M>{r`P(B) = 0.45 + 0.1 = 0.55`}</M>, and <M>{r`P(C) = 0.55 \cdot 0.9 + 0.45 \cdot 0.2 = 0.585`}</M>.</p>
-        <p>For the second, start with <M>A</M>: <M>{r`P(C \mid A) = 0.9 \cdot 0.9 + 0.1 \cdot 0.2 = 0.83`}</M>. So</p>
-        <MathBlock>{r`P(A \mid C) = \frac{0.5 \cdot 0.83}{0.585} = \frac{0.415}{0.585} = \frac{83}{117} \approx 0.709.`}</MathBlock>
-        <p><strong>Check:</strong> the other weight: <M>{r`P(C \mid \neg A) = 0.2 \cdot 0.9 + 0.8 \cdot 0.2 = 0.34`}</M>, times one half is 0.17. And <M>{r`0.415 + 0.17 = 0.585`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Go day by day: from A to B to C. For the backward question, start from A yes, and work out how likely C is then. Compare its weight with the total.</>}
+        steps={[
+          { do: <>Go forwards day by day: first B, and then C from B.</>, math: r`0.5 \cdot 0.9 + 0.5 \cdot 0.2 = 0.55`, why: <><MathBlock tight>{r`0.55 \cdot 0.9 + 0.45 \cdot 0.2 = 0.495 + 0.09 = 0.585`}</MathBlock></> },
+          { do: <>Starting with A yes, C is yes with</>, math: r`0.9 \cdot 0.9 + 0.1 \cdot 0.2 = 0.81 + 0.02 = 0.83` },
+          { do: <>Turn it round with Bayes: the way with A, divided by all of C.</>, math: r`\frac{0.5 \cdot 0.83}{0.585} = \frac{0.415}{0.585} = \frac{83}{117} \approx 0.709` },
+        ]}
+        check={<>The other weight: starting with A no, C is yes with <M>{r`0.2 \cdot 0.9 + 0.8 \cdot 0.2 = 0.34`}</M>. Half of it is 0.17, and <M>{r`0.415 + 0.17 = 0.585`}</M>. It fits.</>}
+      />
     ),
   },
   {
@@ -181,11 +229,16 @@ export const NETWORK_PROBLEMS: Problem[] = [
     statement: <><M>X</M> points at <M>Z</M>. <M>X</M> is yes with a chance of 0.6, and then <M>Z</M> is yes with 0.7. In all, <M>Z</M> is yes in 46% of cases. How likely is <M>Z</M> without <M>X</M>? And how likely is <M>X</M> if <M>Z</M> is <em>no</em>?</>,
     answer: r`0.1,\ \ \tfrac13`, verify: "0.1, 1/3",
     solution: (
-      <>
-        <MathBlock>{r`0.6 \cdot 0.7 + 0.4\,p = 0.46 \;\Rightarrow\; p = \frac{0.04}{0.4} = 0.1.`}</MathBlock>
-        <p>The weights for &ldquo;<M>Z</M> is no&rdquo; are <M>{r`0.6 \cdot 0.3 = 0.18`}</M> and <M>{r`0.4 \cdot 0.9 = 0.36`}</M>. So the chance is <M>{r`\tfrac{0.18}{0.54} = \tfrac13`}</M>.</p>
-        <p><strong>Check:</strong> <M>{r`0.18 + 0.36 = 0.54 = 1 - 0.46`}</M>.</p>
-      </>
+      <Solve
+        idea={<>Write the total as a sum over both cases of X. One number is missing, so call it <M>{r`p`}</M> and solve. For the second question use the chances of “Z is no”.</>}
+        steps={[
+          { do: <>Z is yes with X or without X. Write the total with the unknown <M>{r`p`}</M>.</>, math: r`0.6 \cdot 0.7 + 0.4p = 0.46` },
+          { do: <>Bring the known part to the other side, and divide by 0.4.</>, math: r`0.4p = 0.46 - 0.42 = 0.04 \quad\Rightarrow\quad p = 0.1` },
+          { do: <>The weights for “Z is no”, with X and without.</>, math: r`0.6 \cdot 0.3 = 0.18, \qquad 0.4 \cdot 0.9 = 0.36` },
+          { do: <>Take the weight with X, and divide by the sum.</>, math: r`\frac{0.18}{0.18 + 0.36} = \frac13` },
+        ]}
+        check={<>The two weights must add up to the chance of “Z is no”: <M>{r`0.18 + 0.36 = 0.54`}</M>, and <M>{r`1 - 0.46 = 0.54`}</M>.</>}
+      />
     ),
   },
   {
@@ -197,11 +250,20 @@ export const NETWORK_PROBLEMS: Problem[] = [
     options: opts(<M>{r`P(A)`}</M>, <M>{r`P(D \mid A)`}</M>, <M>{r`P(E \mid C)`}</M>, <M>{r`P(B \mid A)`}</M>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p><M>D</M> tells you something about <M>A</M>, that tells you something about <M>B</M>, and that about <M>C</M>. For the first step, you need the table of <M>D</M> and the starting chance of <M>A</M>. For the second, that of <M>B</M>.</p>
-        <p><strong>C</strong>: <M>E</M> isn&rsquo;t asked about and hasn&rsquo;t been seen. Added over both values, its table gives 1.</p>
-        <p><strong>Check:</strong> keep the variables of the question and everything above them: <M>C</M>, <M>D</M>, <M>B</M> and <M>A</M>. All others can go.</p>
-      </>
+      <Solve
+        idea={<>What must be kept? The variables of the question, C and D, and everything <strong>above</strong> them. What lies only below and hasn’t been seen adds up to 1 and drops out.</>}
+        steps={[
+          { do: <>Above C are B and A. Above D is A. So keep A, B, C and D. E goes.</> },
+        ]}
+        choices={[
+          <>A has no parents, and everything begins there. To add up over A, you need its starting chances.</>,
+          <>D is what you’ve seen. Its table says how well each value of A fits what was seen.</>,
+          <>E isn’t asked about and hasn’t been seen. Added over both values its table gives 1.</>,
+          <>What you learn from D goes to A first, then on to B, and only then to C. For the step from A to B you need the table <M>{r`P(B \mid A)`}</M>.</>,
+        ]}
+        right="A, B, D"
+        check={<>Follow the information: D tells something about A, that tells something about B, and that about C. Every table on this way is needed, and no other.</>}
+      />
     ),
   },
   {
@@ -211,11 +273,17 @@ export const NETWORK_PROBLEMS: Problem[] = [
     answer: r`\tfrac{17}{32},\ \ \tfrac{81}{136}`, verify: "17/32, 81/136",
     technique: "two mistakes cancel, so count the mistakes",
     solution: (
-      <>
-        <MathBlock>{r`\underbrace{\left(\tfrac34\right)^4}_{0} + \underbrace{6\left(\tfrac34\right)^2\left(\tfrac14\right)^2}_{2} + \underbrace{\left(\tfrac14\right)^4}_{4} = \frac{81 + 54 + 1}{256} = \frac{17}{32}.`}</MathBlock>
-        <p>No mistake at all has <M>{r`\tfrac{81}{256}`}</M>. Its share: <M>{r`\tfrac{81}{136} \approx 0.596`}</M>.</p>
-        <p><strong>Check:</strong> there&rsquo;s a shortcut. The lead over one half shrinks by the same factor each time: <M>{r`\tfrac12 + \tfrac12(1 - 2 \cdot \tfrac14)^4 = \tfrac12 + \tfrac1{32}`}</M>. After a few more steps, the message is worth next to nothing.</p>
-      </>
+      <Solve
+        idea={<>The last one equals the first if the number of mistakes is <strong>even</strong>: 0, 2 or 4. Four steps, each a mistake with <M>{r`\frac14`}</M>: that’s a binomial count. Then ask which share the case “0 mistakes” has.</>}
+        steps={[
+          { do: <>No mistake: all four steps pass it on rightly.</>, math: r`\left(\frac34\right)^4 = \frac{81}{256}` },
+          { do: <>Two mistakes, in 6 possible places.</>, math: r`6 \cdot \left(\frac34\right)^2 \left(\frac14\right)^2 = \frac{54}{256}` },
+          { do: <>Four mistakes also cancel each other.</>, math: r`\left(\frac14\right)^4 = \frac{1}{256}` },
+          { do: <>An even number of mistakes brings the first word back. Add the three cases.</>, math: r`\frac{81 + 54 + 1}{256} = \frac{136}{256} = \frac{17}{32}` },
+          { do: <>The share without any mistake.</>, math: r`\frac{81}{136} \approx 0.596` },
+        ]}
+        check={<>A shortcut: the lead over one half shrinks by the factor <M>{r`1 - 2 \cdot \frac14 = \frac12`}</M> with each step. So <M>{r`\frac12 + \frac12 \cdot \left(\frac12\right)^4 = \frac12 + \frac{1}{32} = \frac{17}{32}`}</M>. After a few more steps the message is worth next to nothing.</>}
+      />
     ),
   },
   {
@@ -225,11 +293,15 @@ export const NETWORK_PROBLEMS: Problem[] = [
     answer: r`\tfrac{25}{61},\ \ \tfrac59`, verify: "25/61, 5/9",
     technique: "take the one case away from 1",
     solution: (
-      <>
-        <MathBlock>{r`P(\text{stopped}) = 1 - \left(\tfrac45\right)^3 = \tfrac{61}{125}, \qquad \frac{1/5}{61/125} = \frac{25}{61} \approx 0.41.`}</MathBlock>
-        <p>If the second part is fine, it&rsquo;s a machine with two parts: <M>{r`\tfrac15 \big/ \left(1 - \tfrac{16}{25}\right) = \tfrac59 \approx 0.56`}</M>.</p>
-        <p><strong>Check:</strong> ruling out one suspect makes the others more suspicious. If the third part were fine as well, the first would have failed for sure.</p>
-      </>
+      <Solve
+        idea={<>“At least one fails” is easiest by the opposite: none fails. If the first part has failed, the machine has stopped for certain. So the share is the chance of the first part, divided by the chance of a stop.</>}
+        steps={[
+          { do: <>The machine stops unless all three parts are fine.</>, math: r`1 - \left(\frac45\right)^3 = 1 - \frac{64}{125} = \frac{61}{125}` },
+          { do: <>The first part has failed.</>, math: r`\frac15 : \frac{61}{125} = \frac{25}{61} \approx 0.41` },
+          { do: <>The second part is fine. So it’s like a machine with two parts.</>, math: r`1 - \left(\frac45\right)^2 = \frac{9}{25}, \qquad \frac15 : \frac{9}{25} = \frac59 \approx 0.56` },
+        ]}
+        check={<>Ruling out one suspect makes the others more suspicious: from 0.2 at the start to 0.41 to 0.56. If the third part were fine as well, the first would have failed for sure.</>}
+      />
     ),
   },
   {
@@ -240,11 +312,17 @@ export const NETWORK_PROBLEMS: Problem[] = [
     verify: "A, B, C",
     technique: "parents first, and then count",
     solution: (
-      <>
-        <p>In an order with parents first, arrows only go forward, so there&rsquo;s at most one for each pair: <M>{r`\tbinom52 = 10`}</M>. The first in the order has no parents. And with all 10, the variables have 0, 1, 2, 3 and 4 parents: <M>{r`1 + 2 + 4 + 8 + 16 = 31`}</M>, as many as the full joint table.</p>
-        <p><strong>D</strong>: four arrows into a single variable need <M>{r`4 \cdot 1 + 16 = 20`}</M> numbers. Six arrows, spread so that the variables have 0, 1, 1, 2 and 2 parents, need <M>{r`1 + 2 + 2 + 4 + 4 = 13`}</M>.</p>
-        <p><strong>Check:</strong> each further parent doubles a table. So a first parent costs one more number, and a fourth one eight more.</p>
-      </>
+      <Solve
+        idea={<>Because there are no circles, you can line the variables up with parents first. Then arrows go only forwards. That gives the limits. For the numbers, remember that each further parent <strong>doubles</strong> a table.</>}
+        choices={[
+          <>At most one arrow for each pair, all forwards: <M>{r`\binom52 = 10`}</M>.</>,
+          <>There are no circles, so you can put the variables in a line with all arrows going forwards. Into the first one no arrow can come.</>,
+          <>With all arrows the variables have 0, 1, 2, 3 and 4 parents: <M>{r`1 + 2 + 4 + 8 + 16 = 31`}</M>.</>,
+          <>Four arrows into a single variable need <M>{r`4 \cdot 1 + 16 = 20`}</M> numbers. Six arrows, spread as 0, 1, 1, 2 and 2 parents, need <M>{r`1 + 2 + 2 + 4 + 4 = 13`}</M>.</>,
+        ]}
+        right="A, B, C"
+        check={<>So it isn’t the number of arrows that costs, but how many <strong>arrive at the same place</strong>. A first parent costs one more number, a fourth one eight more.</>}
+      />
     ),
   },
   {
@@ -254,11 +332,15 @@ export const NETWORK_PROBLEMS: Problem[] = [
     answer: r`0.2,\ \ 0`, verify: "0.2, 0",
     technique: "a fair coin hides everything",
     solution: (
-      <>
-        <MathBlock>{r`0.2 \cdot \tfrac12 = 0.1, \qquad 0.8 \cdot \tfrac12 = 0.4, \qquad P(S \mid T) = \frac{0.1}{0.5} = 0.2.`}</MathBlock>
-        <p>The message has told you nothing at all. But if the coin was yes and the message is yes, the secret must be no: 0.</p>
-        <p><strong>Check:</strong> the same happens for any chance of <M>S</M>, because the coin contributes the same <M>{r`\tfrac12`}</M> to both weights. That&rsquo;s how a perfect secret code works. The message is worthless without the key, and with the key it says everything.</p>
-      </>
+      <Solve
+        idea={<>Again two weights: how likely is it that T is yes together with S yes, and together with S no? T is yes if exactly one of S and the coin is. So for each S, the coin must have the <strong>right</strong> side, and that has the chance one half.</>}
+        steps={[
+          { do: <>S yes: the coin must be no. S no: the coin must be yes.</>, math: r`0.2 \cdot \frac12 = 0.1, \qquad 0.8 \cdot \frac12 = 0.4` },
+          { do: <>The share of the first.</>, math: r`\frac{0.1}{0.1 + 0.4} = 0.2`, why: <>That’s what you knew before. The message has told you nothing at all.</> },
+          { do: <>If the coin was yes and T is yes, then S must be no.</>, math: r`0` },
+        ]}
+        check={<>The same happens for any chance of S, because the coin puts the same <M>{r`\frac12`}</M> on both weights. That’s how a perfect secret code works: worthless without the key, and with the key it says everything.</>}
+      />
     ),
   },
 ];

@@ -1,3 +1,5 @@
+import { RowTable } from "@/components/dbDraw";
+import { Solve } from "@/components/Solve";
 import { M, MathBlock } from "@/components/Math";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -24,12 +26,13 @@ for x in [3, 8, 5, 2, 9, 4]:
 print(*s)`,
     answer: r`13,\ \ 11,\ \ 4`, verify: "13, 11, 4",
     solution: (
-      <>
-        <p>Even numbers go on the pile. An odd number is added to whatever is on top, if there is anything. The pile after each step:</p>
-        <MathBlock>{r`[\,],\quad [8],\quad [13],\quad [13, 2],\quad [13, 11],\quad [13, 11, 4].`}</MathBlock>
-        <p>The 3 finds an empty pile, so it&rsquo;s dropped.</p>
-        <p><strong>Check:</strong> nothing else is lost, so the pile adds up to the list without its 3: <M>{r`31 - 3 = 28 = 13 + 11 + 4`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A <strong>stack</strong>: you add on top and take from the top. An even number goes on the pile. An odd number is added to whatever is on top, if there is something. Write down the pile after every step.</>}
+        steps={[
+          { do: <>Step by step (the top is on the right).</>, why: <><RowTable cols="x does pile" rows="3 pile_empty,_dropped - | 8 push 8 | 5 8_+_5 13 | 2 push 13_2 | 9 2_+_9 13_11 | 4 push 13_11_4" /><MathBlock tight>{r`13 \quad 11 \quad 4`}</MathBlock></> },
+        ]}
+        check={<>Only the 3 was lost. So the pile must add up to the list without it: <M>{r`31 - 3 = 28`}</M>, and <M>{r`13 + 11 + 4 = 28`}</M>.</>}
+      />
     ),
   },
   {
@@ -37,11 +40,13 @@ print(*s)`,
     statement: <>What is the value of the postfix expression <code>{stA2}</code>?</>,
     answer: r`3`, verify: "3",
     solution: (
-      <>
-        <p>The pile: 9, then 9 4, then 9 4 1. The minus takes two off and puts <M>{r`4 - 1 = 3`}</M> back: 9 3. Then 9 3 2. The times makes{" "}
-          <M>{r`3 \times 2 = 6`}</M>: 9 6. The last minus makes <M>{r`9 - 6 = 3`}</M>.</p>
-        <p><strong>Check:</strong> with brackets it&rsquo;s <M>{r`9 - (4 - 1) \times 2`}</M>, which is 3.</p>
-      </>
+      <Solve
+        idea={<><strong>Postfix</strong>: numbers go on the pile. An operator takes the <strong>two</strong> top ones, works them out, and puts the result back. The order counts: the lower one stands on the left.</>}
+        steps={[
+          { do: <>Put numbers on the pile. A sign takes the top two, works them out, and puts the result back.</>, why: <><RowTable cols="symbol pile" rows="9 9 | 4 9_4 | 1 9_4_1 | − 9_3 | 2 9_3_2 | × 9_6 | − 3" /><MathBlock tight>{r`3`}</MathBlock></> },
+        ]}
+        check={<>With brackets it’s <M>{r`9 - (4 - 1) \cdot 2 = 9 - 6 = 3`}</M>. Postfix needs no brackets at all: the order of the symbols says everything.</>}
+      />
     ),
   },
   {
@@ -51,11 +56,17 @@ print(*s)`,
     options: opts("reading the top item", "removing the top item", "finding the largest item", "telling whether it is empty"),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>The end of a list can be read, removed and tested without touching anything else. The largest item could be anywhere, so every item has to be
-          looked at: <M>{r`\Theta(n)`}</M>.</p>
-        <p><strong>Check:</strong> picture a million items. For A, B and D you&rsquo;d never look below the top one.</p>
-      </>
+      <Solve
+        idea={<>The end of a Python list can be read, removed and tested without touching anything else. So whatever only concerns the <strong>top</strong> is quick.</>}
+        choices={[
+          <>The top is the last item of the list, and Python can jump straight to it with <code>s[-1]</code>. The length makes no difference.</>,
+          <><code>pop()</code> takes away the last item. Nothing else has to move, so it’s a fixed amount of work.</>,
+          <>The largest could be anywhere. Every item has to be looked at.</>,
+          <>A list always knows its own length, so one look at <code>len(s)</code> is enough.</>,
+        ]}
+        right="A, B, D"
+        check={<>Picture a million items. For A, B and D you’d never look below the top one. If you need the largest often, keep a second stack that remembers the largest so far.</>}
+      />
     ),
   },
   {
@@ -64,11 +75,17 @@ print(*s)`,
     options: opts(<code>{"([]{})"}</code>, <code>{"([)]"}</code>, <code>{"(()"}</code>, <code>{"{[]}()"}</code>),
     verify: "A, D",
     solution: (
-      <>
-        <p><strong>A</strong> and <strong>D</strong> empty the pile exactly at the end. In <strong>B</strong>, the <code>)</code> arrives while{" "}
-          <code>[</code> is on top, so it fails there. <strong>C</strong> ends with one <code>(</code> still waiting.</p>
-        <p><strong>Check:</strong> cross out neighbouring pairs such as <code>[]</code> again and again. A and D disappear. B and C get stuck.</p>
-      </>
+      <Solve
+        idea={<>Put every opening bracket on the pile. At a closing one, the top must be its <strong>partner</strong>. At the end the pile must be empty. Three ways to fail: wrong partner, nothing there, something left.</>}
+        choices={[
+          <>Everything is closed by its partner, and the pile ends empty.</>,
+          <>When the <code>)</code> comes, a <code>[</code> lies on top of the stack. The top has to be the partner, and it isn’t. So the brackets cross each other.</>,
+          <>Go through it: two brackets open, one closes. At the end one <code>(</code> is still on the stack and waits for a partner. So it isn’t properly matched.</>,
+          <>Each closing bracket finds its partner on top, and at the end the stack is empty. So everything matches.</>,
+        ]}
+        right="A, D"
+        check={<>Another way: cross out neighbouring pairs such as <code>[]</code> again and again. A and D disappear completely. B and C get stuck.</>}
+      />
     ),
   },
   {
@@ -76,13 +93,14 @@ print(*s)`,
     statement: <>A bracket checker reads <code>{stA5}</code> from left to right. What is the largest number of brackets on its stack at any moment?</>,
     answer: r`4`, verify: "4",
     solution: (
-      <>
-        <p>Add 1 for every opening bracket and take 1 away for every closing one:</p>
-        <MathBlock>{r`1,\ 2,\ 1,\ 2,\ 3,\ 2,\ 3,\ 4,\ 3,\ 2,\ 1,\ 0.`}</MathBlock>
-        <p>The peak is 4.</p>
-        <p><strong>Check:</strong> the innermost pair is <code>()</code>, sitting inside <code>[ ]</code>, inside <code>( )</code>, inside <code>( )</code>. Four
-          pairs deep.</p>
-      </>
+      <Solve
+        idea={<>The number of brackets on the pile goes up by 1 at every opening one and down by 1 at every closing one. So you needn’t know the kinds. Just count along.</>}
+        steps={[
+          { do: <>The height after each of the 12 symbols.</>, math: r`1, \ 2, \ 1, \ 2, \ 3, \ 2, \ 3, \ 4, \ 3, \ 2, \ 1, \ 0` },
+          { do: <>The largest of these heights is the answer.</>, math: r`4` },
+        ]}
+        check={<>Look at the innermost pair: <code>()</code> stands in <code>[ ]</code>, that in <code>( )</code>, and that in <code>( )</code>. Four pairs deep. And it ends at 0, so everything was closed.</>}
+      />
     ),
   },
   {
@@ -91,11 +109,17 @@ print(*s)`,
     options: opts("3, 4, 2, 1", "4, 1, 2, 3", "2, 1, 4, 3", "1, 4, 2, 3"),
     verify: "A, C",
     solution: (
-      <>
-        <p><strong>A:</strong> push 1 2 3, pop 3, push 4, then pop the rest. <strong>C:</strong> push 1 2, pop both, push 3 4, pop both.</p>
-        <p><strong>B</strong> and <strong>D</strong> both let 4 out and then ask for 2 before 3. At that moment 3 is sitting on top of 2.</p>
-        <p><strong>Check:</strong> look for the pattern &ldquo;big, small, middle&rdquo;. B has 4 … 1 … 2, D has 4 … 2 … 3. A and C have none.</p>
-      </>
+      <Solve
+        idea={<>Everything goes in, in the order 1, 2, 3, 4. When a number comes out, all smaller ones that are still inside lie below it, with the <strong>largest of them on top</strong>. So after a large number the smaller ones can only leave in falling order.</>}
+        choices={[
+          <>Push 1, 2 and 3, and pop the 3. Push the 4 and pop it. Then the 2 lies on top, and after it the 1. So this order is possible.</>,
+          <>When 4 leaves, 3 is on top of 2 and 1. 1 can’t come next.</>,
+          <>Push 1 and 2 and pop both: 2, 1. Then push 3 and 4 and pop both: 4, 3. So this order is possible.</>,
+          <>When 4 leaves, 3 lies above 2. So 2 can’t come before 3.</>,
+        ]}
+        right="A, C"
+        check={<>The forbidden pattern is “large, small, middle”, not necessarily side by side: B has 4 … 1 … 2, D has 4 … 2 … 3. A and C have none.</>}
+      />
     ),
   },
   {
@@ -104,12 +128,20 @@ print(*s)`,
     options: opts(<code>a b c + * d e / -</code>, <code>a b * c + d e / -</code>, <code>a b c + * d - e /</code>, <code>a b c * + d e / -</code>),
     verify: "A",
     solution: (
-      <>
-        <p>Bracket every operation in the order it&rsquo;s done: <code>((a * (b + c)) - (d / e))</code>. Move each operator to its closing bracket and drop the
-          brackets: <code>a b c + * d e / -</code>.</p>
-        <p><strong>Check:</strong> the letters never change order, and the operation done last stands last. That&rsquo;s the minus, which rules out C. In B the
-          times happens before the plus.</p>
-      </>
+      <Solve
+        idea={<>Write brackets round every operation, in the order in which it’s done. Then move each operator to its <strong>closing</strong> bracket and drop the brackets. The letters never change their order.</>}
+        steps={[
+          { do: <>Write the expression with all its brackets, so that every sign has its two parts.</>, math: r`((a \cdot (b + c)) - (d / e))` },
+        ]}
+        choices={[
+          <><code>a b c + *</code> for the first part, <code>d e /</code> for the second, then the minus.</>,
+          <>Here <code>a b *</code> stands in front, so a and b are multiplied before c is added. In the original, the plus comes first.</>,
+          <>The minus takes d away too early, and the division comes last.</>,
+          <>Here <code>b c *</code> multiplies b and c. In the original they’re added.</>,
+        ]}
+        right="A"
+        check={<>The operation that’s done last stands last: the minus. That rules out C at once. And the plus, done first, is the first operator.</>}
+      />
     ),
   },
   {
@@ -125,14 +157,15 @@ while s:
 print(out[4], out[-1], len(out))`,
     answer: r`14,\ \ 8,\ \ 15`, verify: "14, 8, 15",
     solution: (
-      <>
-        <p>Each number below 8 is replaced by its two children, and the larger child ends up on top. So the program keeps going right: 1, 3, 7, 15. Now 15 has
-          no children, so the next one up is 14. That&rsquo;s the fifth item.</p>
-        <p>Every number from 1 to 15 is reached exactly once, so there are 15. The one that waits longest is always the left child: 2, then 4, then 8. So 8 is
-          last.</p>
-        <p><strong>Check:</strong> 2 and 3 went in together with 3 on top, so 3&rsquo;s whole family leaves before 2 does. Then the same happens with 5 and 4,
-          and with 9 and 8.</p>
-      </>
+      <Solve
+        idea={<>The program takes the top number, writes it down, and puts its two children on the pile, <code>2n</code> and <code>2n + 1</code>. So the <strong>larger</strong> child lies on top and comes next. It always goes to the right first, and the left ones wait.</>}
+        steps={[
+          { do: <>Down on the right: 1, 3, 7, 15. 15 has no children, so the next on the pile is 14.</>, math: r`\text{out}[4] = 14` },
+          { do: <>Who waits longest? Always the left child: 2, then below it 4, then below that 8.</>, math: r`\text{last: } 8` },
+          { do: <>Every number from 1 to 15 comes up once.</>, math: r`15` },
+        ]}
+        check={<>2 and 3 went in together with 3 on top. So the whole family of 3 leaves before 2 does. That’s a depth-first walk through the tree, in the order root, right, left.</>}
+      />
     ),
   },
   {
@@ -141,13 +174,14 @@ print(out[4], out[-1], len(out))`,
       waiting. How many are still waiting at the end, and what is the most that wait at the same time?</>,
     answer: r`2,\ \ 4`, verify: "2, 4",
     solution: (
-      <>
-        <p>The stack after each item, bottom on the left:</p>
-        <MathBlock>{r`6 \;\big|\; 6\,2 \;\big|\; 6\,5 \;\big|\; 6\,5\,3 \;\big|\; 6\,5\,3\,3 \;\big|\; 8 \;\big|\; 8\,1 \;\big|\; 8\,7`}</MathBlock>
-        <p>The peak is 4 and two are left: 8 and 7 have nothing larger after them.</p>
-        <p><strong>Check:</strong> the second 3 doesn&rsquo;t release the first, because equal isn&rsquo;t larger. With &ldquo;at least as large&rdquo; the peak would
-          be 3.</p>
-      </>
+      <Solve
+        idea={<>The stack holds the items that still <strong>wait</strong> for a larger one. When a new item comes, it releases all smaller ones on top. Then it waits itself. So the pile always falls from bottom to top (or stays equal).</>}
+        steps={[
+          { do: <>Before each item goes in, throw out all smaller ones from the top.</>, why: <><RowTable cols="item pile" rows="6 6 | 2 6_2 | 5 6_5 | 3 6_5_3 | 3 6_5_3_3 | 8 8 | 1 8_1 | 7 8_7" /></> },
+          { do: <>At the end 8 and 7 are still waiting. The highest pile had four.</>, math: r`2, \qquad 4` },
+        ]}
+        check={<>The second 3 doesn’t release the first, because equal isn’t larger. And the 8 releases four at once. Still, each item goes on and off only once, so the whole thing is quick.</>}
+      />
     ),
   },
   {
@@ -166,12 +200,13 @@ for c in "12<3<<>4>":
 print("".join(done))`,
     answer: r`14`, verify: "14",
     solution: (
-      <>
-        <p>Two piles. Undo moves the top of one to the other and redo moves it back. Typing something new clears the redo pile.</p>
-        <p>After <code>1 2 &lt; 3</code> the text is 13 and the 2 is gone for good. Two undos leave nothing, and the redo pile holds 3 with 1 on top. One redo
-          brings back the 1. Typing 4 gives 14 and clears the 3, so the last redo does nothing.</p>
-        <p><strong>Check:</strong> undo takes back the most recent thing, and redo takes back the most recent undo. Both are last in, first out.</p>
-      </>
+      <Solve
+        idea={<>Two piles. <strong>Undo</strong> moves the last thing from “done” to “undone”. <strong>Redo</strong> moves it back. And if you type something new, the redo pile is emptied, because the old future no longer fits.</>}
+        steps={[
+          { do: <>A digit goes on the first pile and empties the second. <code>{"<"}</code> and <code>{">"}</code> move one item across.</>, why: <><RowTable cols="key done undone" rows="1 1 - | 2 12 - | < 1 2 | 3 13 - | < 1 3 | < - 3_1 | > 1 3 | 4 14 - | > 14 -" /><MathBlock tight>{r`14`}</MathBlock></> },
+        ]}
+        check={<>Undo takes back the most recent thing, and redo the most recent undo. Both are last in, first out. The last redo does nothing, because typing the 4 had emptied that pile.</>}
+      />
     ),
   },
   {
@@ -181,14 +216,15 @@ print("".join(done))`,
     answer: r`9`, verify: "9",
     technique: "draw the pile at the decisive moment and count only what is still free",
     solution: (
-      <>
-        <p>When 3 leaves, 1 and 2 are inside with 2 on top. So 2 comes out before 1, whatever happens to 4 and 5.</p>
-        <p><strong>4 before 5:</strong> both can go in and straight out at any point, so choose 2 of the 4 remaining places for them: <M>{r`\binom42 = 6`}</M>.</p>
-        <p><strong>5 before 4:</strong> when 5 leaves, 4 is directly under it, so nothing older can come out between them. The pair &ldquo;5, 4&rdquo; goes before 2,
-          between 2 and 1, or after 1: 3 ways.</p>
-        <p>Together <M>{r`6 + 3 = 9`}</M>.</p>
-        <p><strong>Check:</strong> five items have 42 possible orders. By the item that leaves first the counts are 14, 14, 9, 4 and 1, which do add to 42.</p>
-      </>
+      <Solve
+        idea={<>When 3 leaves first, 1 and 2 are inside, with 2 on top. So 2 comes out before 1, whatever happens to 4 and 5. Now see where 4 and 5 can slip in, separately for “4 before 5” and “5 before 4”.</>}
+        steps={[
+          { do: <>4 before 5: each can go in and straight out at any point. Choose their 2 places among the 4 that are left.</>, math: r`\binom42 = 6` },
+          { do: <>5 before 4: when 5 leaves, 4 lies directly under it, so 4 comes next (nothing older can come in between). The block “5, 4” stands before 2, between 2 and 1, or after 1.</>, math: r`3` },
+          { do: <>Add the two cases.</>, math: r`6 + 3 = 9` },
+        ]}
+        check={<>Five items have 42 possible orders. By the number that leaves first there are 14, 14, 9, 4 and 1. They add up to 42.</>}
+      />
     ),
   },
   {
@@ -199,13 +235,15 @@ print("".join(done))`,
     answer: r`12,\ \ 13,\ \ 2`, verify: "12, 13, 2",
     technique: "follow one number (the height) instead of the contents",
     solution: (
-      <>
-        <p>A number adds 1 to the height. An operator removes two and puts one back, so it takes away 1. The height ends at 1, so there is one more number
-          than there are operators: 13 numbers and 12 operators.</p>
-        <p><strong>Largest peak:</strong> all 13 numbers first, for a height of 13. <strong>Smallest peak:</strong> use each number as soon as possible, as in{" "}
-          <code>1 2 + 3 + 4 + …</code>. The height never passes 2, and an operator needs 2.</p>
-        <p><strong>Check:</strong> <code>1 2 + 3 +</code> has 5 symbols, 2 of them operators. With 25 symbols, <M>{r`(25 - 1)/2 = 12`}</M>.</p>
-      </>
+      <Solve
+        idea={<>A number makes the pile higher by 1. An operator takes two and puts one back, so lower by 1. At the end one number is left. So there’s exactly <strong>one more number</strong> than operators.</>}
+        steps={[
+          { do: <>Each operator makes one number out of two. So there’s one number more than operators.</>, math: r`13 \text{ numbers and } 12 \text{ operators}` },
+          { do: <>The largest peak: all numbers first.</>, math: r`13` },
+          { do: <>The smallest: use each as soon as possible, as in <code>1 2 + 3 + 4 +</code> and so on. An operator needs two.</>, math: r`2` },
+        ]}
+        check={<>Test with <code>1 2 + 3 +</code>: 5 symbols, 2 of them operators. <M>{r`(5 - 1)/2 = 2`}</M>, and <M>{r`(25 - 1)/2 = 12`}</M>. So the same calculation can need much or little memory.</>}
+      />
     ),
   },
   {
@@ -224,12 +262,13 @@ print(moves + len(s))`,
     answer: r`200`, verify: "200",
     technique: "charge every step to the item it happens to",
     solution: (
-      <>
-        <p>Each item is pushed exactly once: 100 moves. After that it&rsquo;s either popped (one more move) or still in the pile at the end (counted by{" "}
-          <code>len(s)</code>). Either way it adds exactly 1 more. So the total is <M>{r`100 + 100 = 200`}</M>, whatever the order of the numbers.</p>
-        <p><strong>Check:</strong> this is also why a <code>while</code> inside a <code>for</code> can be linear. There are never more than <M>{r`2n`}</M> moves in
-          all, even if one item causes dozens of them.</p>
-      </>
+      <Solve
+        idea={<>Don’t trace 100 numbers. Ask what happens to <strong>one item</strong> in its life: it’s pushed once (1 move). Later it’s either popped (1 move) or still on the pile at the end (counted by <code>len(s)</code>). Either way it counts 2.</>}
+        steps={[
+          { do: <>All 100 items count 2 each.</>, math: r`100 \cdot 2 = 200` },
+        ]}
+        check={<>The order of the numbers doesn’t matter at all. This also shows why a <code>while</code> inside a <code>for</code> can be quick: there are never more than <M>{r`2n`}</M> moves in all, even if one item causes dozens of them.</>}
+      />
     ),
   },
   {
@@ -240,12 +279,17 @@ print(moves + len(s))`,
     verify: "A, C",
     technique: "a full pile has only one order left",
     solution: (
-      <>
-        <p>With 7 gone, the pile holds 1 to 6 with 6 on top. Those six must leave as 6, 5, 4, 3, 2, 1. The items 8, 9 and 10 can slip in anywhere.</p>
-        <p><strong>A</strong> follows at once. <strong>C:</strong> 7, 6, 5, 4 and 3 all leave before 2, so 2 is sixth at the earliest. <strong>B</strong> fails if 8, 9
-          and 10 are kept for the end. <strong>D</strong> fails if 8 goes in and straight out again before 6 leaves.</p>
-        <p><strong>Check:</strong> 7, 8, 6, 5, 4, 3, 2, 1, 9, 10 is a possible order. It breaks both B and D, and agrees with A and C.</p>
-      </>
+      <Solve
+        idea={<>Before 7 can leave, 1 to 7 must be inside. When it’s gone, 1 to 6 lie there with 6 on top. Those six must leave as 6, 5, 4, 3, 2, 1. The numbers 8, 9 and 10 can slip in <strong>anywhere</strong>.</>}
+        choices={[
+          <>When 7 comes out first, 1 to 6 are all still inside, in this order from the bottom. So 5 lies above 3 and has to come out before it.</>,
+          <>After 1 has come out, 8, 9 and 10 may still be pushed and popped. Then one of them is the last, not 1.</>,
+          <>When 7 comes out, 3, 4, 5 and 6 lie above the 2. So 7, 6, 5, 4 and 3 all leave before it, and the 2 is sixth at the earliest.</>,
+          <>After 7 has gone, 8 may be pushed and popped at once, while 6 is still inside. So 8 can come out before 6.</>,
+        ]}
+        right="A, C"
+        check={<>One order that breaks B and D and agrees with A and C: 7, 8, 6, 5, 4, 3, 2, 1, 9, 10.</>}
+      />
     ),
   },
 ];

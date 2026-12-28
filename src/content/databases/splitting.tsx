@@ -1,3 +1,5 @@
+import { MathBlock, M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
 import { Fds, RowTable, Tables } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
@@ -17,11 +19,15 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     answer: r`7,\ \ 2`, verify: "7, 2",
     solution: (
-      <>
-        <p>Go value by value through the shared column. x has 2 rows on the left and 2 on the right, so 4. y has 2 rows on the left and only one on the right, because <code>y 5</code> is stored once there, so 2. z gives 1.
-          Together 7, and 5 of them are old.</p>
-        <p><strong>Check:</strong> the two invented ones are <code>1 x 6</code> and <code>2 x 5</code>. Only x has two different partners on both sides.</p>
-      </>
+      <Solve
+        idea={<>Two steps. <strong>Split</strong>: write out each part, and equal rows become one. <strong>Join</strong>: for each value of the shared column B, every row on the left meets every row on the right. So multiply, and add. If more rows come out than you had, the extra ones are invented.</>}
+        steps={[
+          { do: <>The part <code>AB</code> has 5 rows. In <code>BC</code> the row (y, 5) would stand twice, so it’s stored once.</>, why: <><RowTable cols="B C" rows="x 5 | x 6 | y 5 | z 7" /></> },
+          { do: <>Multiply for each value of B.</>, why: <><RowTable cols="B left right pairs" rows="x 2 2 4 | y 2 1 2 | z 1 1 1" /><MathBlock tight>{r`4 + 2 + 1 = 7`}</MathBlock></> },
+          { do: <>The join has 7 rows, but the old table had only 5. So this many are wrong:</>, math: r`7 - 5 = 2 \text{ invented}` },
+        ]}
+        check={<>Find them: 1 x 6 and 2 x 5. In the old table 1 went with 5 and 2 with 6. After the split nobody knows that any more. Only x has several partners on <strong>both</strong> sides, so only x invents rows.</>}
+      />
     ),
   },
   {
@@ -35,12 +41,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     verify: "A, B",
     solution: (
-      <>
-        <p>A: the shared A gives B, so it gives all of <code>AB</code>. B: the shared C gives D and E, so all of <code>CDE</code>.</p>
-        <p><strong>C</strong> shares D, and D gives nothing. The rows <code>1 1 1 1 1</code> and <code>2 2 2 1 2</code> obey the rules, and their join has four rows. <strong>D</strong> shares nothing, so every row meets every row.
-          The same two rows turn into four.</p>
-        <p><strong>Check:</strong> the only key is <code>AC</code>. A and B have a part that contains it, C and D don&rsquo;t.</p>
-      </>
+      <Solve
+        idea={<>A split into two parts is <strong>lossless</strong> if the shared columns determine <strong>all</strong> of one part. Then every row finds exactly its own partner. So work out the closure of the shared columns, and compare it with the two parts.</>}
+        choices={[
+          <>The two parts share A. From A you get B, so A is a key of the part <code>AB</code>. Then the join puts the right rows together again.</>,
+          <>The two parts share C. From C you get D and E, so C is a key of the part <code>CDE</code>. So nothing wrong appears in the join.</>,
+          <>The two parts share D. But D gives nothing except itself, so it’s no key of either part. Wrong rows can appear.</>,
+          <>The two parts share no column. So in the join every row meets every row, and most of these rows are wrong.</>,
+        ]}
+        right="A, B"
+        check={<>For C take the rows 1 1 1 1 1 and 2 2 2 1 2. They obey both rules, and D is 1 in both. So each left half meets each right half: four rows come back. For D the same two rows do it as well.</>}
+      />
     ),
   },
   {
@@ -49,11 +60,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"A -> C"}</Fds>, <Fds>{"C -> E"}</Fds>, <Fds>{"AD -> E"}</Fds>, <Fds>{"D -> E"}</Fds>),
     verify: "A, C",
     solution: (
-      <>
-        <p>Work with all the rules, B included, and look at the part only at the end. A gives B and then C. <code>AD</code> gives B, C, and with <code>CD</code> also E.</p>
-        <p><strong>B</strong> and <strong>D</strong>: C alone gives nothing, and D alone gives nothing. The rule needs both.</p>
-        <p><strong>Check:</strong> of the three written rules only <Fds>{"CD -> E"}</Fds> lies inside the part. The other two that hold there come from closures.</p>
-      </>
+      <Solve
+        idea={<>Which rules hold in a <strong>part</strong>? Not only the written ones that fit inside. Work out closures with <strong>all</strong> rules, also by way of columns that aren’t in the part. Only at the end look at what’s in the part.</>}
+        choices={[
+          <>A gives B, and B gives C. So C is reached, by way of a column that the part doesn’t even have.</>,
+          <>The rule needs C <strong>and</strong> D on the left. C alone doesn’t start it, so C alone doesn’t reach E.</>,
+          <>From A you get B, and from B you get C. Together with D that’s CD, and it gives E. So A and D reach E.</>,
+          <>Start from D and look for a rule that you can use. There’s none with D alone on the left. So nothing is reached, and E isn’t either.</>,
+        ]}
+        right="A, C"
+        check={<>Of the three written rules only <Fds>{"CD -> E"}</Fds> lies inside the part. If you’d looked only at that one, you’d have missed A and C. That’s the most common mistake with splits.</>}
+      />
     ),
   },
   {
@@ -61,11 +78,15 @@ export const SPLIT_PROBLEMS: Problem[] = [
     statement: <>A table has the columns A to D, and the rules <Fds>{"A -> BC, C -> D"}</Fds>. You build tables in third normal form, one for each left side. How many tables do you get, and how many columns do they have together?</>,
     answer: r`2,\ \ 5`, verify: "2, 5",
     solution: (
-      <>
-        <p>Written with single columns on the right, the rules are <Fds>{"A -> B, A -> C, C -> D"}</Fds>, and nothing in them can go. A gives the table <code>ABC</code>, C gives <code>CD</code>. A is the key of the whole table, and it&rsquo;s in <code>ABC</code> already, so you add nothing. That&rsquo;s{" "}
-          <code>3 + 2 = 5</code> columns.</p>
-        <p><strong>Check:</strong> 5 is one more than the 4 old columns, because C appears twice. It&rsquo;s what holds the two parts together.</p>
-      </>
+      <Solve
+        idea={<>The routine for <strong>third normal form</strong>: take a minimal cover, make one table for each left side with everything it gives, and add a table with a key if no table contains one yet.</>}
+        steps={[
+          { do: <>With single columns on the right the rules are <Fds>{"A -> B, A -> C, C -> D"}</Fds>. Nothing can go.</> },
+          { do: <>One table for each left side.</>, why: <><RowTable cols="left table columns" rows="A ABC 3 | C CD 2" /><MathBlock tight>{r`2 \text{ tables}`}</MathBlock></> },
+          { do: <>The key of the whole is A, and it’s in <code>ABC</code> already. So nothing is added.</>, math: r`3 + 2 = 5 \text{ columns}` },
+        ]}
+        check={<>5 is one more than the 4 old columns, because C stands in both tables. That’s on purpose: C is what holds the two parts together.</>}
+      />
     ),
   },
   {
@@ -74,11 +95,20 @@ export const SPLIT_PROBLEMS: Problem[] = [
     options: opts(<Fds>{"A -> B"}</Fds>, <Fds>{"B -> C"}</Fds>, <Fds>{"C -> D"}</Fds>, <Fds>{"A -> D"}</Fds>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A and B each lie in one part. For D: the part <code>BD</code> has the rule <Fds>{"B -> D"}</Fds>, which follows from the old rules. So A gives B in the first part, and B gives D in the third.</p>
-        <p><strong>C</strong> is lost. C is only in <code>BC</code>, and it gives nothing there.</p>
-        <p><strong>Check:</strong> the rows <code>1 5</code> and <code>2 5</code> in <code>BC</code>, with <code>1 7</code> and <code>2 8</code> in <code>BD</code>. Each part is fine, and yet the value 5 of C has two values of D.</p>
-      </>
+      <Solve
+        idea={<>A rule can be checked without a join if it lies in one part, or if it <strong>follows</strong> from rules that lie in the parts. So first list what holds in each part (with closures), and then see how far you can walk.</>}
+        steps={[
+          { do: <>In <code>AB</code>: <Fds>{"A -> B"}</Fds>. In <code>BC</code>: <Fds>{"B -> C"}</Fds>. In <code>BD</code>: <Fds>{"B -> D"}</Fds>, since B gives C and C gives D.</> },
+        ]}
+        choices={[
+          <>A and B are both columns of the first part, AB. So you can check the rule by looking at that table only.</>,
+          <>B and C both lie in the second part, BC. So one table is enough here too.</>,
+          <>C stands only in the part <code>BC</code>, and D only in <code>BD</code>. No part has both, and what can be checked in the parts doesn’t give the rule either. So it’s lost.</>,
+          <>A gives B in the first part, and B gives D in the third.</>,
+        ]}
+        right="A, B, D"
+        check={<>See the loss: in <code>BC</code> the rows (1, 5) and (2, 5), in <code>BD</code> the rows (1, 7) and (2, 8). Each part is fine. But after a join, C = 5 has the two values 7 and 8 for D. No single table notices.</>}
+      />
     ),
   },
   {
@@ -86,10 +116,14 @@ export const SPLIT_PROBLEMS: Problem[] = [
     statement: <>An old table has 9 different rows. You split it into two parts with no column in common. One part has 4 different rows, the other has 5. How many rows does the join give, and how many of them are invented?</>,
     answer: r`20,\ \ 11`, verify: "20, 11",
     solution: (
-      <>
-        <p>With nothing to agree on, every row meets every row: <code>4 × 5 = 20</code>. The 9 old ones are among them, so 11 are invented.</p>
-        <p><strong>Check:</strong> the closure of no columns at all is empty, so it covers neither part. The test for two parts says the same.</p>
-      </>
+      <Solve
+        idea={<>If the parts share no column, there’s nothing to compare. So every row of one part meets every row of the other. The old rows are always among the result: a join after a split can invent rows, but it never loses any.</>}
+        steps={[
+          { do: <>There’s no common column, so every row meets every row.</>, math: r`4 \cdot 5 = 20` },
+          { do: <>Only 9 of them were in the old table. The others are invented.</>, math: r`20 - 9 = 11` },
+        ]}
+        check={<>The test for two parts says the same: the closure of no columns at all is empty here, so it covers neither part. And 9 different rows fit with these numbers, since at most <M>{r`4 \cdot 5 = 20`}</M> are possible.</>}
+      />
     ),
   },
   {
@@ -102,12 +136,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     answer: r`3,\ \ 5,\ \ 4`, verify: "3, 5, 4",
     solution: (
-      <>
-        <p>At the start the rows have 3, 2 and 3. <Fds>{"E -> D"}</Fds>: rows 1 and 2 agree in E, so row 2 gets D. <Fds>{"D -> B"}</Fds>: now all three rows agree in D, so rows 2 and 3 get B. <Fds>{"BC -> A"}</Fds>: rows 2 and 3
-          agree in B and C, so row 2 gets A.</p>
-        <p>Row 2 is full, so the split is lossless. Row 1 still lacks A and C, and row 3 lacks E.</p>
-        <p><strong>Check:</strong> each row ends with the closure of its part: <code>BDE</code> gives nothing new, <code>CE</code> gives everything, <code>ACD</code> gives B.</p>
-      </>
+      <Solve
+        idea={<>The <strong>table method</strong> works for any number of parts. One row for each part: an <code>a</code> where the part has the column, a blank where it hasn’t. Then use the rules: if two rows agree on the left side and one has an <code>a</code> on the right, the other gets it too. If some row becomes full, the split is lossless.</>}
+        steps={[
+          { do: <>Make a row for each part. Write an <code>a</code> where the part has the column, and a dot where it hasn’t.</>, why: <><RowTable cols="part A B C D E" rows="BDE . a . a a | CE . . a . a | ACD a . a a ." /></> },
+          { do: <><Fds>{"E -> D"}</Fds>: rows 1 and 2 agree in E. So row 2 gets D.</> },
+          { do: <><Fds>{"D -> B"}</Fds>: now all three have the <code>a</code> in D. So rows 2 and 3 get B.</> },
+          { do: <><Fds>{"BC -> A"}</Fds>: rows 2 and 3 agree in B and C. So row 2 gets A.</>, why: <><RowTable cols="part A B C D E" rows="BDE . a . a a | CE a a a a a | ACD a a a a ." /></> },
+          { do: <>Count the <code>a</code> in each row.</>, math: r`3, \quad 5, \quad 4` },
+        ]}
+        check={<>Row 2 is full, so the split is lossless. And each row ends with the <strong>closure</strong> of its part: BDE gives nothing new, CE gives everything, ACD gives B. That’s a quick way to test your table.</>}
+      />
     ),
   },
   {
@@ -116,12 +155,15 @@ export const SPLIT_PROBLEMS: Problem[] = [
       inside one part? And how many of the four are lost?</>,
     answer: r`2,\ \ 0`, verify: "2, 0",
     solution: (
-      <>
-        <p><Fds>{"E -> C"}</Fds> and <Fds>{"AB -> D"}</Fds> lie in no part. Walk their closures inside the parts.</p>
-        <p>E gives A in <code>AE</code>, and A gives C in <code>AC</code>. Kept. A and B: A gives E in <code>AE</code>. Now E and B are both in <code>BDE</code>, and together they give D there, since E gives A, and{" "}
-          <code>AB</code> gives D. Kept.</p>
-        <p><strong>Check:</strong> A and E always come together here. So a rule with one of them does the same work as a rule with the other.</p>
-      </>
+      <Solve
+        idea={<>A rule that lies in no part isn’t lost yet. Try to <strong>walk</strong> from its left side to its right side, one part at a time: in each part, take what you have there, and add everything it gives (closure with all rules) that’s in this part.</>}
+        steps={[
+          { do: <><Fds>{"A -> E, E -> A"}</Fds> lie in <code>AE</code>. <Fds>{"E -> C"}</Fds> and <Fds>{"AB -> D"}</Fds> lie in no part.</>, math: r`2` },
+          { do: <>Walk from E to C: in <code>AE</code>, E gives A. In <code>AC</code>, A gives C (since A gives E, and E gives C). Kept.</> },
+          { do: <>Walk from A and B to D: in <code>AE</code>, A gives E. Now E and B are both in <code>BDE</code>. There they give D, because E gives A, and AB gives D. Kept.</>, math: r`0 \text{ lost}` },
+        ]}
+        check={<>Why does it work out? A and E always come together here, so a rule with one of them does the same work as a rule with the other. <Fds>{"EB -> D"}</Fds> stands in for <Fds>{"AB -> D"}</Fds>.</>}
+      />
     ),
   },
   {
@@ -134,12 +176,16 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     answer: r`2,\ \ 1,\ \ 3,\ \ 0`, verify: "2, 1, 3, 0",
     solution: (
-      <>
-        <p>The cut gives <code>BD</code> and <code>ABC</code>. In <code>ABC</code> the left side A is a key, so you&rsquo;re done: 2 tables. <Fds>{"C -> D"}</Fds> is lost, because C and D aren&rsquo;t together any more, and C gives
-          nothing else.</p>
-        <p>From the left sides: <code>ABC</code>, <code>BD</code> and <code>CD</code>. Three tables, and every rule has its place.</p>
-        <p><strong>Check:</strong> these three are all in Boyce-Codd normal form too. So a split in Boyce-Codd that loses nothing does exist here. But cutting never finds it, whichever violation you begin with.</p>
-      </>
+      <Solve
+        idea={<>Two routines, and you compare them. <strong>Cutting</strong> goes from the top: find a rule that breaks Boyce-Codd, cut it off, and go on. It never invents rows, but it can lose rules. <strong>Building</strong> goes from the left sides: it keeps every rule.</>}
+        steps={[
+          { do: <>Cut along <Fds>{"B -> D"}</Fds>: <code>BD</code> goes off, and <code>ABC</code> stays.</> },
+          { do: <>In <code>ABC</code> the rule is <Fds>{"A -> BC"}</Fds>, and A is a key. Done.</>, math: r`2 \text{ tables}` },
+          { do: <>Which rule is lost? C and D are no longer together, and C gives nothing else. So <Fds>{"C -> D"}</Fds> is.</>, math: r`1` },
+          { do: <>Build from the left sides A, B and C.</>, math: r`ABC, \quad BD, \quad CD \quad\Rightarrow\quad 3 \text{ tables}, \quad 0 \text{ lost}` },
+        ]}
+        check={<>Look at the three tables again: in each of them the left side is a key, so they’re all in Boyce-Codd too. So a perfect split exists here, and cutting never finds it, whichever violation you begin with. That’s why you should try both.</>}
+      />
     ),
   },
   {
@@ -153,12 +199,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     verify: "A, D",
     solution: (
-      <>
-        <p>A: each cut shares exactly the left side of the violation, and that gives the whole first part. D: the routine with one table for each left side finds such a split.</p>
-        <p><strong>B</strong> and <strong>C</strong> both fail for <Fds>{"AB -> C, C -> A"}</Fds>. Cutting gives <code>AC</code> and <code>BC</code>, and the first rule is lost. Building gives the single table <code>ABC</code>, where C
-          isn&rsquo;t a superkey.</p>
-        <p><strong>Check:</strong> one example for both, and that&rsquo;s no accident. Here you can&rsquo;t have Boyce-Codd and every rule at once.</p>
-      </>
+      <Solve
+        idea={<>What does each routine <strong>promise</strong>? Cutting: Boyce-Codd and lossless. Building: third form, lossless, and all rules. To knock out a stronger claim, use the standard example <Fds>{"AB -> C, C -> A"}</Fds>.</>}
+        choices={[
+          <>Each cut shares exactly the left side of the violation, and that determines the whole part that’s cut off. So no row is invented.</>,
+          <>In the example, cutting along <Fds>{"C -> A"}</Fds> gives <code>AC</code> and <code>BC</code>. Then <Fds>{"AB -> C"}</Fds> is lost.</>,
+          <>In the example, building gives the single table <code>ABC</code>. There C is no superkey.</>,
+          <>You can always build such a split: make one table from each rule of a minimal cover, and add a table with a key if none of them contains one. That’s lossless, keeps all rules, and is in third normal form.</>,
+        ]}
+        right="A, D"
+        check={<>One example knocks out B and C, and that’s no accident: for these two rules you can’t have Boyce-Codd <strong>and</strong> all rules at once. Then you have to choose, and usually people keep the rules.</>}
+      />
     ),
   },
   {
@@ -167,11 +218,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
       them does the column A appear?</>,
     answer: r`4,\ \ 2`, verify: "4, 2",
     solution: (
-      <>
-        <p>Minimal cover: in <Fds>{"AB -> D"}</Fds> the B can go, because A gives B. <Fds>{"A -> C"}</Fds> can go too, since A gives B and B gives C. What&rsquo;s left is <Fds>{"A -> B, A -> D, B -> C, E -> D"}</Fds>.</p>
-        <p>Tables: <code>ABD</code>, <code>BC</code> and <code>DE</code>. The key of the whole table is <code>AE</code>, and none of the three contains it. So add <code>AE</code>. That&rsquo;s 4, and A is in two of them.</p>
-        <p><strong>Check:</strong> without <code>AE</code> no part would contain a key, and the split would be lossy. Nobody could tell which A belongs to which E.</p>
-      </>
+      <Solve
+        idea={<>First the <strong>minimal cover</strong>: trim the left sides, then drop rules that follow from the others. Then one table for each left side. And at the end the question that’s often forgotten: does some table contain a <strong>key</strong> of the whole?</>}
+        steps={[
+          { do: <>Trim <Fds>{"AB -> D"}</Fds>: A gives B anyway. So <Fds>{"A -> D"}</Fds>.</> },
+          { do: <>Drop <Fds>{"A -> C"}</Fds>: it follows from A → B → C.</> },
+          { do: <>What’s left: <Fds>{"A -> B, A -> D, B -> C, E -> D"}</Fds>.</>, why: <><RowTable cols="left table" rows="A ABD | B BC | E DE" /></> },
+          { do: <>The key of the whole table: A and E are on no right side, and AE gives everything. No table contains both. So add one.</>, math: r`3 + 1 = 4 \text{ tables}` },
+          { do: <>A stands in <code>ABD</code> and in <code>AE</code>.</>, math: r`2` },
+        ]}
+        check={<>What does the table <code>AE</code> do? It has no rule inside, but without it nobody could tell which A belongs to which E. The split would invent rows.</>}
+      />
     ),
   },
   {
@@ -190,11 +247,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     verify: "B, C",
     solution: (
-      <>
-        <p>B shares B. In these rows x always goes with 1 and y with 2, so nothing is invented. But the rule says that A gives B, not that B gives A. C shares C, and p, q and r each happen to have one D.</p>
-        <p><strong>A</strong> works too, and not by luck: A gives <code>AB</code>. <strong>D</strong> doesn&rsquo;t work even here. The value p has two rows on both sides, and <code>1 y p 5</code> is one of the invented rows.</p>
-        <p><strong>Check:</strong> add the row <code>3 x p 8</code>, which the rule allows. Now x has two values of A, and p has two values of D, so B and C both invent rows.</p>
-      </>
+      <Solve
+        idea={<>Two different questions. Does the split give back these four rows <strong>now</strong>? And does the rule <strong>promise</strong> it for all rows that may still come? “By luck” means: yes to the first, no to the second. The rule gives only <code>A⁺ = AB</code>.</>}
+        choices={[
+          <>Shared is A, and it gives all of <code>AB</code>. That’s promised, not luck.</>,
+          <>Shared is B. In these rows x always goes with 1 and y with 2, so nothing is invented. But the rule doesn’t say that B gives A. Luck.</>,
+          <>Shared is C. p has only D = 5, q only 6, r only 7. So nothing is invented. But no rule says so. Luck.</>,
+          <>Shared is C. p stands with 1 and with 2, and with x and with y. So <code>1 y p 5</code> is invented. It doesn’t even work now.</>,
+        ]}
+        right="B, C"
+        check={<>Add the row 3 x p 8, which the rule allows. Now x has two values of A, and p has two values of D. B and C both invent rows, and A still works.</>}
+      />
     ),
   },
   {
@@ -211,11 +274,15 @@ export const SPLIT_PROBLEMS: Problem[] = [
     ),
     answer: r`3,\ \ 2`, verify: "3, 2",
     solution: (
-      <>
-        <p>(Ana, Ruiz) is there already, and Lind isn&rsquo;t a teacher in the other table. The other three get in.</p>
-        <p>Ana now has Ruiz and Sato for the piano. So does Ben, who has Okafor for the cello as well. That&rsquo;s 2 pupils against the rule, and no table complained.</p>
-        <p><strong>Check:</strong> the lost rule is <Fds>{"pupil instrument -> teacher"}</Fds>. The instrument is in one table and the pupil in the other, so you only see the mistake after a join.</p>
-      </>
+      <Solve
+        idea={<>Each table checks only what it can <strong>see</strong>: its own key, and the foreign key to the other table. The rule “one teacher for each pupil and instrument” needs both tables, so nobody checks it. Go through the inserts one at a time.</>}
+        steps={[
+          { do: <>Try the inserts one after the other. Each time, check the key of the part and the foreign key.</>, why: <><RowTable cols="row verdict reason" rows="(Ana,_Sato) in new_pair,_teacher_exists | (Ana,_Ruiz) out is_there_already | (Ben,_Ruiz) in new_pair | (Ben,_Sato) in new_pair | (Cem,_Lind) out no_teacher_Lind" /></> },
+          { do: <>So this many get in:</>, math: r`3` },
+          { do: <>Look at who has two teachers for one instrument. Ana has Ruiz and Sato, both piano. Ben has Ruiz and Sato, both piano (and Okafor for the cello).</>, math: r`2` },
+        ]}
+        check={<>The lost rule is <Fds>{"pupil instrument -> teacher"}</Fds>. The instrument stands in one table and the pupil in the other, so you only see the mistake after a join. That’s the price of this split.</>}
+      />
     ),
   },
   {
@@ -229,13 +296,17 @@ export const SPLIT_PROBLEMS: Problem[] = [
     verify: "A, D",
     technique: "look for a rule that points back into the left side of another",
     solution: (
-      <>
-        <p>A: to keep <Fds>{"AB -> D"}</Fds> you need A, B and D in one table, as nothing else leads from <code>AB</code> to D. But in there D gives B and isn&rsquo;t a superkey. D is the same with <Fds>{"AC -> B"}</Fds> and{" "}
-          <Fds>{"B -> C"}</Fds>.</p>
-        <p><strong>B</strong> splits into <code>ABC</code> and <code>BCD</code>, both in Boyce-Codd, and each rule has its table. <strong>C</strong> splits into <code>ABD</code> and <code>CD</code>. There D points to C, and not back into{" "}
-          <code>AB</code>.</p>
-        <p><strong>Check:</strong> A and D are the pupil, the instrument and the teacher in other clothes: two columns give a third, and the third gives one of the two.</p>
-      </>
+      <Solve
+        idea={<>Look for the pattern that makes Boyce-Codd and all rules impossible: two columns give a third, and the third gives <strong>one of the two</strong> back. To keep the first rule you need all three together, and there the second rule breaks Boyce-Codd. Where the pattern is missing, find a split that works.</>}
+        choices={[
+          <><Fds>{"AB -> D"}</Fds> needs A, B and D in one table. In it D gives B, and D is no superkey. The pattern.</>,
+          <>Take <code>ABC</code> and <code>BCD</code>. In the first A is the key, in the second BC. Each rule has its table.</>,
+          <>Take <code>ABD</code> and <code>CD</code>. D gives C, not A or B. So nothing breaks in <code>ABD</code>.</>,
+          <><Fds>{"AC -> B"}</Fds> needs A, B and C together. In it B gives C, and B is no superkey. The pattern again.</>,
+        ]}
+        right="A, D"
+        check={<>A and D are the pupil, the instrument and the teacher from above in other clothes: pupil and instrument give the teacher, and the teacher gives the instrument.</>}
+      />
     ),
   },
   {
@@ -246,12 +317,16 @@ export const SPLIT_PROBLEMS: Problem[] = [
     answer: "8", verify: "8",
     technique: "go through the closures of the shared column, not through the splits",
     solution: (
-      <>
-        <p>Shared A: it gives everything, so every split works. Each of the other four columns goes left or right, <code>2 × 2 × 2 × 2 = 16</code>. Take away the two with an empty side, and halve, since the order doesn&rsquo;t count:{" "}
-          <code>14 / 2 = 7</code>.</p>
-        <p>Shared B: its closure is <code>BC</code>. So one part must be <code>BC</code>, and the other is <code>ABDE</code>: 1 way. C, D and E give nothing but themselves: 0 ways.</p>
-        <p><strong>Check:</strong> there are <code>5 × 7 = 35</code> splits of this kind in all. You had to look at five closures.</p>
-      </>
+      <Solve
+        idea={<>The split is lossless if the <strong>shared</strong> column gives one whole part. So go through the five columns, and work out the closure of each. Then count in how many ways the others can be spread.</>}
+        steps={[
+          { do: <>Shared A: it gives everything, so every split works. Each of the other 4 columns goes left or right. Take away the two with an empty side, and halve, since the order doesn’t count.</>, math: r`\frac{2^4 - 2}{2} = 7` },
+          { do: <>Shared B: its closure is BC. So one part must be <code>BC</code>, and the other <code>ABDE</code>.</>, math: r`1` },
+          { do: <>Shared C, D or E: they give only themselves.</>, math: r`0` },
+          { do: <>Add up the splits that work.</>, math: r`7 + 1 = 8` },
+        ]}
+        check={<>How many splits of this kind are there at all? 7 for each shared column, so <M>{r`5 \cdot 7 = 35`}</M>. Of those, 8 are lossless. And you had to look at only five closures.</>}
+      />
     ),
   },
   {
@@ -262,12 +337,15 @@ export const SPLIT_PROBLEMS: Problem[] = [
     answer: r`2,\ \ 4`, verify: "2, 4",
     technique: "two rows that agree on a closure and nowhere else",
     solution: (
-      <>
-        <p>One row falls into one piece on each side, and they give that row back. So you need at least 2.</p>
-        <p>And 2 are enough: let them agree on the closure of the shared columns, and nowhere else. They obey every rule. Each part has a column outside that closure, so there are 2 different pieces on each side, and all of them
-          match. <code>2 × 2 = 4</code>.</p>
-        <p><strong>Check:</strong> for <code>AB</code> and <code>BC</code> without any rules: <code>1 0 1</code> and <code>2 0 2</code> give also <code>1 0 2</code> and <code>2 0 1</code>.</p>
-      </>
+      <Solve
+        idea={<>How small can a counterexample be? One row can’t do it. Then try to build one with two rows: let them agree exactly on what’s <strong>forced</strong> (the closure of the shared columns), and differ everywhere else.</>}
+        steps={[
+          { do: <>One row falls into one piece on each side, and the join puts them together again. Nothing is invented. So you need at least</>, math: r`2` },
+          { do: <>Take two rows that agree on the closure of the shared columns and nowhere else. They break no rule: whatever they agree on, they also agree on everything it gives.</> },
+          { do: <>The split isn’t lossless, so each part has a column outside that closure. So there are 2 different pieces on each side, and they all agree on the shared columns.</>, math: r`2 \cdot 2 = 4 \text{ rows}` },
+        ]}
+        check={<>The smallest example: <code>AB</code> and <code>BC</code> without rules, with the rows 1 0 1 and 2 0 2. The join also gives 1 0 2 and 2 0 1. So two rows are always enough to prove that a split is bad.</>}
+      />
     ),
   },
   {
@@ -283,12 +361,20 @@ export const SPLIT_PROBLEMS: Problem[] = [
     verify: "A, C",
     technique: "if no rule is lost, look for a part that contains a key",
     solution: (
-      <>
-        <p>The only key is <code>AC</code>. In every option, one part contains <code>AB</code> and one contains <code>CD</code>, so no rule is lost. A and C have the part <code>AC</code>, and that settles it.</p>
-        <p><strong>B</strong> and <strong>D</strong> have no part with both A and C. Without a key in some part, a split is always lossy.</p>
-        <p><strong>Check:</strong> try A by joining two parts at a time, and you get stuck: no two of them have a lossless join. Only all three together do. The table method gets it right: row <code>AC</code> receives B from{" "}
-          <code>ABD</code> and D from <code>BCD</code>.</p>
-      </>
+      <Solve
+        idea={<>The only key is AC, because A and C are on no right side. For more than two parts use the table method, or this shortcut: if no rule is lost, the split is lossless exactly if some part contains a <strong>key</strong>.</>}
+        steps={[
+          { do: <>In every option, one part contains <code>AB</code> and one contains <code>CD</code>. So no rule is lost.</> },
+        ]}
+        choices={[
+          <>From A you get B, and from C you get D. So AC is a key of the whole table, and it’s one of the parts. With a key in one part, the other columns can be hung on again without a mistake.</>,
+          <>The key AC isn’t inside any part. So nothing remembers which A belongs to which C, and the join mixes them up.</>,
+          <>Again one part is the key AC. B is joined on over A, and D over C, and no wrong rows can appear.</>,
+          <>The key AC isn’t inside either part: <code>ABD</code> has no C, and <code>BCD</code> has no A. So the join can put wrong pairs together.</>,
+        ]}
+        right="A, C"
+        check={<>In A, no two of the three parts have a lossless join, only all three together. The table method gets it right: the row of <code>AC</code> receives B from <code>ABD</code> and D from <code>BCD</code>, and it’s full.</>}
+      />
     ),
   },
 ];

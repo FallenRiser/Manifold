@@ -1,8 +1,12 @@
-import { ErDraw } from "@/components/dbDraw";
+import { M } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { RowTable, ErDraw } from "@/components/dbDraw";
 import { opts } from "@/components/opts";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for /learn/databases. Recomputed in scripts/alg_cases/er.py.
+
+const r = String.raw;
 
 export const ENTITY_PROBLEMS: Problem[] = [
   {
@@ -11,11 +15,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>a person&rsquo;s age, when the date of birth is stored</>, <>the number of orders a customer has placed</>, <>a customer&rsquo;s phone numbers</>, <>the total of an order, when its lines and prices are stored</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>A, B and D can be worked out from what&rsquo;s stored already.</p>
-        <p><strong>C</strong> is multivalued, a double oval. Nothing else in the data tells you a phone number.</p>
-        <p><strong>Check:</strong> ask what happens if you delete it. Can you get it back?</p>
-      </>
+      <Solve
+        idea={<>A <strong>derived attribute</strong> is one that you can work out from other data that’s stored. You don’t have to store it, and it’s better not to: a stored age is wrong after the next birthday. The test for each: if the value were deleted, could you get it back?</>}
+        choices={[
+          <>Today’s date minus the date of birth gives the age. Derived.</>,
+          <>You can work it out at any time: count the orders of this customer. An attribute that can be worked out from the rest is called derived.</>,
+          <>Nothing else in the data tells you a phone number. It can have several values, so it’s <strong>multivalued</strong>: a double oval, not a dashed one.</>,
+          <>Multiply the price and the number in each line, and add. Derived.</>,
+        ]}
+        right="A, B, D"
+        check={<>Dashed and double answer two different questions. Dashed: “can I work it out?” Double: “can there be several?” An attribute can even be both, such as the ages of a person’s children.</>}
+      />
     ),
   },
   {
@@ -23,10 +33,14 @@ export const ENTITY_PROBLEMS: Problem[] = [
     statement: <>A has 6 entities and B has 9. How many links are possible at most if the relationship is many-to-many? And if it&rsquo;s one-to-many from A to B, so that each B has at most one A?</>,
     answer: String.raw`54,\ \ 9`, verify: "54, 9",
     solution: (
-      <>
-        <p>Every pair: <code>6 × 9 = 54</code>. With at most one A for each B, there&rsquo;s at most one link for each of the 9.</p>
-        <p><strong>Check:</strong> all 9 could belong to the same A. Nothing forbids that.</p>
-      </>
+      <Solve
+        idea={<>A <strong>link</strong> joins one entity of A with one entity of B. In a many-to-many relationship every pair may be linked. In a one-to-many relationship from A to B, each B has <strong>at most one</strong> A, so count from the side that’s limited.</>}
+        steps={[
+          { do: <>Many-to-many: each of the 6 with each of the 9.</>, math: r`6 \cdot 9 = 54` },
+          { do: <>One-to-many: each of the 9 brings at most one link.</>, math: r`9` },
+        ]}
+        check={<>All 9 could belong to the same A, and that’s allowed: “many” sits on their side. If it were one-to-one, each A would have at most one B as well, and the limit would be 6.</>}
+      />
     ),
   },
   {
@@ -35,11 +49,21 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>one customer to many orders, and every order takes part</>, <>one customer to many orders, and every customer takes part</>, <>many-to-many, and every order takes part</>, <>one-to-one, and every order takes part</>),
     verify: "A",
     solution: (
-      <>
-        <p>&ldquo;Exactly one&rdquo; is two rules: at most one (the label 1 beside Customer) and at least one (a double line at Order). &ldquo;Or none&rdquo; keeps the customer&rsquo;s side
-          partial.</p>
-        <p><strong>Check:</strong> B would forbid a customer without orders.</p>
-      </>
+      <Solve
+        idea={<>“Exactly one” is two rules in one: <strong>at most</strong> one and <strong>at least</strong> one. “At most one” is the label 1 or N on the line. “At least one” is a <strong>total</strong> participation, the double line. Take the sentence apart like this.</>}
+        steps={[
+          { do: <>“Each order belongs to exactly one customer.” At most one: so it’s one customer to many orders. At least one: so every order takes part.</> },
+          { do: <>“A customer may have any number of orders, or none.” Any number: many. Or none: the customers’ side is <strong>partial</strong>, a single line.</> },
+        ]}
+        choices={[
+          <>Each order has one customer, and a customer may have many orders: that’s one to many. “Exactly one” also means that no order may be without a customer, so every order takes part.</>,
+          <>This forces every customer to have an order. The sentence says “or none”.</>,
+          <>With many-to-many, an order could have several customers.</>,
+          <>With one-to-one, a customer could have only one order. But the sentence allows any number.</>,
+        ]}
+        right="A"
+        check={<>Test with a tiny example: Ada with 3 orders, Ben with none. That should be allowed. In A it is. B refuses Ben, D refuses Ada.</>}
+      />
     ),
   },
   {
@@ -47,10 +71,15 @@ export const ENTITY_PROBLEMS: Problem[] = [
     statement: <>120 students each live in exactly one hostel, and a hostel houses between 15 and 40 students. What are the smallest and the largest possible number of hostels?</>,
     answer: String.raw`3,\ \ 8`, verify: "3, 8",
     solution: (
-      <>
-        <p>120 links in all. Full hostels: <code>120 / 40 = 3</code>. The emptiest allowed: <code>120 / 15 = 8</code>.</p>
-        <p><strong>Check:</strong> with 9 hostels you&rsquo;d need at least 135 students.</p>
-      </>
+      <Solve
+        idea={<>Count the <strong>links</strong>. Each student has exactly one hostel, so there are as many links as students. Each hostel takes between 15 and 40 of them. Few hostels means that each is as full as possible, many hostels that each is as empty as possible.</>}
+        steps={[
+          { do: <>Each student lives in exactly one hostel. So there’s one link for each of them.</>, math: r`120` },
+          { do: <>If every hostel is full, you need the fewest.</>, math: r`\frac{120}{40} = 3` },
+          { do: <>If every hostel has only the 15 it needs at least, you get the most.</>, math: r`\frac{120}{15} = 8` },
+        ]}
+        check={<>Try 9 hostels: they’d need at least <M>{r`9 \cdot 15 = 135`}</M> students. And 2 hostels hold only 80. So everything from 3 to 8 is possible.</>}
+      />
     ),
   },
   {
@@ -59,11 +88,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>Its own attributes don&rsquo;t make a key.</>, <>It takes part totally in its identifying relationship.</>, <>Each one has exactly one owner through that relationship.</>, <>It can&rsquo;t take part in any other relationship.</>),
     verify: "A, B, C",
     solution: (
-      <>
-        <p>A is the definition. B and C follow: without its owner it can&rsquo;t be named, and with two owners it would have two names.</p>
-        <p><strong>D</strong> is wrong. A room can be linked to bookings, for example.</p>
-        <p><strong>Check:</strong> total participation alone doesn&rsquo;t make an entity weak. An order must have a customer, and it still has a number of its own.</p>
-      </>
+      <Solve
+        idea={<>A <strong>weak entity</strong> can’t be identified by its own attributes. A room with the number 12 exists in many hotels. It needs the key of an <strong>owner</strong> as well: room 12 in the hotel Alpha. From that you can work out the rest.</>}
+        choices={[
+          <>That’s what “weak” means. A room number, for example, says nothing by itself, because every building has a room 12. It needs the key of its owner as well.</>,
+          <>Without an owner it would have no name. So it must take part in the identifying relationship: totally, a double line.</>,
+          <>With two owners it would have two names. So exactly one.</>,
+          <>Nothing stops a room from being linked to bookings, guests or cleaners as well.</>,
+        ]}
+        right="A, B, C"
+        check={<>Careful with the other direction. Total participation alone doesn’t make an entity weak. An order must have a customer, and it still has an order number of its own. So it’s strong.</>}
+      />
     ),
   },
   {
@@ -72,11 +107,20 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>Each order has at most one customer.</>, <>Each customer has at most two orders.</>, <>Every customer has an order.</>, <>The relationship is many-to-many.</>),
     verify: "B, D",
     solution: (
-      <>
-        <p><strong>A</strong> is broken by order 3, which has b and c. <strong>C</strong> is broken by d.</p>
-        <p>B holds: a has two and nobody has more. D can&rsquo;t be broken by any data.</p>
-        <p><strong>Check:</strong> &ldquo;not broken&rdquo; isn&rsquo;t &ldquo;true&rdquo;. Tomorrow, a may get a third order.</p>
-      </>
+      <Solve
+        idea={<>Data can <strong>break</strong> a rule, and then you know that the rule is false. Data can never prove a rule: it only says “nothing speaks against it so far”. So look for each rule whether some row breaks it.</>}
+        steps={[
+          { do: <>Write the links from both sides.</>, why: <><RowTable cols="order customers" rows="1 a | 2 a | 3 b,_c | 4 none" /><RowTable cols="customer orders" rows="a 1,_2 | b 3 | c 3 | d none" /></> },
+        ]}
+        choices={[
+          <>Look at order 3: it’s linked to b and to c. Two customers for one order break the rule.</>,
+          <>Customer a has two orders, and nobody has more. So this data doesn’t speak against the rule.</>,
+          <>No link mentions customer d. So there’s a customer without an order, and the rule is broken.</>,
+          <>Many-to-many allows any number on both sides. So there’s no data at all that could break it.</>,
+        ]}
+        right="B, D"
+        check={<>“Not broken” isn’t “true”. Tomorrow a may place a third order, and B falls. Whether a rule holds, only somebody who knows the business can say.</>}
+      />
     ),
   },
   {
@@ -84,10 +128,14 @@ export const ENTITY_PROBLEMS: Problem[] = [
     statement: <>A school offers 30 courses. Each has between 1 and 3 teachers, and each teacher teaches exactly 2 courses. What are the smallest and the largest possible number of teachers?</>,
     answer: String.raw`15,\ \ 45`, verify: "15, 45",
     solution: (
-      <>
-        <p>From the courses there are between 30 and 90 links. Each teacher uses exactly 2, so there are between 15 and 45 teachers.</p>
-        <p><strong>Check:</strong> 45 teachers with 2 links make 90, which is 3 for each course.</p>
-      </>
+      <Solve
+        idea={<>Count the links twice, once from each side. The two counts must agree. From the courses you get a range, and from the teachers a fixed number for each.</>}
+        steps={[
+          { do: <>From the courses: each has 1 to 3 links.</>, math: r`30 \cdot 1 = 30 \quad \text{to} \quad 30 \cdot 3 = 90` },
+          { do: <>Each teacher uses exactly 2 links. So divide.</>, math: r`\frac{30}{2} = 15, \qquad \frac{90}{2} = 45` },
+        ]}
+        check={<>45 teachers with 2 courses each make 90 links, and that’s 3 for each of the 30 courses. It works. With 46 teachers there would be 92 links, and some course would have a fourth teacher.</>}
+      />
     ),
   },
   {
@@ -97,11 +145,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>on the relationship</>, <>on Employee</>, <>on Department</>, <>nowhere: it needs an entity of its own</>),
     verify: "A, B",
     solution: (
-      <>
-        <p>It&rsquo;s a fact about the link. And since each employee has at most one link, a fact about the link is also a fact about the employee.</p>
-        <p><strong>C</strong> has only one value for the whole department, though its people joined on different days.</p>
-        <p><strong>Check:</strong> with many-to-many, B would fail too, and only the relationship is left.</p>
-      </>
+      <Solve
+        idea={<>The date says something about the <strong>pair</strong>: this person in this department. So it belongs on the relationship. But sometimes you can move it to one side without loss: to the side where each entity has <strong>at most one</strong> link. There, one link means one date.</>}
+        choices={[
+          <>The date says when <strong>this</strong> employee joined <strong>this</strong> department. It belongs to the pair, so the relationship is the natural place for it.</>,
+          <>Each employee has at most one department, so at most one joining date. It fits into one cell.</>,
+          <>A department has many employees, who joined on different days. One cell can’t hold all those dates.</>,
+          <>Not needed. The relationship itself can carry an attribute.</>,
+        ]}
+        right="A, B"
+        check={<>Now change the rule: an employee may work in several departments. Then B fails too, because one person has several dates. With many-to-many only the relationship is left.</>}
+      />
     ),
   },
   {
@@ -110,11 +164,15 @@ export const ENTITY_PROBLEMS: Problem[] = [
       largest and the smallest possible number of employees who manage nobody?</>,
     answer: String.raw`49,\ \ 49,\ \ 1`, verify: "49, 49, 1",
     solution: (
-      <>
-        <p>One link for each of the 49 who have a manager.</p>
-        <p>If the boss manages everyone, the other 49 manage nobody. If they form a chain, each managing the next, only the last one manages nobody.</p>
-        <p><strong>Check:</strong> it&rsquo;s a tree with 50 nodes, and these are its edges and its leaves.</p>
-      </>
+      <Solve
+        idea={<>The relationship links employees with employees. Everyone but the boss has one manager, and nobody is above themselves. So it’s a <strong>tree</strong>: the boss is the root, and the ones who manage nobody are the leaves.</>}
+        steps={[
+          { do: <>One link for everyone who has a manager.</>, math: r`50 - 1 = 49` },
+          { do: <>Most people without staff: the boss manages all the others directly.</>, math: r`49` },
+          { do: <>Fewest: a chain, in which each manages just the next. Only the last one manages nobody.</>, math: r`1` },
+        ]}
+        check={<>Could it be 0? Then everybody would manage somebody. Follow the chain downwards from any person: with 50 people you’d have to meet somebody twice, and that person would be above themselves. That’s forbidden.</>}
+      />
     ),
   },
   {
@@ -123,11 +181,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>a person who&rsquo;s both a student and a teacher</>, <>a person who&rsquo;s neither</>, <>a student who isn&rsquo;t a person</>, <>a teacher who isn&rsquo;t a student</>),
     verify: "A, D",
     solution: (
-      <>
-        <p>Overlapping allows A, and it doesn&rsquo;t demand it, so D is fine too.</p>
-        <p><strong>B</strong> is ruled out by total. <strong>C</strong> is never possible: each student <em>is</em> a person.</p>
-        <p><strong>Check:</strong> disjoint would rule out A, and partial would allow B.</p>
-      </>
+      <Solve
+        idea={<>A <strong>specialisation</strong> splits a general entity into special ones. Two separate questions. May someone be in several? <strong>Overlapping</strong> says yes, <strong>disjoint</strong> no. Must everyone be in at least one? <strong>Total</strong> says yes, <strong>partial</strong> no.</>}
+        choices={[
+          <>Overlapping means that one person may be in several of the special groups. So somebody who studies and teaches is allowed.</>,
+          <>Total forbids it: every person is at least one of the two.</>,
+          <>Never. Each student <strong>is</strong> a person. That’s what the triangle in the diagram means.</>,
+          <>Overlapping allows both roles, but it doesn’t demand them.</>,
+        ]}
+        right="A, D"
+        check={<>Go through the four combinations for “both” and “neither”. Overlapping and total: both yes, neither no. Disjoint and total: both no, neither no. Overlapping and partial: yes, yes. Disjoint and partial: no, yes.</>}
+      />
     ),
   },
   {
@@ -135,11 +199,14 @@ export const ENTITY_PROBLEMS: Problem[] = [
     statement: <>Among 200 people there are 150 students and 90 employees. If the specialisation is total, how many people are both? If it&rsquo;s partial, how many can be both at most?</>,
     answer: String.raw`40,\ \ 90`, verify: "40, 90",
     solution: (
-      <>
-        <p>Total: everyone is counted, so <code>150 + 90 − 200 = 40</code> are counted twice.</p>
-        <p>Partial: all 90 employees could be students, with 50 people who are neither.</p>
-        <p><strong>Check:</strong> then <code>150 + 90 − 90 = 150</code> people are in one or both, and 50 are left.</p>
-      </>
+      <Solve
+        idea={<>Add the students and the employees. Whoever is both has been counted twice. So the sum minus the number of people in at least one group gives the number in both. <strong>Total</strong> fixes that number: it’s everybody.</>}
+        steps={[
+          { do: <>Total: all 200 are in at least one group.</>, math: r`150 + 90 - 200 = 40` },
+          { do: <>Partial: the overlap can’t be larger than the smaller group. Let all employees be students.</>, math: r`90` },
+        ]}
+        check={<>In the second case <M>{r`150 + 90 - 90 = 150`}</M> people are in a group, and 50 are in none. That’s allowed, because it’s partial. In the first case: 110 only students, 50 only employees, 40 both. Together 200.</>}
+      />
     ),
   },
   {
@@ -158,11 +225,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     options: opts(<>Each visit has exactly one doctor and one patient.</>, <>A patient may have no visit.</>, <>A doctor sees at most one patient.</>, <>The same doctor and patient can meet in two visits.</>),
     verify: "A, B, D",
     solution: (
-      <>
-        <p>The 1s and the double lines give A. The single line at Patient gives B. D is fine because a visit has a number of its own, so two visits are two things.</p>
-        <p><strong>C</strong> confuses the sides. A doctor has N visits, and each may be for someone else.</p>
-        <p><strong>Check:</strong> if Visit were only a diamond between Doctor and Patient, D would fail.</p>
-      </>
+      <Solve
+        idea={<>Read each line of the diagram for itself. The label at the <strong>far end</strong> says how many partners one entity may have. A double line says that it must have at least one. And an entity with a key of its own is a thing, so two of them can look alike in everything else.</>}
+        choices={[
+          <>From Visit, both lines lead to a 1, and both are double. So exactly one doctor and one patient.</>,
+          <>The line at Patient is single, so a patient needn’t take part. A patient without a visit is allowed.</>,
+          <>A doctor can have N visits, and each may be with another patient.</>,
+          <>Each visit has a number. So visit 7 and visit 8 can have the same doctor and the same patient.</>,
+        ]}
+        right="A, B, D"
+        check={<>Compare with a plain diamond between Doctor and Patient. There a pair is linked or not, and “twice” can’t be drawn. That’s the reason to make Visit an entity.</>}
+      />
     ),
   },
   {
@@ -171,10 +244,15 @@ export const ENTITY_PROBLEMS: Problem[] = [
       buildings with 5 floors each and 12 rooms on each floor?</>,
     answer: String.raw`3,\ \ 240`, verify: "3, 240",
     solution: (
-      <>
-        <p>Floor is weak, with building and floor number as its key. Room is weak as well, and it borrows both: building, floor, room number. And <code>4 × 5 × 12 = 240</code>.</p>
-        <p><strong>Check:</strong> a weak entity can own another weak entity. The key gets one attribute longer at every step.</p>
-      </>
+      <Solve
+        idea={<>A weak entity is named by its owner’s key plus its own number. If the owner is weak itself, you need the owner’s <strong>whole</strong> key, which already contains another key. So it grows step by step.</>}
+        steps={[
+          { do: <>Building: one attribute. Floor: building and floor number.</>, math: r`1, \qquad 1 + 1 = 2` },
+          { do: <>Room: the floor’s two and its own number.</>, math: r`2 + 1 = 3` },
+          { do: <>Multiply buildings, floors and rooms.</>, math: r`4 \cdot 5 \cdot 12 = 240` },
+        ]}
+        check={<>Say it as an address: “building B, floor 3, room 7”. Leave out one part, and several rooms fit. So all three are needed.</>}
+      />
     ),
   },
   {
@@ -184,10 +262,16 @@ export const ENTITY_PROBLEMS: Problem[] = [
     answer: "90", verify: "90",
     technique: "count from both sides and take the smaller",
     solution: (
-      <>
-        <p>From the students: at most <code>30 × 4 = 120</code>. From the courses: at most <code>6 × 15 = 90</code>. So at most 90, and it can be reached with 3 courses for each student.</p>
-        <p><strong>Check:</strong> the number of pairs, <code>30 × 6 = 180</code>, isn&rsquo;t the limit here.</p>
-      </>
+      <Solve
+        idea={<>Each enrolment is a link, and it uses up something on both sides: one of the student’s 4 choices and one of the course’s 15 places. So there are two limits, and the smaller one counts. But then check that it can really be reached.</>}
+        steps={[
+          { do: <>From the side of the students: each takes at most 4 courses.</>, math: r`30 \cdot 4 = 120` },
+          { do: <>From the side of the courses: each has at most 15 places.</>, math: r`6 \cdot 15 = 90` },
+          { do: <>Both limits must hold, so the smaller one decides.</>, math: r`90` },
+          { do: <>Can it be reached? Spread them evenly: 3 courses for each student. That’s allowed, and the places are full.</>, math: r`\frac{90}{30} = 3 \le 4` },
+        ]}
+        check={<>There’s a third limit, the number of pairs: <M>{r`30 \cdot 6 = 180`}</M>. It isn’t the smallest here. It would matter if a course had more places than there are students.</>}
+      />
     ),
   },
   {
@@ -198,10 +282,14 @@ export const ENTITY_PROBLEMS: Problem[] = [
     answer: String.raw`360,\ \ 1296`, verify: "360, 1296",
     technique: "links from a total one-sided relationship are a function",
     solution: (
-      <>
-        <p><code>6 × 5 × 4 × 3 = 360</code> and <code>6 × 6 × 6 × 6 = 1296</code>.</p>
-        <p><strong>Check:</strong> &ldquo;exactly one B for each A&rdquo; is what a function is. One-to-one makes it a function that never repeats a value.</p>
-      </>
+      <Solve
+        idea={<>Go through the four entities of A one after the other, and count the choices for each. Then multiply. If each B may be used only once, there’s one choice fewer each time. That’s a one-to-one relationship.</>}
+        steps={[
+          { do: <>If each B may be used only once, there’s one choice fewer each time.</>, math: r`6 \cdot 5 \cdot 4 \cdot 3 = 360` },
+          { do: <>No limit on B: always 6 choices.</>, math: r`6 \cdot 6 \cdot 6 \cdot 6 = 1296` },
+        ]}
+        check={<>“Exactly one B for each A” is what a <strong>function</strong> is, so the second number counts all functions from 4 things to 6. The first counts those that never use a value twice. That must be fewer.</>}
+      />
     ),
   },
   {
@@ -212,11 +300,15 @@ export const ENTITY_PROBLEMS: Problem[] = [
     answer: String.raw`200,\ \ 100`, verify: "200, 100",
     technique: "fix one entity and see which binary relationship is left",
     solution: (
-      <>
-        <p>There are <code>10 × 20 = 200</code> pairs of drug and patient, with one doctor each at most.</p>
-        <p>With both rules, for a fixed patient each drug has at most one doctor and each doctor at most one drug. That&rsquo;s one-to-one, so at most 5 links. And <code>20 × 5 = 100</code>.</p>
-        <p><strong>Check:</strong> or count pairs of doctor and patient: <code>5 × 20 = 100</code>, the smaller of the two limits.</p>
-      </>
+      <Solve
+        idea={<>A <strong>ternary</strong> link joins three things: a doctor, a drug and a patient. A rule like “for each drug and patient at most one doctor” means: every pair (drug, patient) appears in at most one link. So count the pairs.</>}
+        steps={[
+          { do: <>With the first rule: one link at most for each pair of drug and patient.</>, math: r`10 \cdot 20 = 200` },
+          { do: <>With both rules, take one patient. Each drug has at most one doctor, and each doctor at most one drug. That’s one-to-one between 10 drugs and 5 doctors.</>, math: r`\text{at most } 5 \text{ links for each patient}` },
+          { do: <>Multiply by the number of patients.</>, math: r`20 \cdot 5 = 100` },
+        ]}
+        check={<>The second rule alone gives a limit of its own: the pairs of doctor and patient, <M>{r`5 \cdot 20 = 100`}</M>. So the answer is the smaller of the two limits, 200 and 100. And it can be reached: give the five doctors of each patient five different drugs.</>}
+      />
     ),
   },
   {
@@ -227,11 +319,17 @@ export const ENTITY_PROBLEMS: Problem[] = [
     verify: "A, B",
     technique: "the symbols count links, and they never compare values",
     solution: (
-      <>
-        <p>A compares two values. B says that every link of one relationship must also be in another. Neither is a count.</p>
-        <p>C is <code>(3, 8)</code> beside Project. D is a disjoint specialisation.</p>
-        <p><strong>Check:</strong> rules like A and B are written next to the diagram, and later into the database or the program.</p>
-      </>
+      <Solve
+        idea={<>A diagram can only say <strong>how many</strong>: at most, at least, both or not both. It can’t compare two values, and it can’t say that one link depends on another one. So ask of each rule: is it a count?</>}
+        choices={[
+          <>The rule compares two salaries. The lines and numbers of a diagram can only say <strong>how many</strong> partners somebody has.</>,
+          <>It ties two relationships together: every link of “sits the final” must also be a link of “is enrolled in”. The labels can’t say that.</>,
+          <>That’s a count, and the diagram has a place for it: write <code>(3, 8)</code> at the line beside Project.</>,
+          <>Donor and recipient as a <strong>disjoint</strong> specialisation of Person.</>,
+        ]}
+        right="A, B"
+        check={<>Rules like A and B are written as a sentence next to the diagram. Later they become a check in the database or in the program. If you forget them there, nobody enforces them.</>}
+      />
     ),
   },
 ];

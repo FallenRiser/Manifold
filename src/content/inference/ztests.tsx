@@ -1,4 +1,5 @@
-import { M, MathBlock } from "@/components/Math";
+import { Solve } from "@/components/Solve";
+import { M } from "@/components/Math";
 import type { Problem } from "@/components/Practice";
 
 // Practice set for statistical-inference/z-tests, to the standard in docs/math-pedagogy-plan.md §5. Every
@@ -8,6 +9,8 @@ import type { Problem } from "@/components/Practice";
 // Conventions, as the page states them: z = (estimate − claimed value)/SE, with the SE worked out as the claim
 // implies; one proportion: SE = √(p₀(1 − p₀)/n); one mean with σ known: SE = σ/√n; two proportions: the pooled
 // p̂ = (k₁ + k₂)/(n₁ + n₂) and SE = √(p̂(1 − p̂)(1/n₁ + 1/n₂)). Two-sided p = 2Φ(−|z|); 1.96 is the two-sided 5% point.
+
+const r = String.raw;
 
 export const ZTEST_PROBLEMS: Problem[] = [
   // ---- band 1 · Apply -----------------------------------------------------------------
@@ -21,14 +24,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`z = 2.425;\ \ p = 0.0153`,
     verify: "2.425, 0.0153",
     solution: (
-      <>
-        <MathBlock>{String.raw`z = \frac{0.9 - 0.85}{\sqrt{0.85 \times 0.15/300}} = \frac{0.05}{0.020616} = 2.425, \qquad p = 2\Phi(-2.425) = 0.0153.`}</MathBlock>
-        <p>The claim is rejected at 0.05.</p>
-        <p>
-          <strong>Check:</strong> the rule of thumb holds comfortably, <M>{String.raw`n(1-p_0) = 45 \ge 10`}</M>, so the
-          normal approximation should be close to the exact test.
-        </p>
-      </>
+      <Solve
+        idea={<>The one-proportion test: how far is the measured share from the claimed one, in standard errors? Use the standard error <strong>under the claim</strong>, because the test asks what would happen if the claim were true.</>}
+        steps={[
+          { do: <>First the share of right answers.</>, math: r`\frac{270}{300} = 0.9` },
+          { do: <>The standard error under the claim.</>, math: r`\sqrt{\frac{0.85 \cdot 0.15}{300}} \approx 0.020616` },
+          { do: <>See how many standard errors 0.9 lies above the claim.</>, math: r`z = \frac{0.9 - 0.85}{0.020616} \approx 2.425` },
+          { do: <>Both directions count, so take the area below <M>{r`-2.4254`}</M> twice.</>, math: r`p = 2\Phi(-2.4254) \approx 0.0153` },
+        ]}
+        check={<>2.4 is beyond 1.96, so <M>{r`p`}</M> must be below 0.05. In counts: you’d expect 255 right with a standard deviation of 6.18, and you saw 270, which is <M>{r`\tfrac{15}{6.18} = 2.43`}</M> of them more.</>}
+      />
     ),
   },
   {
@@ -41,14 +46,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`z = 3.004;\ \ p = 0.0027`,
     verify: "3.004, 0.0027",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \hat p = \frac{210}{400} = 0.525, \qquad \text{SE} = \sqrt{0.525 \times 0.475 \times \left(\tfrac{1}{200} + \tfrac{1}{200}\right)} = 0.049937, \\ z = \frac{0.60 - 0.45}{0.049937} = 3.004, \qquad p = 2\Phi(-3.004) = 0.0027. \end{gathered}`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the unpooled standard error,{" "}
-          <M>{String.raw`\sqrt{0.6 \times 0.4/200 + 0.45 \times 0.55/200} = 0.04937`}</M>, gives{" "}
-          <M>{String.raw`z = 3.04`}</M>: with equal arms the two barely differ.
-        </p>
-      </>
+      <Solve
+        idea={<>Two groups, two shares. The claim says that both have the <strong>same</strong> rate, so estimate that one rate from all cases together. That’s the pooled rate, and it goes into the standard error of the difference.</>}
+        steps={[
+          { do: <>The two shares, and the pooled rate.</>, math: r`\frac{90}{200} = 0.45, \qquad \frac{120}{200} = 0.60, \qquad \frac{210}{400} = 0.525` },
+          { do: <>The standard error of the difference.</>, math: r`\sqrt{0.525 \cdot 0.475 \cdot \left(\frac{1}{200} + \frac{1}{200}\right)} \approx 0.049937` },
+          { do: <>Divide the difference of the shares by its standard error.</>, math: r`z = \frac{0.60 - 0.45}{0.049937} \approx 3.004` },
+          { do: <>Both directions count, so double the tail.</>, math: r`p = 2\Phi(-3.004) \approx 0.0027` },
+        ]}
+        check={<>With separate rates for the two groups the standard error is <M>{r`\sqrt{0.0012 + 0.0012375} \approx 0.04937`}</M>, and <M>{r`z \approx 3.04`}</M>. Nearly the same. With equal group sizes it hardly matters which one you use.</>}
+      />
     ),
   },
   {
@@ -61,12 +68,15 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`z = 2;\ \ p = 0.0455`,
     verify: "2, 0.0455",
     solution: (
-      <>
-        <MathBlock>{String.raw`z = \frac{10.3 - 10}{1.2/\sqrt{64}} = \frac{0.3}{0.15} = 2, \qquad p = 2\Phi(-2) = 0.0455.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> <M>{String.raw`|z| = 2`}</M> is just past 1.96, so p is just under 0.05.
-        </p>
-      </>
+      <Solve
+        idea={<>The standard deviation is known, so the mean of 64 cases has the standard error <M>{r`\tfrac{\sigma}{\sqrt{64}}`}</M>. How many of those is the measured mean away from the claimed one?</>}
+        steps={[
+          { do: <>The standard error is the known spread divided by the root of 64.</>, math: r`\frac{1.2}{\sqrt{64}} = \frac{1.2}{8} = 0.15` },
+          { do: <>See how many standard errors 10.3 lies above 10.</>, math: r`z = \frac{10.3 - 10}{0.15} = 2` },
+          { do: <>Both directions count, so double the tail.</>, math: r`p = 2\Phi(-2) \approx 0.0455` },
+        ]}
+        check={<>2 is just beyond 1.96, so <M>{r`p`}</M> is just below 0.05. A single case at 10.3 would mean nothing: that’s only a quarter of a standard deviation away. It’s the average of 64 that makes it stand out.</>}
+      />
     ),
   },
   {
@@ -80,14 +90,14 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`64;\ \ 334`,
     verify: "64, 334",
     solution: (
-      <>
-        <p>The binding side is the smaller of <M>{String.raw`p_0`}</M> and <M>{String.raw`1 - p_0`}</M>:</p>
-        <MathBlock>{String.raw`n \ge \frac{10}{0.15707} = 63.7 \to 64, \qquad n \ge \frac{10}{0.03} = 333.3 \to 334.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> the closer the claim is to 1, the more cases the approximation needs. A claim of 97%
-          needs over five times as many as a claim of 84%.
-        </p>
-      </>
+      <Solve
+        idea={<>The <M>{r`z`}</M>-test replaces the binomial by a bell curve. That’s fine only if the bell isn’t squeezed against the edge: at least 10 expected right <strong>and</strong> at least 10 expected wrong. The smaller of the two decides.</>}
+        steps={[
+          { do: <>For 0.84293 the wrong ones are rarer.</>, math: r`n \ge \frac{10}{0.15707} \approx 63.7 \quad\Rightarrow\quad 64` },
+          { do: <>For 0.97 only 3% are wrong. At least 10 wrong ones are needed.</>, math: r`n \ge \frac{10}{0.03} \approx 333.3 \quad\Rightarrow\quad 334` },
+        ]}
+        check={<>Check the other side for 64 cases: about 54 expected right, plenty. The closer the claim is to 1, the more cases you need, because errors get rare. With fewer, use the exact test.</>}
+      />
     ),
   },
   {
@@ -100,12 +110,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`0.0204;\ \ z = -2.94;\ \ p = 0.0033`,
     verify: "0.0204, -2.94, 0.0033",
     solution: (
-      <>
-        <MathBlock>{String.raw`\text{SE} = \frac{0.04}{1.96} = 0.0204, \qquad z = \frac{0.74 - 0.80}{0.0204} = -2.94, \qquad p = 2\Phi(-2.94) = 0.0033.`}</MathBlock>
-        <p>
-          <strong>Check:</strong> 0.80 lies outside the 95% interval, so its p-value must be below 0.05.
-        </p>
-      </>
+      <Solve
+        idea={<>An interval contains the standard error: its half-width is 1.96 of them. Get it back, and you can test any claim.</>}
+        steps={[
+          { do: <>The centre and the half-width.</>, math: r`\frac{0.70 + 0.78}{2} = 0.74, \qquad 0.78 - 0.74 = 0.04` },
+          { do: <>The half-width is 1.96 standard errors. So divide by 1.96.</>, math: r`\frac{0.04}{1.96} \approx 0.0204` },
+          { do: <>See how many standard errors the claim 0.80 is away from the centre.</>, math: r`z = \frac{0.74 - 0.80}{0.020408} = -2.94` },
+          { do: <>Both directions count, so double the tail.</>, math: r`p = 2\Phi(-2.94) \approx 0.0033` },
+        ]}
+        check={<>0.80 lies outside the 95% interval, so its <M>{r`p`}</M>-value had to be below 0.05. If a claim lies exactly at the edge of the interval, its <M>{r`p`}</M>-value is exactly 0.05.</>}
+      />
     ),
   },
 
@@ -121,17 +135,15 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`2.121,\ 0.0339;\ \ 3.128,\ 0.0018`,
     verify: "2.121, 0.0339, 3.128, 0.0018",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \frac{0.92 - 0.80}{\sqrt{0.8 \times 0.2/50}} = \frac{0.12}{0.05657} = 2.121,\ \ p = 0.0339, \\ \frac{0.12}{\sqrt{0.92 \times 0.08/50}} = \frac{0.12}{0.03837} = 3.128,\ \ p = 0.0018. \end{gathered}`}</MathBlock>
-        <p>
-          The first is close to the exact 0.0370. The second is twenty times smaller, because a score near the edge has a
-          small <M>{String.raw`\hat p(1-\hat p)`}</M>, and so a small standard error, exactly where the evidence is
-          thinnest.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell&rsquo;s table prints the same two p-values on this row.
-        </p>
-      </>
+      <Solve
+        idea={<>Two versions of the standard error: with the <strong>claimed</strong> rate, or with the <strong>measured</strong> one. The test asks “what if the claim were true?”, so the first is right. Near the edge the second goes badly wrong, because a high score has a small <M>{r`\hat p(1 - \hat p)`}</M>.</>}
+        steps={[
+          { do: <>First the share of right answers.</>, math: r`\frac{46}{50} = 0.92` },
+          { do: <>The usual way: work out the standard error with the claim, 0.8.</>, math: r`\sqrt{\frac{0.8 \cdot 0.2}{50}} \approx 0.05657, \qquad z = \frac{0.12}{0.05657} \approx 2.121, \qquad p \approx 0.0339` },
+          { do: <>The other way uses the measured 0.92. The standard error gets smaller, and <M>{r`z`}</M> gets larger.</>, math: r`\sqrt{\frac{0.92 \cdot 0.08}{50}} \approx 0.03837, \qquad z = \frac{0.12}{0.03837} \approx 3.128, \qquad p \approx 0.0018` },
+        ]}
+        check={<>The exact test says 0.0370. The first version is close, the second is twenty times too small. It makes weak evidence look strong, just where there’s least of it: at a score close to 1 on few cases.</>}
+      />
     ),
   },
   {
@@ -146,17 +158,15 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`2.462;\ \ 2.540`,
     verify: "2.462, 2.540",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \hat p = 0.88,\ \ \text{SE}_{\text{pooled}} = \sqrt{0.88 \times 0.12 \times 0.04} = 0.06499,\ \ z = \frac{0.16}{0.06499} = 2.462, \\ \text{SE}_{\text{unpooled}} = \sqrt{0.0032 + 0.000768} = 0.06299,\ \ z = \frac{0.16}{0.06299} = 2.540. \end{gathered}`}</MathBlock>
-        <p>
-          The pooled version uses what the claim implies: if the two rates are equal, both arms estimate one rate, 0.88.
-          The unpooled version lets B&rsquo;s near-perfect 0.96 shrink its own variance.
-        </p>
-        <p>
-          <strong>Check:</strong> both reject at 0.05; the unpooled one is a little more eager, as it usually is when one
-          arm is near an edge.
-        </p>
-      </>
+      <Solve
+        idea={<>Two ways to get the standard error of a difference. <strong>Pooled</strong>: the claim says that both rates are equal, so use one common rate. <strong>Unpooled</strong>: each arm uses its own. The numerator is the same, so only the bottom changes.</>}
+        steps={[
+          { do: <>The two shares and the pooled rate.</>, math: r`\frac{40}{50} = 0.80, \qquad \frac{48}{50} = 0.96, \qquad \frac{88}{100} = 0.88` },
+          { do: <>Pooled: both models share the common rate 0.88.</>, math: r`\sqrt{0.88 \cdot 0.12 \cdot \left(\frac{1}{50} + \frac{1}{50}\right)} \approx 0.06499, \qquad z = \frac{0.16}{0.06499} \approx 2.462` },
+          { do: <>Unpooled: each model brings its own variance.</>, math: r`\sqrt{\frac{0.80 \cdot 0.20}{50} + \frac{0.96 \cdot 0.04}{50}} = \sqrt{0.0032 + 0.000768} \approx 0.06299, \qquad z = \frac{0.16}{0.06299} \approx 2.540` },
+        ]}
+        check={<>Both are beyond 1.96, so both reject. The unpooled one is a bit more eager, because the near-perfect 0.96 brings almost no variance of its own. For a <strong>test</strong>, take the pooled one. For an <strong>interval</strong>, the unpooled one.</>}
+      />
     ),
   },
   {
@@ -169,14 +179,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`z = -2.667;\ \ p = 0.0077`,
     verify: "-2.667, 0.0077",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \mathbb E[K] = 360, \qquad \text{sd}(K) = \sqrt{400 \times 0.9 \times 0.1} = 6, \\ z = \frac{344 - 360}{6} = -2.667, \qquad p = 0.0077. \end{gathered}`}</MathBlock>
-        <p>The model is overconfident: it is right 86% of the time while claiming 90%.</p>
-        <p>
-          <strong>Check:</strong> with every confidence equal, this is the one-proportion test of{" "}
-          <M>{String.raw`p_0 = 0.9`}</M> on 344 of 400.
-        </p>
-      </>
+      <Solve
+        idea={<><strong>Calibrated</strong> means: when the model says 90%, it’s right in 90% of cases. If that were true, the number right among 400 would be binomial with 0.9. So compare what you saw with what it promised.</>}
+        steps={[
+          { do: <>If the model keeps its promise, you’d expect this many right:</>, math: r`400 \cdot 0.9 = 360` },
+          { do: <>The standard deviation of the count.</>, math: r`\sqrt{400 \cdot 0.9 \cdot 0.1} = \sqrt{36} = 6` },
+          { do: <>See how many standard deviations 344 lies below that.</>, math: r`z = \frac{344 - 360}{6} \approx -2.667` },
+          { do: <>Both directions count, so double the tail.</>, math: r`p = 2\Phi(-2.6667) \approx 0.0077` },
+        ]}
+        check={<>The model is right in <M>{r`\tfrac{344}{400} = 86\%`}</M> of cases and says 90%. So it’s overconfident, and with 400 cases that’s more than bad luck. Many neural networks do this.</>}
+      />
     ),
   },
   {
@@ -189,17 +201,14 @@ export const ZTEST_PROBLEMS: Problem[] = [
     answer: String.raw`0.0221`,
     verify: "0.0221",
     solution: (
-      <>
-        <MathBlock>{String.raw`1.96 \times \sqrt{0.85 \times 0.15 \times \frac{2}{2000}} = 1.96 \times 0.011292 = 0.0221.`}</MathBlock>
-        <p>
-          A gap of 2.2 points or more. The challenger&rsquo;s real lead is 1.36 points, so even when an experiment of
-          this size sees exactly the true gap, it cannot call it.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell measured 23% power at 2,000 per arm; the test succeeds only when chance
-          widens the observed gap past 2.2 points.
-        </p>
-      </>
+      <Solve
+        idea={<>The test calls a difference significant when it’s more than 1.96 standard errors. So work out the standard error for these two arms, and multiply.</>}
+        steps={[
+          { do: <>For the difference of two shares, both arms bring their variance.</>, math: r`\sqrt{0.85 \cdot 0.15 \cdot \frac{2}{2000}} = \sqrt{0.0001275} \approx 0.011292` },
+          { do: <>The test calls it significant from 1.96 standard errors on.</>, math: r`1.96 \cdot 0.011292 \approx 0.0221` },
+        ]}
+        check={<>So differences below 2.2 points can’t be told from chance with 2,000 cases in each arm. If the challenger is really 1.4 points better, the experiment only succeeds when luck makes the lead look larger than it is.</>}
+      />
     ),
   },
 
@@ -219,16 +228,14 @@ export const ZTEST_PROBLEMS: Problem[] = [
     verify: "0.01262, 0.01010",
     technique: "variances of independent estimates add; for a fixed total, equal arms make 1/n₁ + 1/n₂ smallest",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \sqrt{0.1275 \times 0.00125} = 0.01262, \qquad \sqrt{0.1275 \times 0.0008} = 0.01010, \\ \frac{1}{n_1} + \frac{1}{N - n_1} = \frac{N}{n_1(N - n_1)},\ \text{smallest when } n_1 = N/2. \end{gathered}`}</MathBlock>
-        <p>
-          The lopsided split has a standard error 25% larger, so it needs a gap 25% larger to reach significance.
-        </p>
-        <p>
-          <strong>Check:</strong> to match the 1:4 split&rsquo;s precision with equal arms needs only{" "}
-          <M>{String.raw`2/0.00125 = 1{,}600`}</M> per arm, 3,200 in all.
-        </p>
-      </>
+      <Solve
+        idea={<>The standard error of the difference contains <M>{r`\tfrac{1}{n_1} + \tfrac{1}{n_2}`}</M>. With a fixed total that sum is smallest when both arms are <strong>equally large</strong>. The small arm of a lopsided split dominates the noise.</>}
+        steps={[
+          { do: <>First with 1,000 and 4,000 cases. The small arm decides nearly everything.</>, math: r`\frac{1}{1000} + \frac{1}{4000} = 0.00125, \qquad \sqrt{0.1275 \cdot 0.00125} \approx 0.01262` },
+          { do: <>Now with 2,500 in each arm. The sum of the fractions is smaller, and so is the standard error.</>, math: r`\frac{2}{2500} = 0.0008, \qquad \sqrt{0.1275 \cdot 0.0008} \approx 0.01010` },
+        ]}
+        check={<>Why equal? <M>{r`\tfrac{1}{n_1} + \tfrac{1}{N - n_1} = \tfrac{N}{n_1(N - n_1)}`}</M>, and a product of two numbers with a fixed sum is largest when they’re equal. The lopsided split wastes a lot: equal arms with <M>{r`\tfrac{2}{0.00125} = 1600`}</M> each, 3,200 in all, would do the same job.</>}
+      />
     ),
   },
   {
@@ -247,16 +254,15 @@ export const ZTEST_PROBLEMS: Problem[] = [
     verify: "0.7071, 0.0975",
     technique: "the statistic at the end contains the statistic at the half: write one as a sum of independent pieces",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} Z_{\text{full}} = \frac{Z_1 + Z_2}{\sqrt 2}, \qquad \operatorname{Cov}(Z_1, Z_{\text{full}}) = \frac{\operatorname{Var}(Z_1)}{\sqrt 2} = \frac{1}{\sqrt 2} = 0.7071, \\ 1 - 0.95^2 = 0.0975. \end{gathered}`}</MathBlock>
-        <p>
-          The true chance lies between 0.05 and 0.0975, because the two looks share half their data: it is about 0.083.
-          Each extra look adds less than the one before, but never nothing.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell&rsquo;s row for two looks measures 0.08.
-        </p>
-      </>
+      <Solve
+        idea={<>The final statistic is made of two halves: <M>{r`Z_{\text{full}} = \tfrac{Z_1 + Z_2}{\sqrt2}`}</M>. The first look sees only <M>{r`Z_1`}</M>. So the two looks share half of their data, and that gives the correlation. If they were independent, you’d have two separate chances for a false alarm.</>}
+        steps={[
+          { do: <>The covariance of the first look with the final one.</>, math: r`\operatorname{Cov}\left(Z_1, \frac{Z_1 + Z_2}{\sqrt2}\right) = \frac{\operatorname{Var}(Z_1)}{\sqrt2} = \frac{1}{\sqrt2} \approx 0.7071` },
+          { do: <>Both have the variance 1, so that’s also the correlation.</> },
+          { do: <>If the two looks were independent, both would have to stay quiet:</>, math: r`1 - 0.95^2 = 0.0975` },
+        ]}
+        check={<>The truth lies between 0.05 (completely the same) and 0.0975 (independent). The page’s cell measures about 0.08. So even a single extra look raises the false alarms by more than half. If you want to peek, plan for it.</>}
+      />
     ),
   },
   {
@@ -275,17 +281,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     verify: "2.565, 0.0103",
     technique: "a count is a bar of width 1/n: measure to the bar's near edge, half a step closer",
     solution: (
-      <>
-        <MathBlock>{String.raw`z = \frac{0.15 - 0.025}{0.048734} = 2.565, \qquad p = 2\Phi(-2.565) = 0.0103.`}</MathBlock>
-        <p>
-          Without the correction <M>{String.raw`z = 3.078`}</M> and <M>{String.raw`p = 0.0021`}</M>, fifteen times too
-          small. The correction cuts the error to a factor of three, but with{" "}
-          <M>{String.raw`n(1-p_0) = 1`}</M> no normal curve fits this count: use the exact test.
-        </p>
-        <p>
-          <strong>Check:</strong> the cell prints 0.0103 in the corrected column of the same row.
-        </p>
-      </>
+      <Solve
+        idea={<>The count moves in whole steps, so the share moves in steps of <M>{r`\tfrac1n`}</M>. The <strong>continuity correction</strong> takes half a step off the distance before dividing. It’s the same half step as with the bars of the binomial.</>}
+        steps={[
+          { do: <>The share, and the distance to the claim.</>, math: r`\frac{16}{20} = 0.80, \qquad 0.95 - 0.80 = 0.15` },
+          { do: <>Half a step is <M>{r`\frac{1}{2n}`}</M>. Take it away from the distance.</>, math: r`\frac{1}{2 \cdot 20} = 0.025, \qquad 0.15 - 0.025 = 0.125` },
+          { do: <>The standard error under the claim.</>, math: r`\sqrt{\frac{0.95 \cdot 0.05}{20}} \approx 0.048734` },
+          { do: <>The statistic and the <M>{r`p`}</M>-value.</>, math: r`z = \frac{0.125}{0.048734} \approx 2.565, \qquad p = 2\Phi(-2.565) \approx 0.0103` },
+        ]}
+        check={<>The exact value is 0.0318. Without the correction it would be 0.0021, fifteen times too small. With it, it’s still three times too small. The reason: only <M>{r`20 \cdot 0.05 = 1`}</M> error is expected, and no bell curve fits that. Use the exact test here.</>}
+      />
     ),
   },
   {
@@ -304,18 +309,16 @@ export const ZTEST_PROBLEMS: Problem[] = [
     verify: "-0.634, 62.25, 76.95",
     technique: "a sum of independent Bernoullis has variance Σp(1 − p), never more than n p̄(1 − p̄)",
     solution: (
-      <>
-        <MathBlock>{String.raw`\begin{gathered} \operatorname{Var}(K) = 200 \times 0.24 + 300 \times 0.0475 = 48 + 14.25 = 62.25, \\ z = \frac{400 - 405}{\sqrt{62.25}} = -0.634, \qquad 500 \times 0.81 \times 0.19 = 76.95. \end{gathered}`}</MathBlock>
-        <p>
-          The pretend-binomial variance is 24% too large, and it would make every z too small. Mixing confident and
-          unsure cases gives less spread than one middling rate, because{" "}
-          <M>{String.raw`c(1-c)`}</M> is concave.
-        </p>
-        <p>
-          <strong>Check:</strong> the difference, 76.95 − 62.25 = 14.70, is <M>n</M> times the variance of the
-          confidences: <M>{String.raw`500 \times 0.4 \times 0.6 \times 0.35^2 = 14.70`}</M>.
-        </p>
-      </>
+      <Solve
+        idea={<>Different cases have different confidences. If the model is calibrated, each case is its own coin with its own chance <M>{r`c`}</M>, and the variances <M>{r`c(1 - c)`}</M> add up. Using one average confidence for all would be wrong: it gives too much variance.</>}
+        steps={[
+          { do: <>The expected number right.</>, math: r`200 \cdot 0.6 + 300 \cdot 0.95 = 120 + 285 = 405` },
+          { do: <>Each case has the variance <M>{r`p(1 - p)`}</M>, so 0.24 or 0.0475. Add up all 500.</>, math: r`200 \cdot 0.24 + 300 \cdot 0.0475 = 48 + 14.25 = 62.25` },
+          { do: <>Divide the distance from the expected 405 by the root of the variance.</>, math: r`z = \frac{400 - 405}{\sqrt{62.25}} = \frac{-5}{7.8899} \approx -0.634` },
+          { do: <>The wrong way, with the average confidence <M>{r`\tfrac{405}{500} = 0.81`}</M>.</>, math: r`500 \cdot 0.81 \cdot 0.19 = 76.95` },
+        ]}
+        check={<><M>{r`-0.63`}</M> is far from 1.96, so nothing speaks against calibration. The wrong variance is 24% too large. Why? Very confident cases hardly vary at all, and one middling rate for everybody hides that.</>}
+      />
     ),
   },
 ];
