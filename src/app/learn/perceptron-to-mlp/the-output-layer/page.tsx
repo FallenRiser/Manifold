@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -212,6 +213,8 @@ loss   = bce_with_logits(logits, y_multi)  # sigmoid applied inside, per output`
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Outputs that keep a promise (activations)", href: "/learn/activation-functions/outputs-that-keep-a-promise" }]} />
 
         <PrevNext
           prev={{ href: "/learn/perceptron-to-mlp/shapes", label: "Shapes, and how to keep them straight" }}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Early stopping — Manifold",
@@ -94,6 +95,8 @@ export default function EarlyStoppingPage() {
             why the curve is often flatter there than you would expect.
           </li>
         </ul>
+
+        <Backlinks label="On the same subject" items={[{ label: "Early stopping (networks)", href: "/learn/nn-regularisation/early-stopping" }]} />
 
         <PrevNext
           prev={{ href: "/learn/model-selection/regularization-as-capacity", label: "Regularisation as capacity control" }}

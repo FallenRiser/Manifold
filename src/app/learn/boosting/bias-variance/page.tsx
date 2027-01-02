@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
@@ -123,6 +124,8 @@ export default function BiasVariancePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "The bias–variance profile (trees)", href: "/learn/decision-trees/bias-and-variance-of-trees" }]} />
 
         <PrevNext
           prev={{ href: "/learn/boosting/functional-gradient", label: "Boosting as functional gradient descent" }}

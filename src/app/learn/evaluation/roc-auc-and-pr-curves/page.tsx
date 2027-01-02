@@ -4,6 +4,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-metrics)";
 
@@ -131,6 +132,8 @@ export default function RocPrPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Thresholds & the confusion matrix (logistic regression)", href: "/learn/logistic-regression/thresholds-and-the-confusion-matrix" }, { label: "The confusion matrix (evaluation)", href: "/learn/evaluation/the-confusion-matrix" }]} />
 
         <PrevNext
           prev={{ href: "/learn/evaluation/precision-recall-and-f1", label: "Precision, recall & F1" }}

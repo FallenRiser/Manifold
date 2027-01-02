@@ -198,7 +198,7 @@ export default function DesigningPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-output-layer", label: "The output layer is a different question" }}
+          prev={{ href: "/learn/activation-functions/outputs-that-keep-a-promise", label: "Outputs that keep a promise" }}
           next={{ href: "/learn/activation-functions/the-activation-playbook", label: "The activation playbook" }}
         />
       </div>

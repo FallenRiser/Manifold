@@ -1,5 +1,6 @@
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "When to use a random forest — Manifold",
@@ -98,6 +99,8 @@ export default function WhenToUsePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "When to use a single tree (trees)", href: "/learn/decision-trees/when-to-use-a-tree" }, { label: "When to use boosting (and when not) (boosting)", href: "/learn/boosting/when-to-use" }]} />
 
         <PrevNext
           prev={{ href: "/learn/random-forests/importance-for-correlated-features", label: "Importance for correlated features" }}

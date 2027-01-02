@@ -179,7 +179,7 @@ export function SearchPalette() {
                     }}
                   >
                     <span style={{ width: 7, height: 7, borderRadius: 99, background: r.accent, flexShrink: 0, transform: "translateY(-1px)" }} />
-                    <span style={{ fontSize: 14, color: "var(--ink)", flex: "0 1 auto" }}>{r.title}</span>
+                    <span style={{ fontSize: 14, color: "var(--ink)", flex: "0 1 auto" }}>{r.title}{r.hit && <span style={{ display: "block", fontSize: 12, color: "var(--muted)" }}>{r.hit}</span>}</span>
                     <span style={{ fontSize: 11.5, color: "var(--faint)", marginLeft: "auto", whiteSpace: "nowrap", flexShrink: 0 }}>
                       {r.track} · {r.chapter}
                     </span>

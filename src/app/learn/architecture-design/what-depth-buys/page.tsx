@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
@@ -11,6 +12,8 @@ export const metadata = {
 };
 
 const CORAL = "var(--c-neural)";
+
+const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
 
 export default function WhatDepthBuysPage() {
   return (
@@ -172,12 +175,7 @@ export default function WhatDepthBuysPage() {
 
         <Proof color={CORAL} title="the exponential separation theorem, informally">
           <p>
-            There exist families of functions that a depth-<M>{String.raw`D`}</M> network of
-            width <M>{String.raw`W`}</M> can represent, but a depth-1 network would need width{" "}
-            <M>{String.raw`\Omega(2^W)`}</M> to represent. The canonical example is the parity
-            function on <M>{String.raw`n`}</M> bits: a depth-<M>{String.raw`n`}</M> network of
-            width 2 computes it, but a depth-1 network needs <M>{String.raw`2^n`}</M> hidden
-            units.
+            There are functions that a network with <M>{String.raw`D`}</M> narrow layers can represent, while a single layer would need about <M>{String.raw`2^D`}</M> units. The simplest one is a zigzag: each layer of two units folds the line once more, so <M>{String.raw`D`}</M> layers make{" "} <M>{String.raw`2^D`}</M> pieces, and a single layer adds one piece per unit. You can fold it yourself on{" "} <Link href="/learn/architecture-design/counting-the-pieces" style={link}>Counting the pieces</Link>.
           </p>
           <p>
             This does not mean that every function benefits from depth. It means there is a{" "}

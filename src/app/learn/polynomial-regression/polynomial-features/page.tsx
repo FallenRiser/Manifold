@@ -1,6 +1,7 @@
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Polynomial regression — Manifold",
@@ -61,6 +62,8 @@ export default function PolynomialFeaturesPage() {
             blow-up is why polynomial regression is mostly used for a <em>few</em> features, and why the next
             chapters reach for smarter bases (and regularisation) to stay in control.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Polynomial & interaction terms (linear regression)", href: "/learn/linear-regression/polynomial-and-interaction-terms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/polynomial-regression", label: "Why straight lines fail" }}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Similarity & distance — Manifold",
@@ -74,9 +75,11 @@ export default function SimilarityAndDistancePage() {
           each contributes fairly. We give this its own page later in the track.
         </p>
 
+        <Backlinks label="On the same subject" items={[{ label: "Similarity & distance (k-NN)", href: "/learn/k-nearest-neighbors/similarity-and-distance" }]} />
+
         <PrevNext
           prev={{ href: "/learn/k-means/the-unsupervised-landscape", label: "The unsupervised landscape" }}
-          next={{ href: "/learn/k-means/distance-metrics-in-depth", label: "Distance metrics in depth" }}
+          next={{ href: "/learn/k-means/every-distance-has-its-centre", label: "Every distance has its own centre" }}
         />
       </div>
     </article>

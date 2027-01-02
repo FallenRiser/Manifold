@@ -1,5 +1,6 @@
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 
 export const metadata = {
@@ -116,6 +117,8 @@ export default function BiasVariancePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Why averaging works (forests)", href: "/learn/random-forests/why-averaging-works" }, { label: "Bias, variance & why it isn't bagging (boosting)", href: "/learn/boosting/bias-variance" }]} />
 
         <PrevNext
           prev={{ href: "/learn/decision-trees/why-greedy", label: "Why greedy?" }}

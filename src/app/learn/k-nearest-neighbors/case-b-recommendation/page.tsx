@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Case B: recommendation & collaborative filtering — Manifold",
@@ -102,6 +103,8 @@ export default function CaseBRecommendationPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Recommendations (graphs)", href: "/learn/networks-on-graphs/recommendations" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/case-a-digit-recognition", label: "Case A: handwritten digit recognition" }}

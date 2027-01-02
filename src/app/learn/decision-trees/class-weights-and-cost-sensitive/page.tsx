@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
@@ -121,6 +122,8 @@ clf.fit(X_train, y_train)`}
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Class imbalance & class weights (logistic regression)", href: "/learn/logistic-regression/class-imbalance-and-class-weights" }, { label: "Imbalanced & weighted forests (forests)", href: "/learn/random-forests/imbalanced-forests" }]} />
 
         <PrevNext
           prev={{ href: "/learn/decision-trees/oblique-and-multivariate-trees", label: "Oblique & multivariate trees" }}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 
@@ -112,6 +113,8 @@ y_pred = (rf.predict_proba(X_test)[:, 1] >= t).astype(int)`}
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Class imbalance & class weights (logistic regression)", href: "/learn/logistic-regression/class-imbalance-and-class-weights" }, { label: "Class weights & cost-sensitive trees (trees)", href: "/learn/decision-trees/class-weights-and-cost-sensitive" }]} />
 
         <PrevNext
           prev={{ href: "/learn/random-forests/extra-trees", label: "Extremely randomised trees" }}

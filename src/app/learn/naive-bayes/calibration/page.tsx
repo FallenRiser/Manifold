@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { NB_SETUP } from "@/lib/runtimeSetup";
@@ -220,6 +221,8 @@ for name, model in [("GaussianNB", nb), ("LogReg   ", lr)]:
           the first and reliably fails the second. Trust its <em>choice</em>; recalibrate before you trust
           its <em>number</em>.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Probabilities & calibration (trees)", href: "/learn/decision-trees/probabilities-and-calibration" }]} />
 
         <PrevNext
           prev={{ href: "/learn/naive-bayes/naive-bayes-for-text", label: "Naive Bayes for text" }}

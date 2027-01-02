@@ -59,35 +59,32 @@ export default function CompositionAndHierarchyPage() {
         <h2>The exponential separation</h2>
         <p>
           Not all functions benefit equally from this hierarchy. Some functions have a natural
-          compositional structure that a deep network can exploit; others do not. The theoretical
-          computer science literature provides sharp examples of the separation.
+          compositional structure that a deep network can exploit; others do not. The clearest example is one you&rsquo;ve already drawn.
         </p>
 
-        <Callout color={CORAL} title={<>The parity function</>}>
-          Consider the parity of <M>{String.raw`n`}</M> binary inputs: the output is 1 if the sum
-          of the inputs is odd, 0 otherwise. A depth-<M>{String.raw`n`}</M> network of width 2 can
-          compute this by XOR-ing inputs one at a time — each layer combines one new input with the
-          running parity. A depth-1 network, however, needs{" "}
-          <M>{String.raw`2^n`}</M> hidden units to represent parity, because every possible input
-          combination must be handled independently. The depth-<M>{String.raw`n`}</M> network
-          uses <M>{String.raw`O(n)`}</M> parameters; the depth-1 network
-          uses <M>{String.raw`O(2^n)`}</M>. That is an exponential gap.
+        <Callout color={CORAL} title={<>The zigzag</>}>
+          On <Link href="/learn/architecture-design/counting-the-pieces" style={link}>Counting the pieces</Link>, one layer of two units folded the line. Feed the
+          result into the same two units again, and every piece is folded once more. After{" "}
+          <M>{String.raw`n`}</M> layers the zigzag has <M>{String.raw`2^n`}</M> pieces, made with{" "}
+          <M>{String.raw`2n`}</M> units. A single layer adds one piece per unit, so it needs{" "}
+          <M>{String.raw`2^n - 1`}</M> of them. For 20 layers that&rsquo;s 40 units against more than a million.
         </Callout>
 
         <p>
-          Parity is a toy example, but the pattern it illustrates is general. Any target function
-          that can be decomposed as a nested sequence of simple operations — where later operations
-          depend on earlier ones — is a candidate for exponential depth efficiency. The XOR cascade
-          makes this concrete: define{" "}
-          <M>{String.raw`g_1 = x_1 \oplus x_2`}</M>,{" "}
-          <M>{String.raw`g_2 = g_1 \oplus x_3`}</M>,{" "}
-          <M>{String.raw`g_3 = g_2 \oplus x_4`}</M>, and so on. Each step depends on the
-          previous step&rsquo;s output, so a deep network that computes one step per layer is
-          natural. A wide network that tries to compute the whole thing in one shot must
-          enumerate all <M>{String.raw`2^n`}</M> input patterns.
+          Why does this work so well? Because the target is made by doing <em>the same simple thing again and
+          again to the last result</em>. Each layer does one step. A single wide layer never sees a last
+          result. It has to draw the finished picture, corner by corner:
         </p>
 
-        <MathBlock>{String.raw`\underbrace{x_1 \oplus x_2}_{\text{layer 1}} \;\to\; \underbrace{(\cdot) \oplus x_3}_{\text{layer 2}} \;\to\; \underbrace{(\cdot) \oplus x_4}_{\text{layer 3}} \;\to\; \cdots`}</MathBlock>
+        <MathBlock>{String.raw`x \;\to\; \underbrace{\text{fold}(x)}_{\text{layer 1}} \;\to\; \underbrace{\text{fold}(\cdot)}_{\text{layer 2}} \;\to\; \underbrace{\text{fold}(\cdot)}_{\text{layer 3}} \;\to\; \cdots`}</MathBlock>
+
+        <p>
+          And be careful with examples that only <em>look</em> like this. &ldquo;Is the number of ones among{" "}
+          <M>{String.raw`n`}</M> bits odd?&rdquo; can be answered step by step too, and you&rsquo;ll often read that a
+          single layer would need <M>{String.raw`2^n`}</M> units for it. But there&rsquo;s a short cut: add the bits
+          up, and draw a zigzag with <M>{String.raw`n`}</M> pieces in the sum. So <M>{String.raw`n`}</M> units in
+          one layer are enough. Step by step is one way to compute something, not always the only good one.
+        </p>
 
         <h2>Where the hierarchy exists</h2>
         <p>
@@ -156,9 +153,7 @@ export default function CompositionAndHierarchyPage() {
             space of representable functions. It says nothing about how many parameters are
             needed (it may be exponentially many), whether gradient descent can find them (it may
             not converge), or how well the result generalises from finite training data (it may
-            memorise everything). A depth-1 network that needs{" "}
-            <M>{String.raw`2^{100}`}</M> hidden units to represent parity on 100 bits is
-            technically a universal approximator. It is also useless.
+            memorise everything). A depth-1 network that needs{" "} <M>{String.raw`2^{100}`}</M> hidden units to draw a zigzag that 100 small layers draw with 200 is technically a universal approximator. It is also useless.
           </p>
           <p>
             Depth is about <em>efficiency</em> and <em>trainability</em>, not about what is
@@ -190,9 +185,7 @@ export default function CompositionAndHierarchyPage() {
         <Callout color={CORAL} title={<>Depth is earned, not assumed</>}>
           Modern deep-learning success stories (ResNets, transformers, U-Nets) all operate on
           problems with rich hierarchical structure. The depth is earned by the data, not imposed
-          by fashion. A 50-layer ResNet on ImageNet exploits 50 levels of visual abstraction. A
-          50-layer MLP on a tabular credit-scoring dataset does not exploit 50 levels of anything —
-          it just makes optimisation harder. Match the architecture to the structure of the problem.
+          by fashion. A 50-layer ResNet on photographs has edges, textures, parts and objects to build, one from the other. A 50-layer MLP on a table of credit scores has nothing of the kind — it just makes optimisation harder. Match the architecture to the structure of the problem.
         </Callout>
 
         <h2>What happens when you add depth anyway</h2>
@@ -232,20 +225,14 @@ export default function CompositionAndHierarchyPage() {
                 previous layer produced.</>,
             },
             {
-              q: <>The parity function on <M>{String.raw`n`}</M> bits can be computed by a depth-<M>{String.raw`n`}</M>{" "}
-                network of width 2 but requires <M>{String.raw`2^n`}</M> hidden units at depth 1.
-                What property of parity creates this exponential gap?</>,
+              q: <>A zigzag with <M>{String.raw`2^n`}</M> pieces takes <M>{String.raw`n`}</M> layers of two units, or a single layer of{" "} <M>{String.raw`2^n - 1`}</M>. What makes the difference?</>,
               options: [
-                "Parity is non-differentiable, so shallow networks cannot approximate it",
-                "Parity has a sequential compositional structure (each XOR depends on the previous one) that depth exploits directly",
-                "Parity requires more precision than shallow networks can achieve",
+                "The zigzag has corners, so a single layer cannot draw it",
+                "Each layer folds everything the layers before it have drawn, so the pieces double instead of growing by one",
+                "The deep network has more weights",
               ],
               answer: 1,
-              explain: <>Parity decomposes naturally as a chain of XOR operations, each depending on
-                the result of the previous one. A deep network computes one XOR per layer, using{" "}
-                <M>{String.raw`O(n)`}</M> parameters total. A depth-1 network has no way to
-                chain operations and must enumerate all <M>{String.raw`2^n`}</M> input patterns
-                independently.</>,
+              explain: <>The deep network has far <em>fewer</em> weights. Its layers work on the last result, and folding a folded line doubles its pieces. A single layer only ever sees the input, so each of its units adds one corner. It can draw the zigzag, but only corner by corner.</>,
             },
             {
               q: <>On a tabular dataset with 50 already-meaningful features (age, income, etc.),

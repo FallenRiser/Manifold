@@ -48,6 +48,22 @@ export const TRACK_SHAPES: Record<string, Shape> = {
   "architecture-design": net([8, 6, 4, 3, 2, 1]),
   "initialisation-and-normalisation": (t, _i, a) => { const u = t * 6 - 3; return [t, 0.12 + 0.76 * bell(u) * (0.35 + Math.abs(a) * 1.3)]; },
   // a layer with units dropped out
+  // a line of text that is still being written: words of different length, and at the end the choice of the next one
+  "large-language-models": (_t, i) => { if (i < 62) { const row = Math.floor(i / 16), k = i % 16, last = row === 3; const x = 0.05 + (k + Math.floor((k + row) / 4) * 0.9) * (last ? 0.043 : 0.048); return [x, 0.16 + row * 0.225, last ? 1.15 : 0.7]; } const j = i - 62, lane = j < 9 ? 0 : j < 14 ? 1 : j < 18 ? 2 : 3, at = j - [0, 9, 14, 18][lane]; return [0.79 + at * 0.026, 0.3 + lane * 0.16, lane === 0 ? 1.7 : 1]; },
+  // an hourglass on its side: wide, narrow, wide
+  autoencoders: (_t, i) => { const c = i % 14, r = Math.floor(i / 14), w = 0.09 + Math.abs(c - 6.5) / 6.5 * 0.33, narrow = Math.abs(c - 6.5) < 1.6; return [0.06 + c * 0.0677, 0.5 + (r - 2.5) * (w / 2.6), narrow ? 1.7 : 0.6 + Math.abs(c - 6.5) * 0.07]; },
+  // two swarms that chase each other round a ring
+  gans: (_t, i) => { const one = i < 42, k = i % 42, a = (k / 42) * Math.PI * 1.55 + (one ? 0 : Math.PI), r = 0.36 + ((k * 7) % 5) * 0.018; return [0.5 + (r * Math.cos(a)) / 1.35, 0.5 + r * Math.sin(a), 0.5 + (k / 42) * (one ? 1.6 : 1.1)]; },
+  // an envelope with a wax seal
+  "worked-on-my-desk-capstone": (_t, i) => { const L = 0.1, R = 0.9, B = 0.17, T = 0.83; if (i < 52) { const p = (i / 52) * 4, s = Math.floor(p), u = p - s; return [[L + (R - L) * u, T, 0.7], [R, T - (T - B) * u, 0.7], [R - (R - L) * u, B, 0.7], [L, B + (T - B) * u, 0.7]][s] as [number, number, number]; } if (i < 74) { const u = (i - 52) / 21, x = L + (R - L) * u; return [x, T - (0.5 - Math.abs(u - 0.5)) * 2 * 0.37, 0.8]; } const a = ((i - 74) / 9) * 2 * Math.PI; return i === 83 ? [0.5, 0.42, 2.2] : [0.5 + 0.045 * Math.cos(a), 0.42 + 0.09 * Math.sin(a), 1.3]; },
+  // two circles of friends with a few bridges between them
+  "networks-on-graphs": (_t, i) => { const hubs = [[0.2, 0.62], [0.8, 0.4]], g = i % 2, k = Math.floor(i / 2); if (k < 8) { const a = (k / 8) * 2 * Math.PI + g * 0.4; return [hubs[g][0] + 0.135 * Math.cos(a), hubs[g][1] + 0.27 * Math.sin(a), 1.45]; } if (k < 32) { const spoke = (k - 8) % 8, s = (1 + Math.floor((k - 8) / 8)) / 4, a = (spoke / 8) * 2 * Math.PI + g * 0.4; return [hubs[g][0] + 0.135 * s * Math.cos(a), hubs[g][1] + 0.27 * s * Math.sin(a), 0.45]; } if (k === 32) return [hubs[g][0], hubs[g][1], 2]; const s = (i - 66) / 17; return [0.34 + s * 0.32, 0.6 - s * 0.18 + Math.sin(s * Math.PI) * 0.12, 0.5]; },
+  // three things of different size, each with a box drawn round it
+  "seeing-more": (_t, i) => { const box = i % 3, k = Math.floor(i / 3), [x, y, w, h] = [[0.06, 0.3, 0.2, 0.42], [0.36, 0.12, 0.3, 0.76], [0.76, 0.42, 0.17, 0.34]][box]; if (k >= 20) { const a = ((k - 20) / 8) * 2 * Math.PI; return [x + w / 2 + (w * 0.2) * Math.cos(a), y + h / 2 + (h * 0.24) * Math.sin(a), 1.5]; } const s = Math.floor(k / 5), u = (k % 5) / 5; return [[x + w * u, y, 0.65], [x + w, y + h * u, 0.65], [x + w * (1 - u), y + h, 0.65], [x, y + h * (1 - u), 0.65]][s] as [number, number, number]; },
+  // noise that calms down, from left to right, into a ring
+  diffusion: (_t, i) => { const s = Math.floor(i / 28), k = i % 28, a = (k / 28) * 2 * Math.PI, w = [0.21, 0.07, 0][s], u = Math.sin(i * 12.9898) * 43758.5453, v = Math.sin(i * 78.233) * 12543.123, f = (q: number) => (q - Math.floor(q)) * 2 - 1; return [0.17 + s * 0.33 + (0.29 * Math.cos(a)) / 2.7 + (w * f(u)) / 1.6, 0.5 + 0.29 * Math.sin(a) + w * 1.5 * f(v), [0.7, 0.9, 1.3][s]]; },
+  // two cogs that turn each other: the machine from the workshop
+  "deep-learning-in-practice": (_t, i) => { const big = i < 52, n = big ? 52 : 32, k = big ? i : i - 52, teeth = big ? 9 : 6, a = (k / n) * 2 * Math.PI, tooth = Math.sin(a * teeth + (big ? 0 : Math.PI * 0.9)) > 0, r = (big ? 0.36 : 0.225) * (tooth ? 1.18 : 0.9); return [(big ? 0.36 : 0.79) + (r * Math.cos(a)) / 1.55, 0.5 + (big ? 0 : 0.06) + r * Math.sin(a), tooth ? 1.35 : 0.8]; },
   "nn-regularisation": (_t, i) => { const [x, y, c, r] = grid(12, 7, i); return [x, y, (c * 5 + r * 3) % 4 === 0 ? 0.25 : 1]; },
   // a gridworld and the goal in its corner
   "markov-decision-processes": (_t, i) => { const [x, y, c, r] = grid(12, 7, i); return [x, y, c === 11 && r === 6 ? 2.1 : 0.8]; },
@@ -77,6 +93,16 @@ export const TRACK_SHAPES: Record<string, Shape> = {
   "math-foundations": (_t, i) => { const c = i % 12, r = Math.floor(i / 12); return [0.05 + c * 0.06 + r * 0.04, 0.08 + r * 0.115 + c * 0.013]; },
   // a sampling distribution, dot on dot, and its tails
   "statistical-inference": (() => { const H = [1, 2, 4, 7, 10, 12, 12, 10, 8, 6, 5, 3, 2, 2]; const cells = H.flatMap((n, c) => Array.from({ length: n }, (_, r) => [0.05 + c * 0.069, 0.08 + r * 0.073] as [number, number])); return (_: number, i: number) => cells[i % cells.length]; })(),
+  // words in lines on the left, the same words as points in clumps on the right
+  "text-as-numbers": (() => { const L = [3, 5, 2, 4, 0, 4, 2, 5, 3]; const text = [0, 1, 2, 3].flatMap((r) => { let x = 0.03; const out: [number, number, number][] = []; L.map((_, k) => L[(k + r * 3) % L.length]).slice(0, 3).forEach((n) => { for (let c = 0; c < n; c++) out.push([x + c * 0.034, 0.84 - r * 0.22, 0.8]); x += n * 0.034 + 0.035; }); return out; }); const at = [[0.62, 0.76], [0.9, 0.62], [0.7, 0.24]]; return (_: number, i: number, a: number, b: number) => (i < text.length ? text[i] : [at[i % 3][0] + a * 0.14, at[i % 3][1] + b * 0.26, 1.15] as [number, number, number]); })(),
+  // a picture of pixels, the window that lies on it, and the smaller map that it makes
+  "convolutional-networks": (_t, i) => { if (i < 63) { const c = i % 9, r = Math.floor(i / 9), on = c >= 3 && c <= 5 && r >= 2 && r <= 4, ring = Math.abs(Math.hypot(c - 4, r - 3) - 2.6) < 0.7; return [0.04 + c * 0.062, 0.1 + r * 0.133, on ? 1.75 : ring ? 1.15 : 0.45]; } const j = i - 63, c = j % 5, r = Math.floor(j / 5); return [0.73 + c * 0.058, 0.3 + r * 0.133, c === 1 && r === 1 ? 2.1 : 0.8]; },
+  // a row of words, and one of them looking back at the others: strongly at one, faintly at the rest
+  "attention-and-transformers": (_t, i) => { const W = 8, x = (k: number) => 0.06 + k * 0.126, S = [0.35, 0.3, 1.25, 0.3, 0.45, 0.3, 0.35]; if (i < W) return [x(i), 0.16, i === 7 || i === 2 ? 2.1 : 1.3]; const j = i - W, k = j % 7, u = (Math.floor(j / 7) + 1) / 12, a = x(7), b = x(k), h = 0.2 + 0.11 * (7 - k); return [a + (b - a) * u, 0.2 + Math.sin(u * Math.PI) * h, S[k]]; },
+  // the same cell again and again, and what is left of the lesson on its way back
+  "recurrent-networks": (_t, i) => { const k = i % 14, c = Math.floor(i / 14), x = 0.075 + c * 0.17, s = 0.42 + 0.17 * c; if (k > 11) return [x + 0.066 + (k - 11) * 0.0135, 0.5, s * 0.8]; const a = (k / 12) * 2 * Math.PI; return [x + Math.cos(a) * 0.052, 0.5 + Math.sin(a) * 0.3, s]; },
+  // a long valley from above, and a ball that rocks its way down to the middle
+  optimisation: (t, i) => { if (i % 3 === 2) { const u = i / 83; return [0.06 + 0.46 * u + 0, 0.5 + 0.38 * (1 - u) * Math.cos(u * 26), 1.25]; } const k = i % 3, a = t * 2 * Math.PI; return [0.52 + Math.cos(a) * (k ? 0.46 : 0.27), 0.5 + Math.sin(a) * (k ? 0.44 : 0.22), 0.5]; },
   // a path that starts anywhere and winds in to the point
   "start-here": (t) => ring(0.5, 0.5, 0.46 * (1 - t) + 0.02, t * 2.6),
   // a clock with three hours to go: sixty minutes round the edge, and two hands

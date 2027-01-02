@@ -216,6 +216,86 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 X_new = X_test[:3]
 `;
 
+// Text as numbers. Twelve one-line café reviews (the same as in lib/cafe.ts), and a made-up café language: thousands of
+// small sentences about who eats, drinks and carries what. Words used the same way ("hot" and "warm") have to end up close.
+export const CAFE_SETUP = `import re
+from collections import Counter
+import numpy as np
+
+reviews = [
+    "the coffee was good not bad",
+    "the coffee was bad not good",
+    "great cake and great coffee",
+    "cold soup and slow service",
+    "the soup was hot and the bread was fresh",
+    "the bread was old and the soup was cold",
+    "friendly service and fresh cake",
+    "the cake was dry",
+    "hot coffee and fast service",
+    "slow service the coffee was cold",
+    "warm tea friendly waiter",
+    "we waited an hour for cold tea",
+]
+liked = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+`;
+
+export const SMALL_WORLD_SETUP = `from collections import Counter
+import numpy as np
+
+_rng = np.random.default_rng(3)
+_people = ["cook", "waiter", "guest", "child"]
+_food = ["soup", "bread", "cake", "pie"]
+_drinks = ["coffee", "tea", "milk", "juice"]
+_one = lambda words: words[_rng.integers(len(words))]
+
+def _sentence():
+    kind = _rng.integers(6)
+    if kind == 0:
+        return f"the {_one(_people)} eats the {_one(_food)}"
+    if kind == 1:
+        return f"the {_one(_people)} drinks the {_one(_drinks)}"
+    if kind == 2:
+        return f"the {_one(_people)} bakes the {_one(_food[1:])} in the kitchen"
+    if kind == 3:
+        return f"the {_one(_people)} pours the {_one(_drinks)} into a cup"
+    if kind == 4:
+        return f"a {_one(['hot', 'warm'])} {_one(['coffee', 'tea', 'soup'])} on a cold day"
+    return f"a {_one(_people)} waits in the garden"
+
+sentences = [_sentence().split() for _ in range(3000)]
+`;
+
+// Optimisers: four landscapes with two weights. Each has a height, a slope and a place to start. The same as in lib/optim.ts.
+export const OPTIM_SETUP = `import numpy as np
+
+def bowl(w):
+    return (w[0] ** 2 + w[1] ** 2) / 2
+def bowl_slope(w):
+    return np.array([w[0], w[1]])
+
+def valley(w):
+    return (w[0] ** 2 + 25 * w[1] ** 2) / 2
+def valley_slope(w):
+    return np.array([w[0], 25 * w[1]])
+
+def plateau(w):
+    return 2 - 2 * np.exp(-(w[0] ** 2 + w[1] ** 2) / 2)
+def plateau_slope(w):
+    return 2 * np.exp(-(w[0] ** 2 + w[1] ** 2) / 2) * np.array([w[0], w[1]])
+
+def saddle(w):
+    return w[0] ** 4 / 4 - w[0] ** 2 / 2 + w[1] ** 2 / 2 + 0.25
+def saddle_slope(w):
+    return np.array([w[0] ** 3 - w[0], w[1]])
+
+landscapes = {
+    "bowl": (bowl, bowl_slope, np.array([-2.6, 1.6])),
+    "valley": (valley, valley_slope, np.array([-2.6, 1.0])),
+    "plateau": (plateau, plateau_slope, np.array([-2.6, 1.4])),
+    "saddle": (saddle, saddle_slope, np.array([-0.01, 1.8])),
+}
+`;
+
 // Architecture-design context — the "how much network" track. The same
 // make_moons(800, noise=0.25) problem the whole Neural-networks family uses,
 // plus a param counter and MLPClassifier. Sized so a page can fit ONE or TWO
@@ -3126,4 +3206,278 @@ def moveset():
     print("windup -   delay =   ACTIVE #   recovery .")
     for m in MOVES:
         print(timeline(m["name"]))
+`;
+
+// The small training engine of the deep learning tracks: numbers that remember how they were made, so the backward pass
+// runs by itself. The page recurrent-networks/a-small-engine shows it in full and explains it; later tracks add to it.
+export const ENGINE_SETUP = `import numpy as np
+
+class Tensor:
+    "numbers that remember how they were made"
+    made = 0
+    def __init__(self, value, sources=()):
+        self.value = np.asarray(value, dtype="float32")
+        self.sources = sources              # pairs: (an input, how to work out its share of the gradient)
+        self.grad = 0
+        Tensor.made += 1
+        self.number = Tensor.made           # an input always has a smaller number than its result
+
+    def __add__(a, b):
+        return Tensor(a.value + b.value, [(a, lambda g: g), (b, lambda g: g)])
+
+    def __mul__(a, b):
+        return Tensor(a.value * b.value, [(a, lambda g: g * b.value), (b, lambda g: g * a.value)])
+
+    def __matmul__(a, b):
+        return Tensor(a.value @ b.value, [(a, lambda g: g @ turn(b.value)), (b, lambda g: turn(a.value) @ g)])
+
+    def backward(self):
+        found, todo = {}, [self]
+        while todo:                         # collect everything this number was made from
+            t = todo.pop()
+            if t.number not in found:
+                found[t.number] = t
+                todo += [source for source, _ in t.sources]
+        self.grad = np.ones_like(self.value)
+        for number in sorted(found, reverse=True):          # the newest first
+            t = found[number]
+            for source, share in t.sources:
+                source.grad = source.grad + fit(share(t.grad), source.value.shape)
+
+def turn(m):
+    return np.swapaxes(m, -1, -2)
+
+def fit(g, shape):
+    "if one number was used for many places, it gets the sum of their gradients"
+    while g.ndim > len(shape):
+        g = g.sum(0)
+    for axis, size in enumerate(shape):
+        if size == 1 and g.shape[axis] > 1:
+            g = g.sum(axis, keepdims=True)
+    return g
+
+def tanh(x):
+    v = np.tanh(x.value)
+    return Tensor(v, [(x, lambda g: g * (1 - v ** 2))])
+
+def sigmoid(x):
+    v = 1 / (1 + np.exp(-x.value))
+    return Tensor(v, [(x, lambda g: g * v * (1 - v))])
+
+def rows(table, which):
+    "the rows of a table, one for each number in 'which'"
+    def share(g):
+        out = np.zeros_like(table.value)
+        np.add.at(out, which, g)
+        return out
+    return Tensor(table.value[which], [(table, share)])
+
+def softmax(z):
+    e = np.exp(z - z.max(-1, keepdims=True))
+    return e / e.sum(-1, keepdims=True)
+
+def loss(scores, answers):
+    "cross-entropy, averaged over the examples"
+    p, n = softmax(scores.value), np.arange(len(answers))
+    slope = p.copy()
+    slope[n, answers] -= 1
+    return Tensor(-np.log(p[n, answers]).mean(), [(scores, lambda g: g * slope / len(answers))])
+
+class Adam:
+    def __init__(self, weights, step_size):
+        self.weights, self.step_size, self.t = weights, step_size, 0
+        self.m = [0 for w in weights]
+        self.s = [0 for w in weights]
+
+    def step(self):
+        self.t += 1
+        length = np.sqrt(sum((w.grad ** 2).sum() for w in self.weights))
+        for i, w in enumerate(self.weights):
+            g = w.grad * min(1, 1 / length)                 # clipping: never longer than 1
+            self.m[i] = 0.9 * self.m[i] + 0.1 * g
+            self.s[i] = 0.999 * self.s[i] + 0.001 * g ** 2
+            m, s = self.m[i] / (1 - 0.9 ** self.t), self.s[i] / (1 - 0.999 ** self.t)
+            w.value = w.value - self.step_size * m / (np.sqrt(s) + 1e-8)
+            w.grad = 0
+`;
+
+// Sentences that keep a verb away from its subject, for the Recurrent networks and Attention tracks.
+export const SENTENCES_SETUP = `import numpy as np
+
+nouns = ["dog", "cat", "king", "bird", "child", "friend", "teacher", "sailor"]
+verbs = ["run", "sleep", "sing", "wait", "laugh", "fall"]
+places = ["near", "behind", "with", "under"]
+plural = {n: "children" if n == "child" else n + "s" for n in nouns}
+vocabulary = ["the"] + places + nouns + list(plural.values())
+number_of = {w: i for i, w in enumerate(vocabulary)}
+
+def sentence(rng, gap):
+    "a subject, then 'gap' other nouns, then it's the verb's turn. Answer: 1 if the subject is plural"
+    many = int(rng.integers(2))
+    noun = nouns[rng.integers(8)]
+    words = ["the", plural[noun] if many else noun]
+    for _ in range(gap):
+        noun = nouns[rng.integers(8)]
+        words += [places[rng.integers(4)], "the", plural[noun] if rng.integers(2) else noun]
+    return words, many
+
+def batch(rng, n, gap):
+    pairs = [sentence(rng, gap) for _ in range(n)]
+    return np.array([[number_of[w] for w in words] for words, _ in pairs]), np.array([many for _, many in pairs])
+`;
+export const ENGINE_SENTENCES_SETUP = `${ENGINE_SETUP}
+${SENTENCES_SETUP}`;
+
+// Numbers below 1,000 in English and French words, for the small translator of the Recurrent networks track.
+export const NUMBERS_SETUP = `import numpy as np
+
+units = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+tens = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+unites = "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf".split()
+dizaines = "- - vingt trente quarante cinquante soixante".split()
+
+def english(n):
+    "a number below 1,000 in English words"
+    if n >= 100:
+        return [units[n // 100], "hundred"] + (["and"] + english(n % 100) if n % 100 else [])
+    if n < 20:
+        return [units[n]]
+    return [tens[n // 10]] + ([units[n % 10]] if n % 10 else [])
+
+def french(n):
+    "the same number in French words, cut at spaces and hyphens"
+    if n >= 100:
+        k, rest = n // 100, n % 100
+        return ([unites[k]] if k > 1 else []) + (["cent"] + french(rest) if rest else ["cents" if k > 1 else "cent"])
+    if n < 20:
+        return unites[n].split("-")
+    t, u = n // 10, n % 10
+    if t in (7, 9):
+        return (["soixante"] if t == 7 else ["quatre", "vingt"]) + (["et"] if n == 71 else []) + unites[10 + u].split("-")
+    if t == 8:
+        return ["quatre", "vingt", unites[u]] if u else ["quatre", "vingts"]
+    return [dizaines[t]] + (["et", "un"] if u == 1 else [unites[u]] if u else [])
+`;
+export const ENGINE_NUMBERS_SETUP = `${ENGINE_SETUP}
+${NUMBERS_SETUP}`;
+
+// Five more operations for the small engine: what a transformer needs. The page attention-and-transformers/building-one
+// shows and explains them.
+export const ATTENTION_TOOLS_SETUP = `def relu(x):
+    return Tensor(np.maximum(0, x.value), [(x, lambda g: g * (x.value > 0))])
+
+def swap(x):
+    "exchange the last two directions: rows become columns"
+    return Tensor(turn(x.value), [(x, lambda g: turn(g))])
+
+def shares(scores):
+    "softmax along each row"
+    p = softmax(scores.value)
+    return Tensor(p, [(scores, lambda g: p * (g - (g * p).sum(-1, keepdims=True)))])
+
+def norm(x):
+    "each word on its own: mean 0, spread 1"
+    middle, spread = x.value.mean(-1, keepdims=True), x.value.std(-1, keepdims=True) + 1e-5
+    y = (x.value - middle) / spread
+    return Tensor(y, [(x, lambda g: (g - g.mean(-1, keepdims=True) - y * (g * y).mean(-1, keepdims=True)) / spread)])
+
+def flat(x):
+    "all words of all texts below each other"
+    return Tensor(x.value.reshape(-1, x.value.shape[-1]), [(x, lambda g: g.reshape(x.value.shape))])
+`;
+export const FORMER_SENTENCES_SETUP = `${ENGINE_SETUP}
+${ATTENTION_TOOLS_SETUP}
+${SENTENCES_SETUP}`;
+export const FORMER_NUMBERS_SETUP = `${ENGINE_SETUP}
+${ATTENTION_TOOLS_SETUP}
+${NUMBERS_SETUP}`;
+
+// Digits on a canvas and the operations a convolutional network needs, for the Images family.
+export const PIXEL_SETUP = `import numpy as np
+from sklearn.datasets import load_digits
+
+_data = load_digits()
+_order = np.random.default_rng(0).permutation(1797)
+pictures, labels = (_data.images / 16)[_order], _data.target[_order]
+train_x, train_y, test_x, test_y = pictures[:1200], labels[:1200], pictures[1200:], labels[1200:]
+
+def on_canvas(digits, rng, anywhere=True, side=16):
+    "each digit on an empty canvas, in the middle or anywhere"
+    out = np.zeros((len(digits), 1, side, side), "float32")
+    for i, digit in enumerate(digits):
+        top, left = rng.integers(0, side - 7, size=2) if anywhere else ((side - 8) // 2, (side - 8) // 2)
+        out[i, 0, top:top + 8, left:left + 8] = digit
+    return out
+`;
+export const CONV_TOOLS_SETUP = `def patches_of(pictures, k):
+    "every patch of k by k pixels, with a rim of zeros: (pictures, rows, columns, channels * k * k)"
+    n, c, h, w = pictures.shape
+    rim = k // 2
+    padded = np.pad(pictures, ((0, 0), (0, 0), (rim, rim), (rim, rim)))
+    patches = np.lib.stride_tricks.sliding_window_view(padded, (k, k), axis=(2, 3))
+    return patches.transpose(0, 2, 3, 1, 4, 5).reshape(n, h, w, c * k * k)
+
+def convolve(x, weights, k=3):
+    "weights: one row for each number of a patch, one column for each map that comes out"
+    n, c, h, w = x.value.shape
+    patches = patches_of(x.value, k)
+    maps = (patches @ weights.value).transpose(0, 3, 1, 2)
+
+    def to_weights(g):                                  # every place has a say about the same weights: add up
+        return patches.reshape(-1, c * k * k).T @ g.transpose(0, 2, 3, 1).reshape(-1, g.shape[1])
+
+    def to_pictures(g):                                 # every pixel was in up to k * k patches: add up
+        back = (g.transpose(0, 2, 3, 1) @ weights.value.T).reshape(n, h, w, c, k, k)
+        padded, rim = np.zeros((n, c, h + k - 1, w + k - 1), "float32"), k // 2
+        for i in range(k):
+            for j in range(k):
+                padded[:, :, i:i + h, j:j + w] += back[..., i, j].transpose(0, 3, 1, 2)
+        return padded[:, :, rim:rim + h, rim:rim + w]
+    return Tensor(maps, [(x, to_pictures), (weights, to_weights)])
+
+def relu(x):
+    return Tensor(np.maximum(0, x.value), [(x, lambda g: g * (x.value > 0))])
+
+def pool(x):
+    "the largest of every four pixels; only that one hears about the mistake"
+    n, c, h, w = x.value.shape
+    squares = x.value.reshape(n, c, h // 2, 2, w // 2, 2)
+    largest = squares.max(axis=(3, 5), keepdims=True)
+    winner = squares == largest
+    return Tensor(largest[:, :, :, 0, :, 0], [(x, lambda g: (winner * g[:, :, :, None, :, None]).reshape(x.value.shape))])
+
+def largest_of_map(x):
+    "one number for each map: its largest"
+    n, c, h, w = x.value.shape
+    flat = x.value.reshape(n, c, h * w)
+    where = flat.argmax(axis=2)
+    a, b = np.indices(where.shape)
+
+    def share(g):
+        out = np.zeros_like(flat)
+        out[a, b, where] = g
+        return out.reshape(x.value.shape)
+    return Tensor(flat[a, b, where], [(x, share)])
+`;
+export const CONV_ENGINE_SETUP = `${ENGINE_SETUP}
+${CONV_TOOLS_SETUP}
+${PIXEL_SETUP}`;
+export const ENGINE_PIXEL_SETUP = `${ENGINE_SETUP}
+${PIXEL_SETUP}`;
+// The same, with what the generative models need on top: sums, e to the power of something, and plain numbers in between.
+export const ENGINE_MAKER_SETUP = `${ENGINE_SETUP}
+${PIXEL_SETUP}
+def _with_numbers(plain):
+    return lambda a, b: plain(a, b if isinstance(b, Tensor) else Tensor(b))
+
+for _name in ("__add__", "__mul__", "__matmul__"):
+    setattr(Tensor, _name, _with_numbers(getattr(Tensor, _name)))
+
+def _sum(self):
+    return Tensor(self.value.sum(), [(self, lambda g: np.full_like(self.value, g))])
+Tensor.sum = _sum
+
+def exp(x):
+    v = np.exp(x.value)
+    return Tensor(v, [(x, lambda g: g * v)])
 `;

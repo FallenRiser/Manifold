@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -133,6 +134,8 @@ TD backup at state 6 (uses one sample):   -0.1`}</CodeOutput>
           experience. You have already built the machine; the next track unplugs it from the blueprint and runs it in
           the world.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "What if we don’t know the rules? (MDPs)", href: "/learn/markov-decision-processes/model-free-preview" }, { label: "Learning from experience", href: "/learn/learning" }]} />
 
         <PrevNext
           prev={{ href: "/learn/planning/planning-by-sampling", label: "Planning by sampling" }}

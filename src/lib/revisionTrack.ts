@@ -26,6 +26,7 @@ export const REV_TRACK: TrackChapter[] = [
       { title: "Databases", href: at("databases") },
       { title: "Machine learning", href: at("machine-learning") },
       { title: "Search, logic and uncertainty", href: at("search-and-logic") },
+      { title: "What books call it", href: at("names") },
     ],
   },
 ];

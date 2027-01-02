@@ -145,6 +145,8 @@ export default function HypothesisTestsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
+        <Backlinks label="On the same subject" items={[{ label: "The logic of a test (statistics)", href: "/learn/statistical-inference/the-logic-of-a-test" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/confidence-intervals", label: "Confidence intervals" }}
           next={{ href: "/learn/linear-regression/prediction-intervals", label: "Prediction intervals" }}

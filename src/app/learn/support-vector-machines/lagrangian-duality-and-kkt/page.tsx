@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -220,9 +222,9 @@ export default function DualityKktPage() {
           Support vector regression runs this identical argument with the tube constraints in
           place of the margin ones, ending up with two prices per point rather than one. If you
           have read that track&rsquo;s{" "}
-          <a href="/learn/support-vector-regression/the-dual-and-the-kernel-trick">
+          <Link href="/learn/support-vector-regression/the-dual-and-the-kernel-trick">
             dual and kernel trick
-          </a>{" "}
+          </Link>{" "}
           page, the shape of what happens next will already be familiar — the machinery is not
           specific to classification, or to either model.
         </Callout>
@@ -291,6 +293,8 @@ export default function DualityKktPage() {
           ]}
         />
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "Constrained optimisation & Lagrange multipliers (maths)", href: "/learn/math-foundations/lagrange-multipliers" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/the-primal-problem", label: "The primal problem" }}

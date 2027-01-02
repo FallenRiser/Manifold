@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -161,6 +162,8 @@ n= 40 total:  single-estimator max +0.344   double-estimator +0.000`}</CodeOutpu
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Double DQN (function approximation)", href: "/learn/function-approximation/double-dqn" }]} />
 
         <PrevNext
           prev={{ href: "/learn/learning/maximization-bias", label: "Maximisation bias" }}

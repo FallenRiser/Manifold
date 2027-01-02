@@ -72,8 +72,9 @@ export function Choose<T extends string | number>({ options, value, onChange, la
   );
 }
 
+const plainNum = (v: number) => String(v).replace("-", "\u2212");
 /** The ground of a plot, with numbers along the two edges. */
-export function Axes({ x, y, box, xs = [], ys = [], xName, yName, fx = String, fy = String }: {
+export function Axes({ x, y, box, xs = [], ys = [], xName, yName, fx = plainNum, fy = plainNum }: {
   x: (v: number) => number; y: (v: number) => number; box: { l: number; r: number; t: number; b: number };
   xs?: number[]; ys?: number[]; xName?: string; yName?: string; fx?: (v: number) => string; fy?: (v: number) => string;
 }) {

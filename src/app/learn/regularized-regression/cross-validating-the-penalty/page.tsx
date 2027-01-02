@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { LambdaCVLab } from "@/components/labs/LambdaCVLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
@@ -80,8 +81,10 @@ export default function CVPenaltyPage() {
         <h2>Nested CV in code</h2>
         <CodeBlock setup={REGRESSION_SETUP} labels={["Nested CV by hand", "LassoCV"]} fromScratch={codeScratch} withLibrary={codeLib} />
 
+        <Backlinks label="On the same subject" items={[{ label: "Nested cross-validation (model selection)", href: "/learn/model-selection/nested-cross-validation" }]} />
+
         <PrevNext
-          prev={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
+          prev={{ href: "/learn/regularized-regression/tuning-the-mix", label: "Tuning the mix" }}
           next={{ href: "/learn/regularized-regression/the-full-path-and-warm-starts", label: "The full path & warm starts" }}
         />
       </div>

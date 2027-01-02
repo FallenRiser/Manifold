@@ -28,8 +28,8 @@ export const EVAL_TRACK: TrackChapter[] = [
     title: "Measuring a regressor",
     tier: 2,
     pages: [
-      { title: "RMSE vs MAE: which error?", href: "/learn/evaluation/rmse-vs-mae" },
-      { title: "R² & adjusted R²", href: "/learn/evaluation/r-squared" },
+      { title: "The guess each error wants", href: "/learn/evaluation/the-guess-each-error-wants" },
+      { title: "Same mistakes, another R²", href: "/learn/evaluation/r-squared" },
       { title: "Metrics by hand", href: "/learn/evaluation/by-hand" },
     ],
   },
@@ -37,7 +37,7 @@ export const EVAL_TRACK: TrackChapter[] = [
     title: "Trusting the estimate",
     tier: 2,
     pages: [
-      { title: "One split isn't enough: cross-validation", href: "/learn/evaluation/cross-validation" },
+      { title: "How lucky was that split?", href: "/learn/evaluation/cross-validation" },
       { title: "The evaluation checklist", href: "/learn/evaluation/the-evaluation-checklist" },
     ],
   },

@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { ResidualBlock } from "@/components/figures/arch/ResidualBlock";
@@ -249,6 +250,8 @@ export default function SkipConnectionsPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Skip connections and layer norm (transformers)", href: "/learn/attention-and-transformers/skips-and-norms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/architecture-design/the-gradient-problem", label: "The gradient problem, revisited" }}

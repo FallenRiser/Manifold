@@ -170,6 +170,8 @@ export default function MulticollinearityPage() {
           ]}
         />
 
+        <Backlinks label="On the same subject" items={[{ label: "Ridge & multicollinearity (ridge and Lasso)", href: "/learn/regularized-regression/ridge-and-multicollinearity" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/normality-of-residuals", label: "Normality of residuals" }}
           next={{ href: "/learn/linear-regression/residual-vs-fitted", label: "Residual-vs-fitted" }}

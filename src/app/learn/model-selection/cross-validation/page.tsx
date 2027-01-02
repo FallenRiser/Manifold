@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { CrossValidationLab } from "@/components/labs/CrossValidationLab";
@@ -143,6 +144,8 @@ export default function CrossValidationPage() {
             track</Link> works a concrete example through.
           </li>
         </ul>
+
+        <Backlinks label="On the same subject" items={[{ label: "Cross-validation & bias–variance (linear regression)", href: "/learn/linear-regression/cross-validation-bias-variance" }, { label: "How lucky was that split? (evaluation)", href: "/learn/evaluation/cross-validation" }]} />
 
         <PrevNext
           prev={{ href: "/learn/model-selection/train-validation-test", label: "Train, validation, test" }}

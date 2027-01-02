@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -143,6 +144,8 @@ export default function EarlyStoppingPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Early stopping (networks)", href: "/learn/nn-regularisation/early-stopping" }, { label: "Early stopping (model selection)", href: "/learn/model-selection/early-stopping" }]} />
 
         <PrevNext
           prev={{ href: "/learn/boosting/tree-knobs", label: "Tree structure & the other knobs" }}

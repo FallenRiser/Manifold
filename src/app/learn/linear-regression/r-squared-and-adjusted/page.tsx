@@ -148,6 +148,8 @@ export default function RSquaredAndAdjustedPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
+        <Backlinks label="On the same subject" items={[{ label: "Same mistakes, another R² (evaluation)", href: "/learn/evaluation/r-squared" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/detecting-non-normality", label: "Detecting non-normality" }}
           next={{ href: "/learn/linear-regression/rmse-vs-mae", label: "RMSE vs MAE" }}

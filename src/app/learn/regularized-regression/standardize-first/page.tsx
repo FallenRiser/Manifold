@@ -16,7 +16,7 @@ export default function StandardizePage() {
         chips={["Regression", "Practitioner"]}
         title={<>Standardise first</>}
         intro={<>
-          This is the one step you can never skip with penalised regression. Plain OLS is immune to feature
+          This is the one step you can never skip with penalised regression, so it comes before you read a single coefficient. Plain OLS is immune to feature
         scale; the moment you add a penalty, scale changes the answer — so standardising is part of the model,
         not a nicety.
         </>}
@@ -27,15 +27,13 @@ export default function StandardizePage() {
         <p>
           Ordinary least squares is <strong>scale-equivariant</strong>: measure a feature in metres or
           millimetres and its coefficient just rescales to compensate — predictions are identical. The penalty
-          breaks that. Ridge and Lasso penalise the <em>size</em> of each coefficient, and a coefficient&rsquo;s size
+          breaks that. Ridge penalises the <em>size</em> of each coefficient (so does the Lasso, which you&rsquo;ll meet in the next chapter), and a coefficient&rsquo;s size
           depends on its feature&rsquo;s units. A feature measured in small units needs a large coefficient to have
           any effect, and that large coefficient gets punished harder — purely because of the units.
         </p>
         <p>
           So an unscaled penalised model effectively decides which features to shrink based on their{" "}
-          <strong>arbitrary units</strong>, not their importance. Income in dollars (coefficients ~0.00001)
-          would be barely penalised; the same income in thousands of dollars (coefficients ~0.01) would be
-          penalised a thousand times more. That&rsquo;s nonsense — and it silently corrupts the fit.
+          <strong>arbitrary units</strong>, not their importance. Take income in dollars, with a coefficient of 0.00001. Now write the same income in thousands of dollars: the coefficient becomes 0.01, a thousand times bigger. Ridge squares it, so the same fact now costs a <strong>million</strong> times more penalty. Nothing about the world changed, only the unit. That&rsquo;s nonsense — and it silently corrupts the fit.
         </p>
 
         <h2>The fix: standardise every feature</h2>
@@ -49,8 +47,7 @@ export default function StandardizePage() {
         <p>
           Now every feature has unit variance, so a unit of coefficient means the same thing everywhere and the
           penalty falls <strong>fairly</strong> — proportional to a feature&rsquo;s actual contribution, not its
-          units. With Lasso especially this is critical: which features get zeroed depends entirely on the
-          scaling.
+          units. It matters even more for the Lasso: there the scaling decides which features survive at all.
         </p>
 
         <Callout color="var(--c-regression)" title={<>Two details that trip people up</>}>
@@ -75,8 +72,8 @@ export default function StandardizePage() {
         <CodeBlock fromScratch={codeScratch} withLibrary={codeLib} />
 
         <PrevNext
-          prev={{ href: "/learn/regularized-regression/tuning-the-mix", label: "Tuning the mix" }}
-          next={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: "Cross-validating the penalty" }}
+          prev={{ href: "/learn/regularized-regression/ridge-by-hand", label: "Several features and ridge, by hand" }}
+          next={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: "The shrinkage effect & coefficient paths" }}
         />
       </div>
     </article>

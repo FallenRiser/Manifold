@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M } from "@/components/Math";
 import { Staircase } from "@/components/figures/fa/Staircase";
 import { WALK_STATES, WALK_MU, AGG_VS_TRUE } from "@/components/figures/fa/data";
@@ -141,6 +142,8 @@ after 1000 steps it would hold 1000 cells, each written exactly once.`}</CodeOut
           will have met by then. Teaching it before the deadly triad would mean handing you a box of patches with no
           explanation of what they patch.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Too many states to enumerate (MDPs)", href: "/learn/markov-decision-processes/large-state-spaces" }, { label: "The curse of dimensionality (planning)", href: "/learn/planning/the-curse-of-dimensionality" }]} />
 
         <PrevNext
           prev={{ href: "/learn/learning", label: "Learning" }}

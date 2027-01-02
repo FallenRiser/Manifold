@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Distance metrics for k-NN — Manifold",
@@ -146,6 +147,8 @@ export default function DistanceMetricsPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Every distance has its own centre (k-means)", href: "/learn/k-means/every-distance-has-its-centre" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/choosing-k-by-cross-validation", label: "Choosing k by cross-validation" }}

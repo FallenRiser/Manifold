@@ -148,7 +148,7 @@ export default function DerivativePage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/activation-functions/the-non-negotiable", label: "Non-linear, or nothing" }}
+          prev={{ href: "/learn/activation-functions/how-much-bend", label: "How much bend is enough?" }}
           next={{ href: "/learn/activation-functions/saturation", label: "Saturation" }}
         />
       </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "The kernel trick — Manifold",
@@ -106,6 +107,8 @@ export default function KernelTrickPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "The kernel trick (SVM)", href: "/learn/support-vector-machines/the-kernel-trick" }]} />
 
         <PrevNext
           prev={{ href: "/learn/kernel-ridge-regression", label: "Bending ridge regression" }}

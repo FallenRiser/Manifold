@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 
@@ -236,6 +237,8 @@ export default function SaddlesPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Flat places and saddles (optimisers)", href: "/learn/optimisation/flat-places" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/momentum-and-adaptive-methods", label: "Momentum & adaptive methods" }}

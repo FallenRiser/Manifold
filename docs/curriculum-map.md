@@ -145,7 +145,7 @@ honestly before gradients, and architecture not before activations.
    sigmoid net spans a 29,000,000× and a 65× gradient ratio on init scale alone; tanh drifts from
    0.1% to 30.1% saturated during training, 2% → 82% by layer).
 6. ⬜ **Regularisation — dropout, weight decay, early stopping**
-- *(Later/stretch: CNNs, sequence models, attention)*
+- *CNNs, sequence models, transformers, language models, generative models and graphs: planned page by page in [deep-learning-plan.md](deep-learning-plan.md) (2026-12-29)*
 
 #### 6.6a Activation functions — choosing & designing · Tier 1→2 · **BUILT 2026-08-30**
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BandShape } from "./BandShape";
+import { UsualNames } from "./UsualNames";
 import { fieldOf } from "@/lib/families";
 
 // Shared lesson-page primitives (PROJECT.md §10.5). Every lesson page uses these
@@ -32,6 +33,7 @@ export function LessonHeader({
         <h1 className="band-title">{title}</h1>
       </div>
       <p className="band-intro">{intro}</p>
+      <UsualNames />
     </div>
   );
 }

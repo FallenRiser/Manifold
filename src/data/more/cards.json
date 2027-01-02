@@ -1,0 +1,1 @@
+{"plain":{"difference":1.251e-07,"cards among each other":1.814},"with batch norm":{"difference":0.3201,"cards among each other":1.868},"with layer norm":{"difference":1.532e-07,"cards among each other":1.812},"uneven":{"averaged":0.2952,"weighted by size":1.802e-07}}

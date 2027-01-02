@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { ScalingLab } from "@/components/labs/ScalingLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { ScatterRow } from "@/components/figures/kmeans/Scatter";
 import { SCALING } from "@/components/figures/kmeans/data.generated";
@@ -97,6 +98,8 @@ export default function ScalingPage() {
             clusters are tidy, compact and perfectly reasonable; they are answering a question about
             units rather than about the data.</>}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Why feature scaling matters (k-NN)", href: "/learn/k-nearest-neighbors/why-feature-scaling-matters" }, { label: "Feature scaling (linear regression)", href: "/learn/linear-regression/feature-scaling" }, { label: "Scaling & transforms (data workflow)", href: "/learn/data-workflow/scaling-and-transforms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-means/cluster-stability", label: "Cluster stability" }}

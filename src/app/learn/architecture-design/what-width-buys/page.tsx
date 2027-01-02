@@ -243,7 +243,7 @@ export default function WhatWidthBuysPage() {
 
         <PrevNext
           prev={{ href: "/learn/architecture-design/the-capacity-intuition", label: "The capacity intuition" }}
-          next={{ href: "/learn/architecture-design/universal-approximation", label: "Universal approximation, honestly" }}
+          next={{ href: "/learn/architecture-design/counting-the-pieces", label: "Counting the pieces" }}
         />
       </div>
     </article>

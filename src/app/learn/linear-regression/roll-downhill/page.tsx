@@ -3,6 +3,7 @@ import { GradientDescentLab } from "@/components/labs/GradientDescentLab";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
@@ -162,6 +163,8 @@ print(f"intercept:            {model.intercept_[0]:.2f}")
         </p>
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Gradient descent (maths)", href: "/learn/math-foundations/gradient-descent" }, { label: "Optimisers", href: "/learn/optimisation" }]} />
 
         <PrevNext
           prev={{ href: "/learn/linear-regression/what-best-means", label: "What best means" }}

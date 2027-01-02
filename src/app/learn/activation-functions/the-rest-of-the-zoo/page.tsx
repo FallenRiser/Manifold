@@ -165,7 +165,7 @@ export default function ZooPage() {
 
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           The output-layer activations — softmax in particular — belong to a different question entirely, and get{" "}
-          <Link href="/learn/activation-functions/the-output-layer" style={link}>their own page</Link> two ahead.
+          <Link href="/learn/activation-functions/outputs-that-keep-a-promise" style={link}>their own page</Link> two ahead.
         </p>
 
         <PrevNext

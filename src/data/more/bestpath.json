@@ -1,0 +1,1 @@
+{"change":[[0.9,0.1,0.0],[0.06,0.82,0.12],[0.0,0.1,0.9]],"sensor":[[0.7,0.2,0.1],[0.25,0.5,0.25],[0.1,0.25,0.65]],"start":[0.6,0.4,0.0],"steps":40000,"right":{"the sensor alone":0.608,"each step, knowing all":0.769,"the best path":0.747},"impossible per 200":{"the sensor alone":27.36,"each step, knowing all":0.0,"the best path":0.0}}

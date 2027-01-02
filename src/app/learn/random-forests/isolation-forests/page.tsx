@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 
@@ -91,6 +92,10 @@ print("ROC-AUC vs known labels:", round(roc_auc_score(y_true, scores), 3))`}
           axis-aligned random cuts weaken in very high dimensions with many irrelevant features. As always,
           match the tool to the shape of &ldquo;weird&rdquo; you&rsquo;re hunting.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Case C: similarity search & anomaly detection (k-NN)", href: "/learn/k-nearest-neighbors/case-c-similarity-and-anomaly" }]} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Spotting the odd one out (autoencoders)", href: "/learn/autoencoders/the-odd-one-out" }]} />
 
         <PrevNext
           prev={{ href: "/learn/random-forests/proximities", label: "Proximities, outliers & missing data" }}

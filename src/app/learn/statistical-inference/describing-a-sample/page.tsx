@@ -474,7 +474,7 @@ export default function DescribingASamplePage() {
         <Backlinks
           label="Used by"
           items={[
-            { label: "RMSE vs MAE", href: "/learn/evaluation/rmse-vs-mae" },
+            { label: "RMSE vs MAE", href: "/learn/linear-regression/rmse-vs-mae" },
             { label: "Robust scaling and outliers", href: "/learn/data-workflow/preprocessing-is-modelling" },
             { label: "Asteroid-hazard capstone", href: "/learn/asteroid-hazard-capstone" },
           ]}

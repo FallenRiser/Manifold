@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
@@ -96,6 +97,8 @@ export default function BregmanPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Bregman divergences (k-means)", href: "/learn/k-means/bregman-divergences" }]} />
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/mutual-information", label: "Mutual information" }}

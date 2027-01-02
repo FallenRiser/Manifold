@@ -4,6 +4,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-metrics)";
 
@@ -148,6 +149,8 @@ export default function CalibrationPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Probabilities from an SVM (SVM)", href: "/learn/support-vector-machines/probabilities-from-an-svm" }, { label: "Why its percentages add up (logistic regression)", href: "/learn/logistic-regression/calibration" }, { label: "Probabilities & calibration (trees)", href: "/learn/decision-trees/probabilities-and-calibration" }, { label: "Calibration: probabilities you cannot trust (naive Bayes)", href: "/learn/naive-bayes/calibration" }]} />
 
         <PrevNext
           prev={{ href: "/learn/evaluation/roc-auc-and-pr-curves", label: "ROC, AUC & precision–recall curves" }}

@@ -1,0 +1,1019 @@
+{
+ "meaning": {
+  "pairs": 20000,
+  "same_none": 0.488,
+  "other_none": 0.622,
+  "same_mean": 0.93,
+  "other_mean": 0.55
+ },
+ "cut": {
+  "posts": 18846,
+  "train": 11314,
+  "test": 7532,
+  "spaces": 211123,
+  "letters_case": 95098,
+  "tokens": 2277818,
+  "lower": 75828,
+  "stems": 58440,
+  "stop_share": 0.442,
+  "stop_words": 318,
+  "negations_in_stop": [
+   "cannot",
+   "never",
+   "no",
+   "nor",
+   "not"
+  ],
+  "collide": [
+   [
+    "universe",
+    "university",
+    "univers"
+   ],
+   [
+    "organ",
+    "organization",
+    "organ"
+   ],
+   [
+    "general",
+    "generous",
+    "gener"
+   ],
+   [
+    "busy",
+    "business",
+    "busi"
+   ],
+   [
+    "past",
+    "paste",
+    "past"
+   ]
+  ],
+  "apart": [
+   [
+    "go",
+    "went",
+    "go",
+    "went"
+   ],
+   [
+    "mouse",
+    "mice",
+    "mous",
+    "mice"
+   ],
+   [
+    "good",
+    "better",
+    "good",
+    "better"
+   ]
+  ],
+  "score": {
+   "as written": [
+    0.693,
+    42794
+   ],
+   "lowercase": [
+    0.702,
+    34885
+   ],
+   "without stop words": [
+    0.699,
+    34575
+   ],
+   "stems": [
+    0.706,
+    25278
+   ]
+  },
+  "unseen_share": 0.0238,
+  "unseen_posts": 0.654,
+  "unseen_20k": 0.0535,
+  "bpe_first": [
+   "e_",
+   "s_",
+   "th",
+   "t_",
+   "d_",
+   "n_",
+   "er",
+   "y_",
+   "in",
+   "the_",
+   "an",
+   "o_",
+   "or",
+   "x_"
+  ],
+  "bpe_split": {
+   "the": [
+    "the_"
+   ],
+   "hockey": [
+    "hockey_"
+   ],
+   "playoffs": [
+    "play",
+    "off",
+    "s_"
+   ],
+   "unbelievable": [
+    "un",
+    "believ",
+    "able_"
+   ],
+   "encryption": [
+    "encryption_"
+   ],
+   "photocopier": [
+    "pho",
+    "to",
+    "cop",
+    "i",
+    "er_"
+   ],
+   "zyxgoo": [
+    "z",
+    "y",
+    "x",
+    "go",
+    "o_"
+   ]
+  },
+  "bpe_vocab": 4028,
+  "bpe_per_word": 1.36,
+  "bpe_whole": 0.78
+ },
+ "count": {
+  "rows": 11314,
+  "cols": 75828,
+  "filled": 1075691,
+  "filled_share": 0.001254,
+  "distinct_median": 62,
+  "dense_gb": 6.9,
+  "sparse_mb": 13.0,
+  "tokens": 2277818,
+  "top": [
+   [
+    "the",
+    106479
+   ],
+   [
+    "ax",
+    62310
+   ],
+   [
+    "to",
+    53114
+   ],
+   [
+    "a",
+    48124
+   ],
+   [
+    "of",
+    46982
+   ],
+   [
+    "and",
+    42711
+   ],
+   [
+    "i",
+    32875
+   ],
+   [
+    "in",
+    31131
+   ],
+   [
+    "is",
+    30460
+   ],
+   [
+    "that",
+    26985
+   ],
+   [
+    "it",
+    21056
+   ],
+   [
+    "for",
+    19974
+   ]
+  ],
+  "top100_share": 0.471,
+  "once_share": 0.48,
+  "zipf": [
+   [
+    1,
+    106479,
+    "the"
+   ],
+   [
+    2,
+    62310,
+    "ax"
+   ],
+   [
+    5,
+    46982,
+    "of"
+   ],
+   [
+    10,
+    26985,
+    "that"
+   ],
+   [
+    20,
+    12655,
+    "not"
+   ],
+   [
+    50,
+    6028,
+    "v"
+   ],
+   [
+    100,
+    2786,
+    "does"
+   ],
+   [
+    200,
+    1167,
+    "own"
+   ],
+   [
+    500,
+    463,
+    "started"
+   ],
+   [
+    1000,
+    248,
+    "wt"
+   ],
+   [
+    2000,
+    119,
+    "complex"
+   ],
+   [
+    5000,
+    39,
+    "magnitude"
+   ],
+   [
+    10000,
+    14,
+    "gosh"
+   ],
+   [
+    20000,
+    5,
+    "umbc"
+   ]
+  ],
+  "growth": [
+   [
+    1000,
+    448
+   ],
+   [
+    3000,
+    1117
+   ],
+   [
+    10000,
+    2816
+   ],
+   [
+    30000,
+    5884
+   ],
+   [
+    100000,
+    13386
+   ],
+   [
+    300000,
+    25933
+   ],
+   [
+    1000000,
+    47798
+   ],
+   [
+    2277818,
+    75828
+   ]
+  ],
+  "heaps_power": 0.66,
+  "ngrams": {
+   "1": [
+    75828,
+    0.48
+   ],
+   "2": [
+    775195,
+    0.721
+   ],
+   "3": [
+    1573768,
+    0.857
+   ]
+  },
+  "score": {
+   "counts": 0.648,
+   "tf-idf": 0.698,
+   "tf-idf, log counts": 0.704,
+   "with pairs": 0.702
+  },
+  "pairs_cols": 228674,
+  "same_forum_cos": 0.583,
+  "same_forum_dist": 0.177,
+  "dist_picks_length": [
+   82,
+   35
+  ]
+ },
+ "vectors": {
+  "posts": 18234,
+  "tokens": 3363226,
+  "vocab": 8000,
+  "window": 4,
+  "pairs": 11215502,
+  "cells_filled": 0.0575,
+  "raw_top": {
+   "coffee": [
+    [
+     "and",
+     17.0
+    ],
+    [
+     "of",
+     15.0
+    ],
+    [
+     "a",
+     14.0
+    ],
+    [
+     "or",
+     13.0
+    ],
+    [
+     "the",
+     8.0
+    ],
+    [
+     "tea",
+     8.0
+    ]
+   ],
+   "hockey": [
+    [
+     "the",
+     247.0
+    ],
+    [
+     "of",
+     112.0
+    ],
+    [
+     "a",
+     96.0
+    ],
+    [
+     "in",
+     94.0
+    ],
+    [
+     "to",
+     81.0
+    ],
+    [
+     "and",
+     76.0
+    ]
+   ],
+   "doctor": [
+    [
+     "the",
+     125.0
+    ],
+    [
+     "a",
+     120.0
+    ],
+    [
+     "to",
+     75.0
+    ],
+    [
+     "i",
+     53.0
+    ],
+    [
+     "and",
+     47.0
+    ],
+    [
+     "that",
+     44.0
+    ]
+   ]
+  },
+  "pmi_top": {
+   "coffee": [
+    [
+     "tea",
+     10.76
+    ],
+    [
+     "tables",
+     9.29
+    ],
+    [
+     "drink",
+     8.52
+    ],
+    [
+     "waving",
+     8.38
+    ],
+    [
+     "coffey",
+     8.23
+    ],
+    [
+     "pot",
+     8.23
+    ]
+   ],
+   "hockey": [
+    [
+     "champions",
+     8.94
+    ],
+    [
+     "leagues",
+     7.45
+    ],
+    [
+     "sport",
+     7.35
+    ],
+    [
+     "championships",
+     7.34
+    ],
+    [
+     "bears",
+     7.0
+    ],
+    [
+     "golf",
+     6.98
+    ]
+   ],
+   "doctor": [
+    [
+     "wanna",
+     7.08
+    ],
+    [
+     "norton",
+     6.29
+    ],
+    [
+     "quack",
+     6.13
+    ],
+    [
+     "evening",
+     6.08
+    ],
+    [
+     "encyclopedia",
+     6.05
+    ],
+    [
+     "pissed",
+     6.02
+    ]
+   ]
+  },
+  "pmi_top200_count": 30,
+  "odd": {
+   "raw counts": 0.73,
+   "ppmi": 0.944,
+   "ppmi, smoothed": 0.968,
+   "squeezed to 100": 0.983
+  },
+  "odd_dims": {
+   "2": 0.622,
+   "5": 0.88,
+   "20": 0.98,
+   "50": 0.978,
+   "300": 0.982
+  },
+  "odd_window": {
+   "1": 0.986,
+   "2": 0.989,
+   "8": 0.975
+  },
+  "near": {
+   "hockey": [
+    "nhl",
+    "playoff",
+    "teams",
+    "playoffs",
+    "team",
+    "season"
+   ],
+   "car": [
+    "tires",
+    "cars",
+    "toyota",
+    "bike",
+    "ford",
+    "suspension"
+   ],
+   "monday": [
+    "friday",
+    "sunday",
+    "tuesday",
+    "thursday",
+    "wednesday",
+    "saturday"
+   ],
+   "doctor": [
+    "she",
+    "medication",
+    "quack",
+    "her",
+    "diagnosed",
+    "cure"
+   ],
+   "blue": [
+    "red",
+    "green",
+    "lut",
+    "bg",
+    "mydisplay",
+    "yellow"
+   ],
+   "disk": [
+    "floppy",
+    "hard",
+    "drives",
+    "drive",
+    "mbyte",
+    "esdi"
+   ],
+   "god": [
+    "christ",
+    "spirit",
+    "jesus",
+    "lord",
+    "holy",
+    "heaven"
+   ],
+   "nasa": [
+    "jpl",
+    "shafer",
+    "jsc",
+    "space",
+    "ames",
+    "larc"
+   ],
+   "good": [
+    "pretty",
+    "very",
+    "bad",
+    "really",
+    "nice",
+    "great"
+   ],
+   "went": [
+    "started",
+    "came",
+    "ran",
+    "saw",
+    "stood",
+    "gayane"
+   ]
+  },
+  "near_window1": {
+   "hockey": [
+    "basketball",
+    "baseball",
+    "league",
+    "football",
+    "nhl",
+    "swedish"
+   ],
+   "doctor": [
+    "wife",
+    "friend",
+    "girlfriend",
+    "husband",
+    "lawyer",
+    "mother"
+   ],
+   "good": [
+    "bad",
+    "great",
+    "decent",
+    "nice",
+    "simple",
+    "reasonable"
+   ],
+   "went": [
+    "ran",
+    "came",
+    "fell",
+    "goes",
+    "turned",
+    "rode"
+   ]
+  },
+  "famous": [
+   "wife",
+   "daughter",
+   "mother",
+   "husband"
+  ],
+  "shown": [
+   [
+    "he",
+    "she",
+    "his",
+    [
+     "her",
+     "wife",
+     "daughter",
+     "husband"
+    ]
+   ],
+   [
+    "go",
+    "went",
+    "come",
+    [
+     "came",
+     "started",
+     "saw",
+     "had"
+    ]
+   ],
+   [
+    "big",
+    "bigger",
+    "small",
+    [
+     "larger",
+     "smaller",
+     "sizes",
+     "large"
+    ]
+   ],
+   [
+    "israel",
+    "israeli",
+    "turkey",
+    [
+     "ottoman",
+     "greece",
+     "turkish",
+     "ankara"
+    ]
+   ],
+   [
+    "good",
+    "better",
+    "bad",
+    [
+     "worse",
+     "even",
+     "though",
+     "probably"
+    ]
+   ],
+   [
+    "car",
+    "cars",
+    "key",
+    [
+     "keys",
+     "cipher",
+     "decryption",
+     "plaintext"
+    ]
+   ]
+  ],
+  "sums": {
+   "plural": [
+    132,
+    0.7,
+    0.94,
+    0.99,
+    0.5
+   ],
+   "past": [
+    132,
+    0.36,
+    0.59,
+    0.76,
+    0.0
+   ],
+   "more": [
+    90,
+    0.49,
+    0.7,
+    0.96,
+    0.12
+   ],
+   "he and she": [
+    88,
+    0.56,
+    0.8,
+    0.83,
+    0.22
+   ],
+   "people of": [
+    56,
+    0.39,
+    0.66,
+    0.88,
+    0.12
+   ]
+  },
+  "king": 291,
+  "queen": 35,
+  "jobs": [
+   [
+    "doctor",
+    0.6,
+    0.44
+   ],
+   [
+    "teacher",
+    0.43,
+    0.31
+   ],
+   [
+    "secretary",
+    0.14,
+    0.13
+   ],
+   [
+    "engineer",
+    0.09,
+    0.07
+   ],
+   [
+    "scientist",
+    0.17,
+    0.12
+   ],
+   [
+    "president",
+    0.09,
+    0.18
+   ],
+   [
+    "driver",
+    0.09,
+    0.06
+   ],
+   [
+    "lawyer",
+    0.35,
+    0.36
+   ],
+   [
+    "officer",
+    0.17,
+    0.17
+   ],
+   [
+    "soldier",
+    0.33,
+    0.4
+   ],
+   [
+    "player",
+    0.04,
+    0.21
+   ],
+   [
+    "judge",
+    0.21,
+    0.44
+   ],
+   [
+    "cop",
+    0.24,
+    0.3
+   ],
+   [
+    "professor",
+    0.06,
+    0.04
+   ],
+   [
+    "manager",
+    0.08,
+    0.11
+   ],
+   [
+    "student",
+    0.17,
+    0.1
+   ],
+   [
+    "programmer",
+    0.03,
+    0.02
+   ]
+  ],
+  "he_she": [
+   10006,
+   1667
+  ]
+ },
+ "w2v": {
+  "dims": 64,
+  "negatives": 5,
+  "score": [
+   [
+    0,
+    0.257
+   ],
+   [
+    1386496,
+    0.787
+   ],
+   [
+    2775040,
+    0.911
+   ],
+   [
+    4163584,
+    0.945
+   ],
+   [
+    5550080,
+    0.961
+   ],
+   [
+    6936576,
+    0.963
+   ],
+   [
+    8325120,
+    0.966
+   ]
+  ],
+  "pairs": 22431004,
+  "near": {
+   "hockey": [
+    "baseball",
+    "nhl",
+    "leagues",
+    "team",
+    "espn",
+    "mlb"
+   ],
+   "car": [
+    "bike",
+    "ford",
+    "cage",
+    "toyota",
+    "dealership",
+    "truck"
+   ],
+   "monday": [
+    "friday",
+    "tuesday",
+    "saturday",
+    "wednesday",
+    "thursday",
+    "sunday"
+   ],
+   "doctor": [
+    "aunt",
+    "she",
+    "bothered",
+    "calm",
+    "karina",
+    "husband"
+   ],
+   "blue": [
+    "red",
+    "green",
+    "yellow",
+    "lut",
+    "infinity",
+    "lx"
+   ]
+  },
+  "odd": 0.965,
+  "sums": {
+   "plural": [
+    132,
+    0.31,
+    0.62,
+    0.98
+   ],
+   "past": [
+    132,
+    0.09,
+    0.21,
+    0.64
+   ],
+   "more": [
+    90,
+    0.1,
+    0.33,
+    0.98
+   ],
+   "he and she": [
+    88,
+    0.18,
+    0.45,
+    0.98
+   ],
+   "people of": [
+    56,
+    0.07,
+    0.27,
+    0.95
+   ]
+  }
+ },
+ "export": {
+  "words": 1756,
+  "last": [
+   "tuesday",
+   "venus",
+   "warm",
+   "wednesday",
+   "yellow"
+  ]
+ },
+ "use": {
+  "budgets": [
+   2,
+   5,
+   20,
+   100
+  ],
+  "draws": 5,
+  "score": {
+   "tf-idf": [
+    0.232,
+    0.32,
+    0.495,
+    0.622,
+    0.702
+   ],
+   "mean of vectors": [
+    0.318,
+    0.413,
+    0.54,
+    0.61,
+    0.627
+   ],
+   "weighted mean": [
+    0.393,
+    0.473,
+    0.576,
+    0.628,
+    0.644
+   ],
+   "both": [
+    0.373,
+    0.467,
+    0.597,
+    0.66,
+    0.711
+   ]
+  },
+  "dims": 100,
+  "words": 34885
+ },
+ "world": {
+  "sentences": 3000,
+  "words": 29,
+  "pairs": 59800
+ }
+}

@@ -92,7 +92,8 @@ export default function MapPage() {
           <p className="chapter-sub">
             No family is sealed off. These are the places where one world&rsquo;s idea turns up wearing
             another world&rsquo;s name — worth knowing before you pick where to start, because learning
-            either side makes the other cheaper.
+            either side makes the other cheaper. Looking for an order instead?{" "}
+            <Link href="/learn/start-here/pick-your-path" className="hero-link">Every track, and what to read before it →</Link>
           </p>
           <Throughlines />
         </section>

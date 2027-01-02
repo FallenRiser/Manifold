@@ -29,7 +29,7 @@ export default function ScalingKrrPage() {
         <p>
           Every KRR prediction is <M>{String.raw`\hat{y}(x) = \sum_{i=1}^{n}\alpha_i\,k(x_i, x)`}</M> with{" "}
           <em>all</em> <M>{String.raw`n`}</M> coefficients nonzero. Unlike{" "}
-          <Link href="/learn/support-vector-regression/scaling-svr-to-large-n" style={inlineLink}>SVR</Link>, which
+          <Link href="/learn/support-vector-regression/what-a-big-table-costs" style={inlineLink}>SVR</Link>, which
           keeps only its support vectors, KRR has no sparsity to exploit — it stores and touches the whole training
           set forever. So all three costs bite at scale:
         </p>

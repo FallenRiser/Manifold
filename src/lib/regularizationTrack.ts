@@ -23,6 +23,7 @@ export const REG_TRACK: TrackChapter[] = [
       { title: "Ridge regression", href: "/learn/regularized-regression/ridge-regression" },
       { title: "The closed-form solution", href: "/learn/regularized-regression/the-closed-form-solution" },
       { title: "Several features and ridge, by hand", href: "/learn/regularized-regression/ridge-by-hand" },
+      { title: "Standardise first", href: "/learn/regularized-regression/standardize-first" },
       { title: "The shrinkage effect & coefficient paths", href: "/learn/regularized-regression/shrinkage-effect-and-paths" },
       { title: "Ridge & multicollinearity", href: "/learn/regularized-regression/ridge-and-multicollinearity" },
       { title: "Choosing λ", href: "/learn/regularized-regression/choosing-lambda" },
@@ -52,7 +53,7 @@ export const REG_TRACK: TrackChapter[] = [
     title: "Using it in practice",
     tier: 2,
     pages: [
-      { title: "Standardise first", href: "/learn/regularized-regression/standardize-first" },
+      
       { title: "Cross-validating the penalty", href: "/learn/regularized-regression/cross-validating-the-penalty" },
       { title: "The full path & warm starts", href: "/learn/regularized-regression/the-full-path-and-warm-starts" },
       { title: "Ridge vs Lasso vs Elastic-net: which when", href: "/learn/regularized-regression/which-when" },

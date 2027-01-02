@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { Dumbbell } from "@/components/figures/Dumbbell";
@@ -225,6 +226,8 @@ export default function WeightDecayVsL2Page() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Weight decay, done right (optimisers)", href: "/learn/optimisation/adamw" }]} />
 
         <PrevNext
           prev={{ href: "/learn/nn-regularisation/l2-penalty", label: "The L2 penalty on weights" }}

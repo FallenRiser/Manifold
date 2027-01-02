@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "The curse of dimensionality — Manifold",
@@ -138,6 +139,8 @@ export default function CurseOfDimensionalityPage() {
             Browse the whole path on the{" "}
             <Link href="/map" style={{ color: "var(--brand)", textDecoration: "none" }}>curriculum map</Link>.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "When useless columns drown the groups (k-means)", href: "/learn/k-means/useless-columns" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/distance-weighted-voting", label: "Distance-weighted voting" }}

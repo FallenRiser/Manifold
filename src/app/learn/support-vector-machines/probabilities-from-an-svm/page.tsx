@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -405,6 +406,8 @@ p_{\text{Platt}}(x) \;=\; \frac{1}{1 + e^{\,A f(x) + B}}
           ]}
         />
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "Calibration: is 0.8 really 80%? (evaluation)", href: "/learn/evaluation/calibration" }, { label: "Why its percentages add up (logistic regression)", href: "/learn/logistic-regression/calibration" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest", label: "Multi-class: one-vs-one & one-vs-rest" }}

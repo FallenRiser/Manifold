@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { M } from "@/components/Math";
 import { ThresholdLab } from "@/components/labs/ThresholdLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -104,7 +105,7 @@ export default function PrecisionRecallF1Page() {
           which weights recall <M>{String.raw`\beta`}</M> times as heavily as precision (<M>{String.raw`\beta>1`}</M>{" "}
           favours recall, <M>{String.raw`\beta<1`}</M> favours precision) — or better still, skip the blended
           score entirely and price the mistakes in dollars, which is the{" "}
-          <a href="/learn/evaluation/cost-sensitive-thresholds" style={{ color: ACCENT }}>cost-sensitive threshold</a>{" "}
+          <Link href="/learn/evaluation/cost-sensitive-thresholds" style={{ color: ACCENT }}>cost-sensitive threshold</Link>{" "}
           page. F1 is a reasonable <em>default when you truly have no information</em> about relative cost — and a
           lazy answer the moment you do.
         </p>

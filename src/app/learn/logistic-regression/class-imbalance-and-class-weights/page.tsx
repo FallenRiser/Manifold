@@ -3,6 +3,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-classification)";
 
@@ -120,6 +121,8 @@ export default function ImbalancePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Imbalanced & weighted forests (forests)", href: "/learn/random-forests/imbalanced-forests" }, { label: "Class weights & cost-sensitive trees (trees)", href: "/learn/decision-trees/class-weights-and-cost-sensitive" }]} />
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/regularized-logistic-regression", label: "Regularised logistic regression" }}

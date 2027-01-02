@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -187,6 +188,8 @@ for a in (0.5, 1.0):
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Expected SARSA (warehouse robot)", href: "/learn/warehouse-robot-capstone/expected-sarsa" }]} />
 
         <PrevNext
           prev={{ href: "/learn/learning/sarsa-vs-q-learning", label: "SARSA vs Q-learning: the cliff" }}

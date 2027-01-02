@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -99,6 +100,8 @@ A camera image   :  256^(H*W*3) -- effectively continuous, uncountable`}</CodeOu
           stability of learning with approximation — is much of what makes deep RL hard, and is the subject of
           the function-approximation track. First, though, one last assumption to drop.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "The curse of dimensionality (planning)", href: "/learn/planning/the-curse-of-dimensionality" }, { label: "Function approximation", href: "/learn/function-approximation" }]} />
 
         <PrevNext
           prev={{ href: "/learn/markov-decision-processes/when-markov-breaks", label: "When the Markov assumption breaks" }}

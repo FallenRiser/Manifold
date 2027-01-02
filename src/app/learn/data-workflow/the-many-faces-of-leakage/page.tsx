@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LeakageLab } from "@/components/labs/LeakageLab";
@@ -160,6 +161,8 @@ export default function LeakagePage() {
           that the model is bad. It is that a random split let it interpolate between surrounding months instead
           of extrapolating forward, and interpolation is not the task.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Pipelines, scaling & leakage (polynomials)", href: "/learn/polynomial-regression/pipelines-scaling-and-leakage" }]} />
 
         <PrevNext
           prev={{ href: "/learn/data-workflow/outliers-and-influence", label: "Outliers & influence" }}

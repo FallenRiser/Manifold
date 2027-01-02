@@ -67,8 +67,8 @@ export default function SVRHubPage() {
         <h2>The arc of this track</h2>
         <ol style={ol}>
           <li><strong>The ε-insensitive idea</strong> — the loss, the tube, support vectors, and the soft-margin C that handles points outside.</li>
-          <li><strong>The mechanics</strong> — the primal, the dual and its kernel trick, how the QP is actually solved (SMO), kernels, the three hyperparameters, and the ν-SVR variant.</li>
-          <li><strong>In practice</strong> — kernel ridge vs SVR head-to-head, scaling to large datasets, when to reach for SVR, and a worked example.</li>
+          <li><strong>The mechanics</strong> — the primal, the dual and its kernel trick, how the QP is actually solved (SMO), what a kernel says beyond the data, the three hyperparameters, the ν-SVR variant, and a page of problems by hand.</li>
+          <li><strong>In practice</strong> — what a big table costs, when to reach for SVR, and how large a miss should be free, on California&rsquo;s house prices.</li>
           <li><strong>In the wild</strong> — two real runs that isolate SVR&rsquo;s two strengths: the kernel on a chaotic forecast, and the loss against outliers.</li>
         </ol>
 

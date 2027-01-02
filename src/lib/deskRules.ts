@@ -1,0 +1,27 @@
+// The playbook of "It worked on my desk": one rule a page, stamped at its end and collected on the last page.
+export const DESK_RULES: [page: string, rule: string][] = [
+  ["", "A test score answers one question: how good is the network on pictures like those in the test? It says nothing about whether the pictures you’ll get are like that."],
+  ["the-sorting-office", "Before the first model, write down what a mistake costs, who notices it, and what happens when the machine says nothing."],
+  ["the-label-on-the-box", "Read how the data was made. Every step that was done to it before you got it is a step you’ll have to do yourself in use."],
+  ["whole-writers", "Split by whatever will be new in use. If new people will write, no writer may be on both sides."],
+  ["the-network", "Run something simple alongside, and choose by several splits. A tie goes to whatever is easier to run and repair."],
+  ["three-hundred-drawings", "Before you hand anything over, test it on input that came in through the real door."],
+  ["where-would-you-look", "Check in the order of cheapness: first look at the input, then the steps, then the labels, and only then the model."],
+  ["what-it-sees", "Print the exact numbers that go into the network, next to one from training. If you can’t tell which is which, only then is it the network’s turn."],
+  ["crop-scale-centre", "Rebuild the preparation of the training data step by step, and measure after each one."],
+  ["the-pen", "Compare simple numbers of the whole heap: mean, spread, share of empty places. What differs there differs for the network."],
+  ["nine-slips", "None of these slips gives an error message. So write a test for each one: a stored example, and the answer that has to come out."],
+  ["one-function", "One function prepares the data, in training and in use. Never write it twice."],
+  ["whose-hand", "Never look only at the mean. Split the mistakes by kind, by style and by person, and look at the worst group."],
+  ["bend-or-collect", "Bending is free and teaches what you thought of. A few real examples teach what you didn’t think of."],
+  ["the-old-ones-too", "After every retraining, test on everything it could do before."],
+  ["your-own-hand", "Be your own first customer. Ten minutes with your own input tell you more than another decimal place on the test."],
+  ["sure-and-wrong", "How sure it is holds only for input like that in training. Check it on the real door as well."],
+  ["not-a-digit", "The network can only choose among the answers it knows. Whether the question makes sense at all has to be asked by something else."],
+  ["six-digits", "Choose the threshold by what a mistake and a look by a person cost, and by the whole code, not by the single digit."],
+  ["new-forms", "Watch the input, not only the results. You see the input today, and the truth only when somebody complains."],
+  ["the-handover", "Hand over with it: what it was trained on, what it can’t do, what you watch, and who gets called."],
+  ["photos", "A new door is a new product. Build its steps until the network sees what it’s used to, and test each one."],
+  ["no-pictures", "Everything that’s worked out from data, a mean, a spread, a list of kinds, belongs to the model and gets stored with it."],
+];
+export const ruleOf = (page: string) => { const i = DESK_RULES.findIndex(([p]) => p === page); return { n: i + 1, text: DESK_RULES[i][1] }; };

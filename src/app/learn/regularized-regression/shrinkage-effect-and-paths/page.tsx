@@ -69,7 +69,7 @@ export default function ShrinkagePathsPage() {
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
         <PrevNext
-          prev={{ href: "/learn/regularized-regression/ridge-by-hand", label: "Several features and ridge, by hand" }}
+          prev={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
           next={{ href: "/learn/regularized-regression/ridge-and-multicollinearity", label: "Ridge & multicollinearity" }}
         />
       </div>

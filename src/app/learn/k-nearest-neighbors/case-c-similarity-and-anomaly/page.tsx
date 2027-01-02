@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Case C: similarity search & anomaly detection — Manifold",
@@ -106,6 +107,10 @@ export default function CaseCSimilarityAnomalyPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Isolation forests: anomaly detection (forests)", href: "/learn/random-forests/isolation-forests" }]} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Spotting the odd one out (autoencoders)", href: "/learn/autoencoders/the-odd-one-out" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/case-b-recommendation", label: "Case B: recommendation & collaborative filtering" }}

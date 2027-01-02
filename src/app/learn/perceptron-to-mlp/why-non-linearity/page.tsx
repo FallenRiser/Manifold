@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
@@ -196,6 +197,8 @@ logistic regression (5 params)   : test acc 0.8571
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "How much bend is enough? (activations)", href: "/learn/activation-functions/how-much-bend" }]} />
 
         <PrevNext
           prev={{ href: "/learn/perceptron-to-mlp/hidden-units-are-features", label: "Hidden units are learned features" }}

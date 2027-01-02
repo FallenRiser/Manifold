@@ -16,8 +16,8 @@ const LINKS: [string, string, string][] = [
   ["Classification", "Neural networks", "stack the perceptron and train the whole stack at once"],
   ["Classification", "Clustering", "the distance idea behind k-NN, with the labels taken away"],
   ["Clustering", "Dimensionality reduction", "both hunt for structure with nothing to predict"],
-  ["Optimization", "Regression", "gradient descent is what actually fits the line"],
-  ["Optimization", "Neural networks", "backpropagation is that same engine, chain-ruled"],
+  ["Optimisation", "Regression", "gradient descent is what actually fits the line"],
+  ["Optimisation", "Neural networks", "backpropagation is that same engine, chain-ruled"],
 ];
 
 const COLOR: Record<string, string> = Object.fromEntries(

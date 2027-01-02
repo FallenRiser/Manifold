@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
@@ -34,13 +35,13 @@ export default function EvaluationChecklistPage() {
           body={<>This comes first because it determines the metric. If a false negative and a false positive
             cost the same, symmetric metrics are fine; if not, you need precision vs recall (classification) or
             RMSE vs MAE (regression) chosen to match. Can you put numbers on the costs? Then skip proxies and set a{" "}
-            <a href="/learn/evaluation/cost-sensitive-thresholds" style={{ color: ACCENT }}>cost-sensitive threshold</a> directly.</>}
+            <Link href="/learn/evaluation/cost-sensitive-thresholds" style={{ color: ACCENT }}>cost-sensitive threshold</Link> directly.</>}
         />
         <Step
           n={2}
           title="Is the data imbalanced or skewed?"
           body={<>If one class dominates, accuracy and ROC-AUC will flatter you — switch to precision/recall and the{" "}
-            <a href="/learn/evaluation/roc-auc-and-pr-curves" style={{ color: ACCENT }}>PR curve</a>, and always
+            <Link href="/learn/evaluation/roc-auc-and-pr-curves" style={{ color: ACCENT }}>PR curve</Link>, and always
             compare against the majority-class baseline. For regression, a few outliers will blow up RMSE relative
             to MAE — the gap between them is your skew detector.</>}
         />
@@ -49,14 +50,14 @@ export default function EvaluationChecklistPage() {
           title="Do I need the probability itself, or only the ranking?"
           body={<>Sorting or thresholding needs only ranking (AUC is enough). Multiplying the score by a payoff,
             budgeting, or communicating a risk needs an honest number — check{" "}
-            <a href="/learn/evaluation/calibration" style={{ color: ACCENT }}>calibration</a> with a reliability
+            <Link href="/learn/evaluation/calibration" style={{ color: ACCENT }}>calibration</Link> with a reliability
             diagram and Brier score, and fix it with Platt/isotonic scaling if needed.</>}
         />
         <Step
           n={4}
           title="Is this estimate stable, or one lucky split?"
           body={<>Never trust a single train/test number on anything but very large data. Report{" "}
-            <a href="/learn/evaluation/cross-validation" style={{ color: ACCENT }}>cross-validated</a> mean ± std,
+            <Link href="/learn/evaluation/cross-validation" style={{ color: ACCENT }}>cross-validated</Link> mean ± std,
             keep every data-dependent step inside the folds to avoid leakage, and read the fold-to-fold spread as a
             stability check — 0.85 ± 0.02 and 0.85 ± 0.15 are very different results.</>}
         />
@@ -110,7 +111,7 @@ export default function EvaluationChecklistPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/cross-validation", label: "One split isn't enough: cross-validation" }}
+          prev={{ href: "/learn/evaluation/cross-validation", label: "How lucky was that split?" }}
           next={{ href: "/learn/model-selection", label: "Model selection", lead: "Next track:" }}
         />
       </div>

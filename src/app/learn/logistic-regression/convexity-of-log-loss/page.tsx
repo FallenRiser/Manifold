@@ -2,6 +2,7 @@ import { M, MathBlock } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-classification)";
 
@@ -175,6 +176,8 @@ export default function ConvexityPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Convex sets & convex functions (maths)", href: "/learn/math-foundations/convexity" }]} />
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/maximum-likelihood", label: "Maximum likelihood: where log loss comes from" }}

@@ -234,10 +234,32 @@ const SEARCH = (() => {
   return { nodes: Array.from({ length: 15 }, (_, i) => ({ p: spot(i), up: i ? spot((i - 1) >> 1) : undefined, on: way.includes(i) })), goal };
 })();
 
+/* ---------- Language: the last word weighs the words before it ---------- */
+const LANGUAGE = (() => {
+  const len = [5, 11, 8, 5, 12, 13], score = [0.2, 2.6, 0.6, 0.1, 1.3], sum = score.reduce((s, v) => s + Math.exp(v), 0);
+  let x = 9;
+  const words = len.map((w) => { const r = { x, w }; x += w + 3.2; return r; });
+  const mid = (i: number) => words[i].x + words[i].w / 2, end = mid(words.length - 1);
+  return { words, arcs: score.map((s, i) => ({ w: Math.exp(s) / sum, d: `M${f(end)} 34 Q${f((end + mid(i)) / 2)} ${f(34 - (end - mid(i)) * 0.86)} ${f(mid(i))} 34` })) };
+})();
+
+/* ---------- Generative models: a cloud of dice, and the shape that comes out of it ---------- */
+const GENERATIVE = Array.from({ length: 34 }, (_, i) => {
+  const a = i * 2.399963, r = 13 * Math.sqrt((i + 0.5) / 34), t = (i / 34) * 2 * Math.PI, s = 1 + 0.42 * Math.cos(5 * t);
+  return { from: [15 + r * Math.cos(a), 24 + r * Math.sin(a)] as Pt, to: [66 + 12.5 * s * Math.cos(t - Math.PI / 2), 25 + 12.5 * s * Math.sin(t - Math.PI / 2)] as Pt };
+});
+
+/* ---------- Images: a little picture, a window sliding over it, and the map that comes out ---------- */
+const IMAGES = (() => {
+  const pic = ["011110", "010010", "010010", "011110", "010000", "010000"].map((r) => [...r].map(Number)), k = [[-1, 1], [-1, 1]];
+  const map = pic.slice(0, 5).map((r, i) => r.slice(0, 5).map((_, j) => Math.max(0, k[0][0] * pic[i][j] + k[0][1] * pic[i][j + 1] + k[1][0] * pic[i + 1][j] + k[1][1] * pic[i + 1][j + 1]) / 2));
+  return { pic, map };
+})();
+
 export type GlyphKind =
   | "regression" | "classification" | "trees" | "clustering" | "dimred" | "neural" | "rl"
   | "workflow" | "metrics" | "selection" | "math" | "theory" | "optimization"
-  | "inference" | "programming" | "databases" | "search" | "revision";
+  | "inference" | "programming" | "databases" | "search" | "revision" | "language" | "images" | "generative";
 
 const dot = (p: Pt, i: number, extra: Record<string, unknown> = {}) => (
   <circle key={i} cx={f(p[0])} cy={f(p[1])} r={1.7} {...extra} />
@@ -433,6 +455,31 @@ export function FamilyGlyph({ kind }: { kind: GlyphKind }) {
         </g>
       )}
 
+      {kind === "generative" && (
+        <g fill="var(--accent)">
+          {GENERATIVE.map((g, i) => <circle key={i} cx={f(g.from[0])} cy={f(g.from[1])} r={1.35} opacity={0.45} />)}
+          <path d="M34.5 24h8m-3 -3l3 3l-3 3" fill="none" stroke="var(--accent)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+          {GENERATIVE.map((g, i) => <circle key={`t${i}`} cx={f(g.to[0])} cy={f(g.to[1])} r={1.7} />)}
+        </g>
+      )}
+
+      {kind === "images" && (
+        <g fill="var(--accent)">
+          {IMAGES.pic.flatMap((r, i) => r.map((v, j) => <rect key={`${i}${j}`} x={5 + j * 6.2} y={5 + i * 6.2} width={5.2} height={5.2} rx={1} opacity={v ? 0.75 : 0.16} />))}
+          <rect x={4.2} y={10.4} width={13} height={13} rx={2} fill="none" stroke="var(--accent)" strokeWidth={1.7} />
+          <path d="M45 23.5h6m-2.6 -2.6l2.6 2.6l-2.6 2.6" fill="none" stroke="var(--accent)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+          {IMAGES.map.flatMap((r, i) => r.map((v, j) => <rect key={`m${i}${j}`} x={55 + j * 6.2} y={8.1 + i * 6.2} width={5.2} height={5.2} rx={1} opacity={0.16 + 0.8 * v} />))}
+        </g>
+      )}
+
+      {kind === "language" && (
+        <g>
+          {/* a sentence, and one word looking back at the others: the arcs are as strong as a softmax over the scores says */}
+          {LANGUAGE.arcs.map((a, i) => <path key={i} d={a.d} fill="none" stroke="var(--accent)" strokeWidth={f(0.6 + 2.6 * a.w)} opacity={f(0.3 + 0.7 * a.w)} strokeLinecap="round" />)}
+          {LANGUAGE.words.map((w, i) => <rect key={i} x={f(w.x)} y={36} width={f(w.w)} height={7.5} rx={2} fill="var(--accent)" opacity={i === LANGUAGE.words.length - 1 ? 1 : i === 1 ? 0.8 : 0.3} />)}
+        </g>
+      )}
+
       {kind === "revision" && (
         <g>
           {/* three o'clock: the length of a paper */}
@@ -481,4 +528,7 @@ export const GLYPH_FOR: Record<string, GlyphKind> = {
   Databases: "databases",
   "Search & reasoning": "search",
   Revision: "revision",
+  "Language & sequences": "language",
+  Images: "images",
+  "Generative models": "generative",
 };

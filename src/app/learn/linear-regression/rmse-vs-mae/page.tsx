@@ -121,6 +121,8 @@ export default function RmseVsMaePage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
+        <Backlinks label="On the same subject" items={[{ label: "The guess each error wants (evaluation)", href: "/learn/evaluation/the-guess-each-error-wants" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/r-squared-and-adjusted", label: "R² and adjusted R²" }}
           next={{ href: "/learn/linear-regression/cross-validation-bias-variance", label: "Cross-validation & bias–variance" }}

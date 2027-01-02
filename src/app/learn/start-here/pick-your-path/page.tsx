@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, PrevNext } from "@/components/lesson";
+import { ReadingOrder } from "@/components/ReadingOrder";
 
 const ACCENT = "var(--c-fundamentals)";
 
@@ -58,9 +59,13 @@ export default function PickYourPathPage() {
           />
         </div>
 
+        <h2>Which track after which?</h2>
         <p>
-          Or browse <Link href="/map" style={{ color: "var(--brand)" }}>the full map</Link> —
-          everything that&rsquo;s built, and everything that&rsquo;s coming, in one view.
+          The three cards above are good first steps. After that, you&rsquo;ll want to know what leans on what. So here&rsquo;s every track, in an order that never asks for something you haven&rsquo;t seen. Each list reads from top to bottom. The names on the right are what a track really needs. The rest of the list helps, but you can skip it.
+        </p>
+        <ReadingOrder />
+        <p>
+          Everything that&rsquo;s built, and everything that&rsquo;s still coming, is on <Link href="/map" style={{ color: "var(--brand)" }}>the map</Link>.
         </p>
 
         <Quiz

@@ -2,6 +2,7 @@ import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Similarity & distance — Manifold",
@@ -72,6 +73,8 @@ export default function SimilarityPage() {
 
         <h2>Distance, three ways</h2>
         <CodeBlock setup={KNN_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Similarity & distance (k-means)", href: "/learn/k-means/similarity-and-distance" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/the-classification-landscape", label: "The classification landscape" }}

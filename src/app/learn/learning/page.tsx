@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M } from "@/components/Math";
 
 export const metadata = {
@@ -106,6 +107,8 @@ export default function LearningHub() {
           model — for experience. If &ldquo;<M>{String.raw`V^\pi`}</M> is an expected return&rdquo; and
           &ldquo;act greedily with respect to values&rdquo; feel solid, you are ready.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "What if we don’t know the rules? (MDPs)", href: "/learn/markov-decision-processes/model-free-preview" }, { label: "Planning vs learning (planning)", href: "/learn/planning/planning-vs-learning" }]} />
 
         <PrevNext
           prev={{ href: "/learn/planning", label: "Planning" }}

@@ -142,6 +142,8 @@ export default function ConfidenceIntervalsPage() {
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
 
+        <Backlinks label="On the same subject" items={[{ label: "What 95% means (statistics)", href: "/learn/statistical-inference/what-95-means" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/bias-variance-revisited", label: "Bias–variance, revisited" }}
           next={{ href: "/learn/linear-regression/hypothesis-tests-and-p-values", label: "Hypothesis tests & p-values" }}

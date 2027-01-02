@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { PenaltySum } from "@/components/figures/nnReg/RegFigures";
@@ -251,6 +252,8 @@ export default function L2PenaltyPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Ridge regression (ridge and Lasso)", href: "/learn/regularized-regression/ridge-regression" }]} />
 
         <PrevNext
           prev={{ href: "/learn/nn-regularisation/when-to-regularise", label: "When to regularise and when not to" }}

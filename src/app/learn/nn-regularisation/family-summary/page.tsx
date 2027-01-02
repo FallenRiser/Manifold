@@ -18,10 +18,9 @@ export default function FamilySummaryPage() {
       <LessonHeader
         chips={["Neural networks", "Practitioner"]}
         title={<>The neural networks family: what you now have</>}
-        intro={<>This is the last page of the last track. Six tracks ago you had a single artificial
-          neuron and a question about how to draw a line. You now have a trained, sized, initialised,
+        intro={<>Six tracks ago you had a single artificial neuron and a question about how to draw a line. You now have a trained, sized, initialised,
           generalising neural network and — more importantly — the reasoning behind every choice inside it.
-          This page walks the whole arc and names the through-line that ran under all of it.</>}
+          This page walks the whole arc, names the through-line that ran under all of it, and shows you what opens up now.</>}
       />
 
       <div className="lesson">
@@ -104,12 +103,17 @@ export default function FamilySummaryPage() {
 
         <h2>Where you go next</h2>
         <p>
-          The fundamentals are complete, and they are the same fundamentals under every architecture you have
-          not met yet. A convolutional network is this stack with weight-sharing; a transformer is this stack
-          with attention deciding what feeds what; a residual network is this stack with shortcuts that keep
-          the gradient alive — exactly the problem the initialisation track taught you to see. You will
-          recognise the unit, the training, the nonlinearity, the sizing, the starting point, and the
-          regularisation inside every one of them.
+          The fundamentals are complete, and every architecture you haven&rsquo;t met yet stands on them. You&rsquo;ll recognise the unit, the training, the bend, the size, the start and the regularisation inside every one:
+        </p>
+        <ul>
+          <li><Link href="/learn/optimisation" style={link}>Optimisers</Link> come next. One decision has been left almost alone so far: how to walk downhill. That track goes from plain descent to Adam, and to an optimiser you design yourself.</li>
+          <li><Link href="/learn/recurrent-networks" style={link}>Recurrent networks</Link> are this stack, used once for every word, with the same weights each time. Start with <Link href="/learn/text-as-numbers" style={link}>text as numbers</Link>.</li>
+          <li><Link href="/learn/attention-and-transformers" style={link}>Transformers</Link> are this stack, with attention deciding which word feeds which.</li>
+          <li><Link href="/learn/convolutional-networks" style={link}>Convolutional networks</Link> are this stack, looking through a small window that slides over a picture.</li>
+          <li><Link href="/learn/autoencoders" style={link}>Autoencoders</Link>, <Link href="/learn/gans" style={link}>GANs</Link> and <Link href="/learn/diffusion" style={link}>diffusion</Link> use the same stack to make things that didn&rsquo;t exist.</li>
+        </ul>
+        <p>
+          What each of them needs first is on <Link href="/learn/start-here/pick-your-path" style={link}>Pick your path</Link>.
         </p>
         <p>
           For putting it all to work end to end, the <Link href="/learn/asteroid-hazard-capstone" style={link}>capstone
@@ -121,7 +125,7 @@ export default function FamilySummaryPage() {
           to make.
         </p>
         <p>
-          That was the whole point. The family closes here, but the way of thinking it gave you does not.
+          That was the whole point. The basics end here. The way of thinking they gave you doesn&rsquo;t.
         </p>
 
         <Quiz
@@ -174,7 +178,7 @@ export default function FamilySummaryPage() {
 
         <PrevNext
           prev={{ href: "/learn/nn-regularisation/the-playbook", label: "The regularisation playbook" }}
-          next={{ href: "/map", label: "The map", lead: "" }}
+          next={{ href: "/learn/optimisation", label: "Optimisers", lead: "Next track:" }}
         />
       </div>
     </article>

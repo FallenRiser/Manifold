@@ -2,6 +2,7 @@ import { CAP_TOTAL } from "./housingCapstoneTrack";
 import { NEO_TOTAL } from "./neoCapstoneTrack";
 import { RL_CAP_TOTAL } from "./rlCapstoneTrack";
 import { ROUTING_TOTAL } from "./routingCapstoneTrack";
+import { DESK_TOTAL } from "./deskCapstoneTrack";
 
 // `partial` = the track is live but its outline is not fully built yet, or it's only a page of another track; /map
 // must say so rather than present it like a finished track (PROJECT.md §10.5).
@@ -75,6 +76,18 @@ export const CAPSTONES: Capstone[] = [
     metric: "new threads routed right",
     from: "0.824",
     to: "0.881",
+  },
+  {
+    title: "It worked on my desk",
+    href: "/learn/worked-on-my-desk-capstone",
+    color: "var(--c-neural)",
+    kind: "Neural networks",
+    pages: DESK_TOTAL,
+    blurb:
+      "A digit reader that scores 93% on the desk and fails on its first day at the post office. Find out why it wasn't the network, with your own handwriting.",
+    metric: "fresh digits read right",
+    from: "20%",
+    to: "98%",
   },
 ];
 
@@ -157,6 +170,38 @@ export const FAMILIES: Group[] = [
       { title: "Architecture design — depth, width & what to apply when", href: "/learn/architecture-design" },
       { title: "Initialisation & normalisation", href: "/learn/initialisation-and-normalisation" },
       { title: "Regularisation (dropout, weight decay)", href: "/learn/nn-regularisation" },
+      { title: "Deep learning in practice (PyTorch)", href: "/learn/deep-learning-in-practice" },
+      { title: "Networks on graphs", href: "/learn/networks-on-graphs" },
+    ],
+  },
+  {
+    name: "Language & sequences",
+    color: "var(--c-regression)",
+    blurb: "Text into numbers, networks that remember, and models that look back.",
+    tracks: [
+      { title: "Text as numbers: bag of words to word vectors", href: "/learn/text-as-numbers" },
+      { title: "Recurrent networks (RNN, LSTM, GRU)", href: "/learn/recurrent-networks" },
+      { title: "Attention & transformers", href: "/learn/attention-and-transformers" },
+      { title: "Large language models", href: "/learn/large-language-models" },
+    ],
+  },
+  {
+    name: "Images",
+    color: "var(--c-clustering)",
+    blurb: "Small windows that slide, and networks that say what's in a picture and where.",
+    tracks: [
+      { title: "Convolutional networks", href: "/learn/convolutional-networks" },
+      { title: "Seeing more than a label (detection, segmentation, CLIP)", href: "/learn/seeing-more" },
+    ],
+  },
+  {
+    name: "Generative models",
+    color: "var(--c-dimred)",
+    blurb: "Networks that make something new: digits, pictures, voices nobody has ever recorded.",
+    tracks: [
+      { title: "Autoencoders & VAEs", href: "/learn/autoencoders" },
+      { title: "GANs", href: "/learn/gans" },
+      { title: "Diffusion & flows", href: "/learn/diffusion" },
     ],
   },
   {
@@ -199,7 +244,7 @@ export const PILLARS: Group[] = [
       { title: "Accuracy, precision, recall, F1", href: "/learn/evaluation/precision-recall-and-f1" },
       { title: "ROC/AUC & precision–recall", href: "/learn/evaluation/roc-auc-and-pr-curves" },
       { title: "Calibration & cost-sensitive thresholds", href: "/learn/evaluation/calibration" },
-      { title: "Regression metrics & cross-validation", href: "/learn/evaluation/rmse-vs-mae" },
+      { title: "Regression metrics & cross-validation", href: "/learn/evaluation/the-guess-each-error-wants" },
     ],
   },
   {
@@ -275,16 +320,6 @@ export const FOUNDATIONS: Group[] = [
     ],
   },
   {
-    name: "Revision",
-    color: "var(--c-fundamentals)",
-    blurb: "One route through seven subjects, two full papers against the clock, and a page to reread for each.",
-    tracks: [
-      { title: "The study route", href: "/learn/revision" },
-      { title: "Two timed papers", href: "/learn/revision/paper-one" },
-      { title: "Seven one-page summaries", href: "/learn/revision/probability-and-statistics" },
-    ],
-  },
-  {
     name: "Learning theory",
     color: "var(--c-theory)",
     blurb: "Tier 3 — the guarantees behind why learning works.",
@@ -301,10 +336,21 @@ export const FOUNDATIONS: Group[] = [
     color: "var(--c-data)",
     blurb: "The engine under almost every model you'll train.",
     tracks: [
-      { title: "Gradient descent" },
-      { title: "SGD, momentum, Adam" },
-      { title: "Convex vs non-convex landscapes" },
-      { title: "Coordinate descent" },
+      { title: "The slope and the step", href: "/learn/optimisation" },
+      { title: "Fading and exploding gradients", href: "/learn/optimisation/fading-gradients" },
+      { title: "Momentum, AdaGrad, RMSProp & Adam", href: "/learn/optimisation/momentum" },
+      { title: "Choosing an optimiser", href: "/learn/optimisation/a-fair-race" },
+      { title: "Designing your own", href: "/learn/optimisation/start-from-the-fault" },
+    ],
+  },
+  {
+    name: "Revision",
+    color: "var(--c-fundamentals)",
+    blurb: "One route through seven subjects, two full papers against the clock, and a page to reread for each.",
+    tracks: [
+      { title: "The study route", href: "/learn/revision" },
+      { title: "Two timed papers", href: "/learn/revision/paper-one" },
+      { title: "Seven one-page summaries", href: "/learn/revision/probability-and-statistics" },
     ],
   },
 ];

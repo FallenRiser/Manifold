@@ -77,7 +77,7 @@ export default function TheKMeansIdeaPage() {
         </p>
 
         <PrevNext
-          prev={{ href: "/learn/k-means/the-curse-of-dimensionality", label: "The curse of dimensionality" }}
+          prev={{ href: "/learn/k-means/useless-columns", label: "When useless columns drown the groups" }}
           next={{ href: "/learn/k-means/the-objective-inertia", label: "The objective: inertia" }}
         />
       </div>

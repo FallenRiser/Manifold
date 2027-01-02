@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { MemoryBars } from "@/components/figures/arch/ArchFigures";
@@ -68,7 +69,7 @@ export default function MemoryAndComputePage() {
         <h2>How they scale</h2>
         <p>
           The table below, measured on a 784 &rarr; 128 &rarr; 64 &rarr; 10 network from the{" "}
-          <Link href="/learn/backpropagation/batch-size-and-noise" style={link}>backpropagation track</Link>,
+          <Link href="/learn/backpropagation/the-memory-bill" style={link}>backpropagation track</Link>,
           makes the split concrete.
         </p>
 
@@ -301,6 +302,8 @@ export default function MemoryAndComputePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "When it doesn't fit (in practice)", href: "/learn/deep-learning-in-practice/when-it-doesnt-fit" }]} />
 
         <PrevNext
           prev={{ href: "/learn/architecture-design/width-schedules", label: "Funnel, constant, or inverted?" }}

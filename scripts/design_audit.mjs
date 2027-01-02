@@ -29,6 +29,7 @@ export const BUILD_ORDER = [
   "lies-of-p-capstone", "function-approximation", "building-environments",
   "support-vector-machines", "message-routing-capstone", "statistical-inference",
   "programming-and-algorithms", "databases", "search-and-reasoning", "revision",
+  "text-as-numbers", "optimisation", "recurrent-networks", "attention-and-transformers", "large-language-models", "convolutional-networks", "deep-learning-in-practice", "autoencoders", "gans", "diffusion", "seeing-more", "networks-on-graphs", "worked-on-my-desk-capstone",
 ];
 
 const read = (f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");

@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { KNN_SETUP } from "@/lib/runtimeSetup";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Why feature scaling matters — Manifold",
@@ -136,6 +137,8 @@ export default function FeatureScalingPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Why scaling matters (k-means)", href: "/learn/k-means/why-scaling-matters" }, { label: "Feature scaling (linear regression)", href: "/learn/linear-regression/feature-scaling" }, { label: "Scaling & transforms (data workflow)", href: "/learn/data-workflow/scaling-and-transforms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-nearest-neighbors/distance-metrics-for-k-nn", label: "Distance metrics for k-NN" }}

@@ -115,7 +115,7 @@ export default function NuSvrPage() {
 
         <PrevNext
           prev={{ href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma", label: "Hyperparameters: C, ε, γ" }}
-          next={{ href: "/learn/support-vector-regression/kernel-ridge-vs-svr", label: "Kernel ridge vs SVR" }}
+          next={{ href: "/learn/support-vector-regression/by-hand", label: "Support vector regression by hand" }}
         />
       </div>
     </article>

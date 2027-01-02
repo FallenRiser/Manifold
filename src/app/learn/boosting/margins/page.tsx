@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -117,6 +118,8 @@ export default function MarginsPage() {
           wrong thing to watch.</strong> The margin distribution is the real state of a boosted model, and it can
           keep improving long after the training predictions have stopped changing.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Why boosting doesn't overfit (usually) (learning theory)", href: "/learn/learning-theory/boosting-and-margins" }]} />
 
         <PrevNext
           prev={{ href: "/learn/boosting/adaboost-exponential-loss", label: "Why AdaBoost works: exponential loss" }}

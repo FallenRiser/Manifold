@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { MulticollinearityRidgeLab } from "@/components/labs/MulticollinearityRidgeLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
@@ -79,6 +80,8 @@ export default function MulticollinearityPage() {
 
         <h2>See OLS blow up, then ridge rescue it</h2>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Multicollinearity (linear regression)", href: "/learn/linear-regression/multicollinearity" }]} />
 
         <PrevNext
           prev={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: "The shrinkage effect & coefficient paths" }}

@@ -91,8 +91,8 @@ export default function WhenToUseSVRPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/support-vector-regression/scaling-svr-to-large-n", label: "Scaling SVR to large n" }}
-          next={{ href: "/learn/support-vector-regression/worked-example", label: "A worked example" }}
+          prev={{ href: "/learn/support-vector-regression/what-a-big-table-costs", label: "What a big table costs" }}
+          next={{ href: "/learn/support-vector-regression/how-big-a-miss-is-free", label: "How big a miss is free?" }}
         />
       </div>
     </article>

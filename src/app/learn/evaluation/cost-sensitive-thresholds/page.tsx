@@ -129,7 +129,7 @@ export default function CostSensitivePage() {
 
         <PrevNext
           prev={{ href: "/learn/evaluation/calibration", label: "Calibration: is 0.8 really 80%?" }}
-          next={{ href: "/learn/evaluation/rmse-vs-mae", label: "RMSE vs MAE: which error?" }}
+          next={{ href: "/learn/evaluation/the-guess-each-error-wants", label: "The guess each error wants" }}
         />
       </div>
     </article>

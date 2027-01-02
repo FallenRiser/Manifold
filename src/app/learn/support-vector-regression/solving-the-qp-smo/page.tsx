@@ -2,6 +2,7 @@ import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Solving the QP: SMO — Manifold",
@@ -76,7 +77,7 @@ export default function SmoPage() {
         <ul style={ul}>
           <li><strong>No <M>{String.raw`O(n^2)`}</M> memory.</strong> Kernel entries are computed on demand, so SMO scales to problems whose full kernel matrix would never fit in RAM.</li>
           <li><strong>Sparsity emerges naturally.</strong> Points that stay inside the tube keep multiplier zero throughout — they are never support vectors, and the final model ignores them.</li>
-          <li><strong>It is what you are already running.</strong> <code>sklearn.svm.SVR</code> wraps libsvm, whose core is exactly this SMO loop. Understanding it explains the training-time behaviour you see — and why it is superlinear in <M>{String.raw`n`}</M>, the subject of <Link href="/learn/support-vector-regression/scaling-svr-to-large-n" style={inlineLink}>scaling SVR</Link>.</li>
+          <li><strong>It is what you are already running.</strong> <code>sklearn.svm.SVR</code> wraps libsvm, whose core is exactly this SMO loop. Understanding it explains the training-time behaviour you see — and why it is superlinear in <M>{String.raw`n`}</M>, the subject of <Link href="/learn/support-vector-regression/what-a-big-table-costs" style={inlineLink}>scaling SVR</Link>.</li>
         </ul>
 
         <Callout color="var(--c-regression)" title={<>Cost, honestly</>}>
@@ -110,9 +111,11 @@ export default function SmoPage() {
           ]}
         />
 
+        <Backlinks label="On the same subject" items={[{ label: "Solving it: SMO (SVM)", href: "/learn/support-vector-machines/solving-it-smo" }]} />
+
         <PrevNext
           prev={{ href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick", label: "The dual & the kernel trick" }}
-          next={{ href: "/learn/support-vector-regression/kernels-for-svr", label: "Kernels for SVR" }}
+          next={{ href: "/learn/support-vector-regression/past-the-edge", label: "Past the edge of the data" }}
         />
       </div>
     </article>

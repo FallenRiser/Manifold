@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
@@ -158,6 +159,8 @@ export default function LearningRatePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Too short, too long, and the edge between (optimisers)", href: "/learn/optimisation/step-size" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/backprop-bugs", label: "The bugs you will actually hit" }}

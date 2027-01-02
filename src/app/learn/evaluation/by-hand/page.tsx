@@ -306,8 +306,8 @@ export default function MetricsByHandPage() {
         <Practice accent={SKY} problems={METRIC_PROBLEMS} />
 
         <PrevNext
-          prev={{ href: "/learn/evaluation/r-squared", label: "R² & adjusted R²" }}
-          next={{ href: "/learn/evaluation/cross-validation", label: "One split isn't enough: cross-validation" }}
+          prev={{ href: "/learn/evaluation/r-squared", label: "Same mistakes, another R²" }}
+          next={{ href: "/learn/evaluation/cross-validation", label: "How lucky was that split?" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: a threshold on a probability only makes sense if the <Link href="/learn/evaluation/calibration" style={link}>probabilities are honest</Link>. And with a few hundred test cases, every one of these numbers has a{" "}

@@ -37,6 +37,19 @@ import { LEARNING_TOTAL, LEARNING_DONE } from "./learningTrack";
 import { FA_TOTAL, FA_DONE } from "./functionApproximationTrack";
 import { ENV_TOTAL, ENV_DONE } from "./envBuildingTrack";
 
+import { TEXT_TOTAL, TEXT_DONE } from "./textTrack";
+import { RECURRENT_TOTAL, RECURRENT_DONE } from "./recurrentTrack";
+import { ATTENTION_TOTAL, ATTENTION_DONE } from "./attentionTrack";
+import { LLM_TOTAL, LLM_DONE } from "./llmTrack";
+import { CONV_TOTAL, CONV_DONE } from "./convTrack";
+import { PRACTICE_TOTAL, PRACTICE_DONE } from "./practiceTrack";
+import { AUTOENCODER_TOTAL, AUTOENCODER_DONE } from "./autoencoderTrack";
+import { GAN_TOTAL, GAN_DONE } from "./ganTrack";
+import { DIFFUSION_TOTAL, DIFFUSION_DONE } from "./diffusionTrack";
+import { SEEING_TOTAL, SEEING_DONE } from "./seeingTrack";
+import { GRAPH_TOTAL, GRAPH_DONE } from "./graphTrack";
+import { DESK_TOTAL, DESK_DONE } from "./deskCapstoneTrack";
+import { OPTIM_TOTAL, OPTIM_DONE } from "./optimTrack";
 import { DW_TOTAL, DW_DONE } from "./dataWorkflowTrack";
 import { EVAL_TOTAL, EVAL_DONE } from "./evaluationTrack";
 import { MS_TOTAL, MS_DONE } from "./modelSelectionTrack";
@@ -86,6 +99,19 @@ export const TRACK_COUNTS: Record<string, Counts> = {
   "/learn/initialisation-and-normalisation": c(INIT_DONE, INIT_TOTAL),
   "/learn/nn-regularisation": c(REG_NN_DONE, REG_NN_TOTAL),
 
+  "/learn/text-as-numbers": c(TEXT_DONE, TEXT_TOTAL),
+  "/learn/recurrent-networks": c(RECURRENT_DONE, RECURRENT_TOTAL),
+  "/learn/attention-and-transformers": c(ATTENTION_DONE, ATTENTION_TOTAL),
+  "/learn/large-language-models": c(LLM_DONE, LLM_TOTAL),
+  "/learn/convolutional-networks": c(CONV_DONE, CONV_TOTAL),
+  "/learn/deep-learning-in-practice": c(PRACTICE_DONE, PRACTICE_TOTAL),
+  "/learn/autoencoders": c(AUTOENCODER_DONE, AUTOENCODER_TOTAL),
+  "/learn/gans": c(GAN_DONE, GAN_TOTAL),
+  "/learn/diffusion": c(DIFFUSION_DONE, DIFFUSION_TOTAL),
+  "/learn/seeing-more": c(SEEING_DONE, SEEING_TOTAL),
+  "/learn/networks-on-graphs": c(GRAPH_DONE, GRAPH_TOTAL),
+  "/learn/optimisation": c(OPTIM_DONE, OPTIM_TOTAL),
+
   "/learn/markov-decision-processes": c(MDP_DONE, MDP_TOTAL),
   "/learn/planning": c(PLANNING_DONE, PLANNING_TOTAL),
   "/learn/learning": c(LEARNING_DONE, LEARNING_TOTAL),
@@ -111,6 +137,7 @@ export const CAPSTONE_COUNTS: Record<string, Counts> = {
   "/learn/warehouse-robot-capstone": c(RL_CAP_DONE, RL_CAP_TOTAL),
   "/learn/lies-of-p-capstone": c(LOP_CAP_DONE, LOP_CAP_TOTAL),
   "/learn/message-routing-capstone": c(ROUTING_DONE, ROUTING_TOTAL),
+  "/learn/worked-on-my-desk-capstone": c(DESK_DONE, DESK_TOTAL),
 };
 
 /** A group's tracks may deep-link into chapters (the pillars do), so fall back to the root. */

@@ -30,7 +30,7 @@ export const ARCH_TRACK: TrackChapter[] = [
     tier: 1,
     pages: [
       { title: "What width buys", href: "/learn/architecture-design/what-width-buys" },
-      { title: "Universal approximation, honestly", href: "/learn/architecture-design/universal-approximation" },
+      { title: "Counting the pieces", href: "/learn/architecture-design/counting-the-pieces" },
       { title: "The width plateau", href: "/learn/architecture-design/the-width-plateau" },
       { title: "When to go wider", href: "/learn/architecture-design/when-to-go-wider" },
     ],

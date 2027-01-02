@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -122,6 +123,8 @@ Robot joint angles: continuous -> uncountably many states`}</CodeOutput>
           the backup into a training target; AlphaGo plans by sampling instead of enumerating. You have already
           learned the part that lasts.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Too many states to enumerate (MDPs)", href: "/learn/markov-decision-processes/large-state-spaces" }, { label: "Function approximation", href: "/learn/function-approximation" }]} />
 
         <PrevNext
           prev={{ href: "/learn/planning/the-cost-of-a-sweep", label: "The cost of a sweep" }}

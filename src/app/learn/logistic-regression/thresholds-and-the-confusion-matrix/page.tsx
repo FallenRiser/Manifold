@@ -4,6 +4,7 @@ import { LabFrame } from "@/components/LabFrame";
 import { Term } from "@/components/Term";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-classification)";
 
@@ -112,6 +113,8 @@ export default function ThresholdsPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "The confusion matrix (evaluation)", href: "/learn/evaluation/the-confusion-matrix" }, { label: "ROC, AUC & precision–recall curves (evaluation)", href: "/learn/evaluation/roc-auc-and-pr-curves" }]} />
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/the-beautiful-gradient", label: "The beautiful gradient" }}

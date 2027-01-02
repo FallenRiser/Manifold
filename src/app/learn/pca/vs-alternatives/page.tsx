@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "PCA vs LDA, t-SNE & autoencoders — Manifold",
@@ -81,6 +82,8 @@ export default function VsAlternativesPage() {
           &ldquo;Like PCA, but nonlinear,&rdquo; &ldquo;like PCA, but supervised,&rdquo; &ldquo;like PCA, but
           learned&rdquo; — that&rsquo;s why it earned the first, deepest track. Next, two real datasets put it to work.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Autoencoders", href: "/learn/autoencoders" }]} />
 
         <PrevNext
           prev={{ href: "/learn/pca/when-pca-fails", label: "When PCA fails" }}

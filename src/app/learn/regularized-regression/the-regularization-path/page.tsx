@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { CoefPathLab } from "@/components/labs/CoefPathLab";
@@ -49,21 +50,9 @@ export default function PathPage() {
           <CoefPathLab start="lasso" />
         </LabFrame>
 
-        <h2>The whole path for the price of one fit</h2>
         <p>
-          You might expect computing the path to mean refitting at hundreds of λ values. It&rsquo;s far cheaper:
+          Doesn&rsquo;t that take hundreds of fits? You&rsquo;d think so. It costs hardly more than one, because each fit can start where the last one stopped. How that works has <Link href="/learn/regularized-regression/the-full-path-and-warm-starts" style={{ color: "var(--brand)", textDecoration: "none" }}>its own page</Link>.
         </p>
-        <ul style={ul}>
-          <li>
-            <strong>LARS</strong> (Least Angle Regression) computes the exact piecewise-linear path directly,
-            jumping between the &ldquo;knots&rdquo; where the active set changes — the full path for roughly the cost of
-            one least-squares fit.
-          </li>
-          <li>
-            <strong>Coordinate descent with warm starts</strong> solves along a λ grid, each fit initialised
-            from the previous one, so each step converges almost instantly. This is scikit-learn&rsquo;s default.
-          </li>
-        </ul>
 
         <Callout color="var(--c-regression)" title={<>The path is how you choose λ</>}>
           Overlay cross-validation error along the path and the best λ is the point with lowest CV error —
@@ -109,6 +98,5 @@ plt.xlabel("log10(λ)"); plt.ylabel("coefficient")   # the path figure
 plt.show()`;
 
 
-const ul: React.CSSProperties = { margin: "0 0 10px", paddingLeft: "1.3em", fontSize: 15, color: "var(--muted)", lineHeight: 1.8 };
 
 

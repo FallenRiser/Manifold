@@ -99,7 +99,7 @@ export default function CaseAPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/support-vector-regression/worked-example", label: "A worked example" }}
+          prev={{ href: "/learn/support-vector-regression/how-big-a-miss-is-free", label: "How big a miss is free?" }}
           next={{ href: "/learn/support-vector-regression/case-b-robustness", label: "Case B: robustness to outliers" }}
         />
       </div>

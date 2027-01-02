@@ -124,7 +124,7 @@ export default function CaseBPage() {
 
         <PrevNext
           prev={{ href: "/learn/support-vector-regression/case-a-forecasting", label: "Case A: forecasting a chaotic series" }}
-          next={{ href: "/map", label: "The map", lead: "" }}
+          next={{ href: "/learn/logistic-regression", label: "Logistic regression", lead: "Next track:" }}
         />
       </div>
     </article>

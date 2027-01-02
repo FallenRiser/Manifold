@@ -23,19 +23,19 @@ export const SVR_TRACK: TrackChapter[] = [
       { title: "The primal problem", href: "/learn/support-vector-regression/the-primal-problem" },
       { title: "The dual & the kernel trick", href: "/learn/support-vector-regression/the-dual-and-the-kernel-trick" },
       { title: "Solving the QP: SMO", href: "/learn/support-vector-regression/solving-the-qp-smo" },
-      { title: "Kernels for SVR", href: "/learn/support-vector-regression/kernels-for-svr" },
+      { title: "Past the edge of the data", href: "/learn/support-vector-regression/past-the-edge" },
       { title: "Hyperparameters: C, ε, γ", href: "/learn/support-vector-regression/hyperparameters-c-epsilon-gamma" },
       { title: "ν-SVR: controlling the support vectors", href: "/learn/support-vector-regression/nu-svr" },
+      { title: "Support vector regression by hand", href: "/learn/support-vector-regression/by-hand" },
     ],
   },
   {
     title: "In practice",
     tier: 2,
     pages: [
-      { title: "Kernel ridge vs SVR", href: "/learn/support-vector-regression/kernel-ridge-vs-svr" },
-      { title: "Scaling SVR to large n", href: "/learn/support-vector-regression/scaling-svr-to-large-n" },
+      { title: "What a big table costs", href: "/learn/support-vector-regression/what-a-big-table-costs" },
       { title: "When to use SVR", href: "/learn/support-vector-regression/when-to-use-svr" },
-      { title: "A worked example", href: "/learn/support-vector-regression/worked-example" },
+      { title: "How big a miss is free?", href: "/learn/support-vector-regression/how-big-a-miss-is-free" },
     ],
   },
   {

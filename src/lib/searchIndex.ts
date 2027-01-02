@@ -28,6 +28,19 @@ import { BP_TRACK } from "./backpropTrack";
 import { ACT_TRACK } from "./activationsTrack";
 import { ARCH_TRACK } from "./architectureTrack";
 import { INIT_TRACK } from "./initNormTrack";
+import { TEXT_TRACK } from "./textTrack";
+import { RECURRENT_TRACK } from "./recurrentTrack";
+import { ATTENTION_TRACK } from "./attentionTrack";
+import { LLM_TRACK } from "./llmTrack";
+import { CONV_TRACK } from "./convTrack";
+import { PRACTICE_TRACK } from "./practiceTrack";
+import { AUTOENCODER_TRACK } from "./autoencoderTrack";
+import { GAN_TRACK } from "./ganTrack";
+import { DIFFUSION_TRACK } from "./diffusionTrack";
+import { SEEING_TRACK } from "./seeingTrack";
+import { GRAPH_TRACK } from "./graphTrack";
+import { DESK_TRACK } from "./deskCapstoneTrack";
+import { OPTIM_TRACK } from "./optimTrack";
 import { REG_NN_TRACK } from "./regularisationTrack";
 import { MDP_TRACK } from "./mdpTrack";
 import { PLANNING_TRACK } from "./planningTrack";
@@ -39,6 +52,7 @@ import { LOP_CAP_TRACK } from "./lopCapstoneTrack";
 import { ROUTING_TRACK } from "./routingCapstoneTrack";
 import { FA_TRACK } from "./functionApproximationTrack";
 import { ENV_TRACK } from "./envBuildingTrack";
+import { USUAL_NAMES } from "./usualNames";
 import type { TrackChapter } from "./linearRegressionTrack";
 
 // Flat, static search index over every live lesson page, built from the track
@@ -50,6 +64,8 @@ export type SearchEntry = {
   chapter: string;
   href: string;
   accent: string; // family colour token
+  names?: string[]; // what books call it (usualNames.ts)
+  hit?: string; // the name that matched a search
 };
 
 const TRACKS: { name: string; accent: string; chapters: TrackChapter[] }[] = [
@@ -70,6 +86,19 @@ const TRACKS: { name: string; accent: string; chapters: TrackChapter[] }[] = [
   { name: "Support vector machines", accent: "var(--c-classification)", chapters: SVM_TRACK },
   { name: "Evaluation & metrics", accent: "var(--c-metrics)", chapters: EVAL_TRACK },
   { name: "Math foundations", accent: "var(--c-fundamentals)", chapters: MF_TRACK },
+  { name: "Optimisers", accent: "var(--c-data)", chapters: OPTIM_TRACK },
+  { name: "Text as numbers", accent: "var(--c-regression)", chapters: TEXT_TRACK },
+  { name: "Recurrent networks", accent: "var(--c-regression)", chapters: RECURRENT_TRACK },
+  { name: "Attention & transformers", accent: "var(--c-regression)", chapters: ATTENTION_TRACK },
+  { name: "Large language models", accent: "var(--c-regression)", chapters: LLM_TRACK },
+  { name: "Convolutional networks", accent: "var(--c-clustering)", chapters: CONV_TRACK },
+  { name: "Deep learning in practice", accent: "var(--c-neural)", chapters: PRACTICE_TRACK },
+  { name: "Autoencoders & VAEs", accent: "var(--c-dimred)", chapters: AUTOENCODER_TRACK },
+  { name: "GANs", accent: "var(--c-dimred)", chapters: GAN_TRACK },
+  { name: "Diffusion & flows", accent: "var(--c-dimred)", chapters: DIFFUSION_TRACK },
+  { name: "Seeing more than a label", accent: "var(--c-clustering)", chapters: SEEING_TRACK },
+  { name: "Networks on graphs", accent: "var(--c-neural)", chapters: GRAPH_TRACK },
+  { name: "Capstone: It worked on my desk", accent: "var(--c-neural)", chapters: DESK_TRACK },
   { name: "Statistical inference", accent: "var(--c-inference)", chapters: INF_TRACK },
   { name: "Programming & algorithms", accent: "var(--c-code)", chapters: ALG_TRACK },
   { name: "Databases", accent: "var(--c-metrics)", chapters: DB_TRACK },
@@ -100,12 +129,12 @@ export const SEARCH_INDEX: SearchEntry[] = TRACKS.flatMap((t) =>
   t.chapters.flatMap((c) =>
     c.pages
       .filter((p): p is { title: string; href: string } => Boolean(p.href))
-      .map((p) => ({ title: p.title, track: t.name, chapter: c.title, href: p.href, accent: t.accent })),
+      .map((p) => ({ title: p.title, track: t.name, chapter: c.title, href: p.href, accent: t.accent, names: USUAL_NAMES[p.href] })),
   ),
 );
 
 // Lightweight scorer: word-prefix and substring matches over title, chapter,
-// and track name. ~200 entries — no search library needed.
+// track name and the standard names of a page. ~200 entries — no search library needed.
 export function searchPages(query: string, limit = 12): SearchEntry[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -114,16 +143,18 @@ export function searchPages(query: string, limit = 12): SearchEntry[] {
   for (const e of SEARCH_INDEX) {
     const title = e.title.toLowerCase();
     const hay = `${title} ${e.chapter.toLowerCase()} ${e.track.toLowerCase()}`;
-    let score = 0;
+    // one standard name that holds every word of the search counts nearly as much as the title
+    const hit = e.names?.find((n) => terms.every((x) => n.toLowerCase().includes(x)));
+    let score = hit ? (hit.toLowerCase().startsWith(q) ? 7 : 5) : 0;
     let ok = true;
     for (const term of terms) {
       if (title.startsWith(term)) score += 6;
       else if (title.split(/[^a-z0-9²]+/).some((w) => w.startsWith(term))) score += 4;
       else if (title.includes(term)) score += 3;
       else if (hay.includes(term)) score += 1;
-      else { ok = false; break; }
+      else if (!hit) { ok = false; break; }
     }
-    if (ok) scored.push({ e, s: score });
+    if (ok) scored.push({ e: hit && !title.includes(q) ? { ...e, hit } : e, s: score });
   }
   return scored
     .sort((a, b) => b.s - a.s || a.e.title.length - b.e.title.length)

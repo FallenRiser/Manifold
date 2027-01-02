@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HousingGeoMap } from "@/components/figures/HousingGeoMap";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
 
@@ -83,7 +84,7 @@ export default function CapstoneHubPage() {
         </p>
         <p>
           It&rsquo;s also fully reproducible: the dataset and the entire analysis as a runnable Jupyter notebook are{" "}
-          <a href="/learn/california-housing-capstone/takeaways#reproduce-it-yourself">downloadable from the final page</a> —
+          <Link href="/learn/california-housing-capstone/takeaways#reproduce-it-yourself">downloadable from the final page</Link> —
           every number on these pages falls out of running it top to bottom.
         </p>
 

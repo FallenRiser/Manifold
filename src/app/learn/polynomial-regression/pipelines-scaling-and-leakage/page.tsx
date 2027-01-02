@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-regression)";
 
@@ -130,6 +131,8 @@ export default function PipelinesLeakagePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "The many faces of leakage (data workflow)", href: "/learn/data-workflow/the-many-faces-of-leakage" }]} />
 
         <PrevNext
           prev={{ href: "/learn/polynomial-regression/regularizing-the-basis", label: "Regularising the basis" }}

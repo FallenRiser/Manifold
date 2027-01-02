@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -61,8 +62,7 @@ export default function ChoosingLambdaPage() {
 
         <Callout color="var(--c-regression)" title={<>Practical tips</>}>
           Search λ on a <strong>log scale</strong> (e.g. <M>{String.raw`10^{-3}`}</M> to <M>{String.raw`10^{3}`}</M>) —
-            it spans orders of magnitude. Always <strong>standardise features first</strong>, or the penalty
-            hits large-scale features unfairly (its own page). And consider the <strong>one-standard-error
+            it spans orders of magnitude. Always <strong>standardise features first</strong>, or the penalty hits the features with small numbers hardest, whatever they&rsquo;re worth (that was <Link href="/learn/regularized-regression/standardize-first" style={{ color: "var(--brand)", textDecoration: "none" }}>Standardise first</Link>). And consider the <strong>one-standard-error
             rule</strong>: rather than the exact CV minimum, pick the simplest model (largest λ) within one
             standard error of it, for a more robust, slightly more regularised choice.
         </Callout>

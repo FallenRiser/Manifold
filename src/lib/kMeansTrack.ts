@@ -12,8 +12,8 @@ export const KM_TRACK: TrackChapter[] = [
       { title: "What is clustering?", href: "/learn/k-means" },
       { title: "The unsupervised landscape", href: "/learn/k-means/the-unsupervised-landscape" },
       { title: "Similarity & distance", href: "/learn/k-means/similarity-and-distance" },
-      { title: "Distance metrics in depth", href: "/learn/k-means/distance-metrics-in-depth" },
-      { title: "The curse of dimensionality", href: "/learn/k-means/the-curse-of-dimensionality" },
+      { title: "Every distance has its own centre", href: "/learn/k-means/every-distance-has-its-centre" },
+      { title: "When useless columns drown the groups", href: "/learn/k-means/useless-columns" },
     ],
   },
   {

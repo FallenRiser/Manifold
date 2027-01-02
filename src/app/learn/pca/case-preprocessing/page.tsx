@@ -150,7 +150,7 @@ PCA(40) : 0.9685`}</CodeOutput>
 
         <PrevNext
           prev={{ href: "/learn/pca/case-digits", label: "Case: compressing handwritten digits" }}
-          next={{ href: "/map", label: "The map", lead: "" }}
+          next={{ href: "/learn/perceptron-to-mlp", label: "From one unit to a network", lead: "Next track:" }}
         />
       </div>
     </article>

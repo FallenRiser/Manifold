@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -572,6 +573,8 @@ y_i = y_j:\quad L = \max(0,\; \alpha_i + \alpha_j - C), \quad H = \min(C,\; \alp
           ]}
         />
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "Solving the QP: SMO (SVR)", href: "/learn/support-vector-regression/solving-the-qp-smo" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/kernels-you-will-actually-use", label: "Kernels you'll actually use" }}

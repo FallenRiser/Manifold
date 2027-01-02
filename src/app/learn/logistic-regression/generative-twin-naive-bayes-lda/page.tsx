@@ -4,6 +4,7 @@ import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-classification)";
 
@@ -53,7 +54,7 @@ export default function GenerativeTwinPage() {
           That assumption is usually false — features correlate — but it makes estimation trivial and, for
           ranking, often works anyway. Its price shows up not in the ranking but in the <em>probabilities</em>:
           when features are correlated, naive Bayes counts the same evidence several times and becomes wildly
-          overconfident. That is exactly the failure the calibration page measured.
+          overconfident. How far off that can be is what the lab below shows.
         </p>
 
         <PredictPrompt
@@ -143,6 +144,8 @@ export default function GenerativeTwinPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Generative vs discriminative (naive Bayes)", href: "/learn/naive-bayes/generative-vs-discriminative" }, { label: "Naive Bayes vs logistic regression (naive Bayes)", href: "/learn/naive-bayes/vs-logistic-regression" }]} />
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/logistic-regression-as-a-glm", label: "Logistic regression as a GLM" }}

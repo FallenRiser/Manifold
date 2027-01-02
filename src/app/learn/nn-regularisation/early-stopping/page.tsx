@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -267,6 +268,8 @@ export default function EarlyStoppingPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Early stopping (model selection)", href: "/learn/model-selection/early-stopping" }, { label: "Early stopping & staged prediction (boosting)", href: "/learn/boosting/early-stopping" }]} />
 
         <PrevNext
           prev={{ href: "/learn/nn-regularisation/ensemble-interpretation", label: "The ensemble interpretation" }}

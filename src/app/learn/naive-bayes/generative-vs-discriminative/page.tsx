@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
@@ -156,6 +157,8 @@ for c in (0, 1):
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "The generative twin: naive Bayes & LDA (logistic regression)", href: "/learn/logistic-regression/generative-twin-naive-bayes-lda" }]} />
 
         <PrevNext
           prev={{ href: "/learn/naive-bayes/prior-likelihood-posterior", label: "Prior, likelihood, posterior" }}

@@ -56,9 +56,9 @@ export const LOG_TRACK: TrackChapter[] = [
     title: "Probabilities you can trust",
     tier: 2,
     pages: [
-      { title: "Calibration: is 0.8 really 80%?", href: "/learn/logistic-regression/calibration" },
-      { title: "ROC, AUC & choosing a threshold", href: "/learn/logistic-regression/roc-auc-and-thresholds" },
-      { title: "Cost-sensitive decisions", href: "/learn/logistic-regression/cost-sensitive-decisions" },
+      { title: "Why its percentages add up", href: "/learn/logistic-regression/calibration" },
+      { title: "The same model in another town", href: "/learn/logistic-regression/another-town" },
+      { title: "Fifty calls a day", href: "/learn/logistic-regression/fifty-calls" },
     ],
   },
   {

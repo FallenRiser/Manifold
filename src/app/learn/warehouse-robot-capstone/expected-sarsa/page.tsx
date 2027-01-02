@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { WorkOrder, TransferBox, PlaybookRule } from "@/components/capstone/warehouse";
@@ -121,6 +122,8 @@ At state (1,3) empty, action=down, most-likely next state:
           it</strong> — Expected SARSA keeps SARSA&rsquo;s mean, drops its target variance to zero, and trades{" "}
           <M>{String.raw`|A|\times`}</M> compute per step for steadier convergence.
         </PlaybookRule>
+
+        <Backlinks label="On the same subject" items={[{ label: "Expected SARSA (learning)", href: "/learn/learning/expected-sarsa" }]} />
 
         <PrevNext
           prev={{ href: "/learn/warehouse-robot-capstone/sarsa", label: "SARSA: valuing the policy you run" }}

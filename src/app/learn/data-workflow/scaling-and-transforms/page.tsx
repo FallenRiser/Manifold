@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { ScalingLab } from "@/components/labs/ScalingLab";
 
@@ -130,6 +131,8 @@ export default function ScalingPage() {
           gradient-boosted model is time spent producing no change, and the fact that it is so widely done anyway
           is a good illustration of preprocessing being treated as ritual rather than as modelling.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Why scaling matters (k-means)", href: "/learn/k-means/why-scaling-matters" }, { label: "Why feature scaling matters (k-NN)", href: "/learn/k-nearest-neighbors/why-feature-scaling-matters" }, { label: "Feature scaling (linear regression)", href: "/learn/linear-regression/feature-scaling" }]} />
 
         <PrevNext
           prev={{ href: "/learn/data-workflow/encoding-categoricals", label: "Encoding categoricals" }}

@@ -177,6 +177,8 @@ export default function CrossValidationBiasVariancePage() {
           ]}
         />
 
+        <Backlinks label="On the same subject" items={[{ label: "Cross-validation (model selection)", href: "/learn/model-selection/cross-validation" }, { label: "How lucky was that split? (evaluation)", href: "/learn/evaluation/cross-validation" }]} />
+
         <PrevNext
           prev={{ href: "/learn/linear-regression/rmse-vs-mae", label: "RMSE vs MAE" }}
           next={{ href: "/learn/linear-regression/transformations", label: "Transformations" }}

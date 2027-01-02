@@ -3,6 +3,7 @@ import { CorrelatedVarianceLab } from "@/components/labs/CorrelatedVarianceLab";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { LabFrame } from "@/components/LabFrame";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 
 export const metadata = {
@@ -81,6 +82,8 @@ export default function WhyAveragingPage() {
           <Link href="/learn/random-forests/decorrelating-the-trees" style={link}>decorrelation page</Link>.
           Theory and the lab agree.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "The bias–variance profile (trees)", href: "/learn/decision-trees/bias-and-variance-of-trees" }, { label: "Bias, variance & why it isn't bagging (boosting)", href: "/learn/boosting/bias-variance" }]} />
 
         <PrevNext
           prev={{ href: "/learn/random-forests/quantile-regression-forests", label: "Quantile forests & prediction intervals" }}

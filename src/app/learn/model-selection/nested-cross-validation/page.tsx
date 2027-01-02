@@ -1,5 +1,6 @@
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { Quiz } from "@/components/Quiz";
 import { CodeBlock } from "@/components/CodeBlock";
 
@@ -192,6 +193,8 @@ export default function NestedCvPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Cross-validating the penalty (ridge and Lasso)", href: "/learn/regularized-regression/cross-validating-the-penalty" }]} />
 
         <PrevNext
           prev={{ href: "/learn/model-selection/how-many-folds", label: "How many folds?" }}

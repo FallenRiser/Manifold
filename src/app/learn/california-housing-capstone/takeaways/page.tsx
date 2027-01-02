@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
@@ -51,7 +52,7 @@ after clip(0.15, 5.0): min = 0.438  max = 5.00`}</CodeOutput>
           Even at R² 0.858 the work isn&rsquo;t &ldquo;done.&rdquo; Next steps: <strong>combine the upgrades</strong> — a
             censored <em>boosting</em> objective marries Upgrade 2&rsquo;s cap-awareness with the ensemble&rsquo;s power,
             attacking the one weakness we couldn&rsquo;t (the cap-zone RMSE). We actually did this one — the{" "}
-            <a href="/learn/california-housing-capstone/censored-boosting">bonus epilogue</a> builds it and cuts
+            <Link href="/learn/california-housing-capstone/censored-boosting">bonus epilogue</Link> builds it and cuts
             cap-zone error 7%. Still open: <strong>tune with nested CV</strong> and a
             proper <strong>spatial cross-validation</strong> (block-by-region, since neighbouring rows leak); add{" "}
             <strong>richer features</strong> (real coastline distance, school/crime data); and <strong>quantify

@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { Quiz } from "@/components/Quiz";
 
@@ -177,6 +178,8 @@ for degree in [1, 2, 3, 7]:
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Polynomial regression (polynomials)", href: "/learn/polynomial-regression/polynomial-features" }]} />
 
         <PrevNext
           prev={{ href: "/learn/linear-regression/categorical-features", label: "Categorical features" }}

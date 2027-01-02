@@ -90,7 +90,9 @@ If you remember nothing else:
 - **One running dataset.** Linear regression uses the same 12 houses throughout, so the numbers become familiar. Pick one and stay with it.
 - **One recurring idea.** Every supervised model is a form, a loss and an optimiser. Show it on the track's opening page with `ModelAnatomy`.
 - **One closing case.** End with a worked case on real data. ◇ Neural, RL, SVM and inference tracks still lack one.
-- **One home per topic.** ◇ When two tracks need the same idea, one teaches it and the other links to it.
+- **One home per topic.** ◇ When two tracks need the same idea, one teaches it and the other links to it. If the second page is worth keeping, it gets a subject of its own that nobody teaches yet. `docs/audit-topics.md` lists the homes.
+- **The usual names.** ◇ A page with a plain title shows what books call it, under the introduction (`src/lib/usualNames.ts`). The search finds pages by these names.
+- **Which track after which** is in `src/lib/readingOrder.ts`. A new track goes in there, with what it really needs.
 - **Links both ways.** Use `Backlinks` for "builds on" and "where this goes next".
 - **A name for every page, even unbuilt ones.** An unbuilt page appears grey with no link. That honesty is deliberate.
 
@@ -204,7 +206,8 @@ Every callout gets its own specific title that says what job it does: "The dummy
 - **"Page 9".** The site shows no page numbers. Name the page and link to it.
 - **"Never" or "always"** unless the measurements really support it.
 - **A generalisation from one run.** Say how many runs agreed.
-- **A colour name** that doesn't match the chart, in either theme.
+- **A colour name** that doesn't match the chart, in either theme. `--mark-data` is orange, `--mark-space` violet.
+- **A question whose answer isn't among the choices.** When a measurement is repeated, check the prediction above the lab too, not only the text below it.
 - **American spelling.** The site is British: regularisation, neighbour, centre, optimise. Code, addresses and proper names stay as they are (`Normalizer`, NASA's Center for Near-Earth Object Studies).
 
 ---
@@ -288,6 +291,9 @@ Applies to math foundations, learning theory, model selection and statistical in
 - Only add `setup` if every cell on the page runs cleanly under it.
 - Keep cells to a few seconds. For longer work, show the measured result.
 - LightGBM, XGBoost, Gym and GPUs don't work there. RL worlds are written by hand in NumPy.
+- PyTorch doesn't either. The deep learning tracks have their own small engine, `ENGINE_SETUP`: tensors that remember, the backward pass, Adam. `ENGINE_SENTENCES_SETUP`, `CONV_ENGINE_SETUP` and the other setups build on it, so a recurrent network, a transformer and a convolutional network all train in the reader's browser.
+- PyTorch cells have no Run button. They show what they printed here, and `cells_regen.py` runs them again.
+- A run with hundreds of training steps can end a point higher or lower on another machine. Then the page says so.
 - The browser has older library versions than your computer (scikit-learn 1.3). **Press Run and compare** before publishing.
 
 ---
@@ -322,6 +328,8 @@ Every lab goes in `LabFrame`:
 - **The default must come from the lab's own data**, never copied from a script that uses other data.
 - **A solver in the browser needs a check** that it finished, not only that it stopped.
 - **Labs that replay a trained agent** use exact recorded data or a port tested against the Python.
+- **Labs that run a trained network live** load its weights from `src/data/*Nets.json`. `recur.ts`, `translate.ts`, `attend.ts` and `convo.ts` do the arithmetic, and each was compared with the Python version.
+- **Test the famous sentence before you repeat it.** In the deep learning tracks, about a dozen didn't survive as they stand: "attention alone can only average", "eight blocks without skips learn nothing", "rotary positions carry to longer texts", "soft odds are the secret of distillation". Each page says what we saw instead.
 
 ### Building
 - Hand-built with SVG and React. No chart library.
@@ -416,6 +424,7 @@ Report the spread, not the best run. If the textbook story doesn't show up in yo
 | Asteroid | Night sky | Star field, orbits |
 | Warehouse | Shop floor | Concrete, hazard tape, work orders |
 | Routing | Newsreader printout | Green-striped paper, message headers, red pen |
+| It worked on my desk | Sorting office | Airmail envelope that opens each page, stamp, postmark, yellow redirection label, rubber stamp with the rule, pigeonholes |
 | Lies of P | Gaslight | Soot, brass, puppet strings |
 
 - The world's surfaces look the same in light and dark. Concrete is concrete.
@@ -454,6 +463,7 @@ The site's credibility is one broken number away from gone.
 7. **Freeze everything a frozen result depends on**, including the thing you compared it against.
 8. **After changing two things at once, check where they meet.** That's where bugs hide.
 9. **Pasted output needs a guard** that re-runs it. A new track starts with none, so build one.
+   - The deep learning tracks never type a number at all. A script writes `src/data/<track>Facts.json`, and page and lab read it from there. Only the insight beside a lab is typed, and `lab_lines_check.cjs` compares that with the same file.
 10. **Prove a guard works by breaking it on purpose.**
 11. **An impossible number is a bug.** So is one that doesn't change when it should.
 12. **"That's all the data has" is a claim, so test it.** The asteroid capstone called 0.48 the ceiling of its data for four months. It was the ceiling of one row. One line of `groupby` gave 0.71. Ask what a row is before you write that nothing more is possible.
@@ -465,17 +475,18 @@ The site's credibility is one broken number away from gone.
 |---|---|
 | `npx tsc --noEmit` | Types |
 | `node scripts/check-pages.js` | Page rules: outputs sourced, sources exist, answers verified, wrapper present, no script names showing, every formula renders |
-| `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, and the shape its dots take |
+| `node scripts/tracks.mjs` | Does each page agree with its track: links, title, labels, tab title, the shape its dots take, the reading order and the usual names? Does every colour name exist, and does a lab wear its track's colour? |
 | `node scripts/palette.mjs --check` | Colour contrast, and that the palette file is current |
 | `python scripts/math_check.py` | Recomputes every maths answer |
 | `node scripts/solutions_check.cjs` | Is every practice solution a lesson: an idea, steps or a word on every choice, a check, and the right letters. Add a folder such as `math/` to check only that one |
 | `python scripts/steps_check.py` | Works out every equality between numbers in the formulas of pages and problems, 6 seconds. Add part of an address to check only that page |
-| `python scripts/cells_regen.py --check` | Runs the code cells of the exam tracks and compares them with the printed output |
+| `python scripts/cells_regen.py --check` | Runs the code cells of the exam tracks and all deep learning tracks and compares them with the printed output |
+| `python scripts/<name>_cases.py --check <part>` | Measures one part of a deep learning track again: `text`, `optim`, `seq`, `attn`, `conv`, `practice`, `llm`, `gen` (autoencoders), `gan`, `diff` (diffusion), `see` (detection, CLIP), `graph`, `desk` (the capstone). Each script lists its parts at the top. Some take minutes, so name the part |
 | `python scripts/sheet_facts.py` | Tries out the rules on the one-page summaries |
 | `python scripts/svm_regen.py --check` | SVM outputs (also `boss_regen`, `routing_regen`, `inference_regen`, `neo_regen`) |
 | `python scripts/neo_labs.py --check` | Every number behind the asteroid capstone's labs, about 3 minutes |
 | `python scripts/verify_capstone.py` | Housing capstone, about 8 minutes |
-| `node scripts/lab_lines_check.cjs` | Every number quoted in the "Try this" boxes of the regression, clustering, k-NN, kernel ridge and SVR tracks, 2 seconds |
+| `node scripts/lab_lines_check.cjs` | Every number quoted beside a lab, in most tracks and in all deep learning tracks, a few seconds |
 | `node scripts/design_audit.mjs` | Counts what every page has and lacks |
 
 ---
@@ -609,6 +620,11 @@ Adding a dependency needs a strong reason. There are only eight.
 | `src/lib/siteMap.ts`, `catalog.ts`, `searchIndex.ts` | Map, totals, search |
 | `src/lib/runtimeSetup.ts` | Python loaded before a page's code |
 | `src/lib/glide.ts` | Makes charts move smoothly |
+| `src/lib/recur.ts`, `translate.ts`, `attend.ts`, `convo.ts`, `optim.ts`, `gen.ts`, `diffuse.ts`, `desk.ts` | Small trained networks and optimisers that run live in labs. Each does the same arithmetic as its script |
+| `src/lib/boxes.ts`, `trays.ts`, `friends.ts`, `dice.ts` | Boxes and overlaps, stored trays, small graphs, a bell curve from uniform numbers |
+| `src/components/DrawPad.tsx`, `trayDraw.tsx` | A field to write in, and a picture with boxes on it |
+| `src/lib/say.ts` | Numbers in sentences: `big(12345)`, `share(0.97, 1)` |
+| `src/components/textDraw.tsx`, `pixDraw.tsx` | Drawings for text (a strip of tokens, tables of counts, `Facts`) and for pictures (photos, grids of numbers) |
 | `src/lib/dots.ts`, `trackDots.ts`, `bandPlan.ts` | What the dots in each band turn into |
 | `src/components/` | Shared parts |
 | `src/components/labs/`, `figures/`, `capstone/` | Labs, drawings, capstone skins |
@@ -626,7 +642,7 @@ Adding a dependency needs a strong reason. There are only eight.
 1. An outline in `src/lib/<name>Track.ts`, with unbuilt pages listed but not linked.
 2. A `layout.tsx` using `LessonShell` and `TrackSidebar`.
 3. Its colour in `families.ts`, its own shape in `trackDots.ts`, and a shape for each page in `bandPlan.ts`. Miss these and it has no colour, or an empty band.
-4. Entries in `siteMap.ts`, `catalog.ts` and `searchIndex.ts`. Miss `catalog.ts` and its pages aren't counted, which happened to SVM.
+4. Entries in `siteMap.ts`, `catalog.ts`, `searchIndex.ts` and the list in `scripts/design_audit.mjs`. Miss `catalog.ts` and its pages aren't counted, which happened to SVM.
 5. A `setup` for its code, a script for its numbers, and a guard for its outputs.
 
 A capstone also needs its skin in `globals.css` and its own folder of parts. A new family also needs a hue in `palette.mjs` and a drawing in `FamilyGlyph.tsx`.
@@ -644,6 +660,8 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 
 **Pages**
 - A line ending in `</em>` followed by a word loses its space. Add `{" "}` and check the rendered page.
+- **A page whose data file doesn't exist yet breaks for whoever opens it.** Run the script that writes the file before you link the page on the map.
+- In a chart, draw `Axes` first. It has a background and hides whatever was drawn before it.
 - `\u2014` typed in page text shows as those six characters. Type the real one.
 - A colour variable that doesn't exist fails silently and can make text invisible. There's no `--bg`; it's `--paper`.
 - Inline styles beat screen-size rules. Layouts that change on phones belong in `globals.css`.
@@ -660,6 +678,8 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 **Python**
 - `n_jobs=-1` on a forest changes the last digit between runs. Use 1 for published output.
 - Linear SVMs need `random_state=0` for the same reason.
+- A key in `math_check.py` that's already taken silently replaces the other page's check. It happened twice. Search for the name first.
+- A page can't import a value from a `"use client"` file, only the component. It gets a stand-in instead of the number. Read the data file in the page.
 - Logistic regression can stop early without a warning. Check the loss.
 - Never print a set, because its order changes.
 - When two worlds share code, a find-and-replace edits both. Check the frozen one afterwards.
@@ -668,8 +688,10 @@ A capstone also needs its skin in `globals.css` and its own folder of parts. A n
 - Save files through a temporary copy. A failed write once emptied a large script.
 - `sed -i` changes line endings on Windows. Use Python or an editor.
 - Wrong fonts or a crash while building usually mean a corrupt cache. Delete `.next` and rebuild.
-- Long jobs: estimate first. ★ Past 15 to 20 minutes, use the GPU or write a complete Colab script. Never run two heavy jobs side by side.
+- Long jobs: estimate first. ★ Past 15 to 20 minutes, write a complete Colab script. Never run two heavy jobs side by side.
+- ★ Never use this PC's graphics card. Under load it crashes the whole computer (29 December 2026). Small tests run on the processor, one at a time, with three threads. In PyTorch, set the device to `cpu` yourself, because many scripts pick the card on their own.
 - A wait must also end when the job it watches dies.
+- To measure with a real language model: Qwen 3.5 with 0.8 billion weights, through a private Ollama server that's told to see no graphics card. The command stands at the top of `scripts/llm_cases.py`. Check in its log that it says `library=cpu`.
 
 ---
 
@@ -781,8 +803,7 @@ The last full check was on 25 December 2026: [docs/audit-2026-12-25.md](docs/aud
 
 **Still to decide**
 1. **`Term` pop-ups.** Only 12 pages use them. Use them everywhere, or drop them.
-2. **An optimisation track.** Gradient descent is taught in three places and has no home.
-3. **The boss trainer.** `the-training-loop` tells readers to run it, but the page gives them no way to get the file.
+2. **The boss trainer.** `the-training-loop` tells readers to run it, but the page gives them no way to get the file.
 
 ---
 
@@ -790,6 +811,7 @@ The last full check was on 25 December 2026: [docs/audit-2026-12-25.md](docs/aud
 
 | File | Use it for |
 |---|---|
+| [docs/deep-learning-plan.md](docs/deep-learning-plan.md) | The complete deep learning families and the optimisers: twelve tracks, page by page, with what was tested first and the build order |
 | [docs/capstone-ideas.md](docs/capstone-ideas.md) | Nine capstones that could come next, with their data and their traps |
 | [docs/exam-plan.md](docs/exam-plan.md) | The exam: the syllabus, what to build, the study calendar |
 | [docs/exam-audit.md](docs/exam-audit.md) | Every syllabus phrase and skill, and every past question, against the site. Generated from `scripts/exam_syllabus.py` and `scripts/exam_audit.py` |

@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -189,6 +190,8 @@ export default function MomentumPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "A ball with weight (optimisers)", href: "/learn/optimisation/momentum" }, { label: "Adam: memory and scale together (optimisers)", href: "/learn/optimisation/adam" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/batch-size-and-noise", label: "Batch size & gradient noise" }}

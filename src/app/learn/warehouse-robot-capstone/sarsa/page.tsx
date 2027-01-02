@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { WorkOrder, TransferBox, PlaybookRule } from "@/components/capstone/warehouse";
@@ -126,6 +127,8 @@ export default function Sarsa() {
           deployment; bootstrap from the best action (off-policy, Q-learning) when you will act greedily.</strong>{" "}
           The choice is set by your deployment, and it is one changed symbol in the target.
         </PlaybookRule>
+
+        <Backlinks label="On the same subject" items={[{ label: "SARSA: on-policy control (learning)", href: "/learn/learning/sarsa" }]} />
 
         <PrevNext
           prev={{ href: "/learn/warehouse-robot-capstone/q-learning", label: "The first agent: Q-learning" }}

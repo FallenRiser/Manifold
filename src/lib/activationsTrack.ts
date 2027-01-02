@@ -25,7 +25,7 @@ export const ACT_TRACK: TrackChapter[] = [
     tier: 1,
     pages: [
       { title: "The curve is a design decision", href: "/learn/activation-functions" },
-      { title: "Non-linear, or nothing", href: "/learn/activation-functions/the-non-negotiable" },
+      { title: "How much bend is enough?", href: "/learn/activation-functions/how-much-bend" },
       { title: "The derivative is the point", href: "/learn/activation-functions/the-derivative-is-the-point" },
       { title: "Saturation", href: "/learn/activation-functions/saturation" },
       { title: "Where your units actually sit", href: "/learn/activation-functions/where-your-units-sit" },
@@ -66,7 +66,7 @@ export const ACT_TRACK: TrackChapter[] = [
     tier: 2,
     pages: [
       { title: "The property space", href: "/learn/activation-functions/the-property-space" },
-      { title: "The output layer is a different question", href: "/learn/activation-functions/the-output-layer" },
+      { title: "Outputs that keep a promise", href: "/learn/activation-functions/outputs-that-keep-a-promise" },
       { title: "Designing a new one", href: "/learn/activation-functions/designing-a-new-one" },
       { title: "The activation playbook", href: "/learn/activation-functions/the-activation-playbook" },
     ],

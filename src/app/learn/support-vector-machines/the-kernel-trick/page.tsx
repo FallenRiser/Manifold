@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -512,6 +513,8 @@ export default function TheKernelTrickPage() {
         />
 
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "The kernel trick (kernel ridge)", href: "/learn/kernel-ridge-regression/the-kernel-trick" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/support-vectors-exactly", label: "Support vectors, exactly" }}

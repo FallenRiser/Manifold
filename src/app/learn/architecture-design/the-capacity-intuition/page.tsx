@@ -48,11 +48,7 @@ print(f"depth-2, width-32:  train={tr}  test={te}  gap={round(tr - te, 4)}")
         <p>
           The capacity of a model is the set of functions it can represent. A linear model can represent
           any function of the form <M>{String.raw`f(x) = Wx + b`}</M> — hyperplanes in input space. A
-          single-hidden-layer ReLU network with <M>{String.raw`W`}</M> units can represent any continuous
-          piecewise-linear function with at most <M>{String.raw`W`}</M> linear regions per input
-          dimension. A deeper network can represent piecewise-linear functions whose number of regions
-          grows <em>exponentially</em> with depth, because each layer can fold the space the previous
-          layer produced.
+          single-hidden-layer ReLU network with <M>{String.raw`W`}</M> units draws at most <M>{String.raw`W + 1`}</M> straight pieces along any line through the input. A deeper network can draw a number of pieces that grows <em>exponentially</em> with depth, because each layer can fold the space the previous layer produced. You&rsquo;ll count them two pages from now.
         </p>
         <p>
           This is a statement about what the network <em>can</em> represent, not about what it <em>will</em>{" "}

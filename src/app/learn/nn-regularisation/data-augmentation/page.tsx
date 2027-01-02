@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { SweepCurve } from "@/components/figures/SweepCurve";
@@ -214,6 +215,8 @@ export default function DataAugmentationPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Tiny changes, wrong answers (pictures)", href: "/learn/convolutional-networks/tiny-changes" }, { label: "Bending the training pictures (pictures)", href: "/learn/convolutional-networks/bending" }]} />
 
         <PrevNext
           prev={{ href: "/learn/nn-regularisation/patience", label: "Patience and the validation curve" }}

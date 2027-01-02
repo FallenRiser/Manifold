@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext, Proof } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
@@ -216,6 +217,8 @@ export default function BoostingMarginsPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Margins & resistance to overfitting (boosting)", href: "/learn/boosting/margins" }]} />
 
         <PrevNext
           prev={{ href: "/learn/learning-theory/margin-bounds", label: "Margin-based bounds" }}

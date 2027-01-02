@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { RidgeShrinkageLab } from "@/components/labs/RidgeShrinkageLab";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
@@ -76,6 +77,8 @@ export default function RidgePage() {
           derives. In code it&rsquo;s a single parameter:
         </p>
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
+
+        <Backlinks label="On the same subject" items={[{ label: "The L2 penalty on weights (networks)", href: "/learn/nn-regularisation/l2-penalty" }]} />
 
         <PrevNext
           prev={{ href: "/learn/regularized-regression/penalty-vs-constraint", label: "Penalty vs constraint: two views" }}

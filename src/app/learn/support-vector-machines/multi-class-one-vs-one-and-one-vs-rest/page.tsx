@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -391,6 +392,8 @@ v_c(x) \;=\; \#\{\, c' \ne c \;:\; f_{c\,c'}(x) > 0 \,\}
           ]}
         />
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "One-vs-rest & one-vs-one (logistic regression)", href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/choosing-c-and-gamma", label: "Choosing C and gamma" }}

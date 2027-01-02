@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -296,6 +297,8 @@ h = cp.checkpoint(block, h, use_reentrant=False)
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Memory and compute budgets (architecture)", href: "/learn/architecture-design/memory-and-compute" }, { label: "When it doesn't fit (in practice)", href: "/learn/deep-learning-in-practice/when-it-doesnt-fit" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/why-it-is-cheap", label: "Why it is cheap" }}

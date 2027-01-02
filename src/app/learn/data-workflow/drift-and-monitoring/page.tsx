@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { DriftLab } from "@/components/labs/DriftLab";
@@ -125,6 +126,8 @@ export default function DriftPage() {
           the fallback is if the model is unavailable, who is paged and on what signal, and what the rollback
           procedure is. These questions have obvious answers in advance and no good ones at 3am.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "The same model in another town (logistic regression)", href: "/learn/logistic-regression/another-town" }]} />
 
         <PrevNext
           prev={{ href: "/learn/data-workflow/reproducibility", label: "Reproducibility" }}

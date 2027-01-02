@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { NB_TEXT_SETUP } from "@/lib/runtimeSetup";
@@ -143,6 +144,8 @@ print("accuracy:", round(accuracy_score(y_test, mnb.predict(X_test)), 3))`;
           the strict generative story — it works empirically, yet the tidy &ldquo;these are event counts&rdquo;
           interpretation no longer holds exactly.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Bag of words (text)", href: "/learn/text-as-numbers/bag-of-words" }, { label: "Message routing", href: "/learn/message-routing-capstone" }]} />
 
         <PrevNext
           prev={{ href: "/learn/naive-bayes/log-space", label: "Working in log-space" }}

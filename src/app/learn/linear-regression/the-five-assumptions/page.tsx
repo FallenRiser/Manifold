@@ -59,6 +59,18 @@ export default function TheFiveAssumptionsPage() {
           <em>coefficients</em>.
         </p>
 
+        <Callout color="var(--c-regression)" title={<>Three words you&rsquo;ll meet before their own pages</>}>
+          The next pages keep mentioning them, and the chapter on inference explains them properly. Until then, this is all you need.
+          <ul style={{ margin: "8px 0 0", paddingLeft: "1.2em" }}>
+            <li><strong>Standard error:</strong> how much a coefficient would wobble if you collected the data again. A slope of 3 with a standard error of 0.5 is solid. With a standard error of 4, it could just as well be zero.</li>
+            <li><strong>Confidence interval:</strong> the range of values that fit your data, roughly the coefficient plus or minus two standard errors. So 3 with an error of 0.5 gives about 2 to 4.</li>
+            <li><strong>p-value:</strong> how often pure luck would give you something at least this extreme. A small one, say below 0.05, means &ldquo;hard to blame on luck&rdquo;. In the tests on the next pages, a small p-value is the <em>bad</em> news: the assumption is probably broken.</li>
+          </ul>
+          <span style={{ display: "block", marginTop: 8 }}>
+            Want the full story now? It starts with <Link href="/learn/linear-regression/confidence-intervals" style={{ color: "var(--brand)", textDecoration: "none" }}>confidence intervals</Link>.
+          </span>
+        </Callout>
+
         <h2>How to spot violations: residual plots</h2>
         <p>
           Nearly all assumption diagnostics come down to looking at the{" "}

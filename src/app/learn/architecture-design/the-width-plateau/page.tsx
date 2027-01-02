@@ -287,7 +287,7 @@ export default function TheWidthPlateauPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/architecture-design/universal-approximation", label: "Universal approximation, honestly" }}
+          prev={{ href: "/learn/architecture-design/counting-the-pieces", label: "Counting the pieces" }}
           next={{ href: "/learn/architecture-design/when-to-go-wider", label: "When to go wider" }}
         />
       </div>

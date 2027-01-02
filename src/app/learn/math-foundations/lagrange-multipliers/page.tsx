@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Constrained optimisation & Lagrange multipliers — Manifold",
@@ -71,6 +72,8 @@ export default function LagrangePage() {
           that&rsquo;s exactly when the gradients line up. Lagrange multipliers turn that geometric fact into algebra
           you can solve, converting &ldquo;optimise with strings attached&rdquo; into ordinary calculus.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Lagrangian duality & the KKT conditions (SVM)", href: "/learn/support-vector-machines/lagrangian-duality-and-kkt" }]} />
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/gradient-descent", label: "Gradient descent" }}

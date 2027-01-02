@@ -14,7 +14,7 @@ const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none
 const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] = [
   {
     name: "What an activation is for",
-    href: "/learn/activation-functions/the-non-negotiable",
+    href: "/learn/activation-functions/how-much-bend",
     blurb: "The one property that is not negotiable, the half of the picture nobody draws, the measurement that predicts every failure in the track — and where your units actually sit on the curve.",
     topics: "non-linearity · the derivative · saturation · where units sit",
   },
@@ -128,7 +128,7 @@ export default function ActivationsHub() {
 
         <PrevNext
           prev={{ href: "/learn/backpropagation", label: "Backpropagation" }}
-          next={{ href: "/learn/activation-functions/the-non-negotiable", label: "Non-linear, or nothing" }}
+          next={{ href: "/learn/activation-functions/how-much-bend", label: "How much bend is enough?" }}
         />
       </div>
     </article>

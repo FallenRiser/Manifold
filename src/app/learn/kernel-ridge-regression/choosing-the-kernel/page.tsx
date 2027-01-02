@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Quiz } from "@/components/Quiz";
 import { KernelPickerLab } from "@/components/labs/KernelPickerLab";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 export const metadata = {
@@ -111,6 +112,8 @@ export default function ChoosingKernelPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Kernels you'll actually use (SVM)", href: "/learn/support-vector-machines/kernels-you-will-actually-use" }, { label: "Past the edge of the data (SVR)", href: "/learn/support-vector-regression/past-the-edge" }]} />
 
         <PrevNext
           prev={{ href: "/learn/kernel-ridge-regression/solving-the-linear-system", label: "Solving the linear system" }}

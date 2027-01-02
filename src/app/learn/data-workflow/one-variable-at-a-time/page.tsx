@@ -111,7 +111,7 @@ export default function OneVariablePage() {
           <li><strong>Skewed target.</strong> Squared error is dominated by the tail — a handful of rows determine
             your model. Either that is what you want (large errors really are disproportionately costly) or it is
             not, and you should be modelling <M>{String.raw`\log y`}</M> or using MAE. This is a decision, not a
-            convention; see <Link href="/learn/evaluation/rmse-vs-mae" style={link}>RMSE vs MAE</Link>.</li>
+            convention; see <Link href="/learn/linear-regression/rmse-vs-mae" style={link}>RMSE vs MAE</Link>.</li>
           <li><strong>Heavy imbalance.</strong> Accuracy is now nearly useless, and so is your intuition about
             what a good score looks like — the{" "}
             <Link href="/learn/data-workflow/start-with-a-baseline" style={link}>baseline page</Link> measures

@@ -313,11 +313,10 @@ export default function LogisticByHandPage() {
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/one-vs-rest-and-one-vs-one", label: "One-vs-rest & one-vs-one" }}
-          next={{ href: "/learn/logistic-regression/calibration", label: "Calibration: is 0.8 really 80%?" }}
+          next={{ href: "/learn/logistic-regression/calibration", label: "Why its percentages add up" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
-          Where this leads: a single neuron with a sigmoid is exactly this model, and <M>{r`p - y`}</M> is the first thing that <Link href="/learn/backpropagation/the-backward-pass" style={link}>flows back through a network</Link>. Which threshold to use when
-          mistakes don&rsquo;t cost the same is in <Link href="/learn/logistic-regression/cost-sensitive-decisions" style={link}>Cost-sensitive decisions</Link>.
+          Where this leads: a single neuron with a sigmoid is exactly this model, and <M>{r`p - y`}</M> is the first thing that <Link href="/learn/backpropagation/the-backward-pass" style={link}>flows back through a network</Link>. Which threshold to use when mistakes don&rsquo;t cost the same is in <Link href="/learn/evaluation/cost-sensitive-thresholds" style={link}>cost-sensitive thresholds</Link>, and what to do when nobody knows the costs in <Link href="/learn/logistic-regression/fifty-calls" style={link}>Fifty calls a day</Link>.
         </p>
       </div>
     </article>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { Quiz } from "@/components/Quiz";
 
 export const metadata = {
@@ -110,6 +111,8 @@ export default function WhenToUsePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "When to use a single tree (trees)", href: "/learn/decision-trees/when-to-use-a-tree" }, { label: "When to use a random forest (forests)", href: "/learn/random-forests/when-to-use" }]} />
 
         <PrevNext
           prev={{ href: "/learn/boosting/case-a-tabular", label: "Case: boosting beats the forest" }}

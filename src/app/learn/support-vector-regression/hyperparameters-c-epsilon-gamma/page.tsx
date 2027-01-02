@@ -122,7 +122,7 @@ export default function HyperparametersPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/support-vector-regression/kernels-for-svr", label: "Kernels for SVR" }}
+          prev={{ href: "/learn/support-vector-regression/past-the-edge", label: "Past the edge of the data" }}
           next={{ href: "/learn/support-vector-regression/nu-svr", label: "ν-SVR: controlling the support vectors" }}
         />
       </div>

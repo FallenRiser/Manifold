@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -113,6 +114,8 @@ print("SARSA greedy policy:"); show(arrows)`;
           dramatically different — and, while learning, dramatically <em>safer</em> — policy than the alternative we
           meet next.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "SARSA: valuing the policy you run (warehouse robot)", href: "/learn/warehouse-robot-capstone/sarsa" }]} />
 
         <PrevNext
           prev={{ href: "/learn/learning/batch-td-vs-mc", label: "Batch TD vs MC" }}

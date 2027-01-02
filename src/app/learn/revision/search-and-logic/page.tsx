@@ -32,7 +32,7 @@ export default function SearchSheetPage() {
 
         <PrevNext
           prev={{ href: "/learn/revision/machine-learning", label: "Machine learning" }}
-          next={{ href: "/practice", label: "What’s still waiting for you", lead: "" }}
+          next={{ href: "/learn/revision/names", label: "What books call it" }}
         />
       </div>
     </article>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 
@@ -214,6 +215,8 @@ export default function UniversalApproximationPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Counting the pieces (architecture)", href: "/learn/architecture-design/counting-the-pieces" }]} />
 
         <PrevNext
           prev={{ href: "/learn/perceptron-to-mlp/by-hand", label: "Networks by hand" }}

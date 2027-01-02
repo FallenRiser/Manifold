@@ -104,7 +104,7 @@ export default function ReluPage() {
         <Proof color={CORAL} title="why a piecewise-linear activation is not a linear network">
           <p>
             A reasonable worry: ReLU is linear on each side of the origin, and{" "}
-            <Link href="/learn/activation-functions/the-non-negotiable" style={link}>we established</Link> that
+            <Link href="/learn/activation-functions/how-much-bend" style={link}>we established</Link> that
             composing linear maps gives a linear map. Why does a ReLU network not collapse?
           </p>
           <p>

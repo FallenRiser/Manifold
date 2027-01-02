@@ -1,135 +1,113 @@
-import { M } from "@/components/Math";
-import { RSquaredLab } from "@/components/labs/RSquaredLab";
-import { PredictPrompt } from "@/components/PredictPrompt";
-import { LabFrame } from "@/components/LabFrame";
-import { Quiz } from "@/components/Quiz";
+import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
-
-const ACCENT = "var(--c-metrics)";
+import { M, MathBlock } from "@/components/Math";
+import { LabFrame } from "@/components/LabFrame";
+import { PredictPrompt } from "@/components/PredictPrompt";
+import { Quiz } from "@/components/Quiz";
+import { Backlinks } from "@/components/Backlinks";
+import facts from "@/data/secondFacts.json";
+import { big, share } from "@/lib/say";
+import { Facts } from "@/components/textDraw";
+import { SameMistakesLab } from "@/components/labs/SameMistakesLab";
 
 export const metadata = {
-  title: "R² & adjusted R² — Manifold",
-  description: "RMSE tells you the error in dollars. R² tells you how much better than guessing the mean you did — a unit-free score from 0 to 1. But it has a trap that adjusted R² exists to fix.",
+  title: "Same mistakes, another R² — Manifold",
+  description:
+    "R² compares your model with the average of the rows you test it on. So the same model with the same misses gets 0.88 on a mixed set of houses and 0.02 on similar ones. What the number really tells you, and when you may compare two of them.",
 };
 
-export default function RSquaredPage() {
+const TEAL = "var(--c-metrics)";
+const R = "/learn/evaluation";
+const link: React.CSSProperties = { color: "var(--brand)", textDecoration: "none" };
+const r = String.raw;
+const S = facts.spread as unknown as Record<string, [number, number]> & { "off by 30": number };
+const ROWS = ["all sizes", "80 to 160", "100 to 140", "115 to 125"];
+const all = S["all sizes"], few = S["100 to 140"];
+
+export default function SameMistakesPage() {
   return (
     <article>
       <LessonHeader
         chips={["Evaluation & metrics", "Practitioner"]}
-        title={<>R² &amp; adjusted R²</>}
-        intro={<>
-          RMSE is in the units of your target, which makes it concrete but not comparable across problems —
-          is an RMSE of 3 good? R² answers a different, unit-free question: how much of the variation in the
-          data did your model actually explain, compared to the laziest possible baseline?
-        </>}
+        title={<>Same mistakes, another R²</>}
+        intro={<>Your colleague&rsquo;s model has an R² of 0.88. Yours has 0.31. Yours is exactly as good. How can that be?</>}
       />
 
       <div className="lesson">
+        <h2>First, a reminder</h2>
         <p>
-          The baseline R² measures against is the dumbest regressor there is: <strong>always predict the mean
-          of <M>y</M></strong>, ignoring the features entirely. Its total squared error is the total variance in
-          the data, <M>{String.raw`SS_{\text{tot}} = \sum_i (y_i - \bar y)^2`}</M>. Your model&rsquo;s squared
-          error is <M>{String.raw`SS_{\text{res}} = \sum_i (y_i - \hat y_i)^2`}</M>. R² is how much of that
-          variance you removed:
+          R² asks how much smaller your misses are than those of the laziest rival, who always says the average:
         </p>
-        <p style={{ textAlign: "center" }}>
-          <M>{String.raw`R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}}`}</M>
-        </p>
+        <MathBlock>{r`R^2 = 1 - \frac{\text{your squared misses, added up}}{\text{the squared misses of the average, added up}}`}</MathBlock>
         <p>
-          Read it as a fraction of variance explained. <M>{String.raw`R^2 = 1`}</M> is a perfect fit
-          (<M>{String.raw`SS_{\text{res}} = 0`}</M>); <M>{String.raw`R^2 = 0`}</M> means you did exactly as well
-          as predicting the mean — your features bought you nothing. And yes, R² <strong>can go negative</strong>:
-          a model worse than the mean baseline (easy on a bad test set) scores below zero. That surprises people
-          who think of it as &ldquo;a percentage.&rdquo; It&rsquo;s a comparison to a baseline, and you can lose
-          to the baseline.
-        </p>
-
-        <h2>The trap: R² never punishes complexity</h2>
-        <p>
-          Here is the failure mode that mirrors the accuracy trap. Add <em>any</em> feature to a linear model —
-          even a column of pure random noise — and R² <strong>cannot go down</strong>. The optimiser can always
-          set the useless feature&rsquo;s coefficient near zero (no harm) or exploit a chance correlation in the
-          training data (small gain). So &ldquo;higher R²&rdquo; is not evidence of a better model; it might just
-          be evidence of more columns.
+          Where the formula comes from, and why it never goes down when you add a useless column, is on <Link href="/learn/linear-regression/r-squared-and-adjusted" style={link}>R² and adjusted R²</Link>. Here you&rsquo;ll see the part that surprises people later: <strong>the rival isn&rsquo;t always equally good.</strong>
         </p>
 
         <PredictPrompt
-          accent={ACCENT}
-          prompt={<>In the lab you add pure-noise features one at a time. What happens to plain R² versus adjusted R²?</>}
-          options={[
-            "Both climb — more features, more explanation",
-            "R² creeps up; adjusted R² stays roughly level",
-            "Both fall immediately",
-          ]}
-          nudge={<>Drag the count of random columns up and watch the bars.</>}
+          accent={TEAL}
+          prompt={<>A model predicts house prices and is off by about 38 thousand, for small and large houses alike. You test it on all houses first, and then only on houses between 100 and 140 square metres. What happens to R²?</>}
+          options={["It stays the same, the misses are the same", "It goes up, similar houses are easier", "It drops a lot"]}
+          nudge="Locked in. Make the range narrower in the lab and watch the last tile."
+        />
+        <LabFrame
+          accent={TEAL}
+          tryThis={<>Start with all houses. Then make the range narrower, step by step. Watch the first tile and the third. Which one changes?</>}
+          insight={<>The model misses by roughly the same amount all the time. But among similar houses, the average is already a good guess. The dashed rival gets better, the lead of the model shrinks, and R² falls towards zero. Nothing about the model has changed.</>}
+        >
+          <SameMistakesLab />
+        </LabFrame>
+        <p>Ninety houses have their luck, so here it is with 200,000:</p>
+        <Facts
+          head={["Tested on houses of", "The model misses by", "R²"]}
+          nums={[1, 2]}
+          rows={ROWS.map((k) => [k === "all sizes" ? "all sizes, 40 to 200 m²" : `${k} m²`, `${S[k][0].toFixed(0)} thousand`, S[k][1].toFixed(2)])}
         />
 
-        <LabFrame
-          accent={ACCENT}
-          tryThis={<>Add random columns one at a time and compare the three bars at 0, 5 and 15. Then press Other junk and do it again. Which bar would have warned you?</>}
-          insight={<>Plain R² rewards you for random columns: it can&rsquo;t go down. Adjusted R² takes the reward back, so it stays about level, and about one random column in three still nudges it up. Neither shows the damage. On new rows the same model goes from 0.58 to worse than guessing the average. Adjusted R² is fairer than plain R². Only new data is honest.</>}
-        >
-          <RSquaredLab />
-        </LabFrame>
-
-        <h2>Adjusted R²: R² with a complexity tax</h2>
+        <h2>What the number does tell you</h2>
         <p>
-          Adjusted R² discounts the score by how many predictors <M>p</M> you spent to earn it, over <M>n</M>{" "}
-          data points:
+          Take 1 minus R², and then the root. That&rsquo;s how large your misses are compared with those of the average:
         </p>
-        <p style={{ textAlign: "center" }}>
-          <M>{String.raw`R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n-1}{n-p-1}`}</M>
-        </p>
+        <Facts
+          head={["R²", "1 − R²", "Its root", "In words"]}
+          nums={[0, 1, 2]}
+          rows={[
+            ["0.99", "0.01", "0.10", "a tenth of the rival’s misses"],
+            ["0.88", "0.12", "0.35", "about a third"],
+            ["0.75", "0.25", "0.50", "half"],
+            ["0.50", "0.50", "0.71", "still 71% as large"],
+            ["0.31", "0.69", "0.83", "only a sixth smaller"],
+          ]}
+        />
         <p>
-          As <M>p</M> grows, the fraction <M>{String.raw`\frac{n-1}{n-p-1}`}</M> inflates, which shrinks the score
-          unless the added feature raised R² enough to pay for itself. Junk pays for itself by luck about one time in three, so on average adjusted R² stays level where plain R² climbs. Use it to compare models of different sizes, and check the winner on data it hasn&rsquo;t seen.
+          So an R² of 0.5 sounds like &ldquo;half right&rdquo;, and it means that your misses are 29% smaller than if you&rsquo;d never looked at the house.
         </p>
 
-        <Callout color={ACCENT} title={<>R² is a score, not a verdict</>}>
-          A high R² doesn&rsquo;t mean the model is <em>useful</em> or <em>causal</em> — only that it beats the mean
-          on this data. A model can have R² 0.99 and still be useless if its RMSE is huge in absolute terms, or if
-          it overfit. Report R² alongside an absolute error (RMSE/MAE) and validate it out-of-sample; on its own it
-          flatters. And when feature counts differ, compare with adjusted R², never plain R².
+        <h2>Below zero</h2>
+        <p>
+          On new rows, R² can be negative. Say your model is 30 thousand too high everywhere, because prices have fallen since you trained it. For houses between 100 and 140 square metres, R² is then {S["off by 30"].toFixed(2).replace("-", "−")}. The lazy rival, who only knows today&rsquo;s average, beats you. On the training rows this can&rsquo;t happen to a line with an intercept, because it could always have copied the average.
+        </p>
+
+        <h2>Is the average the right rival at all?</h2>
+        <p>
+          You forecast tomorrow&rsquo;s temperature and get an R² of 0.93. Great? The average it&rsquo;s compared with is the average of the whole year. In January, that&rsquo;s a silly guess, and anybody beats it. The honest rival is &ldquo;<Link href="/learn/recurrent-networks/numbers-over-time" style={link}>the same as today</Link>&rdquo;. Whenever your rows have a season or a trend, compare with that instead.
+        </p>
+
+        <Callout color={TEAL} title={<>When may you compare two R²?</>}>
+          Only when both were measured on the <strong>same rows</strong>. Then the rival is the same, and the larger one is better. Between two towns, two years or two papers, compare the misses in real units, such as {all[0].toFixed(0)} thousand here, and say what the average alone would miss by.
         </Callout>
 
         <Quiz
-          accent={ACCENT}
+          accent={TEAL}
           questions={[
-            {
-              q: "A model scores R² = 0. What does that mean?",
-              options: [
-                "It predicts perfectly",
-                "It does exactly as well as always predicting the mean of y",
-                "It's impossible — R² starts at 0.5",
-              ],
-              answer: 1,
-              explain: "R² = 1 − SS_res/SS_tot. When your error equals the mean-baseline's error, the ratio is 1 and R² is 0 — your features added nothing over guessing the average.",
-            },
-            {
-              q: "You add 5 columns of random noise to a linear regression. Plain R² will…",
-              options: ["Definitely drop", "Stay exactly the same", "Stay the same or rise — it can never decrease"],
-              answer: 2,
-              explain: "Adding predictors can only maintain or improve the training fit, so R² is non-decreasing in feature count. That's precisely why it can't be trusted to compare models of different sizes — use adjusted R².",
-            },
-            {
-              q: "When comparing a 3-feature model against a 30-feature model, the fairer metric is…",
-              options: [
-                "Plain R² — higher is better",
-                "Adjusted R² — it penalises the extra features that didn't earn their keep",
-                "Whichever has more features",
-              ],
-              answer: 1,
-              explain: "Plain R² structurally favours the bigger model. Adjusted R² taxes each feature, so the 30-feature model only wins if those features explain more than noise — the comparison you actually care about.",
-            },
+            { q: "Model A: R² 0.9 on flats from 20 to 300 m². Model B: R² 0.4 on flats from 60 to 70 m². Which is better?", options: ["A", "B", "You can’t tell from this"], answer: 2, explain: "B was tested on flats that are nearly alike, where the average is a strong rival. Test both on the same flats, or compare how far off they are in money." },
+            { q: "The average alone misses by 50, your model by 25 (both as RMSE). What’s your R²?", options: ["0.50", "0.75", "0.25"], answer: 1, explain: "Your misses are half as large, so their squares are a quarter: (25/50)² = 0.25. And 1 − 0.25 = 0.75." },
+            { q: "On new rows, R² is −0.2. What does that mean?", options: ["A bug, R² can’t be negative", "The model is worse than always saying the average of these rows", "The model predicts the opposite"], answer: 1, explain: "Your squared misses add up to 1.2 times those of the average. It happens when the world has shifted since training, or when the model learned noise." },
           ]}
         />
-
-        <PrevNext
-          prev={{ href: "/learn/evaluation/rmse-vs-mae", label: "RMSE vs MAE: which error?" }}
-          next={{ href: "/learn/evaluation/by-hand", label: "Metrics by hand" }}
-        />
+        <Backlinks label="More on this" items={[{ label: "R² and adjusted R²", href: "/learn/linear-regression/r-squared-and-adjusted" }, { label: "Start with a baseline", href: "/learn/data-workflow/start-with-a-baseline" }]} />
       </div>
+
+      <PrevNext prev={{ href: "/learn/evaluation/the-guess-each-error-wants", label: "The guess each error wants" }} next={{ href: "/learn/evaluation/by-hand", label: "Metrics by hand" }} />
     </article>
   );
 }

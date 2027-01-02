@@ -21,7 +21,7 @@ const CHAPTERS: { name: string; href: string; blurb: string; topics: string }[] 
   {
     name: "Width",
     href: "/learn/architecture-design/what-width-buys",
-    blurb: "Universal approximation is a width theorem. Width gives you capacity, and capacity plateaus — measured, not asserted.",
+    blurb: "Width adds one straight piece per unit, and at some point more pieces stop helping. Where that is, measured.",
     topics: "capacity · approximation · the plateau · when to go wider",
   },
   {

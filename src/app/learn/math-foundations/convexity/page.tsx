@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { PredictPrompt } from "@/components/PredictPrompt";
 import { ConvexityLab } from "@/components/labs/ConvexityLab";
@@ -84,6 +85,8 @@ export default function ConvexityPage() {
           objective — you buy certainty: whatever descent settles on is as good as it gets, with no restarts needed. Half of classical ML
           is the search for convex formulations of problems that look hopeless at first. It&rsquo;s worth a lot.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Convexity of the log-loss objective (logistic regression)", href: "/learn/logistic-regression/convexity-of-log-loss" }]} />
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/gradients", label: "Gradients & partial derivatives" }}

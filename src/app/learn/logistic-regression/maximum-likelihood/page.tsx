@@ -144,7 +144,7 @@ export default function MaximumLikelihoodPage() {
         />
 
         <PrevNext
-          prev={{ href: "/learn/logistic-regression/cost-sensitive-decisions", label: "Cost-sensitive decisions" }}
+          prev={{ href: "/learn/logistic-regression/fifty-calls", label: "Fifty calls a day" }}
           next={{ href: "/learn/logistic-regression/convexity-of-log-loss", label: "Convexity of the log-loss objective" }}
         />
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PredictPrompt } from "@/components/PredictPrompt";
@@ -131,6 +132,8 @@ for n in (30, 150, 1000):                       # grow the training set
           labelled examples, the model that assumes more and estimates less usually beats the one that assumes
           less and estimates more — precisely because there is not enough data to estimate more reliably.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "The generative twin: naive Bayes & LDA (logistic regression)", href: "/learn/logistic-regression/generative-twin-naive-bayes-lda" }, { label: "Generative vs discriminative (naive Bayes)", href: "/learn/naive-bayes/generative-vs-discriminative" }]} />
 
         <PrevNext
           prev={{ href: "/learn/naive-bayes/by-hand", label: "Naive Bayes by hand" }}

@@ -92,7 +92,7 @@ export default function KnnRegressionDepthPage() {
         <ul style={ul}>
           <li><strong>Small k</strong> — low bias, high variance: a jagged fit that chases noise (k = 1 interpolates every point exactly).</li>
           <li><strong>Large k</strong> — high bias, low variance: a flat fit that washes out real structure (k = n predicts the global mean everywhere).</li>
-          <li><strong>Tune by CV</strong> on a regression metric — RMSE or MAE — exactly as in the <Link href="/learn/evaluation/rmse-vs-mae" style={inlineLink}>evaluation pillar</Link>. Distance weighting makes larger k safe, so pair the two.</li>
+          <li><strong>Tune by CV</strong> on a regression metric — RMSE or MAE — exactly as in the <Link href="/learn/linear-regression/rmse-vs-mae" style={inlineLink}>evaluation pillar</Link>. Distance weighting makes larger k safe, so pair the two.</li>
         </ul>
 
         <Callout color="var(--c-regression)" title={<>k-NN regression vs. linear regression — when each wins</>}>

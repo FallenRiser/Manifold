@@ -14,6 +14,10 @@
 //   T3  two labels: the family, then one of LEVELS. A capstone says "Capstone", then its act
 //   T4  a browser-tab title ending in "— Manifold", and a description
 //   T5  the band's dots have a shape, inside the band at every width, and never the neighbour's
+//   T6  the reading order (src/lib/readingOrder.ts) holds every finished track once, needs only pages that exist and
+//       never a track further down its own route, and the last page of a track leads where the order says
+//   T7  the standard names (src/lib/usualNames.ts) belong to pages that exist, and the plainly titled tracks have them
+//   T8  every colour a page or lab names exists in the style sheets, and a lab wears the colour of the page it stands on
 //
 // Exit 0 = clean.  Exit 1 = what to fix, listed.
 import fs from "node:fs";
@@ -89,6 +93,38 @@ try {
       before = topic ?? "";
     });
   }
+  const { ROUTES, PROJECTS } = await load("readingOrder"), root = (h) => h.split("/").slice(0, 3).join("/"), exists = (h) => fs.existsSync(path.join(LEARN, ...h.split("/").slice(2), "page.tsx"));
+  const steps = [...ROUTES.flatMap((r) => r.steps), ...PROJECTS], listed = steps.map((s) => s.href), last = {};
+  for (const f of fs.readdirSync(LIB).filter((x) => x.endsWith("Track.ts"))) {
+    const pages = Object.values(await load(f.replace(".ts", ""))).find(Array.isArray).flatMap((c) => c.pages), live = pages.filter((q) => q.href), slug = root(live[0].href);
+    last[slug] = live.filter((q) => root(q.href) === slug && q.href !== slug).at(-1)?.href ?? slug;
+    if (live.length === pages.length && !["/learn/revision", "/learn/start-here"].includes(slug) && listed.filter((h) => h === slug).length !== 1) bad.push(`T6  ${slug}  is in the reading order ${listed.filter((h) => h === slug).length} times`);
+  }
+  for (const r of [...ROUTES, { steps: PROJECTS }]) r.steps.forEach((s, i) => {
+    for (const q of s.needs ?? []) {
+      if (!exists(q.href)) bad.push(`T6  ${s.href}  needs ${q.href}, and there is no such page`);
+      const k = r.steps.findIndex((x) => x.href === root(q.href)); if (k >= i) bad.push(`T6  ${s.href}  needs ${q.href}, which comes later in its own route`);
+    }
+    if (s.next && read(path.join(LEARN, ...last[s.href].split("/").slice(2), "page.tsx")).next?.href !== s.next) bad.push(`T6  ${last[s.href]}  should lead on to ${s.next}`);
+  });
+  const { USUAL_NAMES } = await load("usualNames"), PLAIN = "text-as-numbers recurrent-networks attention-and-transformers large-language-models convolutional-networks seeing-more autoencoders gans diffusion networks-on-graphs deep-learning-in-practice optimisation".split(" "), nameless = [];
+  for (const h of Object.keys(USUAL_NAMES)) if (!exists(h)) bad.push(`T7  ${h}  has standard names, and there is no such page`);
+  for (const t of PLAIN) for (const d of ["", ...fs.readdirSync(path.join(LEARN, t))]) { const h = `/learn/${t}${d ? `/${d}` : ""}`; if (exists(h) && !USUAL_NAMES[h] && !/by-hand|mixed-set|playbook|checklist/.test(d)) nameless.push(h.slice(7)); }
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])), SRC = path.join(LEARN, "..", ".."), files = walk(SRC), text = (f) => fs.readFileSync(f, "utf8");
+  const known = new Set(files.filter((f) => f.endsWith(".css")).flatMap((f) => [...text(f).matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]))), wears = {};
+  for (const f of files.filter((x) => x.endsWith(".tsx"))) {
+    const s = text(f), own = new Set([...s.matchAll(/["[](--[a-z0-9-]+)["\]]/g)].map((m) => m[1])), box = [...s.matchAll(/<LabBox(?: accent="var\(--c-(\w+)\)")?>/g)].map((m) => m[1] ?? "regression");
+    if (box.length) wears[path.basename(f, ".tsx")] = box[0];
+    for (const [, v, more] of s.matchAll(/var\((--(?:mark|c|t|good|bad|warn)[a-z0-9-]*[a-z0-9])\s*([,)])/g)) if (!known.has(v) && !own.has(v) && more === ")") bad.push(`T8  ${path.relative(SRC, f)}  uses ${v}, which no style sheet defines`);
+  }
+  const off = [], home = new Set(), used2 = {};              // a lab that several tracks share keeps its own colour
+  for (const f of files.filter((x) => /learn.*page\.tsx$/.test(x))) {
+    for (const [, n] of text(f).matchAll(/components\/labs\/(\w+)"/g)) (used2[n] ??= new Set()).add(path.relative(LEARN, f).split(path.sep)[0]);
+    const s = text(f), inks = Object.fromEntries([...s.matchAll(/const (\w+) = "var\(--c-(\w+)\)"/g)].map((m) => [m[1], m[2]]));
+    for (const m of s.matchAll(/<LabFrame\s+accent=\{(\w+)\}[\s\S]*?\n\s*>\s*\n\s*<(\w+Lab)\b/g)) if (inks[m[1]] && wears[m[2]]) wears[m[2]] === inks[m[1]] ? home.add(m[2]) : off.push([m[2], `T8  ${path.relative(LEARN, f)}  is ${inks[m[1]]}, and its ${m[2]} is ${wears[m[2]]}`]);
+  }
+  bad.push(...off.filter(([lab]) => !home.has(lab) && used2[lab].size < 2).map(([, line]) => line));
+  if (process.argv.includes("--names")) console.log(`pages without a standard name: ${nameless.join(", ")}`);
   const idle = Object.keys(TOPICS).filter((k) => !used[k]);
   console.log(`checked ${count} pages in their tracks; ${Object.keys(used).length} shapes in use${idle.length ? `, never used: ${idle.join(" ")}` : ""}`);
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }

@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { Quiz } from "@/components/Quiz";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "Case A: dense vs sparse — Manifold",
@@ -94,6 +95,8 @@ export default function CaseADensePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "How big a miss is free? (SVR)", href: "/learn/support-vector-regression/how-big-a-miss-is-free" }]} />
 
         <PrevNext
           prev={{ href: "/learn/kernel-ridge-regression/worked-example", label: "A worked example" }}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -190,6 +191,8 @@ export default function DoubleDQN() {
           That completes the DQN family as far as this track goes. What remains is the skill that every result on
           the last five pages depended on: reading these learning curves without fooling yourself.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Double Q-learning (learning)", href: "/learn/learning/double-q-learning" }]} />
 
         <PrevNext
           prev={{ href: "/learn/function-approximation/dqn-assembled", label: "DQN, assembled" }}

@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { NormAxes } from "@/components/figures/initNorm/NormAxes";
@@ -240,6 +241,8 @@ export default function LayerNormPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Skip connections and layer norm (transformers)", href: "/learn/attention-and-transformers/skips-and-norms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/initialisation-and-normalisation/when-batchnorm-helps", label: "When BatchNorm helps, and when it does not" }}

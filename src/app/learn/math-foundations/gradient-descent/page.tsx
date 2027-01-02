@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 import { GradientDescentLab } from "@/components/labs/GradientDescentLab";
 
@@ -72,6 +73,8 @@ export default function GradientDescentPage() {
           momentum (Adam, RMSProp), and learning-rate schedules matter so much. Same update rule, very different
           guarantees.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Roll downhill (linear regression)", href: "/learn/linear-regression/roll-downhill" }, { label: "Optimisers", href: "/learn/optimisation" }]} />
 
         <PrevNext
           prev={{ href: "/learn/math-foundations/convexity", label: "Convex sets & convex functions" }}

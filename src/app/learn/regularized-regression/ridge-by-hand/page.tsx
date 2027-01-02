@@ -327,7 +327,7 @@ export default function RidgeByHandPage() {
 
         <PrevNext
           prev={{ href: "/learn/regularized-regression/the-closed-form-solution", label: "The closed-form solution" }}
-          next={{ href: "/learn/regularized-regression/shrinkage-effect-and-paths", label: "The shrinkage effect & coefficient paths" }}
+          next={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
         />
         <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
           Where this leads: how to pick <M>{r`\lambda`}</M> without knowing the truth is in <Link href="/learn/regularized-regression/choosing-lambda" style={link}>Choosing λ</Link>. And a prior belief that weights are small leads to exactly the same formula, as{" "}

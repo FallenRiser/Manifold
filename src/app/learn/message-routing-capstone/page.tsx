@@ -1,4 +1,5 @@
 import { Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { ModelAnatomy } from "@/components/ModelAnatomy";
 import { Printout, RawPost, PartKey } from "@/components/capstone/newsreader";
 import specimen from "@/data/routing/specimen.json";
@@ -146,6 +147,8 @@ export default function RoutingCapstoneHubPage() {
           Everything runs on your own machine: <code>fetch_20newsgroups</code> downloads the dataset (about 14 MB) once.
           Real posts are shown with personal details dotted out; every number comes from the unmodified data.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Naive Bayes for text (naive Bayes)", href: "/learn/naive-bayes/naive-bayes-for-text" }, { label: "Bag of words (text)", href: "/learn/text-as-numbers/bag-of-words" }]} />
 
         <PrevNext
           prev={{ href: "/learn/support-vector-machines/when-to-use-an-svm", label: "When to use an SVM" }}

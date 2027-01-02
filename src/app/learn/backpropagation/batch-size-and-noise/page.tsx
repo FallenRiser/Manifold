@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -184,6 +185,8 @@ export default function BatchSizePage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "One example at a time (optimisers)", href: "/learn/optimisation/one-example" }, { label: "Batch size and step size move together (optimisers)", href: "/learn/optimisation/batch-and-step" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/learning-rate-schedules", label: "Learning-rate schedules" }}

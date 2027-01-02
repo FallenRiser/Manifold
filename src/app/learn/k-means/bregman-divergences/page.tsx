@@ -2,6 +2,7 @@ import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CLUSTER_SETUP } from "@/lib/runtimeSetup";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { ScatterRow } from "@/components/figures/kmeans/Scatter";
 import { OUTLIER } from "@/components/figures/kmeans/data.generated";
 
@@ -92,6 +93,8 @@ export default function BregmanPage() {
 
         <h2>Same loop, swappable divergence</h2>
         <CodeBlock setup={CLUSTER_SETUP} fromScratch={codeScratch} withLibrary={codeLib} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Bregman divergences (maths)", href: "/learn/math-foundations/bregman" }]} />
 
         <PrevNext
           prev={{ href: "/learn/k-means/coordinate-descent", label: "Convergence as coordinate descent" }}

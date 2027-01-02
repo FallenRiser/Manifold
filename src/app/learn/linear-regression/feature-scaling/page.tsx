@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { REGRESSION_SETUP } from "@/lib/runtimeSetup";
 import { MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { LabFrame } from "@/components/LabFrame";
 
 
@@ -153,6 +154,8 @@ print(f"Learned stds:  {pipe['scaler'].scale_.round(1)}")`;
         </p>
 
         <CodeBlock setup={REGRESSION_SETUP} fromScratch={fromScratch} withLibrary={withLibrary} />
+
+        <Backlinks label="On the same subject" items={[{ label: "Why scaling matters (k-means)", href: "/learn/k-means/why-scaling-matters" }, { label: "Why feature scaling matters (k-NN)", href: "/learn/k-nearest-neighbors/why-feature-scaling-matters" }, { label: "Scaling & transforms (data workflow)", href: "/learn/data-workflow/scaling-and-transforms" }]} />
 
         <PrevNext
           prev={{ href: "/learn/linear-regression/multiple-linear-regression", label: "Multiple linear regression" }}

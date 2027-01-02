@@ -188,12 +188,12 @@ export default function PropertySpacePage() {
         <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
           The next page handles the one case where none of these five axes apply, because the choice is not yours to
           make:{" "}
-          <Link href="/learn/activation-functions/the-output-layer" style={link}>the output layer</Link>.
+          <Link href="/learn/activation-functions/outputs-that-keep-a-promise" style={link}>the output layer</Link>.
         </p>
 
         <PrevNext
           prev={{ href: "/learn/activation-functions/the-bakeoff", label: "The bakeoff" }}
-          next={{ href: "/learn/activation-functions/the-output-layer", label: "The output layer is a different question" }}
+          next={{ href: "/learn/activation-functions/outputs-that-keep-a-promise", label: "Outputs that keep a promise" }}
         />
       </div>
     </article>

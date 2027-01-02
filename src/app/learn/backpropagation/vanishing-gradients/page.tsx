@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
@@ -200,6 +201,8 @@ export default function VanishingGradientsPage() {
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Gradients that fade (optimisers)", href: "/learn/optimisation/fading-gradients" }, { label: "Why the lesson fades (recurrent networks)", href: "/learn/recurrent-networks/why-it-fades" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/saddles-and-plateaus", label: "Saddles, plateaus & why noise helps" }}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 
@@ -109,6 +110,8 @@ print("Brier score:", round(brier_score_loss(y_test, p), 3))  # lower = better`}
           <Link href="/learn/evaluation/calibration" style={link}>calibration page</Link> in the evaluation
           pillar covers the how in depth.
         </Callout>
+
+        <Backlinks label="On the same subject" items={[{ label: "Calibration: probabilities you cannot trust (naive Bayes)", href: "/learn/naive-bayes/calibration" }]} />
 
         <PrevNext
           prev={{ href: "/learn/decision-trees/feature-importance", label: "Feature importance & reading a tree" }}

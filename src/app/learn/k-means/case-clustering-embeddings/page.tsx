@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { ScatterRow } from "@/components/figures/kmeans/Scatter";
 import { DIGITS_2D, PCA_SWEEP } from "@/components/figures/kmeans/data.generated";
 
@@ -111,9 +112,11 @@ export default function CaseEmbeddingsPage() {
           </p>
         </div>
 
+        <Backlinks label="On the same subject" items={[{ label: "From words to sentences (text)", href: "/learn/text-as-numbers/words-to-sentences" }]} />
+
         <PrevNext
           prev={{ href: "/learn/k-means/case-customer-segmentation", label: "Case B: customer segmentation" }}
-          next={{ href: "/map", label: "The map", lead: "" }}
+          next={{ href: "/learn/pca", label: "Principal component analysis", lead: "Next track:" }}
         />
       </div>
     </article>

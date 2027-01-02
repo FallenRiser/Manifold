@@ -197,13 +197,7 @@ export default function WideVsDeepPage() {
 
         <Proof color={CORAL} title="the exponential advantage of composition">
           <p>
-            The formal statement is that there exist functions computable by a depth-<M>{String.raw`d`}</M>{" "}
-            network of width <M>{String.raw`w`}</M> that require a depth-2 network of width{" "}
-            <M>{String.raw`\Omega(2^w)`}</M> — exponential in the width that was sufficient at depth{" "}
-            <M>{String.raw`d`}</M>. The classic example is parity: XOR of <M>{String.raw`n`}</M> bits can
-            be computed by a depth-<M>{String.raw`O(\log n)`}</M> network of width{" "}
-            <M>{String.raw`O(n)`}</M>, but a depth-2 network requires{" "}
-            <M>{String.raw`\Omega(2^n)`}</M> units.
+            The formal statement is that there are functions which a network with <M>{String.raw`d`}</M> narrow layers computes, while a network with only a few layers needs a number of units that grows like <M>{String.raw`2^d`}</M>. The classic example is a line folded <M>{String.raw`d`}</M> times: two units per layer make <M>{String.raw`2^d`}</M> pieces, and a single layer needs one unit for each corner. It&rsquo;s worked out on{" "} <Link href="/learn/architecture-design/counting-the-pieces" style={link}>Counting the pieces</Link>.
           </p>
           <p>
             The key phrase is &ldquo;there exist functions&rdquo;. This is an existence proof, not a guarantee

@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
@@ -114,6 +115,8 @@ V(6) = -20.9  (exact solve gave -20.0)`}</CodeOutput>
           model. <em>Learning</em> (TD, Q-learning, SARSA) drops the model. And <em>function approximation</em>{" "}
           drops the table. One last page ties the throughline together.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Planning vs learning (planning)", href: "/learn/planning/planning-vs-learning" }, { label: "Learning from experience", href: "/learn/learning" }]} />
 
         <PrevNext
           prev={{ href: "/learn/markov-decision-processes/large-state-spaces", label: "Too many states to enumerate" }}

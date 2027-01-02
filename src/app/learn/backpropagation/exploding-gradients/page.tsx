@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -175,6 +176,8 @@ optimizer.step()`}
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Gradients that blow up (optimisers)", href: "/learn/optimisation/exploding-gradients" }, { label: "Clipping: by value or by length (optimisers)", href: "/learn/optimisation/clipping" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/vanishing-gradients", label: "Vanishing gradients" }}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { M, MathBlock } from "@/components/Math";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 export const metadata = {
   title: "PCA is a linear autoencoder — Manifold",
@@ -92,6 +93,8 @@ export default function LinearAutoencoderPage() {
           data really on?&rdquo; — and differ only in whether that shape is allowed to curve. We line them up on the{" "}
           <Link href="/learn/pca/vs-alternatives" style={link}>alternatives page</Link>.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Without a bend, it's PCA (autoencoders)", href: "/learn/autoencoders/without-a-bend" }]} />
 
         <PrevNext
           prev={{ href: "/learn/pca/low-rank-approximation", label: "The best low-rank approximation" }}

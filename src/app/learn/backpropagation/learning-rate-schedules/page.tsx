@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonHeader, Callout, Proof, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { Quiz } from "@/components/Quiz";
 import { LabFrame } from "@/components/LabFrame";
@@ -237,6 +238,8 @@ def lr_at(t, base=0.5, warm=0.05):
           The batch-size half of the duality in the proof is the{" "}
           <Link href="/learn/backpropagation/batch-size-and-noise" style={link}>next page</Link>.
         </p>
+
+        <Backlinks label="On the same subject" items={[{ label: "Warm up, then cool down (optimisers)", href: "/learn/optimisation/warm-up-and-cooling" }]} />
 
         <PrevNext
           prev={{ href: "/learn/backpropagation/the-learning-rate", label: "The learning rate" }}

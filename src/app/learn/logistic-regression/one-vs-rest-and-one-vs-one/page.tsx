@@ -4,6 +4,7 @@ import { Quiz } from "@/components/Quiz";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 
 const ACCENT = "var(--c-classification)";
 
@@ -123,6 +124,8 @@ one-vs-one   test accuracy = 0.928`}</CodeOutput>
             },
           ]}
         />
+
+        <Backlinks label="On the same subject" items={[{ label: "Multi-class: one-vs-one & one-vs-rest (SVM)", href: "/learn/support-vector-machines/multi-class-one-vs-one-and-one-vs-rest" }]} />
 
         <PrevNext
           prev={{ href: "/learn/logistic-regression/softmax-and-multinomial", label: "Softmax & multinomial logistic regression" }}

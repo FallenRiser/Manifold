@@ -69,7 +69,7 @@ export default function TuningMixPage() {
 
         <PrevNext
           prev={{ href: "/learn/regularized-regression/elastic-net", label: "Elastic-net: blending L1 & L2" }}
-          next={{ href: "/learn/regularized-regression/standardize-first", label: "Standardise first" }}
+          next={{ href: "/learn/regularized-regression/cross-validating-the-penalty", label: "Cross-validating the penalty" }}
         />
       </div>
     </article>

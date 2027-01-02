@@ -1,4 +1,5 @@
 import { LessonHeader, Callout, PrevNext } from "@/components/lesson";
+import { Backlinks } from "@/components/Backlinks";
 import { M, MathBlock } from "@/components/Math";
 import { CodeOutput } from "@/components/CodeOutput";
 import { LabFrame } from "@/components/LabFrame";
@@ -484,6 +485,8 @@ k(x,z) = \exp\!\big(-\gamma\,\|x-z\|^2\big) \\[6pt]
           ]}
         />
       </div>
+
+      <Backlinks label="On the same subject" items={[{ label: "Choosing the kernel (kernel ridge)", href: "/learn/kernel-ridge-regression/choosing-the-kernel" }, { label: "Past the edge of the data (SVR)", href: "/learn/support-vector-regression/past-the-edge" }]} />
 
       <PrevNext
         prev={{ href: "/learn/support-vector-machines/the-kernel-trick", label: "The kernel trick" }}
